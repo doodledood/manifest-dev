@@ -2,7 +2,7 @@
 
 Pi distribution of [manifest-dev](https://github.com/doodledood/manifest-dev). These skills keep three things in your project instead of in your head: what it's becoming, what's worth doing next, and what done means here. The agent checks its result against the last of those before reporting completion.
 
-There is no separate skills payload for Pi. The package manifest at the repository root (`package.json`, under `pi.skills`) points Pi at the two source skill directories — `claude-plugins/manifest-dev/skills` and `claude-plugins/manifest-dev-tools/skills` — so Pi reads the same files every other host does. `dist/pi/prompts` holds only the three prompt aliases.
+There is no separate skills payload for Pi. The package manifest at the repository root (`package.json`, under `pi.skills`) points Pi at the two source skill directories — `claude-plugins/manifest-dev/skills` and `claude-plugins/manifest-dev-tools/skills` — so Pi reads the same files every other host does. `dist/pi/prompts` holds only the four prompt aliases.
 
 ## Install
 
@@ -36,7 +36,7 @@ The workflow is the same; the packaging differs:
 | Skills | All skills, read from the source tree under their original names |
 | Agents | None — manifest-dev ships no agents on any host. Delegated work is a skill activated in an isolated execution context, with an inline fallback where the host has none. |
 | Hooks | Not shipped |
-| Prompt aliases | `/do`, `/auto`, and `/babysit-pr` expand to the matching skill |
+| Prompt aliases | `/do`, `/auto`, `/babysit-pr`, and `/hillclimb` expand to the matching skill |
 
 Unattended runs use your host's goal-setting or continuation capability where it has one; where it doesn't, the workflow still runs turn by turn.
 
