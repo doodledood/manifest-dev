@@ -1,6 +1,6 @@
 # manifest-dev-tools
 
-Tools that sit alongside the workflow: pull requests, hill-climbing an existing artifact, prompts, teaching, and handoff.
+Tools that sit alongside the workflow: pull requests, hill-climbing an existing artifact, UI/UX auditing, prompts, teaching, and handoff.
 
 In Claude Code:
 
@@ -33,6 +33,7 @@ Three more ship for `/review-pr` to call rather than for you to invoke — the r
 | Skill | What it does |
 |-------|--------------|
 | `/hillclimb <target> [goal and measure]` | Improves an existing artifact round after round toward a goal — a page, a prompt, a document, slow code, a simulation — keeping a change only on a confirmed gain, until rounds bring no confirmed gain. Quick by default; thorough when you ask or the stakes call for it. It runs figure-out, define and do from `manifest-dev`, which must be installed too, so the climb is an ordinary Manifest; `--autonomous` asks nothing, and nothing is pushed unless you want it. |
+| `/audit-ux [scope, area, flow, or URL]` | Methodically audits an app (with no target) or a named part of a system for UI and UX — user flows, user goals, adherence to project design guidelines, and general UI/UX standards — using rendered evidence and marking unreachable flows `BLOCKED`. Runs `figure-out` and `review-design` from `manifest-dev`, which must be installed too. Changes no files, and offers to turn findings into Tickets or start fixes via `define`. |
 
 ## Prompts
 
