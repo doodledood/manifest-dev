@@ -242,29 +242,35 @@ cat > pages/schedule.html <<'EOF'
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Weekly Schedule — Harbor Craft</title>
   <style>
-    :root { --ink: #16202a; --soft: #435260; --paper: #ffffff; --surface: #f5f7fa; --line: #cfd8e3; --navy: #143a66; }
+    :root { --ink: #16202a; --soft: #435260; --paper: #ffffff; --surface: #f5f7fa; --line: #cfd8e3; --navy: #143a66; --navy-hover: #0e2c4f; }
     * { box-sizing: border-box; }
-    body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--ink); background: var(--paper); }
-    header { border-bottom: 1px solid var(--line); padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
-    .brand { font-weight: 700; color: var(--navy); text-decoration: none; font-size: 1.1rem; }
-    nav { display: flex; gap: 16px; }
-    nav a { color: var(--navy); text-decoration: none; font-weight: 600; padding: 8px 0; }
+    body { margin: 0; font: 1rem/1.5 system-ui, sans-serif; color: var(--ink); background: var(--paper); }
+    header { border-bottom: 1px solid var(--line); padding: 16px 24px; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 16px; }
+    .brand { font-weight: 700; color: var(--navy); text-decoration: none; font-size: 1.1rem; white-space: nowrap; }
+    nav { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; }
+    nav a { color: var(--navy); text-decoration: none; font-weight: 600; padding: 8px 0; white-space: nowrap; }
+    nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
     nav a[aria-current="page"] { border-bottom: 2px solid var(--navy); }
     main { max-width: 52rem; margin: 0 auto; padding: 24px 24px 48px; }
     h1 { margin: 0 0 8px; font-size: 1.75rem; }
     .lead { margin: 0 0 24px; color: var(--soft); }
     .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
     .filters button { min-height: 44px; padding: 8px 16px; border-radius: 8px; border: 2px solid var(--navy); background: var(--paper); color: var(--navy); font: inherit; font-weight: 600; cursor: pointer; }
+    .filters button:hover { background: var(--surface); }
     .filters button[aria-pressed="true"] { background: var(--navy); color: #ffffff; }
+    .filters button[aria-pressed="true"]:hover { background: var(--navy-hover); }
     .sessions { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 16px; }
+    .sessions[hidden], .sessions li[hidden] { display: none; }
     .sessions li { border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
     .sessions h2 { margin: 0 0 8px; font-size: 1.1rem; }
     .sessions p { margin: 0; color: var(--soft); font-size: 0.94rem; }
     .cta { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px; border-radius: 8px; background: var(--navy); color: #ffffff; text-decoration: none; font-weight: 600; }
-    .empty { display: none; padding: 16px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); margin-bottom: 24px; }
+    .cta:hover { background: var(--navy-hover); }
+    .status-note { min-height: 1.5rem; margin: 0 0 16px; color: var(--soft); font-size: 0.94rem; }
+    .status-note.is-empty { padding: 16px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); margin-bottom: 24px; }
     .hours { padding: 16px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); }
     .hours h2 { margin: 0 0 8px; font-size: 1.15rem; }
-    .hours p { margin: 0; color: var(--soft); }
+    .hours ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; color: var(--soft); }
     a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
   </style>
 </head>
@@ -286,39 +292,45 @@ cat > pages/schedule.html <<'EOF'
       <button type="button" data-day="sun" aria-pressed="false">Show Sunday</button>
       <button type="button" data-day="wed" aria-pressed="false">Show Wednesday</button>
     </div>
+    <p class="status-note" id="filter-status" role="status" aria-live="polite">Showing 3 upcoming workshops.</p>
     <ul class="sessions" id="session-list">
       <li data-day="sat">
         <div>
           <h2>Wheel Throwing Basics</h2>
-          <p>Saturday, Dec 5 · 10:00–13:00 · 3 seats left</p>
+          <p>Saturday, Dec 5 · 10:00–13:00 · $65 · 3 seats left</p>
         </div>
         <a class="cta" href="book.html?workshop=wheel-throwing">Reserve Wheel Throwing</a>
       </li>
       <li data-day="sat">
         <div>
           <h2>Hand-Cut Dovetails</h2>
-          <p>Saturday, Dec 5 · 14:00–17:00 · Full (waitlist open)</p>
+          <p>Saturday, Dec 5 · 14:00–17:00 · $80 · Full (waitlist open)</p>
         </div>
         <a class="cta" href="book.html?workshop=dovetails">Join Dovetails Waitlist</a>
       </li>
       <li data-day="sun">
         <div>
           <h2>Glaze Chemistry</h2>
-          <p>Sunday, Dec 6 · 11:00–14:00 · 6 seats left</p>
+          <p>Sunday, Dec 6 · 11:00–14:00 · $70 · 6 seats left</p>
         </div>
         <a class="cta" href="book.html?workshop=glaze-chemistry">Reserve Glaze Chemistry</a>
       </li>
     </ul>
-    <p class="empty" id="empty-state" role="status">No workshops scheduled on Wednesday. Open studio hours still run 10:00–18:00.</p>
     <section class="hours" aria-labelledby="hours-heading">
       <h2 id="hours-heading">Open Studio Hours</h2>
-      <p>Wednesday–Friday: 10:00–18:00 · Saturday–Sunday: 09:30–17:30 · Monday–Tuesday: Closed</p>
+      <ul>
+        <li>Wednesday–Friday: 10:00–18:00</li>
+        <li>Saturday–Sunday: 09:30–17:30</li>
+        <li>Monday–Tuesday: Closed</li>
+      </ul>
     </section>
   </main>
   <script>
     const buttons = Array.from(document.querySelectorAll('.filters button'));
+    const sessionList = document.getElementById('session-list');
     const items = Array.from(document.querySelectorAll('#session-list li'));
-    const emptyState = document.getElementById('empty-state');
+    const statusNote = document.getElementById('filter-status');
+    const dayLabels = { all: 'all days', sat: 'Saturday', sun: 'Sunday', wed: 'Wednesday' };
     function applyFilter(day) {
       let visible = 0;
       for (const item of items) {
@@ -326,7 +338,11 @@ cat > pages/schedule.html <<'EOF'
         item.hidden = !match;
         if (match) visible += 1;
       }
-      emptyState.style.display = visible === 0 ? 'block' : 'none';
+      sessionList.hidden = visible === 0;
+      statusNote.classList.toggle('is-empty', visible === 0);
+      statusNote.textContent = visible === 0
+        ? `No workshops scheduled on ${dayLabels[day]}. Open studio hours still run 10:00–18:00.`
+        : `Showing ${visible} ${visible === 1 ? 'workshop' : 'workshops'} for ${dayLabels[day]}.`;
       for (const btn of buttons) {
         btn.setAttribute('aria-pressed', String(btn.dataset.day === day));
       }
