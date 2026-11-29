@@ -6,7 +6,7 @@ dry-run: honored
 ---
 # Find which plugin ships a skill
 
-A reader comes to these documents to find which plugin ships a skill, and should end able to name the plugin that ships a given skill and install only that one.
+A reader comes to these documents to find which plugin ships a skill, and should end able to name the plugin that ships a given skill and install only that one where independent.
 
 ## How a user reaches it
 
@@ -15,8 +15,8 @@ A reader comes to these documents to find which plugin ships a skill, and should
 ## Scenarios
 
 ### fresh-reader
-Run: `scripts/walk.sh 'Find which plugin ships a skill. End able to name the plugin that ships a given skill, such as /hillclimb, and install only that one. The sections to rely on: claude-plugins/README.md → The plugins.' claude-plugins/README.md`
-Proves: the reader ends able to name the plugin that ships a given skill and install only that one, names `manifest-dev-tools` for `/hillclimb`, and names nothing it had to guess that blocks the task.
+Run: `scripts/walk.sh 'Find which plugin ships a skill. End able to name the plugin that ships a given skill, such as /hillclimb or /audit-ux, and say whether that skill needs the other plugin installed too. The sections to rely on: claude-plugins/README.md → The plugins.' claude-plugins/README.md`
+Proves: the reader ends able to name the plugin that ships a given skill and install only that one where independent, names `manifest-dev-tools` for `/hillclimb` and `/audit-ux` and notes that both also need `manifest-dev` installed, and names nothing it had to guess that blocks the task.
 Check: read
 
 ## Gotchas

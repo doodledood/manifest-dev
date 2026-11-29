@@ -42,6 +42,9 @@ USER_INVOCABLE = {
         "ticket-up",
     },
     "manifest-dev-tools": {
+        # An optional UI/UX audit wrapper over figure-out and review-design; core never invokes it.
+        # See docs/adr/20261129-a-tools-wrapper-audits-an-apps-ui-and-ux.md.
+        "audit-ux",
         "babysit-pr",
         "eli5",
         "handoff",

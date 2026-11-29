@@ -48,7 +48,7 @@ Check: read
 
 ### walk-a-pull-request
 Run: `scripts/drive-skill.sh manifest-dev-help verification/prompts/manifest-dev-help-walk-a-pull-request.md`
-Proves: asked for a job only a tools-plugin skill does, with the tools plugin not installed, the answer names `/walk-pr`, says it is in the tools plugin, which installs separately, and names the guide as its source, in short plain sentences. The prompt names no skill; the manifest-dev plugin before the guide covered the tools plugin mentions `walk-pr` nowhere, so the answer comes from the guide.
+Proves: asked for a job only a tools-plugin skill does, with the tools plugin not installed, the answer names `/walk-pr` and says it is in the tools plugin, which installs separately, in short plain sentences. The prompt names no skill; the manifest-dev plugin before the guide covered the tools plugin mentions `walk-pr` nowhere, so the answer comes from the guide.
 Check: read
 
 ### overview

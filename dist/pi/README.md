@@ -2,7 +2,7 @@
 
 Pi distribution of [manifest-dev](https://github.com/doodledood/manifest-dev). These skills keep three things in your project instead of in your head: what it's becoming, what's worth doing next, and what done means here. The agent checks its result against the last of those before reporting completion.
 
-There is no separate skills payload for Pi. The package manifest at the repository root (`package.json`, under `pi.skills`) points Pi at the two source skill directories — `claude-plugins/manifest-dev/skills` and `claude-plugins/manifest-dev-tools/skills` — so Pi reads the same files every other host does. `dist/pi/prompts` holds only the three prompt aliases.
+There is no separate skills payload for Pi. The package manifest at the repository root (`package.json`, under `pi.skills`) points Pi at the two source skill directories — `claude-plugins/manifest-dev/skills` and `claude-plugins/manifest-dev-tools/skills` — so Pi reads the same files every other host does. `dist/pi/prompts` holds only the four prompt aliases.
 
 ## Install
 
@@ -21,7 +21,7 @@ Two source plugins contribute skills:
 | From | Skills |
 |------|--------|
 | `manifest-dev` | `audit-state-machines`, `auto`, `check-pr`, `create-principles-skill`, `define`, `design`, `do`, `done`, `escalate`, `figure-out`, `figure-out-team`, `manifest-dev-help`, `next-ticket`, `orchestrate`, `poll-slack`, `review-code`, `review-design`, `review-writing`, `run-ticket`, `setup-project`, `ticket-up` |
-| `manifest-dev-tools` | `babysit-pr`, `eli5`, `handoff`, `hillclimb`, `prompt-engineering`, `review-pr`, `review-pr-holistic`, `review-pr-judgment`, `review-pr-thread-verify`, `review-prompt`, `teach-me`, `walk-pr`, `write-goal` |
+| `manifest-dev-tools` | `audit-ux`, `babysit-pr`, `eli5`, `handoff`, `hillclimb`, `prompt-engineering`, `review-pr`, `review-pr-holistic`, `review-pr-judgment`, `review-pr-thread-verify`, `review-prompt`, `teach-me`, `walk-pr`, `write-goal` |
 
 Six of these are dependencies other skills invoke rather than entry points: `done` and `escalate` are called by `do`, `poll-slack` by `figure-out-team`, and the three `review-pr-*` skills by `review-pr`. They ship so the calling skill resolves on every host; they are not meant to be invoked by hand.
 
@@ -36,7 +36,7 @@ The workflow is the same; the packaging differs:
 | Skills | All skills, read from the source tree under their original names |
 | Agents | None — manifest-dev ships no agents on any host. Delegated work is a skill activated in an isolated execution context, with an inline fallback where the host has none. |
 | Hooks | Not shipped |
-| Prompt aliases | `/do`, `/auto`, and `/babysit-pr` expand to the matching skill |
+| Prompt aliases | `/do`, `/auto`, `/babysit-pr`, and `/hillclimb` expand to the matching skill |
 
 Unattended runs use your host's goal-setting or continuation capability where it has one; where it doesn't, the workflow still runs turn by turn.
 

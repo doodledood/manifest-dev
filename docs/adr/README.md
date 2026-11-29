@@ -294,3 +294,4 @@
 | 2026-11-20 | [A read and a plan summary show a before-and-after of the proposed change](20261120-a-read-and-a-plan-summary-show-a-before-and-after.md) | Accepted | define / figure-out |
 | 2026-11-22 | [The design starter set asks a surface to say what each thing is through its form before a sentence does, and `review-design` stays as it is](20261122-a-surface-says-what-each-thing-is-through-its-form-before-a-sentence.md) | Accepted | Project context |
 | 2026-11-26 | [Climb proposals target what holds the result back most and switch approach when attempts stall](20261126-climb-proposals-target-highest-value-gap-and-switch-approach-on-stall.md) | Accepted | Task guidance |
+| 2026-11-29 | [A manifest-dev-tools wrapper audits an app's UI and UX through figure-out and review-design](20261129-a-tools-wrapper-audits-an-apps-ui-and-ux.md) | Accepted | figure-out |
