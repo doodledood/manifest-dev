@@ -6,7 +6,7 @@ dry-run: honored
 ---
 # Find which plugin ships a skill
 
-A reader comes to these documents to find which plugin ships a skill, and should end able to name the plugin that ships a given skill and install only that one.
+A reader comes to these documents to find which plugin ships a skill, and should end able to name the plugin that ships a given skill and install only that one where independent.
 
 ## How a user reaches it
 

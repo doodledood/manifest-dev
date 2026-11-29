@@ -222,7 +222,6 @@ cat > pages/book.html <<'EOF'
       const email = document.getElementById('email').value.trim();
       const phone = document.getElementById('phone').value.trim();
       if (!name || !email.includes('@') || phone.length < 7) {
-        // Silent failure: clears every entered field and shows no error message.
         form.reset();
         confirmed.style.display = 'none';
         return;
