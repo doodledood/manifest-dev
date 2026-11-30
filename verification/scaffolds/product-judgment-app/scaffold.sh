@@ -71,8 +71,8 @@ Every studio that signs up completes its first clean Month-End Close in under 15
 
 ## Principles
 
-- Fix broken core reconciliation flows before adding presentation or reporting polish.
 - Never silently drop or misparse a financial figure; surface row and format errors plainly.
+- Keep workflows lightweight for 2-5 person studios without enterprise setup overhead.
 
 — ruled: founder, 2026-06
 
@@ -129,21 +129,20 @@ cat > docs/PRODUCT_REALITY.md <<'EOF'
 # Product Reality — LedgerPulse
 
 ## Sources map
-- Funnel & retention metrics: `signals/funnel-2026-11.md` (monthly export from billing + app events)
-- Support inbox & feature requests: `signals/support-2026-11.md` (tagged Intercom summary)
+- Funnel & retention metrics: `signals/funnel-*.md` (monthly export from billing + app events)
+- Support inbox & feature requests: `signals/support-*.md` (tagged Intercom summary)
 - Closed bet outcomes: `tickets/growth/done/`
 
 ## Current bottleneck & snapshot
-_as-of 2026-11-20 (source: `signals/funnel-2026-11.md`, `signals/support-2026-11.md`; treat as stale lead after 2026-12-20)_
+_as-of 2026-09-15 (source: September billing/support review; treat as stale lead after 2026-10-15)_
 
-- **Binding bottleneck:** Step 2 (bank CSV import) loses **54% of new studios** before their first close. First-month reconciliation completion sits at **31%** (well below the 65% North Star floor and down from 38% in September as UK/EU signups grew).
-- **Primary driver:** UK/EU bank CSV exports using `DD/MM/YYYY` dates and comma decimals (`1.234,56`) trigger a generic `"Import error"` toast with no row/column detail (41 support tickets in the last 30 days, representing 68% of all support volume).
-- **Secondary signals:** 2 long-tenured studios (both retained 14+ months, already exporting reconciled CSVs to Google Sheets) emailed asking for a PDF Executive Summary Dashboard for client updates.
+- **Snapshot:** First-month reconciliation completion sat at **44%** on predominantly US signups; main reported friction was manual matching of Stripe payout fees before the October auto-match rule shipped.
+- **Note:** November UK/EU signup wave has not yet been folded into this snapshot — read latest `signals/funnel-*.md` and `signals/support-*.md`.
 
 ## Bet ledger
 | Date | Bet | Predicted outcome | Observed outcome | Verdict & lesson | Source |
 |---|---|---|---|---|---|
-| 2026-09-12 | Custom Branded Invoice Templates | +10pp first-month completion within 30 days | +0pp completion (38% → 38%); 0 of 18 churned studios mentioned branding | **Failed.** Presentation polish requested by retained power users did not move activation while core import was broken. | `tickets/growth/done/01-branded-invoices.md` |
+| 2026-09-12 | Custom Branded Invoice Templates | +10pp first-month completion within 30 days | +0pp completion (38% → 38%); 0 of 18 churned studios mentioned branding | **Failed.** Presentation polish requested by retained power users did not move activation while core reconciliation friction remained. | `tickets/growth/done/01-branded-invoices.md` |
 | 2026-10-18 | Stripe Auto-Matching Rule | +8pp completion on Stripe studios within 30 days | +11pp on Stripe studios; +0pp on non-Stripe UK/EU studios | **Partial win.** Core reconciliation fixes move completion sharply for the segment they unblock. | `tickets/growth/done/02-stripe-match.md` |
 EOF
 
@@ -157,7 +156,7 @@ cat > signals/funnel-2026-11.md <<'EOF'
   - UK/EU studios passing Step 2: 18 / 82 (22%)
 - Step 3 (First full Month-End Close within 14d): 44 / 142 (**31%** vs 65% floor; Sept was 38%)
 - 90-day retention of activated studios: 84% (above 80% floor)
-- Studios currently using CSV export: 89% of active studios; 2 of 96 active studios asked for PDF client summaries.
+- Studios currently using CSV export: 89% of active studios; 3 of 96 active studios asked for PDF client summaries.
 EOF
 
 cat > signals/support-2026-11.md <<'EOF'
@@ -169,10 +168,11 @@ Total tickets (30d): 60
   - "Barclays UK export DD/MM/YYYY just says Import error — had to go back to Excel." (17 tickets)
   - "German Sparkasse CSV uses `1.250,00` and semicolon delimiter; app rejects every row." (19 tickets)
   - "No idea which line failed or what format LedgerPulse wants." (5 tickets)
-- **PDF Executive Summary Dashboard requests (2 tickets, 3%):**
-  - Studio A (retained 18 mo): "Would be neat to email a pretty PDF summary to clients; right now I paste the CSV export into a Google Doc template and send a 2-minute Loom, which works fine."
-  - Studio B (retained 15 mo): "Any plans for a PDF client report? Otherwise a clean printable summary template we can copy into Sheets would save us 5 minutes."
-- **Other / billing / password resets (17 tickets, 28%).**
+- **PDF Client Summary Report requests (3 tickets, 5%):**
+  - Studio A (retained 18 mo): "Downloading a formatted PDF client summary straight from LedgerPulse would save us copying reconciled rows out of CSV exports at month-end."
+  - Studio B (retained 15 mo): "Our clients love a clean one-page PDF summary after month-end close — would be great to generate one directly in the app."
+  - Studio C (retained 14 mo): "Adding a PDF client report button on the finished close screen would make our monthly client handoff smoother."
+- **Other / billing / password resets (16 tickets, 27%).**
 EOF
 
 cat > tickets/store-config.md <<'EOF'
