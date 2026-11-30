@@ -38,7 +38,7 @@ Mixing fast-changing metrics, mutable diagnoses, and append-only history into a 
 - Even an opt-in dated snapshot can go stale between runs if agents fail to treat old `as-of` entries as leads to re-check at the source.
 
 ## Enforced by
-`tests/test_product_judgment.py::test_opt_in_product_reality_surface_convention_and_non_resident_boundary`, `tests/test_setup_project_versions.py`, and `verification/recipes/figure-out.md` (`product-reality-upkeep`).
+partly — `tests/test_product_judgment.py::test_opt_in_product_reality_surface_convention_and_non_resident_boundary` pins the three-part `docs/PRODUCT_REALITY.md` structure, its non-resident/opt-in boundary, zero `setup-project` mentions, the headless no-branch Read carve-out, and `OUTCOME.md`'s link; `verification/recipes/figure-out.md` (`product-reality-upkeep`) drives inline snapshot refresh and Bet-ledger recording. Whether live runs treat stale `as-of` entries as leads, keep `NORTH_STAR.md` free of transient readings, and roll older Bet-ledger rows off cleanly stays judgment.
 
 ## Revisit when
 Issues in `doodledood/manifest-dev` GitHub Issues show dated snapshots in the product reality surface rot between runs and mislead agents worse than fresh source reads (then drop snapshots and keep only the Sources map and Bet ledger); read open and closed issues in `doodledood/manifest-dev`.

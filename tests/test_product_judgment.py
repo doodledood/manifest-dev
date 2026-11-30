@@ -55,11 +55,15 @@ def test_opt_in_product_reality_surface_convention_and_non_resident_boundary(
     assert "never imported into the resident project context file" in with_docs
     assert "never installed by `setup-project` defaults" in with_docs
     assert "never offered on code-only or projectless work" in with_docs
-    # Headless no-branch carve-out stays blind to caller workflow terms.
+    # Headless no-branch carve-out governs all five docs-mode exceptions and stays blind to caller terms.
     assert (
-        "when the session has no writable branch for project docs (such as a headless "
-        "no-branch run), skip writing repository files and return the exact proposed "
-        "update in the Read instead" in with_docs
+        "Across all five exceptions, when the session has no writable branch for "
+        "project docs (such as a headless no-branch run), skip writing repository "
+        "files and return the exact proposed update in the Read instead" in with_docs
+    )
+    assert (
+        "with no writable branch for project docs, return the proposed status change "
+        "or clash in the Read without editing `NORTH_STAR.md`" in with_docs
     )
     assert "completion record" not in with_docs
     for part in (
@@ -154,10 +158,28 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
     )
     assert "returned by a no-branch Question run" in automation
     assert (
-        "never leave an uncommitted dirty file in the working tree or push directly to "
+        "for each closed Question Ticket in scope that this orchestrator launched or "
+        "accepted (or linked from an active outcome's coordination record), or whose "
+        "close is older than the run timeout with no orchestrator handling it"
+        in orchestrate
+    )
+    assert (
+        "Apply `docs/PRODUCT_REALITY.md` updates only when the project already keeps "
+        "that opt-in file (never create it unattended), idempotently from the file "
+        "currently on disk" in orchestrate
+    )
+    assert (
+        "apply `NORTH_STAR.md` updates strictly under its update asymmetry"
+        in orchestrate
+    )
+    assert (
+        "Never leave an uncommitted dirty file in the working tree or push directly to "
         "a protected base branch" in orchestrate
     )
-    assert "Keep `docs/PRODUCT_REALITY.md` updates idempotent" in orchestrate
+    assert (
+        "file one tracked doc-upkeep Ticket via `ticket-up` linked to the source "
+        "Question Ticket" in orchestrate
+    )
     assert (
         "a post-ship check-back **Question Ticket** may carry both a structural "
         "dependency on its delivery **Ticket** and a post-ship **Signpost**" in context
@@ -213,6 +235,7 @@ def test_orchestrate_commissions_from_reviewed_inquiry_and_keeps_run_ticket_inqu
     )
     assert "and Tickets this orchestrator commissioned" in propose
     assert (
-        "a Ticket it commissioned from a settled product-inquiry Read within explicit "
-        "delegation" in ticket_up
+        "a commissioned inquiry or paired check-back Question Ticket, or a Ticket it "
+        "commissioned from a settled product-inquiry Read within explicit delegation"
+        in ticket_up
     )

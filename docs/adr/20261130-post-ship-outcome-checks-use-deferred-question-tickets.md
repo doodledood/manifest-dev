@@ -33,7 +33,7 @@ Keeping a delivery Ticket open through a multi-week post-ship observation window
 - Each product bet with a post-ship outcome check creates a paired deferred Question Ticket, modestly increasing open-ticket volume while observation windows are pending.
 
 ## Enforced by
-`tests/test_product_judgment.py::test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_delivery_open` and `verification/recipes/ticket-up.md` (`product-bet-check-back`, `ordinary-fix-no-check-back`).
+partly — `tests/test_product_judgment.py::test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_delivery_open` pins `define` (`SKILL.md` + `SCHEMA.md`) non-binding expected-outcome clauses, landing-anchored paired check-back Question Tickets in `ticket-up` and `TICKET_CONVENTION.md`, deferral-behind-dependency handling in `AUTOMATED_EXECUTION.md`/`orchestrate`/`next-ticket`, and the headless no-branch doc-update handoff across `run-ticket` and `orchestrate`; `verification/recipes/define.md` (`product-bet-expected-outcome`, `ordinary-fix-no-expected-outcome`) and `verification/recipes/ticket-up.md` (`product-bet-check-back`, `ordinary-fix-no-check-back`) drive must-catch and must-not-fire behavior in-sample. Whether live projects consistently distinguish product bets from routine work and close the post-ship learning loop stays judgment.
 
 ## Revisit when
 Issues or closed check-back Question Tickets in `doodledood/manifest-dev` GitHub Issues show deferred Question Tickets repeatedly failing to surface or close the post-ship learning loop; read open and closed issues in `doodledood/manifest-dev`.

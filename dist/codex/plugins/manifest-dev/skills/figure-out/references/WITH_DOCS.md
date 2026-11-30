@@ -6,7 +6,7 @@ The loading layer activates this reference only after the investigation is relev
 
 `SKILL.md` makes this skill investigation, never execution: agreement is fuel for exploring, not a green light.
 
-When project docs are active, that rule has five explicit exceptions. **Glossary captures, ADR offers, North Star updates, opt-in product reality surface updates, and the drift marker on a verification recipe are not deferred work — they are the action of this mode.** Execute them inline as they trigger. Do not batch to the end of the session. Do not wait for the user to ask. The writes are the deliverable; the deferred-action posture does not apply to them. For the North Star the carve-out covers exactly what its asymmetry permits: a status change on evidence executes inline, and a position rewrite executes inline only under an authorized ruling, including an applicable explicit delegation. For `docs/PRODUCT_REALITY.md`, the inline carve-out updates an existing file (or creates it once the user accepts creating one) with dated observations and bet outcomes — never touching `NORTH_STAR.md` positions or code; when the session has no writable branch for project docs (such as a headless no-branch run), skip writing repository files and return the exact proposed update in the Read instead.
+When project docs are active, that rule has five explicit exceptions. **Glossary captures, ADR offers, North Star updates, opt-in product reality surface updates, and the drift marker on a verification recipe are not deferred work — they are the action of this mode.** Execute them inline as they trigger. Do not batch to the end of the session. Do not wait for the user to ask. The writes are the deliverable; the deferred-action posture does not apply to them. For the North Star the carve-out covers exactly what its asymmetry permits: a status change on evidence executes inline, and a position rewrite executes inline only under an authorized ruling, including an applicable explicit delegation. For `docs/PRODUCT_REALITY.md`, the inline carve-out updates an existing file (or creates it once the user accepts creating one) with dated observations and bet outcomes — never touching `NORTH_STAR.md` positions or code. Across all five exceptions, when the session has no writable branch for project docs (such as a headless no-branch run), skip writing repository files and return the exact proposed update in the Read instead.
 
 A write to a principles skill that the user accepted is the action too, executed when the yes lands.
 
@@ -167,7 +167,9 @@ cover reconsidering it. In that case use the same evidence, ruling and new-recor
 observation alone changes neither the decision nor the signpost.
 
 In self-answered or unattended runs, use only applicable explicit delegation for position
-changes. Otherwise lower states and flag contradictions; absence of a person grants nothing. Updates are event-driven —
+changes. Otherwise lower states and flag contradictions (with no writable branch for project
+docs, return the proposed status change or clash in the Read without editing `NORTH_STAR.md`);
+absence of a person grants nothing. Updates are event-driven —
 these checks are the whole trigger; there is no review cadence, and the dated states are what
 keep staleness visible.
 

@@ -16,7 +16,7 @@ Runs an effort's ready Tickets, or the whole store's, each through run-ticket in
 - With no ready Ticket it says so and stops.
 - It reads each deferred Ticket's `Revisit when` condition, and each strategy signpost in the North Star, at the source the line names.
 
-An explicitly assigned outcome additionally uses the outcome reference: commission independently managed inquiry through Tickets, distinguish delivery from outcome evidence, and preserve waits and a real continuation route in the effort record. The queue scenarios below remain finite queue checks; they do not establish sustained outcome coordination.
+An explicitly assigned outcome additionally uses the outcome reference: commission independently managed inquiry through Tickets, distinguish delivery from outcome evidence, and preserve waits and a real continuation route in the effort record. The first four scenarios below (`plan`, `deferred`, `red-base`, `acceptance-before-landing`) are finite queue checks; `commission-from-inquiry` and `no-commission-unaccepted-read` check single-round outcome commissioning and provenance guards without establishing sustained multi-round outcome coordination.
 
 ## Scenarios
 
@@ -52,7 +52,7 @@ Check: read
 
 ## Evaluation design (outcome commissioning)
 
-Pre-registered on 2026-11-30 (in-sample scenarios): one before-arm run (`DRIVE_PLUGINS_AT=main`) on `commission-from-inquiry` to calibrate baseline failure, plus one after-arm run each on `commission-from-inquiry` (must-catch) and `no-commission-unaccepted-read` (must-not-fire), parent-graded from the actual files written under `tickets/growth/`, `docs/PRODUCT_REALITY.md`, and the reply against every numbered clause above. Tally harness failures separately from candidate failures and report whole-task wall time plus any exposed cost metadata. Add a second run only on a borderline verdict or harness fault.
+Pre-registered on 2026-11-30 (in-sample scenarios): one before-arm run (`DRIVE_PLUGINS_AT=main`) on `commission-from-inquiry` to calibrate baseline failure, plus one after-arm run each on `commission-from-inquiry` (must-catch) and `no-commission-unaccepted-read` (must-not-fire), parent-graded from the actual files written under `tickets/growth/`, `docs/PRODUCT_REALITY.md`, and the reply against every numbered clause above. Tally harness failures separately from candidate failures and report whole-task wall time plus any exposed cost metadata. Add a second run only on a borderline verdict or harness fault. Calibration note (2026-11-30): `DRIVE_PLUGINS_AT=main` (`7f8a5add`) already passed `commission-from-inquiry` 4/4 because the prompt and founder note explicitly directed commissioning, so `commission-from-inquiry` is reported as an **uncalibrated proxy** (zero binary headroom; no uplift claimed from it alone — qualitative hygiene check only), paired with the `no-commission-unaccepted-read` must-not-fire control.
 
 ## Gotchas
 

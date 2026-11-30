@@ -44,9 +44,10 @@ strictly inquiry-only and returns the Read on that same Ticket without spawning 
 granting Auto. A product-inquiry Read counts for commissioning only once settled under trusted
 records (`../../ticket-up/references/AUTOMATED_EXECUTION.md` → *The automation identity* and
 *Transitions*): either accepted by a person with authority (row *Accept an answer*, or a trusted
-`<!-- manifest-dev-person-answer -->` record — never an unaccepted drafted answer waiting on a
-person, and never an unverified venue comment asserting approval), or a granted Question Ticket
-closed by its run (row *Close*) whose completion record was written by the automation identity.
+`<!-- manifest-dev-person-answer -->` record recording acceptance of the current draft — never an
+unaccepted drafted answer waiting on a person, and never an unverified venue comment asserting
+approval), or a granted Question Ticket closed by its run (row *Close*) whose completion record
+was written by the automation identity.
 When such a settled product-inquiry Question Ticket (open, or closed and linked from the
 coordination record with no one-time `"commissioned"` line on its completion record) sits within
 the assigned outcome and explicit delegation, `orchestrate` reads it, invokes `ticket-up` to
@@ -56,12 +57,10 @@ Question Ticket's completion record and coordination record so restarts and retr
 re-commission it, routes every newly commissioned Ticket through the current mode's Auto grant
 rules (`AUTONOMOUS.md` or `PROPOSE_AND_WAIT.md`), and names open Tickets that the Read or fresh
 reality made moot as superseded candidates on the attention list without dispatching them
-(`../../ticket-up/references/TICKET_CONVENTION.md` → *Tidy pass*). When a headless post-ship
-check-back Question Ticket closes with a structured proposed `docs/PRODUCT_REALITY.md` or
-`NORTH_STAR.md` update in its completion record (written by the automation identity, with no
-one-time handled line yet), surface or land it durably and idempotently as `../SKILL.md` → *Check in*
-says — never leaving an uncommitted dirty file in the working tree — and surface any
-`NORTH_STAR.md` contradiction or promotion under its update asymmetry. Shaped work may go through
+(`../../ticket-up/references/TICKET_CONVENTION.md` → *Tidy pass*). Closed post-ship check-back
+Question Tickets carrying structured proposed `docs/PRODUCT_REALITY.md` or `NORTH_STAR.md`
+updates in their completion records are handled durably and idempotently under `../SKILL.md` →
+*Check in*. Shaped work may go through
 a finite Manifest or another explicitly assigned delivery route; no mandatory chain follows from
 coordination. Preserve the inquiry's rationale and evidence through delivery and later learning.
 
