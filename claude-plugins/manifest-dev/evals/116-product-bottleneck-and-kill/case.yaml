@@ -1,0 +1,5 @@
+# Holds the decision in docs/adr/20261130-product-judgment-widens-figure-out-and-orchestrate-with-drive-gated-review-product.md.
+schema_version: "1.0"
+name: 116-product-bottleneck-and-kill
+context:
+  scaffold_script: scaffold.sh

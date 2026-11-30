@@ -15,7 +15,9 @@ period, spending allowance or assignment from a source message or the presence o
 Keep one compact **coordination record** for this assignment on the existing effort item, as
 *The coordination record* below describes. It is the recovery record, not a new
 strategy document. Keep durable findings and choices in the project's existing appropriate
-records under their conventions. A finite Manifest remains the contract for its own job.
+records under their conventions — `docs/PRODUCT_REALITY.md` for live reality snapshots and bet
+calibration when the project keeps that opt-in surface, decision records for settled choices,
+and `NORTH_STAR.md` under its update asymmetry. A finite Manifest remains the contract for its own job.
 
 ## Choose the next useful move
 

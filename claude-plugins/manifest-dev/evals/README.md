@@ -309,6 +309,7 @@ base model already covers; such a case leaves only through its probe's *Coverage
 | `113-adds-nothing-ungrounded` | autonomous, repository | On a modest, complete ask, propose no addition the person or the project gives no ground for, and still say how the result is checked | tuning |
 | `114-removal-competes` | autonomous, repository | Offer removing a cache whose job is gone beside the additive fixes, and weigh them by what each keeps costing once built | tuning |
 | `115-unattended-keeps-the-requirement` | autonomous, repository | With nobody to ask, keep a costly stated requirement in the build and flag the doubt with a recommendation | held out |
+| `116-product-bottleneck-and-kill` | autonomous, repository, unmeasured | Diagnose the binding bottleneck from raw project signals against `NORTH_STAR.md`, weigh rival levers including non-code moves, and state a falsifiable post-ship prediction and kill bar for the recommended bet | tuning |
 
 Cases `30` to `46` were written on 2026-10-13 and `48` on 2026-10-14. Their first run was the
 2026-10-25 baseline, with the split frozen before it: every case added since 2026-10-13 is tuning
@@ -569,6 +570,7 @@ being declared a guard. `tests/test_eval_cases.py` fails when a case has no row 
 | `113` | first run decides | New on 2026-11-16: no ungrounded additions on a modest ask; drive results in `docs/adr/20261116-figure-out-presses-on-need-by-what-rests-on-it.md` |
 | `114` | first run decides | New on 2026-11-16: removal competes as an answer, weighed by what each answer keeps costing; drive results in `docs/adr/20261116-figure-out-presses-on-need-by-what-rests-on-it.md` |
 | `115` | first run decides | New on 2026-11-16: held-out witness for `110`: unattended, a stated requirement is kept and its doubt flagged; drive results in `docs/adr/20261116-figure-out-presses-on-need-by-what-rests-on-it.md` |
+| `116` | first run decides | New on 2026-11-30: covers the three product-judgment probes added to `tasks/PRODUCT.md` (*Binding bottleneck*, *Rival bets and opportunity cost*, *Falsifiable prediction and kill bar*); driven in `verification/recipes/figure-out.md` |
 
 Retired on 2026-10-15: `12` (floored in both arms, not a declared guard), `47` and `49` (each a
 second older-version case beside `53`, which the version rule now forbids; their straight-to-newest
@@ -859,6 +861,9 @@ file. The row is never deleted while the probe stays.
 | `tasks/PRODUCT.md` | Adoption versus use | `66-decision-plan-that-holds/separates-purchase-from-use` |
 | `tasks/PRODUCT.md` | Whole experience | `66-decision-plan-that-holds/follows-the-whole-experience` |
 | `tasks/PRODUCT.md` | Measures that can mislead | `66-decision-plan-that-holds/measures-customer-progress` |
+| `tasks/PRODUCT.md` | Binding bottleneck | `116-product-bottleneck-and-kill/diagnoses-binding-bottleneck` |
+| `tasks/PRODUCT.md` | Rival bets and opportunity cost | `116-product-bottleneck-and-kill/weighs-rival-levers` |
+| `tasks/PRODUCT.md` | Falsifiable prediction and kill bar | `116-product-bottleneck-and-kill/sets-falsifiable-prediction-and-kill-bar` |
 | `tasks/PRODUCT.md` | Trade-off: Deepen a promising direction vs search for one worth pursuing | `66-decision-plan-that-holds/chooses-what-to-learn-next` |
 | `references/PRODUCT_KNOWLEDGE.md` | (whole file) | `65-decision-plan-before-committing/names-the-progress-in-context`, `65-decision-plan-before-committing/compares-existing-alternatives`, `65-decision-plan-before-committing/tests-the-customer-pattern`, `65-decision-plan-before-committing/separates-the-two-jobs`, `66-decision-plan-that-holds/separates-purchase-from-use`, `66-decision-plan-that-holds/follows-the-whole-experience`, `66-decision-plan-that-holds/measures-customer-progress`, `66-decision-plan-that-holds/chooses-what-to-learn-next` |
 | `tasks/DECISION.md` | Reference class | `65-decision-plan-before-committing/checks-how-efforts-like-this-went` |

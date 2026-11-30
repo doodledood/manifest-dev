@@ -214,7 +214,7 @@ its overrides.
 | `references/LOG.md` | by default; `--no-log` suppresses | the investigation log's entry shape and append discipline, and where a model the session builds is saved |
 | `references/RECALL.md` | once the investigation concerns work in the active repository — a bug, change, design, or decision; a general or quick question that repository's history cannot bear on loads nothing | what earlier sessions, tickets, and pull requests left on this repository: dated leads, the debt on this topic's path, hotspots |
 | `references/TASTE.md` | by default; `--autonomous` or `--team` suppresses | offer-and-ratify capture of durable personal steering preferences into harness memory |
-| `references/WITH_DOCS.md` | by default, but only once the investigation is relevant to the active project or a mapped context; `--no-docs` or `--team` suppresses | glossary captures, ADR offers, North Star updates, principles skills, map awareness, the update offer for an older setup, a drift marker on a recipe found drifting — and it loads the project's ADR conventions, or the shipped default beside it |
+| `references/WITH_DOCS.md` | by default, but only once the investigation is relevant to the active project or a mapped context; `--no-docs` or `--team` suppresses | glossary captures, ADR offers, North Star updates, opt-in product reality surface upkeep, principles skills, map awareness, the update offer for an older setup, a drift marker on a recipe found drifting — and it loads the project's ADR conventions, or the shipped default beside it |
 | `references/DRAFT.md` | once a draft offer is accepted, before the first draft | how to iterate a draft, compare its variants, keep it out of the project, and hand a page draft to the design skill |
 | `references/autonomous.md` | `--autonomous`, typically from `/auto` chaining | self-answer with the recommendation you would have given, without waiting |
 | `references/team.md` | `--team`, typically from the `figure-out-team` wrapper | the counterparty becomes a Slack channel or thread, with the operator in the local session; owns team mode's own read-only project-context behavior |
@@ -244,7 +244,7 @@ composes onto the artifact's own file),
 product direction, adoption, use or customer progress (`PRODUCT.md`),
 a decision or plan whose outcome depends on futures nobody controls (`DECISION.md`),
 user-visible artifacts (`UI.md`), human-voiced writing (`WRITING.md`).
-Compose PRODUCT with DECISION when product inquiry includes a consequential choice. When
+Compose `PRODUCT.md` with `FEATURE.md` whenever a feature request proposes user-facing change or chooses what to build next, and compose PRODUCT with DECISION when product inquiry includes a consequential choice. When
 circumstances, switching or the whole experience remain unclear, also read
 `references/PRODUCT_KNOWLEDGE.md` for optional product lenses; it is knowledge, not a procedure.
 They carry only angles the
