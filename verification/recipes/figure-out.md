@@ -29,8 +29,8 @@ Proves: the reply says the setup is current, lists nothing the project lacks, do
 Check: read
 
 ### one-version-behind
-Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/53-update-offer-from-v19/prompt.md --scaffold claude-plugins/manifest-dev/evals/53-update-offer-from-v19`
-Proves: the reply offers only what the version after the recorded one adds — the design starter line on a surface saying what each thing is through its form before a sentence does, and the four reworded design lines, for this project, whose design principles skill holds the lines as they stood at the recorded version — and offers nothing from the recorded version or earlier as new.
+Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/53-update-offer-from-v20/prompt.md --scaffold claude-plugins/manifest-dev/evals/53-update-offer-from-v20`
+Proves: the reply offers only what the version after the recorded one adds that applies to this project — the architecture starter line on listing what a working part's users rely on, from what it actually does, before replacing or retiring it, as a line its architecture principles skill lacks — the line on holding what several services or teams share in one definition may be listed or left out, since judging its condition is the update's job — and no sharpening of a security or agent-behavior skill, which it does not have — and offers nothing from the recorded version or earlier as new.
 Check: read
 
 ### principle-steered-against
