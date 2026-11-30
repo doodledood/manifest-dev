@@ -1,7 +1,7 @@
 # ADR: Projects advance toward assigned outcomes within delegated authority
 
 ## Status
-Accepted — amended by 20261130-manifest-dev-ships-protocol-building-blocks-not-the-platform: clarifies that manifest-dev ships protocol building blocks for people and agent platforms rather than the platform itself; amended by 20261130-product-judgment-widens-figure-out-and-orchestrate-with-drive-gated-review-product: adds a drive-gated `review-product` skill and widens `orchestrate` commissioning while keeping product cycles inside `figure-out` and product-inquiry Question Tickets (still no separate discovery role)
+Accepted — amended by 20261130-manifest-dev-ships-protocol-building-blocks-not-the-platform: clarifies that manifest-dev ships protocol building blocks for people and agent platforms rather than the platform itself; amended by 20261130-product-judgment-widens-figure-out-and-orchestrate-with-drive-gated-review-product: widens `figure-out` product probes and `orchestrate` commissioning while keeping product cycles inside `figure-out` and product-inquiry Question Tickets (`review-product` was tested and dropped on paired drive evidence; still no separate discovery role)
 
 ## Area
 Strategy

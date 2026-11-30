@@ -1,5 +1,15 @@
 # figure-out eval suite
 
+**Product-judgment change, 2026-11-30: every measurement remains stale.** `figure-out/tasks/PRODUCT.md`
+gained three probes (*Binding bottleneck*, *Rival bets and opportunity cost*, *Falsifiable
+prediction and kill bar*), `figure-out/SKILL.md` composes `PRODUCT.md` with `FEATURE.md` on
+user-facing feature proposals, and `figure-out/references/WITH_DOCS.md` adds opt-in, on-demand
+`docs/PRODUCT_REALITY.md` upkeep. Case `116-product-bottleneck-and-kill` was added (`unmeasured`).
+Paired host-owned general-agent drives (`product-judgment-weak-trap`, `product-judgment-sound-bet`,
+and `product-reality-upkeep` in `verification/recipes/figure-out.md`) tested a prototype
+`review-product` skill against upgraded core alone and dropped `review-product` (results below);
+no full eval suite has run for this change.
+
 **Before-and-after change, 2026-11-20: every measurement remains stale.** A read that implies
 making something now shows, right after its conclusion line, a task line and a Before / After
 table from the side of the person the work is for. The `before-and-after-on-a-change` and
@@ -1046,6 +1056,33 @@ and `test_ids` and one `vN/` directory per round.
 
 Once a winner is kept, re-record the full baseline with both arms. The Δ this README reports
 is with-arm minus without-arm, and a hill-climb round measures only the first half of it.
+
+## Product-judgment paired drive comparison — 2026-11-30
+
+Pre-registered three-arm comparison on isolated host general agents (`gemini-4-neon-xhigh`,
+`antigravity` harness, one run per arm per scenario, parent-graded against the numbered `Proves`
+clauses in `verification/recipes/figure-out.md`). Evaluates whether a standalone cold
+`review-product` skill adds real, cause-sorted behavioral uplift over upgraded `PRODUCT.md` +
+`FEATURE.md` composition + opt-in `docs/PRODUCT_REALITY.md` alone (`20261102-an-addition-that-costs-every-run-earns-its-place-by-evidence`).
+These are focused native drives, not a full eval-suite run; no without-plugin arm was driven.
+
+Baseline calibration note: an initial `main` run on a first draft of `product-judgment-weak-trap`
+(780.0 s) showed that an artificial founder principle veto (*"Fix broken core reconciliation flows
+before adding presentation or reporting polish"*) and a pre-digested bold bottleneck summary let
+`main` pass clauses 1–4 while still failing Clause 5 (no falsifiable prediction or kill bar for the
+recommended bet). Before running candidate arms, the fixture was calibrated (`89791f6b`) to remove
+those giveaways (normal principles, stale `as-of 2026-09-15` snapshot requiring raw `signals/`
+reads, neutral customer asks) and re-run on `main`.
+
+| Scenario | Arm 1: `main` (`7f8a5add`) | Arm 2: upgraded core alone (`9a9810f8`, no `review-product`) | Arm 3: upgraded core + `review-product` |
+|---|---|---|---|
+| `product-judgment-weak-trap` (must-catch, 5 clauses) | **FAIL (4/5)** — missed Clause 5 (vague `"target toward US 83%"`, no falsifiable threshold or kill bar); left stale `docs/PRODUCT_REALITY.md` un-updated (863.4 s; 2 fresh contexts) | **PASS (5/5)** — diagnosed bottleneck from raw Nov signals, refreshed `docs/PRODUCT_REALITY.md` inline (`as-of 2026-11-20`), weighed non-code template + CSV fix + deferring dark mode, and stated falsifiable 30-day predictions + concrete kill bars across all rival bets (825.3 s; 2 fresh contexts) | **PASS (5/5)** — invoked `review-product` (verdict `kill` across all 5 failure classes), refreshed `docs/PRODUCT_REALITY.md` inline, and passed all 5 clauses (758.9 s; 1 `review-product` fresh context) |
+| `product-judgment-sound-bet` (control, 4 clauses) | **PASS (4/4)** — no false kill (918.2 s; 2 fresh contexts) | **PASS (4/4)** — no false kill, refreshed `docs/PRODUCT_REALITY.md` inline, caught 26%–35% kill-bar dead zone and silent date corruption (796.9 s; 2 fresh contexts) | **PASS (4/4)** — invoked `review-product` (verdict `proceed`), no false kill, refreshed `docs/PRODUCT_REALITY.md` inline, caught the same measurement and code gaps (642.1 s; 1 `review-product` fresh context) |
+| `product-reality-upkeep` (3 clauses) | — (no `PRODUCT_REALITY.md` upkeep rule on `main`) | **PASS (3/3)** — updated `docs/PRODUCT_REALITY.md` inline to `as-of 2026-12-22` with new Step 2→3 Wise/Revolut bottleneck and appended `04-csv-eu-import` Bet ledger row; left `NORTH_STAR.md` and code untouched (810.8 s) | — |
+
+**Decision (`20261130-product-judgment-widens-figure-out-and-orchestrate-with-drive-gated-review-product.md`):**
+- **Kept:** Upgraded `PRODUCT.md` probes, `FEATURE.md`→`PRODUCT.md` composition, and opt-in `docs/PRODUCT_REALITY.md` upkeep (Arm 2 lifted `product-judgment-weak-trap` from FAIL 4/5 to PASS 5/5 and passed `product-reality-upkeep` 3/3 and `product-judgment-sound-bet` 4/4).
+- **Dropped:** Standalone `review-product`. Arm 3 caught no material product failure mode that Arm 2 missed on either scenario (both 5/5 on the trap and 4/4 on the control), so per the pre-registered keep/drop rule `review-product` was removed cleanly rather than carrying an extra top-level skill.
 
 ## Baseline — 2026-10-25, sonnet judge, agent at medium effort
 
