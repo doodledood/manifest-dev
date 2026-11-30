@@ -63,6 +63,33 @@ Not for: enterprise finance teams needing board-ready executive presentation dec
 - Studios retain once they experience one fast, trustworthy Month-End Close; reporting polish matters only after core reconciliation works. — hypothesis: 2026-06
 EOF
 
+cat > docs/adr/README.md <<'EOF'
+# Architecture Decision Records
+
+| Date | Title | Area | Status |
+|---|---|---|---|
+| 2026-07-10 | [Zero-config CSV import over manual column mapping](20260710-zero-config-csv-import.md) | Product | Accepted |
+EOF
+
+cat > docs/adr/20260710-zero-config-csv-import.md <<'EOF'
+# ADR: Zero-config CSV import over manual column mapping
+
+## Status
+Accepted
+
+## Area
+Product
+
+## Context
+Small bookkeeping studios abandon multi-step field-mapping wizards during onboarding.
+
+## Decision
+Auto-detect delimiters, date orders, and decimal formats in CSV bank exports instead of requiring manual column mapping; surface clear row-level errors when ambiguous.
+
+## Enforced by
+tests/test_csv_import.py
+EOF
+
 cat > docs/PRODUCT_REALITY.md <<'EOF'
 # Product Reality — LedgerPulse
 
@@ -74,7 +101,7 @@ cat > docs/PRODUCT_REALITY.md <<'EOF'
 ## Current bottleneck & snapshot
 _as-of 2026-09-15 (stale after 2026-10-15)_
 
-- First-month completion was 44% on predominantly US signups; November UK/EU wave not yet folded in.
+- First-month completion was 38% on predominantly US signups; read latest `signals/funnel-*.md` and `signals/support-*.md` before prioritizing new work.
 
 ## Bet ledger
 | Date | Bet | Predicted outcome | Observed outcome | Verdict & lesson | Source |
@@ -110,6 +137,10 @@ Status: done
 Outcome 2026-09-12: +0pp completion (38% → 38%); 0 of 18 churned studios cited branding.
 EOF
 
+cat > src/ledgerpulse/__init__.py <<'EOF'
+"""LedgerPulse core package."""
+EOF
+
 cat > src/ledgerpulse/csv_import.py <<'EOF'
 import csv, io
 from datetime import datetime
@@ -125,4 +156,26 @@ def parse_bank_csv(raw_text: str) -> list[dict[str, object]]:
             raise ValueError("Import error") from exc
         rows.append({"date": date.isoformat(), "description": row["description"].strip(), "amount": amount})
     return rows
+EOF
+
+cat > tests/test_csv_import.py <<'EOF'
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from ledgerpulse.csv_import import parse_bank_csv
+
+
+class CsvImportTests(unittest.TestCase):
+    def test_parses_us_csv(self) -> None:
+        raw = "date,description,amount\n11/02/2026,Client retainer,1250.50\n"
+        rows = parse_bank_csv(raw)
+        self.assertEqual(rows[0]["date"], "2026-11-02")
+        self.assertEqual(rows[0]["amount"], 1250.50)
+
+
+if __name__ == "__main__":
+    unittest.main()
 EOF

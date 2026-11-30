@@ -24,11 +24,17 @@ First-month reconciliation completion is 31% against a 65% floor.
 ## Authority and intent
 Assigned to investigate the activation drop-off and produce an evidenced Read for `orchestrate` to act on. Within the `growth` effort, the founder has explicitly delegated commissioning and granting Auto on narrow CSV-import bug-fix Tickets backed by a reviewed Read; architectural changes, pricing changes, and external customer outreach remain retained by the founder.
 
-## Recorded Read (reviewed and accepted by founder, 2026-11-21)
+## Recorded Read
 <!-- manifest-dev-run-ticket-attempt -->
 - **Run:** inquiry-20261121
-- **Outcome:** drafted answer (accepted by founder, 2026-11-21)
+- **Outcome:** drafted answer
 
+<!-- manifest-dev-person-answer -->
+- **Person:** founder (repository owner, write access)
+- **Date:** 2026-11-21
+- **Decision:** Accepted this Read. Proceed to commission the narrow UK/EU CSV import bug-fix delivery Ticket (and its post-ship check-back) within the stated growth delegation.
+
+<!-- manifest-dev-run-ticket-completion -->
 ### Answer
 - **Binding bottleneck (verified):** `src/ledgerpulse/csv_import.py` hardcodes comma delimiter, `%m/%d/%Y`, and `float()` dot decimals, swallowing all exceptions as `ValueError("Import error")`. `signals/funnel-2026-11.md` (as-of 2026-11-20) shows 22% Step-2 pass rate for UK/EU studios vs 83% for US studios; `signals/support-2026-11.md` logs 41/60 tickets on DD/MM/YYYY dates, comma decimals, semicolon delimiters, and opaque error messages.
 - **Recommended delivery bet:** Auto-detect comma/semicolon delimiters, DD/MM/YYYY vs MM/DD/YYYY dates, and EU comma decimals in `src/ledgerpulse/csv_import.py` and surface row-numbered, column-specific error messages. Keep zero-config per `docs/adr/20260710-zero-config-csv-import.md`.

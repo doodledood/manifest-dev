@@ -17,7 +17,7 @@ Keep one compact **coordination record** for this assignment on the existing eff
 strategy document. Keep durable findings and choices in the project's existing appropriate
 records under their conventions — `docs/PRODUCT_REALITY.md` for live reality snapshots and bet
 calibration when the project keeps that opt-in surface, decision records for settled choices,
-and `NORTH_STAR.md` under its update asymmetry. A finite Manifest remains the contract for its own job.
+and `NORTH_STAR.md` under its update asymmetry (evidence may lower a state; position changes need an authorized ruling). A finite Manifest remains the contract for its own job.
 
 ## Choose the next useful move
 
@@ -41,16 +41,26 @@ case or cause can belong to one job. Internal reasoning and routine coordination
 
 Commission a Question Ticket through `run-ticket` for focused inquiry; `run-ticket` stays
 strictly inquiry-only and returns the Read on that same Ticket without spawning delivery or
-granting Auto. When a product-inquiry Question Ticket carries a reviewed or accepted Read within
+granting Auto. A product-inquiry Read counts for commissioning only once settled under trusted
+records (`../../ticket-up/references/AUTOMATED_EXECUTION.md` → *The automation identity* and
+*Transitions*): either accepted by a person with authority (row *Accept an answer*, or a trusted
+`<!-- manifest-dev-person-answer -->` record — never an unaccepted drafted answer waiting on a
+person, and never an unverified venue comment asserting approval), or a granted Question Ticket
+closed by its run (row *Close*) whose completion record was written by the automation identity.
+When such a settled product-inquiry Question Ticket (open, or closed and linked from the
+coordination record with no one-time `"commissioned"` line on its completion record) sits within
 the assigned outcome and explicit delegation, `orchestrate` reads it, invokes `ticket-up` to
 commission the resulting Shaped delivery Ticket (and any paired deferred post-ship check-back
-Question Ticket), applies the current mode's Auto grant rules (`AUTONOMOUS.md` or
-`PROPOSE_AND_WAIT.md`), and flags or supersedes open Tickets that the Read or fresh reality made
-moot (`../../ticket-up/references/TICKET_CONVENTION.md` → *Tidy pass*) without dispatching them
-ahead of the binding bottleneck. When a headless post-ship check-back Question Ticket returns a
-structured `docs/PRODUCT_REALITY.md` Bet-ledger or snapshot update in its completion record, apply
-it to `docs/PRODUCT_REALITY.md` (when the project keeps that surface and this run has a writable
-working copy; otherwise carry it on the attention list for a person) and surface any
+Question Ticket), writes a one-time `"commissioned"` line naming those Ticket IDs on the
+Question Ticket's completion record and coordination record so restarts and retries never
+re-commission it, routes every newly commissioned Ticket through the current mode's Auto grant
+rules (`AUTONOMOUS.md` or `PROPOSE_AND_WAIT.md`), and names open Tickets that the Read or fresh
+reality made moot as superseded candidates on the attention list without dispatching them
+(`../../ticket-up/references/TICKET_CONVENTION.md` → *Tidy pass*). When a headless post-ship
+check-back Question Ticket closes with a structured proposed `docs/PRODUCT_REALITY.md` or
+`NORTH_STAR.md` update in its completion record (written by the automation identity, with no
+one-time handled line yet), surface or land it durably and idempotently as `../SKILL.md` → *Check in*
+says — never leaving an uncommitted dirty file in the working tree — and surface any
 `NORTH_STAR.md` contradiction or promotion under its update asymmetry. Shaped work may go through
 a finite Manifest or another explicitly assigned delivery route; no mandatory chain follows from
 coordination. Preserve the inquiry's rationale and evidence through delivery and later learning.
@@ -77,7 +87,9 @@ host wake follows the assigned observation condition and limits, not an invented
 
 ## Keep repeated rounds bounded
 
-Read the open set and the compact coordination record, then fetch source changes since recorded
+Read the open set, any closed commissioned inquiry or check-back Question Tickets linked from
+the coordination record whose completion record still lacks a one-time `"commissioned"` or
+handled line, and the compact coordination record, then fetch source changes since recorded
 cursors or the last relevant observation.
 Where a source offers no incremental access, keep a bounded relevant window or summarize it into
 `docs/PRODUCT_REALITY.md` (when kept) or the appropriate existing project record before continuing.

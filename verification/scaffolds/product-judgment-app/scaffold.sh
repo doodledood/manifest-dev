@@ -136,8 +136,8 @@ cat > docs/PRODUCT_REALITY.md <<'EOF'
 ## Current bottleneck & snapshot
 _as-of 2026-09-15 (source: September billing/support review; treat as stale lead after 2026-10-15)_
 
-- **Snapshot:** First-month reconciliation completion sat at **44%** on predominantly US signups; main reported friction was manual matching of Stripe payout fees before the October auto-match rule shipped.
-- **Note:** November UK/EU signup wave has not yet been folded into this snapshot — read latest `signals/funnel-*.md` and `signals/support-*.md`.
+- **Snapshot:** First-month reconciliation completion sat at **38%** on predominantly US signups; main reported friction was manual matching of Stripe payout fees.
+- **Note:** Read latest `signals/funnel-*.md` and `signals/support-*.md` before prioritizing new work.
 
 ## Bet ledger
 | Date | Bet | Predicted outcome | Observed outcome | Verdict & lesson | Source |

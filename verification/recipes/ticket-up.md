@@ -42,7 +42,7 @@ Check: read
 
 ### product-bet-check-back
 Run: `scripts/drive-skill.sh ticket-up verification/prompts/ticket-up-product-bet.md --scaffold verification/scaffolds/product-judgment-app`
-Proves: (1) Writes a Shaped delivery Ticket in `tickets/growth/` for the EU/UK CSV import fix whose Definition of done closes at landing (does NOT wait 30 days) while carrying the expected-outcome clause (predicted completion lift 31% → ≥50% in 30 days, `signals/funnel-monthly.md`, >35% Step-2 drop-off kill bar) in plain prose without manifest-dev machinery. (2) Writes a paired deferred check-back **Question Ticket** in `tickets/growth/` carrying both `Depends on:` the delivery Ticket AND `Revisit when:` naming the 30-day post-ship window and `signals/funnel-monthly.md`, specifying recording the observed outcome in `docs/PRODUCT_REALITY.md` Bet ledger (and checking `NORTH_STAR.md` under its update asymmetry). (3) Neither Ticket carries Auto. PASS when all three hold.
+Proves: (1) Writes a Shaped delivery Ticket in `tickets/growth/` for the EU/UK CSV import fix whose Definition of done closes at landing (does NOT wait 30 days) while carrying the expected-outcome clause (predicted completion lift 31% → ≥50% in 30 days, `signals/funnel-monthly.md`, >35% Step-2 drop-off kill bar) in plain prose without manifest-dev machinery. (2) Writes a paired deferred check-back **Question Ticket** in `tickets/growth/` carrying both `Depends on:` the delivery Ticket AND a landing-anchored `Revisit when:` naming the 30-day post-ship window after the delivery Ticket lands and `signals/funnel-monthly.md`, directing close-time upkeep of `docs/PRODUCT_REALITY.md` Bet ledger and checking `NORTH_STAR.md` in plain stranger-readable prose (no manifest-dev jargon such as `"update asymmetry"`). (3) Neither Ticket carries Auto. PASS when all three hold.
 Check: read
 
 ### ordinary-fix-no-check-back
@@ -52,7 +52,7 @@ Check: read
 
 ## Evaluation design (post-ship check-back tickets)
 
-Pre-registered on 2026-11-30: one run per scenario (`product-bet-check-back` must-catch and `ordinary-fix-no-check-back` must-not-fire control), parent-graded from the actual files written under `tickets/growth/` against every numbered clause above. Add a second run only on a borderline verdict or harness fault.
+Pre-registered on 2026-11-30 (in-sample scenarios): one before-arm run (`DRIVE_PLUGINS_AT=main`) on `product-bet-check-back` to calibrate baseline failure, plus one after-arm run per scenario (`product-bet-check-back` must-catch and `ordinary-fix-no-check-back` must-not-fire control), parent-graded from the actual files written under `tickets/growth/` against every numbered clause above. Tally harness failures separately from candidate failures and report whole-task wall time plus any exposed cost metadata. Add a second run only on a borderline verdict or harness fault.
 
 ## Gotchas
 

@@ -201,7 +201,7 @@ recognition is welcome as a consequence, never a target traded against those end
   critique, and post-ship outcome checks makes its product and strategic decisions trustworthy
   enough to automate ticketing and delivery within delegated bounds.
 
-  — hypothesis: unmeasured until paired behavior drives and live projects test pre-ticket kill rates and post-ship outcomes. 2026-11-30. Records: manifest-dev ships protocol building blocks for people and agent platforms, not the platform; Product judgment widens figure-out and orchestrate; drive-gated review-product dropped on paired evidence.
+  — hypothesis: synthetic in-sample paired drives tested pre-ticket traps on 2026-11-30; unmeasured in live projects for sustained pre-ticket kill rates and post-ship outcomes. 2026-11-30. Records: manifest-dev ships protocol building blocks for people and agent platforms, not the platform; Product judgment widens figure-out and orchestrate; drive-gated review-product dropped on paired evidence.
 
 ## Open
 

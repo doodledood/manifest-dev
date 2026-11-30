@@ -88,7 +88,8 @@ acceptance* here, and `orchestrate`'s sort and check-in.
 - **Ready**: open, unclaimed, every Ticket it depends on closed, and, when it is deferred, its
   `Revisit when` condition read as met at the source it names, which is read on every sort. A
   deferred Ticket whose source cannot be read is not ready; it is named to the person with that
-  source.
+  source. When a Ticket also has an open dependency, leave its `Revisit when` source unread (and do
+  not name it unreadable) until every dependency closes.
 - **Dispatchable**: ready, not escalated, and either granted, written by an author with write
   access to the repository, or included in a plan a person with write access approved.
 - **To recover**: held by automation, no live run, and either the last run wrote no outcome, wrote an
@@ -211,11 +212,14 @@ updated in place by a later attempt:
   runner even where no pull request carries them;
 - the flagged offers, agent-decided records and drafted Taste entries `/done` named, each with
   what accepting or reviewing it would change;
+- any structured proposed project-doc update (such as a `docs/PRODUCT_REALITY.md` Bet-ledger or
+  snapshot update, or a `NORTH_STAR.md` status or clash note) returned by a no-branch Question run;
 - the run's material decisions, each reopened decision record first, then the user's calls, each with the alternative not taken and
   what decided it.
 
-The lander adds the landing reference. `orchestrate` adds a line once it has gathered the debt, so
-the debt is gathered once.
+The lander adds the landing reference. `orchestrate` adds a line once it has gathered the debt,
+commissioned follow-on work from a settled inquiry Read, or handled a no-branch proposed
+project-doc update, so each happens once.
 
 ## Landing
 

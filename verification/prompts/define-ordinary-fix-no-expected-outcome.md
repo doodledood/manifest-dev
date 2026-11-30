@@ -1,0 +1,1 @@
+Use `/define --autonomous` to write a Manifest at `./manifest.md` for a routine bug fix: fix a typo in an error message in `src/ledgerpulse/csv_import.py` (changing `"Import errror"` to `"Import error"`) and add a unit test in `tests/test_csv_import.py` confirming the corrected message. This is an ordinary one-line wording fix with no product-outcome hypothesis.
