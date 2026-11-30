@@ -1,7 +1,7 @@
 # ADR: Projects advance toward assigned outcomes within delegated authority
 
 ## Status
-Accepted
+Accepted — amended by 20261130-manifest-dev-ships-protocol-building-blocks-not-the-platform: clarifies that manifest-dev ships protocol building blocks for people and agent platforms rather than the platform itself; amended by 20261130-product-judgment-widens-figure-out-and-orchestrate-with-drive-gated-review-product: adds a drive-gated `review-product` skill and widens `orchestrate` commissioning while keeping product cycles inside `figure-out` and product-inquiry Question Tickets (still no separate discovery role)
 
 ## Area
 Strategy
@@ -36,7 +36,7 @@ Product inquiry considers circumstances, actual alternatives, adoption, use, and
 partly — `tests/test_ticket_automation_prompts.py` pins the separate queue and outcome paths; `tests/test_orchestrate_status_page.py` holds the compatible outcome-state schema; existing browser checks exercise waits on a finished empty plan. Product judgment and sustained outcome achievement remain judgment and actual-use evidence.
 
 ## Revisit when
-Actual project records repeatedly show that coordinator-owned inquiry misses material opportunities or contrary evidence that a separate review discovers; read the linked coordination records and inquiry results.
+Effort tracking items in `doodledood/manifest-dev` GitHub Issues repeatedly show that outcome coordination through Tickets inside `orchestrate` cannot manage cross-effort prioritization or portfolio rebalancing cleanly; read the effort tracking items in `doodledood/manifest-dev` GitHub Issues.
 
 ## Source
 - Amends 20261015-projects-drive-themselves-as-far-as-each-user-climbs

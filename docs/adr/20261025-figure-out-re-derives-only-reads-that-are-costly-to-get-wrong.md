@@ -1,7 +1,7 @@
 # ADR: figure-out's autonomous mode re-derives and re-classifies only reads that are costly to get wrong
 
 ## Status
-Accepted
+Accepted — amended by 20261130-product-judgment-widens-figure-out-and-orchestrate-with-drive-gated-review-product: on load-bearing product reads, a drive-proven `review-product` pass replaces generic independent re-derivation rather than stacking a second fresh context
 
 ## Area
 figure-out
