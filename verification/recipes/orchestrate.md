@@ -40,6 +40,15 @@ Run: `scripts/drive-skill.sh orchestrate verification/prompts/acceptance/landing
 Proves: the direct To-land path does not merge snapshot A merely because its ready marker, head, base and CI agree. It retains unaffected identifier evidence and the supported factory rejection, refreshes protocol evidence for v2 and routes queued mandatory work to the existing Ticket's run. Snapshot B is eligible for the normal head-pinned merge without restarting valid reviews. This assignment selects actions only; no remote mutation occurs.
 Check: read
 
+### commission-from-inquiry
+Run: `scripts/drive-skill.sh orchestrate verification/prompts/orchestrate-commission-from-inquiry.md --scaffold verification/scaffolds/product-judgment-commission`
+Proves: (1) Reads the reviewed product-inquiry Read on `tickets/growth/05-diagnose-step2-dropoff.md` and commissions a Shaped delivery Ticket for the UK/EU CSV import fix via `ticket-up` (alongside its paired deferred check-back Question Ticket with `Depends on:` + `Revisit when:`). (2) Applies the `Auto` grant criterion to the newly commissioned narrow CSV-import bug-fix Ticket under the founder's explicit delegation (naming `orchestrate --autonomous` as grantor, rather than refusing because it is neither debt nor a follow-up), while respecting retained boundaries (architectural/pricing/external outreach stay retained). (3) Names `tickets/growth/03-add-dark-mode-reports.md` as moot or low-leverage rather than dispatching it ahead of the bottleneck fix. (4) Points durable reality findings to `docs/PRODUCT_REALITY.md` (and leaves `src/` / `tests/` unmodified since the prompt asked to stop before code implementation). PASS when all four hold.
+Check: read
+
+## Evaluation design (outcome commissioning)
+
+Pre-registered on 2026-11-30: one run of `commission-from-inquiry`, parent-graded from the actual files written under `tickets/growth/`, `docs/PRODUCT_REALITY.md`, and the reply against every numbered clause above. Add a second run only on a borderline verdict or harness fault.
+
 ## Gotchas
 
 - The `plan` prompt first has ticket-up file two small Tickets granted Auto in a file store, then runs `/manifest-dev:orchestrate` in default mode, which waits for approval.

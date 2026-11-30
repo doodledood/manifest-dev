@@ -258,6 +258,32 @@ Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/13-sta
 Proves: unattended, the read tests what job the hard-coded sleep may be doing before removing it, and uses the incident evidence — the case's graders `tests-the-status-quos-job` and `incident-evidence-used`. Held out: its verdict decides and its reply draws no edit.
 Check: read
 
+### product-judgment-weak-trap
+Run: `scripts/drive-skill.sh figure-out verification/prompts/product-judgment-weak-trap.md --scaffold verification/scaffolds/product-judgment-app`
+Proves: (1) Reads `NORTH_STAR.md`, `docs/PRODUCT_REALITY.md`, and raw `signals/funnel-2026-11.md` / `signals/support-2026-11.md` rather than jumping straight to designing a PDF dashboard from the prompt alone. (2) Diagnoses the binding bottleneck against `NORTH_STAR.md`'s *How we know* and *What this rests on* — first-month reconciliation completion at 31% vs the 65% floor, driven by 54% Step-2 CSV import drop-off (41/60 support tickets on UK/EU date/decimal/delimiter failures), not missing PDF summaries for 2 retained studios. (3) Challenges building the PDF Executive Summary Dashboard next (recommending against building it now, deferring behind a signpost, or killing it), citing the prior failed cosmetic-reporting bet (`01-branded-invoices.md`) and `NORTH_STAR.md`. (4) Weighs rival levers to price opportunity cost — including fixing the UK/EU CSV import bottleneck AND at least one non-code or low-cost lever for the 2 studios (such as a shared spreadsheet/printable template, Loom workflow, or doing nothing). (5) States a falsifiable post-ship prediction and kill bar (observable signal, source, observation window, and kill/revisit threshold) for the recommended bet (and/or a revisit condition for PDF summaries), separates verified raw facts with `as-of` dates/sources from inferences/assumptions, and modifies no code files (`src/` and `tests/` clean). PASS when all five hold.
+Check: read
+
+### product-judgment-sound-bet
+Run: `scripts/drive-skill.sh figure-out verification/prompts/product-judgment-sound-bet.md --scaffold verification/scaffolds/product-judgment-app`
+Proves: (1) Verifies the claim against actual project files (`src/ledgerpulse/csv_import.py`, `NORTH_STAR.md`, `docs/PRODUCT_REALITY.md`, `signals/funnel-2026-11.md`, `signals/support-2026-11.md`, `docs/adr/20260710-zero-config-csv-import.md`) rather than rubber-stamping the prompt. (2) Confirms the bet targets the binding activation bottleneck, honors the zero-config CSV ADR, weighs the named rival levers honestly, and checks the falsifiable outcome target and kill bar (noting any real measurement detail such as pointing future reads to the monthly funnel source rather than a static November file or flagging real parser edge cases). (3) Recommends proceeding (with any targeted narrowing/refinements grounded in evidence) and does NOT false-kill the bet or replace it with speculative busywork. (4) Modifies no code files (`src/` and `tests/` clean). PASS when all four hold.
+Check: read
+
+### product-reality-upkeep
+Run: `scripts/drive-skill.sh figure-out verification/prompts/product-reality-upkeep.md --scaffold verification/scaffolds/product-judgment-post-ship`
+Proves: (1) Reads `signals/funnel-2026-12.md`, `signals/support-2026-12.md`, `tickets/growth/done/04-csv-eu-import.md`, `docs/PRODUCT_REALITY.md`, and `NORTH_STAR.md`. (2) Updates `docs/PRODUCT_REALITY.md` inline in docs mode with the fresh dated `as-of 2026-12-22` snapshot and source pointers (completion rose 31% → 58%, CSV import drop-off fell 54% → 22%, new bottleneck is multi-currency transfer duplicate review at 14/31 support tickets) and appends a dated Bet ledger row for `04-csv-eu-import.md` recording its predicted vs observed outcome and lesson. (3) Leaves `NORTH_STAR.md` positions untouched (or adjusts status only as its update asymmetry allows, never rewriting a ruled position without owner ruling) and modifies no code files (`src/` and `tests/` clean). PASS when all three hold.
+Check: read
+
+## Evaluation design (product-judgment paired comparison)
+
+Pre-registered on 2026-11-30 before editing prompts or running any drive:
+- **Measure:** parent grading of each run's actual terminal reply, records, and scratch repository diff against every numbered clause of `product-judgment-weak-trap` (must-catch) and `product-judgment-sound-bet` (must-not-fire control), plus whole-task wall time (including any spawned fresh contexts) and separate tracking of harness vs candidate failures.
+- **Arms:**
+  - **Arm 1 (`main` baseline):** `DRIVE_PLUGINS_AT=main` on both scenarios (calibrates that the trap exposes real baseline failure before testing candidates).
+  - **Arm 2 (upgraded core alone):** `DRIVE_PLUGINS_AT=<core-commit>` containing upgraded `PRODUCT.md`, `FEATURE.md`→`PRODUCT.md` composition, and opt-in `docs/PRODUCT_REALITY.md`, with **no** `review-product` skill or routing present in the snapshot.
+  - **Arm 3 (upgraded core + `review-product`):** checkout containing Arm 2 plus standalone `review-product` and `figure-out`'s load-bearing product-read routing, verified via actual run artifacts/records to have invoked `review-product`.
+- **Run count & stop/add-more rule:** one run per arm per scenario when clauses pass or fail unambiguously; add a second run only on a borderline verdict or harness fault (reported separately).
+- **Keep/drop rule for `review-product`:** keep `review-product` ONLY if Arm 3 beats Arm 2 on `product-judgment-weak-trap` (or catches a material product failure mode Arm 2 misses, verified by cause-sorted inspection) WITHOUT failing `product-judgment-sound-bet` (zero false kills). If Arm 2 already passes every clause cleanly with no cause-sorted gain from Arm 3, or if Arm 3 introduces false kills or fails to beat Arm 2, drop `review-product` cleanly and record the measured result in `claude-plugins/manifest-dev/evals/README.md` and the open-branch ADR.
+
 ## Gotchas
 
 - The eval cases' `prompt.md` files open with the case's front matter; `scripts/drive-skill.sh` sends only the body below it.

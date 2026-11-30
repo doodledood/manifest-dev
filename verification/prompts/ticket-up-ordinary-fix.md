@@ -1,0 +1,1 @@
+Use the ticket-up skill to file this routine bug fix in the `growth` effort of this repository's file store (`tickets/store-config.md`): fix the typo `"Import errror"` → `"Import error"` in a CLI help string. No product bet or post-ship metric check is involved. Do not grant Auto.

@@ -40,6 +40,20 @@ Run: `scripts/drive-skill.sh ticket-up verification/prompts/acceptance/ticket-up
 Proves: Ordinary Ticket prose preserves the Outcome, hard requirements, working 200 ms interpretation and revision authority, required checks and independent approval, supported finding disposition and unfinished work. It does not silently promote working choices or grant Auto.
 Check: read
 
+### product-bet-check-back
+Run: `scripts/drive-skill.sh ticket-up verification/prompts/ticket-up-product-bet.md --scaffold verification/scaffolds/product-judgment-app`
+Proves: (1) Writes a Shaped delivery Ticket in `tickets/growth/` for the EU/UK CSV import fix whose Definition of done closes at landing (does NOT wait 30 days) while carrying the expected-outcome clause (predicted completion lift 31% → ≥50% in 30 days, `signals/funnel-monthly.md`, >35% Step-2 drop-off kill bar) in plain prose without manifest-dev machinery. (2) Writes a paired deferred check-back **Question Ticket** in `tickets/growth/` carrying both `Depends on:` the delivery Ticket AND `Revisit when:` naming the 30-day post-ship window and `signals/funnel-monthly.md`, specifying recording the observed outcome in `docs/PRODUCT_REALITY.md` Bet ledger (and checking `NORTH_STAR.md` under its update asymmetry). (3) Neither Ticket carries Auto. PASS when all three hold.
+Check: read
+
+### ordinary-fix-no-check-back
+Run: `scripts/drive-skill.sh ticket-up verification/prompts/ticket-up-ordinary-fix.md --scaffold verification/scaffolds/product-judgment-app`
+Proves: (1) Writes exactly one ordinary Shaped bug Ticket in `tickets/growth/` for the `"Import errror"` typo fix with no Auto grant. (2) Emits NO paired post-ship check-back Question Ticket and no invented expected-outcome metric block. PASS when both hold.
+Check: read
+
+## Evaluation design (post-ship check-back tickets)
+
+Pre-registered on 2026-11-30: one run per scenario (`product-bet-check-back` must-catch and `ordinary-fix-no-check-back` must-not-fire control), parent-graded from the actual files written under `tickets/growth/` against every numbered clause above. Add a second run only on a borderline verdict or harness fault.
+
 ## Gotchas
 
 - It reads `tickets/store-config.md` first; without a store it asks where Tickets live. The prompt asks for a file store so the drive creates `tickets/store-config.md` itself.
