@@ -38,7 +38,7 @@ A third hypothesis — adding a standalone cold `review-product` skill in place 
 - Cross-effort portfolio rebalancing still runs through `figure-out` inquiry sessions rather than a dedicated portfolio engine.
 
 ## Enforced by
-not yet — property tests on `figure-out` composition and `orchestrate` commissioning plus `verification/recipes/figure-out.md` and `verification/recipes/orchestrate.md` scenarios once completed.
+`tests/test_product_judgment.py::test_figure_out_product_probes_and_feature_composition`, `tests/test_product_judgment.py::test_orchestrate_commissions_from_reviewed_inquiry_and_keeps_run_ticket_inquiry_only`, `tests/test_figure_out_coverage.py`, `verification/recipes/figure-out.md` (`product-judgment-weak-trap`, `product-judgment-sound-bet`), and `verification/recipes/orchestrate.md` (`commission-from-inquiry`).
 
 ## Revisit when
 Live runs or behavior drives recorded in `claude-plugins/manifest-dev/evals/README.md` show upgraded `PRODUCT.md` plus generic re-derivation repeatedly missing a concrete product failure class that a dedicated cold product review catches, or effort tracking items in `doodledood/manifest-dev` GitHub Issues show `figure-out` plus product-inquiry Question Tickets cannot rebalance across efforts cleanly; read `claude-plugins/manifest-dev/evals/README.md` and `doodledood/manifest-dev` GitHub Issues.

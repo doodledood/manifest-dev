@@ -300,6 +300,14 @@ A Decision Record holds each chosen option. The North Star lists the titles of c
 
 Each position has a dated state: evidence, hypothesis, ruled, or empty. It informs decisions but is not a binding work contract. An authorized ruling changes a position, and a Decision Record remembers who decided and why. Explicit Delegation can cover specified changes. Ends and bounds that the owner retains stay with the owner.
 
+### Product Reality Surface
+<!-- context: 44e43fbbdf62 -->
+A Product Reality Surface is an optional file, `docs/PRODUCT_REALITY.md`, for product and strategy work. Setup never installs it by default, and the Project Context File never loads it automatically.
+
+It keeps three bounded parts separated by how fast they change. A Sources map names where live metrics and support data live. A dated bottleneck snapshot names the current constraint with an `as-of` date and its source, treated as a stale lead past its window. A bounded Bet ledger compares predicted and observed outcomes, rolling older rows off to closed check-back Question Tickets.
+
+It exists so agents base product bets on live evidence and past bet outcomes instead of guessing from code. Code-only projects do not carry it.
+
 ### Glossary
 <!-- context: 34518718d381 -->
 The Glossary is the vocabulary file of the project, `CONTEXT.md` by default. Each session reads it,

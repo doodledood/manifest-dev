@@ -38,7 +38,7 @@ Mixing fast-changing metrics, mutable diagnoses, and append-only history into a 
 - Even an opt-in dated snapshot can go stale between runs if agents fail to treat old `as-of` entries as leads to re-check at the source.
 
 ## Enforced by
-not yet — property tests and `scripts/verify drive` cases once the opt-in product reality surface and `figure-out` docs-mode upkeep are implemented.
+`tests/test_product_judgment.py::test_opt_in_product_reality_surface_convention_and_non_resident_boundary`, `tests/test_setup_project_versions.py`, and `verification/recipes/figure-out.md` (`product-reality-upkeep`).
 
 ## Revisit when
 Issues in `doodledood/manifest-dev` GitHub Issues show dated snapshots in the product reality surface rot between runs and mislead agents worse than fresh source reads (then drop snapshots and keep only the Sources map and Bet ledger); read open and closed issues in `doodledood/manifest-dev`.

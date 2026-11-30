@@ -1,12 +1,12 @@
 # figure-out: docs mode
 
-The loading layer activates this reference only after the investigation is relevant to the active project or one of its mapped contexts. It adds these behaviors from that point: **bootstrap** (load the project's conventions; initialize CONTEXT.md if missing), **inline glossary captures** (write project vocabulary as terms surface), **ADR offers** (record decisions worth keeping), **North Star updates** (keep the project's standing strategy surface current, under its update asymmetry), the **update offer** for an older setup, a **drift marker** on a recipe found drifting, and **principles skills** — creating, growing and pruning a project skill that holds one area's principles.
+The loading layer activates this reference only after the investigation is relevant to the active project or one of its mapped contexts. It adds these behaviors from that point: **bootstrap** (load the project's conventions; initialize CONTEXT.md if missing), **inline glossary captures** (write project vocabulary as terms surface), **ADR offers** (record decisions worth keeping), **North Star updates** (keep the project's standing strategy surface current, under its update asymmetry), **opt-in product reality surface upkeep** (keep `docs/PRODUCT_REALITY.md` current when the project keeps one), the **update offer** for an older setup, a **drift marker** on a recipe found drifting, and **principles skills** — creating, growing and pruning a project skill that holds one area's principles.
 
 ## Override: these writes ARE the action
 
 `SKILL.md` makes this skill investigation, never execution: agreement is fuel for exploring, not a green light.
 
-When project docs are active, that rule has four explicit exceptions. **Glossary captures, ADR offers, North Star updates, and the drift marker on a verification recipe are not deferred work — they are the action of this mode.** Execute them inline as they trigger. Do not batch to the end of the session. Do not wait for the user to ask. The writes are the deliverable; the deferred-action posture does not apply to them. For the North Star the carve-out covers exactly what its asymmetry permits: a status change on evidence executes inline, and a position rewrite executes inline only under an authorized ruling, including an applicable explicit delegation.
+When project docs are active, that rule has five explicit exceptions. **Glossary captures, ADR offers, North Star updates, opt-in product reality surface updates, and the drift marker on a verification recipe are not deferred work — they are the action of this mode.** Execute them inline as they trigger. Do not batch to the end of the session. Do not wait for the user to ask. The writes are the deliverable; the deferred-action posture does not apply to them. For the North Star the carve-out covers exactly what its asymmetry permits: a status change on evidence executes inline, and a position rewrite executes inline only under an authorized ruling, including an applicable explicit delegation. For `docs/PRODUCT_REALITY.md`, the inline carve-out updates an existing file (or creates it once the user accepts creating one) with dated observations and bet outcomes — never touching `NORTH_STAR.md` positions or code.
 
 A write to a principles skill that the user accepted is the action too, executed when the yes lands.
 
@@ -170,6 +170,21 @@ In self-answered or unattended runs, use only applicable explicit delegation for
 changes. Otherwise lower states and flag contradictions; absence of a person grants nothing. Updates are event-driven —
 these checks are the whole trigger; there is no review cadence, and the dated states are what
 keep staleness visible.
+
+## Product reality surface (opt-in, on-demand)
+
+`docs/PRODUCT_REALITY.md` is an optional, on-demand surface for projects that make product, growth, or business decisions. It is never imported into the resident project context file, never installed by `setup-project` defaults, and never offered on code-only or projectless work. Read it on demand when the topic touches product direction, bottlenecks, prioritization, or post-ship outcomes.
+
+When a project already keeps `docs/PRODUCT_REALITY.md`, keep it structured into three bounded parts separated by decay rate:
+
+1. **Sources map** *(slowest decay)* — where live product reality is read (analytics exports, funnel/retention reports, support summaries, billing/usage queries, closed check-back Ticket archive).
+2. **Current bottleneck & snapshot** *(fastest decay)* — the active binding constraint and key current readings, each carrying `as-of YYYY-MM-DD` and its exact source (plus a freshness window). Past its freshness window, or whenever newer raw signals exist in the Sources map, treat the snapshot strictly as a stale lead and re-read the raw source before deciding.
+3. **Bet ledger** *(medium decay, bounded)* — a compact table of shipped product bets (`Date | Bet | Predicted outcome | Observed outcome | Verdict & lesson | Source`). Keep the table bounded by rolling older resolved rows off to their linked closed post-ship check-back Question Tickets rather than letting the file grow unbounded.
+
+**Upkeep (inline when present, offered once when missing):**
+- When an existing `docs/PRODUCT_REALITY.md` is stale and this session reads fresher raw signals from the Sources map, or when a post-ship check-back Question Ticket resolves a shipped bet's outcome, update the `as-of YYYY-MM-DD` snapshot (naming its source) and append or update the Bet ledger row inline (rolling older resolved rows off to their linked closed check-back Tickets when the table grows long). This applies in interactive and `--autonomous` sessions alike when docs mode is active (`--no-docs` and `--team` suppress writes; in a headless Ticket run without a branch, return the exact proposed update in the completion record for the coordinator or a person to apply).
+- Keep standing direction out of `docs/PRODUCT_REALITY.md` and transient numbers out of `NORTH_STAR.md`: any bearing on a `NORTH_STAR.md` bet or measure still goes through *North Star updates* above under its update asymmetry.
+- When product or strategy work recurs in a project that has no `docs/PRODUCT_REALITY.md`, offer once to create it with those three sections; on a no, leave it off. In `--autonomous` with no file present, keep findings in the Read and flag creation as a candidate rather than creating a new surface unattended.
 
 ## CONTEXT.md format
 

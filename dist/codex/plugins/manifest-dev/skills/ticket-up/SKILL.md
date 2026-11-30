@@ -54,6 +54,8 @@ nor overall approval makes a working choice hard.
 
 In explicit split mode, apply the same translation to each Deliverable and carry every applicable Global Invariant with its source authority into every Ticket. A Deliverable that is a layer rather than something exercisable end-to-end is amended in the Manifest first, per the cut rule above.
 
+**Product bets and post-ship outcome checks.** When a Shaped Ticket implements a product bet carrying an expected post-ship outcome (predicted observable signal, exact source, observation window, and kill or revisit threshold), write that expected outcome in plain prose on the delivery Ticket while keeping the delivery Ticket's Definition of done strictly at landing (never waiting through the observation window). In the same pass, emit one paired deferred check-back **Question Ticket** in the same effort carrying both `Depends on:` the delivery Ticket and `Revisit when: <window or exposure> — read <exact source>`, asking whether the predicted outcome occurred and directing close-time upkeep of `docs/PRODUCT_REALITY.md` (Bet ledger and dated snapshot) and `NORTH_STAR.md` under its update asymmetry. Routine bug fixes, refactors, chores, and work with no product-outcome hypothesis emit neither an expected-outcome block nor a check-back Question Ticket.
+
 ## Auto grant
 
 Before granting or withholding Auto, or recording a grant decision, read
@@ -64,7 +66,7 @@ Apply the convention's Auto criterion: every decision needed for this assignment
 is settled or delegated, and the grantor chooses to trust unattended execution. A retained
 acceptance keeps Auto off even when direction and implementation decisions are delegated.
 
-Who may grant is `references/AUTOMATED_EXECUTION.md` → *Transitions*, row *Grant*. A person grants here by authoring the Ticket or by explicitly reviewing and authorizing Auto for it; `orchestrate --autonomous` invokes this skill for a Ticket an agent wrote — a debt Ticket it authored, or a follow-up a run wrote — and grants only where the criterion above holds. Record the grantor with the grant, as the venue renders it, so a person can tell an `orchestrate` grant from their own and withdraw it.
+Who may grant is `references/AUTOMATED_EXECUTION.md` → *Transitions*, row *Grant*. A person grants here by authoring the Ticket or by explicitly reviewing and authorizing Auto for it; `orchestrate --autonomous` invokes this skill for a Ticket an agent wrote — a debt Ticket it authored, a follow-up a run wrote, or a delivery Ticket it commissioned from a reviewed product-inquiry Read within explicit delegation — and grants only where the criterion above holds. Record the grantor with the grant, as the venue renders it, so a person can tell an `orchestrate` grant from their own and withdraw it.
 
 A follow-up gets Auto only as that row says. Shaped never implies Auto.
 
@@ -74,7 +76,7 @@ Give each Ticket one type from the store vocabulary when one fits, otherwise non
 
 Encode `Depends on:` only when one Ticket's outcome is required to do or judge another. Preferred order is not a dependency. A follow-up that is merely related links to its source without blocking on it; add an edge only when the structural need exists.
 
-When the work is to wait until something holds in the world rather than until another Ticket closes — a number crossing a line, a release shipping, a date passing — write the convention's `Revisit when` line: the condition and where it is read, as the venue maps it. Name a source a picker can read, such as a dashboard, a file, a release page or a date; a condition no picker can read keeps the Ticket in front of the person on every pick. A deferral is never a `Depends on:` entry, and a preferred order is never a deferral.
+When the work is to wait until something holds in the world rather than until another Ticket closes — a number crossing a line, a release shipping, a date passing — write the convention's `Revisit when` line: the condition and where it is read, as the venue maps it. Name a source a picker can read, such as a dashboard, a file, a release page or a date; a condition no picker can read keeps the Ticket in front of the person on every pick. Never encode a deferral condition itself as a `Depends on:` entry, and never encode a preferred order as a deferral. A Ticket may carry both when each has its own job — for example, a post-ship check-back Question Ticket that structurally `Depends on:` its delivery Ticket landing and waits via `Revisit when:` for the observation window to mature.
 
 ## Choose and render the venue
 

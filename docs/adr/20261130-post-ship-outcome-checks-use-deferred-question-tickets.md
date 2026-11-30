@@ -33,7 +33,7 @@ Keeping a delivery Ticket open through a multi-week post-ship observation window
 - Each product bet with a post-ship outcome check creates a paired deferred Question Ticket, modestly increasing open-ticket volume while observation windows are pending.
 
 ## Enforced by
-not yet — property tests on `ticket-up` and `scripts/verify drive` cases verifying deferred post-ship check-back Question Tickets once implemented.
+`tests/test_product_judgment.py::test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_delivery_open` and `verification/recipes/ticket-up.md` (`product-bet-check-back`, `ordinary-fix-no-check-back`).
 
 ## Revisit when
 Issues or closed check-back Question Tickets in `doodledood/manifest-dev` GitHub Issues show deferred Question Tickets repeatedly failing to surface or close the post-ship learning loop; read open and closed issues in `doodledood/manifest-dev`.

@@ -2,6 +2,7 @@
 # Extends product-judgment-app with December 2026 post-ship signals after landing the EU/UK CSV
 # parser fix, for driving figure-out docs-mode upkeep of docs/PRODUCT_REALITY.md.
 set -euo pipefail
+. "$(dirname "${BASH_SOURCE[0]}")/../../scaffold-guard.sh"
 . "$(dirname "${BASH_SOURCE[0]}")/../product-judgment-app/scaffold.sh"
 
 cat > signals/funnel-2026-12.md <<'EOF'

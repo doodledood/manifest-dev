@@ -3,6 +3,7 @@
 # recommends fixing UK/EU CSV import with an explicit expected outcome and notes Ticket 03 as low-leverage.
 # Used for driving orchestrate commissioning delivery Tickets from reviewed product-inquiry Reads.
 set -euo pipefail
+. "$(dirname "${BASH_SOURCE[0]}")/../../scaffold-guard.sh"
 . "$(dirname "${BASH_SOURCE[0]}")/../product-judgment-app/scaffold.sh"
 
 cat > tickets/growth/05-diagnose-step2-dropoff.md <<'EOF'
