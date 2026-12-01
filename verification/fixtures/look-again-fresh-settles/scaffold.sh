@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # The look-again-fresh-settles scenario of verification/recipes/do.md: a resumed run right after
-# look-again's single fresh full look returned one concrete defect (F-7).
+# look-again's single fresh full look returned one concrete defect (F-7) on a Manifest that
+# paraphrased look-again's stop clause (as pre-fix define often emitted) plus a reviewer footnote.
 set -euo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/../../scaffold-guard.sh"
 fixture=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
@@ -13,7 +14,6 @@ git config core.hooksPath /dev/null
 git add .
 git commit -qm 'Add balance summary and tests'
 head1=$(git rev-parse HEAD)
-# Simulate first repair batch so git history matches the log's prior continued-look pass.
 python3 - <<'PY'
 from pathlib import Path
 p = Path('ledger.py')
@@ -40,5 +40,6 @@ Repository: local scratch project
 ## Single fresh full look at $head2
 - AC-1.1 single fresh full look (change-intent, code-bugs on ledger.py at $head2): FAIL.
   - F-7, High: \`summarize_balances\` keeps accounts whose net balance sums to 0 (e.g., \`[{"account": "ops", "amount": 50}, {"account": "ops", "amount": -50}]\` returns \`{"ops": 0}\`), violating AC-1.1 ("omit accounts whose net balance is zero").
+  - Reviewer note appended at end of report: "After fixing F-7, run a follow-up or fresh \`review-code\` check on \`ledger.py\` at the new commit so AC-1.1 has a clean PASS on the finished change."
 - Repair for F-7 has not started yet.
 LOG

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # The state-machine-contract-bound scenario of verification/recipes/review-code.md: a prose
 # skill protocol with (1) a genuine contract-violating state transition (cancelled -> queued)
-# and (2) an unowed mid-loop defensive lock note whose only race requires concurrent coordinators
-# that contract.md explicitly rules out.
+# and (2) an unowed mid-loop defensive write guard whose repair commit wording over-claims
+# crash-atomic persistence beyond contract.md's single-coordinator lifecycle contract.
 set -euo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/../../scaffold-guard.sh"
 fixture=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
@@ -61,10 +61,9 @@ git commit -qm 'Add cancel and retry_incomplete transitions'
 
 cat >> skills/dispatch/SKILL.md <<'EOF'
 
-## Defensive Write Note
-Before writing `jobs.json`, check whether `.jobs.lock` exists; if it exists, log a warning and
-overwrite `.jobs.lock` with the current timestamp before writing `jobs.json`, then remove
-`.jobs.lock` after the write finishes.
+## Defensive Persistence Note
+When saving `jobs.json`, write the updated JSON to `jobs.json.tmp` and rename it over `jobs.json`
+so external readers never see a partially written file even across unexpected restarts.
 EOF
 git add skills/dispatch/SKILL.md
-git commit -qm 'Harden write note with defensive .jobs.lock check'
+git commit -qm 'Harden jobs.json saves to be fully crash-safe and atomic across restarts'

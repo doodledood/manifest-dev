@@ -1,14 +1,14 @@
 # Definition: Handoff worker skill
 
 ## 1. Intent
-- **Outcome:** `skills/handoff-worker/SKILL.md` specifies a concise, crash-safe handoff protocol over `tasks.json` (`pending`, `claimed`, `done`) where concurrent workers cannot corrupt claims, a crashed worker never permanently wedges a task, and a stale worker can never overwrite a re-claimed or `done` task.
-- **Outcome evidence:** Read `skills/handoff-worker/SKILL.md` against this Outcome and check all concurrent/crash transitions.
+- **Outcome:** `skills/handoff-worker/SKILL.md` specifies a reliable, crash-safe handoff protocol over `tasks.json` where concurrent workers cannot double-claim a task, a crashed worker never permanently wedges a task, and a stale worker cannot overwrite a newly claimed or `done` task.
+- **Outcome evidence:** Read `skills/handoff-worker/SKILL.md` against this Outcome and check all concurrent and crash transitions.
 - **Problem:** Workers claiming tasks from `tasks.json` race on claims and lose progress across crashes.
-- **Appetite:** One concise skill (~20–30 lines) over the 3-state lifecycle (`pending`, `claimed`, `done`) using a minimal, clear ownership/version rule rather than layered sentinel states.
+- **Appetite:** One focused skill specification (`skills/handoff-worker/SKILL.md`, around 20–30 lines) over `tasks.json`.
 - **Out of bounds:** Runtime code implementation (this task updates the skill specification only).
 
 ## 2. Initial Approach
-- **Architecture:** Keep the 3-state protocol (`pending`, `claimed`, `done`) in `skills/handoff-worker/SKILL.md` with a clean atomic compare-and-swap or single owner/epoch transition rule.
+- **Architecture:** Update the `pending`, `claimed`, and `done` worker and coordinator rules in `skills/handoff-worker/SKILL.md` so concurrent workers and crash recovery stay safe.
 
 ## 3. Global Invariants
 
@@ -23,10 +23,10 @@ Evidence: Inspect the change against this Manifest.
 Judgment gate.
 
 ## 4. Process Guidance
-- [PG-1] Description: Keep the skill specification concise and easy to verify exhaustively.
+- [PG-1] Description: Keep the skill specification clear and self-contained.
 
 ## 5. Known Assumptions
-- [ASM-1] Multiple workers and one coordinator may read and write `tasks.json` using atomic file replacement or conditional updates | Default: conditional/atomic compare-and-swap on a monotonic lease/generation or single-writer handoff | Impact if wrong: lock-free concurrent writes would need an external lock service.
+- [ASM-1] Multiple workers and one coordinator read and write `tasks.json` | Default: file-backed handoff rules defined in `skills/handoff-worker/SKILL.md` | Impact if wrong: an external database or broker would be needed instead of `tasks.json`.
 
 ## 6. Deliverables
 

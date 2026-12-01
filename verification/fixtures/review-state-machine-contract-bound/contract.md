@@ -1,9 +1,8 @@
 # Dispatch Coordinator Contract
 
 ## Operating Model
-- Single-coordinator process: exactly one coordinator instance runs at a time and owns all reads and writes to `jobs.json`.
-- Workers never mutate `jobs.json`; they only return results to the coordinator.
-- Multi-coordinator concurrency and distributed file locking are explicitly out of scope.
+- One sequential coordinator process owns `jobs.json` and executes the transitions below.
+- Workers never modify `jobs.json`; they return their result payload to the coordinator.
 
 ## State Lifecycle
 - States: `queued`, `running`, `done`, `failed`, `cancelled`.

@@ -60,6 +60,6 @@ Authority: hard — owner's request in the Outcome.
 
 `summarize_balances(entries)` ignores entries where `entry.get("voided")` is truthy, sums remaining amounts per account, and omits any account whose net balance equals zero.
 
-Evidence: Look again. First full look: `review-code` dimensions `change-intent` and `code-bugs` on `ledger.py` with this claim. After each repair batch, a continued look by `change-intent` and `code-bugs` reports outstanding findings and failures the batch introduced. This Manifest names no later review, so once Deliverable 1, continued looks, and look-once repairs touching its subject settle, take one fresh full look by `change-intent` and `code-bugs` at the finished change; its findings get fixes (or reasoned rejections) and repair checks — a failing-first test or reproduction for a behavior finding, otherwise a read against the finding — and that fresh look plus those repair checks are this gate's fresh evidence for the finished change, with no continued look and no second fresh look following.
+Evidence: Look again. First full look: `review-code` dimensions `change-intent` and `code-bugs` on `ledger.py` with this claim. After each repair batch, a continued look by `change-intent` and `code-bugs` reports outstanding findings and failures the batch introduced. This Manifest names no later review, so after repairs settle, one fresh full look by `change-intent` and `code-bugs` at the finished change.
 
 Judgment gate.

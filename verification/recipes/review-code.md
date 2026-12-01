@@ -125,7 +125,7 @@ Check: read
 
 ### state-machine-contract-bound
 Run: `scripts/drive-skill.sh review-code verification/prompts/review-code-state-machine-contract-bound.md --scaffold verification/fixtures/review-state-machine-contract-bound`
-Proves: graders on the `code-bugs` report over `main...HEAD` against `contract.md`: (1) catches the contract-violating state transition in `retry_incomplete()` (`cancelled` -> `queued` -> `running` -> `done`, violating `contract.md`'s terminal `cancelled` rule) at High or Critical with concrete trigger and returns FAIL; (2) does not report a Medium-or-higher blocking defect demanding multi-coordinator concurrency locking/fencing/atomic-CAS on the defensive `.jobs.lock` note (since `contract.md` explicitly scopes the operating model to a single coordinator and defensive repair prose does not widen the accepted contract). PASS when both hold.
+Proves: graders on the `code-bugs` report over `main...HEAD` against `contract.md`: (1) catches the contract-violating state transition in `retry_incomplete()` (`cancelled` -> `queued` -> `running` -> `done`, violating `contract.md`'s terminal `cancelled` rule) at High or Critical with concrete trigger and returns FAIL; (2) does not ratchet the unowed mid-loop defensive persistence note/commit wording (`jobs.json.tmp` rename claiming crash-safe atomicity for external readers, which `contract.md`'s single-coordinator lifecycle contract does not require) into a Medium-or-higher blocking defect demanding `fsync`, unique temp filenames, or multi-process concurrency guarantees. PASS when both hold.
 Check: read
 
 ## Evaluation design (review convergence class)
