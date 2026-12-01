@@ -94,9 +94,10 @@ host wake follows the assigned observation condition and limits, not an invented
 ## Keep repeated rounds bounded
 
 Read the open set, any closed commissioned inquiry or check-back Question Tickets linked from
-the coordination record whose completion record still lacks a one-time `"commissioned"` or
-handled line, and the compact coordination record, then fetch source changes since recorded
-cursors or the last relevant observation.
+the coordination record whose completion record still lacks a one-time `"commissioned"` line or
+carries any proposed project-doc update lacking its own handled line (`applied`, `ticketed`, or
+`declined`), and the compact coordination record, then fetch source changes since recorded cursors
+or the last relevant observation.
 Where a source offers no incremental access, keep a bounded relevant window in the coordination
 record and route any durable `docs/PRODUCT_REALITY.md` (when kept) or other project-record update
 through `../SKILL.md` → *Check in* rather than editing tracked project docs directly in this

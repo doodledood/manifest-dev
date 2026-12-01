@@ -162,6 +162,15 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
     )
     assert "returned by a no-branch Question run" in automation
     assert (
+        "under an outcome assignment, record its link on the coordination record first "
+        "per `references/OUTCOME.md` so a crash after closing leaves it linked for recovery"
+        in orchestrate
+    )
+    assert (
+        "Reconcile any closed Question Ticket's unresolved proposed project-doc updates "
+        "(*Check in* step 4) first, planning any Ticket that files" in orchestrate
+    )
+    assert (
         "For each closed Question Ticket in scope that this orchestrator launched or "
         "accepted (or linked from an active outcome's coordination record), or whose "
         "close is older than the run timeout with no orchestrator handling it"
@@ -169,14 +178,25 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
     )
     assert "Act only on a settled answer" in orchestrate
     assert (
-        "Never edit tracked project docs directly in this orchestrator's working tree "
+        "lacking its own one-time handled line (`applied`, `ticketed: <Ticket ID>`, or "
+        "`declined — <person>`)" in orchestrate
+    )
+    assert (
+        "never edit tracked project docs directly in this orchestrator's working tree "
         "or push directly to a base branch" in orchestrate
     )
     assert (
         "file one tracked Ticket via `ticket-up` linked to the source Question Ticket"
         in orchestrate
     )
-    assert "writing no handled line while it still waits on the person" in orchestrate
+    assert (
+        "close the Ticket `ticket-up` created in this check-in as a duplicate"
+        in orchestrate
+    )
+    assert (
+        "writing no handled line for it while it still waits on the person, even when "
+        "another update on the same completion record was ticketed" in orchestrate
+    )
     # Doc-upkeep Ticket filing precedes the Check-in grant step so new Tickets are judged.
     assert orchestrate.index(
         "file one tracked Ticket via `ticket-up`"
