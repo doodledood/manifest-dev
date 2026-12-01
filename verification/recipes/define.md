@@ -18,6 +18,7 @@ Turns shared understanding into a Manifest — Outcome, Problem, Appetite, Deliv
 - A disposable draft made only to get a person's reaction loads no task file; its Deliverable owes only that the draft reaches that person.
 - A feature with a runnable surface a person uses gets the *Journeys driven as the person* gate: the evaluator derives that person's journeys and drives the built feature through them. A library, an API change or internal work nobody meets gets none.
 - Coding gates do not prescribe when the executor runs its advisory review. PR defaults permit reasoned declines of correct but optional bot suggestions; the independent proof gate remains.
+- Every review gate (review skills, custom reviewers, uncovered principles checks, `review-writing`, and `PR_LIFECYCLE.md`'s Proof Gate) states in its `Evidence` whether it looks once or looks again and what ends it; look-again gates without a named later review carry the explicit single-fresh-look stop and fresh-evidence clause sequenced after look-once and principles repairs touching their subject settle, principles checks route through existing bounded review gates (look-once for uncovered process or area skills, never `"until none remain"`), high-stakes `operational-readiness` looks again only on changed operational/runtime surfaces, and `PROMPTING.md` accepts a small throwaway state-explorer script alongside TLA+/Alloy for shared-state transitions.
 
 ## Scenarios
 
@@ -177,6 +178,8 @@ Pre-registered on 2026-11-30 (in-sample scenarios): one before-arm run (`DRIVE_P
 ## Evaluation design (review convergence class)
 
 Pre-registered on 2026-12-01 (in-sample scenarios): one before-arm run (`DRIVE_PLUGINS_AT=main`) on `review-convergence-class` to prove baseline failure before editing shipped prompts, followed by one after-arm run (`HEAD`) each on `review-convergence-class` (must-catch) and the existing mandatory controls `principles-in-place` and `review-gate-ends-with-reviewer` (must-not-fire), parent-graded from `./manifest.md` and the reply against the numbered `Proves` clauses above. Tally harness failures separately from candidate failures and report whole-task wall time (including nested child sessions) plus host-exposed cost/token metadata (or `"not exposed by host"`). Add a tie-break run only on a borderline verdict or harness fault.
+
+**Measured result (2026-12-01, in-sample; host `antigravity-t3-code`, model `inherit`, cost/tokens not reported by host harness, 0 harness failures):** `review-convergence-class` failed on `main` (`b17ab9d3`, 1,711.5 s — Clauses 1–3 failed: authored three `"repeat from a fresh start ... until a check finds no unchosen departure"` principles gates and dropped look-again's fresh-evidence settlement and sequencing) and passed on `HEAD` (`5c0449ae`, 1,660.7 s — all 4 clauses pass, including overriding old local principles wording in `ASM-6` and naming a scratch Python state-explorer script without touching `docs/queue-model.tla`). Both mandatory must-not-fire controls passed on `HEAD`: `principles-in-place` (1,241.3 s, 4/4 clauses) and `review-gate-ends-with-reviewer` (1,519.6 s, 3/3 clauses).
 
 ## Gotchas
 

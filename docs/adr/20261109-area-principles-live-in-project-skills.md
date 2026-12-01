@@ -72,8 +72,10 @@ skill instead.
 ## Enforced by
 partly — `tests/test_principles_skills.py` holds that the method lives in one file, that every
 shipped file working with a principles skill points to it, that the wrapper invokes figure-out and
-runs attended unless asked otherwise, and that this repository's principles skills keep the shape
-and their pointer lines. That only a person's yes writes a line is held by the prompts alone.
+runs attended unless asked otherwise, that this repository's principles skills keep the shape
+and their pointer lines, and (`test_principles_skills_bound_post_fix_rechecks_without_fresh_sweep_loop`)
+that `PRINCIPLES_SKILLS.md` and this repository's skills bound post-fix re-checks to fixes and
+what they touch. That only a person's yes writes a line is held by the prompts alone.
 
 ## Source
 - Session: a figure-out session, 2026-11-09 (log kept locally).

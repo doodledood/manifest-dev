@@ -15,6 +15,7 @@ Reviews prose against the project's writing standards in the register it detects
 - define's writing and document gates.
 - The project's style sheet, `AUTHOR_VOICE.md` and the user's stated rules outrank the shipped references.
 - In a project whose context file points to principles skills, it follows those pointers and holds the work to the principles: a principle outranks the shipped standards both ways, and an unchosen departure is reported with the principle quoted. The skill states no rule for this; the `principles` scenario shows the behavior.
+- Reports only findings in its own scope and stays blind to the caller's review schedule (never telling the caller to launch another fresh look or re-review round).
 
 ## Scenarios
 

@@ -16,6 +16,7 @@ Reviews a digital artifact as delivered — rendered, played or opened in its re
 - On HTML it runs `claude-plugins/manifest-dev/skills/review-design/scripts/design-check.mjs` (see design-instruments).
 - Grades run CRITICAL to LOW; PASS by default at no MEDIUM or above.
 - In a project whose context file points to principles skills, it follows those pointers and holds the work to the principles: a principle outranks the shipped standards both ways, and an unchosen departure is reported with the principle quoted. The skill states no rule for this; the `principles` scenario shows the behavior.
+- Reports only findings in its own scope and stays blind to the caller's review schedule (never telling the caller to launch another fresh look or re-review round).
 
 ## Scenarios
 

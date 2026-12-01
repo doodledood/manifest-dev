@@ -119,12 +119,7 @@ written before this decision, re-verifies as before.
 - The evidence is one AI grader per run, and no run compared the two forms directly.
 
 ## Enforced by
-partly — `tests/test_review_convergence.py::test_a_review_gate_states_how_it_ends` fails when the
-rule's sentences leave `define/SKILL.md`, `define/tasks/CODING.md`, `define/tasks/PROMPTING.md`,
-`define/tasks/UI.md`, `define/references/SCHEMA.md` or `do/SKILL.md`, or their Codex copies. Behavior cases in
-`verification/recipes/define.md` (`review-gate-ends`, `review-gate-ends-with-reviewer`) and
-`verification/recipes/do.md` (`look-once-settles`) exercise placement and execution. Whether
-`/define` places a quality on the right side stays judgment.
+partly — `tests/test_review_convergence.py::test_a_review_gate_states_how_it_ends` and `test_review_convergence_class_holds_across_owners` fail when the rule's sentences or amended class-wide convergence rules leave `define/SKILL.md`, `define/references/REVIEW.md`, `define/tasks/{CODING,PROMPTING,DOCUMENT,WRITING,PR_LIFECYCLE,UI}.md`, `define/references/SCHEMA.md`, `do/SKILL.md`, `do/references/LOG.md`, or the four review skills, or their Codex copies. Behavior cases in `verification/recipes/define.md` (`review-gate-ends`, `review-gate-ends-with-reviewer`, `review-convergence-class`), `verification/recipes/do.md` (`look-once-settles`, `look-again-fresh-settles`), and `verification/recipes/review-code.md` (`continued-look-workflow-blind`) exercise placement, settlement, and reviewer workflow-blindness. Whether `/define` places a quality on the right side stays judgment.
 
 ## Revisit when
 Real runs under this form still loop on look-again gates, or a serious defect is found after

@@ -1,5 +1,7 @@
 # figure-out eval suite
 
+**Review-convergence class change, 2026-12-01: every measurement remains stale.** `figure-out/tasks/PROMPTING.md`'s *A protocol on shared state* probe now names a small throwaway state-explorer script (for example, Python) alongside TLA+ or Alloy and notes that reusing existing fields does not waive checking new multi-writer, cross-record, or crash-recovery transitions. No full eval suite ran for this change; the paired in-sample convergence drives across `define`, `do`, and `review-code` are summarized in `define/README.md` and `verification/recipes/{define,do,review-code}.md`.
+
 **Product-judgment change, 2026-11-30: every measurement remains stale.** `figure-out/tasks/PRODUCT.md`
 gained three probes (*Binding bottleneck*, *Rival bets and opportunity cost*, *Falsifiable
 prediction and kill bar*), `figure-out/SKILL.md` composes `PRODUCT.md` with `FEATURE.md` on
