@@ -1,7 +1,7 @@
 # ADR: Repairs track the accepted promise across findings and commits
 
 ## Status
-Accepted
+Accepted; amended by 20261201-look-again-convergence-uses-bounded-endings-scratch-modeling-and-cascade-step-backs: the premise test also fires when consecutive repair batches on the same mechanism or state-machine surface generate new failures in the added guards or materially expand the mechanism beyond the Manifest's initial shape and Appetite, and code-bugs state-machine checks are bounded by the accepted contract
 
 ## Area
 do

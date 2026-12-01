@@ -1,7 +1,7 @@
 # ADR: A review holds work to the project's principles unless a person chose the departure
 
 ## Status
-Accepted
+Accepted; amended by 20261201-principles-checks-follow-bounded-review-endings: Manifests route principles enforcement through existing bounded review gates (with look-once checks for uncovered process or area skills) rather than standalone unbounded fresh-start gates
 
 ## Area
 Code review

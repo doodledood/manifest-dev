@@ -1,7 +1,7 @@
 # ADR: A review gate states how it ends: look once, or look again
 
 ## Status
-Accepted
+Accepted; amended by 20261201-look-again-convergence-uses-bounded-endings-scratch-modeling-and-cascade-step-backs: every review gate (including custom reviewers and uncovered principles checks) carries a look-once or look-again ending, look-again's one fresh look runs after look-once and principles repairs touching its subject settle and its repair checks explicitly satisfy fresh evidence on the resulting head, operational readiness looks again only when high-stakes operational or runtime surfaces change, and substantial new mechanisms added by later repairs count as added work for look-once
 
 ## Area
 define / do

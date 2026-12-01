@@ -1,7 +1,7 @@
 # ADR: Area principles live in project skills, one per area, and stay principles only
 
 ## Status
-Accepted — amended by 20261117-a-review-holds-work-to-the-projects-principles-unless-a-person-chose-the-departure: review-code loads the principles skills whose stated use covers the change and holds the work to them; the other reviewers apply them through the context file's pointers; amended by 20261118-starter-principles-ship-as-sets-a-project-owns: a principles skill can start from a shipped starter set, which the project's history hones
+Accepted — amended by 20261117-a-review-holds-work-to-the-projects-principles-unless-a-person-chose-the-departure: review-code loads the principles skills whose stated use covers the change and holds the work to them; the other reviewers apply them through the context file's pointers; amended by 20261118-starter-principles-ship-as-sets-a-project-owns: a principles skill can start from a shipped starter set, which the project's history hones; amended by 20261201-principles-checks-follow-bounded-review-endings: the standalone principles skill closing check verifies fixes and what they touch rather than repeating fresh-start sweeps until none remain, and Manifests route principles through bounded review gates
 
 ## Area
 Project context

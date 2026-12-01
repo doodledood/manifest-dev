@@ -1,0 +1,67 @@
+# ADR: Look-again convergence uses bounded endings, scratch protocol modeling, and repair-cascade step-backs
+
+## Status
+Accepted
+
+## Area
+define / do
+
+## Decided by
+The user
+
+## Context
+`20261117-a-review-gate-states-how-it-ends` set its revisit condition for when real runs still loop on look-again gates. That condition tripped on PR #465 (`t3/product-decision-autonomy-gaps`, investigated in Issue #466): after feature work landed in six commits and behavior drives passed, the run spent roughly 8.5 hours and 28 consecutive hardening commits (`fd766256` through `42919717`) cycling through repeated fresh defect-finder reviews of four prompt state-machine files (`orchestrate/SKILL.md`, `orchestrate/references/OUTCOME.md`, `ticket-up/references/AUTOMATED_EXECUTION.md`, and `ticket-up/references/FILE_STORE.md`).
+
+Inspecting the PR #465 Manifest, Execution Log, commit history, and other runs after `20261117-a-review-gate-states-how-it-ends` isolated three interacting mechanisms:
+
+1. **The one-shot fresh-look stop clause leaked between authoring, execution, and review.** Continued looks settled in 1–2 tries across 26 of 26 repair batches (29 continued looks: 3 FAIL, 26 PASS). The 8.5-hour loop came from **27 fresh full looks** over the whole diff (26 FAIL, 1 PASS). `define/SKILL.md` phrased look-again's stop clause as trailing commentary instead of text to write into `Evidence` (unlike look-once, which explicitly requires writing the no-further-run sentence into `Evidence`), so authored Manifests paraphrased it away and Manifest review (`define/references/REVIEW.md`) did not catch the drop. `do/SKILL.md` gave look-once an explicit fresh-evidence settlement rule on the resulting head, but omitted the matching rule for look-again's single fresh look, so repair commits moving HEAD were treated as invalidating the fresh look. A continued-look reviewer also appended a workflow footnote telling `/do` to run another fresh defect-finder look. In addition, `define/SKILL.md` scoped gate endings only to gates activating a review skill (missing custom reviewers and standalone principles gates), `DOCUMENT.md` and `WRITING.md` omitted the gate-ending pointer, and `define/SKILL.md` left unclear when high-stakes `operational-readiness` joins a pure-prose prompt's fresh defect-finder pass.
+2. **Unmodeled multi-writer prose changes caused a repair-on-repair cascade.** PR #465 modified multi-writer Ticket commissioning and closed-Question doc-upkeep rules in natural-language prompts while waiving `PROMPTING.md`'s protocol-modeling Default because `TicketProtocol.tla` was out of scope and no Java runtime was installed locally. Early fresh looks caught real single-actor and authority defects (several introduced by the first two repair batches), while later rounds largely fought defensive prose machinery added mid-loop (such as *Question-linked hold*, which generated findings across nine later rounds), expanding `orchestrate/SKILL.md` by +38% and `OUTCOME.md` by +77%. Look-once `review-prompt` ran before those additions and never saw them.
+3. **Repair-prose ratcheting and premise-test blind spots kept feeding new findings.** `review-code/references/code-bugs.md` derived state-machine invariants from *"the code's own guards, its documents, and what its readers assume"* without `change-intent.md`'s accepted-contract bound, so defensive prose clauses added mid-loop became new binding invariants for the next fresh look. Meanwhile `do/SKILL.md`'s two-failed-repairs premise check (`20261105-repairs-track-the-accepted-promise`) tracked repeated failures on one narrow promise and never fired when consecutive repair batches passed their continued look yet spawned distinct new defects in the added guards.
+
+The North Star's *Quality decides* principle holds that a run continuing to verify and repair after its gates hold is a defect in the workflow, while preserving consequence-based defect severity (`20261105-review-severity-follows-consequence`) and whole-state-machine review (`20261107-review-checks-the-whole-state-machine-a-change-touches`).
+
+## Decision
+Keep consequence-based severity (`20261105-review-severity-follows-consequence`), whole-state-machine review (`20261107-review-checks-the-whole-state-machine-a-change-touches`), and look-again's one-shot fresh-look finish (`20261117-a-review-gate-states-how-it-ends`: fixes and repair checks only, no second fresh look) intact. Close the convergence leaks across the existing owners instead of weakening defect grading or adding a round cap:
+
+1. **Close the look-again terminal contract across `define`, `REVIEW.md`, `do`, and `review-code`.**
+   - Every review gate — whether it activates a review skill, a custom reviewer, or a principles check — states in its `Evidence` whether it looks once or looks again and what ends it. Add the gate-ending pointer to `define/tasks/DOCUMENT.md` and `define/tasks/WRITING.md`.
+   - When a look-again gate names a single fresh full look, `define/SKILL.md` requires the gate's `Evidence` to state explicitly that the fresh look runs once after covered Deliverables, continued looks, and look-once/principles repairs touching its subject settle; that its findings get fixes (or reasoned rejections) and repair checks; that those checks plus the fresh look are its fresh evidence for the finished change; and that no further fresh look follows.
+   - `define/references/REVIEW.md` checks that every review gate states its ending form, keeps look-again's full stop clause, places no advisory dimension (other than high-stakes `operational-readiness`) in a look-again gate, and carries no `"re-check from a fresh start until none remain"` loop.
+   - `do/SKILL.md` states the matching settlement rule for look-again's single fresh look beside look-once: take the fresh look at most once under the current criteria (recording it in the Execution Log per `do/references/LOG.md`) after continued looks and look-once/principles repairs touching its subject settle; fix or reject its findings and check each repair (failing-first test or reproduction for behavior, read against the finding otherwise); treat that fresh look and those repair checks as fresh PASS evidence on the resulting head, with no continued look and no second fresh look following (even when repairs move HEAD or the Manifest paraphrased the stop clause). `/do` reads gate progression from the Manifest and Execution Log, ignoring reviewer workflow footnotes, and `review-code` stays blind to caller review scheduling on follow-ups.
+   - Clarify in `define/SKILL.md` that `operational-readiness` looks again only when high-stakes operational or runtime surfaces actually change (not automatically on pure-prose prompt edits), and that substantial new rules, states, or mechanisms added by later repairs count as added work eligible for one look-once pass by `review-prompt` or advisory dimensions.
+2. **Require lightweight scratch protocol modeling before shipping shared-state prose transitions.**
+   - Widen `define/tasks/PROMPTING.md` (*Model a shared protocol before shipping it*) and `figure-out/tasks/PROMPTING.md` to name a small throwaway state-explorer script (for example, Python) alongside TLA+ or Alloy so missing JVM tooling never blocks checking interleavings.
+   - Reusing an existing status or field does not waive the modeling Default when a change adds new writers, cross-record handoffs, or crash-recovery transitions on shared state, even when an existing formal model file is out of scope; `define/references/REVIEW.md` flags invalid waivers.
+3. **Stop repair-prose ratcheting and broaden the premise check to repair-induced cascades.**
+   - Add `change-intent.md`'s contract-bounding rule to `review-code/references/code-bugs.md` (*State machines*): when an accepted contract is supplied, it bounds what invariants are owed; defensive guards and prose added during repair cannot ratchet acceptance into stricter guarantees than the contract requires. Honor stated operating-model bounds under Actionability Filter #5.
+   - Extend `do/SKILL.md`'s premise test (`20261105-repairs-track-the-accepted-promise`): step back before a third repair not only when two repairs on one narrow promise fail, but also when consecutive repair batches on the same mechanism or state-machine surface generate new failures in the guards or prose those repairs added, or materially expand the mechanism beyond the Manifest's initial shape and Appetite. At that step-back, test whether a simpler ownership invariant replaces the layered guards or run one fast scratch state-explorer script over the full transition table before writing another patch, without waiving any owed outcome or binding defect.
+
+## Alternatives Considered
+- **Amend `20261105-review-severity-follows-consequence` / `20261107-review-checks-the-whole-state-machine-a-change-touches` to narrow prose state-machine findings or allow documented accepted-risk/debt for rare multi-step interleavings in prompts:** Not chosen. In PR #465, early state-machine rounds caught real single-actor and authority bugs (unverified doc-upkeep on ungranted closed Question Tickets, infinite re-read loops, dropped North Star updates). Relaxing defect severity or excluding prose counterexamples risks dropping genuine protocol defects instead of fixing the broken loop exit and missing upfront modeling.
+- **Amend `20261117-a-review-gate-states-how-it-ends` to run continued looks on the single fresh look's repair batch (zero second fresh looks):** Weighed closely — continued looks converged 26/26 times on PR #465 and caught regressions introduced by repairs, whereas repair checks alone rely on tests and reads. Rejected in favor of keeping `20261117-a-review-gate-states-how-it-ends`'s simpler boundary (fixes + repair checks only) once upfront modeling and cascade step-backs catch protocol flaws before the final fresh look. Revisit if post-fresh-look repair regressions escape in live runs.
+- **Fix only the mechanical `20261117-a-review-gate-states-how-it-ends` stop-clause leaks without protocol modeling or cascade step-backs:** Not chosen. Stopping PR #465 strictly after Round 2 would have prevented the 7.5-hour loop and prose bloat, but would have shipped genuine bugs that Round 1–2's unmodeled prose repairs introduced.
+- **Add a fixed round cap for look-again gates:** Rejected again, as in `20260805-ratchet-judgment-gate-reverification` and `20261117-a-review-gate-states-how-it-ends`: a raw count cannot distinguish an unmodeled cascade from an owed correctness fix.
+
+## Consequences
+
+### Positive
+- Look-again gates have an enforceable, non-leaking finish line across `define`, `REVIEW.md`, `do`, `LOG.md`, and `review-code`, eliminating Monte Carlo fresh-review loops on HEAD moves.
+- Multi-writer prose protocols are checked cheaply upfront (or at a two-round cascade step-back) with a scratch state-explorer script instead of 15–20 minute LLM review passes.
+- `code-bugs` retains full defect-finding rigor on accepted obligations while stopping mid-loop defensive guards from ratcheting into unbounded new invariants.
+- Look-once prompt-quality and simplicity checks regain visibility when defect-finder repairs add substantial new prose mechanisms.
+
+### Negative
+- Keeping `20261117-a-review-gate-states-how-it-ends`'s fixes-and-repair-checks finish on the single fresh look means a subtle regression introduced while repairing a finding from that final fresh look relies on repair checks (failing-first tests or careful reads) rather than another reviewer pass.
+- Running a scratch state-explorer script adds modest upfront work on changes that touch multi-writer protocols (zero overhead on single-actor skills).
+
+## Enforced by
+not yet — `tests/test_review_convergence.py` will pin the explicit stop-clause authoring requirement in `define/SKILL.md`, the gate-ending, stop-clause, and invalid-waiver checks in `define/references/REVIEW.md`, the fresh-look settlement rule and repair-cascade premise test in `do/SKILL.md`, the gate-ending pointers in `DOCUMENT.md`/`WRITING.md`, the contract-bounding rule in `review-code/references/code-bugs.md`, and the scratch state-explorer wording in `define/tasks/PROMPTING.md` and `figure-out/tasks/PROMPTING.md` (across source and Codex copies). Behavior drives in `verification/recipes/define.md`, `verification/recipes/do.md` (a look-again gate whose single fresh look returns a finding settles on repair checks with a blind goal-block check passing and no second fresh look, plus a repair-cascade step-back case), and `verification/recipes/review-code.md` (continued-look PASS does not prompt another fresh look) will exercise the behavior.
+
+## Revisit when
+A live run under these rules still loops past its single fresh look on a look-again gate, OR a serious post-ship defect escapes because a repair made to the single fresh look's findings introduced a regression that repair checks missed; read the Execution Log, the gate's `Evidence`, and the escaped defect's commit before changing the boundary.
+
+## Source
+- Issue: https://github.com/doodledood/manifest-dev/issues/466
+- Session: figure-out investigation of Issue #466 (2026-12-01).
+- Amends: 20261105-repairs-track-the-accepted-promise, 20261117-a-review-gate-states-how-it-ends
+- Related: 20261105-review-severity-follows-consequence, 20261106-review-evidence-serves-substantive-acceptance, 20261107-review-checks-the-whole-state-machine-a-change-touches, 20261201-principles-checks-follow-bounded-review-endings
