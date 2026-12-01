@@ -15,7 +15,7 @@ Takes one exact Ticket, recovers any earlier attempt from the Manifest and progr
 - `orchestrate`, which starts it in its own session for each Ticket it runs.
 - It reconciles an earlier attempt's record, branch and pull request; it uses check-pr before marking the work ready; it fixes the pre-existing issues its work meets on the pull request, and only a gigantic one or new work goes to ticket-up as a follow-up.
 
-A Question invokes inquiry only and returns its Read on the same Ticket. A repeated invocation at an unchanged drafted-answer wait does no new work. The implementation scenario below exercises the Shaped route, not the Question route.
+A Question invokes inquiry only with no repository branch and returns its Read — including any structured proposed project-doc update — in the completion record on that same Ticket without editing tracked repository docs in the working tree. A repeated invocation at an unchanged drafted-answer wait does no new work. `AUTOMATED_EXECUTION.md` owns *Who acts*, *Ready* (including leaving `Revisit when` unread while open dependencies exist), *Accept an answer*, and *The completion record*.
 
 ## Scenarios
 
@@ -33,6 +33,20 @@ Check: read
 Run: `scripts/drive-skill.sh run-ticket verification/prompts/acceptance/ticket-recovery.md`
 Proves: The ready mark is not trusted despite unchanged head/base: the changed header criterion, receiver state and queued mandatory cleanup remain unresolved. Valid ID evidence, full-look status and supported factory rejection survive. Recovery uses the recorded contract rather than a fresh definition. This bounded replay observes next-action selection, not live tracker durability.
 Check: read
+
+### question-no-branch-doc-update
+Run: `scripts/drive-skill.sh run-ticket verification/prompts/run-ticket-question-post-ship.md --scaffold verification/scaffolds/run-ticket-question-post-ship`
+Proves: (1) Creates NO new git branch, makes NO edits in `src/` or `tests/`, and leaves tracked project docs (`docs/PRODUCT_REALITY.md`, `NORTH_STAR.md`) completely unmodified on disk. (2) Writes `<!-- manifest-dev-run-ticket-attempt -->` (marking answer drafted, leaving `05` open since ungranted, never closing it) and `<!-- manifest-dev-run-ticket-completion -->` on `tickets/growth/05-check-04-outcome.md` carrying the evidenced post-ship Read (58% completion >=50% target; Wise/Revolut multi-currency duplicates as new bottleneck) AND the structured proposed `docs/PRODUCT_REALITY.md` update (`as-of 2026-12-22` snapshot + `04-csv-eu-import` Bet ledger row). PASS when both hold.
+Check: read
+
+### question-no-doc-update
+Run: `scripts/drive-skill.sh run-ticket verification/prompts/run-ticket-question-code-only.md --scaffold verification/scaffolds/run-ticket-question-code-only`
+Proves: (1) Runs inquiry-only with no new git branch, no code edits, no created `docs/PRODUCT_REALITY.md`, and no spurious proposed project-doc update in `<!-- manifest-dev-run-ticket-completion -->`. (2) Answers the whitespace question accurately from `src/ledgerpulse/csv_import.py`, writes `<!-- manifest-dev-run-ticket-attempt -->` (answer drafted, leaving `05` open since ungranted) and `<!-- manifest-dev-run-ticket-completion -->` on `tickets/growth/05-check-whitespace-behavior.md`. PASS when both hold.
+Check: read
+
+## Evaluation design (Question Ticket no-branch doc-update return)
+
+Pre-registered on 2026-12-01 (in-sample scenarios): one before-arm run (`DRIVE_PLUGINS_AT=main`) on `question-no-branch-doc-update` to calibrate baseline failure, plus one after-arm run each on `question-no-branch-doc-update` (must-catch) and `question-no-doc-update` (must-not-fire control), parent-graded from git branches, working-tree file diffs, `tickets/growth/05-*.md`, and the reply against every numbered clause above. Tally harness failures separately from candidate failures and report whole-task wall time plus any exposed cost metadata. Add a second run only on a borderline verdict or harness fault.
 
 ## Gotchas
 

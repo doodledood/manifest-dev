@@ -118,6 +118,12 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
         in ticket_up
     )
     assert "only for files the project keeps" in ticket_up
+    assert (
+        "In explicit split mode for a Manifest sharing one bet-level expected outcome, "
+        "emit one shared check-back Question Ticket whose `Depends on:` lists every "
+        "delivery Ticket that bet requires landed and whose `Revisit when:` anchors to "
+        "the last of them landing" in ticket_up
+    )
     assert "update asymmetry" not in ticket_up
     assert (
         "Routine bug fixes, refactors, chores, and work with no product-outcome "
@@ -190,6 +196,13 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
         in orchestrate
     )
     assert (
+        "re-read the completion record immediately before editing (if that re-read "
+        "already shows a handled line for that update, skip overwriting it and close "
+        "any newly created Ticket as a duplicate before the grant step runs; otherwise "
+        "add `ticketed: <Ticket ID>` for that update while preserving all unrelated "
+        "lines such as `gathered`, `commissioned`, or sibling updates)" in orchestrate
+    )
+    assert (
         "close the Ticket `ticket-up` created in this check-in as a duplicate"
         in orchestrate
     )
@@ -238,14 +251,34 @@ def test_orchestrate_commissions_from_reviewed_inquiry_and_keeps_run_ticket_inqu
         in outcome
     )
     assert (
+        'If the coordination record already carries `"commissioned"` for that '
+        "Question Ticket while its completion record still lacks it, backfill the "
+        'matching `"commissioned"` line on the completion record' in outcome
+    )
+    assert (
         "record its link on the coordination record *before* completing row *Accept an answer*"
         in outcome
     )
     assert "summarize it into `docs/PRODUCT_REALITY.md`" not in outcome
-    assert '"commissioned: none — <reason>"' in outcome
     assert (
-        'write a one-time `"commissioned"` line naming those Ticket IDs on both the '
-        "Question Ticket's completion record and the coordination record" in outcome
+        "update the coordination record first (recording any retained-decision wait "
+        "condition for the person's attention list and a one-time "
+        '`"commissioned: none — <reason>"` line for that Question Ticket), then '
+        "re-read the Question Ticket's completion record immediately before editing it"
+        in outcome
+    )
+    assert (
+        "update the coordination record first with those Ticket links (including any "
+        "paired check-back Question Ticket), any moot-candidate notes, and a one-time "
+        '`"commissioned"` line naming those Ticket IDs, then re-read the Question '
+        "Ticket's completion record immediately before editing it to add the matching "
+        '`"commissioned"` line while preserving all unrelated lines' in outcome
+    )
+    assert (
+        "Never edit tracked project docs directly in this working tree or push "
+        "directly to a base branch; route any durable `docs/PRODUCT_REALITY.md` "
+        "(when kept) or other project-record update surfaced here through the same "
+        "boundary as `../SKILL.md` → *Check in*" in outcome
     )
     assert (
         "name open Tickets that the Read or fresh reality made moot as superseded "

@@ -44,25 +44,33 @@ strictly inquiry-only and returns the Read on that same Ticket without spawning 
 granting Auto. When a product-inquiry Question Ticket carries a settled answer (as `../SKILL.md` → *Check in*
 defines under `../../ticket-up/references/AUTOMATED_EXECUTION.md` → *The automation identity* and
 *Transitions* — never an unaccepted drafted answer waiting on a person, and never an unverified
-venue comment asserting approval) with no one-time `"commissioned"` line on either its completion
-record or the coordination record — whether still open or closed and linked from the coordination
-record — first re-read both its completion record and the coordination record, standing down if a
-`"commissioned"` line now appears on either or another live coordinator owns the coordination
-record. If the Ticket is still open with a trusted `<!-- manifest-dev-person-answer -->` record
-accepting its current draft, record its link on the coordination record *before* completing row
-*Accept an answer* to close it (and release any automation claim), so a crash after closing still
-leaves it linked for recovery. If the settled Read kills or defers the bet, or recommends retained
-work outside the assigned outcome and explicit delegation (surfaced on the person's attention
-list), write a one-time `"commissioned: none — <reason>"` line on both the completion record and
-coordination record so later rounds do not re-read or re-surface it. Otherwise, within the
-assigned outcome and explicit delegation, check open Tickets linked to that Question Ticket as
-well as the current codebase and coordination-record job links (recording existing Ticket IDs
-rather than creating duplicates after a partial crash or landing), invoke `ticket-up` to
+venue comment asserting approval) with no one-time `"commissioned"` line on its completion
+record — whether still open or closed and linked from the coordination
+record — first re-read both its completion record and the coordination record, standing down if
+another live coordinator owns the coordination record or if its completion record already carries
+`"commissioned"`. If the coordination record already carries `"commissioned"` for that Question
+Ticket while its completion record still lacks it, backfill the matching `"commissioned"` line on
+the completion record (re-reading it immediately before editing and preserving all unrelated lines)
+without re-commissioning, then stand down. If the Ticket is still open with a trusted
+`<!-- manifest-dev-person-answer -->` record accepting its current draft, record its link on the
+coordination record *before* completing row *Accept an answer* to close it (and release any
+automation claim), so a crash after closing still leaves it linked for recovery. If the settled
+Read kills or defers the bet, or recommends retained work outside the assigned outcome and explicit
+delegation, update the coordination record first (recording any retained-decision wait condition
+for the person's attention list and a one-time `"commissioned: none — <reason>"` line for that
+Question Ticket), then re-read the Question Ticket's completion record immediately before editing
+it to add the matching `"commissioned: none — <reason>"` line while preserving all unrelated lines
+(`gathered`, other handled lines) so later rounds do not re-read or re-surface it. Otherwise,
+within the assigned outcome and explicit delegation, check open Tickets linked to that Question
+Ticket as well as the current codebase and coordination-record job links (recording existing Ticket
+IDs rather than creating duplicates after a partial crash or landing), invoke `ticket-up` to
 commission the resulting Shaped delivery Ticket and any paired deferred post-ship check-back
-Question Ticket — each linked back to the source Question Ticket — write a one-time
-`"commissioned"` line naming those Ticket IDs on both the Question Ticket's completion record and
-the coordination record so restarts and retries never re-commission it, route every newly
-commissioned Ticket through the current mode's Auto grant rules (`AUTONOMOUS.md` or
+Question Ticket — each linked back to the source Question Ticket — update the coordination record
+first with those Ticket links (including any paired check-back Question Ticket), any moot-candidate
+notes, and a one-time `"commissioned"` line naming those Ticket IDs, then re-read the Question
+Ticket's completion record immediately before editing it to add the matching `"commissioned"` line
+while preserving all unrelated lines so restarts and retries never re-commission it, route every
+newly commissioned Ticket through the current mode's Auto grant rules (`AUTONOMOUS.md` or
 `PROPOSE_AND_WAIT.md`), and name open Tickets that the Read or fresh reality made moot as
 superseded candidates on the attention list without dispatching them
 (`../../ticket-up/references/TICKET_CONVENTION.md` → *Tidy pass*). Closed Question Tickets
@@ -99,9 +107,12 @@ carries any proposed project-doc update lacking its own handled line (`applied`,
 `declined`), and the compact coordination record, then fetch source changes since recorded cursors
 or the last relevant observation.
 Where a source offers no incremental access, keep a bounded relevant window in the coordination
-record and route any durable `docs/PRODUCT_REALITY.md` (when kept) or other project-record update
-through `../SKILL.md` → *Check in* rather than editing tracked project docs directly in this
-working tree.
+record. Never edit tracked project docs directly in this working tree or push directly to a base
+branch; route any durable `docs/PRODUCT_REALITY.md` (when kept) or other project-record update
+surfaced here through the same boundary as `../SKILL.md` → *Check in* — file one tracked Ticket
+via `ticket-up` under explicit delegation (honoring the project's doc conventions, never creating
+opt-in `docs/PRODUCT_REALITY.md` unattended, and respecting `NORTH_STAR.md`'s update asymmetry),
+or keep the proposed update on the person's attention list.
 Retain links to handled cases and completed jobs where the venue already archives them; do not
 copy their full history into the active record. Replace the current summary in place, close
 completed work through the normal lifecycle, and name superseded candidates, dispatching none, as your
