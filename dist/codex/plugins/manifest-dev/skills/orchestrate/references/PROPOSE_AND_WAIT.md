@@ -14,7 +14,8 @@ Show the plan, and ask in the same message for every decision that would change 
   (including inquiry and paired check-back Question Tickets), excluding any open, unclaimed,
   unjudged, automation-authored doc-upkeep or Read-commissioned Ticket linked back to a Question
   Ticket not yet named by a `ticketed:` or `commissioned (<run-id>):` line per
-  `../SKILL.md` → *Check in* — say whether it meets the
+  `../SKILL.md` → *Check in* (which stays *Left alone* out of the plan, grants, and dispatch until
+  reconciled) — say whether it meets the
   convention's grant criterion, and recommend a grant or not. Before asking, record the withhold `../../ticket-up/references/AUTOMATED_EXECUTION.md` → *Transitions*, row *Withhold*, names, naming the person as asked, so an autonomous orchestrator leaves the grant to them. Never grant on your own in this mode.
 - **Tickets left alone because their author lacks write access.** The person may include one in
   the plan; it then runs to a ready pull request and waits on them.

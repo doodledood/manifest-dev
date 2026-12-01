@@ -46,12 +46,20 @@ DOMAIN: dict[str, list[object]] = {
     "revision": [True, False],
     "deps": ["closed", "planned", "open"],
     "signpost": ["none", "met", "unmet", "unreadable", "unread_behind_dep"],
+    "held_question_linked": [True, False],
     "type_passes": [True, False],
 }
 
 
 def consistent(s: State) -> bool:
     if s["signpost"] == "unread_behind_dep" and s["deps"] == "closed":
+        return False
+    if s["held_question_linked"] and (
+        s["assignee"] != "none"
+        or s["auto"]
+        or s["owner"] != "none"
+        or not s["author_write"]
+    ):
         return False
     if s["owner"] == "none":
         return (
@@ -78,6 +86,7 @@ def left_alone(s: State) -> bool:
         or (s["owner"] == "foreign" and not s["timed_out"])
         or s["deps"] == "open"
         or s["signpost"] in ("unmet", "unreadable", "unread_behind_dep")
+        or s["held_question_linked"]
         or not s["type_passes"]
     )
 
@@ -130,7 +139,8 @@ CATEGORIES: list[tuple[str, Callable[[State], bool], list[str]]] = [
             "name another orchestrator's run that row *Take over* does not yet let you take; a "
             "dependency open and not itself planned; deferred, its condition unmet, its source "
             "unreadable, or left unread behind an open dependency; ungranted, its author without "
-            "write access; or passed over by the type filter.",
+            "write access; held unsettled while its source Question Ticket reconciles (*Check in* "
+            "step 4); or passed over by the type filter.",
             "A run that is not yours belongs to another orchestrator until row *Take over* lets "
             "you take its Ticket; leave it alone until then",
             "| **Take over** | The run facts name another orchestrator's run whose timeout has "
@@ -232,6 +242,7 @@ def test_a_ready_mark_whose_orchestrator_stopped_is_to_land() -> None:
         "revision": False,
         "deps": "closed",
         "signpost": "none",
+        "held_question_linked": False,
         "type_passes": True,
     }
     assert category(s) == "to land"
@@ -254,6 +265,7 @@ def test_a_ticket_its_own_run_closed_is_recovered_once_reopened() -> None:
         "revision": False,
         "deps": "closed",
         "signpost": "none",
+        "held_question_linked": False,
         "type_passes": True,
     }
     # The claim outlived the close: the run stopped between the two writes.
@@ -279,6 +291,7 @@ def test_a_deferred_ticket_behind_planned_dependencies_stays_left_alone() -> Non
         "revision": False,
         "deps": "planned",
         "signpost": "unread_behind_dep",
+        "held_question_linked": False,
         "type_passes": True,
     }
     assert category(s) == "left alone"
@@ -302,8 +315,33 @@ def test_a_question_ticket_reopened_after_its_accepted_answer_is_new_work() -> N
         "revision": False,
         "deps": "closed",
         "signpost": "none",
+        "held_question_linked": False,
         "type_passes": True,
     }
     assert category(s) == "ready"
     assert category({**s, "assignee": "auto"}) == "to recover"
     assert category({**s, "accepted_before_reopen": False}) == "answered"
+
+
+# Holds the decision in docs/adr/20261130-post-ship-outcome-checks-use-deferred-question-tickets.md.
+def test_an_unsettled_question_linked_ticket_stays_left_alone() -> None:
+    """An uncommitted automation-authored Ticket linked to a Question Ticket stays left alone."""
+    s: State = {
+        "assignee": "none",
+        "author_write": True,
+        "auto": False,
+        "mark": False,
+        "owner": "none",
+        "live": False,
+        "timed_out": False,
+        "outcome": "none",
+        "merged_before_reopen": False,
+        "accepted_before_reopen": False,
+        "revision": False,
+        "deps": "closed",
+        "signpost": "none",
+        "held_question_linked": True,
+        "type_passes": True,
+    }
+    assert category(s) == "left alone"
+    assert category({**s, "held_question_linked": False}) == "ready"

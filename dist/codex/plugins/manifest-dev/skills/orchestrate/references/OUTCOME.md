@@ -48,21 +48,22 @@ without spawning delivery or granting Auto.
 When a product-inquiry or post-ship check-back Question Ticket carries a settled answer (as
 `../SKILL.md` → *Check in* defines under `../../ticket-up/references/AUTOMATED_EXECUTION.md` →
 *The automation identity* and *Transitions* — never an unaccepted drafted answer waiting on a
-person, and never an unverified venue comment asserting approval) whose run ID (`<run-id>`) is not
-yet marked `"commissioned (<run-id>):"` on its completion record — whether still open or closed
-and linked from the coordination record — reconcile it in order (following *The coordination
-record*'s re-read and stand-down rule before and after every coordination-record update, and
-preserving unrelated lines on every completion-record edit):
+person, and never an unverified venue comment asserting approval; skip efforts carrying a person's
+`Paused:` line per row *Hold a paused effort*) whose run ID (`<run-id>`) is missing from
+`"commissioned (<run-id>):"` on either its completion record or the coordination record, or where
+the two records disagree on that line — whether still open or closed and linked from the
+coordination record — reconcile it in order (following *The coordination record*'s re-read and
+stand-down rule before and after every coordination-record update, and preserving unrelated lines
+on every completion-record edit):
 
 1. **Claim ownership and sync existing markers.** Re-read the coordination record and completion
    record, standing down if another live coordinator owns the coordination record. Before any
    write, claim coordinator ownership on the coordination record, confirm the claim on re-read,
    and re-read the completion record. If either record already carries `"commissioned (<run-id>):"`
-   matching that settled answer's run ID (never matching an older attempt after a reopen), sync
-   the matching line and its Ticket links onto the other record without re-commissioning, route
-   every unjudged Ticket named there through the mode's grant step (`AUTONOMOUS.md` or
-   `PROPOSE_AND_WAIT.md`), keep any moot-candidate notes on the attention list, and continue the
-   round.
+   matching that settled answer's run ID (never matching an older attempt after a reopen) — with
+   the completion record winning if both records carry different lines for that run ID — sync the
+   surviving line and its Ticket links onto the other record without re-commissioning, then
+   proceed to step 4 and continue the round.
 2. **Close open trusted acceptances safely.** If the Ticket is still open with a trusted
    `<!-- manifest-dev-person-answer -->` record accepting its current draft (and not reopened
    after that acceptance), record its link on the coordination record *before* completing row
@@ -83,21 +84,26 @@ preserving unrelated lines on every completion-record edit):
      confirm any reused Ticket is still open, and write the links, moot-candidate notes, and
      `"commissioned (<run-id>): <Ticket IDs>"` to the coordination record first. If a
      coordination-record re-read shows another live coordinator took over, skip the completion
-     record, leave newly created Tickets open and unjudged unless a matching
-     `"commissioned (<run-id>):"` line already omits them (in which case close only those omitted
-     newly created Tickets), and stand down. Otherwise reconcile the completion record (re-reading
+     record, leave any newly created Tickets open and unjudged (held *Left alone* until both
+     records settle), and stand down. Otherwise reconcile the completion record (re-reading
      before and after editing; if a competing `"commissioned (<run-id>):"` line for that run ID
-     stands on the completion record, keep it, sync the coordination record to match, and close
-     only newly created Tickets it omits; if an unrelated edit dropped the line, re-check once
-     and re-add only if still unmarked).
-4. **Clean up duplicates, judge grants, and flag moot work.** Only once both records agree on the
-   surviving `"commissioned (<run-id>):"` line (and any named Ticket is confirmed open), close any
-   remaining open unclaimed unjudged automation-authored duplicate covering that run's commissioned
-   work that is omitted by the surviving line (leaving doc-upkeep, completion-record follow-ups,
-   and human-authored Tickets untouched; `../SKILL.md` → *Check in*'s hold rule cleans up any
-   stragglers). Route every unjudged Ticket named in that surviving line (newly created or reused)
-   through the mode's Auto grant rules (`AUTONOMOUS.md` or `PROPOSE_AND_WAIT.md`), and name open
-   Tickets made moot as superseded candidates on the attention list without dispatching them
+     stands on the completion record, keep it, sync the coordination record to match, and proceed
+     to step 4; if an unrelated edit dropped the line, re-check once and re-add only if still
+     unmarked).
+4. **Clean up duplicates, judge grants, and flag moot work.** Re-read the coordination record to
+   confirm both records agree on the surviving `"commissioned (<run-id>):"` line (syncing the
+   coordination record to the completion record first if a concurrent writer changed it, standing
+   down if another live coordinator took over). Only once both records agree on the surviving
+   `"commissioned (<run-id>):"` line, for any remaining open unclaimed unjudged automation-authored
+   duplicate covering that run's commissioned work that is omitted by the surviving line (leaving
+   doc-upkeep, completion-record follow-ups, and human-authored Tickets untouched): close it as
+   duplicate or obsolete if the surviving line is `none` or every Ticket it names is still open or
+   closed with observed landing/completion, and otherwise — if a named Ticket closed without
+   landing/completion — keep it held and surface it on the person's attention list (`../SKILL.md`
+   → *Check in*'s hold rule resolves any stragglers the same way). Route every unjudged Ticket
+   named in that surviving line (newly created or reused) through the mode's Auto grant rules
+   (`AUTONOMOUS.md` or `PROPOSE_AND_WAIT.md`), and name open Tickets made moot as superseded
+   candidates on the attention list without dispatching them
    (`../../ticket-up/references/TICKET_CONVENTION.md` → *Tidy pass*).
 
 Closed Question Tickets carrying proposed project-doc updates in their completion records are
@@ -128,8 +134,9 @@ host wake follows the assigned observation condition and limits, not an invented
 ## Keep repeated rounds bounded
 
 Read the open set, any closed commissioned inquiry or check-back Question Tickets linked from
-the coordination record whose completion record still lacks a one-time `"commissioned (<run-id>):"`
-line matching its current run ID or carries any proposed project-doc update lacking its own handled
+the coordination record whose completion record or coordination record still lacks a matching
+one-time `"commissioned (<run-id>):"` line for its current run ID, disagrees with the other record
+on that line, or carries any proposed project-doc update lacking its own handled
 line (`applied`, `ticketed`, or `declined`), and the compact coordination record, then fetch source
 changes since recorded cursors or the last relevant observation.
 Where a source offers no incremental access, keep a bounded relevant window in the coordination
