@@ -101,9 +101,10 @@ favor of the **completion record**:
    a concurrent writer changed it; standing down if a live coordinator took over). Once both
    records agree, resolve any omitted open unclaimed unjudged automation-authored duplicate
    covering that run's commissioned work under `../SKILL.md` → *Check in*'s Question-linked hold
-   rule, route every unjudged Ticket named in the surviving line (newly created or reused)
-   through the mode's grant rules (`AUTONOMOUS.md` or `PROPOSE_AND_WAIT.md`), and name open
-   Tickets made moot as superseded candidates on the attention list without dispatching them
+   rule, route every unjudged agent-written Ticket named in the surviving line (newly created or
+   reused; leaving any reused human-authored Ticket's grant state untouched) through the mode's
+   grant rules (`AUTONOMOUS.md` or `PROPOSE_AND_WAIT.md`), and name open Tickets made moot as
+   superseded candidates on the attention list without dispatching them
    (`../../ticket-up/references/TICKET_CONVENTION.md` → *Tidy pass*).
 
 Closed Question Tickets carrying proposed project-doc updates in their completion records are

@@ -273,11 +273,17 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
         "Omitted by a settled marker covering that update or run (`applied`, "
         "`declined — <person>`, `ticketed: <other>`, or `commissioned (<run-id>): "
         "<other|none>`) → on an effort without a person's `Paused:` line, close it "
-        "via row *Close* as duplicate or obsolete when the marker names no Ticket or "
-        "every Ticket it names is still open or closed with observed "
-        "landing/completion (or, for doc-upkeep, the update is already on the target "
-        "branch); if a named Ticket closed without landing/completion, keep it held "
-        "and surface it on the person's attention list." in orchestrate
+        "via row *Close* as duplicate or obsolete when the Ticket was not reopened "
+        "after such a close and either the marker names no Ticket or every Ticket it "
+        "names is still open or closed with observed landing/completion (or, for "
+        "doc-upkeep, the update is already on the target branch); if a person "
+        "reopened it after a duplicate or obsolete close, or if a named Ticket "
+        "closed without landing/completion, keep it held and surface it on the "
+        "person's attention list." in orchestrate
+    )
+    assert (
+        "an *Answered* Ticket by keeping its drafting run facts intact while waiting "
+        "or completing *Accept an answer*" in orchestrate
     )
     assert (
         "Still unmarked past the run timeout with no live owning coordinator → "
@@ -313,9 +319,14 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
     github_store = flat_file(root / "ticket-up" / "references" / "GITHUB_STORE.md")
     store_config = flat_file(root / "ticket-up" / "references" / "STORE_CONFIG.md")
     assert (
+        "On an open Ticket with a drafted answer (no live run), leave its run facts "
+        "and drafting run ID intact while holding it or completing row *Accept an "
+        "answer*" in automation
+    )
+    assert (
         "an orchestrator, to clear an unclaimed, unjudged, automation-authored "
-        "duplicate or obsolete Ticket (recording that duplicate or obsolete reason "
-        "rather than a landing)" in automation
+        "duplicate or obsolete Ticket never reopened after such a close (recording "
+        "that duplicate or obsolete reason rather than a landing)" in automation
     )
     assert (
         "When an orchestrator closes a duplicate or obsolete Ticket under "
@@ -472,8 +483,9 @@ def test_orchestrate_commissions_from_reviewed_inquiry_and_keeps_run_ticket_inqu
         "Once both records agree, resolve any omitted"
     )
     assert (
-        "route every unjudged Ticket named in the surviving line (newly created or "
-        "reused) through the mode's grant rules" in outcome
+        "route every unjudged agent-written Ticket named in the surviving line "
+        "(newly created or reused; leaving any reused human-authored Ticket's grant "
+        "state untouched) through the mode's grant rules" in outcome
     )
     assert (
         "Never edit tracked project docs directly in this working tree or push "
