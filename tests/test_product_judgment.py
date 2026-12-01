@@ -160,30 +160,35 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
     assert (
         "Never act unattended on a direct venue close lacking a trusted answer record "
         "(except recording `declined — <person>` on unhandled doc updates when a "
-        "trusted `<!-- manifest-dev-person-answer -->` decline record stands): leave "
-        "docs, Tickets, and handled lines untouched and surface that Ticket once on "
-        "the person's attention list to confirm or decline in conversation."
+        "trusted `<!-- manifest-dev-person-answer -->` decline record matching the "
+        "current `<run-id>` and draft version with no subsequent reopen stands): "
+        "leave docs, Tickets, and handled lines untouched and surface that Ticket "
+        "once on the person's attention list to confirm or decline in conversation."
         in orchestrate
     )
     assert (
-        "Their acceptance of a drafted answer closes the Ticket under a queue "
-        "assignment when no active coordination record stands on the effort (row "
-        "*Accept an answer*); under an outcome assignment or when an active "
-        "coordination record stands on the effort, append the trusted "
-        "`<!-- manifest-dev-person-answer -->` record and leave linking and closing "
-        "it to `references/OUTCOME.md` steps 1–2 (so a queue run or non-owning "
-        "orchestrator never closes it unlinked or overwrites another live "
+        "Their acceptance of a drafted answer closes the Ticket directly (row "
+        "*Accept an answer*) whenever either no active coordination record stands on "
+        "the effort or the Ticket is unlinked on all active coordination records and "
+        "clearly outside every active coordination record's stated scope; otherwise "
+        "append the trusted `<!-- manifest-dev-person-answer -->` record naming the "
+        "exact `<run-id>` and draft version and leave linking and closing it to "
+        "`references/OUTCOME.md` steps 1–2 (noting on the attention list/reply if a "
+        "queue run or another coordinator leaves it waiting, so no queue run or "
+        "non-owning orchestrator closes it unlinked or overwrites another live "
         "coordinator). Confirming an already-closed Question Ticket lacking a "
         "trusted close or answer record links it on the coordination record first "
         "under an outcome assignment when not already linked (standing down and "
         "telling the person linking waits for the live coordinator if another live "
         "coordinator owns it, never overwriting) and appends a trusted "
-        "`<!-- manifest-dev-person-answer -->` record so reconciliation picks it up; "
-        "declining it appends a trusted `<!-- manifest-dev-person-answer -->` "
-        "decline record first, which *Check in* step 4 and (under an outcome "
-        "assignment) `references/OUTCOME.md` reconcile into `declined — <person>` on "
-        "any unhandled doc update and `commissioned (<run-id>): none — declined by "
-        "<person>` across both records." in orchestrate
+        "`<!-- manifest-dev-person-answer -->` record naming the exact `<run-id>` "
+        "and draft version so reconciliation picks it up; declining it appends a "
+        "trusted `<!-- manifest-dev-person-answer -->` decline record naming the "
+        "exact `<run-id>` and draft version first, which *Check in* step 4 and "
+        "(under an outcome assignment) `references/OUTCOME.md` reconcile into "
+        "`declined — <person>` on any unhandled doc update and "
+        "`commissioned (<run-id>): none — declined by <person>` across both records."
+        in orchestrate
     )
     assert (
         "| **Accept an answer** | An answer drafted | A person with write access, "
@@ -207,12 +212,14 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
     )
     assert (
         "re-read the Ticket and effort's `Paused:` line first to confirm it still "
-        "stands in *Answered* before completing row *Accept an answer* under a queue "
-        "assignment when no active coordination record "
-        "(`<!-- manifest-dev-coordination:... -->`) stands on the effort — under an "
-        "outcome assignment or when an active coordination record stands on the "
-        "effort, leave linking and closing it to `references/OUTCOME.md` steps 1–2 "
-        "so a queue run or non-owning orchestrator never closes it unlinked."
+        "stands in *Answered* before completing row *Accept an answer* whenever "
+        "either no active coordination record "
+        "(`<!-- manifest-dev-coordination:... -->`) stands on the effort or the "
+        "Ticket is unlinked on all active coordination records and clearly outside "
+        "every active coordination record's stated scope — otherwise leave linking "
+        "and closing it to `references/OUTCOME.md` steps 1–2 (and surface it on the "
+        "person's attention list if a queue run or parked coordinator leaves it "
+        "waiting) so a queue run or non-owning orchestrator never closes it unlinked."
         in orchestrate
     )
     assert (
@@ -231,12 +238,12 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
     )
     assert (
         "**Trusted acceptances and outcome Reads:** On efforts without a person's "
-        "`Paused:` line (row *Hold a paused effort*), under a queue assignment when "
-        "no active coordination record stands on the effort complete any newly "
-        "arrived trusted `<!-- manifest-dev-person-answer -->` acceptance (*Start* "
-        "step 5), and under an outcome assignment reconcile open trusted acceptances "
-        "and settled inquiry or check-back Reads through `references/OUTCOME.md` "
-        "before doc-upkeep, judging grants, or filling slots." in orchestrate
+        "`Paused:` line (row *Hold a paused effort*), complete any newly arrived "
+        "trusted `<!-- manifest-dev-person-answer -->` acceptance eligible for "
+        "direct closure under *Start* step 5 (and under an outcome assignment "
+        "reconcile open in-scope trusted acceptances and settled inquiry or "
+        "check-back Reads through `references/OUTCOME.md`) before doc-upkeep, "
+        "judging grants, or filling slots." in orchestrate
     )
     assert (
         "**Closed Question Ticket doc-upkeep:** On efforts without a person's "
@@ -267,8 +274,9 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
     assert "with target-branch idempotency in its Definition of done" in orchestrate
     assert (
         "reuse a trusted open covering Ticket (automation-authored or by an author "
-        "with write access per the venue reference) or file one via `ticket-up` "
-        "linked to the source Question Ticket" in orchestrate
+        "with write access per the venue reference, and never one held unsettled or "
+        "omitted under *Question-linked hold* for another source Question Ticket) or "
+        "file one via `ticket-up` linked to the source Question Ticket" in orchestrate
     )
     assert (
         "If a pre-edit or post-write re-read shows another handled line (`applied`, "
@@ -290,14 +298,15 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
         "<other|none>`) → on an effort without a person's `Paused:` line, re-read the "
         "Ticket and effort's `Paused:` line first to confirm it stays open, "
         "unclaimed, unjudged, unescalated, unpaused, without an attempt record or "
-        "open pull request, and never reopened after a duplicate or obsolete close, "
-        "then close it via row *Close* as duplicate or obsolete when either the "
-        "marker names no Ticket or every Ticket it names is still open or closed "
-        "with observed landing/completion (or, for doc-upkeep, the update is already "
-        "on the target branch); if it carries an escalation mark, attempt record, or "
-        "open pull request, if a person reopened it after a duplicate or obsolete "
-        "close, or if a named Ticket closed without landing/completion, leave it "
-        "open and surface it on the person's attention list." in orchestrate
+        "open pull request, not reopened after a duplicate or obsolete close, and "
+        "not named by another settled Question Ticket marker in scope, then close it "
+        "via row *Close* as duplicate or obsolete when either the marker names no "
+        "Ticket or every Ticket it names is still open or closed with observed "
+        "landing/completion (or, for doc-upkeep, the update is already on the target "
+        "branch); if it carries an escalation mark, attempt record, or open pull "
+        "request, if a person reopened it after a duplicate or obsolete close, or if "
+        "a named Ticket closed without landing/completion, leave it open and surface "
+        "it on the person's attention list." in orchestrate
     )
     assert (
         "a non-live *Answered* Ticket (which needs no timeout) by keeping its "
@@ -363,8 +372,10 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
         "open file under `tickets/<effort-slug>/` whose current run ID or draft "
         "version matches a prior close line — or whose target-branch git history "
         "moved it back from `done/` after that close or answer record with no newer "
-        "run's draft written since — is reopened after that close or acceptance."
-        in file_store
+        "run's draft written since — is reopened after that close or acceptance. "
+        "Settlement and decline `<!-- manifest-dev-person-answer -->` records apply "
+        "only to the run ID and draft version they name and never survive a reopen "
+        "into a later run." in file_store
     )
     assert (
         "When an orchestrator closes a duplicate or obsolete Ticket under "
@@ -464,6 +475,7 @@ def test_orchestrate_commissions_from_reviewed_inquiry_and_keeps_run_ticket_inqu
     )
     assert (
         "or carries a trusted `<!-- manifest-dev-person-answer -->` decline record "
+        "matching the current `<run-id>` and draft version with no subsequent reopen "
         "(or an already-written declined "
         '`"commissioned (<run-id>): none"` line missing on the other record) on a '
         "closed linked Ticket" in outcome
@@ -512,7 +524,8 @@ def test_orchestrate_commissions_from_reviewed_inquiry_and_keeps_run_ticket_inqu
     assert "summarize it into `docs/PRODUCT_REALITY.md`" not in outcome
     assert (
         "needs no further Ticket (confirmed-win, calibration-only, or status-quo "
-        "check-back), or was declined by a person, write "
+        "check-back), or carries a trusted decline matching the current `<run-id>` "
+        "and draft version with no subsequent reopen, write "
         '`"commissioned (<run-id>): none — <reason>"` to the coordination record '
         "first, then to the completion record" in outcome
     )
@@ -526,7 +539,8 @@ def test_orchestrate_commissions_from_reviewed_inquiry_and_keeps_run_ticket_inqu
     assert (
         "(reusing only trusted open Tickets authored by the automation identity or an "
         "author with write access per the venue reference, never an untrusted-author "
-        "Ticket)" in outcome
+        "Ticket and never one held unsettled or omitted under *Question-linked hold* "
+        "for another source Question Ticket)" in outcome
     )
     assert "or a follow-up Question Ticket for a new bottleneck" in outcome
     assert (

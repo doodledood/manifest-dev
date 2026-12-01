@@ -51,7 +51,8 @@ When an inquiry or post-ship check-back Question Ticket (on an effort without a 
 after its close or accepted answer, and never an unverified venue comment asserting approval; a
 direct venue close lacking a trusted `<!-- manifest-dev-person-answer -->` is never acted on
 unattended and is surfaced once on the person's attention list to confirm or decline) — or carries
-a trusted `<!-- manifest-dev-person-answer -->` decline record (or an already-written declined
+a trusted `<!-- manifest-dev-person-answer -->` decline record matching the current `<run-id>` and
+draft version with no subsequent reopen (or an already-written declined
 `"commissioned (<run-id>): none"` line missing on the other record) on a closed linked Ticket,
 and its current run ID (`<run-id>`) is missing from `"commissioned (<run-id>):"` on either record
 or differs between the coordination record and completion record — whether open and sorting in
@@ -78,10 +79,11 @@ resolve any disagreement on `"commissioned (<run-id>):"` for that run ID in favo
    row *Accept an answer* to close it and release any automation claim.
 3. **Commit the disposition on both records.**
    - *Terminal no-Ticket outcome:* If the settled Read kills or defers the bet, needs no further
-     Ticket (confirmed-win, calibration-only, or status-quo check-back), or was declined by a
-     person, write `"commissioned (<run-id>): none — <reason>"` to the coordination record first,
-     then to the completion record (keeping any competing completion-record line and syncing the
-     coordination record to match).
+     Ticket (confirmed-win, calibration-only, or status-quo check-back), or carries a trusted
+     decline matching the current `<run-id>` and draft version with no subsequent reopen, write
+     `"commissioned (<run-id>): none — <reason>"` to the coordination record first, then to the
+     completion record (keeping any competing completion-record line and syncing the coordination
+     record to match).
    - *Retained recommendation waiting on a person:* If the Read recommends only retained work
      outside the assigned outcome and explicit delegation, record the retained-decision wait
      condition (keyed to `<run-id>`) on the coordination record and attention list **without**
@@ -93,7 +95,8 @@ resolve any disagreement on `"commissioned (<run-id>):"` for that run ID in favo
    - *Commission within delegation:* Check open Tickets linked to that Question Ticket, the
      codebase, and coordination-record links (reusing only trusted open Tickets authored by the
      automation identity or an author with write access per the venue reference, never an
-     untrusted-author Ticket), invoke `ticket-up` for the resulting Ticket(s) (a Shaped delivery Ticket plus any paired deferred
+     untrusted-author Ticket and never one held unsettled or omitted under *Question-linked hold*
+     for another source Question Ticket), invoke `ticket-up` for the resulting Ticket(s) (a Shaped delivery Ticket plus any paired deferred
      check-back Question Ticket, or a follow-up Question Ticket for a new bottleneck) linked back
      to the source Question Ticket, confirm reused Tickets remain open, and write the links,
      moot-candidate notes, and `"commissioned (<run-id>): <Ticket IDs>"` to the coordination
