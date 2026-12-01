@@ -12,7 +12,7 @@ Writes self-sufficient Tickets into the project's Ticket store — from a Manife
 
 - `/ticket-up <manifest path | request | question>`.
 - Phrases its description matches: "create tickets", "ticket up the plan", "hand this to a teammate".
-- figure-out when questions stop depending on each other; `run-ticket` for follow-ups; `orchestrate` for the debt Tickets it writes, the Tickets it commissions from settled product-inquiry Reads, and the Auto grants it makes.
+- figure-out when questions stop depending on each other; `run-ticket` for follow-ups; `orchestrate` for the debt Tickets it writes, the tracked doc-upkeep Tickets and product-inquiry Tickets it commissions, and the Auto grants it makes.
 - From a Manifest it splits by Deliverable only when asked for delegation; follow-ups from another Ticket are grouped, and carry Auto only when a person, or `orchestrate --autonomous` under the grant criterion, grants it at that step, whatever the source carries; the run that found the work never does.
 - Venues: a file store, GitHub Issues, or another tracker named in the store config.
 

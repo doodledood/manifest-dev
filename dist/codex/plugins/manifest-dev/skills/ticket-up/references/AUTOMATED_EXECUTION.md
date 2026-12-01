@@ -219,8 +219,9 @@ updated in place by a later attempt:
   what decided it.
 
 The lander adds the landing reference. `orchestrate` adds a line once it has gathered the debt,
-reconciled a settled inquiry Read (`commissioned:` with Ticket IDs or `commissioned: none — <reason>`),
-or resolved each no-branch proposed project-doc update (`applied`, `ticketed: <Ticket ID>`, or
+reconciled a settled inquiry Read (`commissioned (<run-id>):` with Ticket IDs or
+`commissioned (<run-id>): none — <reason>`, keyed to the settled answer's run ID), or resolved each
+no-branch proposed project-doc update (`applied`, `ticketed: <Ticket ID>`, or
 `declined — <person>`), so each happens once.
 
 ## Landing

@@ -12,7 +12,8 @@ check fails when one of them leaves the skill, so the transcription changes with
 totality check then enumerates every consistent abstract state of an open Ticket and fails on any
 that fits no category, printing the states.
 
-Holds docs/adr/20261107-a-ready-mark-whose-orchestrator-stopped-is-adopted-not-relaunched.md.
+Holds docs/adr/20261107-a-ready-mark-whose-orchestrator-stopped-is-adopted-not-relaunched.md
+and docs/adr/20261130-post-ship-outcome-checks-use-deferred-question-tickets.md.
 """
 
 import itertools
@@ -243,6 +244,7 @@ def test_a_ticket_its_own_run_closed_is_recovered_once_reopened() -> None:
     assert category({**s, "assignee": "none"}) == "ready"
 
 
+# Holds the decision in docs/adr/20261130-post-ship-outcome-checks-use-deferred-question-tickets.md.
 def test_a_deferred_ticket_behind_planned_dependencies_stays_left_alone() -> None:
     """A paired check-back Question Ticket behind a planned delivery Ticket stays left alone."""
     s: State = {

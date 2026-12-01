@@ -183,6 +183,11 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
     )
     assert "returned by a no-branch Question run" in automation
     assert (
+        "`commissioned (<run-id>):` with Ticket IDs or "
+        "`commissioned (<run-id>): none — <reason>`, keyed to the settled answer's run ID"
+        in automation
+    )
+    assert (
         "under an outcome assignment, record its link on the coordination record first "
         "per `references/OUTCOME.md` so a crash after closing leaves it linked for recovery"
         in orchestrate
@@ -193,9 +198,11 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
     )
     assert (
         "For each closed Question Ticket in scope that this orchestrator launched or "
-        "accepted (or linked from an active outcome's coordination record), or whose "
-        "close is older than the run timeout with no orchestrator handling it"
-        in orchestrate
+        "accepted (or linked from an active outcome's coordination record that this "
+        "orchestrator owns — never while another live coordinator owns that "
+        "coordination record), or whose close is older than the run timeout with no "
+        "orchestrator handling it (and not linked from a coordination record currently "
+        "owned by another live coordinator)" in orchestrate
     )
     assert "Act only on a settled answer" in orchestrate
     assert (
@@ -221,13 +228,21 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
     assert (
         "re-read the completion record immediately before editing (if that re-read "
         "already shows a handled line for that update, skip overwriting it and close "
-        "any newly created Ticket as a duplicate before the grant step runs; otherwise "
-        "add `ticketed: <Ticket ID>` for that update while preserving all unrelated "
-        "lines such as `gathered`, `commissioned`, or sibling updates)" in orchestrate
+        "any newly created Ticket not named by that handled line as a duplicate before "
+        "the grant step runs; otherwise add `ticketed: <Ticket ID>` for that update "
+        "while preserving all unrelated lines such as `gathered`, `commissioned`, or "
+        "sibling updates)" in orchestrate
     )
     assert (
-        "close the Ticket `ticket-up` created in this check-in as a duplicate"
-        in orchestrate
+        "close the Ticket `ticket-up` created in this check-in as duplicate or "
+        "obsolete (leaving any reused Ticket unchanged) before the grant step runs "
+        "whenever the record now carries `applied`, `declined — <person>`, or "
+        "`ticketed: <another open Ticket ID>` for that update" in orchestrate
+    )
+    assert (
+        "re-read and re-add `ticketed: <this Ticket ID>` once (preserving all "
+        "unrelated lines) and re-read after, leaving any still-unmarked newly created "
+        "Ticket ungranted for the next check-in to reconcile" in orchestrate
     )
     assert (
         "writing no handled line for it while it still waits on the person, even when "
@@ -281,18 +296,18 @@ def test_orchestrate_commissions_from_reviewed_inquiry_and_keeps_run_ticket_inqu
         "before launching it" in outcome
     )
     assert (
-        "Before invoking `ticket-up` (or closing the Ticket or recording a no-commission "
-        "exit), claim coordinator ownership on the coordination record (writing this "
+        "Before any write (backfilling a prior crash, closing the Ticket via row "
+        "*Accept an answer*, invoking `ticket-up`, or recording a no-commission exit), "
+        "claim coordinator ownership on the coordination record (writing this "
         "coordinator's ID and a fresh start time) and re-read it to confirm this "
         "coordinator won, standing down if another live coordinator won." in outcome
     )
     assert (
-        'If the coordination record already carries `"commissioned"` for that '
-        "Question Ticket while its completion record still lacks it, backfill the "
-        'matching `"commissioned"` line on the completion record (re-reading it '
-        "immediately before editing and preserving all unrelated lines) without "
-        "re-commissioning, ensure every unjudged Ticket named in that "
-        '`"commissioned"` line passes through the mode\'s grant step' in outcome
+        'If the coordination record already carries `"commissioned (<run-id>):"` '
+        "matching the completion record's current run ID while its completion record "
+        "still lacks it (never matching an older attempt's run ID after a reopened "
+        "Question Ticket runs again), backfill the matching "
+        '`"commissioned (<run-id>):"` line on the completion record' in outcome
     )
     assert (
         "record its link on the coordination record *before* completing row *Accept an answer*"
@@ -306,25 +321,28 @@ def test_orchestrate_commissions_from_reviewed_inquiry_and_keeps_run_ticket_inqu
     assert (
         "update the coordination record first (recording any retained-decision wait "
         "condition for the person's attention list and a one-time "
-        '`"commissioned: none — <reason>"` line for that Question Ticket), re-read it '
-        "immediately after writing (standing down without editing the completion "
-        "record if another live coordinator won), and then re-read the Question "
-        "Ticket's completion record immediately before editing it" in outcome
+        '`"commissioned (<run-id>): none — <reason>"` line for that Question Ticket '
+        "and run ID), re-read it immediately after writing (standing down without "
+        "editing the completion record if another live coordinator won), and then "
+        "re-read the Question Ticket's completion record immediately before editing it"
+        in outcome
     )
     assert (
         "or a follow-up Question Ticket when a new bottleneck needs inquiry" in outcome
     )
     assert (
-        "update the coordination record first with those Ticket links (including any "
-        "paired check-back Question Ticket), any moot-candidate notes, and a one-time "
-        '`"commissioned"` line naming those Ticket IDs, re-read the coordination '
-        "record immediately after writing (if it now names another live coordinator "
-        "or competing commissioned Tickets for that Question Ticket, close any Tickets "
-        "newly created in this round as duplicates before the grant step runs, skip "
-        "editing the Question Ticket's completion record, and stand down), then re-read "
-        "the Question Ticket's completion record immediately before editing it to add "
-        'the matching `"commissioned"` line while preserving all unrelated lines'
+        "close any Ticket `ticket-up` newly created in this round only when it is not "
+        'named in that `"commissioned (<run-id>):"` line (and, when no matching '
+        '`"commissioned (<run-id>):"` line is present yet, only if this '
+        "coordinator's ownership claim has not timed out and the Ticket stays "
+        "unclaimed, unjudged, and unlinked on the coordination record — leaving every "
+        "adopted or reused Ticket unchanged) before the grant step runs, and stand down."
         in outcome
+    )
+    assert (
+        "route every unjudged Ticket named in that "
+        '`"commissioned (<run-id>):"` line (whether newly created or reused after a '
+        "prior crash) through the current mode's Auto grant rules" in outcome
     )
     assert (
         "Never edit tracked project docs directly in this working tree or push "
