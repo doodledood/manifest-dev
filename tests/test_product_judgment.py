@@ -237,12 +237,18 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
         "close the Ticket `ticket-up` created in this check-in as duplicate or "
         "obsolete (leaving any reused Ticket unchanged) before the grant step runs "
         "whenever the record now carries `applied`, `declined — <person>`, or "
-        "`ticketed: <another open Ticket ID>` for that update" in orchestrate
+        "`ticketed: <another Ticket ID>` for that update" in orchestrate
     )
     assert (
         "re-read and re-add `ticketed: <this Ticket ID>` once (preserving all "
         "unrelated lines) and re-read after, leaving any still-unmarked newly created "
-        "Ticket ungranted for the next check-in to reconcile" in orchestrate
+        "Ticket unjudged and held out of *Fill slots* for the next check-in to "
+        "reconcile (skipping this check-in's grant step rather than granting or "
+        "permanently withholding it)" in orchestrate
+    )
+    assert (
+        "(other than a still-unmarked newly created doc-upkeep Ticket deferred to the "
+        "next check-in above) goes to the mode's grant step" in orchestrate
     )
     assert (
         "writing no handled line for it while it still waits on the person, even when "
@@ -292,8 +298,9 @@ def test_orchestrate_commissions_from_reviewed_inquiry_and_keeps_run_ticket_inqu
         in outcome
     )
     assert (
-        "linking any pre-existing open Question Ticket on the coordination record "
-        "before launching it" in outcome
+        "claiming coordinator ownership and linking every Question Ticket — newly "
+        "created or pre-existing — on the coordination record before launching it"
+        in outcome
     )
     assert (
         "Before any write (backfilling a prior crash, closing the Ticket via row "
@@ -304,7 +311,7 @@ def test_orchestrate_commissions_from_reviewed_inquiry_and_keeps_run_ticket_inqu
     )
     assert (
         'If the coordination record already carries `"commissioned (<run-id>):"` '
-        "matching the completion record's current run ID while its completion record "
+        "matching that settled answer's run ID while its completion record "
         "still lacks it (never matching an older attempt's run ID after a reopened "
         "Question Ticket runs again), backfill the matching "
         '`"commissioned (<run-id>):"` line on the completion record' in outcome
@@ -331,12 +338,16 @@ def test_orchestrate_commissions_from_reviewed_inquiry_and_keeps_run_ticket_inqu
         "or a follow-up Question Ticket when a new bottleneck needs inquiry" in outcome
     )
     assert (
-        "close any Ticket `ticket-up` newly created in this round only when it is not "
-        'named in that `"commissioned (<run-id>):"` line (and, when no matching '
-        '`"commissioned (<run-id>):"` line is present yet, only if this '
-        "coordinator's ownership claim has not timed out and the Ticket stays "
-        "unclaimed, unjudged, and unlinked on the coordination record — leaving every "
-        "adopted or reused Ticket unchanged) before the grant step runs, and stand down."
+        "close any Ticket `ticket-up` newly created in this round only when a "
+        'matching `"commissioned (<run-id>):"` line is already present on the '
+        "coordination record and does not name it (otherwise leave newly created "
+        "Tickets open and unjudged/ungranted so an adopting winner keeps them "
+        "intact), and stand down." in outcome
+    )
+    assert (
+        "check open unclaimed unjudged automation-authored Tickets linked to that "
+        "Question Ticket and close any duplicate covering the same commissioned work "
+        'that is not named in that surviving `"commissioned (<run-id>):"` line'
         in outcome
     )
     assert (
@@ -366,8 +377,9 @@ def test_orchestrate_commissions_from_reviewed_inquiry_and_keeps_run_ticket_inqu
     )
     assert "doc-upkeep Tickets" in autonomous
     assert (
-        "Every such Ticket is explicitly granted or withheld, never left unjudged."
-        in autonomous
+        "Every such Ticket is explicitly granted or withheld, never left unjudged "
+        "(except a newly created doc-upkeep Ticket whose completion-record mark is "
+        "deferred to the next check-in per `../SKILL.md` → *Check in*)." in autonomous
     )
     assert "and Tickets this orchestrator commissioned" in propose
     assert (

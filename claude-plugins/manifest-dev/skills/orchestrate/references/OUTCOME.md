@@ -39,9 +39,10 @@ trade-offs, observed evidence and assumptions, authority and completion terms. D
 against active work and the source/case references already handled. Several messages about one
 case or cause can belong to one job. Internal reasoning and routine coordination need no Tickets.
 
-Commission a Question Ticket through `run-ticket` for focused inquiry (linking any pre-existing open
-Question Ticket on the coordination record before launching it, so a crash after a granted run
-closes it via row *Close* still leaves it linked for recovery); `run-ticket` stays
+Commission a Question Ticket through `run-ticket` for focused inquiry (claiming coordinator
+ownership and linking every Question Ticket — newly created or pre-existing — on the coordination
+record before launching it, so a crash after a granted run closes it via row *Close* still leaves
+it linked for recovery); `run-ticket` stays
 strictly inquiry-only and returns the Read on that same Ticket without spawning delivery or
 granting Auto. When a product-inquiry or post-ship check-back Question Ticket carries a settled
 answer (as `../SKILL.md` → *Check in* defines under
@@ -57,7 +58,7 @@ step). Before any write (backfilling a prior crash, closing the Ticket via row *
 invoking `ticket-up`, or recording a no-commission exit), claim coordinator ownership on the
 coordination record (writing this coordinator's ID and a fresh start time) and re-read it to
 confirm this coordinator won, standing down if another live coordinator won. If the coordination
-record already carries `"commissioned (<run-id>):"` matching the completion record's current run ID
+record already carries `"commissioned (<run-id>):"` matching that settled answer's run ID
 while its completion record still lacks it (never matching an older attempt's run ID after a
 reopened Question Ticket runs again), backfill the matching `"commissioned (<run-id>):"` line on
 the completion record (re-reading it immediately before editing and preserving all unrelated lines)
@@ -83,23 +84,25 @@ existing Ticket IDs rather than creating duplicates after a partial crash or lan
 `ticket-up` to commission the resulting Ticket(s) (a Shaped delivery Ticket plus any paired
 deferred post-ship check-back Question Ticket, or a follow-up Question Ticket when a new bottleneck
 needs inquiry) — each linked back to the source Question Ticket — re-read the coordination record
-immediately before editing, update it first with those Ticket links (including any paired
-check-back Question Ticket), any moot-candidate notes, and a one-time `"commissioned (<run-id>):"`
-line naming those Ticket IDs for that run ID, and re-read it immediately after writing. If either
-re-read shows another live coordinator now owns the coordination record or already carries
-`"commissioned (<run-id>):"` for that Question Ticket and run ID, skip editing the completion
-record, close any Ticket `ticket-up` newly created in this round only when it is not named in that
-`"commissioned (<run-id>):"` line (and, when no matching `"commissioned (<run-id>):"` line is
-present yet, only if this coordinator's ownership claim has not timed out and the Ticket stays
-unclaimed, unjudged, and unlinked on the coordination record — leaving every adopted or reused
-Ticket unchanged) before the grant step runs, and stand down. Otherwise re-read the Question
-Ticket's completion record immediately before editing it to add the matching
-`"commissioned (<run-id>):"` line while preserving all unrelated lines so restarts and retries
-never re-commission it, route every unjudged Ticket named in that `"commissioned (<run-id>):"` line
-(whether newly created or reused after a prior crash) through the current mode's Auto grant rules
-(`AUTONOMOUS.md` or `PROPOSE_AND_WAIT.md`), and name open Tickets that the Read or fresh reality
-made moot as superseded candidates on the attention list without dispatching them
-(`../../ticket-up/references/TICKET_CONVENTION.md` → *Tidy pass*). Closed Question Tickets
+immediately before editing and confirm any reused Ticket is still open, update the coordination
+record first with those Ticket links (including any paired check-back Question Ticket), any
+moot-candidate notes, and a one-time `"commissioned (<run-id>):"` line naming those Ticket IDs for
+that run ID, and re-read it immediately after writing. If either re-read shows another live
+coordinator now owns the coordination record or already carries `"commissioned (<run-id>):"` for
+that Question Ticket and run ID, skip editing the completion record, close any Ticket `ticket-up`
+newly created in this round only when a matching `"commissioned (<run-id>):"` line is already
+present on the coordination record and does not name it (otherwise leave newly created Tickets open
+and unjudged/ungranted so an adopting winner keeps them intact), and stand down. Otherwise check
+open unclaimed unjudged automation-authored Tickets linked to that Question Ticket and close any
+duplicate covering the same commissioned work that is not named in that surviving
+`"commissioned (<run-id>):"` line (leaving distinct Tickets such as doc-upkeep or human-authored
+Tickets untouched), re-read the Question Ticket's completion record immediately before editing it
+to add the matching `"commissioned (<run-id>):"` line while preserving all unrelated lines so
+restarts and retries never re-commission it, route every unjudged Ticket named in that
+`"commissioned (<run-id>):"` line (whether newly created or reused after a prior crash) through
+the current mode's Auto grant rules (`AUTONOMOUS.md` or `PROPOSE_AND_WAIT.md`), and name open
+Tickets that the Read or fresh reality made moot as superseded candidates on the attention list
+without dispatching them (`../../ticket-up/references/TICKET_CONVENTION.md` → *Tidy pass*). Closed Question Tickets
 carrying proposed project-doc updates in their completion records are handled durably and
 idempotently under `../SKILL.md` → *Check in*. Shaped work may go through
 a finite Manifest or another explicitly assigned delivery route; no mandatory chain follows from
