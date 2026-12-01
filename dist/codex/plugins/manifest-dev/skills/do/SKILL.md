@@ -168,10 +168,10 @@ form re-verifies as this section says.
   Deliverable or an amendment that adds work — gets a full look of its own. Under unchanged
   criteria, a pre-fresh-look repair that introduces a new rule, state or mechanism not present in
   the prior look (beyond tightening an existing branch) also gets that full look strictly before any
-  covering look-again gate's single fresh full look; repairs (including post-fresh-look repairs and
-  repair-check tests) never re-open a settled look-once gate or a covering look-again gate whose
-  single fresh look has already run, and repeated repair expansion steps back and simplifies under
-  the premise test above rather than looping look-once checks.
+  covering look-again gate's single fresh full look; other repairs and post-fresh-look repairs
+  (including repair-check tests) never re-open a settled look-once gate, and no repair re-opens a
+  covering look-again gate whose single fresh look has already run, and repeated repair expansion
+  steps back and simplifies under the premise test above rather than looping look-once checks.
 - **Look again.** A look-again gate keeps its continued looks, and takes any fresh look its Evidence
   names once, after repairs settle — strictly after covered Deliverables, continued looks, and
   look-once and principles repairs touching its subject settle, and at most once per gate under its

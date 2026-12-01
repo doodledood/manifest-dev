@@ -360,9 +360,9 @@ REVIEW_CONVERGENCE_CLASS: dict[tuple[str, str], tuple[str, ...]] = {
         "a pre-fresh-look repair that introduces a new rule, state or mechanism not present in"
         " the prior look (beyond tightening an existing branch) also gets that full look strictly"
         " before any covering look-again gate's single fresh full look",
-        "repairs (including post-fresh-look repairs and repair-check tests) never re-open a"
-        " settled look-once gate or a covering look-again gate whose single fresh look has"
-        " already run",
+        "other repairs and post-fresh-look repairs (including repair-check tests) never re-open a"
+        " settled look-once gate, and no repair re-opens a covering look-again gate whose single"
+        " fresh look has already run",
         "strictly after covered Deliverables, continued looks, and look-once and principles"
         " repairs touching its subject settle",
         "Check the execution log when kept (or checkpoint notes / durable attempt record under"
@@ -381,6 +381,7 @@ REVIEW_CONVERGENCE_CLASS: dict[tuple[str, str], tuple[str, ...]] = {
         " settled on head",
         "Only a completed fresh full look (`PASS` or `FAIL`) spends the latch",
         "after `FAIL` and before starting any repair edit or commit",
+        "whether repairs are open or settled",
         "resetting their fresh-look latch for the new work",
     ),
     ("manifest-dev", "ticket-up/references/AUTOMATED_EXECUTION.md"): (

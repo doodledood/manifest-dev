@@ -364,8 +364,8 @@ sides. The claim stays about the artifact.
   where the finding names a behavior, otherwise by a read against its finding — and says that this
   look and those checks are its evidence for the finished change, with no further review run owed.
   Work added after the look — such as a later Deliverable or an amendment that adds work — gets a
-  full look of its own (and a work-adding amendment extending a settled look-again gate's subject
-  re-opens that gate for the new work). Under unchanged criteria, a pre-fresh-look repair that
+  full look of its own (and a work-adding amendment extending a look-again gate's subject after its
+  single fresh look has run re-opens that gate for the new work). Under unchanged criteria, a pre-fresh-look repair that
   introduces a new rule, state or mechanism not present in the prior look (beyond tightening an
   existing branch) also gets a full look of its own strictly before any covering look-again gate's
   single fresh full look; repairs (including post-fresh-look repairs and repair-check tests) never

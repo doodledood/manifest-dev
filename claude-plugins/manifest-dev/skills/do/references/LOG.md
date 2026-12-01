@@ -68,8 +68,9 @@ SHA-256 of the Manifest file it was assessed against. Before invoking `define`, 
 `Amendment pending` entry carrying the current hash and the change asked of `define` with its
 evidence, as passed to it; after re-reading the result, close it with
 the new hash, the gates whose criteria — their text and every Manifest section their claim
-reads — changed, and any settled look-again gates whose subject a work-adding amendment extended
-(resetting their fresh-look latch for the new work). On resume, hash the Manifest. A verdict carrying the current hash assessed the
+reads — changed, and any look-again gates whose single fresh look has already run (whether repairs
+are open or settled) and whose subject a work-adding amendment extended (resetting their fresh-look
+latch for the new work). On resume, hash the Manifest. A verdict carrying the current hash assessed the
 current criteria; one carrying an older hash did too only where closed amendments lead from its
 hash to the current one without changing that gate's criteria, or a copy of the Manifest it read
 shows them unchanged, and is otherwise unverified. A
