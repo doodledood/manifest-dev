@@ -85,8 +85,9 @@ favor of the **completion record**:
      separately, recording the person's authorization in the authority/origin section of any later
      person-authorized Ticket).
    - *Commission within delegation:* Check open Tickets linked to that Question Ticket, the
-     codebase, and coordination-record links (reusing existing open Tickets after a crash), invoke
-     `ticket-up` for the resulting Ticket(s) (a Shaped delivery Ticket plus any paired deferred
+     codebase, and coordination-record links (reusing only trusted open Tickets authored by the
+     automation identity or an author with write access per the venue reference, never an
+     untrusted-author Ticket), invoke `ticket-up` for the resulting Ticket(s) (a Shaped delivery Ticket plus any paired deferred
      check-back Question Ticket, or a follow-up Question Ticket for a new bottleneck) linked back
      to the source Question Ticket, confirm reused Tickets remain open, and write the links,
      moot-candidate notes, and `"commissioned (<run-id>): <Ticket IDs>"` to the coordination

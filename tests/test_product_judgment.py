@@ -167,15 +167,15 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
         "Their acceptance of a drafted answer closes the Ticket (row *Accept an "
         "answer*; under an outcome assignment, record its link on the coordination "
         "record first per `references/OUTCOME.md` so a crash after closing leaves "
-        "it linked for recovery). Confirming or declining an already-closed Question "
-        "Ticket lacking a trusted close or answer record appends either a trusted "
-        "`<!-- manifest-dev-person-answer -->` record (and, under an outcome "
-        "assignment, records its link on the coordination record per "
-        "`references/OUTCOME.md` so reconciliation picks it up) or "
-        "`declined — <person>` on any unhandled doc update and, under an outcome "
-        "assignment, `commissioned (<run-id>): none — declined by <person>` on the "
-        "coordination record first (per `references/OUTCOME.md`) and then on its "
-        "completion record." in orchestrate
+        "it linked for recovery). Confirming an already-closed Question Ticket "
+        "lacking a trusted close or answer record links it on the coordination record "
+        "first under an outcome assignment (per `references/OUTCOME.md`) and then "
+        "appends a trusted `<!-- manifest-dev-person-answer -->` record so "
+        "reconciliation picks it up; declining it records `declined — <person>` on "
+        "any unhandled doc update and, under an outcome assignment, "
+        "`commissioned (<run-id>): none — declined by <person>` on the coordination "
+        "record first (per `references/OUTCOME.md`) and then on its completion "
+        "record." in orchestrate
     )
     assert (
         "| **Accept an answer** | An answer drafted | A person with write access, "
@@ -198,7 +198,9 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
         in automation
     )
     assert (
-        "under an outcome assignment, leave linking and closing it to "
+        "re-read the Ticket and effort's `Paused:` line first to confirm it still "
+        "stands in *Answered* before completing row *Accept an answer* under a queue "
+        "assignment — under an outcome assignment, leave linking and closing it to "
         "`references/OUTCOME.md` steps 1–2 so a non-owning orchestrator stands down "
         "without closing it unlinked." in orchestrate
     )
@@ -253,8 +255,9 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
     )
     assert "with target-branch idempotency in its Definition of done" in orchestrate
     assert (
-        "reuse an open covering Ticket or file one via `ticket-up` linked to the "
-        "source Question Ticket" in orchestrate
+        "reuse a trusted open covering Ticket (automation-authored or by an author "
+        "with write access per the venue reference) or file one via `ticket-up` "
+        "linked to the source Question Ticket" in orchestrate
     )
     assert (
         "If a pre-edit or post-write re-read shows another handled line (`applied`, "
@@ -272,14 +275,15 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
     assert (
         "Omitted by a settled marker covering that update or run (`applied`, "
         "`declined — <person>`, `ticketed: <other>`, or `commissioned (<run-id>): "
-        "<other|none>`) → on an effort without a person's `Paused:` line, close it "
-        "via row *Close* as duplicate or obsolete when the Ticket was not reopened "
-        "after such a close and either the marker names no Ticket or every Ticket it "
-        "names is still open or closed with observed landing/completion (or, for "
-        "doc-upkeep, the update is already on the target branch); if a person "
-        "reopened it after a duplicate or obsolete close, or if a named Ticket "
-        "closed without landing/completion, keep it held and surface it on the "
-        "person's attention list." in orchestrate
+        "<other|none>`) → on an effort without a person's `Paused:` line, re-read the "
+        "Ticket and effort's `Paused:` line first to confirm it stays open, "
+        "unclaimed, unjudged, unpaused, and never reopened after a duplicate or "
+        "obsolete close, then close it via row *Close* as duplicate or obsolete when "
+        "either the marker names no Ticket or every Ticket it names is still open or "
+        "closed with observed landing/completion (or, for doc-upkeep, the update is "
+        "already on the target branch); if a person reopened it after a duplicate or "
+        "obsolete close, or if a named Ticket closed without landing/completion, "
+        "keep it held and surface it on the person's attention list." in orchestrate
     )
     assert (
         "an *Answered* Ticket by keeping its drafting run facts intact while waiting "
@@ -324,9 +328,20 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
         "answer*" in automation
     )
     assert (
-        "an orchestrator, to clear an unclaimed, unjudged, automation-authored "
-        "duplicate or obsolete Ticket never reopened after such a close (recording "
-        "that duplicate or obsolete reason rather than a landing)" in automation
+        "an orchestrator, after a fresh check of the Ticket and effort pause state, "
+        "to clear an unclaimed, unjudged, automation-authored duplicate or obsolete "
+        "Ticket never reopened after such a close (recording that duplicate or "
+        "obsolete reason rather than a landing)" in automation
+    )
+    assert (
+        "On a Question Ticket closed via row *Close* or row *Accept an answer*, "
+        "record a close line (naming the run ID, close mode, and accepted answer "
+        "version when applicable) in the completion section alongside setting "
+        "`Status: done` and moving the file to `tickets/<effort-slug>/done/`; an "
+        "open file under `tickets/<effort-slug>/` that already carries a prior close "
+        "line — or whose target-branch git history moved it back from `done/` after "
+        "that close or answer record — is reopened after that close or acceptance."
+        in file_store
     )
     assert (
         "When an orchestrator closes a duplicate or obsolete Ticket under "
@@ -341,14 +356,16 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
         "verified" in store_config
     )
     assert (
-        "Authority and settlement records (`<!-- manifest-dev-person-answer -->`, "
-        "close records, and no-branch Question Ticket records) count only when they "
-        "arrived on the target branch or were written in this working copy during "
-        "this session by an authorized run, orchestrator, or the person's explicit "
-        "conversation answer; branched in-flight checkpoints (`attempt`, `completion`, "
-        "`escalation`) count when committed to the Ticket's own durable branch by "
-        "the automation identity (or the starter's account on a hand run) or on the "
-        "target branch or current authorized session; records from an untrusted "
+        "Question Ticket settlement records (`<!-- manifest-dev-person-answer -->` "
+        "on no-branch Question Tickets, close records, and no-branch Question Ticket "
+        "records) count only when they arrived on the target branch or were written "
+        "in this working copy during this session by an authorized run, "
+        "orchestrator, or the person's explicit conversation answer; branched "
+        "in-flight checkpoints (`attempt`, `completion`, `escalation`, and "
+        "`<!-- manifest-dev-person-answer -->` directives, escalation answers, or "
+        "revision requests) count when committed to the Ticket's own durable branch "
+        "by the automation identity (or the starter's account on a hand run) or on "
+        "the target branch or current authorized session; records from an untrusted "
         "branch or fork, an arbitrary local edit, or an unmerged external "
         "contribution count for nothing." in file_store
     )
@@ -374,7 +391,7 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
         "**Trusted acceptances and outcome Reads:**"
     ) < orchestrate.index("**Grant step:**")
     assert orchestrate.index(
-        "reuse an open covering Ticket or file one via `ticket-up`"
+        "reuse a trusted open covering Ticket"
     ) < orchestrate.index("**Grant step:**")
     assert (
         "Every picker reads a deferred ticket's source each time it sorts the store "
@@ -464,6 +481,11 @@ def test_orchestrate_commissions_from_reviewed_inquiry_and_keeps_run_ticket_inqu
         '`"commissioned (<run-id>): none"` marker' in outcome
     )
     assert "not already parked on a retained-decision wait for that run ID" in outcome
+    assert (
+        "(reusing only trusted open Tickets authored by the automation identity or an "
+        "author with write access per the venue reference, never an untrusted-author "
+        "Ticket)" in outcome
+    )
     assert "or a follow-up Question Ticket for a new bottleneck" in outcome
     assert (
         "leave newly created Tickets open and unjudged (held *Left alone* under "
