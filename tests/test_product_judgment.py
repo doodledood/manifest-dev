@@ -158,24 +158,30 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
         "in the plan behind its dependencies" in orchestrate
     )
     assert (
-        "Never act unattended on a direct venue close lacking a trusted answer record: "
-        "leave docs, Tickets, and handled lines untouched and surface that Ticket once "
-        "on the person's attention list to confirm or decline in conversation."
+        "Never act unattended on a direct venue close lacking a trusted answer record "
+        "(except recording `declined — <person>` on unhandled doc updates when a "
+        "trusted `<!-- manifest-dev-person-answer -->` decline record stands): leave "
+        "docs, Tickets, and handled lines untouched and surface that Ticket once on "
+        "the person's attention list to confirm or decline in conversation."
         in orchestrate
     )
     assert (
-        "Their acceptance of a drafted answer closes the Ticket (row *Accept an "
-        "answer*; under an outcome assignment, record its link on the coordination "
-        "record first per `references/OUTCOME.md` so a crash after closing leaves "
-        "it linked for recovery). Confirming an already-closed Question Ticket "
-        "lacking a trusted close or answer record links it on the coordination record "
-        "first under an outcome assignment (per `references/OUTCOME.md`) and then "
-        "appends a trusted `<!-- manifest-dev-person-answer -->` record so "
-        "reconciliation picks it up; declining it records `declined — <person>` on "
-        "any unhandled doc update and, under an outcome assignment, "
-        "`commissioned (<run-id>): none — declined by <person>` on the coordination "
-        "record first (per `references/OUTCOME.md`) and then on its completion "
-        "record." in orchestrate
+        "Their acceptance of a drafted answer closes the Ticket under a queue "
+        "assignment (row *Accept an answer*); under an outcome assignment, append "
+        "the trusted `<!-- manifest-dev-person-answer -->` record and leave linking "
+        "and closing it to `references/OUTCOME.md` steps 1–2 (so a non-owning "
+        "orchestrator never closes it unlinked or overwrites another live "
+        "coordinator). Confirming an already-closed Question Ticket lacking a "
+        "trusted close or answer record links it on the coordination record first "
+        "under an outcome assignment when not already linked (standing down and "
+        "telling the person linking waits for the live coordinator if another live "
+        "coordinator owns it, never overwriting) and appends a trusted "
+        "`<!-- manifest-dev-person-answer -->` record so reconciliation picks it up; "
+        "declining it appends a trusted `<!-- manifest-dev-person-answer -->` "
+        "decline record first, which *Check in* step 4 and (under an outcome "
+        "assignment) `references/OUTCOME.md` reconcile into `declined — <person>` on "
+        "any unhandled doc update and `commissioned (<run-id>): none — declined by "
+        "<person>` across both records." in orchestrate
     )
     assert (
         "| **Accept an answer** | An answer drafted | A person with write access, "
@@ -308,11 +314,17 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
     )
     assert (
         "A Question Ticket **reopened after its accepted answer** is open with an "
-        "accepted answer that closed it before it was reopened" in automation
+        "accepted answer that closed it before it was reopened and no newer draft "
+        "written since that reopen" in automation
     )
     assert (
-        "A granted Question Ticket reopened after closing via row *Close* is likewise "
-        "new work, and that earlier close no longer counts as a settled answer."
+        "A granted Question Ticket reopened after closing via row *Close* with no "
+        "newer draft written since that reopen is likewise new work, and that "
+        "earlier close no longer counts as a settled answer." in automation
+    )
+    assert (
+        "Once a post-reopen run writes a new drafted answer, it is no longer reopened "
+        "after that earlier close or acceptance and waits in *Answered* normally."
         in automation
     )
     assert (
@@ -338,9 +350,10 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
         "record a close line (naming the run ID, close mode, and accepted answer "
         "version when applicable) in the completion section alongside setting "
         "`Status: done` and moving the file to `tickets/<effort-slug>/done/`; an "
-        "open file under `tickets/<effort-slug>/` that already carries a prior close "
-        "line — or whose target-branch git history moved it back from `done/` after "
-        "that close or answer record — is reopened after that close or acceptance."
+        "open file under `tickets/<effort-slug>/` whose current run ID or draft "
+        "version matches a prior close line — or whose target-branch git history "
+        "moved it back from `done/` after that close or answer record with no newer "
+        "run's draft written since — is reopened after that close or acceptance."
         in file_store
     )
     assert (
@@ -438,6 +451,17 @@ def test_orchestrate_commissions_from_reviewed_inquiry_and_keeps_run_ticket_inqu
         "a direct venue close lacking a trusted `<!-- manifest-dev-person-answer -->` "
         "is never acted on unattended and is surfaced once on the person's attention "
         "list to confirm or decline" in outcome
+    )
+    assert (
+        "or carries a trusted `<!-- manifest-dev-person-answer -->` decline record "
+        "(or an already-written declined "
+        '`"commissioned (<run-id>): none"` line missing on the other record) on a '
+        "closed linked Ticket" in outcome
+    )
+    assert (
+        "a trusted decline record or partial declined "
+        '`"commissioned (<run-id>): none"` line not yet synced across both records'
+        in outcome
     )
     assert (
         "claiming coordinator ownership and linking every Question Ticket (newly "

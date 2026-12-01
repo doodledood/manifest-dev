@@ -50,9 +50,11 @@ When an inquiry or post-ship check-back Question Ticket (on an effort without a 
 *Check in* defines (never an unaccepted drafted answer waiting on a person, never one reopened
 after its close or accepted answer, and never an unverified venue comment asserting approval; a
 direct venue close lacking a trusted `<!-- manifest-dev-person-answer -->` is never acted on
-unattended and is surfaced once on the person's attention list to confirm or decline) — whose
-current run ID (`<run-id>`) is missing from `"commissioned (<run-id>):"` on either record or
-differs between the coordination record and completion record (whether open and sorting in
+unattended and is surfaced once on the person's attention list to confirm or decline) — or carries
+a trusted `<!-- manifest-dev-person-answer -->` decline record (or an already-written declined
+`"commissioned (<run-id>): none"` line missing on the other record) on a closed linked Ticket,
+and its current run ID (`<run-id>`) is missing from `"commissioned (<run-id>):"` on either record
+or differs between the coordination record and completion record (whether open and sorting in
 *Answered* per `../SKILL.md` → *Start* step 5, or closed and linked from the coordination
 record), reconcile it in order. On every edit, follow *The coordination record*'s re-read and
 stand-down rule, re-read the completion record before and after editing it while preserving
@@ -138,9 +140,10 @@ host wake follows the assigned observation condition and limits, not an invented
 Read the open set, any closed commissioned inquiry or check-back Question Tickets linked from
 the coordination record that still need reconciliation (missing or disagreeing
 `"commissioned (<run-id>):"` on a settled answer not already parked on a retained-decision wait
-for that run ID, an unverified direct venue close not yet surfaced for confirmation, or an
-unhandled proposed project-doc update), and the compact coordination record, then fetch source
-changes since recorded cursors or the last relevant observation.
+for that run ID, a trusted decline record or partial declined `"commissioned (<run-id>): none"`
+line not yet synced across both records, an unverified direct venue close not yet surfaced for
+confirmation, or an unhandled proposed project-doc update), and the compact coordination record,
+then fetch source changes since recorded cursors or the last relevant observation.
 Where a source offers no incremental access, keep a bounded relevant window in the coordination
 record. Never edit tracked project docs directly in this working tree or push directly to a base
 branch; route any durable `docs/PRODUCT_REALITY.md` (when kept) or other project-record update

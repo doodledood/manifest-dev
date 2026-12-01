@@ -81,9 +81,11 @@ acceptance* here, and `orchestrate`'s sort and check-in.
 - **Open** or **closed**. A Ticket **reopened after its merge** is open with a pull request that
   merged before it was reopened; that merge no longer counts as its landing. A Question Ticket
   **reopened after its accepted answer** is open with an accepted answer that closed it before it
-  was reopened; that earlier acceptance no longer counts as accepting the reopened Ticket, and it
-  is new work rather than an open drafted answer. A granted Question Ticket reopened after closing
-  via row *Close* is likewise new work, and that earlier close no longer counts as a settled answer.
+  was reopened and no newer draft written since that reopen; that earlier acceptance no longer
+  counts as accepting the reopened Ticket, and it is new work rather than an open drafted answer.
+  A granted Question Ticket reopened after closing via row *Close* with no newer draft written
+  since that reopen is likewise new work, and that earlier close no longer counts as a settled
+  answer.
 - The claim: **unclaimed**; **held by automation**, when the automation identity holds it; or
   **held by a person**, when any other account holds it.
 - **Escalated**: it carries the escalation mark.
@@ -104,7 +106,8 @@ acceptance* here, and `orchestrate`'s sort and check-in.
   escalation whose mark is now gone, marked ready a pull request that merged before the Ticket
   was reopened, or closed the Ticket, which was then reopened, or a trusted revision request is pending.
   A Ticket held by automation with no live run whose accepted answer closed it before it was reopened
-  is also **To recover**.
+  is also **To recover**. Once a post-reopen run writes a new drafted answer, it is no longer
+  reopened after that earlier close or acceptance and waits in *Answered* normally.
 - The effort: **paused by a person** while a person's `Paused:` line stands on its front item;
   **paused by an orchestrator** while any orchestrator's pause stands, one per cause. A cause is
   named by its **cause key**: the name of a required check as the venue reports it, or the host
