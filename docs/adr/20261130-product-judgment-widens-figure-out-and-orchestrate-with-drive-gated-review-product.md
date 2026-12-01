@@ -30,7 +30,7 @@ A third hypothesis — adding a standalone cold `review-product` skill in place 
 ## Consequences
 
 ### Positive
-- Preserves the single-orchestrator, widen-first architecture with zero added top-level skills or cross-distribution entry-point overhead while delivering the full measured uplift in product judgment (4/5 FAIL on `main` → 5/5 PASS on upgraded core).
+- Preserves the single-orchestrator, widen-first architecture with zero added top-level skills or cross-distribution entry-point overhead while delivering the measured in-sample uplift on product-judgment traps (4/5 FAIL on `main` → 5/5 PASS on upgraded core).
 - Keeps `figure-out`'s existing generic independent re-derivation unified rather than branching it by topic type.
 
 ### Negative

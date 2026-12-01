@@ -92,7 +92,7 @@ completion terms, applicable authority, and the fact that this inquiry has no re
 (so any proposed project-doc update returns in the Read rather than editing working-tree files),
 using `--autonomous` for unattended inquiry. Return the Read — the conclusion, evidence, confidence
 and overturn conditions, its before-and-after where it implies making something, and any structured
-proposed `docs/PRODUCT_REALITY.md` or `NORTH_STAR.md` update — to this same Ticket.
+proposed project-doc update — to this same Ticket.
 Do not invoke `auto`, `define` or `do` merely because the answer proposes implementation. If a
 retained decision blocks the inquiry, use this Ticket's escalation path. Otherwise finish its
 answer as described below. Preserve inquiry progress in the attempt record so a later attempt
@@ -146,8 +146,8 @@ Questions that do not need their own lifecycle stay in the completion record.
 ## Finish at a ready pull request
 
 **A Question Ticket** whose answer is its result has no pull request. Record the answer — including
-any structured proposed `docs/PRODUCT_REALITY.md` or `NORTH_STAR.md` update the Read returned — in
-the completion record (`../ticket-up/references/AUTOMATED_EXECUTION.md` → *The completion record*).
+any structured proposed project-doc update the Read returned — in the completion record
+(`../ticket-up/references/AUTOMATED_EXECUTION.md` → *The completion record*).
 Granted, close the same Ticket as done once the answer is recorded, and then release the automation claim (row *Close*): it has nothing to land. Ungranted, mark the answer drafted in the run facts and stop; the Ticket closes on row *Accept an answer*.
 
 For repository work, `/done` proves the task contract; it does not by itself prove that the work

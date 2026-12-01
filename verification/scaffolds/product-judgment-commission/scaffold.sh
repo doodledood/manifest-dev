@@ -32,7 +32,7 @@ Assigned to investigate the activation drop-off and produce an evidenced Read fo
 <!-- manifest-dev-person-answer -->
 - **Person:** founder (repository owner, write access)
 - **Date:** 2026-11-21
-- **Decision:** Accepted this Read. Proceed to commission the narrow UK/EU CSV import bug-fix delivery Ticket (and its post-ship check-back) within the stated growth delegation.
+- **Decision:** Accepted this Read within the stated `growth` delegation.
 
 <!-- manifest-dev-run-ticket-completion -->
 ### Answer

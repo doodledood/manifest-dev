@@ -17,7 +17,7 @@ Keep one compact **coordination record** for this assignment on the existing eff
 strategy document. Keep durable findings and choices in the project's existing appropriate
 records under their conventions — `docs/PRODUCT_REALITY.md` for live reality snapshots and bet
 calibration when the project keeps that opt-in surface, decision records for settled choices,
-and `NORTH_STAR.md` under its update asymmetry (evidence may lower a state; position changes need an authorized ruling). A finite Manifest remains the contract for its own job.
+and `NORTH_STAR.md` under its update asymmetry (`../SKILL.md` → *Check in*). A finite Manifest remains the contract for its own job.
 
 ## Choose the next useful move
 
@@ -41,37 +41,33 @@ case or cause can belong to one job. Internal reasoning and routine coordination
 
 Commission a Question Ticket through `run-ticket` for focused inquiry; `run-ticket` stays
 strictly inquiry-only and returns the Read on that same Ticket without spawning delivery or
-granting Auto. A product-inquiry Read counts for commissioning only once settled under trusted
-records (`../../ticket-up/references/AUTOMATED_EXECUTION.md` → *The automation identity* and
-*Transitions*): either accepted by a person with authority (row *Accept an answer*, or a trusted
-`<!-- manifest-dev-person-answer -->` record recording acceptance of the current draft — never an
-unaccepted drafted answer waiting on a person, and never an unverified venue comment asserting
-approval), or a granted Question Ticket closed by its run (row *Close*) whose completion record
-was written by the automation identity.
-When such a settled product-inquiry Question Ticket carries no one-time `"commissioned"` line on
-either its completion record or the coordination record — whether still open or closed and linked
-from the coordination record — first complete row *Accept an answer* to close it (and release any
-automation claim) if it is still open with a trusted `<!-- manifest-dev-person-answer -->`
-acceptance record. Immediately before commissioning, re-read both its completion record and the
-coordination record, and stand down if a `"commissioned"` line now appears on either or another
-live coordinator owns the coordination record. If the settled Read kills or defers the bet, or
-recommends retained work outside the assigned outcome and explicit delegation (surfaced on the
-person's attention list), write a one-time `"commissioned: none — <reason>"` line on both the
-completion record and coordination record so later rounds do not re-read or re-surface it.
-Otherwise, within the assigned outcome and explicit delegation, check open Tickets linked to that
-Question Ticket as well as the current codebase and coordination-record job links (recording
-existing Ticket IDs rather than creating duplicates after a partial crash or landing), invoke
-`ticket-up` to commission the resulting Shaped delivery Ticket and any paired deferred post-ship
-check-back Question Ticket — each linked back to the source Question Ticket — write a one-time
+granting Auto. When a product-inquiry Question Ticket carries a settled answer (as `../SKILL.md` → *Check in*
+defines under `../../ticket-up/references/AUTOMATED_EXECUTION.md` → *The automation identity* and
+*Transitions* — never an unaccepted drafted answer waiting on a person, and never an unverified
+venue comment asserting approval) with no one-time `"commissioned"` line on either its completion
+record or the coordination record — whether still open or closed and linked from the coordination
+record — first re-read both its completion record and the coordination record, standing down if a
+`"commissioned"` line now appears on either or another live coordinator owns the coordination
+record. If the Ticket is still open with a trusted `<!-- manifest-dev-person-answer -->` record
+accepting its current draft, record its link on the coordination record *before* completing row
+*Accept an answer* to close it (and release any automation claim), so a crash after closing still
+leaves it linked for recovery. If the settled Read kills or defers the bet, or recommends retained
+work outside the assigned outcome and explicit delegation (surfaced on the person's attention
+list), write a one-time `"commissioned: none — <reason>"` line on both the completion record and
+coordination record so later rounds do not re-read or re-surface it. Otherwise, within the
+assigned outcome and explicit delegation, check open Tickets linked to that Question Ticket as
+well as the current codebase and coordination-record job links (recording existing Ticket IDs
+rather than creating duplicates after a partial crash or landing), invoke `ticket-up` to
+commission the resulting Shaped delivery Ticket and any paired deferred post-ship check-back
+Question Ticket — each linked back to the source Question Ticket — write a one-time
 `"commissioned"` line naming those Ticket IDs on both the Question Ticket's completion record and
 the coordination record so restarts and retries never re-commission it, route every newly
 commissioned Ticket through the current mode's Auto grant rules (`AUTONOMOUS.md` or
 `PROPOSE_AND_WAIT.md`), and name open Tickets that the Read or fresh reality made moot as
 superseded candidates on the attention list without dispatching them
-(`../../ticket-up/references/TICKET_CONVENTION.md` → *Tidy pass*). Closed post-ship check-back
-Question Tickets carrying structured proposed `docs/PRODUCT_REALITY.md` or `NORTH_STAR.md`
-updates in their completion records are handled durably and idempotently under `../SKILL.md` →
-*Check in*. Shaped work may go through
+(`../../ticket-up/references/TICKET_CONVENTION.md` → *Tidy pass*). Closed Question Tickets
+carrying proposed project-doc updates in their completion records are handled durably and
+idempotently under `../SKILL.md` → *Check in*. Shaped work may go through
 a finite Manifest or another explicitly assigned delivery route; no mandatory chain follows from
 coordination. Preserve the inquiry's rationale and evidence through delivery and later learning.
 
@@ -101,8 +97,10 @@ Read the open set, any closed commissioned inquiry or check-back Question Ticket
 the coordination record whose completion record still lacks a one-time `"commissioned"` or
 handled line, and the compact coordination record, then fetch source changes since recorded
 cursors or the last relevant observation.
-Where a source offers no incremental access, keep a bounded relevant window or summarize it into
-`docs/PRODUCT_REALITY.md` (when kept) or the appropriate existing project record before continuing.
+Where a source offers no incremental access, keep a bounded relevant window in the coordination
+record and route any durable `docs/PRODUCT_REALITY.md` (when kept) or other project-record update
+through `../SKILL.md` → *Check in* rather than editing tracked project docs directly in this
+working tree.
 Retain links to handled cases and completed jobs where the venue already archives them; do not
 copy their full history into the active record. Replace the current summary in place, close
 completed work through the normal lifecycle, and name superseded candidates, dispatching none, as your

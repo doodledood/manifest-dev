@@ -5,7 +5,7 @@ No plan waits for approval. Show the plan as the record of what starts, then act
 ## Fill slots
 
 At each check-in, rank the ready work again and fill useful authorized slots, up to `--max-batch` live
-runs. Granted Tickets run end to end and land. Dispatchable Tickets without a grant run up to a ready pull request, or a drafted answer, and wait on the person; they never land here, and a drafted answer is never accepted here (`../../ticket-up/references/AUTOMATED_EXECUTION.md` → *Transitions*, rows *Land* and *Accept an answer*).
+runs. Granted Tickets run end to end and land. Dispatchable Tickets without a grant run up to a ready pull request, or a drafted answer, and wait on the person; they never land here, and an unaccepted drafted answer is never accepted here without a trusted acceptance record (`../../ticket-up/references/AUTOMATED_EXECUTION.md` → *Transitions*, rows *Land* and *Accept an answer*).
 
 Whatever needs the person goes on the list of what waits on them (`../SKILL.md` → *Check in*),
 never into a slot. Assigned inquiry and shaping can run unattended
@@ -14,7 +14,7 @@ An outcome assignment uses `OUTCOME.md` to commission that inquiry before dispat
 
 ## Grant Auto where the criterion holds
 
-For each Ticket an agent wrote that is not judged — such as debt Tickets, repair Tickets, doc-upkeep Tickets, follow-ups runs wrote, and Tickets this orchestrator commissioned from settled product-inquiry Reads within explicit delegation — apply the convention's grant criterion, and grant or withhold as `../../ticket-up/references/AUTOMATED_EXECUTION.md` → *Transitions*, rows *Grant* and *Withhold*, say: a grant names `orchestrate --autonomous` as the grantor, and a withhold records why, with the Ticket listed as awaiting a person's grant. Paired deferred check-back Question Tickets and commissioned inquiry Question Tickets are judged under the same rule — granted where delegation and the criterion cover them, or explicitly withheld for a person's review, never left unjudged. A judged Ticket is not judged again: a grant a person withdrew stays withdrawn, and a withhold naming a person who was asked leaves the grant to that person: list the Ticket as awaiting their grant.
+For each Ticket an agent wrote that is not judged — such as debt, repair, or doc-upkeep Tickets, follow-ups runs wrote, and Tickets this orchestrator commissioned (including inquiry and paired check-back Question Tickets) within explicit delegation — apply the convention's grant criterion, and grant or withhold as `../../ticket-up/references/AUTOMATED_EXECUTION.md` → *Transitions*, rows *Grant* and *Withhold*, say: a grant names `orchestrate --autonomous` as the grantor, and a withhold records why, with the Ticket listed as awaiting a person's grant. Every such Ticket is explicitly granted or withheld, never left unjudged. A judged Ticket is not judged again: a grant a person withdrew stays withdrawn, and a withhold naming a person who was asked leaves the grant to that person: list the Ticket as awaiting their grant.
 Re-read the Ticket after granting: where two grant decisions now stand,
 `../../ticket-up/references/AUTOMATED_EXECUTION.md` → *The attempt record* says which decides and how
 the other is taken back. A refactor whose direction is retained does not receive a grant here; explicit

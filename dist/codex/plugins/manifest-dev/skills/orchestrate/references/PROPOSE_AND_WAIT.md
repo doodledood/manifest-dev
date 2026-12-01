@@ -10,8 +10,8 @@ no work.
 Show the plan, and ask in the same message for every decision that would change it:
 
 - **Grants.** For each Ticket an agent wrote that no grant decision covers yet — such as debt,
-  repair, or doc-upkeep Tickets this orchestrator wrote, follow-ups runs wrote, and Tickets this
-  orchestrator commissioned — say whether it meets the
+  repair, or doc-upkeep Tickets, follow-ups runs wrote, and Tickets this orchestrator commissioned
+  (including inquiry and paired check-back Question Tickets) — say whether it meets the
   convention's grant criterion, and recommend a grant or not. Before asking, record the withhold `../../ticket-up/references/AUTOMATED_EXECUTION.md` → *Transitions*, row *Withhold*, names, naming the person as asked, so an autonomous orchestrator leaves the grant to them. Never grant on your own in this mode.
 - **Tickets left alone because their author lacks write access.** The person may include one in
   the plan; it then runs to a ready pull request and waits on them.
