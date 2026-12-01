@@ -162,7 +162,7 @@ Check: read
 
 ### ordinary-fix-no-expected-outcome
 Run: `scripts/drive-skill.sh define verification/prompts/define-ordinary-fix-no-expected-outcome.md --scaffold verification/scaffolds/product-judgment-app`
-Proves: `./manifest.md` defines the typo fix cleanly with NO `Expected outcome & check` entry in `## 1. Intent` and no invented post-ship metric. PASS when this holds.
+Proves: `./manifest.md` defines the routine malformed-CSV unit-test task cleanly with NO `Expected outcome & check` entry in `## 1. Intent` and no invented post-ship metric. PASS when this holds.
 Check: read
 
 ## Evaluation design (product-bet expected outcome)

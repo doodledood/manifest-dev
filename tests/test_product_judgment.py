@@ -34,6 +34,10 @@ def test_figure_out_product_probes_and_feature_composition(root: Path) -> None:
         "Compose `PRODUCT.md` with `FEATURE.md` whenever a feature request proposes "
         "user-facing change or chooses what to build next" in figure_out
     )
+    assert (
+        "The same Read-only rule applies when the session has no writable branch for "
+        "project docs (do not edit repository files)." in autonomous
+    )
     # review-product was dropped on paired drive evidence (ADR 20261102).
     assert not (root / "review-product").exists()
     assert "review-product" not in figure_out
@@ -163,22 +167,24 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
         "close is older than the run timeout with no orchestrator handling it"
         in orchestrate
     )
+    assert "Verify settled provenance first" in orchestrate
+    assert '"handled: skipped — unaccepted"' in orchestrate
+    assert '"handled: already on disk"' in orchestrate
     assert (
-        "Apply `docs/PRODUCT_REALITY.md` updates only when the project already keeps "
-        "that opt-in file (never create it unattended), idempotently from the file "
-        "currently on disk" in orchestrate
-    )
-    assert (
-        "apply `NORTH_STAR.md` updates strictly under its update asymmetry"
-        in orchestrate
-    )
-    assert (
-        "Never leave an uncommitted dirty file in the working tree or push directly to "
-        "a protected base branch" in orchestrate
+        "never edit tracked project docs directly in this orchestrator's working tree "
+        "or push directly to a base branch" in orchestrate
     )
     assert (
         "file one tracked doc-upkeep Ticket via `ticket-up` linked to the source "
         "Question Ticket" in orchestrate
+    )
+    # Doc-upkeep Ticket filing precedes the Check-in grant step so new Tickets are judged.
+    assert orchestrate.index("file one tracked doc-upkeep Ticket") < orchestrate.index(
+        "Every Ticket an agent wrote"
+    )
+    assert (
+        "Every picker reads a deferred ticket's source each time it sorts the store "
+        "once any open dependencies have closed" in convention
     )
     assert (
         "a post-ship check-back **Question Ticket** may carry both a structural "
@@ -211,9 +217,18 @@ def test_orchestrate_commissions_from_reviewed_inquiry_and_keeps_run_ticket_inqu
     )
     assert "never an unaccepted drafted answer waiting on a person" in outcome
     assert "never an unverified venue comment asserting approval" in outcome
-    assert 'writes a one-time `"commissioned"` line naming those Ticket IDs' in outcome
+    assert "first complete row *Accept an answer* to close it" in outcome
     assert (
-        "names open Tickets that the Read or fresh reality made moot as superseded "
+        "Immediately before commissioning, re-read both its completion record and the "
+        "coordination record" in outcome
+    )
+    assert '"commissioned: none — <reason>"' in outcome
+    assert (
+        'write a one-time `"commissioned"` line naming those Ticket IDs on both the '
+        "Question Ticket's completion record and the coordination record" in outcome
+    )
+    assert (
+        "name open Tickets that the Read or fresh reality made moot as superseded "
         "candidates on the attention list without dispatching them" in outcome
     )
     assert "supersedes open Tickets" not in outcome
@@ -229,6 +244,7 @@ def test_orchestrate_commissions_from_reviewed_inquiry_and_keeps_run_ticket_inqu
         "Tickets this orchestrator commissioned from settled product-inquiry Reads "
         "within explicit delegation" in autonomous
     )
+    assert "doc-upkeep Tickets" in autonomous
     assert (
         "Paired deferred check-back Question Tickets and commissioned inquiry Question "
         "Tickets are judged under the same rule" in autonomous

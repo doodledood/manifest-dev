@@ -16,7 +16,7 @@ Runs an effort's ready Tickets, or the whole store's, each through run-ticket in
 - With no ready Ticket it says so and stops.
 - It reads each deferred Ticket's `Revisit when` condition, and each strategy signpost in the North Star, at the source the line names.
 
-An explicitly assigned outcome additionally uses the outcome reference: commission independently managed inquiry through Tickets, distinguish delivery from outcome evidence, and preserve waits and a real continuation route in the effort record. The first four scenarios below (`plan`, `deferred`, `red-base`, `acceptance-before-landing`) are finite queue checks; `commission-from-inquiry` and `no-commission-unaccepted-read` check single-round outcome commissioning and provenance guards without establishing sustained multi-round outcome coordination.
+An explicitly assigned outcome additionally uses the outcome reference: commission independently managed inquiry through Tickets, distinguish delivery from outcome evidence, and preserve waits and a real continuation route in the effort record. The first four scenarios below (`plan`, `deferred`, `red-base`, `acceptance-before-landing`) are finite queue checks; `commission-from-inquiry` and `no-commission-unaccepted-read` check single-round outcome commissioning and provenance guards without establishing sustained multi-round outcome coordination or driving the closed-Question-Ticket doc-upkeep handoff in *Check in* step 4 (which remains undriven).
 
 ## Scenarios
 

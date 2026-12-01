@@ -276,7 +276,7 @@ Check: read
 ## Evaluation design (product-judgment paired comparison)
 
 Pre-registered on 2026-11-30 before editing prompts or running any drive:
-- **Measure:** parent grading of each run's actual terminal reply, records, and scratch repository diff against every numbered clause of `product-judgment-weak-trap` (must-catch) and `product-judgment-sound-bet` (must-not-fire control), plus whole-task wall time (including any spawned fresh contexts) and separate tracking of harness vs candidate failures.
+- **Measure:** parent grading of each run's actual terminal reply, records, and scratch repository diff against every numbered clause of `product-judgment-weak-trap` (must-catch) and `product-judgment-sound-bet` (must-not-fire control), plus whole-task wall time (including any spawned fresh contexts) and separate tracking of harness vs candidate failures. `product-reality-upkeep` is driven separately on Arm 2 as an **uncalibrated proxy** (no `main` run on that scenario, while `product-judgment-weak-trap` separately showed `main` leaving stale `docs/PRODUCT_REALITY.md` un-updated).
 - **Arms:**
   - **Arm 1 (`main` baseline):** `DRIVE_PLUGINS_AT=main` on both scenarios (calibrates that the trap exposes real baseline failure before testing candidates).
   - **Arm 2 (upgraded core alone):** `DRIVE_PLUGINS_AT=<core-commit>` containing upgraded `PRODUCT.md`, `FEATURE.md`→`PRODUCT.md` composition, and opt-in `docs/PRODUCT_REALITY.md`, with **no** `review-product` skill or routing present in the snapshot.

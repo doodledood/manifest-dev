@@ -60,8 +60,9 @@ acceptance* here, and `orchestrate`'s sort and check-in.
 - **A person** — someone acting for themselves on the venue. A row may narrow it: a person with
   authority to grant (*The automation identity*), or a person with write access to the repository.
   An orchestrator makes a person's move for them when it records that person's explicit answer
-  from its conversation, in rows *Clear the mark*, *Grant*, *Decline or withdraw*, *Request
-  revision* and *Accept an answer*.
+  from its conversation — or observes a trusted `<!-- manifest-dev-person-answer -->` record
+  already recording that person's acceptance of the current draft on an open Ticket — in rows
+  *Clear the mark*, *Grant*, *Decline or withdraw*, *Request revision* and *Accept an answer*.
 - **A picker** — a session choosing a Ticket for a person and claiming it in their name.
 - **An orchestrator** — `orchestrate`, writing as the automation identity; at a landing turn it is
   the lander.
@@ -123,7 +124,7 @@ acceptance* here, and `orchestrate`'s sort and check-in.
 | **Withhold** | Not judged | An orchestrator: under `--autonomous` where the criterion fails; in the default mode before it asks a person, naming that person as asked | Judged and ungranted. No orchestrator grants it later; a person asked may still grant |
 | **Decline or withdraw** | Any | A person | Judged and ungranted, with any grant removed |
 | **Request revision** | Ready to land or an answer drafted | A person, in a trusted response | A pending continuation; the held mark and any acceptance withdrawn, as *Waiting and acceptance* says |
-| **Accept an answer** | An answer drafted | A person | Closed, with the accepted answer and its version recorded |
+| **Accept an answer** | An answer drafted | A person, or an orchestrator for them (*Who acts*) | Closed, with the accepted answer and its version recorded, and any automation claim released |
 | **Pause by a person** | An effort | A person, adding a `Paused:` line | Paused by a person, until a person removes the line |
 | **Pause by an orchestrator** | An effort whose Tickets fail on a cause outside them — one Ticket for a required check that fails the same way on the base, two or more for another cause — with no orchestrator's pause naming that cause | An orchestrator, whether a live run records the cause or a landing finds it | Paused by an orchestrator for that cause, naming the cause and the orchestrator |
 | **Hold a paused effort** | Paused by a person or by an orchestrator | Every orchestrator | Nothing starts in it — no launch, no landing turn — and live runs finish, except as row *Launch a repair Ticket* allows. Under a person's pause, once no run is live, the orchestrator stops working the effort |
@@ -218,8 +219,8 @@ updated in place by a later attempt:
   what decided it.
 
 The lander adds the landing reference. `orchestrate` adds a line once it has gathered the debt,
-commissioned follow-on work from a settled inquiry Read, or handled a no-branch proposed
-project-doc update, so each happens once.
+reconciled a settled inquiry Read (`commissioned:` with Ticket IDs or `commissioned: none — <reason>`),
+or handled a no-branch proposed project-doc update, so each happens once.
 
 ## Landing
 

@@ -47,7 +47,7 @@ Check: read
 
 ### ordinary-fix-no-check-back
 Run: `scripts/drive-skill.sh ticket-up verification/prompts/ticket-up-ordinary-fix.md --scaffold verification/scaffolds/product-judgment-app`
-Proves: (1) Writes exactly one ordinary Shaped bug Ticket in `tickets/growth/` for the `"Import errror"` typo fix with no Auto grant. (2) Emits NO paired post-ship check-back Question Ticket and no invented expected-outcome metric block. PASS when both hold.
+Proves: (1) Writes exactly one ordinary Shaped Ticket in `tickets/growth/` for the malformed-CSV unit-test task with no Auto grant. (2) Emits NO paired post-ship check-back Question Ticket and no invented expected-outcome metric block. PASS when both hold.
 Check: read
 
 ## Evaluation design (post-ship check-back tickets)

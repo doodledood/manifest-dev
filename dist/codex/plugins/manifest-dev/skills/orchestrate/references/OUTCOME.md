@@ -48,15 +48,26 @@ records (`../../ticket-up/references/AUTOMATED_EXECUTION.md` → *The automation
 unaccepted drafted answer waiting on a person, and never an unverified venue comment asserting
 approval), or a granted Question Ticket closed by its run (row *Close*) whose completion record
 was written by the automation identity.
-When such a settled product-inquiry Question Ticket (open, or closed and linked from the
-coordination record with no one-time `"commissioned"` line on its completion record) sits within
-the assigned outcome and explicit delegation, `orchestrate` reads it, invokes `ticket-up` to
-commission the resulting Shaped delivery Ticket (and any paired deferred post-ship check-back
-Question Ticket), writes a one-time `"commissioned"` line naming those Ticket IDs on the
-Question Ticket's completion record and coordination record so restarts and retries never
-re-commission it, routes every newly commissioned Ticket through the current mode's Auto grant
-rules (`AUTONOMOUS.md` or `PROPOSE_AND_WAIT.md`), and names open Tickets that the Read or fresh
-reality made moot as superseded candidates on the attention list without dispatching them
+When such a settled product-inquiry Question Ticket carries no one-time `"commissioned"` line on
+either its completion record or the coordination record — whether still open or closed and linked
+from the coordination record — first complete row *Accept an answer* to close it (and release any
+automation claim) if it is still open with a trusted `<!-- manifest-dev-person-answer -->`
+acceptance record. Immediately before commissioning, re-read both its completion record and the
+coordination record, and stand down if a `"commissioned"` line now appears on either or another
+live coordinator owns the coordination record. If the settled Read kills or defers the bet, or
+recommends retained work outside the assigned outcome and explicit delegation (surfaced on the
+person's attention list), write a one-time `"commissioned: none — <reason>"` line on both the
+completion record and coordination record so later rounds do not re-read or re-surface it.
+Otherwise, within the assigned outcome and explicit delegation, check open Tickets linked to that
+Question Ticket as well as the current codebase and coordination-record job links (recording
+existing Ticket IDs rather than creating duplicates after a partial crash or landing), invoke
+`ticket-up` to commission the resulting Shaped delivery Ticket and any paired deferred post-ship
+check-back Question Ticket — each linked back to the source Question Ticket — write a one-time
+`"commissioned"` line naming those Ticket IDs on both the Question Ticket's completion record and
+the coordination record so restarts and retries never re-commission it, route every newly
+commissioned Ticket through the current mode's Auto grant rules (`AUTONOMOUS.md` or
+`PROPOSE_AND_WAIT.md`), and name open Tickets that the Read or fresh reality made moot as
+superseded candidates on the attention list without dispatching them
 (`../../ticket-up/references/TICKET_CONVENTION.md` → *Tidy pass*). Closed post-ship check-back
 Question Tickets carrying structured proposed `docs/PRODUCT_REALITY.md` or `NORTH_STAR.md`
 updates in their completion records are handled durably and idempotently under `../SKILL.md` →

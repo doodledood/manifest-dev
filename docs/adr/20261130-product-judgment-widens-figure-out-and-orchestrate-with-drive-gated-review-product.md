@@ -7,7 +7,7 @@ Accepted
 Strategy
 
 ## Decided by
-The user (direction and paired-drive gate); paired-drive drop applied per the pre-registered keep/drop bar (`20261102-an-addition-that-costs-every-run-earns-its-place-by-evidence`).
+The user (direction and paired-drive gate); An agent in an unattended run, with no review — applied the `review-product` drop under the user's explicit pre-registered paired-drive keep/drop bar (`20261102-an-addition-that-costs-every-run-earns-its-place-by-evidence`).
 
 ## Context
 In practice, agent product judgment breaks trust before ticketing: agents invent plausible local features instead of diagnosing the binding bottleneck against `NORTH_STAR.md`, weighing rival levers (including non-code moves and deletion) on opportunity cost, or setting falsifiable post-ship predictions and kill bars. Code inspection verified two structural causes: (1) `figure-out/tasks/PRODUCT.md` lacked binding-bottleneck, rival-bet, and falsifiable-prediction/kill-bar probes, and `figure-out/SKILL.md` let `FEATURE.md` bypass `PRODUCT.md`; and (2) `NORTH_STAR.md` was consumed defensively as a guardrail rather than as an active driver of what to bet on.
