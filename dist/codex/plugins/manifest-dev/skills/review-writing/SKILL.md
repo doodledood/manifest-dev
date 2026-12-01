@@ -7,7 +7,9 @@ user-invocable: true
 # review-writing — review prose in its own register
 
 Report where a text departs from the writing standard that governs it. Review only: you find and
-explain, the author decides and edits.
+explain, the author decides and edits. Review scheduling belongs to the caller: report only on the
+text you were given, and never advise or remind the caller to launch another review round or fresh
+look.
 
 ## Input
 

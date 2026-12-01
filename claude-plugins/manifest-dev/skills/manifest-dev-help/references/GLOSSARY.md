@@ -69,13 +69,14 @@ old pass. New external evidence can still
 show a real failure in material already reviewed.
 
 ### Look Once / Look Again
-<!-- context: e404c7a49f7b -->
+<!-- context: e6054614a06d -->
 A review gate tells in its Evidence how it ends after repairs. A look-once gate, for advisory
-qualities, tests, scripts and docs, gets one full review, and then each repair gets only a check.
-A look-again gate, for product behavior, gets a review after each group of repairs. When no later
-review comes after the run, it also gets one new full review at the end. On high-risk work,
-operational readiness is a look-again gate too. Without this rule, each
-repair can start a new review, and the run does not stop.
+qualities, uncovered principles checks, tests, scripts and docs, gets one full review, and then
+each repair gets only a check. A look-again gate, for product behavior, gets a review after each
+group of repairs. When no later review comes after the run, it gets one new full review after
+other repairs settle, and its fixes get only checks. On high-risk work that changes operational
+or runtime surfaces, operational readiness looks again too. Without this rule, each repair can
+start a new review, and the run does not stop.
 
 ### Process Guidance
 <!-- context: abb3d0948b40 -->

@@ -41,7 +41,13 @@ followed, or that no entry applied.
 
 Choose solutions that make the outcome durable and the next change easier to get right; the initial plan is yours to change. A disposable draft is the exception: a throwaway rendering, such as one page with fake data, made only so a person can react to what they cannot yet put into words, which a Deliverable may ask for. Keep it outside the project's files, as finished as that person expects, shown in minutes rather than late, and never perfected or verified beyond reaching that person with the question it poses. The choice it poses waits for that person's reaction, and work that depends on the choice is blocked on that reaction until it arrives. What the run makes durable is the decision and the criteria their reaction draws out, never the draft. Appetite — the size of change the problem is worth — may be revised by amendment (*Amendments*), never to excuse excess already produced. The Outcome, hard exclusions, hard requirements and permissions stay fixed without authorization from their source, and absence from an exclusion list authorizes nothing unrelated beyond the fixes *What holds for every gate* asks of every run.
 
-An obligation is blocked only when no authorized path remains after investigating credible alternatives: it needs knowledge, access or authority the run lacks, or a change to the Outcome or a hard requirement. A failed approach is yours to redesign rather than repeat; track related repairs by the underlying promise they try to satisfy, across finding IDs and commits. Keep that promise, its source in the accepted contract, attempted repairs and their outcomes in the execution log or checkpoint notes. When two repairs on that promise have failed, test the premise against the contract, Appetite and scope before a third: determine whether the promise is actually owed and whether a simpler repair meets it. A repair's commit wording does not strengthen acceptance. Preserve the Outcome and hard promises; correct a mistaken working claim through amendment. Overall plan approval does not make an agent's choice hard. A false hard premise follows the blocker rule. Where there is always one more thing to try, evidence, never a count of tries, says when a gate is out of reach: a measured limiter that every remaining authorized option leaves in place, recent attempts that no longer move the result beyond its run-to-run noise, or two gates where repairing one fails the other. The burden of proof is the run's: the limiter measured rather than guessed, and credible, materially different authorized approaches tried or ruled out by demonstrated evidence. A limiter may rule out a family of options without implementing each hypothetical variant; a plausible redesign, replacement or other approach that could evade it remains actionable. Difficulty, cost, a flat result from one approach or a retry count does not establish futility. Until credible alternatives are resolved, the gate is not out of reach and the work goes on. Any of these, so earned, makes it blocked when it needs a change to the Outcome or a hard requirement; its blocker names the best result reached, the limiter, the attempts made and the requirement change that would unblock it, and the bar stays as written. Surface a blocker promptly with its evidence and the intervention it needs, then continue useful independent work that does not guess the blocked decision; invoke `/escalate` only when no useful independent work remains (*How a run ends*, below). An external process still running is a wait, never completion.
+An obligation is blocked only when no authorized path remains after investigating credible alternatives: it needs knowledge, access or authority the run lacks, or a change to the Outcome or a hard requirement. A failed approach is yours to redesign rather than repeat; track related repairs by the underlying promise they try to satisfy, across finding IDs and commits. Keep that promise, its source in the accepted contract, attempted repairs and their outcomes in the execution log or checkpoint notes. When two repairs on that promise have failed — or when two consecutive repair batches on the same
+area introduce new defects in what those repairs added or materially expand the solution beyond the
+Manifest's initial shape and Appetite — test the premise against the contract, Appetite and scope
+before a third: determine whether the promise is actually owed and whether stepping back to
+simplify, reshape, or model the interactions (such as state transitions with a scratch
+state-explorer script) meets it better than layering on another workaround, without waiving any
+binding defect. A repair's commit wording does not strengthen acceptance. Preserve the Outcome and hard promises; correct a mistaken working claim through amendment. Overall plan approval does not make an agent's choice hard. A false hard premise follows the blocker rule. Where there is always one more thing to try, evidence, never a count of tries, says when a gate is out of reach: a measured limiter that every remaining authorized option leaves in place, recent attempts that no longer move the result beyond its run-to-run noise, or two gates where repairing one fails the other. The burden of proof is the run's: the limiter measured rather than guessed, and credible, materially different authorized approaches tried or ruled out by demonstrated evidence. A limiter may rule out a family of options without implementing each hypothetical variant; a plausible redesign, replacement or other approach that could evade it remains actionable. Difficulty, cost, a flat result from one approach or a retry count does not establish futility. Until credible alternatives are resolved, the gate is not out of reach and the work goes on. Any of these, so earned, makes it blocked when it needs a change to the Outcome or a hard requirement; its blocker names the best result reached, the limiter, the attempts made and the requirement change that would unblock it, and the bar stays as written. Surface a blocker promptly with its evidence and the intervention it needs, then continue useful independent work that does not guess the blocked decision; invoke `/escalate` only when no useful independent work remains (*How a run ends*, below). An external process still running is a wait, never completion.
 
 ## Amendments
 
@@ -75,7 +81,9 @@ Another run, or a person through `define`, can change the same Manifest while th
 the last write wins. Hash the Manifest each time you read it. Before amending and before reporting
 completion, hash it again; when the hash differs from the one this run last read or wrote, re-read
 the Manifest, treat as unverified each gate whose criteria changed or can no longer be shown
-unchanged. The file as it now reads is the contract: an amendment of this run's that it no longer
+unchanged, and reset the fresh-look latch of any look-again gate whose subject newly added work
+extends (recording the reset in the execution log when kept, checkpoint notes, or durable attempt
+record). The file as it now reads is the contract: an amendment of this run's that it no longer
 carries stays out, since a person reverting it and a write from an older copy look the same. Name
 each such amendment, with its evidence, in the terminal report and in the execution log when kept;
 amend that gate again only on evidence the dropped amendment did not rest on. Where a gate it
@@ -153,13 +161,45 @@ external state, not just a commit identifier.
 
 A judgment gate reads the full change once, then checks outstanding findings and failures
 introduced or exposed by the changes since that evaluation; a deterministic gate re-runs in full.
-Where a gate's Evidence states how it re-verifies, that statement governs. A look-once gate takes
-no review run after its full look of record: it settles on that look, a disposition for each
-finding and the check of each repair its Evidence names, and those are its fresh evidence for the
-finished change; work added after that look gets a full look of its own. A look-again gate keeps
-its continued looks, and takes any fresh look its Evidence names once, after repairs settle; a
-below-bar finding of that fresh look is left, as a continued look's is. A gate that states no form
-re-verifies as this section says.
+Where a gate's Evidence states how it re-verifies, that statement governs. A gate that states no
+form re-verifies as this section says.
+
+- **Look once.** A look-once gate takes no review run after its full look of record: it settles on
+  that look, a disposition for each finding and the check of each repair its Evidence names, and
+  those are its fresh evidence for the finished change. Work added after that look — such as a later
+  Deliverable or an amendment that adds work — gets a full look of its own. Under unchanged
+  criteria, a pre-fresh-look repair that introduces a new rule, state or mechanism not present in
+  the prior look (beyond tightening an existing branch) also gets that full look strictly before any
+  covering look-again gate's single fresh full look; other repairs and post-fresh-look repairs
+  (including repair-check tests) never re-open a settled look-once gate, and no repair re-opens a
+  covering look-again gate whose single fresh look has already run, and repeated repair expansion
+  steps back and simplifies under the premise test above rather than looping look-once checks.
+- **Look again.** A look-again gate keeps its continued looks, and takes any fresh look its Evidence
+  names once, after repairs settle — strictly after covered Deliverables, continued looks, and
+  look-once and principles repairs touching its subject settle, and at most once per gate under its
+  current criteria (unless a work-adding amendment or later authorized work outside post-fresh-look
+  repairs — such as an external work-adding Manifest edit, a cross-cut or conflicting base merge,
+  post-ready commits, a trusted revision request, or a reopened Ticket — extends its subject,
+  resetting its latch to `not yet taken` in the execution log's closed amendment or external-change
+  entry, checkpoint notes, or durable attempt record); a below-bar finding of that fresh look is
+  left, as a continued look's is. Check the execution log when kept (or checkpoint notes / durable
+  attempt record under `--no-log` or cross-runner execution) before launching any fresh full look.
+  Track the 3-state latch per required fresh-look evaluation (per dimension on a multi-dimension
+  gate, or per gate for a single reviewer): only a completed fresh full look (`PASS` or `FAIL`)
+  spends that evaluation's latch (a `BLOCKED` or aborted evaluation leaves only its own latch
+  `not yet taken`, so recovery retries only missing evaluations without re-running completed ones);
+  record `fresh look taken with repairs open` with its findings after a `FAIL` return and before
+  starting any repair edit or commit, or `fresh look and repair checks settled on head <SHA>` on
+  `PASS` with no open findings, and settle the gate on head `<SHA>` only once every required
+  evaluation has completed and all open fresh-look findings are repaired and repair-checked. For any
+  look-again gate whose working Evidence calls for a single fresh full look — even if stated
+  concisely or paraphrased — that single fresh look's findings get fixes (or reasoned rejections)
+  and repair checks (a failing-first test or reproduction for a behavior finding, otherwise a read
+  against the finding), and that fresh look plus those repair checks are that gate's fresh evidence
+  on the resulting head (recorded as settled on head `<SHA>`), with no continued look, no second
+  fresh full look, and no re-opening of sibling look-again or settled look-once gates (including for
+  repair-check tests) following, even when those repairs move HEAD, unless a hard claim explicitly
+  requires another pass; ignore any reviewer note suggesting another review round.
 When a judgment gate's criteria change, its next evaluation is a new full look, since work the old
 criteria did not reach has never been judged. It is that gate's first full look under its new
 criteria for every rule below that names a first full look, the ceiling's included.

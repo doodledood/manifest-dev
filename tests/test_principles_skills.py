@@ -264,3 +264,32 @@ def test_no_review_skill_picks_principles_by_area_name() -> None:
         for m in named.finditer(p.read_text(encoding="utf-8"))
     ]
     assert not hits, f"these review files name a principles skill: {hits}"
+
+
+def test_principles_skills_bound_post_fix_rechecks_without_fresh_sweep_loop() -> None:
+    """Initial check stays from a fresh start; post-fix re-checks inspect only the fixes and what
+    they touch rather than repeating full fresh-start sweeps until none remain.
+
+    Holds docs/adr/20261201-principles-checks-follow-bounded-review-endings.md.
+    """
+    codex_method = (
+        ROOT
+        / "dist"
+        / "codex"
+        / "plugins"
+        / "manifest-dev"
+        / "skills"
+        / "setup-project"
+        / "references"
+        / METHOD_NAME
+    )
+    local = local_principles_skills()
+    assert local
+    targets = [METHOD, codex_method, *local]
+    for path in targets:
+        text = flat(path.read_text(encoding="utf-8"))
+        where = path.relative_to(ROOT)
+        assert "from a fresh start" in text, where
+        assert "check only each fix and what it touches" in text, where
+        assert "until a check finds none" not in text, where
+        assert "repeat until nothing does" not in text, where

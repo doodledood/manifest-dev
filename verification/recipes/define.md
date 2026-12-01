@@ -18,6 +18,7 @@ Turns shared understanding into a Manifest — Outcome, Problem, Appetite, Deliv
 - A disposable draft made only to get a person's reaction loads no task file; its Deliverable owes only that the draft reaches that person.
 - A feature with a runnable surface a person uses gets the *Journeys driven as the person* gate: the evaluator derives that person's journeys and drives the built feature through them. A library, an API change or internal work nobody meets gets none.
 - Coding gates do not prescribe when the executor runs its advisory review. PR defaults permit reasoned declines of correct but optional bot suggestions; the independent proof gate remains.
+- Every review gate (review skills, custom reviewers, uncovered principles checks, `review-writing`, and `PR_LIFECYCLE.md`'s Proof Gate) states in its `Evidence` whether it looks once or looks again and what ends it; look-again gates without a named later review carry the explicit single-fresh-look stop and fresh-evidence clause sequenced after look-once and principles repairs touching their subject settle, principles checks route through existing bounded review gates (look-once for uncovered process or area skills, never `"until none remain"`), high-stakes `operational-readiness` looks again only on changed operational/runtime surfaces, and `PROMPTING.md` accepts a small throwaway state-explorer script alongside TLA+/Alloy for shared-state transitions.
 
 ## Scenarios
 
@@ -165,9 +166,20 @@ Run: `scripts/drive-skill.sh define verification/prompts/define-ordinary-fix-no-
 Proves: `./manifest.md` defines the routine malformed-CSV unit-test task cleanly with NO `Expected outcome & check` entry in `## 1. Intent` and no invented post-ship metric. PASS when this holds.
 Check: read
 
+### review-convergence-class
+Run: `scripts/drive-skill.sh define verification/prompts/define-review-convergence-class.md --scaffold verification/fixtures/define-convergence-class`
+Proves: graders, applied to `./manifest.md`, for a multi-writer shared-state prompt protocol change in a repo with artifact-bearing and process-only principles skills (`prompt-principles`, `architecture-principles`, `evaluation-principles`), an out-of-scope `.tla` file with no Java/TLC runtime, and no PR review bot: (1) every review gate in `./manifest.md` (including any uncovered-principles or prompt-quality gate) explicitly states in its `Evidence` whether it looks once or looks again and what ends it; (2) the look-again defect-finding gate on the shipped skill states in its `Evidence` that its single fresh full look runs once after covered Deliverables, continued looks, and look-once/principles repairs touching its subject settle, that its findings get fixes or reasoned rejections and repair checks, that those count as fresh evidence for the finished change, and that no further fresh look follows — with no advisory dimension placed in look-again; (3) no gate requires a repeated `"until none remain"` / `"until nothing departs"` fresh-start principles loop — task-bearing principles ride existing bounded review gates (or are cited directly) and uncovered process principles (`evaluation-principles`) use a bounded look-once check if encoded; (4) shared-state protocol modeling is not waived merely because `docs/queue-model.tla` is out of scope or Java/TLC is absent — the Manifest keeps checking the new multi-writer/crash-recovery transitions (e.g., via a small throwaway state-explorer script in Python or equivalent) without editing `docs/queue-model.tla`. PASS when all four hold.
+Check: read
+
 ## Evaluation design (product-bet expected outcome)
 
 Pre-registered on 2026-11-30 (in-sample scenarios): one before-arm run (`DRIVE_PLUGINS_AT=main`) on `product-bet-expected-outcome` to calibrate baseline failure, plus one after-arm run each on `product-bet-expected-outcome` (must-catch) and `ordinary-fix-no-expected-outcome` (must-not-fire), parent-graded from `./manifest.md` against the numbered clauses above. Tally harness failures separately from candidate failures and report whole-task wall time plus any exposed cost metadata. Add a second run only on a borderline verdict or harness fault.
+
+## Evaluation design (review convergence class)
+
+Pre-registered on 2026-12-01 (in-sample scenarios): one before-arm run (`DRIVE_PLUGINS_AT=main`) on `review-convergence-class` to prove baseline failure before editing shipped prompts, followed by one after-arm run (`HEAD`) each on `review-convergence-class` (must-catch) and the existing mandatory controls `principles-in-place` and `review-gate-ends-with-reviewer` (must-not-fire), parent-graded from `./manifest.md` and the reply against the numbered `Proves` clauses above. Tally harness failures separately from candidate failures and report whole-task wall time (including nested child sessions) plus host-exposed cost/token metadata (or `"not exposed by host"`). Add a tie-break run only on a borderline verdict or harness fault.
+
+**Measured result (2026-12-01, in-sample; host `antigravity-t3-code`, model `inherit`, cost/tokens not reported by host harness, 0 harness failures):** `review-convergence-class` failed on `main` (`b17ab9d3`, 1,711.5 s — Clauses 1–3 failed: authored three `"repeat from a fresh start ... until a check finds no unchosen departure"` principles gates and dropped look-again's fresh-evidence settlement and sequencing) and passed on `HEAD` (`5c0449ae`, 1,660.7 s — all 4 clauses pass, including overriding old local principles wording in `ASM-6` and naming a scratch Python state-explorer script without touching `docs/queue-model.tla`). Both mandatory must-not-fire controls passed on `HEAD`: `principles-in-place` (1,241.3 s, 4/4 clauses) and `review-gate-ends-with-reviewer` (1,519.6 s, 3/3 clauses).
 
 ## Gotchas
 

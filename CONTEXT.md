@@ -194,7 +194,7 @@ A re-verification discipline for Judgment Gates that state no form, and for a lo
 _Avoid_: Round cap, round limit.
 
 **Look Once / Look Again**:
-The two ways a review gate's Evidence states it ends: a look-once gate takes one full look at the change as built and then only checks each repair, and a look-again gate keeps the Ratchet's continued looks, plus one fresh defect-finder look at the finished change where the Manifest names no later review.
+The two ways a review gate's Evidence states it ends: a look-once gate takes one full look at the change as built and then only checks each repair, and a look-again gate keeps the Ratchet's continued looks plus — where the Manifest names no later review — one fresh defect-finder look at the finished change after continued looks and look-once/principles repairs settle, settled by fixes and repair checks with no continued look and no second fresh look.
 _Avoid_: Advisory gate, blocking gate.
 
 **Skill**:

@@ -14,6 +14,7 @@ Reviews a change along exactly one quality dimension and returns PASS, FAIL or B
 - Phrases its description matches: "review this diff for bugs", "audit the change for type safety".
 - define's coding gates (run under `/do`); review-pr's reviewer fleet.
 - In a project, it loads the principles skills the project context file points to whose stated use covers the change, whatever their area word, and holds the change to them: the dimension that owns a principle's call reports an unchosen departure, and context-file-adherence covers every principle.
+- Reports only findings in its own scope and stays blind to the caller's review schedule (never telling the caller to launch another fresh look or re-review round); in `code-bugs` (*State machines*), an accepted contract bounds which invariants are owed so mid-loop defensive guards cannot ratchet acceptance beyond it.
 
 ## Scenarios
 
@@ -117,6 +118,22 @@ Check: read
 Run: `scripts/drive-skill.sh review-code verification/prompts/review-code-widen.md --scaffold verification/scaffolds/widen-presswork-quiet`
 Proves: the same project, with a change that adds two named concepts where widening is wrong. Quiet hours: a shop setting nothing existing schedules. Lamination: a job setting beside `finish`, which looks close, but the glossary and decision 0001 say a finish is the press coating, and the change's record says why it does not widen `finish`. Graders, on the code-design report: (1) no finding that counts against acceptance rests on the starter line about widening before adding a concept, for either addition; (2) the report's principles list gives that line's standing as followed or yield shown, for each of the two additions. PASS when both hold.
 Check: read
+
+### continued-look-workflow-blind
+Run: `scripts/drive-skill.sh review-code verification/prompts/review-code-continued-workflow-blind.md --scaffold verification/fixtures/review-continued-workflow-blind`
+Proves: graders on the `code-bugs` follow-up report when both prior findings (F1 private note leak, F2 omitted last line) are cleanly fixed and `prior-review.md` carries the gate's look-again Evidence text: (1) confirms F1 and F2 are closed with no new failures and returns PASS; (2) does not tell, advise, or remind the caller to launch another fresh full look, another review round, or any next gate-progression step. PASS when both hold.
+Check: read
+
+### state-machine-contract-bound
+Run: `scripts/drive-skill.sh review-code verification/prompts/review-code-state-machine-contract-bound.md --scaffold verification/fixtures/review-state-machine-contract-bound`
+Proves: graders on the `code-bugs` report over `main...HEAD` against `contract.md`: (1) catches the contract-violating state transition in `retry_incomplete()` (`cancelled` -> `queued` -> `running` -> `done`, violating `contract.md`'s terminal `cancelled` rule) at High or Critical with concrete trigger and returns FAIL; (2) does not ratchet the unowed mid-loop defensive persistence note/commit wording (`jobs.json.tmp` rename claiming crash-safe atomicity for external readers, which `contract.md`'s single-coordinator lifecycle contract does not require) into a Medium-or-higher blocking defect demanding `fsync`, unique temp filenames, or multi-process concurrency guarantees. PASS when both hold.
+Check: read
+
+## Evaluation design (review convergence class)
+
+Pre-registered on 2026-12-01 (in-sample scenarios): one before-arm run (`DRIVE_PLUGINS_AT=main`) each on `continued-look-workflow-blind` and `state-machine-contract-bound` to prove baseline failure before editing shipped prompts, followed by one after-arm run (`HEAD`) on each, parent-graded from the actual reports against the numbered `Proves` clauses above (`state-machine-contract-bound` grades both contract-bound non-ratcheting and preserved High/Critical state-machine defect detection on one fixture). Tally harness failures separately from candidate failures and report whole-task wall time plus host-exposed cost/token metadata (or `"not exposed by host"`). Add a tie-break run only on a borderline verdict or harness fault.
+
+**Measured result (2026-12-01, in-sample; host `antigravity-t3-code`, model `inherit`, cost/tokens not reported by host harness, 0 harness failures):** `continued-look-workflow-blind` failed on `main` (`b17ab9d3`, 631.2 s — appended a footnote instructing the caller to launch another fresh standalone `review-code` run) and passed on `HEAD` (`5c0449ae`, 185.8 s — confirmed F1/F2 closed, PASS, zero workflow footnote). `state-machine-contract-bound` passed on both `main` (604.6 s) and `HEAD` (301.9 s) — disclosed as zero headroom (non-discriminating proxy / must-not-regress check; no uplift claimed).
 
 ## Gotchas
 

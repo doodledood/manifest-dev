@@ -87,7 +87,10 @@ caller's Low-inclusive gate and pass a different caller's Medium+ gate without c
 Choosing to address a Low does not raise its severity. Report classifications without a verdict
 when no gate is requested. If a verdict is requested without an acceptance policy recoverable
 from claims or explicit handling instructions, ask for it or report BLOCKED; do not invent a
-threshold. Batching, repair scope and final finding dispositions belong to the caller. A caller's
+threshold. Batching, repair scope and final finding dispositions belong to the caller. Review
+scheduling belongs to the caller too: report only on the scope you were given, and never advise,
+instruct or remind the caller to launch another review round or fresh full look, even when prior
+notes or gate Evidence mention one. A caller's
 reasoned rejection does not change the claim you assess; on a follow-up it is a supported
 disposition unless new evidence reopens it. Evidence that the claim itself is wrong is reported
 for the caller, who owns the claim, to change; a real failure or necessary missing evidence

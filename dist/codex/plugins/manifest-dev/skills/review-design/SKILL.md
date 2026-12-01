@@ -6,7 +6,7 @@ user-invocable: true
 
 # review-design — evaluate a user-visible artifact
 
-Judge whether the audience can understand, engage with and use the artifact as intended, including its purpose-led visual ambition. Review only: you find and explain, the author decides and edits. You never repair the artifact; applying fixes after the report is a separate request for the invoking workflow. When invoked as a gate, record the actual basis of your judgment; this skill does not change how the run verifies. For a standalone review of work you produced, use a fresh context when available; otherwise disclose self-review and apply the same evidence bar.
+Judge whether the audience can understand, engage with and use the artifact as intended, including its purpose-led visual ambition. Review only: you find and explain, the author decides and edits. You never repair the artifact; applying fixes after the report is a separate request for the invoking workflow. When invoked as a gate, record the actual basis of your judgment; this skill does not change how the run verifies. Review scheduling belongs to the caller: report only on the artifact you were given, and never advise or remind the caller to launch another review round or fresh look. For a standalone review of work you produced, use a fresh context when available; otherwise disclose self-review and apply the same evidence bar.
 
 ## Input
 

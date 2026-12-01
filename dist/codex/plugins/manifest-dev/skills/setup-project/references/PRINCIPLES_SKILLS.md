@@ -50,8 +50,8 @@ yes, after sharpening an existing line is ruled out.
 
 Before calling <area> work done, check it against these principles from a fresh start — a new
 session, or a reviewer who did not do the work. Fix what departs unless the person chose the
-departure, and check again only after a fix, until a check finds none. Name each departure kept,
-with the principle and why.
+departure, and check only each fix and what it touches rather than re-sweeping the whole change.
+Name each departure kept, with the principle and why.
 ```
 
 Keep the description on one physical line. The file lives where the detected host loads project

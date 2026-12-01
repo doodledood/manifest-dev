@@ -161,7 +161,14 @@ adds a second one. It holds:
 
 Progress carries the assessed criteria and actual subject, including relevant external state;
 Outcome and gate verdicts with reachable evidence and known staleness; which judgment gates
-took their full look, and which look-again gates took any fresh look their Evidence names; findings, supported dispositions and verified repairs; the accepted source
+took their full look, and for each look-again gate carrying a single fresh full look, its latch
+state per required fresh-look evaluation (per dimension on a multi-dimension gate, or per gate for a
+single reviewer: not yet taken, fresh look taken with repairs open — recorded after FAIL and before
+repair edits — or fresh look and repair checks settled on head `<SHA>`, with BLOCKED or aborted runs
+leaving only that evaluation not yet taken, the gate settling only once every required evaluation
+completes and all open findings are repaired and checked, and the latch resetting to not yet taken
+when a work-adding amendment, Landing steps 3–4 new work, a trusted revision request under Waiting
+and acceptance, or a Ticket reopen extends the gate's subject); findings, supported dispositions and verified repairs; the accepted source
 of each repair promise, attempts and outcomes across finding IDs; mandatory build work and its
 disposition; decisions, amendments and what remains. Keep this in the attempt record, not a
 second log the next runner cannot reach. A verdict or commit identifier alone is insufficient.
