@@ -167,9 +167,11 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
     )
     assert (
         "Their acceptance of a drafted answer closes the Ticket under a queue "
-        "assignment (row *Accept an answer*); under an outcome assignment, append "
-        "the trusted `<!-- manifest-dev-person-answer -->` record and leave linking "
-        "and closing it to `references/OUTCOME.md` steps 1–2 (so a non-owning "
+        "assignment when no active coordination record stands on the effort (row "
+        "*Accept an answer*); under an outcome assignment or when an active "
+        "coordination record stands on the effort, append the trusted "
+        "`<!-- manifest-dev-person-answer -->` record and leave linking and closing "
+        "it to `references/OUTCOME.md` steps 1–2 (so a queue run or non-owning "
         "orchestrator never closes it unlinked or overwrites another live "
         "coordinator). Confirming an already-closed Question Ticket lacking a "
         "trusted close or answer record links it on the coordination record first "
@@ -206,9 +208,12 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
     assert (
         "re-read the Ticket and effort's `Paused:` line first to confirm it still "
         "stands in *Answered* before completing row *Accept an answer* under a queue "
-        "assignment — under an outcome assignment, leave linking and closing it to "
-        "`references/OUTCOME.md` steps 1–2 so a non-owning orchestrator stands down "
-        "without closing it unlinked." in orchestrate
+        "assignment when no active coordination record "
+        "(`<!-- manifest-dev-coordination:... -->`) stands on the effort — under an "
+        "outcome assignment or when an active coordination record stands on the "
+        "effort, leave linking and closing it to `references/OUTCOME.md` steps 1–2 "
+        "so a queue run or non-owning orchestrator never closes it unlinked."
+        in orchestrate
     )
     assert (
         "run *Check in* step 4's reconciliation — `references/OUTCOME.md`'s "
@@ -226,12 +231,12 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
     )
     assert (
         "**Trusted acceptances and outcome Reads:** On efforts without a person's "
-        "`Paused:` line (row *Hold a paused effort*), under a queue assignment "
-        "complete any newly arrived trusted `<!-- manifest-dev-person-answer -->` "
-        "acceptance (*Start* step 5), and under an outcome assignment reconcile open "
-        "trusted acceptances and settled inquiry or check-back Reads through "
-        "`references/OUTCOME.md` before doc-upkeep, judging grants, or filling slots."
-        in orchestrate
+        "`Paused:` line (row *Hold a paused effort*), under a queue assignment when "
+        "no active coordination record stands on the effort complete any newly "
+        "arrived trusted `<!-- manifest-dev-person-answer -->` acceptance (*Start* "
+        "step 5), and under an outcome assignment reconcile open trusted acceptances "
+        "and settled inquiry or check-back Reads through `references/OUTCOME.md` "
+        "before doc-upkeep, judging grants, or filling slots." in orchestrate
     )
     assert (
         "**Closed Question Ticket doc-upkeep:** On efforts without a person's "
@@ -489,15 +494,20 @@ def test_orchestrate_commissions_from_reviewed_inquiry_and_keeps_run_ticket_inqu
         "between the coordination record and completion record" in outcome
     )
     assert (
-        "(whether open and sorting in *Answered* per `../SKILL.md` → *Start* step 5, "
-        "or closed and linked from the coordination record)" in outcome
+        "whether open and sorting in *Answered* per `../SKILL.md` → *Start* step 5 "
+        "(belonging to this assignment: linked on this coordination record, or "
+        "unlinked on any active coordination record on the effort's front item and "
+        "within this assignment's scope; never claiming an open Ticket already "
+        "linked to another active assignment's coordination record), or closed and "
+        "linked from this coordination record" in outcome
     )
     assert (
-        "re-read the Ticket first to confirm it still stands in *Answered* "
-        "(`../SKILL.md` → *Start* step 5 and "
-        "`../../ticket-up/references/AUTOMATED_EXECUTION.md` → *Transitions*, *Who "
-        "acts*), link it on the coordination record *before* completing row *Accept "
-        "an answer* to close it and release any automation claim." in outcome
+        "re-read the Ticket and all active coordination records on the effort's "
+        "front item first to confirm it still stands in *Answered* (`../SKILL.md` → "
+        "*Start* step 5 and `../../ticket-up/references/AUTOMATED_EXECUTION.md` → "
+        "*Transitions*, *Who acts*) and is not linked to another active assignment, "
+        "link it on this coordination record *before* completing row *Accept an "
+        "answer* to close it and release any automation claim." in outcome
     )
     assert "summarize it into `docs/PRODUCT_REALITY.md`" not in outcome
     assert (

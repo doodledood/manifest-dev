@@ -54,12 +54,15 @@ unattended and is surfaced once on the person's attention list to confirm or dec
 a trusted `<!-- manifest-dev-person-answer -->` decline record (or an already-written declined
 `"commissioned (<run-id>): none"` line missing on the other record) on a closed linked Ticket,
 and its current run ID (`<run-id>`) is missing from `"commissioned (<run-id>):"` on either record
-or differs between the coordination record and completion record (whether open and sorting in
-*Answered* per `../SKILL.md` → *Start* step 5, or closed and linked from the coordination
-record), reconcile it in order. On every edit, follow *The coordination record*'s re-read and
-stand-down rule, re-read the completion record before and after editing it while preserving
-unrelated lines, and resolve any disagreement on `"commissioned (<run-id>):"` for that run ID in
-favor of the **completion record**:
+or differs between the coordination record and completion record — whether open and sorting in
+*Answered* per `../SKILL.md` → *Start* step 5 (belonging to this assignment: linked on this
+coordination record, or unlinked on any active coordination record on the effort's front item and
+within this assignment's scope; never claiming an open Ticket already linked to another active
+assignment's coordination record), or closed and linked from this coordination record — reconcile
+it in order. On every edit, follow *The coordination record*'s re-read and stand-down rule,
+re-read the completion record before and after editing it while preserving unrelated lines, and
+resolve any disagreement on `"commissioned (<run-id>):"` for that run ID in favor of the
+**completion record**:
 
 1. **Claim ownership and sync existing markers.** Claim coordinator ownership on the coordination
    record (standing down if another live coordinator owns it), confirm on re-read, and re-read
@@ -67,11 +70,12 @@ favor of the **completion record**:
    run ID (never matching an older attempt after a reopen), sync the surviving line and its links
    onto the other record without re-commissioning, then jump to step 4.
 2. **Close open trusted acceptances safely.** If still open with a trusted
-   `<!-- manifest-dev-person-answer -->` accepting its current draft, re-read the Ticket first to
-   confirm it still stands in *Answered* (`../SKILL.md` → *Start* step 5 and
-   `../../ticket-up/references/AUTOMATED_EXECUTION.md` → *Transitions*, *Who acts*), link it on
-   the coordination record *before* completing row *Accept an answer* to close it and release any
-   automation claim.
+   `<!-- manifest-dev-person-answer -->` accepting its current draft, re-read the Ticket and all
+   active coordination records on the effort's front item first to confirm it still stands in
+   *Answered* (`../SKILL.md` → *Start* step 5 and
+   `../../ticket-up/references/AUTOMATED_EXECUTION.md` → *Transitions*, *Who acts*) and is not
+   linked to another active assignment, link it on this coordination record *before* completing
+   row *Accept an answer* to close it and release any automation claim.
 3. **Commit the disposition on both records.**
    - *Terminal no-Ticket outcome:* If the settled Read kills or defers the bet, needs no further
      Ticket (confirmed-win, calibration-only, or status-quo check-back), or was declined by a
