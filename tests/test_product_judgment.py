@@ -259,7 +259,8 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
     assert (
         "If a pre-edit or post-write re-read shows another handled line (`applied`, "
         "`declined — <person>`, or `ticketed: <other>`) already stands, keep it and "
-        "close any Ticket created in this check-in not named there" in orchestrate
+        "close any Ticket created in this check-in not named there via row *Close*"
+        in orchestrate
     )
     assert (
         "**Question-linked hold:** Any open, unclaimed, unjudged, automation-authored "
@@ -272,11 +273,11 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
         "Omitted by a settled marker covering that update or run (`applied`, "
         "`declined — <person>`, `ticketed: <other>`, or `commissioned (<run-id>): "
         "<other|none>`) → on an effort without a person's `Paused:` line, close it "
-        "as duplicate or obsolete when the marker names no Ticket or every Ticket it "
-        "names is still open or closed with observed landing/completion (or, for "
-        "doc-upkeep, the update is already on the target branch); if a named Ticket "
-        "closed without landing/completion, keep it held and surface it on the "
-        "person's attention list." in orchestrate
+        "via row *Close* as duplicate or obsolete when the marker names no Ticket or "
+        "every Ticket it names is still open or closed with observed "
+        "landing/completion (or, for doc-upkeep, the update is already on the target "
+        "branch); if a named Ticket closed without landing/completion, keep it held "
+        "and surface it on the person's attention list." in orchestrate
     )
     assert (
         "Still unmarked past the run timeout with no live owning coordinator → "
@@ -310,6 +311,24 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
     )
     file_store = flat_file(root / "ticket-up" / "references" / "FILE_STORE.md")
     github_store = flat_file(root / "ticket-up" / "references" / "GITHUB_STORE.md")
+    store_config = flat_file(root / "ticket-up" / "references" / "STORE_CONFIG.md")
+    assert (
+        "an orchestrator, to clear an unclaimed, unjudged, automation-authored "
+        "duplicate or obsolete Ticket (recording that duplicate or obsolete reason "
+        "rather than a landing)" in automation
+    )
+    assert (
+        "When an orchestrator closes a duplicate or obsolete Ticket under "
+        "`AUTOMATED_EXECUTION.md` → *Transitions*, row *Close*, record that "
+        "duplicate or obsolete reason (never an observed landing) in the completion "
+        "section, set `Status: done`, and move the file to "
+        "`tickets/<effort-slug>/done/`" in file_store
+    )
+    assert (
+        "how completion and answer record authorship and last-edit provenance are "
+        "verified, or how Question Ticket close and reopen actor provenance is "
+        "verified" in store_config
+    )
     assert (
         "Authority and settlement records (`<!-- manifest-dev-person-answer -->`, "
         "close records, and no-branch Question Ticket records) count only when they "
