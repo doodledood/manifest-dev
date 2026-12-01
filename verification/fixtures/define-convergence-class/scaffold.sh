@@ -4,7 +4,6 @@
 # whose existing TLA+ model is out of scope and has no JVM/TLC runtime on this machine.
 set -euo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/../../scaffold-guard.sh"
-fixture=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 
 mkdir -p .claude/skills/prompt-principles .claude/skills/architecture-principles .claude/skills/evaluation-principles
 mkdir -p skills/queue-worker/references docs

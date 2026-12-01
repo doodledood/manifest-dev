@@ -13,7 +13,7 @@ git config core.hooksPath /dev/null
 git add .
 git commit -qm 'Add net payout helper and tests'
 head1=$(git rev-parse HEAD)
-# Repair batch 1 fixed F-1 (floor rounding) but introduced F-2 (clamped negative refund to 0 instead of raising ValueError).
+# Repair batch 1 fixed F-1 (zero-floor clamping when fee_cents > amount_cents) but introduced F-2 (clamped negative amount_cents to 0 instead of raising ValueError).
 cat > fee.py <<'PY'
 def net_payout(amount_cents: int, fee_cents: int) -> int:
     """Return amount_cents minus fee_cents. Raises ValueError for negative inputs."""

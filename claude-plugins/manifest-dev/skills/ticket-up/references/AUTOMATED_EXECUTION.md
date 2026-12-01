@@ -161,7 +161,10 @@ adds a second one. It holds:
 
 Progress carries the assessed criteria and actual subject, including relevant external state;
 Outcome and gate verdicts with reachable evidence and known staleness; which judgment gates
-took their full look, and which look-again gates took any fresh look their Evidence names; findings, supported dispositions and verified repairs; the accepted source
+took their full look, and for each look-again gate carrying a single fresh full look, its latch
+state (not yet taken, fresh look taken with repairs open — recorded after FAIL and before repair
+edits — or fresh look and repair checks settled on head `<SHA>`, with BLOCKED or aborted runs
+leaving it not yet taken); findings, supported dispositions and verified repairs; the accepted source
 of each repair promise, attempts and outcomes across finding IDs; mandatory build work and its
 disposition; decisions, amendments and what remains. Keep this in the attempt record, not a
 second log the next runner cannot reach. A verdict or commit identifier alone is insufficient.

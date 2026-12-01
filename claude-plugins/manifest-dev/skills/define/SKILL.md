@@ -348,7 +348,8 @@ sides. The claim stays about the artifact.
   and prompts the project ships or deploys, never its tests, fixtures, scripts or tooling. After each repair batch it takes a continued
   look. Where the Manifest names no later review, its Evidence must also state explicitly: one fresh
   full look by its defect-finding dimensions at the finished change, once its continued looks report
-  nothing outstanding and once look-once and principles repairs touching its subject settle; that
+  nothing outstanding (or by the look-again reviewer where the gate names no dimension table) and
+  once look-once and principles repairs touching its subject settle; that
   look's findings get fixes (or reasoned rejections) and repair checks — a failing-first test or
   reproduction for a behavior finding, otherwise a read against the finding — and that fresh look
   plus those repair checks are this gate's fresh evidence for the finished change, with no continued
@@ -362,12 +363,16 @@ sides. The claim stays about the artifact.
   rejected with a reason; each repair checked — by a test or reproduction that fails without it
   where the finding names a behavior, otherwise by a read against its finding — and says that this
   look and those checks are its evidence for the finished change, with no further review run owed.
-  Work added after the look — such as a later Deliverable, an amendment that adds work, or a
-  pre-fresh-look repair that introduces a substantial new rule, state or mechanism — gets a full
-  look of its own strictly before any look-again gate's single fresh full look; it never re-opens a
-  look-again gate whose single fresh look has already run, and repeated repair expansion defers to
-  stepping back and simplifying rather than looping look-once checks. A repair before that fresh
-  look that changes product behavior is seen by the look-again gates whose subject it changes.
+  Work added after the look — such as a later Deliverable or an amendment that adds work — gets a
+  full look of its own (and a work-adding amendment extending a settled look-again gate's subject
+  re-opens that gate for the new work). Under unchanged criteria, a pre-fresh-look repair that
+  introduces a new rule, state or mechanism not present in the prior look (beyond tightening an
+  existing branch) also gets a full look of its own strictly before any covering look-again gate's
+  single fresh full look; repairs (including post-fresh-look repairs and repair-check tests) never
+  re-open a look-again gate whose single fresh look has already run under current criteria, and
+  repeated repair expansion defers to stepping back and simplifying rather than looping look-once
+  checks. A repair before that fresh look that changes product behavior is seen by the look-again
+  gates whose subject it changes.
 
 Operational readiness looks once, and looks again where the work is high-stakes and changes
 operational or runtime surfaces — such as work that acts with a person's authority, reaches

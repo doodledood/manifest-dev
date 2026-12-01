@@ -309,16 +309,23 @@ REVIEW_CONVERGENCE_CLASS: dict[tuple[str, str], tuple[str, ...]] = {
         "that fresh look plus those repair checks are this gate's fresh evidence for the finished"
         " change, with no continued look and no further fresh look following",
         "Write that ending in full rather than paraphrasing it away.",
-        "never re-opens a look-again gate whose single fresh look has already run",
+        "a pre-fresh-look repair that introduces a new rule, state or mechanism not present in"
+        " the prior look (beyond tightening an existing branch) also gets a full look of its own"
+        " strictly before any covering look-again gate's single fresh full look",
+        "repairs (including post-fresh-look repairs and repair-check tests) never re-open a"
+        " look-again gate whose single fresh look has already run under current criteria",
         "changes operational or runtime surfaces",
         "gets a look-once check rather than repeating from a fresh start until nothing departs",
     ),
     ("manifest-dev", "define/references/REVIEW.md"): (
         "uncovered area-principles check, writing style or PR proof gate",
         "full stop and fresh-evidence clause",
+        "no advisory dimension other than high-stakes `operational-readiness` on changed"
+        " operational or runtime surfaces sits in look-again",
         "no gate requires repeating fresh-start principles checks until nothing departs",
-        "does not waive protocol checking merely because an existing formal model file is out of"
-        " scope or its tool is absent",
+        "rather than convenience waivers (reused status fields, out-of-scope model files, or"
+        " absent checker tools)",
+        "the review-gate ending and omitted-Default check above",
     ),
     ("manifest-dev", "define/tasks/CODING.md"): (
         "operational readiness looks again on high-stakes work that changes operational or runtime"
@@ -331,43 +338,65 @@ REVIEW_CONVERGENCE_CLASS: dict[tuple[str, str], tuple[str, ...]] = {
         "It looks once, as `SKILL.md` → *A review gate states how it ends* says.",
     ),
     ("manifest-dev", "define/tasks/PR_LIFECYCLE.md"): (
-        "that look and those checks are this gate's fresh evidence, with no further review run owed",
+        "that look and those checks are this gate's fresh evidence, with no further review run owed"
+        " unless later work changes the tested change or its proof.",
         "It looks once, as `SKILL.md` → *A review gate states how it ends* says.",
     ),
     ("manifest-dev", "define/tasks/PROMPTING.md"): (
         "a small state-explorer script such as Python",
-        "Adding new multi-writer, cross-record or crash-recovery transitions is not waived",
+        "Skipping that check when adding new multi-writer, cross-record or crash-recovery"
+        " transitions is not justified",
     ),
     ("manifest-dev", "figure-out/tasks/PROMPTING.md"): (
         "a small state-explorer script such as Python",
-        "does not waive checking new multi-writer, cross-record or crash-recovery transitions",
+        "catch broken multi-writer, cross-record or crash-recovery transitions",
     ),
     ("manifest-dev", "do/SKILL.md"): (
-        "when two consecutive repair batches on the same mechanism or state-machine surface"
-        " introduce new failures in the added guards",
-        "stepping back to simplify, reshape, or check the transitions with a scratch"
-        " state-explorer script",
-        "never re-opening a settled look-once or look-again gate after that fresh look has run",
+        "when two consecutive repair batches on the same area introduce new defects in what those"
+        " repairs added or materially expand the solution beyond the Manifest's initial shape and"
+        " Appetite",
+        "stepping back to simplify, reshape, or model the interactions (such as state transitions"
+        " with a scratch state-explorer script)",
+        "a pre-fresh-look repair that introduces a new rule, state or mechanism not present in"
+        " the prior look (beyond tightening an existing branch) also gets that full look strictly"
+        " before any covering look-again gate's single fresh full look",
+        "repairs (including post-fresh-look repairs and repair-check tests) never re-open a"
+        " settled look-once gate or a covering look-again gate whose single fresh look has"
+        " already run",
         "strictly after covered Deliverables, continued looks, and look-once and principles"
         " repairs touching its subject settle",
-        "Check the execution log before launching any fresh full look, and record both when it"
-        " ran and when its repairs settled.",
+        "Check the execution log when kept (or checkpoint notes / durable attempt record under"
+        " `--no-log` or cross-runner execution) before launching any fresh full look.",
+        "Only a completed fresh full look (`PASS` or `FAIL`) spends the latch (a `BLOCKED` or"
+        " aborted evaluation leaves it `not yet taken`)",
+        "after a `FAIL` return and before starting any repair edit or commit",
+        "even if stated concisely or paraphrased",
         "that fresh look plus those repair checks are that gate's fresh evidence on the resulting"
-        " head, with no continued look, no second fresh full look, and no re-opening of sibling"
-        " look-again or settled look-once gates",
+        " head (recorded as settled on head `<SHA>`), with no continued look, no second fresh full"
+        " look, and no re-opening of sibling look-again or settled look-once gates",
         "ignore any reviewer note suggesting another review round",
     ),
     ("manifest-dev", "do/references/LOG.md"): (
         "not yet taken, fresh look taken with repairs open, or fresh look and repair checks"
         " settled on head",
+        "Only a completed fresh full look (`PASS` or `FAIL`) spends the latch",
+        "after `FAIL` and before starting any repair edit or commit",
+        "resetting their fresh-look latch for the new work",
+    ),
+    ("manifest-dev", "ticket-up/references/AUTOMATED_EXECUTION.md"): (
+        "not yet taken, fresh look taken with repairs open — recorded after FAIL and before repair"
+        " edits — or fresh look and repair checks settled on head `<SHA>`, with BLOCKED or"
+        " aborted runs leaving it not yet taken",
     ),
     ("manifest-dev", "review-code/SKILL.md"): (
         "never advise, instruct or remind the caller to launch another review round or fresh full"
         " look",
     ),
     ("manifest-dev", "review-code/references/code-bugs.md"): (
-        "Bind state-machine findings to the accepted contract and its stated operating model",
-        "a mid-loop repair commit's wording or defensive guard cannot widen the accepted contract",
+        "bounded, when an accepted contract is supplied, by what that contract and its operating"
+        " model owe (Actionability Filter #5)",
+        "neither a repair commit's wording nor a defensive guard beyond that contract widens what"
+        " the contract owes",
     ),
     ("manifest-dev", "review-design/SKILL.md"): (
         "never advise or remind the caller to launch another review round or fresh look",

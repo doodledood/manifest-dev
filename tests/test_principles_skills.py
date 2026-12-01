@@ -283,7 +283,9 @@ def test_principles_skills_bound_post_fix_rechecks_without_fresh_sweep_loop() ->
         / "references"
         / METHOD_NAME
     )
-    targets = [METHOD, codex_method, *local_principles_skills()]
+    local = local_principles_skills()
+    assert local
+    targets = [METHOD, codex_method, *local]
     for path in targets:
         text = flat(path.read_text(encoding="utf-8"))
         where = path.relative_to(ROOT)

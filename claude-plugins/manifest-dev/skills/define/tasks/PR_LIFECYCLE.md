@@ -86,7 +86,7 @@ Branch: <branch-name>
 Evidence: Inspect the linked runs and media against the tested change. Look once: one full look
 once the pull request carries its proof; fix each gap and check each repair by re-reading the live
 pull request; that look and those checks are this gate's fresh evidence, with no further review run
-owed unless later work changes the proof.
+owed unless later work changes the tested change or its proof.
 
 Subject: the pull request's description, its comments and its attached or linked media, read fresh from
 GitHub on every evaluation, rather than the branch diff `/do` supplies by default.

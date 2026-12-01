@@ -46,7 +46,11 @@ Record what the finished state will not reconstruct on its own:
   look-again gate carrying a single fresh full look, its latch state — not yet taken, fresh look
   taken with repairs open, or fresh look and repair checks settled on head `<SHA>` — so a resumed
   run after compaction finishes open fresh-look repairs or treats the gate as settled without
-  launching another fresh look. Identify relevant local work and external
+  launching another fresh look. Only a completed fresh full look (`PASS` or `FAIL`) spends the latch
+  (`BLOCKED` or aborted runs leave it `not yet taken`); append `fresh look taken with repairs open`
+  with its findings after `FAIL` and before starting any repair edit or commit, or `fresh look and
+  repair checks settled on head <SHA>` immediately on `PASS` with no open findings (and once open
+  repairs and repair checks pass). Identify relevant local work and external
   observations as well as the repository head. Keep the findings, their dispositions and support,
   and which repairs are verified, so a resumed run can determine what evidence still applies and
   what each continued evaluation must check.
@@ -63,8 +67,9 @@ tells a resumed run whether a verdict read the text that stands now. Record with
 SHA-256 of the Manifest file it was assessed against. Before invoking `define`, append an
 `Amendment pending` entry carrying the current hash and the change asked of `define` with its
 evidence, as passed to it; after re-reading the result, close it with
-the new hash and the gates whose criteria — their text and every Manifest section their claim
-reads — changed. On resume, hash the Manifest. A verdict carrying the current hash assessed the
+the new hash, the gates whose criteria — their text and every Manifest section their claim
+reads — changed, and any settled look-again gates whose subject a work-adding amendment extended
+(resetting their fresh-look latch for the new work). On resume, hash the Manifest. A verdict carrying the current hash assessed the
 current criteria; one carrying an older hash did too only where closed amendments lead from its
 hash to the current one without changing that gate's criteria, or a copy of the Manifest it read
 shows them unchanged, and is otherwise unverified. A
