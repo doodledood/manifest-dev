@@ -154,7 +154,22 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
     )
     assert (
         "Skip checking a deferred Ticket's `Revisit when` source while any of its "
-        "dependencies is still open." in orchestrate
+        "dependencies is still open, and leave it *Left alone* rather than placing it "
+        "in the plan behind its dependencies" in orchestrate
+    )
+    assert (
+        "a direct venue close without a trusted answer record is not acted on "
+        "unattended until confirmed in conversation" in orchestrate
+    )
+    assert (
+        "Their acceptance of a drafted answer closes the Ticket (row *Accept an "
+        "answer*; under an outcome assignment, record its link on the coordination "
+        "record first per `references/OUTCOME.md` so a crash after closing leaves "
+        "it linked for recovery)" in orchestrate
+    )
+    assert (
+        "| **Accept an answer** | An answer drafted | A person with write access, "
+        "or an orchestrator for them (*Who acts*) |" in automation
     )
     assert (
         "reading each deferred Ticket's `Revisit when` source on every pick once its "
@@ -251,9 +266,16 @@ def test_orchestrate_commissions_from_reviewed_inquiry_and_keeps_run_ticket_inqu
         in outcome
     )
     assert (
+        "linking any pre-existing open Question Ticket on the coordination record "
+        "before launching it" in outcome
+    )
+    assert (
         'If the coordination record already carries `"commissioned"` for that '
         "Question Ticket while its completion record still lacks it, backfill the "
-        'matching `"commissioned"` line on the completion record' in outcome
+        'matching `"commissioned"` line on the completion record (re-reading it '
+        "immediately before editing and preserving all unrelated lines) without "
+        "re-commissioning, ensure every unjudged Ticket named in that "
+        '`"commissioned"` line passes through the mode\'s grant step' in outcome
     )
     assert (
         "record its link on the coordination record *before* completing row *Accept an answer*"

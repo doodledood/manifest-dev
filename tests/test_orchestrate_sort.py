@@ -43,12 +43,14 @@ DOMAIN: dict[str, list[object]] = {
     "merged_before_reopen": [True, False],
     "revision": [True, False],
     "deps": ["closed", "planned", "open"],
-    "signpost": ["none", "met", "unmet", "unreadable"],
+    "signpost": ["none", "met", "unmet", "unreadable", "unread_behind_dep"],
     "type_passes": [True, False],
 }
 
 
 def consistent(s: State) -> bool:
+    if s["signpost"] == "unread_behind_dep" and s["deps"] == "closed":
+        return False
     if s["owner"] == "none":
         return (
             not s["live"]
@@ -69,7 +71,7 @@ def left_alone(s: State) -> bool:
         or s["mark"]
         or (s["owner"] == "foreign" and not s["timed_out"])
         or s["deps"] == "open"
-        or s["signpost"] in ("unmet", "unreadable")
+        or s["signpost"] in ("unmet", "unreadable", "unread_behind_dep")
         or not s["type_passes"]
     )
 
@@ -115,9 +117,9 @@ CATEGORIES: list[tuple[str, Callable[[State], bool], list[str]]] = [
         [
             "*Left alone*, each with its reason: held by a person; escalated; its run facts "
             "name another orchestrator's run that row *Take over* does not yet let you take; a "
-            "dependency open and not itself planned; deferred, its condition unmet or its source "
-            "unreadable; ungranted, its author without write access; or passed over by the type "
-            "filter.",
+            "dependency open and not itself planned; deferred, its condition unmet, its source "
+            "unreadable, or left unread behind an open dependency; ungranted, its author without "
+            "write access; or passed over by the type filter.",
             "A run that is not yours belongs to another orchestrator until row *Take over* lets "
             "you take its Ticket; leave it alone until then",
             "| **Take over** | The run facts name another orchestrator's run whose timeout has "
@@ -239,3 +241,24 @@ def test_a_ticket_its_own_run_closed_is_recovered_once_reopened() -> None:
     assert category(s) == "to recover"
     # Released with the close, as the convention's *Closing* says, it is ready work.
     assert category({**s, "assignee": "none"}) == "ready"
+
+
+def test_a_deferred_ticket_behind_planned_dependencies_stays_left_alone() -> None:
+    """A paired check-back Question Ticket behind a planned delivery Ticket stays left alone."""
+    s: State = {
+        "assignee": "none",
+        "author_write": True,
+        "auto": False,
+        "mark": False,
+        "owner": "none",
+        "live": False,
+        "timed_out": False,
+        "outcome": "none",
+        "merged_before_reopen": False,
+        "revision": False,
+        "deps": "planned",
+        "signpost": "unread_behind_dep",
+        "type_passes": True,
+    }
+    assert category(s) == "left alone"
+    assert category({**s, "deps": "closed", "signpost": "met"}) == "ready"

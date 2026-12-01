@@ -39,19 +39,25 @@ trade-offs, observed evidence and assumptions, authority and completion terms. D
 against active work and the source/case references already handled. Several messages about one
 case or cause can belong to one job. Internal reasoning and routine coordination need no Tickets.
 
-Commission a Question Ticket through `run-ticket` for focused inquiry; `run-ticket` stays
+Commission a Question Ticket through `run-ticket` for focused inquiry (linking any pre-existing open
+Question Ticket on the coordination record before launching it, so a crash after a granted run
+closes it via row *Close* still leaves it linked for recovery); `run-ticket` stays
 strictly inquiry-only and returns the Read on that same Ticket without spawning delivery or
 granting Auto. When a product-inquiry Question Ticket carries a settled answer (as `../SKILL.md` → *Check in*
 defines under `../../ticket-up/references/AUTOMATED_EXECUTION.md` → *The automation identity* and
 *Transitions* — never an unaccepted drafted answer waiting on a person, and never an unverified
 venue comment asserting approval) with no one-time `"commissioned"` line on its completion
 record — whether still open or closed and linked from the coordination
-record — first re-read both its completion record and the coordination record, standing down if
-another live coordinator owns the coordination record or if its completion record already carries
-`"commissioned"`. If the coordination record already carries `"commissioned"` for that Question
-Ticket while its completion record still lacks it, backfill the matching `"commissioned"` line on
-the completion record (re-reading it immediately before editing and preserving all unrelated lines)
-without re-commissioning, then stand down. If the Ticket is still open with a trusted
+record — first re-read both its completion record and the coordination record, standing down from
+the coordination round only if another live coordinator owns the coordination record. If its
+completion record already carries `"commissioned"`, skip re-commissioning it (still ensuring any
+unjudged Ticket named there passes through the mode's grant step). If the coordination record
+already carries `"commissioned"` for that Question Ticket while its completion record still lacks
+it, backfill the matching `"commissioned"` line on the completion record (re-reading it immediately
+before editing and preserving all unrelated lines) without re-commissioning, ensure every unjudged
+Ticket named in that `"commissioned"` line passes through the mode's grant step (`AUTONOMOUS.md` or
+`PROPOSE_AND_WAIT.md`) and any moot-candidate notes stay on the attention list, and continue the
+round normally. If the Ticket is still open with a trusted
 `<!-- manifest-dev-person-answer -->` record accepting its current draft, record its link on the
 coordination record *before* completing row *Accept an answer* to close it (and release any
 automation claim), so a crash after closing still leaves it linked for recovery. If the settled
