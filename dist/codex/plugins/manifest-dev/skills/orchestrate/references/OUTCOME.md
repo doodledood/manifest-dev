@@ -57,7 +57,12 @@ re-commissioning it (still ensuring any unjudged Ticket named there passes throu
 step). Before any write (backfilling a prior crash, closing the Ticket via row *Accept an answer*,
 invoking `ticket-up`, or recording a no-commission exit), claim coordinator ownership on the
 coordination record (writing this coordinator's ID and a fresh start time) and re-read it to
-confirm this coordinator won, standing down if another live coordinator won. If the coordination
+confirm this coordinator won, standing down if another live coordinator won. Immediately after
+confirming ownership on the coordination record, re-read the Question Ticket's completion record
+too: if it already carries `"commissioned (<run-id>):"` matching that settled answer's run ID,
+restore that line (and its Ticket links) onto the coordination record if missing, skip
+commissioning, ensure every unjudged Ticket named there passes through the mode's grant step, and
+continue the round normally. If the coordination
 record already carries `"commissioned (<run-id>):"` matching that settled answer's run ID
 while its completion record still lacks it (never matching an older attempt's run ID after a
 reopened Question Ticket runs again), backfill the matching `"commissioned (<run-id>):"` line on
@@ -65,7 +70,8 @@ the completion record (re-reading it immediately before editing and preserving a
 without re-commissioning, ensure every unjudged Ticket named there passes through the mode's grant
 step (`AUTONOMOUS.md` or `PROPOSE_AND_WAIT.md`) and any moot-candidate notes stay on the attention
 list, and continue the round normally. If the Ticket is still open with a trusted
-`<!-- manifest-dev-person-answer -->` record accepting its current draft, record its link on the
+`<!-- manifest-dev-person-answer -->` record accepting its current draft (and not reopened after
+that acceptance), record its link on the
 coordination record *before* completing row *Accept an answer* to close it (and release any
 automation claim), so a crash after closing still leaves it linked for recovery. If the settled
 Read kills or defers the bet, needs no further Ticket (such as a confirmed-win, calibration-only,
@@ -76,33 +82,40 @@ wait condition for the person's attention list and a one-time
 `"commissioned (<run-id>): none — <reason>"` line for that Question Ticket and run ID), re-read it
 immediately after writing (standing down without editing the completion record if another live
 coordinator won), and then re-read the Question Ticket's completion record immediately before
-editing it to add the matching `"commissioned (<run-id>): none — <reason>"` line while preserving
-all unrelated lines (`gathered`, other handled lines) so later rounds do not re-read or re-surface
-it. Otherwise, within the assigned outcome and explicit delegation, check open Tickets linked to
-that Question Ticket as well as the current codebase and coordination-record job links (recording
-existing Ticket IDs rather than creating duplicates after a partial crash or landing), invoke
-`ticket-up` to commission the resulting Ticket(s) (a Shaped delivery Ticket plus any paired
-deferred post-ship check-back Question Ticket, or a follow-up Question Ticket when a new bottleneck
-needs inquiry) — each linked back to the source Question Ticket — re-read the coordination record
-immediately before editing and confirm any reused Ticket is still open, update the coordination
-record first with those Ticket links (including any paired check-back Question Ticket), any
-moot-candidate notes, and a one-time `"commissioned (<run-id>):"` line naming those Ticket IDs for
-that run ID, and re-read it immediately after writing. If either re-read shows another live
-coordinator now owns the coordination record or already carries `"commissioned (<run-id>):"` for
-that Question Ticket and run ID, skip editing the completion record, close any Ticket `ticket-up`
-newly created in this round only when a matching `"commissioned (<run-id>):"` line is already
-present on the coordination record and does not name it (otherwise leave newly created Tickets open
-and unjudged/ungranted so an adopting winner keeps them intact), and stand down. Otherwise check
-open unclaimed unjudged automation-authored Tickets linked to that Question Ticket and close any
-duplicate covering the same commissioned work that is not named in that surviving
-`"commissioned (<run-id>):"` line (leaving distinct Tickets such as doc-upkeep or human-authored
-Tickets untouched), re-read the Question Ticket's completion record immediately before editing it
-to add the matching `"commissioned (<run-id>):"` line while preserving all unrelated lines so
-restarts and retries never re-commission it, route every unjudged Ticket named in that
-`"commissioned (<run-id>):"` line (whether newly created or reused after a prior crash) through
-the current mode's Auto grant rules (`AUTONOMOUS.md` or `PROPOSE_AND_WAIT.md`), and name open
-Tickets that the Read or fresh reality made moot as superseded candidates on the attention list
-without dispatching them (`../../ticket-up/references/TICKET_CONVENTION.md` → *Tidy pass*). Closed Question Tickets
+editing it: if it already carries `"commissioned (<run-id>):"` matching that run ID, do not
+overwrite or append a second line and reconcile the coordination record to match that existing
+completion-record line; otherwise add the matching `"commissioned (<run-id>): none — <reason>"`
+line while preserving all unrelated lines (`gathered`, other handled lines) so later rounds do not
+re-read or re-surface it. Otherwise, within the assigned outcome and explicit delegation, check
+open Tickets linked to that Question Ticket as well as the current codebase and coordination-record
+job links (recording existing Ticket IDs rather than creating duplicates after a partial crash or
+landing), invoke `ticket-up` to commission the resulting Ticket(s) (a Shaped delivery Ticket plus
+any paired deferred post-ship check-back Question Ticket, or a follow-up Question Ticket when a new
+bottleneck needs inquiry) — each linked back to the source Question Ticket — re-read the
+coordination record immediately before editing and confirm any reused Ticket is still open, update
+the coordination record first with those Ticket links (including any paired check-back Question
+Ticket), any moot-candidate notes, and a one-time `"commissioned (<run-id>):"` line naming those
+Ticket IDs for that run ID, and re-read it immediately after writing. If either re-read shows
+another live coordinator now owns the coordination record or already carries
+`"commissioned (<run-id>):"` for that Question Ticket and run ID, skip editing the completion
+record, close any Ticket `ticket-up` newly created in this round only when a matching
+`"commissioned (<run-id>):"` line is already present on the coordination record and does not name
+it (otherwise leave newly created Tickets open and unjudged/ungranted so an adopting winner keeps
+them intact), and stand down. Otherwise check open unclaimed unjudged automation-authored Tickets
+linked to that Question Ticket and close any duplicate covering the same commissioned work that is
+not named in that surviving `"commissioned (<run-id>):"` line (leaving distinct Tickets such as
+doc-upkeep or human-authored Tickets untouched), re-read the Question Ticket's completion record
+immediately before editing it: if it already carries `"commissioned (<run-id>):"` matching that run
+ID, do not overwrite or append a second line, close any Ticket `ticket-up` newly created in this
+round that is not named by that existing line before the grant step runs, reconcile the
+coordination record to match that existing completion-record line, and route any unjudged Ticket
+named there through the mode's grant step; otherwise add the matching `"commissioned (<run-id>):"`
+line while preserving all unrelated lines so restarts and retries never re-commission it, route
+every unjudged Ticket named in that `"commissioned (<run-id>):"` line (whether newly created or
+reused after a prior crash) through the current mode's Auto grant rules (`AUTONOMOUS.md` or
+`PROPOSE_AND_WAIT.md`), and name open Tickets that the Read or fresh reality made moot as
+superseded candidates on the attention list without dispatching them
+(`../../ticket-up/references/TICKET_CONVENTION.md` → *Tidy pass*). Closed Question Tickets
 carrying proposed project-doc updates in their completion records are handled durably and
 idempotently under `../SKILL.md` → *Check in*. Shaped work may go through
 a finite Manifest or another explicitly assigned delivery route; no mandatory chain follows from

@@ -42,6 +42,7 @@ DOMAIN: dict[str, list[object]] = {
     "timed_out": [True, False],
     "outcome": ["none", "ready", "answer", "escalation", "close"],
     "merged_before_reopen": [True, False],
+    "accepted_before_reopen": [True, False],
     "revision": [True, False],
     "deps": ["closed", "planned", "open"],
     "signpost": ["none", "met", "unmet", "unreadable", "unread_behind_dep"],
@@ -57,12 +58,16 @@ def consistent(s: State) -> bool:
             not s["live"]
             and not s["timed_out"]
             and s["outcome"] == "none"
+            and not s["merged_before_reopen"]
+            and not s["accepted_before_reopen"]
             and not s["revision"]
         )
     # "A run is **live** until it writes an outcome, while ... its timeout has not passed"
     if s["live"] and (s["outcome"] != "none" or s["timed_out"]):
         return False
-    return not (s["merged_before_reopen"] and s["outcome"] != "ready")
+    if s["merged_before_reopen"] and s["outcome"] != "ready":
+        return False
+    return not (s["accepted_before_reopen"] and s["outcome"] != "answer")
 
 
 def left_alone(s: State) -> bool:
@@ -91,7 +96,11 @@ def to_land(s: State) -> bool:
 
 
 def answered(s: State) -> bool:
-    return s["outcome"] == "answer" and not s["revision"]
+    return (
+        s["outcome"] == "answer"
+        and not s["revision"]
+        and not s["accepted_before_reopen"]
+    )
 
 
 def to_recover(s: State) -> bool:
@@ -99,6 +108,7 @@ def to_recover(s: State) -> bool:
         s["outcome"] == "none"
         or (s["outcome"] == "escalation" and not s["mark"])
         or (s["outcome"] == "ready" and s["merged_before_reopen"])
+        or (s["outcome"] == "answer" and s["accepted_before_reopen"])
         or s["outcome"] == "close"
         or s["revision"]
     )
@@ -141,7 +151,11 @@ CATEGORIES: list[tuple[str, Callable[[State], bool], list[str]]] = [
     (
         "answered",
         answered,
-        ["*Answered*: an answer drafted, no trusted revision pending and no live run."],
+        [
+            "*Answered*: an answer drafted, no trusted revision pending and no live run.",
+            "One reopened after its accepted answer is new work (*To recover* or *Ready*), "
+            "not *Answered*.",
+        ],
     ),
     (
         "to recover",
@@ -152,6 +166,8 @@ CATEGORIES: list[tuple[str, Callable[[State], bool], list[str]]] = [
             "outcome, wrote an escalation whose mark is now gone, marked ready a pull request "
             "that merged before the Ticket was reopened, or closed the Ticket, which was then "
             "reopened, or a trusted revision request is pending.",
+            "A Ticket held by automation with no live run whose accepted answer closed it before "
+            "it was reopened is also **To recover**.",
         ],
     ),
     (
@@ -212,6 +228,7 @@ def test_a_ready_mark_whose_orchestrator_stopped_is_to_land() -> None:
         "timed_out": True,
         "outcome": "ready",
         "merged_before_reopen": False,
+        "accepted_before_reopen": False,
         "revision": False,
         "deps": "closed",
         "signpost": "none",
@@ -233,6 +250,7 @@ def test_a_ticket_its_own_run_closed_is_recovered_once_reopened() -> None:
         "timed_out": False,
         "outcome": "close",
         "merged_before_reopen": False,
+        "accepted_before_reopen": False,
         "revision": False,
         "deps": "closed",
         "signpost": "none",
@@ -257,6 +275,7 @@ def test_a_deferred_ticket_behind_planned_dependencies_stays_left_alone() -> Non
         "timed_out": False,
         "outcome": "none",
         "merged_before_reopen": False,
+        "accepted_before_reopen": False,
         "revision": False,
         "deps": "planned",
         "signpost": "unread_behind_dep",
@@ -264,3 +283,27 @@ def test_a_deferred_ticket_behind_planned_dependencies_stays_left_alone() -> Non
     }
     assert category(s) == "left alone"
     assert category({**s, "deps": "closed", "signpost": "met"}) == "ready"
+
+
+# Holds the decision in docs/adr/20261130-post-ship-outcome-checks-use-deferred-question-tickets.md.
+def test_a_question_ticket_reopened_after_its_accepted_answer_is_new_work() -> None:
+    """An ungranted Question Ticket closed via Accept an answer, then reopened, is not *Answered*."""
+    s: State = {
+        "assignee": "none",
+        "author_write": True,
+        "auto": False,
+        "mark": False,
+        "owner": "mine",
+        "live": False,
+        "timed_out": False,
+        "outcome": "answer",
+        "merged_before_reopen": False,
+        "accepted_before_reopen": True,
+        "revision": False,
+        "deps": "closed",
+        "signpost": "none",
+        "type_passes": True,
+    }
+    assert category(s) == "ready"
+    assert category({**s, "assignee": "auto"}) == "to recover"
+    assert category({**s, "accepted_before_reopen": False}) == "answered"

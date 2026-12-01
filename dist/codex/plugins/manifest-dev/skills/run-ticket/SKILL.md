@@ -73,7 +73,7 @@ Reconcile the farthest durable state first:
   *Finish at a ready pull request*.
 - A record holding a drafted answer with no pending revision waits for a person to accept it: tell whoever started the run
   — the person on a hand run, the launcher otherwise — that the answer waits on them and where it
-  is recorded, then stop.
+  is recorded, then stop. One reopened after its accepted answer is new work: resume *Execute* for a fresh Read instead.
 - An escalation record whose mark a person has cleared carries their continuation context; resume
   with it.
 - An open pull request or pushed branch is resumed in place.
