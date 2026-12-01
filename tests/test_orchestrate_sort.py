@@ -81,7 +81,7 @@ def consistent(s: State) -> bool:
 def left_alone(s: State) -> bool:
     return bool(
         s["assignee"] == "person"
-        or (not s["author_write"] and not s["auto"])
+        or (not s["author_write"] and not s["auto"] and not answered(s))
         or s["mark"]
         or (s["owner"] == "foreign" and not s["timed_out"])
         or s["deps"] == "open"
@@ -139,8 +139,9 @@ CATEGORIES: list[tuple[str, Callable[[State], bool], list[str]]] = [
             "name another orchestrator's run that row *Take over* does not yet let you take; a "
             "dependency open and not itself planned; deferred, its condition unmet, its source "
             "unreadable, or left unread behind an open dependency; ungranted, its author without "
-            "write access; held unsettled while its source Question Ticket reconciles (*Check in* "
-            "step 4); or passed over by the type filter.",
+            "write access (unless a drafted answer is awaiting acceptance); held unsettled while "
+            "its source Question Ticket reconciles (*Check in* step 4); or passed over by the "
+            "type filter.",
             "A run that is not yours belongs to another orchestrator until row *Take over* lets "
             "you take its Ticket; leave it alone until then",
             "| **Take over** | The run facts name another orchestrator's run whose timeout has "
@@ -345,3 +346,32 @@ def test_an_unsettled_question_linked_ticket_stays_left_alone() -> None:
     }
     assert category(s) == "left alone"
     assert category({**s, "held_question_linked": False}) == "ready"
+
+
+# Holds the decision in docs/adr/20261130-post-ship-outcome-checks-use-deferred-question-tickets.md.
+def test_an_external_author_ticket_with_a_drafted_answer_sorts_answered() -> None:
+    """An external-author Question Ticket that drafted an answer sorts *Answered*, not *Left alone*."""
+    s: State = {
+        "assignee": "auto",
+        "author_write": False,
+        "auto": False,
+        "mark": False,
+        "owner": "mine",
+        "live": False,
+        "timed_out": False,
+        "outcome": "answer",
+        "merged_before_reopen": False,
+        "accepted_before_reopen": False,
+        "revision": False,
+        "deps": "closed",
+        "signpost": "none",
+        "held_question_linked": False,
+        "type_passes": True,
+    }
+    assert category(s) == "answered"
+    assert category({**s, "revision": True}) == "left alone"
+    assert category({**s, "accepted_before_reopen": True}) == "left alone"
+    assert (
+        category({**s, "outcome": "none", "assignee": "none", "owner": "none"})
+        == "left alone"
+    )

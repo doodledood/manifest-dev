@@ -459,9 +459,10 @@ def test_orchestrate_commissions_from_reviewed_inquiry_and_keeps_run_ticket_inqu
         "closed linked Ticket" in outcome
     )
     assert (
-        "a trusted decline record or partial declined "
-        '`"commissioned (<run-id>): none"` line not yet synced across both records'
-        in outcome
+        "still lack a synced terminal "
+        '`"commissioned (<run-id>):"` marker across both records (including ones '
+        "waiting on direct-close confirmation or a retained decision for that run "
+        "ID) or carry an unhandled proposed project-doc update" in outcome
     )
     assert (
         "claiming coordinator ownership and linking every Question Ticket (newly "
@@ -478,7 +479,10 @@ def test_orchestrate_commissions_from_reviewed_inquiry_and_keeps_run_ticket_inqu
         "and its links onto the other record without re-commissioning, then jump to "
         "step 4." in outcome
     )
-    assert "missing or disagreeing" in outcome
+    assert (
+        'is missing from `"commissioned (<run-id>):"` on either record or differs '
+        "between the coordination record and completion record" in outcome
+    )
     assert (
         "(whether open and sorting in *Answered* per `../SKILL.md` → *Start* step 5, "
         "or closed and linked from the coordination record)" in outcome
@@ -504,7 +508,6 @@ def test_orchestrate_commissions_from_reviewed_inquiry_and_keeps_run_ticket_inqu
         "coordination record and attention list **without** writing a terminal "
         '`"commissioned (<run-id>): none"` marker' in outcome
     )
-    assert "not already parked on a retained-decision wait for that run ID" in outcome
     assert (
         "(reusing only trusted open Tickets authored by the automation identity or an "
         "author with write access per the venue reference, never an untrusted-author "

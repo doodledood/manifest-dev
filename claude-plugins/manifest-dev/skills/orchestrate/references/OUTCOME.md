@@ -138,12 +138,10 @@ host wake follows the assigned observation condition and limits, not an invented
 ## Keep repeated rounds bounded
 
 Read the open set, any closed commissioned inquiry or check-back Question Tickets linked from
-the coordination record that still need reconciliation (missing or disagreeing
-`"commissioned (<run-id>):"` on a settled answer not already parked on a retained-decision wait
-for that run ID, a trusted decline record or partial declined `"commissioned (<run-id>): none"`
-line not yet synced across both records, an unverified direct venue close not yet surfaced for
-confirmation, or an unhandled proposed project-doc update), and the compact coordination record,
-then fetch source changes since recorded cursors or the last relevant observation.
+the coordination record that still lack a synced terminal `"commissioned (<run-id>):"` marker
+across both records (including ones waiting on direct-close confirmation or a retained decision
+for that run ID) or carry an unhandled proposed project-doc update, and the compact coordination
+record, then fetch source changes since recorded cursors or the last relevant observation.
 Where a source offers no incremental access, keep a bounded relevant window in the coordination
 record. Never edit tracked project docs directly in this working tree or push directly to a base
 branch; route any durable `docs/PRODUCT_REALITY.md` (when kept) or other project-record update
