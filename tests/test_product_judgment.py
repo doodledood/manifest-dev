@@ -167,8 +167,8 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
         "Their acceptance of a drafted answer closes the Ticket (row *Accept an "
         "answer*; under an outcome assignment, record its link on the coordination "
         "record first per `references/OUTCOME.md` so a crash after closing leaves "
-        "it linked for recovery). Confirming or declining an already-closed ungranted "
-        "Question Ticket lacking a trusted answer record appends either a trusted "
+        "it linked for recovery). Confirming or declining an already-closed Question "
+        "Ticket lacking a trusted close or answer record appends either a trusted "
         "`<!-- manifest-dev-person-answer -->` record (and, under an outcome "
         "assignment, records its link on the coordination record per "
         "`references/OUTCOME.md` so reconciliation picks it up) or "
@@ -309,6 +309,7 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
         "fresh Read instead." in run_ticket
     )
     file_store = flat_file(root / "ticket-up" / "references" / "FILE_STORE.md")
+    github_store = flat_file(root / "ticket-up" / "references" / "GITHUB_STORE.md")
     assert (
         "Authority and settlement records (`<!-- manifest-dev-person-answer -->`, "
         "close records, and no-branch Question Ticket records) count only when they "
@@ -320,6 +321,19 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
         "target branch or current authorized session; records from an untrusted "
         "branch or fork, an arbitrary local edit, or an unmerged external "
         "contribution count for nothing." in file_store
+    )
+    assert (
+        "To verify a closed Question Ticket's settlement provenance on GitHub "
+        "(where triage can close and reopen issues without write access), read "
+        "`gh api --paginate repos/<owner>/<repo>/issues/<n>/events`: a granted close "
+        "via row *Close* requires the latest `closed` event's `actor` to be the "
+        "automation identity with no subsequent `reopened` event, and a trusted "
+        "answer record requires no `reopened` event after that comment's timestamp"
+        in github_store
+    )
+    assert (
+        "verified by the same REST `user` and GraphQL `editor` check as *Attempt "
+        "record*" in github_store
     )
     assert (
         "keep that update on the person's attention list with no handled line while "
@@ -362,7 +376,7 @@ def test_orchestrate_commissions_from_reviewed_inquiry_and_keeps_run_ticket_inqu
         "Ticket without spawning delivery or granting Auto" in outcome
     )
     assert (
-        "When a product-inquiry or post-ship check-back Question Ticket (on an effort "
+        "When an inquiry or post-ship check-back Question Ticket (on an effort "
         "without a person's `Paused:` line per row *Hold a paused effort*) carries a "
         "settled answer" in outcome
     )
@@ -415,10 +429,11 @@ def test_orchestrate_commissions_from_reviewed_inquiry_and_keeps_run_ticket_inqu
     assert (
         "*Retained recommendation waiting on a person:* If the Read recommends only "
         "retained work outside the assigned outcome and explicit delegation, record "
-        "the retained-decision wait condition on the coordination record and attention "
-        'list **without** writing a terminal `"commissioned (<run-id>): none"` marker'
-        in outcome
+        "the retained-decision wait condition (keyed to `<run-id>`) on the "
+        "coordination record and attention list **without** writing a terminal "
+        '`"commissioned (<run-id>): none"` marker' in outcome
     )
+    assert "not already parked on a retained-decision wait for that run ID" in outcome
     assert "or a follow-up Question Ticket for a new bottleneck" in outcome
     assert (
         "leave newly created Tickets open and unjudged (held *Left alone* under "

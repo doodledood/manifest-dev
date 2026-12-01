@@ -45,7 +45,7 @@ record before launching it so a crash after a granted close via row *Close* leav
 recovery. `run-ticket` stays strictly inquiry-only and returns the Read on that same Ticket
 without spawning delivery or granting Auto.
 
-When a product-inquiry or post-ship check-back Question Ticket (on an effort without a person's
+When an inquiry or post-ship check-back Question Ticket (on an effort without a person's
 `Paused:` line per row *Hold a paused effort*) carries a settled answer — as `../SKILL.md` →
 *Check in* defines (never an unaccepted drafted answer waiting on a person, never one reopened
 after its close or accepted answer, and never an unverified venue comment asserting approval; a
@@ -78,12 +78,12 @@ favor of the **completion record**:
      coordination record to match).
    - *Retained recommendation waiting on a person:* If the Read recommends only retained work
      outside the assigned outcome and explicit delegation, record the retained-decision wait
-     condition on the coordination record and attention list **without** writing a terminal
-     `"commissioned (<run-id>): none"` marker — so unchanged waits do not repeat and later person
-     authorization can commission cleanly (if a Read mixes delegated work and a retained item,
-     commission the delegated work below and record the retained item's wait separately, recording
-     the person's authorization in the authority/origin section of any later person-authorized
-     Ticket).
+     condition (keyed to `<run-id>`) on the coordination record and attention list **without**
+     writing a terminal `"commissioned (<run-id>): none"` marker — so unchanged waits do not repeat
+     and later person authorization can commission cleanly (if a Read mixes delegated work and a
+     retained item, commission the delegated work below and record the retained item's wait
+     separately, recording the person's authorization in the authority/origin section of any later
+     person-authorized Ticket).
    - *Commission within delegation:* Check open Tickets linked to that Question Ticket, the
      codebase, and coordination-record links (reusing existing open Tickets after a crash), invoke
      `ticket-up` for the resulting Ticket(s) (a Shaped delivery Ticket plus any paired deferred
@@ -135,10 +135,10 @@ host wake follows the assigned observation condition and limits, not an invented
 
 Read the open set, any closed commissioned inquiry or check-back Question Tickets linked from
 the coordination record that still need reconciliation (missing or disagreeing
-`"commissioned (<run-id>):"` on a settled answer not already parked on a retained-decision wait,
-an unverified direct venue close not yet surfaced for confirmation, or an unhandled proposed
-project-doc update), and the compact coordination record, then fetch source changes since
-recorded cursors or the last relevant observation.
+`"commissioned (<run-id>):"` on a settled answer not already parked on a retained-decision wait
+for that run ID, an unverified direct venue close not yet surfaced for confirmation, or an
+unhandled proposed project-doc update), and the compact coordination record, then fetch source
+changes since recorded cursors or the last relevant observation.
 Where a source offers no incremental access, keep a bounded relevant window in the coordination
 record. Never edit tracked project docs directly in this working tree or push directly to a base
 branch; route any durable `docs/PRODUCT_REALITY.md` (when kept) or other project-record update
