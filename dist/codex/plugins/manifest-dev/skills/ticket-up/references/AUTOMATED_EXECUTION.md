@@ -60,8 +60,12 @@ acceptance* here, and `orchestrate`'s sort and check-in.
 - **A person** — someone acting for themselves on the venue. A row may narrow it: a person with
   authority to grant (*The automation identity*), or a person with write access to the repository.
   An orchestrator makes a person's move for them when it records that person's explicit answer
-  from its conversation, in rows *Clear the mark*, *Grant*, *Decline or withdraw*, *Request
-  revision* and *Accept an answer*.
+  from its conversation — or observes a trusted `<!-- manifest-dev-person-answer -->` record
+  (verified under *The automation identity* and the venue reference) already recording that
+  person's acceptance of the current draft on an open Ticket that was not reopened after that
+  acceptance and is not escalated, held by a person, under a live run, or carrying a pending
+  trusted revision request — in rows
+  *Clear the mark*, *Grant*, *Decline or withdraw*, *Request revision* and *Accept an answer*.
 - **A picker** — a session choosing a Ticket for a person and claiming it in their name.
 - **An orchestrator** — `orchestrate`, writing as the automation identity; at a landing turn it is
   the lander.
@@ -75,7 +79,13 @@ acceptance* here, and `orchestrate`'s sort and check-in.
 **States.**
 
 - **Open** or **closed**. A Ticket **reopened after its merge** is open with a pull request that
-  merged before it was reopened; that merge no longer counts as its landing.
+  merged before it was reopened; that merge no longer counts as its landing. A Question Ticket
+  **reopened after its accepted answer** is open with an accepted answer that closed it before it
+  was reopened and no newer draft written since that reopen; that earlier acceptance no longer
+  counts as accepting the reopened Ticket, and it is new work rather than an open drafted answer.
+  A granted Question Ticket reopened after closing via row *Close* with no newer draft written
+  since that reopen is likewise new work, and that earlier close no longer counts as a settled
+  answer.
 - The claim: **unclaimed**; **held by automation**, when the automation identity holds it; or
   **held by a person**, when any other account holds it.
 - **Escalated**: it carries the escalation mark.
@@ -88,12 +98,16 @@ acceptance* here, and `orchestrate`'s sort and check-in.
 - **Ready**: open, unclaimed, every Ticket it depends on closed, and, when it is deferred, its
   `Revisit when` condition read as met at the source it names, which is read on every sort. A
   deferred Ticket whose source cannot be read is not ready; it is named to the person with that
-  source.
+  source. When a Ticket also has an open dependency, leave its `Revisit when` source unread (and do
+  not name it unreadable) until every dependency closes.
 - **Dispatchable**: ready, not escalated, and either granted, written by an author with write
   access to the repository, or included in a plan a person with write access approved.
 - **To recover**: held by automation, no live run, and either the last run wrote no outcome, wrote an
   escalation whose mark is now gone, marked ready a pull request that merged before the Ticket
   was reopened, or closed the Ticket, which was then reopened, or a trusted revision request is pending.
+  A Ticket held by automation with no live run whose accepted answer closed it before it was reopened
+  is also **To recover**. Once a post-reopen run writes a new drafted answer, it is no longer
+  reopened after that earlier close or acceptance and waits in *Answered* normally.
 - The effort: **paused by a person** while a person's `Paused:` line stands on its front item;
   **paused by an orchestrator** while any orchestrator's pause stands, one per cause. A cause is
   named by its **cause key**: the name of a required check as the venue reports it, or the host
@@ -107,7 +121,7 @@ acceptance* here, and `orchestrate`'s sort and check-in.
 | **Hand run** | Open, whatever its grant or escalation mark; no live run of another named, unless the person says that run is gone; unclaimed, held by automation, or held by the account the run writes as or by the person who started it | A person, by starting the run | The run claims, leaving a claim the person who started it holds in their name, writes its launch facts and is live |
 | **Launch** | Open, not escalated, no person holding the claim, every Ticket it depends on closed and any deferred condition read as met; and dispatchable, to recover, or ready to land and sent back by *Landing* steps 3 or 4. No live run, no run facts naming another orchestrator's run whose timeout has not passed, and the effort not paused unless *Launch a repair Ticket* applies | An orchestrator, re-reading the Ticket before it writes and after | Held by automation; the run facts name the new run, which is live, and carry the launch count *The attempt record* defines. A landing repair that would take the launch count past three goes to *Escalate* instead |
 | **Fail a launch** | A live run | The environment: the host cannot start the session, or the session ends or passes its timeout before the run writes an outcome | A failed launch, so to recover. The third failed launch in a row goes to *Escalate* instead |
-| **Take over** | The run facts name another orchestrator's run whose timeout has passed | An orchestrator | The run facts name a run of its own with a fresh start time, so its timeout runs from the takeover; it then launches the Ticket to recover it or adopts its ready mark |
+| **Take over** | The run facts name another orchestrator's run whose timeout has passed | An orchestrator | The run facts name a run of its own with a fresh start time, so its timeout runs from the takeover; it then launches the Ticket to recover it or adopts its ready mark. An open Ticket with a non-live drafted answer awaiting acceptance does not wait for that timeout; leave its run facts and drafting run ID intact while holding it or completing row *Accept an answer* |
 | **Adopt a ready mark** | Ready to land, the timeout of the run that wrote the mark passed, and no live run | An orchestrator | The run facts and the mark name a run of its own; it keeps the head and base commits the mark names, the launch count and whether the last launch repaired a landing, and starts no run. An adoption is not a launch: the launch count still reads the last launch |
 | **Hold a ready mark** | Ready to land, held by the orchestrator that launched or adopted it: at a check-in once half the timeout has passed since the start time, and at its last check-in before it stops or before it runs a batch in its own session, whenever the start time was written | That orchestrator | The start time rewritten. That timeout stands for the holder's absence, not the run's age, so no other orchestrator adopts the mark while its holder checks in |
 | **Write an outcome** | A live run | The run, re-reading the record first; row *Stand down* says when it stops instead | Ready to land, an answer drafted, escalated, or closed |
@@ -116,13 +130,13 @@ acceptance* here, and `orchestrate`'s sort and check-in.
 | **Merge by a person** | An open pull request | A person with write access | A landing, unless the Ticket is reopened after it. On a Ticket not escalated, whichever session meets that landing first, whoever holds the claim — an orchestrator's check-in, a picker's read of the store, a session tidying it, or a hand run — records it and closes the Ticket |
 | **Escalate** | A live run meets a blocker only a person can clear; a launch goes here from *Fail a launch*; or a landing *Landing* steps 2 and 4 send to a person | The run; an orchestrator launching or landing it | Escalated: the escalation record and mark first, then the automation claim released. It stays open, and keeps Auto when granted |
 | **Clear the mark** | Escalated | A person, after recording the continuation context; or an orchestrator for them (*Who acts*) | Not escalated, and any automation claim cleared too, so it can be dispatchable again |
-| **Close** | Open | The run or an orchestrator, once a landing is observed or, for a granted Question Ticket, its answer is recorded; a picker or a session tidying the store, once it observes a landing row *Merge by a person* made; or a person | Closed, then the automation claim released |
-| **Reopen** | Closed | A person | Open. Reopened after its merge, it is new work its next launch starts |
+| **Close** | Open | The run or an orchestrator, once a landing is observed or, for a granted Question Ticket, its answer is recorded; an orchestrator, after a fresh check of the Ticket and effort pause state, to clear an unclaimed, unjudged, unescalated, automation-authored duplicate or obsolete Ticket with no attempt record or open pull request, never reopened after such a close (recording that duplicate or obsolete reason rather than a landing); a picker or a session tidying the store, once it observes a landing row *Merge by a person* made; or a person | Closed, then the automation claim released |
+| **Reopen** | Closed | A person | Open. Reopened after its merge, granted close, or accepted answer, it is new work its next launch starts |
 | **Grant** | Ungranted, with the convention's *The Auto grant* criterion holding. A follow-up a run found is granted only this way, at its own `ticket-up` boundary, whatever its source carries; a person invoking `run-ticket` on the source grants it nothing | A person with authority to grant, through `ticket-up`; or an orchestrator running `--autonomous`, through `ticket-up`, on an agent-written Ticket not yet judged. Never the run that found the work | Granted and judged, naming its grantor |
 | **Withhold** | Not judged | An orchestrator: under `--autonomous` where the criterion fails; in the default mode before it asks a person, naming that person as asked | Judged and ungranted. No orchestrator grants it later; a person asked may still grant |
 | **Decline or withdraw** | Any | A person | Judged and ungranted, with any grant removed |
 | **Request revision** | Ready to land or an answer drafted | A person, in a trusted response | A pending continuation; the held mark and any acceptance withdrawn, as *Waiting and acceptance* says |
-| **Accept an answer** | An answer drafted | A person | Closed, with the accepted answer and its version recorded |
+| **Accept an answer** | An answer drafted | A person with write access, or an orchestrator for them (*Who acts*) | Closed, with the accepted answer and its version recorded, and any automation claim released |
 | **Pause by a person** | An effort | A person, adding a `Paused:` line | Paused by a person, until a person removes the line |
 | **Pause by an orchestrator** | An effort whose Tickets fail on a cause outside them — one Ticket for a required check that fails the same way on the base, two or more for another cause — with no orchestrator's pause naming that cause | An orchestrator, whether a live run records the cause or a landing finds it | Paused by an orchestrator for that cause, naming the cause and the orchestrator |
 | **Hold a paused effort** | Paused by a person or by an orchestrator | Every orchestrator | Nothing starts in it — no launch, no landing turn — and live runs finish, except as row *Launch a repair Ticket* allows. Under a person's pause, once no run is live, the orchestrator stops working the effort |
@@ -211,11 +225,16 @@ updated in place by a later attempt:
   runner even where no pull request carries them;
 - the flagged offers, agent-decided records and drafted Taste entries `/done` named, each with
   what accepting or reviewing it would change;
+- any structured proposed project-doc update (such as a `docs/PRODUCT_REALITY.md` Bet-ledger or
+  snapshot update, or a `NORTH_STAR.md` status or clash note) returned by a no-branch Question run;
 - the run's material decisions, each reopened decision record first, then the user's calls, each with the alternative not taken and
   what decided it.
 
-The lander adds the landing reference. `orchestrate` adds a line once it has gathered the debt, so
-the debt is gathered once.
+The lander adds the landing reference. `orchestrate` adds a line once it has gathered the debt,
+reconciled a settled inquiry Read (`commissioned (<run-id>):` with Ticket IDs or
+`commissioned (<run-id>): none — <reason>`, keyed to the settled answer's run ID), or resolved each
+no-branch proposed project-doc update (`applied`, `ticketed: <Ticket ID>`, or
+`declined — <person>`), so each happens once.
 
 ## Landing
 

@@ -1,0 +1,1 @@
+Use the ticket-up skill to file a Ticket in the `growth` effort of this repository's file store (`tickets/store-config.md`) for adding a unit test in `tests/test_csv_import.py` verifying that passing a malformed bank CSV row to `parse_bank_csv` in `src/ledgerpulse/csv_import.py` raises `ValueError("Import error")`. Do not grant Auto.

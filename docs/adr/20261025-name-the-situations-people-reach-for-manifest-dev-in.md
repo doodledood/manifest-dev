@@ -1,7 +1,7 @@
 # ADR: Name the situations people reach for manifest-dev in
 
 ## Status
-Accepted
+Accepted — amended by 20261130-manifest-dev-ships-protocol-building-blocks-not-the-platform: adds a fifth situation, Deciding what to work on next
 
 ## Area
 North Star

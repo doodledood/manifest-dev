@@ -9,6 +9,9 @@
 - **Outcome evidence:** [How the finished result is judged against that outcome, including
   who decides any retained acceptance. This is a working method unless explicitly required.]
 - **Problem:** [The specific story of what breaks or grates today — the baseline this work improves on]
+- **Expected outcome & check:** [Optional, product bets only — predicted observable signal, exact
+  source, observation window, and kill or revisit threshold. Non-binding product intent for
+  downstream post-ship ticketing; never a delivery gate holding `/do` open past landing.]
 - **Appetite:** [The current size of change this problem is worth — complexity and surface;
   revisable prospectively within the executor's delegation]
 - **Out of bounds:** [IDs of the Global Invariants stating explicit exclusions; state each

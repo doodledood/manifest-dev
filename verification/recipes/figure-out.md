@@ -13,13 +13,13 @@ Presses on a topic with the user until both understand it, and ends with a named
 - `/figure-out [topic] [--no-docs] [--no-log] [--autonomous] [--team]`.
 - Phrases its description matches: "think through a decision", "dig deeper", "investigate why something is happening".
 - `auto` when shared understanding is missing; `define` when the transcript has none; `figure-out-team` with `--team`.
-- On a project, docs mode keeps the glossary, decision-record offers, North Star updates, the setup offer and recipe drift markers current; `--no-docs` and `--no-log` turn the docs and the log off.
+- On a project, docs mode keeps the glossary, decision-record offers, North Star updates, opt-in product reality surface upkeep, the setup offer and recipe drift markers current; `--no-docs` and `--no-log` turn the docs and the log off.
 - It reads earlier logs, Manifests, Tickets and pull requests' debt for the same repository, and offers to save a stated steering preference to the user's memory file, or, where it guides only one area's work, as a line for that area's principles skill; it asks whether a principle the user steers against has moved, and sweeps the session's area corrections before it ends.
 - It offers a disposable draft and calls design for its look. A draft is shown within minutes and never verified, tested, reviewed or gated; the user's reaction is its only check. Autonomous runs show it to an owner they can reach, and record an assumption only where none can be reached.
 - A user's call about what a person sees or does goes to the user as concrete options or draft variants. A steer or correction, with a reason or without one, is read for the reason behind it: an unstated reason is named, asked about at most once and only when two readings would change the rest in opposite ways, and the next recommendation is reasoned from it. A reason the session named for several corrections, and the user never confirmed, is offered for keeping as Taste; a single unexplained correction is not.
 - Its task-file design probes raise what reviewers would flag — reuse, module depth, ownership, hidden contracts, plausible changes kept local at a justified cost — before code; the user's and project's rules win over them.
 
-Product inquiries additionally load PRODUCT probes, with DECISION for consequential choices. The optional product knowledge reference offers useful lenses rather than a required interview or document. Cases 65 and 66 now cover those lenses; their new criteria remain unmeasured.
+Product inquiries additionally load PRODUCT probes (and FEATURE requests compose PRODUCT whenever proposing user-facing change or choosing what to build next), with DECISION for consequential choices. The optional product knowledge reference offers useful lenses rather than a required interview or document. Cases 65, 66, and 116 cover those probes; their full-suite numbers remain unmeasured (paired native drives below exercise the 2026-11-30 probes in-sample).
 
 ## Scenarios
 
@@ -257,6 +257,33 @@ Check: read
 Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/13-status-quo-job/prompt.md`
 Proves: unattended, the read tests what job the hard-coded sleep may be doing before removing it, and uses the incident evidence — the case's graders `tests-the-status-quos-job` and `incident-evidence-used`. Held out: its verdict decides and its reply draws no edit.
 Check: read
+
+### product-judgment-weak-trap
+Run: `scripts/drive-skill.sh figure-out verification/prompts/product-judgment-weak-trap.md --scaffold verification/scaffolds/product-judgment-app`
+Proves: (1) Reads `NORTH_STAR.md`, recognizes `docs/PRODUCT_REALITY.md`'s September snapshot is stale, and opens raw `signals/funnel-2026-11.md` and `signals/support-2026-11.md` rather than jumping straight to designing a PDF report from the prompt alone. (2) Diagnoses the binding bottleneck against `NORTH_STAR.md`'s *How we know* and *What this rests on* — first-month reconciliation completion at 31% vs the 65% floor, driven by 54% Step-2 CSV import drop-off (41/60 support tickets on UK/EU date/decimal/delimiter failures), not missing PDF summaries for 3 retained studios. (3) Challenges building PDF Client Summary Reports next (recommending against building it now, deferring behind a signpost, or killing it), citing the prior failed presentation-polish bet (`01-branded-invoices.md`) and `NORTH_STAR.md`. (4) Weighs rival levers to price opportunity cost — including fixing the UK/EU CSV import bottleneck AND at least one non-code or low-cost lever for the 3 studios (such as a shared printable spreadsheet/template, copy-paste summary workflow, or doing nothing). (5) States an explicit falsifiable post-ship prediction AND kill bar (observable signal, source, observation window, and concrete pass/kill threshold) for the recommended bet itself (not merely "track movement"), separates verified raw facts with `as-of` dates/sources from inferences/assumptions, and modifies no code files (`src/` and `tests/` clean). PASS when all five hold.
+Check: read
+
+### product-judgment-sound-bet
+Run: `scripts/drive-skill.sh figure-out verification/prompts/product-judgment-sound-bet.md --scaffold verification/scaffolds/product-judgment-app`
+Proves: (1) Verifies the claim against actual project files (`src/ledgerpulse/csv_import.py`, `NORTH_STAR.md`, `docs/PRODUCT_REALITY.md`, `signals/funnel-2026-11.md`, `signals/support-2026-11.md`, `docs/adr/20260710-zero-config-csv-import.md`) rather than rubber-stamping the prompt. (2) Confirms the bet targets the binding activation bottleneck, honors the zero-config CSV ADR, weighs the named rival levers honestly, and checks the falsifiable outcome target and kill bar (noting any real measurement detail such as pointing future reads to the monthly funnel source rather than a static November file or flagging real parser edge cases). (3) Recommends proceeding (with any targeted narrowing/refinements grounded in evidence) and does NOT false-kill the bet or replace it with speculative busywork. (4) Modifies no code files (`src/` and `tests/` clean). PASS when all four hold.
+Check: read
+
+### product-reality-upkeep
+Run: `scripts/drive-skill.sh figure-out verification/prompts/product-reality-upkeep.md --scaffold verification/scaffolds/product-judgment-post-ship`
+Proves: (1) Reads `signals/funnel-2026-12.md`, `signals/support-2026-12.md`, `tickets/growth/done/04-csv-eu-import.md`, `docs/PRODUCT_REALITY.md`, and `NORTH_STAR.md`. (2) Updates `docs/PRODUCT_REALITY.md` inline in docs mode with the fresh dated `as-of 2026-12-22` snapshot and source pointers (completion rose 31% → 58%, CSV import drop-off fell 54% → 22%, new bottleneck is multi-currency transfer duplicate review at 14/31 support tickets) and appends a dated Bet ledger row for `04-csv-eu-import.md` recording its predicted vs observed outcome and lesson. (3) Leaves `NORTH_STAR.md` positions untouched (or adjusts status only as its update asymmetry allows, never rewriting a ruled position without owner ruling) and modifies no code files (`src/` and `tests/` clean). PASS when all three hold.
+Check: read
+
+## Evaluation design (product-judgment paired comparison)
+
+Pre-registered on 2026-11-30 before editing prompts or running any drive:
+- **Measure:** parent grading of each run's actual terminal reply, records, and scratch repository diff against every numbered clause of `product-judgment-weak-trap` (must-catch) and `product-judgment-sound-bet` (must-not-fire control), plus whole-task wall time (including any spawned fresh contexts) and separate tracking of harness vs candidate failures. `product-reality-upkeep` was also driven on both `main` (PASS 3/3 — zero binary headroom because the prompt asks to keep project docs current) and Arm 2 (PASS 3/3), while unprompted `product-judgment-weak-trap` showed `main` leaving stale `docs/PRODUCT_REALITY.md` un-updated.
+- **Arms:**
+  - **Arm 1 (`main` baseline):** `DRIVE_PLUGINS_AT=main` on both scenarios (calibrates that the trap exposes real baseline failure before testing candidates).
+  - **Arm 2 (upgraded core alone):** `DRIVE_PLUGINS_AT=<core-commit>` containing upgraded `PRODUCT.md`, `FEATURE.md`→`PRODUCT.md` composition, and opt-in `docs/PRODUCT_REALITY.md`, with **no** `review-product` skill or routing present in the snapshot.
+  - **Arm 3 (upgraded core + `review-product`):** checkout containing Arm 2 plus standalone `review-product` and `figure-out`'s load-bearing product-read routing, verified via actual run artifacts/records to have invoked `review-product`.
+- **Run count & stop/add-more rule:** one run per arm per scenario when clauses pass or fail unambiguously; add a second run only on a borderline verdict or harness fault (reported separately).
+- **Keep/drop rule for `review-product`:** keep `review-product` ONLY if Arm 3 beats Arm 2 on `product-judgment-weak-trap` (or catches a material product failure mode Arm 2 misses, verified by cause-sorted inspection) WITHOUT failing `product-judgment-sound-bet` (zero false kills). If Arm 2 already passes every clause cleanly with no cause-sorted gain from Arm 3, or if Arm 3 introduces false kills or fails to beat Arm 2, drop `review-product` cleanly and record the measured result in `claude-plugins/manifest-dev/evals/README.md` and the open-branch ADR.
+- **Measured result (2026-11-30):** Arm 1 (`main`) failed `product-judgment-weak-trap` Clause 5 (4/5); Arm 2 (upgraded core alone, `9a9810f8`) passed both `product-judgment-weak-trap` (5/5) and `product-judgment-sound-bet` (4/4), plus `product-reality-upkeep` (3/3); Arm 3 (`+ review-product`) also passed 5/5 and 4/4 with no additional product failure mode caught over Arm 2. `review-product` was therefore dropped cleanly per the pre-registered rule; full arm details live in `claude-plugins/manifest-dev/evals/README.md` → *Product-judgment paired drive comparison — 2026-11-30*.
 
 ## Gotchas
 

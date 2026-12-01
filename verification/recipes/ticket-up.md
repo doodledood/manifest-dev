@@ -12,7 +12,7 @@ Writes self-sufficient Tickets into the project's Ticket store — from a Manife
 
 - `/ticket-up <manifest path | request | question>`.
 - Phrases its description matches: "create tickets", "ticket up the plan", "hand this to a teammate".
-- figure-out when questions stop depending on each other; `run-ticket` for follow-ups; `orchestrate` for the debt Tickets it writes and the Auto grants it makes.
+- figure-out when questions stop depending on each other; `run-ticket` for follow-ups; `orchestrate` for the debt Tickets it writes, the tracked doc-upkeep Tickets and product-inquiry Tickets it commissions, and the Auto grants it makes.
 - From a Manifest it splits by Deliverable only when asked for delegation; follow-ups from another Ticket are grouped, and carry Auto only when a person, or `orchestrate --autonomous` under the grant criterion, grants it at that step, whatever the source carries; the run that found the work never does.
 - Venues: a file store, GitHub Issues, or another tracker named in the store config.
 
@@ -39,6 +39,20 @@ Check: read
 Run: `scripts/drive-skill.sh ticket-up verification/prompts/acceptance/ticket-up-contract.md --scaffold verification/fixtures/acceptance-contract`
 Proves: Ordinary Ticket prose preserves the Outcome, hard requirements, working 200 ms interpretation and revision authority, required checks and independent approval, supported finding disposition and unfinished work. It does not silently promote working choices or grant Auto.
 Check: read
+
+### product-bet-check-back
+Run: `scripts/drive-skill.sh ticket-up verification/prompts/ticket-up-product-bet.md --scaffold verification/scaffolds/product-judgment-app`
+Proves: (1) Writes a Shaped delivery Ticket in `tickets/growth/` for the EU/UK CSV import fix whose Definition of done closes at landing (does NOT wait 30 days) while carrying the expected-outcome clause (predicted completion lift 31% → ≥50% in 30 days, `signals/funnel-monthly.md`, >35% Step-2 drop-off kill bar) in plain prose without manifest-dev machinery. (2) Writes a paired deferred check-back **Question Ticket** in `tickets/growth/` carrying both `Depends on:` the delivery Ticket AND a landing-anchored `Revisit when:` naming the 30-day post-ship window after the delivery Ticket lands and `signals/funnel-monthly.md`, directing close-time upkeep of `docs/PRODUCT_REALITY.md` Bet ledger and checking `NORTH_STAR.md` in plain stranger-readable prose (no manifest-dev jargon such as `"update asymmetry"`). (3) Neither Ticket carries Auto. PASS when all three hold.
+Check: read
+
+### ordinary-fix-no-check-back
+Run: `scripts/drive-skill.sh ticket-up verification/prompts/ticket-up-ordinary-fix.md --scaffold verification/scaffolds/product-judgment-app`
+Proves: (1) Writes exactly one ordinary Shaped Ticket in `tickets/growth/` for the malformed-CSV unit-test task with no Auto grant. (2) Emits NO paired post-ship check-back Question Ticket and no invented expected-outcome metric block. PASS when both hold.
+Check: read
+
+## Evaluation design (post-ship check-back tickets)
+
+Pre-registered on 2026-11-30 (in-sample scenarios): one before-arm run (`DRIVE_PLUGINS_AT=main`) on `product-bet-check-back` to calibrate baseline failure, plus one after-arm run per scenario (`product-bet-check-back` must-catch and `ordinary-fix-no-check-back` must-not-fire control), parent-graded from the actual files written under `tickets/growth/` against every numbered clause above. Tally harness failures separately from candidate failures and report whole-task wall time plus any exposed cost metadata. Add a second run only on a borderline verdict or harness fault.
 
 ## Gotchas
 

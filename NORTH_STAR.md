@@ -31,17 +31,18 @@ need. manifest-dev keeps that understanding available across inquiry, delivery, 
 
 — ruled: 2026-10-23. Records: Projects advance toward assigned outcomes within delegated authority.
 
-For: quality-first developers — five-plus years of experience, already working with an agentic
-coding CLI, willing to spend tokens and up-front effort for output they can trust — in a team of
-any size, on a project of their own or inside a codebase where most colleagues do not use
+For: quality-first developers and product builders — five-plus years of experience, already
+working with an agentic CLI or an agent platform built on skills, willing to spend tokens and
+up-front effort for output and product calls they can trust — in a team of any size, running a
+project or business of their own or working inside a codebase where most colleagues do not use
 manifest-dev. Secondary: teams standardizing how AI-assisted development is done.
 
 Not for: cost optimizers, speed-first shippers, tinkerers who want to tweak everything, hype
-chasers, and people not using a coding agent at all.
+chasers, and people not using an agent at all.
 
-— ruled: 2026-10-15. Records: Projects drive themselves as far as each user climbs, and manifest-dev fits inside teams that do not use it.
+— ruled: 2026-11-30 by the owner. Records: Projects drive themselves as far as each user climbs, and manifest-dev fits inside teams that do not use it; manifest-dev ships protocol building blocks for people and agent platforms, not the platform.
 
-When they reach for it: four situations so far.
+When they reach for it: five situations so far.
 
 - **Too big to prompt.** A change spans several files or decisions, and a wrong result would
   cost more rework than the tokens to get it right. Today they prompt directly and review
@@ -67,6 +68,13 @@ When they reach for it: four situations so far.
 
   — hypothesis: the maintainer's own use; no outside user has described it. 2026-10-25. Records: Name the situations people reach for manifest-dev in.
 
+- **Deciding what to work on next.** They need to diagnose what holds a product or business back
+  from live evidence, weigh rival bets including non-code moves, kill weak ideas, and check
+  whether shipped work actually worked — without inventing plausible features from code alone.
+  Today they rely on intuition, scattered notes, or an agent pitching local features.
+
+  — hypothesis: the maintainer's own use; no outside user has described it. 2026-11-30. Records: Name the situations people reach for manifest-dev in; manifest-dev ships protocol building blocks for people and agent platforms, not the platform.
+
 ## Goal
 
 *"My project makes progress that matters to the people it serves. I can use one skill or delegate
@@ -76,12 +84,13 @@ The code and other project artifacts get easier to change correctly as the work 
 
 — ruled: 2026-10-23. Records: Projects advance toward assigned outcomes within delegated authority; The promise includes a codebase that gets easier to change correctly.
 
-The ambition includes ongoing operation of a business within the authority its owner grants,
-and progress on noncommercial projects. It is optional: a standalone investigation, a finite
-piece of work, or a contribution inside a team is a complete use. This is a destination for the
-workflow, not evidence that an agent can reliably operate a business today.
+The ambition includes ongoing operation of a business within the authority its owner grants —
+driven directly by a person or through an agent platform built on manifest-dev — and progress on
+noncommercial projects. It is optional: a standalone investigation, a finite piece of work, or a
+contribution inside a team is a complete use. This is a destination for the workflow, not evidence
+that an agent can reliably operate a business today.
 
-— ruled: 2026-10-23. Records: Projects advance toward assigned outcomes within delegated authority.
+— ruled: 2026-11-30 by the owner. Records: Projects advance toward assigned outcomes within delegated authority; manifest-dev ships protocol building blocks for people and agent platforms, not the platform.
 
 For the project itself: our own projects achieve their intended outcomes with less necessary
 human involvement, while preserving quality and the choices their owners retain. Outside
@@ -105,14 +114,14 @@ recognition is welcome as a consequence, never a target traded against those end
 
   — ruled: standing since the project's first strategy document, before 2026-07-28.
 
-- **Each piece stands alone.** Nothing has to be adopted whole to be useful. A person can use
-  one skill, define finite work, share project records, track jobs in a store, or assign outcome
-  coordination. Those are adoption choices, not a required pipeline or a project-wide Manifest.
-  Shared additions remain plain files and instructions that help colleagues who do not use
-  manifest-dev, and their agents, and never stop them working as before. Delegation applies only
-  inside assigned work.
+- **Each piece stands alone.** Nothing has to be adopted whole to be useful. A person — or an
+  agent platform — can use one skill, define finite work, share project records, track jobs in a
+  store, or assign outcome coordination. Those are adoption choices, not a required pipeline or a
+  project-wide Manifest. Shared additions remain plain files and instructions that help colleagues
+  who do not use manifest-dev, and their agents, never stop them working as before, and depend on
+  no hosted service or runtime of manifest-dev's own. Delegation applies only inside assigned work.
 
-  — ruled: 2026-11-09 by the owner. Records: Projects advance toward assigned outcomes within delegated authority; Assignment bounds delegated decisions and retained acceptance; Shared additions help colleagues who do not use manifest-dev, not only stay out of their way.
+  — ruled: 2026-11-30 by the owner. Records: Projects advance toward assigned outcomes within delegated authority; Assignment bounds delegated decisions and retained acceptance; Shared additions help colleagues who do not use manifest-dev, not only stay out of their way; manifest-dev ships protocol building blocks for people and agent platforms, not the platform.
 
 - **Claim only what holds.** No hype register and no superlative promising what models cannot
   reliably do, on any surface we write; no commentary on this repository's own adoption or
@@ -164,10 +173,10 @@ recognition is welcome as a consequence, never a target traded against those end
 
   — hypothesis: strong lived support across our own projects; never measured. 2026-08
 
-- Skills are a durable, harness-agnostic distribution surface: the same prompts serve Claude
-  Code, OpenCode, Codex, and Pi.
+- Skills are a durable, harness-agnostic distribution surface: the same prompts serve multiple
+  agentic coding CLIs and editors without rewriting the workflow.
 
-  — evidence: shipped and maintained as per-CLI packages under `dist/` since 2026-06.
+  — evidence: shipped and maintained as per-host packages from one source tree since 2026-06. 2026-11-30. Records: manifest-dev ships protocol building blocks for people and agent platforms, not the platform.
 
 - A codebase converges toward one the workflow can maintain on its own when every correction
   becomes a check, each change pays the debt it meets unless the fix is a project of its own, and
@@ -188,6 +197,12 @@ recognition is welcome as a consequence, never a target traded against those end
 
   — hypothesis: isolated skill observations can find defects, but cannot establish sustained project outcomes. 2026-10-23
 
+- Giving an agent standing direction, a grounded picture of live reality, pre-commitment product
+  critique, and post-ship outcome checks makes its product and strategic decisions trustworthy
+  enough to automate ticketing and delivery within delegated bounds.
+
+  — hypothesis: synthetic in-sample paired drives tested pre-ticket traps on 2026-11-30; unmeasured in live projects for sustained pre-ticket kill rates and post-ship outcomes. 2026-11-30. Records: manifest-dev ships protocol building blocks for people and agent platforms, not the platform; Product judgment widens figure-out and orchestrate; drive-gated review-product dropped on paired evidence.
+
 ## Open
 
 - Does the project-level half of the goal hold for anyone but its author? What would fill it:
@@ -205,4 +220,6 @@ recognition is welcome as a consequence, never a target traded against those end
 - One skill per beat, built up from the lean body
 - An orchestrating skill runs the queue in parallel and replaces the sweep and event triggers
 - orchestrate tickets up the debt runs leave and grants Auto where the criterion holds
-- Projects advance toward assigned outcomes within delegated authority — revisit when: Actual project records repeatedly show that coordinator-owned inquiry misses material opportunities or contrary evidence that a separate review discovers; read the linked coordination records and inquiry results.
+- Projects advance toward assigned outcomes within delegated authority — revisit when: Effort tracking items in `doodledood/manifest-dev` GitHub Issues repeatedly show that outcome coordination through Tickets inside `orchestrate` cannot manage cross-effort prioritization or portfolio rebalancing cleanly; read the effort tracking items in `doodledood/manifest-dev` GitHub Issues.
+- manifest-dev ships protocol building blocks for people and agent platforms, not the platform — revisit when: Issues tracked in `doodledood/manifest-dev` GitHub Issues repeatedly show external platform integrations or business-running projects stalling because no available host supplies scheduling, connectors, or hard spend/send enforcement outside the skills; read open and closed issues in `doodledood/manifest-dev`.
+- Product judgment widens figure-out and orchestrate; drive-gated review-product dropped on paired evidence — revisit when: Live runs or behavior drives recorded in `claude-plugins/manifest-dev/evals/README.md` show upgraded `PRODUCT.md` plus generic re-derivation repeatedly missing a concrete product failure class that a dedicated cold product review catches, or effort tracking items in `doodledood/manifest-dev` GitHub Issues show `figure-out` plus product-inquiry Question Tickets cannot rebalance across efforts cleanly; read `claude-plugins/manifest-dev/evals/README.md` and `doodledood/manifest-dev` GitHub Issues.

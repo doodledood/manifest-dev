@@ -11,6 +11,9 @@ or compulsory product document follows from this file.
 - **Whole experience** — Where does the desired progress break before or after the feature: finding it, starting, fitting it into other work, getting help or finishing? Which process or collaborator must change for the promise to hold?
 - **Observed choice** — What concrete episode of switching, non-use, unexpected use or workaround supports the interpretation? What rival job could explain it, and what evidence would distinguish them? Generated stories and one anecdote do not establish a customer pattern.
 - **Measures that can mislead** — Could purchase, activation, engagement or completed output rise while the progress people wanted gets worse? What observable outcome would expose that difference?
+- **Binding bottleneck** — Read `NORTH_STAR.md` (*How we know* and *What this rests on*) where the project keeps one — otherwise the stated outcome — alongside raw reality signals before shaping a solution: which single constraint currently caps the project's primary outcome, and does this request relieve that constraint or optimize a non-binding surface?
+- **Rival bets and opportunity cost** — What rival bets across levers — fixing a broken core flow, a non-code change (copy, pricing, onboarding template, manual concierge step), deleting or simplifying something, or doing nothing — compete for the same attention and ownership surface?
+- **Falsifiable prediction and kill bar** — Before recommending a bet, name the observable signal, exact source, and observation window that would show it worked, plus the concrete threshold that kills, reverts, or pauses further work on it if missed; "watch metrics move toward the goal" is not falsifiable.
 
 ## Forced trade-offs
 - Serve the same progress more completely vs pursue a different job — is the proposed expansion removing a remaining obstacle for the same circumstance, or choosing a different customer problem?

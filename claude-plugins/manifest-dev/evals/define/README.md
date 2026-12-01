@@ -1,5 +1,13 @@
 # define eval suite
 
+**Product-judgment change, 2026-11-30: every measurement remains stale.** `define/SKILL.md` and
+`define/references/SCHEMA.md` now capture an optional **Expected outcome & check** clause as
+non-binding product intent on product bets (never as a delivery gate holding `/do` open past
+landing), so downstream `ticket-up` can pair the delivery Ticket with a deferred post-ship
+check-back Question Ticket. The `product-bet-expected-outcome` and `ordinary-fix-no-expected-outcome`
+scenarios in `verification/recipes/define.md` drive this change in-sample; no full suite has run
+for this change.
+
 **Before-and-after change, 2026-11-20: every measurement remains stale.** The plain-language
 digest now shows the pain and the intended result as a task line and a Before / After table. The
 `digest-before-and-after` scenario in `verification/recipes/define.md` drives it; no suite has run

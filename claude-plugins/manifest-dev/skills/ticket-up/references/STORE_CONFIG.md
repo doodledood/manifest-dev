@@ -12,8 +12,10 @@ branches. Show the concrete configuration and its destination before recording a
 - **Another tracker:** use the required mapping rows in `GITHUB_STORE.md`, ask what supplies
   each capability, and record that venue reference at `tickets/<venue>-store.md`. An existing
   custom reference is reused. Where it lacks a row `GITHUB_STORE.md` maps — how the store reads
-  who set a grant, where an orchestrator's pause and the status-page link go, the answer record —
-  ask what supplies it and add that row before any unattended work on the store. The config names
+  who set a grant, where an orchestrator's pause and the status-page link go, the answer record,
+  how completion and answer record authorship and last-edit provenance are verified, or how
+  Question Ticket close and reopen actor provenance is verified — ask what supplies it and add
+  that row before any unattended work on the store. The config names
   the venue and reference.
 
 Record shared choices at `tickets/store-config.md`, or the configured location. For unattended

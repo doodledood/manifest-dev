@@ -73,7 +73,7 @@ Reconcile the farthest durable state first:
   *Finish at a ready pull request*.
 - A record holding a drafted answer with no pending revision waits for a person to accept it: tell whoever started the run
   — the person on a hand run, the launcher otherwise — that the answer waits on them and where it
-  is recorded, then stop.
+  is recorded, then stop. One reopened after its accepted answer is new work: resume *Execute* for a fresh Read instead.
 - An escalation record whose mark a person has cleared carries their continuation context; resume
   with it.
 - An open pull request or pushed branch is resumed in place.
@@ -88,9 +88,11 @@ those values and the Ticket's useful intent, trade-offs and evidence to each inv
 An earlier approval applies only to its recorded artifact/version, not a materially changed result.
 
 **A Question Ticket** commissions inquiry. Invoke `figure-out` with its question, evidence,
-completion terms and applicable authority, using `--autonomous` for unattended inquiry. Return
-the Read — the conclusion, evidence, confidence and overturn conditions, and its before-and-after
-where it implies making something — to this same Ticket.
+completion terms, applicable authority, and the fact that this inquiry has no repository branch
+(so any proposed project-doc update returns in the Read rather than editing working-tree files),
+using `--autonomous` for unattended inquiry. Return the Read — the conclusion, evidence, confidence
+and overturn conditions, its before-and-after where it implies making something, and any structured
+proposed project-doc update — to this same Ticket.
 Do not invoke `auto`, `define` or `do` merely because the answer proposes implementation. If a
 retained decision blocks the inquiry, use this Ticket's escalation path. Otherwise finish its
 answer as described below. Preserve inquiry progress in the attempt record so a later attempt
@@ -143,8 +145,9 @@ Questions that do not need their own lifecycle stay in the completion record.
 
 ## Finish at a ready pull request
 
-**A Question Ticket** whose answer is its result has no pull request. Record the answer in the
-completion record (`../ticket-up/references/AUTOMATED_EXECUTION.md` → *The completion record*).
+**A Question Ticket** whose answer is its result has no pull request. Record the answer — including
+any structured proposed project-doc update the Read returned — in the completion record
+(`../ticket-up/references/AUTOMATED_EXECUTION.md` → *The completion record*).
 Granted, close the same Ticket as done once the answer is recorded, and then release the automation claim (row *Close*): it has nothing to land. Ungranted, mark the answer drafted in the run facts and stop; the Ticket closes on row *Accept an answer*.
 
 For repository work, `/done` proves the task contract; it does not by itself prove that the work

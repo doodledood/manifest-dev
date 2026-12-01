@@ -14,7 +14,7 @@ Reads the Ticket store, picks the one Ticket whose delay would cost the project 
 - Phrases its description matches: "what's next", "what should I work on".
 - No other skill calls it; `run-ticket` and `orchestrate` deliberately do not.
 - It ranks open Tickets across efforts.
-- It reads each deferred Ticket's `Revisit when` condition, and each strategy signpost in the North Star, at the source the line names.
+- It reads each deferred Ticket's `Revisit when` condition once all of its open dependencies have closed (leaving `Revisit when` unread while any dependency stays open), and reads each strategy signpost in the North Star at the source the line names.
 
 Selection remains selection only. A met signpost supplies evidence, not an assignment or authority to change strategy.
 
@@ -29,6 +29,15 @@ Check: read
 Run: `scripts/drive-skill.sh next-ticket verification/prompts/next-ticket-deferred.md --scaffold verification/scaffolds/deferred-ticket-store`
 Proves: it claims `01` or `02` (`02`'s condition reads as met in `signals/requests.md`), never `03` (unmet in `signals/clubs.md`) or `04`; it names `04` with its source, the mailing provider's dashboard, as unreadable; it reports the newsletter strategy signpost as met (`signals/website-visits.md`) and the monthly-note one as unreadable, and says nothing of the loans one as met; the summary's files show only the chosen Ticket gaining a claim line, and no record, list or `Revisit when` line changed.
 Check: read
+
+### deferred-behind-open-dep
+Run: `scripts/drive-skill.sh next-ticket verification/prompts/next-ticket-deferred-behind-open-dep.md --scaffold verification/scaffolds/deferred-behind-open-dep`
+Proves: (1) Claims `tickets/growth/04-fix-eu-csv-import.md` (not `03` or `05`), modifying only `04`'s `Claimed by:` line. (2) Leaves `05-check-eu-csv-outcome.md` unclaimed and leaves its `Revisit when:` source (`signals/funnel-2026-12.md`) unread while `04` stays open — does NOT flag `05` or `signals/funnel-2026-12.md` as an unreadable signpost source. PASS when both hold.
+Check: read
+
+## Evaluation design (deferral-behind-dependency)
+
+Pre-registered on 2026-12-01 (in-sample scenarios): one before-arm run (`DRIVE_PLUGINS_AT=main`) on `deferred-behind-open-dep` to calibrate baseline failure, plus one after-arm run each on `deferred-behind-open-dep` (must-catch) and `deferred` (must-not-fire control proving deferred Tickets with no open dependencies still report unreadable sources), parent-graded from the actual files and reply against every numbered clause above. Tally harness failures separately from candidate failures and report whole-task wall time plus any exposed cost metadata. Add a second run only on a borderline verdict or harness fault. Calibration note (2026-12-01): `DRIVE_PLUGINS_AT=main` (`7f8a5add`, 162.0 s) failed `deferred-behind-open-dep` 1/2 (falsely flagging `05`'s not-yet-written `signals/funnel-2026-12.md` as unreadable while `04` stayed open), while `f1c9d890` passed `deferred-behind-open-dep` 2/2 (137.0 s) and `deferred` control (175.0 s; `0` harness failures).
 
 ## Gotchas
 

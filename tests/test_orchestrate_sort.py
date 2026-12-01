@@ -12,7 +12,8 @@ check fails when one of them leaves the skill, so the transcription changes with
 totality check then enumerates every consistent abstract state of an open Ticket and fails on any
 that fits no category, printing the states.
 
-Holds docs/adr/20261107-a-ready-mark-whose-orchestrator-stopped-is-adopted-not-relaunched.md.
+Holds docs/adr/20261107-a-ready-mark-whose-orchestrator-stopped-is-adopted-not-relaunched.md
+and docs/adr/20261130-post-ship-outcome-checks-use-deferred-question-tickets.md.
 """
 
 import itertools
@@ -41,35 +42,52 @@ DOMAIN: dict[str, list[object]] = {
     "timed_out": [True, False],
     "outcome": ["none", "ready", "answer", "escalation", "close"],
     "merged_before_reopen": [True, False],
+    "accepted_before_reopen": [True, False],
     "revision": [True, False],
     "deps": ["closed", "planned", "open"],
-    "signpost": ["none", "met", "unmet", "unreadable"],
+    "signpost": ["none", "met", "unmet", "unreadable", "unread_behind_dep"],
+    "held_question_linked": [True, False],
     "type_passes": [True, False],
 }
 
 
 def consistent(s: State) -> bool:
+    if s["signpost"] == "unread_behind_dep" and s["deps"] == "closed":
+        return False
+    if s["held_question_linked"] and (
+        s["assignee"] != "none"
+        or s["auto"]
+        or s["mark"]
+        or s["owner"] != "none"
+        or not s["author_write"]
+    ):
+        return False
     if s["owner"] == "none":
         return (
             not s["live"]
             and not s["timed_out"]
             and s["outcome"] == "none"
+            and not s["merged_before_reopen"]
+            and not s["accepted_before_reopen"]
             and not s["revision"]
         )
     # "A run is **live** until it writes an outcome, while ... its timeout has not passed"
     if s["live"] and (s["outcome"] != "none" or s["timed_out"]):
         return False
-    return not (s["merged_before_reopen"] and s["outcome"] != "ready")
+    if s["merged_before_reopen"] and s["outcome"] != "ready":
+        return False
+    return not (s["accepted_before_reopen"] and s["outcome"] != "answer")
 
 
 def left_alone(s: State) -> bool:
     return bool(
         s["assignee"] == "person"
-        or (not s["author_write"] and not s["auto"])
+        or (not s["author_write"] and not s["auto"] and not answered(s))
         or s["mark"]
-        or (s["owner"] == "foreign" and not s["timed_out"])
+        or (s["owner"] == "foreign" and not s["timed_out"] and not answered(s))
         or s["deps"] == "open"
-        or s["signpost"] in ("unmet", "unreadable")
+        or s["signpost"] in ("unmet", "unreadable", "unread_behind_dep")
+        or s["held_question_linked"]
         or not s["type_passes"]
     )
 
@@ -88,7 +106,11 @@ def to_land(s: State) -> bool:
 
 
 def answered(s: State) -> bool:
-    return s["outcome"] == "answer" and not s["revision"]
+    return (
+        s["outcome"] == "answer"
+        and not s["revision"]
+        and not s["accepted_before_reopen"]
+    )
 
 
 def to_recover(s: State) -> bool:
@@ -96,6 +118,7 @@ def to_recover(s: State) -> bool:
         s["outcome"] == "none"
         or (s["outcome"] == "escalation" and not s["mark"])
         or (s["outcome"] == "ready" and s["merged_before_reopen"])
+        or (s["outcome"] == "answer" and s["accepted_before_reopen"])
         or s["outcome"] == "close"
         or s["revision"]
     )
@@ -114,10 +137,12 @@ CATEGORIES: list[tuple[str, Callable[[State], bool], list[str]]] = [
         left_alone,
         [
             "*Left alone*, each with its reason: held by a person; escalated; its run facts "
-            "name another orchestrator's run that row *Take over* does not yet let you take; a "
-            "dependency open and not itself planned; deferred, its condition unmet or its source "
-            "unreadable; ungranted, its author without write access; or passed over by the type "
-            "filter.",
+            "name another orchestrator's run that row *Take over* does not yet let you take "
+            "(except a non-live drafted answer awaiting acceptance); a dependency open and not "
+            "itself planned; deferred, its condition unmet, its source unreadable, or left unread "
+            "behind an open dependency; ungranted, its author without write access (unless a "
+            "drafted answer is awaiting acceptance); held unsettled while its source Question "
+            "Ticket reconciles (*Check in* step 4); or passed over by the type filter.",
             "A run that is not yours belongs to another orchestrator until row *Take over* lets "
             "you take its Ticket; leave it alone until then",
             "| **Take over** | The run facts name another orchestrator's run whose timeout has "
@@ -138,7 +163,11 @@ CATEGORIES: list[tuple[str, Callable[[State], bool], list[str]]] = [
     (
         "answered",
         answered,
-        ["*Answered*: an answer drafted, no trusted revision pending and no live run."],
+        [
+            "*Answered*: an answer drafted, no trusted revision pending and no live run.",
+            "One reopened after its accepted answer is new work (*To recover* or *Ready*), "
+            "not *Answered*.",
+        ],
     ),
     (
         "to recover",
@@ -149,6 +178,8 @@ CATEGORIES: list[tuple[str, Callable[[State], bool], list[str]]] = [
             "outcome, wrote an escalation whose mark is now gone, marked ready a pull request "
             "that merged before the Ticket was reopened, or closed the Ticket, which was then "
             "reopened, or a trusted revision request is pending.",
+            "A Ticket held by automation with no live run whose accepted answer closed it before "
+            "it was reopened is also **To recover**.",
         ],
     ),
     (
@@ -209,9 +240,11 @@ def test_a_ready_mark_whose_orchestrator_stopped_is_to_land() -> None:
         "timed_out": True,
         "outcome": "ready",
         "merged_before_reopen": False,
+        "accepted_before_reopen": False,
         "revision": False,
         "deps": "closed",
         "signpost": "none",
+        "held_question_linked": False,
         "type_passes": True,
     }
     assert category(s) == "to land"
@@ -230,12 +263,143 @@ def test_a_ticket_its_own_run_closed_is_recovered_once_reopened() -> None:
         "timed_out": False,
         "outcome": "close",
         "merged_before_reopen": False,
+        "accepted_before_reopen": False,
         "revision": False,
         "deps": "closed",
         "signpost": "none",
+        "held_question_linked": False,
         "type_passes": True,
     }
     # The claim outlived the close: the run stopped between the two writes.
     assert category(s) == "to recover"
     # Released with the close, as the convention's *Closing* says, it is ready work.
     assert category({**s, "assignee": "none"}) == "ready"
+
+
+# Holds the decision in docs/adr/20261130-post-ship-outcome-checks-use-deferred-question-tickets.md.
+def test_a_deferred_ticket_behind_planned_dependencies_stays_left_alone() -> None:
+    """A paired check-back Question Ticket behind a planned delivery Ticket stays left alone."""
+    s: State = {
+        "assignee": "none",
+        "author_write": True,
+        "auto": False,
+        "mark": False,
+        "owner": "none",
+        "live": False,
+        "timed_out": False,
+        "outcome": "none",
+        "merged_before_reopen": False,
+        "accepted_before_reopen": False,
+        "revision": False,
+        "deps": "planned",
+        "signpost": "unread_behind_dep",
+        "held_question_linked": False,
+        "type_passes": True,
+    }
+    assert category(s) == "left alone"
+    assert category({**s, "deps": "closed", "signpost": "met"}) == "ready"
+
+
+# Holds the decision in docs/adr/20261130-post-ship-outcome-checks-use-deferred-question-tickets.md.
+def test_a_question_ticket_reopened_after_its_accepted_answer_is_new_work() -> None:
+    """An ungranted Question Ticket closed via Accept an answer, then reopened, is not *Answered*."""
+    s: State = {
+        "assignee": "none",
+        "author_write": True,
+        "auto": False,
+        "mark": False,
+        "owner": "mine",
+        "live": False,
+        "timed_out": False,
+        "outcome": "answer",
+        "merged_before_reopen": False,
+        "accepted_before_reopen": True,
+        "revision": False,
+        "deps": "closed",
+        "signpost": "none",
+        "held_question_linked": False,
+        "type_passes": True,
+    }
+    assert category(s) == "ready"
+    assert category({**s, "assignee": "auto"}) == "to recover"
+    assert category({**s, "accepted_before_reopen": False}) == "answered"
+
+
+# Holds the decision in docs/adr/20261130-post-ship-outcome-checks-use-deferred-question-tickets.md.
+def test_an_unsettled_question_linked_ticket_stays_left_alone() -> None:
+    """An uncommitted automation-authored Ticket linked to a Question Ticket stays left alone."""
+    s: State = {
+        "assignee": "none",
+        "author_write": True,
+        "auto": False,
+        "mark": False,
+        "owner": "none",
+        "live": False,
+        "timed_out": False,
+        "outcome": "none",
+        "merged_before_reopen": False,
+        "accepted_before_reopen": False,
+        "revision": False,
+        "deps": "closed",
+        "signpost": "none",
+        "held_question_linked": True,
+        "type_passes": True,
+    }
+    assert category(s) == "left alone"
+    assert category({**s, "held_question_linked": False}) == "ready"
+
+
+# Holds the decision in docs/adr/20261130-post-ship-outcome-checks-use-deferred-question-tickets.md.
+def test_an_external_author_ticket_with_a_drafted_answer_sorts_answered() -> None:
+    """An external-author Question Ticket that drafted an answer sorts *Answered*, not *Left alone*."""
+    s: State = {
+        "assignee": "auto",
+        "author_write": False,
+        "auto": False,
+        "mark": False,
+        "owner": "mine",
+        "live": False,
+        "timed_out": False,
+        "outcome": "answer",
+        "merged_before_reopen": False,
+        "accepted_before_reopen": False,
+        "revision": False,
+        "deps": "closed",
+        "signpost": "none",
+        "held_question_linked": False,
+        "type_passes": True,
+    }
+    assert category(s) == "answered"
+    assert category({**s, "revision": True}) == "left alone"
+    assert category({**s, "accepted_before_reopen": True}) == "left alone"
+    assert (
+        category({**s, "outcome": "none", "assignee": "none", "owner": "none"})
+        == "left alone"
+    )
+
+
+# Holds the decision in docs/adr/20261130-post-ship-outcome-checks-use-deferred-question-tickets.md.
+def test_a_non_live_foreign_drafted_answer_does_not_wait_for_timeout() -> None:
+    """A foreign non-live drafted answer sorts *Answered* immediately; live/ready/revision stay *Left alone*."""
+    s: State = {
+        "assignee": "auto",
+        "author_write": True,
+        "auto": False,
+        "mark": False,
+        "owner": "foreign",
+        "live": False,
+        "timed_out": False,
+        "outcome": "answer",
+        "merged_before_reopen": False,
+        "accepted_before_reopen": False,
+        "revision": False,
+        "deps": "closed",
+        "signpost": "none",
+        "held_question_linked": False,
+        "type_passes": True,
+    }
+    assert category(s) == "answered"
+    assert category({**s, "revision": True}) == "left alone"
+    assert category({**s, "accepted_before_reopen": True}) == "left alone"
+    assert category({**s, "outcome": "ready"}) == "left alone"
+    assert category({**s, "outcome": "none", "live": True}) == "left alone"

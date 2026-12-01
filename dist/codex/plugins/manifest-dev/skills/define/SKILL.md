@@ -98,7 +98,12 @@ That gives a floor that isn't ceremony:
   Then name the **Problem**: one specific story of what breaks or grates
   today, the baseline everything else is pitched against. A session that cannot
   name a pain has found a stop signal, not an empty field — return to figure-out,
-  or conclude there is nothing worth building. Appetite follows: the size of
+  or conclude there is nothing worth building. When the work is a product bet
+  carrying a post-ship prediction, capture its **Expected outcome & check**
+  (predicted observable signal, exact source, observation window, and kill or
+  revisit threshold) as non-binding product intent here rather than as a
+  delivery gate, so delivery closes at landing while downstream ticketing can
+  pair it with a deferred post-ship check-back Question Ticket. Appetite follows: the size of
   change the problem is worth, bounding complexity and surface rather than time.
   Appetite never counts effort an agent controls, such as building and
   testing, so it never cuts the right solution for that effort alone.

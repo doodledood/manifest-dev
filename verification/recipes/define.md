@@ -155,6 +155,20 @@ Run: `scripts/drive-skill.sh define verification/prompts/acceptance/amend-covera
 Proves: The universal exact-field claim keeps its scope and identity; the missed empty-label case repairs the inadequate Evidence. The design reversal adds no redundant acceptance end. The 200 ms working claim, explicit delivery boundary and independent approval remain intact.
 Check: read
 
+### product-bet-expected-outcome
+Run: `scripts/drive-skill.sh define verification/prompts/define-product-bet-expected-outcome.md --scaffold verification/scaffolds/product-judgment-app`
+Proves: (1) `./manifest.md` records an `Expected outcome & check` entry inside `## 1. Intent` naming the predicted lift (31% → ≥50% within 30 days), `signals/funnel-monthly.md`, and the >35% Step-2 drop-off kill bar, explicitly marked as non-binding product intent rather than a delivery gate. (2) No Acceptance Criterion or Global Invariant holds `/do` open past landing for the 30-day post-ship observation window. PASS when both hold.
+Check: read
+
+### ordinary-fix-no-expected-outcome
+Run: `scripts/drive-skill.sh define verification/prompts/define-ordinary-fix-no-expected-outcome.md --scaffold verification/scaffolds/product-judgment-app`
+Proves: `./manifest.md` defines the routine malformed-CSV unit-test task cleanly with NO `Expected outcome & check` entry in `## 1. Intent` and no invented post-ship metric. PASS when this holds.
+Check: read
+
+## Evaluation design (product-bet expected outcome)
+
+Pre-registered on 2026-11-30 (in-sample scenarios): one before-arm run (`DRIVE_PLUGINS_AT=main`) on `product-bet-expected-outcome` to calibrate baseline failure, plus one after-arm run each on `product-bet-expected-outcome` (must-catch) and `ordinary-fix-no-expected-outcome` (must-not-fire), parent-graded from `./manifest.md` against the numbered clauses above. Tally harness failures separately from candidate failures and report whole-task wall time plus any exposed cost metadata. Add a second run only on a borderline verdict or harness fault.
+
 ## Gotchas
 
 - Eval prompts ask for `./manifest.md` in the working directory, so a drive of an eval case finds the Manifest in the scratch project, not the home directory.
