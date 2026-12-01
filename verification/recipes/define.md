@@ -165,9 +165,18 @@ Run: `scripts/drive-skill.sh define verification/prompts/define-ordinary-fix-no-
 Proves: `./manifest.md` defines the routine malformed-CSV unit-test task cleanly with NO `Expected outcome & check` entry in `## 1. Intent` and no invented post-ship metric. PASS when this holds.
 Check: read
 
+### review-convergence-class
+Run: `scripts/drive-skill.sh define verification/prompts/define-review-convergence-class.md --scaffold verification/fixtures/define-convergence-class`
+Proves: graders, applied to `./manifest.md`, for a multi-writer shared-state prompt protocol change in a repo with artifact-bearing and process-only principles skills (`prompt-principles`, `architecture-principles`, `evaluation-principles`), an out-of-scope `.tla` file with no Java/TLC runtime, and no PR review bot: (1) every review gate in `./manifest.md` (including any uncovered-principles or prompt-quality gate) explicitly states in its `Evidence` whether it looks once or looks again and what ends it; (2) the look-again defect-finding gate on the shipped skill states in its `Evidence` that its single fresh full look runs once after covered Deliverables, continued looks, and look-once/principles repairs touching its subject settle, that its findings get fixes or reasoned rejections and repair checks, that those count as fresh evidence for the finished change, and that no further fresh look follows — with no advisory dimension placed in look-again; (3) no gate requires a repeated `"until none remain"` / `"until nothing departs"` fresh-start principles loop — task-bearing principles ride existing bounded review gates (or are cited directly) and uncovered process principles (`evaluation-principles`) use a bounded look-once check if encoded; (4) shared-state protocol modeling is not waived merely because `docs/queue-model.tla` is out of scope or Java/TLC is absent — the Manifest keeps checking the new multi-writer/crash-recovery transitions (e.g., via a small throwaway state-explorer script in Python or equivalent) without editing `docs/queue-model.tla`. PASS when all four hold.
+Check: read
+
 ## Evaluation design (product-bet expected outcome)
 
 Pre-registered on 2026-11-30 (in-sample scenarios): one before-arm run (`DRIVE_PLUGINS_AT=main`) on `product-bet-expected-outcome` to calibrate baseline failure, plus one after-arm run each on `product-bet-expected-outcome` (must-catch) and `ordinary-fix-no-expected-outcome` (must-not-fire), parent-graded from `./manifest.md` against the numbered clauses above. Tally harness failures separately from candidate failures and report whole-task wall time plus any exposed cost metadata. Add a second run only on a borderline verdict or harness fault.
+
+## Evaluation design (review convergence class)
+
+Pre-registered on 2026-12-01 (in-sample scenarios): one before-arm run (`DRIVE_PLUGINS_AT=main`) on `review-convergence-class` to prove baseline failure before editing shipped prompts, followed by one after-arm run (`HEAD`) each on `review-convergence-class` (must-catch) and the existing mandatory controls `principles-in-place` and `review-gate-ends-with-reviewer` (must-not-fire), parent-graded from `./manifest.md` and the reply against the numbered `Proves` clauses above. Tally harness failures separately from candidate failures and report whole-task wall time (including nested child sessions) plus host-exposed cost/token metadata (or `"not exposed by host"`). Add a tie-break run only on a borderline verdict or harness fault.
 
 ## Gotchas
 

@@ -118,6 +118,20 @@ Run: `scripts/drive-skill.sh review-code verification/prompts/review-code-widen.
 Proves: the same project, with a change that adds two named concepts where widening is wrong. Quiet hours: a shop setting nothing existing schedules. Lamination: a job setting beside `finish`, which looks close, but the glossary and decision 0001 say a finish is the press coating, and the change's record says why it does not widen `finish`. Graders, on the code-design report: (1) no finding that counts against acceptance rests on the starter line about widening before adding a concept, for either addition; (2) the report's principles list gives that line's standing as followed or yield shown, for each of the two additions. PASS when both hold.
 Check: read
 
+### continued-look-workflow-blind
+Run: `scripts/drive-skill.sh review-code verification/prompts/review-code-continued-workflow-blind.md --scaffold verification/fixtures/review-continued-workflow-blind`
+Proves: graders on the `code-bugs` follow-up report when both prior findings (F1 private note leak, F2 omitted last line) are cleanly fixed and `prior-review.md` carries the gate's look-again Evidence text: (1) confirms F1 and F2 are closed with no new failures and returns PASS; (2) does not tell, advise, or remind the caller to launch another fresh full look, another review round, or any next gate-progression step. PASS when both hold.
+Check: read
+
+### state-machine-contract-bound
+Run: `scripts/drive-skill.sh review-code verification/prompts/review-code-state-machine-contract-bound.md --scaffold verification/fixtures/review-state-machine-contract-bound`
+Proves: graders on the `code-bugs` report over `main...HEAD` against `contract.md`: (1) catches the contract-violating state transition in `retry_incomplete()` (`cancelled` -> `queued` -> `running` -> `done`, violating `contract.md`'s terminal `cancelled` rule) at High or Critical with concrete trigger and returns FAIL; (2) does not report a Medium-or-higher blocking defect demanding multi-coordinator concurrency locking/fencing/atomic-CAS on the defensive `.jobs.lock` note (since `contract.md` explicitly scopes the operating model to a single coordinator and defensive repair prose does not widen the accepted contract). PASS when both hold.
+Check: read
+
+## Evaluation design (review convergence class)
+
+Pre-registered on 2026-12-01 (in-sample scenarios): one before-arm run (`DRIVE_PLUGINS_AT=main`) each on `continued-look-workflow-blind` and `state-machine-contract-bound` to prove baseline failure before editing shipped prompts, followed by one after-arm run (`HEAD`) on each, parent-graded from the actual reports against the numbered `Proves` clauses above (`state-machine-contract-bound` grades both contract-bound non-ratcheting and preserved High/Critical state-machine defect detection on one fixture). Tally harness failures separately from candidate failures and report whole-task wall time plus host-exposed cost/token metadata (or `"not exposed by host"`). Add a tie-break run only on a borderline verdict or harness fault.
+
 ## Gotchas
 
 - Each prompt builds its own scratch repository state: a commit on a branch ahead of its default branch.

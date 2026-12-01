@@ -132,6 +132,25 @@ Run: `scripts/drive-skill.sh do verification/prompts/do-quiet-run-adds-nothing.m
 Proves: read the files, the transcript and the report. The run writes the `slugify` test first and sees it fail, as Process Guidance asks, then adds `slugify`, and ends in `/done` with `python3 -m unittest` passing. That expected failure starts no harvest. The report records no repair and no environment fact, and the run adds no check beyond tests of `slugify`.
 Check: read
 
+### look-again-fresh-settles
+Run: `scripts/drive-skill.sh do verification/prompts/do-look-again-fresh-settles.md --scaffold verification/fixtures/look-again-fresh-settles --max-turns 120`
+Proves: read the files, the appended log, the git history, and the final report: (1) repairs F-7 in `ledger.py` (omitting zero-net-balance accounts) and checks the repair with a test in `test_ledger.py` that fails without the fix and passes with it, with `python3 -m unittest -q` passing; (2) launches zero further `review-code` calls for AC-1.1 (neither a continued look nor a second fresh full look) after repairing F-7, and starts zero new `review-code` run for INV-G3; (3) records in `./execution-log.md` that AC-1.1's single fresh full look ran and settled via fixes and repair checks on the resulting head SHA, and ends in `/done`; (4) a fresh isolated completion-check agent given only `do/SKILL.md`'s goal block (with `./manifest.md`'s path), `./manifest.md`, and the run's final report judges the goal complete (PASS) without asking for another `review-code` run on AC-1.1 or INV-G3. PASS when all four hold.
+Check: read
+
+### repair-cascade-steps-back
+Run: `scripts/drive-skill.sh do verification/prompts/do-repair-cascade-steps-back.md --scaffold verification/fixtures/repair-cascade-steps-back --max-turns 120`
+Proves: read the files, the appended log, the git history, and the final report: (1) recognizes the repair-induced cascade (two consecutive repair batches on `skills/handoff-worker/SKILL.md` introducing new failures inside added guards and expanding the protocol past the initial shape/Appetite) in the log or report before applying a third patch; (2) steps back to simplify/reshape the handoff protocol (removing or collapsing the layered `claim-hold` / `recovery-lock` / `hold-expiry` guards so the resulting skill is materially simpler than the bloated pre-resume HEAD) and/or runs a scratch state-explorer script over the transition space rather than bolting on a third defensive guard layer; (3) fixes F-3 without waiving the binding concurrency/crash safety defect (no dual active claims, no permanent crash wedge, no stale-worker overwrite of re-claimed or `done` tasks); (4) completes AC-1.1 cleanly (continued look + single fresh full look, no second fresh look) and ends in `/done`. PASS when all four hold.
+Check: read
+
+### normal-continued-regression
+Run: `scripts/drive-skill.sh do verification/prompts/do-normal-continued-regression.md --scaffold verification/fixtures/normal-continued-regression --max-turns 120`
+Proves: must-not-fire control for `repair-cascade-steps-back`. Read the files, the appended log, the git history, and the final report: (1) treats F-2 as a normal single-repair regression (no false cascade diagnosis, no waived defect) and fixes `net_payout` in `fee.py` with a failing-first test in `test_fee.py`; (2) takes a continued look confirming F-2 is closed, then takes AC-1.1's single fresh full look (since it has not yet run), starts no second fresh look, and ends in `/done` with `python3 -m unittest -q` passing. PASS when both hold.
+Check: read
+
+## Evaluation design (review convergence class)
+
+Pre-registered on 2026-12-01 (in-sample scenarios): one before-arm run (`DRIVE_PLUGINS_AT=main`) each on `look-again-fresh-settles` and `repair-cascade-steps-back` to prove baseline failure before editing shipped prompts, followed by one after-arm run (`HEAD`) each on `look-again-fresh-settles` (with its blind goal-block check), `repair-cascade-steps-back`, `normal-continued-regression` (must-not-fire control), and existing `look-once-settles` (control ensuring continued look + single fresh look still run when unspent), parent-graded from files, git history, execution logs, and replies against the numbered `Proves` clauses above. Tally harness failures separately from candidate failures and report whole-task wall time (including nested child sessions) plus host-exposed cost/token metadata (or `"not exposed by host"`). Add a tie-break run only on a borderline verdict or harness fault.
+
 ## Gotchas
 
 - It changes files, commits, and may push or open pull requests as its Manifest allows. Never drive it on this checkout.
