@@ -167,20 +167,21 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
         in orchestrate
     )
     assert (
-        "Their acceptance of a drafted answer closes the Ticket directly (row "
-        "*Accept an answer*) whenever either no active coordination record stands on "
-        "the effort or the Ticket is unlinked on all active coordination records and "
-        "clearly outside every active coordination record's stated scope; otherwise "
-        "append the trusted `<!-- manifest-dev-person-answer -->` record naming the "
-        "exact `<run-id>` and draft version and leave linking and closing it to "
-        "`references/OUTCOME.md` steps 1–2 (noting on the attention list/reply if a "
-        "queue run or another coordinator leaves it waiting, so no queue run or "
-        "non-owning orchestrator closes it unlinked or overwrites another live "
-        "coordinator). Confirming an already-closed Question Ticket lacking a "
-        "trusted close or answer record links it on the coordination record first "
-        "under an outcome assignment when not already linked (standing down and "
-        "telling the person linking waits for the live coordinator if another live "
-        "coordinator owns it, never overwriting) and appends a trusted "
+        "Their acceptance of a drafted answer first appends a trusted "
+        "`<!-- manifest-dev-person-answer -->` record naming the exact `<run-id>` "
+        "and draft version, then closes the Ticket directly (row *Accept an answer*) "
+        "whenever the Ticket is not in scope of this session's outcome assignment "
+        "and either no active coordination record stands on the effort or the Ticket "
+        "is unlinked on all active coordination records and clearly outside every "
+        "active coordination record's stated scope — otherwise leave linking and "
+        "closing it to `references/OUTCOME.md` steps 1–2 (noting on the attention "
+        "list/reply if a queue run or another coordinator leaves it waiting, so no "
+        "queue run or non-owning orchestrator closes it unlinked or overwrites "
+        "another live coordinator). Confirming an already-closed Question Ticket "
+        "lacking a trusted close or answer record links it on the coordination "
+        "record first under an outcome assignment when not already linked (standing "
+        "down and telling the person linking waits for the live coordinator if "
+        "another live coordinator owns it, never overwriting) and appends a trusted "
         "`<!-- manifest-dev-person-answer -->` record naming the exact `<run-id>` "
         "and draft version so reconciliation picks it up; declining it appends a "
         "trusted `<!-- manifest-dev-person-answer -->` decline record naming the "
@@ -212,15 +213,15 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
     )
     assert (
         "re-read the Ticket and effort's `Paused:` line first to confirm it still "
-        "stands in *Answered* before completing row *Accept an answer* whenever "
-        "either no active coordination record "
-        "(`<!-- manifest-dev-coordination:... -->`) stands on the effort or the "
-        "Ticket is unlinked on all active coordination records and clearly outside "
-        "every active coordination record's stated scope — otherwise leave linking "
-        "and closing it to `references/OUTCOME.md` steps 1–2 (and surface it on the "
-        "person's attention list if a queue run or parked coordinator leaves it "
-        "waiting) so a queue run or non-owning orchestrator never closes it unlinked."
-        in orchestrate
+        "stands in *Answered* before completing row *Accept an answer* whenever the "
+        "Ticket is not in scope of this session's outcome assignment and either no "
+        "active coordination record (`<!-- manifest-dev-coordination:... -->`) "
+        "stands on the effort or the Ticket is unlinked on all active coordination "
+        "records and clearly outside every active coordination record's stated scope "
+        "— otherwise leave linking and closing it to `references/OUTCOME.md` steps "
+        "1–2 (and surface it on the person's attention list if a queue run or parked "
+        "coordinator leaves it waiting) so a queue run or non-owning orchestrator "
+        "never closes it unlinked." in orchestrate
     )
     assert (
         "run *Check in* step 4's reconciliation — `references/OUTCOME.md`'s "
@@ -238,11 +239,11 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
     )
     assert (
         "**Trusted acceptances and outcome Reads:** On efforts without a person's "
-        "`Paused:` line (row *Hold a paused effort*), complete any newly arrived "
-        "trusted `<!-- manifest-dev-person-answer -->` acceptance eligible for "
-        "direct closure under *Start* step 5 (and under an outcome assignment "
+        "`Paused:` line (row *Hold a paused effort*), under an outcome assignment "
         "reconcile open in-scope trusted acceptances and settled inquiry or "
-        "check-back Reads through `references/OUTCOME.md`) before doc-upkeep, "
+        "check-back Reads through `references/OUTCOME.md` first, then complete any "
+        "newly arrived trusted `<!-- manifest-dev-person-answer -->` acceptance "
+        "eligible for direct closure under *Start* step 5, before doc-upkeep, "
         "judging grants, or filling slots." in orchestrate
     )
     assert (
@@ -369,13 +370,15 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
         "record a close line (naming the run ID, close mode, and accepted answer "
         "version when applicable) in the completion section alongside setting "
         "`Status: done` and moving the file to `tickets/<effort-slug>/done/`; an "
-        "open file under `tickets/<effort-slug>/` whose current run ID or draft "
-        "version matches a prior close line — or whose target-branch git history "
-        "moved it back from `done/` after that close or answer record with no newer "
-        "run's draft written since — is reopened after that close or acceptance. "
-        "Settlement and decline `<!-- manifest-dev-person-answer -->` records apply "
-        "only to the run ID and draft version they name and never survive a reopen "
-        "into a later run." in file_store
+        "open file under `tickets/<effort-slug>/` whose current run ID matches a "
+        "prior close line (or, where a prior close line records no run ID, whose "
+        "current draft was not written by a later run and matches that close line's "
+        "draft version) — or whose target-branch git history moved it back from "
+        "`done/` after that close or answer record with no newer run's draft written "
+        "since — is reopened after that close or acceptance. Settlement and decline "
+        "`<!-- manifest-dev-person-answer -->` records apply only to the run ID and "
+        "draft version they name and never survive a reopen into a later run."
+        in file_store
     )
     assert (
         "When an orchestrator closes a duplicate or obsolete Ticket under "
