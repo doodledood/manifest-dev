@@ -272,8 +272,9 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
         in orchestrate
     )
     assert (
-        "**Question-linked hold:** Any open, unclaimed, unjudged, automation-authored "
-        "doc-upkeep or Read-commissioned Ticket linked back to a Question Ticket — "
+        "**Question-linked hold:** Any open, unclaimed, unjudged, unescalated, "
+        "automation-authored doc-upkeep or Read-commissioned Ticket without an "
+        "attempt record or open pull request linked back to a Question Ticket — "
         "never a completion-record follow-up, conversation-requested quick Ticket, "
         "person-authorized Ticket, or human-authored Ticket — stays *Left alone* "
         "(out of planning, grants, and all dispatch)" in orchestrate
@@ -283,17 +284,20 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
         "`declined — <person>`, `ticketed: <other>`, or `commissioned (<run-id>): "
         "<other|none>`) → on an effort without a person's `Paused:` line, re-read the "
         "Ticket and effort's `Paused:` line first to confirm it stays open, "
-        "unclaimed, unjudged, unpaused, and never reopened after a duplicate or "
-        "obsolete close, then close it via row *Close* as duplicate or obsolete when "
-        "either the marker names no Ticket or every Ticket it names is still open or "
-        "closed with observed landing/completion (or, for doc-upkeep, the update is "
-        "already on the target branch); if a person reopened it after a duplicate or "
-        "obsolete close, or if a named Ticket closed without landing/completion, "
-        "keep it held and surface it on the person's attention list." in orchestrate
+        "unclaimed, unjudged, unescalated, unpaused, without an attempt record or "
+        "open pull request, and never reopened after a duplicate or obsolete close, "
+        "then close it via row *Close* as duplicate or obsolete when either the "
+        "marker names no Ticket or every Ticket it names is still open or closed "
+        "with observed landing/completion (or, for doc-upkeep, the update is already "
+        "on the target branch); if it carries an escalation mark, attempt record, or "
+        "open pull request, if a person reopened it after a duplicate or obsolete "
+        "close, or if a named Ticket closed without landing/completion, leave it "
+        "open and surface it on the person's attention list." in orchestrate
     )
     assert (
-        "an *Answered* Ticket by keeping its drafting run facts intact while waiting "
-        "or completing *Accept an answer*" in orchestrate
+        "a non-live *Answered* Ticket (which needs no timeout) by keeping its "
+        "drafting run facts intact while waiting or completing *Accept an answer*"
+        in orchestrate
     )
     assert (
         "Still unmarked past the run timeout with no live owning coordinator → "
@@ -309,8 +313,8 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
     )
     assert (
         "on an open Ticket that was not reopened after that acceptance and is not "
-        "escalated, held by a person, under a live run or an un-timed-out foreign "
-        "run, or carrying a pending trusted revision request" in automation
+        "escalated, held by a person, under a live run, or carrying a pending "
+        "trusted revision request" in automation
     )
     assert (
         "A Question Ticket **reopened after its accepted answer** is open with an "
@@ -335,15 +339,16 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
     github_store = flat_file(root / "ticket-up" / "references" / "GITHUB_STORE.md")
     store_config = flat_file(root / "ticket-up" / "references" / "STORE_CONFIG.md")
     assert (
-        "On an open Ticket with a drafted answer (no live run), leave its run facts "
-        "and drafting run ID intact while holding it or completing row *Accept an "
-        "answer*" in automation
+        "An open Ticket with a non-live drafted answer awaiting acceptance does not "
+        "wait for that timeout; leave its run facts and drafting run ID intact while "
+        "holding it or completing row *Accept an answer*" in automation
     )
     assert (
         "an orchestrator, after a fresh check of the Ticket and effort pause state, "
-        "to clear an unclaimed, unjudged, automation-authored duplicate or obsolete "
-        "Ticket never reopened after such a close (recording that duplicate or "
-        "obsolete reason rather than a landing)" in automation
+        "to clear an unclaimed, unjudged, unescalated, automation-authored duplicate "
+        "or obsolete Ticket with no attempt record or open pull request, never "
+        "reopened after such a close (recording that duplicate or obsolete reason "
+        "rather than a landing)" in automation
     )
     assert (
         "On a Question Ticket closed via row *Close* or row *Accept an answer*, "
