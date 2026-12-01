@@ -47,15 +47,16 @@ without spawning delivery or granting Auto.
 
 When a product-inquiry or post-ship check-back Question Ticket (on an effort without a person's
 `Paused:` line per row *Hold a paused effort*) carries a settled answer — as `../SKILL.md` →
-*Check in* defines (never an unaccepted drafted answer waiting on a person, and never an
-unverified venue comment asserting approval; a direct venue close lacking a trusted
-`<!-- manifest-dev-person-answer -->` is never acted on unattended and is surfaced once on the
-person's attention list to confirm or decline) — whose current run ID (`<run-id>`) is missing
-from `"commissioned (<run-id>):"` on either record or differs between the coordination record and
-completion record (whether open or closed and linked from the coordination record), reconcile it
-in order. On every edit, follow *The coordination record*'s re-read and stand-down rule, preserve
-unrelated completion-record lines, and resolve any disagreement on `"commissioned (<run-id>):"`
-for that run ID in favor of the **completion record**:
+*Check in* defines (never an unaccepted drafted answer waiting on a person, never one reopened
+after its accepted answer, and never an unverified venue comment asserting approval; a direct
+venue close lacking a trusted `<!-- manifest-dev-person-answer -->` is never acted on unattended
+and is surfaced once on the person's attention list to confirm or decline) — whose current run ID
+(`<run-id>`) is missing from `"commissioned (<run-id>):"` on either record or differs between the
+coordination record and completion record (whether open or closed and linked from the coordination
+record), reconcile it in order. On every edit, follow *The coordination record*'s re-read and
+stand-down rule, re-read the completion record before and after editing it while preserving
+unrelated lines, and resolve any disagreement on `"commissioned (<run-id>):"` for that run ID in
+favor of the **completion record**:
 
 1. **Claim ownership and sync existing markers.** Claim coordinator ownership on the coordination
    record (standing down if another live coordinator owns it), confirm on re-read, and re-read
@@ -91,15 +92,15 @@ for that run ID in favor of the **completion record**:
      → *Check in*), and stand down. Otherwise reconcile the completion record (preserving any
      competing line for `<run-id>` and syncing the coordination record to match; if an unrelated
      edit dropped your line, re-check once and re-add only if still unmarked).
-4. **Sync, clean up duplicates, judge grants, and flag moot work.** Re-read the coordination
-   record to confirm both records agree on the surviving `"commissioned (<run-id>):"` line
-   (syncing to the completion record if a concurrent writer changed it; standing down if a live
-   coordinator took over). Once both records agree, resolve any omitted open unclaimed unjudged
-   automation-authored duplicate covering that run's commissioned work under `../SKILL.md` →
-   *Check in*'s Question-linked hold rule, route every unjudged Ticket named in the surviving line
-   (newly created or reused) through the mode's grant rules (`AUTONOMOUS.md` or
-   `PROPOSE_AND_WAIT.md`), and name open Tickets made moot as superseded candidates on the
-   attention list without dispatching them
+4. **Sync, clean up duplicates, judge grants, and flag moot work.** Re-read both the completion
+   record and the coordination record to confirm both agree on the surviving
+   `"commissioned (<run-id>):"` line (syncing the coordination record to the completion record if
+   a concurrent writer changed it; standing down if a live coordinator took over). Once both
+   records agree, resolve any omitted open unclaimed unjudged automation-authored duplicate
+   covering that run's commissioned work under `../SKILL.md` → *Check in*'s Question-linked hold
+   rule, route every unjudged Ticket named in the surviving line (newly created or reused)
+   through the mode's grant rules (`AUTONOMOUS.md` or `PROPOSE_AND_WAIT.md`), and name open
+   Tickets made moot as superseded candidates on the attention list without dispatching them
    (`../../ticket-up/references/TICKET_CONVENTION.md` → *Tidy pass*).
 
 Closed Question Tickets carrying proposed project-doc updates in their completion records are

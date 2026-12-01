@@ -172,7 +172,8 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
         "`<!-- manifest-dev-person-answer -->` record (allowing reconciliation to "
         "proceed) or `declined — <person>` on any unhandled doc update and, under an "
         "outcome assignment, `commissioned (<run-id>): none — declined by <person>` on "
-        "its completion record." in orchestrate
+        "the coordination record first (per `references/OUTCOME.md`) and then on its "
+        "completion record." in orchestrate
     )
     assert (
         "| **Accept an answer** | An answer drafted | A person with write access, "
@@ -227,6 +228,7 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
         in orchestrate
     )
     assert "Act unattended only on a **settled answer**" in orchestrate
+    assert "and not reopened after that acceptance." in orchestrate
     assert (
         "lacking a handled line (`applied`, `ticketed: <Ticket ID>`, or "
         "`declined — <person>`)" in orchestrate
@@ -288,12 +290,16 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
     )
     file_store = flat_file(root / "ticket-up" / "references" / "FILE_STORE.md")
     assert (
-        "Attempt, completion, escalation, close, and answer records "
-        "(`<!-- manifest-dev-person-answer -->`) count only when they arrived on the "
-        "target branch or were written in this working copy during this session by an "
-        "authorized run, orchestrator, or the person's explicit conversation answer; "
-        "records arriving from another branch, an arbitrary local edit, or an "
-        "unmerged contribution count for nothing." in file_store
+        "Authority and settlement records (`<!-- manifest-dev-person-answer -->`, "
+        "close records, and no-branch Question Ticket records) count only when they "
+        "arrived on the target branch or were written in this working copy during "
+        "this session by an authorized run, orchestrator, or the person's explicit "
+        "conversation answer; branched in-flight checkpoints (`attempt`, `completion`, "
+        "`escalation`) count when committed to the Ticket's own durable branch by "
+        "the automation identity (or the starter's account on a hand run) or on the "
+        "target branch or current authorized session; records from an untrusted "
+        "branch or fork, an arbitrary local edit, or an unmerged external "
+        "contribution count for nothing." in file_store
     )
     assert (
         "keep that update on the person's attention list with no handled line while "
@@ -341,7 +347,12 @@ def test_orchestrate_commissions_from_reviewed_inquiry_and_keeps_run_ticket_inqu
         "settled answer" in outcome
     )
     assert "never an unaccepted drafted answer waiting on a person" in outcome
+    assert "never one reopened after its accepted answer" in outcome
     assert "never an unverified venue comment asserting approval" in outcome
+    assert (
+        "re-read the completion record before and after editing it while preserving "
+        "unrelated lines" in outcome
+    )
     assert (
         "a direct venue close lacking a trusted `<!-- manifest-dev-person-answer -->` "
         "is never acted on unattended and is surfaced once on the person's attention "
@@ -387,12 +398,13 @@ def test_orchestrate_commissions_from_reviewed_inquiry_and_keeps_run_ticket_inqu
         "`../SKILL.md` → *Check in*), and stand down" in outcome
     )
     assert (
-        "Re-read the coordination record to confirm both records agree on the "
-        'surviving `"commissioned (<run-id>):"` line (syncing to the completion '
-        "record if a concurrent writer changed it; standing down if a live coordinator "
-        "took over). Once both records agree, resolve any omitted open unclaimed "
-        "unjudged automation-authored duplicate covering that run's commissioned work "
-        "under `../SKILL.md` → *Check in*'s Question-linked hold rule" in outcome
+        "Re-read both the completion record and the coordination record to confirm "
+        'both agree on the surviving `"commissioned (<run-id>):"` line (syncing the '
+        "coordination record to the completion record if a concurrent writer changed "
+        "it; standing down if a live coordinator took over). Once both records agree, "
+        "resolve any omitted open unclaimed unjudged automation-authored duplicate "
+        "covering that run's commissioned work under `../SKILL.md` → *Check in*'s "
+        "Question-linked hold rule" in outcome
     )
     # Completion-record reconciliation happens before duplicate cleanup (step 3 before step 4).
     assert outcome.index("Otherwise reconcile the completion record") < outcome.index(
