@@ -81,7 +81,8 @@ acceptance* here, and `orchestrate`'s sort and check-in.
   merged before it was reopened; that merge no longer counts as its landing. A Question Ticket
   **reopened after its accepted answer** is open with an accepted answer that closed it before it
   was reopened; that earlier acceptance no longer counts as accepting the reopened Ticket, and it
-  is new work rather than an open drafted answer.
+  is new work rather than an open drafted answer. A granted Question Ticket reopened after closing
+  via row *Close* is likewise new work, and that earlier close no longer counts as a settled answer.
 - The claim: **unclaimed**; **held by automation**, when the automation identity holds it; or
   **held by a person**, when any other account holds it.
 - **Escalated**: it carries the escalation mark.
@@ -126,7 +127,7 @@ acceptance* here, and `orchestrate`'s sort and check-in.
 | **Escalate** | A live run meets a blocker only a person can clear; a launch goes here from *Fail a launch*; or a landing *Landing* steps 2 and 4 send to a person | The run; an orchestrator launching or landing it | Escalated: the escalation record and mark first, then the automation claim released. It stays open, and keeps Auto when granted |
 | **Clear the mark** | Escalated | A person, after recording the continuation context; or an orchestrator for them (*Who acts*) | Not escalated, and any automation claim cleared too, so it can be dispatchable again |
 | **Close** | Open | The run or an orchestrator, once a landing is observed or, for a granted Question Ticket, its answer is recorded; a picker or a session tidying the store, once it observes a landing row *Merge by a person* made; or a person | Closed, then the automation claim released |
-| **Reopen** | Closed | A person | Open. Reopened after its merge or after its accepted answer, it is new work its next launch starts |
+| **Reopen** | Closed | A person | Open. Reopened after its merge, granted close, or accepted answer, it is new work its next launch starts |
 | **Grant** | Ungranted, with the convention's *The Auto grant* criterion holding. A follow-up a run found is granted only this way, at its own `ticket-up` boundary, whatever its source carries; a person invoking `run-ticket` on the source grants it nothing | A person with authority to grant, through `ticket-up`; or an orchestrator running `--autonomous`, through `ticket-up`, on an agent-written Ticket not yet judged. Never the run that found the work | Granted and judged, naming its grantor |
 | **Withhold** | Not judged | An orchestrator: under `--autonomous` where the criterion fails; in the default mode before it asks a person, naming that person as asked | Judged and ungranted. No orchestrator grants it later; a person asked may still grant |
 | **Decline or withdraw** | Any | A person | Judged and ungranted, with any grant removed |

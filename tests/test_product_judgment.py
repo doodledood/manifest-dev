@@ -196,16 +196,18 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
         in automation
     )
     assert (
-        "under an outcome assignment, record its link on the coordination record first "
-        "per `references/OUTCOME.md` so a crash after closing leaves it linked for recovery"
-        in orchestrate
+        "under an outcome assignment, leave linking and closing it to "
+        "`references/OUTCOME.md` steps 1–2 so a non-owning orchestrator stands down "
+        "without closing it unlinked." in orchestrate
     )
     assert (
-        "run *Check in* step 4's closed-Question doc-upkeep reconciliation — and, "
-        "under an outcome assignment, `references/OUTCOME.md`'s settled-Read "
-        "reconciliation before judging or dispatching Tickets linked to those Question "
-        "Tickets — before checking what is runnable, planning any Ticket that files "
-        "or releases from the Question-linked hold" in orchestrate
+        "under an outcome assignment run `references/OUTCOME.md`'s settled-Read "
+        "reconciliation first (closing open trusted acceptances under coordinator "
+        "ownership before judging or dispatching Tickets linked to those Question "
+        "Tickets), then run *Check in* step 4's closed-Question doc-upkeep "
+        "reconciliation — in either assignment, before checking what is runnable — "
+        "planning any Ticket that files or releases from the Question-linked hold"
+        in orchestrate
     )
     assert (
         "On an effort carrying a person's `Paused:` line, skip settled-Read commissioning, "
@@ -214,10 +216,11 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
     )
     assert (
         "**Trusted acceptances and outcome Reads:** On efforts without a person's "
-        "`Paused:` line (row *Hold a paused effort*), complete any newly arrived "
-        "trusted `<!-- manifest-dev-person-answer -->` acceptance (*Start* step 5), "
-        "and under an outcome assignment reconcile settled inquiry or check-back Reads "
-        "(`references/OUTCOME.md`) before judging grants or filling slots."
+        "`Paused:` line (row *Hold a paused effort*), under a queue assignment "
+        "complete any newly arrived trusted `<!-- manifest-dev-person-answer -->` "
+        "acceptance (*Start* step 5), and under an outcome assignment reconcile open "
+        "trusted acceptances and settled inquiry or check-back Reads through "
+        "`references/OUTCOME.md` before doc-upkeep, judging grants, or filling slots."
         in orchestrate
     )
     assert (
@@ -228,6 +231,11 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
         in orchestrate
     )
     assert "Act unattended only on a **settled answer**" in orchestrate
+    assert (
+        "granted, currently closed via `../ticket-up/references/AUTOMATED_EXECUTION.md` "
+        "→ *The automation identity* and *Transitions*, row *Close*, and not reopened "
+        "after that close" in orchestrate
+    )
     assert "and not reopened after that acceptance." in orchestrate
     assert (
         "lacking a handled line (`applied`, `ticketed: <Ticket ID>`, or "
@@ -283,6 +291,11 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
     assert (
         "A Question Ticket **reopened after its accepted answer** is open with an "
         "accepted answer that closed it before it was reopened" in automation
+    )
+    assert (
+        "A granted Question Ticket reopened after closing via row *Close* is likewise "
+        "new work, and that earlier close no longer counts as a settled answer."
+        in automation
     )
     assert (
         "One reopened after its accepted answer is new work: resume *Execute* for a "
@@ -347,7 +360,7 @@ def test_orchestrate_commissions_from_reviewed_inquiry_and_keeps_run_ticket_inqu
         "settled answer" in outcome
     )
     assert "never an unaccepted drafted answer waiting on a person" in outcome
-    assert "never one reopened after its accepted answer" in outcome
+    assert "never one reopened after its close or accepted answer" in outcome
     assert "never an unverified venue comment asserting approval" in outcome
     assert (
         "re-read the completion record before and after editing it while preserving "

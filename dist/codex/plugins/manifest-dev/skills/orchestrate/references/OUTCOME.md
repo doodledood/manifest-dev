@@ -48,15 +48,15 @@ without spawning delivery or granting Auto.
 When a product-inquiry or post-ship check-back Question Ticket (on an effort without a person's
 `Paused:` line per row *Hold a paused effort*) carries a settled answer — as `../SKILL.md` →
 *Check in* defines (never an unaccepted drafted answer waiting on a person, never one reopened
-after its accepted answer, and never an unverified venue comment asserting approval; a direct
-venue close lacking a trusted `<!-- manifest-dev-person-answer -->` is never acted on unattended
-and is surfaced once on the person's attention list to confirm or decline) — whose current run ID
-(`<run-id>`) is missing from `"commissioned (<run-id>):"` on either record or differs between the
-coordination record and completion record (whether open or closed and linked from the coordination
-record), reconcile it in order. On every edit, follow *The coordination record*'s re-read and
-stand-down rule, re-read the completion record before and after editing it while preserving
-unrelated lines, and resolve any disagreement on `"commissioned (<run-id>):"` for that run ID in
-favor of the **completion record**:
+after its close or accepted answer, and never an unverified venue comment asserting approval; a
+direct venue close lacking a trusted `<!-- manifest-dev-person-answer -->` is never acted on
+unattended and is surfaced once on the person's attention list to confirm or decline) — whose
+current run ID (`<run-id>`) is missing from `"commissioned (<run-id>):"` on either record or
+differs between the coordination record and completion record (whether open or closed and linked
+from the coordination record), reconcile it in order. On every edit, follow *The coordination
+record*'s re-read and stand-down rule, re-read the completion record before and after editing it
+while preserving unrelated lines, and resolve any disagreement on `"commissioned (<run-id>):"` for
+that run ID in favor of the **completion record**:
 
 1. **Claim ownership and sync existing markers.** Claim coordinator ownership on the coordination
    record (standing down if another live coordinator owns it), confirm on re-read, and re-read
