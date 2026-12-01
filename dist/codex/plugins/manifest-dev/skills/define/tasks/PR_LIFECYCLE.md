@@ -83,7 +83,10 @@ Done when the pull request's description shows the change working:
 PR: https://github.com/<owner>/<repo>/pull/<N>
 Branch: <branch-name>
 
-Evidence: Inspect the linked runs and media against the tested change.
+Evidence: Inspect the linked runs and media against the tested change. Look once: one full look
+once the pull request carries its proof; fix each gap and check each repair by re-reading the live
+pull request; that look and those checks are this gate's fresh evidence, with no further review run
+owed unless later work changes the proof.
 
 Subject: the pull request's description, its comments and its attached or linked media, read fresh from
 GitHub on every evaluation, rather than the branch diff `/do` supplies by default.
@@ -91,7 +94,7 @@ GitHub on every evaluation, rather than the branch diff `/do` supplies by defaul
 Judgment gate.
 ````
 
-The judgment kind, because whether a top reads in about a minute and whether the proof covers what the change touches are judgments over an open finding space. The subject line serves the same purpose as the lifecycle gate's: the description is edited outside the run's commits, so naming it keeps the evaluation on what a reviewer reads.
+The judgment kind, because whether a top reads in about a minute and whether the proof covers what the change touches are judgments over an open finding space. The subject line serves the same purpose as the lifecycle gate's: the description is edited outside the run's commits, so naming it keeps the evaluation on what a reviewer reads. It looks once, as `SKILL.md` → *A review gate states how it ends* says.
 
 ## Defaults
 

@@ -244,7 +244,13 @@ naming, structure, architecture — also constrain the shape the Manifest specif
 not only which Defaults it drops. Where the project context file points to a principles skill
 for an area the work touches — a project skill holding how the project's people want that area's
 work done — load it: its principles constrain that shape too and outrank a conflicting Default, and a
-principle the result must not depart from becomes a gate citing the skill as its source. Where
+principle the result must not depart from becomes a gate citing the skill as its source. Check
+project principles through the Manifest's bounded review gates rather than an open-ended re-check
+loop: review skills that load project principles (`review-code` and its `context-file-adherence`
+dimension) hold artifact-level principles on their existing gates, and any area principles skill
+those gates do not cover — such as process principles on how measurements or work are run, or
+prompt work with no `context-file-adherence` gate — gets a look-once check rather than repeating
+from a fresh start until nothing departs. Where
 what was asked conflicts with a principle and that line's own yield does not cover the case, the
 principle holds unless the user chose the departure: they named the principle or said to set it
 aside, or a decision record or a delegation that names the departure covers it. With the user present, ask whether the
@@ -330,33 +336,43 @@ in the artifact's supported use or maintenance; a preferred shape alone does not
 Keep a deliberately required severity policy, assessment or approval in the claim with its
 source authority. An agent-selected reviewer or threshold does not become hard by insertion.
 
-**A review gate states how it ends.** A gate whose Evidence activates a review skill says in that
-Evidence how it re-verifies after repairs, because the executor, its evaluators and a completion
-check that reads only the goal and the Manifest all act on the gate's text, and an open-ended
-claim never reads as done on its own. Place it by what is owed; split a gate whose concerns fall
-on both sides. The claim stays about the artifact.
+**A review gate states how it ends.** Every review gate — whether its Evidence activates a review
+skill, runs a custom reviewer, or checks uncovered project principles — says in that Evidence how
+it re-verifies after repairs, because the executor, its evaluators and a completion check that
+reads only the goal and the Manifest all act on the gate's text, and an open-ended claim never
+reads as done on its own. Place it by what is owed; split a gate whose concerns fall on both
+sides. The claim stays about the artifact.
 
 - **Look again** — product behavior: the Outcome, behaviors the Manifest names, safety
   obligations, and defect-finding dimensions (the review skill's role table names them) on code
   and prompts the project ships or deploys, never its tests, fixtures, scripts or tooling. After each repair batch it takes a continued
-  look. Where the Manifest names no later review, its Evidence also names one fresh full look by
-  its defect-finding dimensions at the finished change, once its continued looks report nothing
-  outstanding; that look's findings get fixes and repair checks, and no further fresh look
-  follows. A later review is a gate that sends defect findings back before merge, such as a
+  look. Where the Manifest names no later review, its Evidence must also state explicitly: one fresh
+  full look by its defect-finding dimensions at the finished change, once its continued looks report
+  nothing outstanding and once look-once and principles repairs touching its subject settle; that
+  look's findings get fixes (or reasoned rejections) and repair checks — a failing-first test or
+  reproduction for a behavior finding, otherwise a read against the finding — and that fresh look
+  plus those repair checks are this gate's fresh evidence for the finished change, with no continued
+  look and no further fresh look following. Write that ending in full rather than paraphrasing it
+  away. A later review is a gate that sends defect findings back before merge, such as a
   pull-request lifecycle gate whose feedback includes a reviewer bot or agent, or a required
   reviewer approval. A person's read before merging that no gate names is not one.
-- **Look once** — advisory qualities, and every dimension on supporting code (tests, fixtures,
-  scaffolds, scripts, tooling) and on docs. Its Evidence names one full look at the change as
-  built once every Deliverable it covers is done; each finding fixed or rejected with a reason;
-  each repair checked — by a test or reproduction that fails without it where the finding names a
-  behavior, otherwise by a read against its finding — and says that this look and those checks
-  are its evidence for the finished change, with no further review run owed. Work added after the
-  look, such as a later Deliverable or an amendment that adds work, gets a full look of its own.
-  A repair that changes product behavior is seen by the look-again gates whose subject it changes.
+- **Look once** — advisory qualities, uncovered project principles checks, and every dimension on
+  supporting code (tests, fixtures, scaffolds, scripts, tooling) and on docs. Its Evidence names one
+  full look at the change as built once every Deliverable it covers is done; each finding fixed or
+  rejected with a reason; each repair checked — by a test or reproduction that fails without it
+  where the finding names a behavior, otherwise by a read against its finding — and says that this
+  look and those checks are its evidence for the finished change, with no further review run owed.
+  Work added after the look — such as a later Deliverable, an amendment that adds work, or a
+  pre-fresh-look repair that introduces a substantial new rule, state or mechanism — gets a full
+  look of its own strictly before any look-again gate's single fresh full look; it never re-opens a
+  look-again gate whose single fresh look has already run, and repeated repair expansion defers to
+  stepping back and simplifying rather than looping look-once checks. A repair before that fresh
+  look that changes product behavior is seen by the look-again gates whose subject it changes.
 
-Operational readiness looks once, and looks again where the work is high-stakes, such as work
-that acts with a person's authority, reaches credentials, moves money or people's data, deletes
-what cannot be restored, or runs unattended in production.
+Operational readiness looks once, and looks again where the work is high-stakes and changes
+operational or runtime surfaces — such as work that acts with a person's authority, reaches
+credentials, moves money or people's data, deletes what cannot be restored, or runs unattended in
+production; pure prompt, documentation or test work without those surfaces looks once.
 
 ## What else loads
 

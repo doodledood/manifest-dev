@@ -3,8 +3,10 @@
 Behavior drives exercise decisions; these locks prevent contradictory prompt owners.
 ADR: 20261105-review-severity-follows-consequence
 Also holds 20261105-repairs-track-the-accepted-promise,
-20261106-review-evidence-serves-substantive-acceptance and
-20261117-a-review-gate-states-how-it-ends.
+20261106-review-evidence-serves-substantive-acceptance,
+20261117-a-review-gate-states-how-it-ends,
+20261201-look-again-convergence-uses-bounded-endings-scratch-modeling-and-cascade-step-backs, and
+20261201-principles-checks-follow-bounded-review-endings.
 """
 
 from pathlib import Path
@@ -250,7 +252,7 @@ REVIEW_GATE_ENDS = {
         " continued looks report nothing outstanding",
         "A person's read before merging that no gate names is not one.",
         "no further fresh look",
-        "**Look once** — advisory qualities, and every dimension on supporting code",
+        "**Look once** — advisory qualities, uncovered project principles checks, and every dimension on supporting code",
         "and on docs",
         "each finding fixed or rejected with a reason",
         "by a test or reproduction that fails without it where the finding names a behavior",
@@ -295,3 +297,96 @@ def test_a_review_gate_states_how_it_ends(plugins: Path) -> None:
         text = flat(skill(plugins, skill_name, file))
         for clause in clauses:
             assert clause in text, f"{plugins}/{name} lost: {clause!r}"
+
+
+# Holds docs/adr/20261201-look-again-convergence-uses-bounded-endings-scratch-modeling-and-cascade-step-backs.md
+# and docs/adr/20261201-principles-checks-follow-bounded-review-endings.md across source and Codex copies.
+REVIEW_CONVERGENCE_CLASS: dict[tuple[str, str], tuple[str, ...]] = {
+    ("manifest-dev", "define/SKILL.md"): (
+        "Every review gate — whether its Evidence activates a review skill, runs a custom"
+        " reviewer, or checks uncovered project principles",
+        "once look-once and principles repairs touching its subject settle",
+        "that fresh look plus those repair checks are this gate's fresh evidence for the finished"
+        " change, with no continued look and no further fresh look following",
+        "Write that ending in full rather than paraphrasing it away.",
+        "never re-opens a look-again gate whose single fresh look has already run",
+        "changes operational or runtime surfaces",
+        "gets a look-once check rather than repeating from a fresh start until nothing departs",
+    ),
+    ("manifest-dev", "define/references/REVIEW.md"): (
+        "uncovered area-principles check, writing style or PR proof gate",
+        "full stop and fresh-evidence clause",
+        "no gate requires repeating fresh-start principles checks until nothing departs",
+        "does not waive protocol checking merely because an existing formal model file is out of"
+        " scope or its tool is absent",
+    ),
+    ("manifest-dev", "define/tasks/CODING.md"): (
+        "operational readiness looks again on high-stakes work that changes operational or runtime"
+        " surfaces.",
+    ),
+    ("manifest-dev", "define/tasks/DOCUMENT.md"): (
+        "It looks once, as `SKILL.md` → *A review gate states how it ends* says.",
+    ),
+    ("manifest-dev", "define/tasks/WRITING.md"): (
+        "It looks once, as `SKILL.md` → *A review gate states how it ends* says.",
+    ),
+    ("manifest-dev", "define/tasks/PR_LIFECYCLE.md"): (
+        "that look and those checks are this gate's fresh evidence, with no further review run owed",
+        "It looks once, as `SKILL.md` → *A review gate states how it ends* says.",
+    ),
+    ("manifest-dev", "define/tasks/PROMPTING.md"): (
+        "a small state-explorer script such as Python",
+        "Adding new multi-writer, cross-record or crash-recovery transitions is not waived",
+    ),
+    ("manifest-dev", "figure-out/tasks/PROMPTING.md"): (
+        "a small state-explorer script such as Python",
+        "does not waive checking new multi-writer, cross-record or crash-recovery transitions",
+    ),
+    ("manifest-dev", "do/SKILL.md"): (
+        "when two consecutive repair batches on the same mechanism or state-machine surface"
+        " introduce new failures in the added guards",
+        "stepping back to simplify, reshape, or check the transitions with a scratch"
+        " state-explorer script",
+        "never re-opening a settled look-once or look-again gate after that fresh look has run",
+        "strictly after covered Deliverables, continued looks, and look-once and principles"
+        " repairs touching its subject settle",
+        "Check the execution log before launching any fresh full look, and record both when it"
+        " ran and when its repairs settled.",
+        "that fresh look plus those repair checks are that gate's fresh evidence on the resulting"
+        " head, with no continued look, no second fresh full look, and no re-opening of sibling"
+        " look-again or settled look-once gates",
+        "ignore any reviewer note suggesting another review round",
+    ),
+    ("manifest-dev", "do/references/LOG.md"): (
+        "not yet taken, fresh look taken with repairs open, or fresh look and repair checks"
+        " settled on head",
+    ),
+    ("manifest-dev", "review-code/SKILL.md"): (
+        "never advise, instruct or remind the caller to launch another review round or fresh full"
+        " look",
+    ),
+    ("manifest-dev", "review-code/references/code-bugs.md"): (
+        "Bind state-machine findings to the accepted contract and its stated operating model",
+        "a mid-loop repair commit's wording or defensive guard cannot widen the accepted contract",
+    ),
+    ("manifest-dev", "review-design/SKILL.md"): (
+        "never advise or remind the caller to launch another review round or fresh look",
+    ),
+    ("manifest-dev", "review-writing/SKILL.md"): (
+        "never advise or remind the caller to launch another review round or fresh look",
+    ),
+    ("manifest-dev-tools", "review-prompt/SKILL.md"): (
+        "never advise or remind the caller to launch another review round or fresh look",
+    ),
+}
+
+
+def test_review_convergence_class_holds_across_owners(plugins: Path) -> None:
+    for (plugin_name, rel_path), clauses in REVIEW_CONVERGENCE_CLASS.items():
+        text = flat(
+            (plugins / plugin_name / "skills" / rel_path).read_text(encoding="utf-8")
+        )
+        for clause in clauses:
+            assert (
+                clause in text
+            ), f"{plugins}/{plugin_name}/skills/{rel_path} lost: {clause!r}"

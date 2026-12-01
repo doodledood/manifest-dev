@@ -17,7 +17,8 @@ instead, which judges whether its readers can find, understand and use the infor
 The style claim names the audience and effect it serves. Evidence activates `review-writing`
 with `register=voice`, that claim and any deliberately required policy, as `SKILL.md` →
 *Specialized gates activate a skill* says. Reviewer standards and the shared prose floor stay
-with the skill; findings supply evidence for the claim. It is a Judgment Gate.
+with the skill; findings supply evidence for the claim. It is a Judgment Gate. It looks once, as
+`SKILL.md` → *A review gate states how it ends* says.
 
 Structure, perspective, specificity, rhythm, emotional effect, omission, tone, insight, word
 choice and punctuation all fall inside that one gate; they do not need gates of their own.
