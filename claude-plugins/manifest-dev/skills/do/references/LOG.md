@@ -43,14 +43,17 @@ Record what the finished state will not reconstruct on its own:
 - **Outcome and gate state** — assessed criteria, as the Manifest hash that *A changed Manifest*
   below names, and subject, verdicts and their evidence, staleness, and
   whether each judgment gate has taken its full look under its current criteria, and for each
-  look-again gate carrying a single fresh full look, its latch state — not yet taken, fresh look
-  taken with repairs open, or fresh look and repair checks settled on head `<SHA>` — so a resumed
-  run after compaction finishes open fresh-look repairs or treats the gate as settled without
-  launching another fresh look. Only a completed fresh full look (`PASS` or `FAIL`) spends the latch
-  (`BLOCKED` or aborted runs leave it `not yet taken`); append `fresh look taken with repairs open`
-  with its findings after `FAIL` and before starting any repair edit or commit, or `fresh look and
-  repair checks settled on head <SHA>` immediately on `PASS` with no open findings (and once open
-  repairs and repair checks pass). Identify relevant local work and external
+  look-again gate carrying a single fresh full look, its latch state per required fresh-look
+  evaluation (per dimension on a multi-dimension gate, or per gate for a single reviewer) — not yet
+  taken, fresh look taken with repairs open, or fresh look and repair checks settled on head `<SHA>`
+  — so a resumed run after compaction retries only missing evaluations, finishes open fresh-look
+  repairs, or treats the gate as settled without launching another fresh look. Only a completed
+  fresh full look (`PASS` or `FAIL`) spends that evaluation's latch (`BLOCKED` or aborted runs leave
+  only its own latch `not yet taken`); append `fresh look taken with repairs open` with its findings
+  after `FAIL` and before starting any repair edit or commit, or `fresh look and repair checks
+  settled on head <SHA>` on `PASS` with no open findings, and record the gate settled on head
+  `<SHA>` only once every required evaluation has completed and all open fresh-look findings are
+  repaired and repair-checked. Identify relevant local work and external
   observations as well as the repository head. Keep the findings, their dispositions and support,
   and which repairs are verified, so a resumed run can determine what evidence still applies and
   what each continued evaluation must check.
@@ -70,7 +73,8 @@ evidence, as passed to it; after re-reading the result, close it with
 the new hash, the gates whose criteria — their text and every Manifest section their claim
 reads — changed, and any look-again gates whose single fresh look has already run (whether repairs
 are open or settled) and whose subject a work-adding amendment extended (resetting their fresh-look
-latch for the new work). On resume, hash the Manifest. A verdict carrying the current hash assessed the
+latch to `not yet taken` for the new work). Record the same latch reset when an external Manifest
+edit adds work extending a look-again gate's subject. On resume, hash the Manifest. A verdict carrying the current hash assessed the
 current criteria; one carrying an older hash did too only where closed amendments lead from its
 hash to the current one without changing that gate's criteria, or a copy of the Manifest it read
 shows them unchanged, and is otherwise unverified. A

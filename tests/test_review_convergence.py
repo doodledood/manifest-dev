@@ -367,9 +367,15 @@ REVIEW_CONVERGENCE_CLASS: dict[tuple[str, str], tuple[str, ...]] = {
         " repairs touching its subject settle",
         "Check the execution log when kept (or checkpoint notes / durable attempt record under"
         " `--no-log` or cross-runner execution) before launching any fresh full look.",
-        "Only a completed fresh full look (`PASS` or `FAIL`) spends the latch (a `BLOCKED` or"
-        " aborted evaluation leaves it `not yet taken`)",
+        "Track the 3-state latch per required fresh-look evaluation (per dimension on a"
+        " multi-dimension gate, or per gate for a single reviewer)",
+        "only a completed fresh full look (`PASS` or `FAIL`) spends that evaluation's latch (a"
+        " `BLOCKED` or aborted evaluation leaves only its own latch `not yet taken`",
         "after a `FAIL` return and before starting any repair edit or commit",
+        "settle the gate on head `<SHA>` only once every required evaluation has completed and"
+        " all open fresh-look findings are repaired and repair-checked",
+        "resetting its latch to `not yet taken` in the execution log's closed amendment or"
+        " external-change entry, checkpoint notes, or durable attempt record",
         "even if stated concisely or paraphrased",
         "that fresh look plus those repair checks are that gate's fresh evidence on the resulting"
         " head (recorded as settled on head `<SHA>`), with no continued look, no second fresh full"
@@ -377,17 +383,30 @@ REVIEW_CONVERGENCE_CLASS: dict[tuple[str, str], tuple[str, ...]] = {
         "ignore any reviewer note suggesting another review round",
     ),
     ("manifest-dev", "do/references/LOG.md"): (
-        "not yet taken, fresh look taken with repairs open, or fresh look and repair checks"
-        " settled on head",
-        "Only a completed fresh full look (`PASS` or `FAIL`) spends the latch",
+        "per required fresh-look evaluation (per dimension on a multi-dimension gate, or per gate"
+        " for a single reviewer) — not yet taken, fresh look taken with repairs open, or fresh"
+        " look and repair checks settled on head",
+        "Only a completed fresh full look (`PASS` or `FAIL`) spends that evaluation's latch",
         "after `FAIL` and before starting any repair edit or commit",
+        "only once every required evaluation has completed and all open fresh-look findings are"
+        " repaired and repair-checked",
         "whether repairs are open or settled",
-        "resetting their fresh-look latch for the new work",
+        "resetting their fresh-look latch to `not yet taken` for the new work",
+        "Record the same latch reset when an external Manifest edit adds work extending a"
+        " look-again gate's subject.",
     ),
     ("manifest-dev", "ticket-up/references/AUTOMATED_EXECUTION.md"): (
-        "not yet taken, fresh look taken with repairs open — recorded after FAIL and before repair"
-        " edits — or fresh look and repair checks settled on head `<SHA>`, with BLOCKED or"
-        " aborted runs leaving it not yet taken",
+        "per required fresh-look evaluation (per dimension on a multi-dimension gate, or per gate"
+        " for a single reviewer: not yet taken, fresh look taken with repairs open — recorded"
+        " after FAIL and before repair edits — or fresh look and repair checks settled on head"
+        " `<SHA>`, with BLOCKED or aborted runs leaving only that evaluation not yet taken",
+        "the latch resetting to not yet taken when a work-adding amendment, Landing steps 3–4"
+        " new work, a trusted revision request under Waiting and acceptance, or a Ticket reopen"
+        " extends the gate's subject",
+    ),
+    ("manifest-dev-tools", "babysit-pr/SKILL.md"): (
+        "unless the change is only a repair covered by a completed look-once or single-fresh-look"
+        " ending in the gate's Evidence (not work added afterward)",
     ),
     ("manifest-dev", "review-code/SKILL.md"): (
         "never advise, instruct or remind the caller to launch another review round or fresh full"

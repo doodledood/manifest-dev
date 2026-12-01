@@ -81,7 +81,9 @@ Another run, or a person through `define`, can change the same Manifest while th
 the last write wins. Hash the Manifest each time you read it. Before amending and before reporting
 completion, hash it again; when the hash differs from the one this run last read or wrote, re-read
 the Manifest, treat as unverified each gate whose criteria changed or can no longer be shown
-unchanged. The file as it now reads is the contract: an amendment of this run's that it no longer
+unchanged, and reset the fresh-look latch of any look-again gate whose subject newly added work
+extends (recording the reset in the execution log when kept, checkpoint notes, or durable attempt
+record). The file as it now reads is the contract: an amendment of this run's that it no longer
 carries stays out, since a person reverting it and a write from an older copy look the same. Name
 each such amendment, with its evidence, in the terminal report and in the execution log when kept;
 amend that gate again only on evidence the dropped amendment did not rest on. Where a gate it
@@ -175,14 +177,21 @@ form re-verifies as this section says.
 - **Look again.** A look-again gate keeps its continued looks, and takes any fresh look its Evidence
   names once, after repairs settle — strictly after covered Deliverables, continued looks, and
   look-once and principles repairs touching its subject settle, and at most once per gate under its
-  current criteria (unless a work-adding amendment extends its subject with new authorized work,
-  resetting its latch in the closed amendment entry); a below-bar finding of that fresh look is
+  current criteria (unless a work-adding amendment or later authorized work outside post-fresh-look
+  repairs — such as an external work-adding Manifest edit, a cross-cut or conflicting base merge,
+  post-ready commits, a trusted revision request, or a reopened Ticket — extends its subject,
+  resetting its latch to `not yet taken` in the execution log's closed amendment or external-change
+  entry, checkpoint notes, or durable attempt record); a below-bar finding of that fresh look is
   left, as a continued look's is. Check the execution log when kept (or checkpoint notes / durable
   attempt record under `--no-log` or cross-runner execution) before launching any fresh full look.
-  Only a completed fresh full look (`PASS` or `FAIL`) spends the latch (a `BLOCKED` or aborted
-  evaluation leaves it `not yet taken`): record `fresh look taken with repairs open` with its
-  findings after a `FAIL` return and before starting any repair edit or commit, or `fresh look and
-  repair checks settled on head <SHA>` immediately on `PASS` with no open findings. For any
+  Track the 3-state latch per required fresh-look evaluation (per dimension on a multi-dimension
+  gate, or per gate for a single reviewer): only a completed fresh full look (`PASS` or `FAIL`)
+  spends that evaluation's latch (a `BLOCKED` or aborted evaluation leaves only its own latch
+  `not yet taken`, so recovery retries only missing evaluations without re-running completed ones);
+  record `fresh look taken with repairs open` with its findings after a `FAIL` return and before
+  starting any repair edit or commit, or `fresh look and repair checks settled on head <SHA>` on
+  `PASS` with no open findings, and settle the gate on head `<SHA>` only once every required
+  evaluation has completed and all open fresh-look findings are repaired and repair-checked. For any
   look-again gate whose working Evidence calls for a single fresh full look — even if stated
   concisely or paraphrased — that single fresh look's findings get fixes (or reasoned rejections)
   and repair checks (a failing-first test or reproduction for a behavior finding, otherwise a read
