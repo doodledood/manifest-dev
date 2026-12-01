@@ -158,14 +158,21 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
         "in the plan behind its dependencies" in orchestrate
     )
     assert (
-        "never act unattended on a direct venue close without a trusted answer record "
-        "until confirmed in conversation" in orchestrate
+        "Never act unattended on a direct venue close lacking a trusted answer record: "
+        "leave docs, Tickets, and handled lines untouched and surface that Ticket once "
+        "on the person's attention list to confirm or decline in conversation."
+        in orchestrate
     )
     assert (
         "Their acceptance of a drafted answer closes the Ticket (row *Accept an "
         "answer*; under an outcome assignment, record its link on the coordination "
         "record first per `references/OUTCOME.md` so a crash after closing leaves "
-        "it linked for recovery)" in orchestrate
+        "it linked for recovery). Confirming or declining an already-closed ungranted "
+        "Question Ticket lacking a trusted answer record appends either a trusted "
+        "`<!-- manifest-dev-person-answer -->` record (allowing reconciliation to "
+        "proceed) or `declined — <person>` on any unhandled doc update and, under an "
+        "outcome assignment, `commissioned (<run-id>): none — declined by <person>` on "
+        "its completion record." in orchestrate
     )
     assert (
         "| **Accept an answer** | An answer drafted | A person with write access, "
@@ -193,9 +200,11 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
         in orchestrate
     )
     assert (
-        "reconcile any closed Question Ticket's unresolved proposed project-doc updates "
-        "(*Check in* step 4) first, planning any Ticket that files or releases from the "
-        "Question-linked hold" in orchestrate
+        "run *Check in* step 4's closed-Question doc-upkeep reconciliation — and, "
+        "under an outcome assignment, `references/OUTCOME.md`'s settled-Read "
+        "reconciliation before judging or dispatching Tickets linked to those Question "
+        "Tickets — before checking what is runnable, planning any Ticket that files "
+        "or releases from the Question-linked hold" in orchestrate
     )
     assert (
         "On an effort carrying a person's `Paused:` line, skip settled-Read commissioning, "
@@ -203,13 +212,21 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
         in orchestrate
     )
     assert (
-        "Skip efforts carrying a person's `Paused:` line (row *Hold a paused effort*). "
-        "For each closed Question Ticket in scope that this orchestrator launched or "
-        "accepted, owns on an active outcome's coordination record, or whose close "
-        "is older than the run timeout with no live coordinator owning its "
-        "coordination record" in orchestrate
+        "**Trusted acceptances and outcome Reads:** On efforts without a person's "
+        "`Paused:` line (row *Hold a paused effort*), complete any newly arrived "
+        "trusted `<!-- manifest-dev-person-answer -->` acceptance (*Start* step 5), "
+        "and under an outcome assignment reconcile settled inquiry or check-back Reads "
+        "(`references/OUTCOME.md`) before judging grants or filling slots."
+        in orchestrate
     )
-    assert "Act only on a **settled answer**" in orchestrate
+    assert (
+        "**Closed Question Ticket doc-upkeep:** On efforts without a person's "
+        "`Paused:` line, for each closed Question Ticket in scope that this "
+        "orchestrator launched or accepted, owns on an active coordination record, or "
+        "whose close is older than the run timeout with no live owning coordinator"
+        in orchestrate
+    )
+    assert "Act unattended only on a **settled answer**" in orchestrate
     assert (
         "lacking a handled line (`applied`, `ticketed: <Ticket ID>`, or "
         "`declined — <person>`)" in orchestrate
@@ -219,52 +236,47 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
         "directly to a base branch." in orchestrate
     )
     assert (
-        "Already reflected on the current target branch (fetched from the remote "
-        "where one exists, never trusting uncommitted edits or an unmerged local "
-        "branch)" in orchestrate
+        "Reflected on the current target branch (fetched from remote when present; "
+        "never trusting uncommitted edits or an unmerged local branch)" in orchestrate
     )
     assert "with target-branch idempotency in its Definition of done" in orchestrate
     assert (
-        "file one tracked Ticket via `ticket-up` linked to the source Question Ticket"
-        in orchestrate
+        "reuse an open covering Ticket or file one via `ticket-up` linked to the "
+        "source Question Ticket" in orchestrate
     )
     assert (
         "If a pre-edit or post-write re-read shows another handled line (`applied`, "
-        "`declined — <person>`, or `ticketed: <another Ticket ID>`) already stands "
-        "for that update, do not overwrite it and close any Ticket newly created in "
-        "this check-in not named there" in orchestrate
+        "`declined — <person>`, or `ticketed: <other>`) already stands, keep it and "
+        "close any Ticket created in this check-in not named there" in orchestrate
     )
     assert (
-        "Hold any open, unclaimed, unjudged, automation-authored doc-upkeep or "
-        "Read-commissioned Ticket linked back to a Question Ticket (never a "
-        "completion-record follow-up link, conversation-authored quick Ticket, or "
-        "human-authored Ticket) as *Left alone* — out of planning, the grant step, "
-        "and all dispatch" in orchestrate
+        "**Question-linked hold:** Any open, unclaimed, unjudged, automation-authored "
+        "doc-upkeep or Read-commissioned Ticket linked back to a Question Ticket — "
+        "never a completion-record follow-up, conversation-requested quick Ticket, "
+        "person-authorized Ticket, or human-authored Ticket — stays *Left alone* "
+        "(out of planning, grants, and all dispatch)" in orchestrate
     )
     assert (
-        "close it as duplicate or obsolete if a settled marker for that update or "
-        "run (`applied`, `declined — <person>`, `ticketed: <other>`, or "
-        "`commissioned (<run-id>): <other|none>`) omits it and every Ticket that "
-        "marker names is still open or closed with observed landing/completion"
+        "Omitted by a settled marker covering that update or run (`applied`, "
+        "`declined — <person>`, `ticketed: <other>`, or `commissioned (<run-id>): "
+        "<other|none>`) → on an effort without a person's `Paused:` line, close it "
+        "as duplicate or obsolete when the marker names no Ticket or every Ticket it "
+        "names is still open or closed with observed landing/completion (or, for "
+        "doc-upkeep, the update is already on the target branch); if a named Ticket "
+        "closed without landing/completion, keep it held and surface it on the "
+        "person's attention list." in orchestrate
+    )
+    assert (
+        "Still unmarked past the run timeout with no live owning coordinator → "
+        "surface it on the person's attention list." in orchestrate
+    )
+    assert (
+        "**Grant step:** On efforts without a person's `Paused:` line, every Ticket "
+        "an agent wrote" in orchestrate
+    )
+    assert (
+        "recording the person's conversation request in its authority/origin section."
         in orchestrate
-    )
-    assert (
-        "when a named Ticket closed without landing/completion, or when the update "
-        "or run stays unmarked past the run timeout with no owning coordinator "
-        "reconciling it — surface the held Ticket on the person's attention list"
-        in orchestrate
-    )
-    assert (
-        "On efforts not carrying a person's `Paused:` line, every Ticket an agent wrote"
-        in orchestrate
-    )
-    assert (
-        "Under an outcome assignment, reconcile settled inquiry Reads "
-        "(`references/OUTCOME.md`) before judging or dispatching Tickets linked to "
-        "those Question Tickets"
-        in orchestrate.replace(
-            "under an outcome assignment", "Under an outcome assignment"
-        )
     )
     assert (
         "A Question Ticket **reopened after its accepted answer** is open with an "
@@ -276,21 +288,24 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
     )
     file_store = flat_file(root / "ticket-up" / "references" / "FILE_STORE.md")
     assert (
-        "An answer record (`<!-- manifest-dev-person-answer -->`) counts only when "
-        "it arrived on the target branch or was written in this working copy during "
-        "this session from the person's explicit conversation answer; one arriving "
-        "from another branch, an arbitrary local edit, or an unmerged contribution "
-        "counts for nothing." in file_store
+        "Attempt, completion, escalation, close, and answer records "
+        "(`<!-- manifest-dev-person-answer -->`) count only when they arrived on the "
+        "target branch or were written in this working copy during this session by an "
+        "authorized run, orchestrator, or the person's explicit conversation answer; "
+        "records arriving from another branch, an arbitrary local edit, or an "
+        "unmerged contribution count for nothing." in file_store
     )
     assert (
         "keep that update on the person's attention list with no handled line while "
-        "it waits (even when sibling updates on the same record were ticketed)"
-        in orchestrate
+        "it waits (even if sibling updates were ticketed)" in orchestrate
     )
-    # Doc-upkeep Ticket filing precedes the Check-in grant step so new Tickets are judged.
+    # Check-in settled-Read reconciliation and doc-upkeep filing both precede the grant step.
     assert orchestrate.index(
-        "file one tracked Ticket via `ticket-up`"
-    ) < orchestrate.index("every Ticket an agent wrote")
+        "**Trusted acceptances and outcome Reads:**"
+    ) < orchestrate.index("**Grant step:**")
+    assert orchestrate.index(
+        "reuse an open covering Ticket or file one via `ticket-up`"
+    ) < orchestrate.index("**Grant step:**")
     assert (
         "Every picker reads a deferred ticket's source each time it sorts the store "
         "once any open dependencies have closed" in convention
@@ -321,78 +336,77 @@ def test_orchestrate_commissions_from_reviewed_inquiry_and_keeps_run_ticket_inqu
         "Ticket without spawning delivery or granting Auto" in outcome
     )
     assert (
-        "When a product-inquiry or post-ship check-back Question Ticket carries a settled answer"
-        in outcome
+        "When a product-inquiry or post-ship check-back Question Ticket (on an effort "
+        "without a person's `Paused:` line per row *Hold a paused effort*) carries a "
+        "settled answer" in outcome
     )
     assert "never an unaccepted drafted answer waiting on a person" in outcome
     assert "never an unverified venue comment asserting approval" in outcome
+    assert (
+        "a direct venue close lacking a trusted `<!-- manifest-dev-person-answer -->` "
+        "is never acted on unattended and is surfaced once on the person's attention "
+        "list to confirm or decline" in outcome
+    )
     assert (
         "claiming coordinator ownership and linking every Question Ticket (newly "
         "created or pre-existing) on the coordination record before launching it"
         in outcome
     )
     assert (
-        "Before any write, claim coordinator ownership on the coordination record, "
-        "confirm the claim on re-read, and re-read the completion record. If either "
-        'record already carries `"commissioned (<run-id>):"` matching that settled '
-        "answer's run ID (never matching an older attempt after a reopen) — with the "
-        "completion record winning if both records carry different lines for that run "
-        "ID — sync the surviving line and its Ticket links onto the other record "
-        "without re-commissioning, then proceed to step 4" in outcome
-    )
-    assert "disagrees with the other record on that line" in outcome
-    assert (
-        "skip efforts carrying a person's `Paused:` line per row *Hold a paused effort*"
-        in outcome
+        'resolve any disagreement on `"commissioned (<run-id>):"` for that run ID in '
+        "favor of the **completion record**" in outcome
     )
     assert (
-        "record its link on the coordination record *before* completing row *Accept an answer*"
+        'If either record already carries `"commissioned (<run-id>):"` for that run '
+        "ID (never matching an older attempt after a reopen), sync the surviving line "
+        "and its links onto the other record without re-commissioning, then jump to "
+        "step 4." in outcome
+    )
+    assert "missing or disagreeing" in outcome
+    assert (
+        "link it on the coordination record *before* completing row *Accept an answer*"
         in outcome
     )
     assert "summarize it into `docs/PRODUCT_REALITY.md`" not in outcome
     assert (
-        "needs no further Ticket (such as a confirmed-win, calibration-only, or "
-        "status-quo check-back)" in outcome
+        "needs no further Ticket (confirmed-win, calibration-only, or status-quo "
+        "check-back), or was declined by a person, write "
+        '`"commissioned (<run-id>): none — <reason>"` to the coordination record '
+        "first, then to the completion record" in outcome
     )
     assert (
-        'write any retained-decision wait condition and `"commissioned (<run-id>): '
-        'none — <reason>"` to the coordination record first, then to the completion '
-        "record" in outcome
+        "*Retained recommendation waiting on a person:* If the Read recommends only "
+        "retained work outside the assigned outcome and explicit delegation, record "
+        "the retained-decision wait condition on the coordination record and attention "
+        'list **without** writing a terminal `"commissioned (<run-id>): none"` marker'
+        in outcome
+    )
+    assert "or a follow-up Question Ticket for a new bottleneck" in outcome
+    assert (
+        "leave newly created Tickets open and unjudged (held *Left alone* under "
+        "`../SKILL.md` → *Check in*), and stand down" in outcome
     )
     assert (
-        "or a follow-up Question Ticket when a new bottleneck needs inquiry" in outcome
-    )
-    assert (
-        "leave any newly created Tickets open and unjudged (held *Left alone* until "
-        "both records settle), and stand down" in outcome
-    )
-    assert (
-        "Re-read the coordination record to confirm both records agree on the surviving "
-        '`"commissioned (<run-id>):"` line (syncing the coordination record to the '
-        "completion record first if a concurrent writer changed it, standing down if "
-        "another live coordinator took over). Only once both records agree on the "
-        'surviving `"commissioned (<run-id>):"` line, for any remaining open unclaimed '
+        "Re-read the coordination record to confirm both records agree on the "
+        'surviving `"commissioned (<run-id>):"` line (syncing to the completion '
+        "record if a concurrent writer changed it; standing down if a live coordinator "
+        "took over). Once both records agree, resolve any omitted open unclaimed "
         "unjudged automation-authored duplicate covering that run's commissioned work "
-        "that is omitted by the surviving line (leaving doc-upkeep, completion-record "
-        "follow-ups, and human-authored Tickets untouched): close it as duplicate or "
-        "obsolete if the surviving line is `none` or every Ticket it names is still "
-        "open or closed with observed landing/completion, and otherwise — if a named "
-        "Ticket closed without landing/completion — keep it held and surface it on the "
-        "person's attention list" in outcome
+        "under `../SKILL.md` → *Check in*'s Question-linked hold rule" in outcome
     )
     # Completion-record reconciliation happens before duplicate cleanup (step 3 before step 4).
     assert outcome.index("Otherwise reconcile the completion record") < outcome.index(
-        "Only once both records agree on the surviving"
+        "Once both records agree, resolve any omitted"
     )
     assert (
-        "Route every unjudged Ticket named in that surviving line (newly created or "
-        "reused) through the mode's Auto grant rules" in outcome
+        "route every unjudged Ticket named in the surviving line (newly created or "
+        "reused) through the mode's grant rules" in outcome
     )
     assert (
         "Never edit tracked project docs directly in this working tree or push "
         "directly to a base branch; route any durable `docs/PRODUCT_REALITY.md` "
-        "(when kept) or other project-record update surfaced here through the same "
-        "boundary as `../SKILL.md` → *Check in*" in outcome
+        "(when kept) or other project-record update surfaced here through "
+        "`../SKILL.md` → *Check in*'s closed-Question doc-upkeep boundary" in outcome
     )
     assert (
         "name open Tickets made moot as superseded candidates on the attention list "
@@ -411,17 +425,11 @@ def test_orchestrate_commissions_from_reviewed_inquiry_and_keeps_run_ticket_inqu
     assert "doc-upkeep Tickets" in autonomous
     assert (
         "Every such Ticket is explicitly granted or withheld, never left unjudged "
-        "(except an open, unclaimed, unjudged, automation-authored doc-upkeep or "
-        "Read-commissioned Ticket linked back to a Question Ticket not yet named by "
-        "a `ticketed:` or `commissioned (<run-id>):` line per `../SKILL.md` → "
-        "*Check in*, which stays *Left alone* — unjudged and out of planning, grants, "
-        "and *Fill slots* — until reconciled)." in autonomous
+        "(excluding any Ticket held unsettled under `../SKILL.md` → *Check in*)."
+        in autonomous
     )
     assert (
-        "excluding any open, unclaimed, unjudged, automation-authored doc-upkeep or "
-        "Read-commissioned Ticket linked back to a Question Ticket not yet named by "
-        "a `ticketed:` or `commissioned (<run-id>):` line per `../SKILL.md` → *Check in* "
-        "(which stays *Left alone* out of the plan, grants, and dispatch until reconciled)"
+        "excluding any Ticket held unsettled under `../SKILL.md` → *Check in*"
         in propose
     )
     assert "and Tickets this orchestrator commissioned" in propose
