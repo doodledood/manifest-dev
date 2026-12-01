@@ -63,7 +63,8 @@ acceptance* here, and `orchestrate`'s sort and check-in.
   from its conversation — or observes a trusted `<!-- manifest-dev-person-answer -->` record
   (verified under *The automation identity* and the venue reference) already recording that
   person's acceptance of the current draft on an open Ticket that was not reopened after that
-  acceptance — in rows
+  acceptance and is not escalated, held by a person, under a live run or an un-timed-out foreign
+  run, or carrying a pending trusted revision request — in rows
   *Clear the mark*, *Grant*, *Decline or withdraw*, *Request revision* and *Accept an answer*.
 - **A picker** — a session choosing a Ticket for a person and claiming it in their name.
 - **An orchestrator** — `orchestrate`, writing as the automation identity; at a landing turn it is

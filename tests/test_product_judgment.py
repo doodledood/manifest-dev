@@ -169,10 +169,12 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
         "record first per `references/OUTCOME.md` so a crash after closing leaves "
         "it linked for recovery). Confirming or declining an already-closed ungranted "
         "Question Ticket lacking a trusted answer record appends either a trusted "
-        "`<!-- manifest-dev-person-answer -->` record (allowing reconciliation to "
-        "proceed) or `declined — <person>` on any unhandled doc update and, under an "
-        "outcome assignment, `commissioned (<run-id>): none — declined by <person>` on "
-        "the coordination record first (per `references/OUTCOME.md`) and then on its "
+        "`<!-- manifest-dev-person-answer -->` record (and, under an outcome "
+        "assignment, records its link on the coordination record per "
+        "`references/OUTCOME.md` so reconciliation picks it up) or "
+        "`declined — <person>` on any unhandled doc update and, under an outcome "
+        "assignment, `commissioned (<run-id>): none — declined by <person>` on the "
+        "coordination record first (per `references/OUTCOME.md`) and then on its "
         "completion record." in orchestrate
     )
     assert (
@@ -201,13 +203,13 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
         "without closing it unlinked." in orchestrate
     )
     assert (
-        "under an outcome assignment run `references/OUTCOME.md`'s settled-Read "
-        "reconciliation first (closing open trusted acceptances under coordinator "
-        "ownership before judging or dispatching Tickets linked to those Question "
-        "Tickets), then run *Check in* step 4's closed-Question doc-upkeep "
-        "reconciliation — in either assignment, before checking what is runnable — "
-        "planning any Ticket that files or releases from the Question-linked hold"
-        in orchestrate
+        "run *Check in* step 4's reconciliation — `references/OUTCOME.md`'s "
+        "settled-Read reconciliation first under an outcome assignment (closing open "
+        "trusted acceptances under coordinator ownership before judging or "
+        "dispatching Tickets linked to those Question Tickets), then closed-Question "
+        "doc-upkeep, Question-linked hold cleanup, and (under `--autonomous`) the "
+        "Grant step — before checking what is runnable or writing the plan, planning "
+        "any Ticket that files or releases from the Question-linked hold" in orchestrate
     )
     assert (
         "On an effort carrying a person's `Paused:` line, skip settled-Read commissioning, "
@@ -287,6 +289,11 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
     assert (
         "recording the person's conversation request in its authority/origin section."
         in orchestrate
+    )
+    assert (
+        "on an open Ticket that was not reopened after that acceptance and is not "
+        "escalated, held by a person, under a live run or an un-timed-out foreign "
+        "run, or carrying a pending trusted revision request" in automation
     )
     assert (
         "A Question Ticket **reopened after its accepted answer** is open with an "
@@ -388,8 +395,15 @@ def test_orchestrate_commissions_from_reviewed_inquiry_and_keeps_run_ticket_inqu
     )
     assert "missing or disagreeing" in outcome
     assert (
-        "link it on the coordination record *before* completing row *Accept an answer*"
-        in outcome
+        "(whether open and sorting in *Answered* per `../SKILL.md` → *Start* step 5, "
+        "or closed and linked from the coordination record)" in outcome
+    )
+    assert (
+        "re-read the Ticket first to confirm it still stands in *Answered* "
+        "(`../SKILL.md` → *Start* step 5 and "
+        "`../../ticket-up/references/AUTOMATED_EXECUTION.md` → *Transitions*, *Who "
+        "acts*), link it on the coordination record *before* completing row *Accept "
+        "an answer* to close it and release any automation claim." in outcome
     )
     assert "summarize it into `docs/PRODUCT_REALITY.md`" not in outcome
     assert (
