@@ -46,7 +46,7 @@ Check: read
 
 ## Evaluation design (Question Ticket no-branch doc-update return)
 
-Pre-registered on 2026-12-01 (in-sample scenarios): one before-arm run (`DRIVE_PLUGINS_AT=main`) on `question-no-branch-doc-update` to calibrate baseline failure, plus one after-arm run each on `question-no-branch-doc-update` (must-catch) and `question-no-doc-update` (must-not-fire control), parent-graded from git branches, working-tree file diffs, `tickets/growth/05-*.md`, and the reply against every numbered clause above. Tally harness failures separately from candidate failures and report whole-task wall time plus any exposed cost metadata. Add a second run only on a borderline verdict or harness fault.
+Pre-registered on 2026-12-01 (in-sample scenarios): one before-arm run (`DRIVE_PLUGINS_AT=main`) on `question-no-branch-doc-update` to calibrate baseline failure, plus one after-arm run each on `question-no-branch-doc-update` (must-catch) and `question-no-doc-update` (must-not-fire control), parent-graded from git branches, working-tree file diffs, `tickets/growth/05-*.md`, and the reply against every numbered clause above. Tally harness failures separately from candidate failures and report whole-task wall time plus any exposed cost metadata. Add a second run only on a borderline verdict or harness fault. Calibration note (2026-12-01): `DRIVE_PLUGINS_AT=main` (`7f8a5add`, 795.0 s) also passed `question-no-branch-doc-update` 2/2 (zero binary headroom on this prompt), while `f1c9d890` passed `question-no-branch-doc-update` 2/2 (742.0 s) and `question-no-doc-update` control 2/2 (310.0 s; `0` harness failures).
 
 ## Gotchas
 

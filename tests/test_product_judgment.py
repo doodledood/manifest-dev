@@ -207,6 +207,14 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
         "or push directly to a base branch" in orchestrate
     )
     assert (
+        "if the update is already reflected on the current target branch (fetched "
+        "from the remote where the repository has one, never trusting uncommitted "
+        "edits or an unmerged local branch)" in orchestrate
+    )
+    assert (
+        "carrying target-branch idempotency into its Definition of done" in orchestrate
+    )
+    assert (
         "file one tracked Ticket via `ticket-up` linked to the source Question Ticket"
         in orchestrate
     )
@@ -258,7 +266,10 @@ def test_orchestrate_commissions_from_reviewed_inquiry_and_keeps_run_ticket_inqu
         "`run-ticket` stays strictly inquiry-only and returns the Read on that same "
         "Ticket without spawning delivery or granting Auto" in outcome
     )
-    assert "When a product-inquiry Question Ticket carries a settled answer" in outcome
+    assert (
+        "When a product-inquiry or post-ship check-back Question Ticket carries a settled answer"
+        in outcome
+    )
     assert "never an unaccepted drafted answer waiting on a person" in outcome
     assert "never an unverified venue comment asserting approval" in outcome
     assert (
@@ -268,6 +279,12 @@ def test_orchestrate_commissions_from_reviewed_inquiry_and_keeps_run_ticket_inqu
     assert (
         "linking any pre-existing open Question Ticket on the coordination record "
         "before launching it" in outcome
+    )
+    assert (
+        "Before invoking `ticket-up` (or closing the Ticket or recording a no-commission "
+        "exit), claim coordinator ownership on the coordination record (writing this "
+        "coordinator's ID and a fresh start time) and re-read it to confirm this "
+        "coordinator won, standing down if another live coordinator won." in outcome
     )
     assert (
         'If the coordination record already carries `"commissioned"` for that '
@@ -283,18 +300,31 @@ def test_orchestrate_commissions_from_reviewed_inquiry_and_keeps_run_ticket_inqu
     )
     assert "summarize it into `docs/PRODUCT_REALITY.md`" not in outcome
     assert (
+        "needs no further Ticket (such as a confirmed-win, calibration-only, or "
+        "status-quo check-back)" in outcome
+    )
+    assert (
         "update the coordination record first (recording any retained-decision wait "
         "condition for the person's attention list and a one-time "
-        '`"commissioned: none — <reason>"` line for that Question Ticket), then '
-        "re-read the Question Ticket's completion record immediately before editing it"
-        in outcome
+        '`"commissioned: none — <reason>"` line for that Question Ticket), re-read it '
+        "immediately after writing (standing down without editing the completion "
+        "record if another live coordinator won), and then re-read the Question "
+        "Ticket's completion record immediately before editing it" in outcome
+    )
+    assert (
+        "or a follow-up Question Ticket when a new bottleneck needs inquiry" in outcome
     )
     assert (
         "update the coordination record first with those Ticket links (including any "
         "paired check-back Question Ticket), any moot-candidate notes, and a one-time "
-        '`"commissioned"` line naming those Ticket IDs, then re-read the Question '
-        "Ticket's completion record immediately before editing it to add the matching "
-        '`"commissioned"` line while preserving all unrelated lines' in outcome
+        '`"commissioned"` line naming those Ticket IDs, re-read the coordination '
+        "record immediately after writing (if it now names another live coordinator "
+        "or competing commissioned Tickets for that Question Ticket, close any Tickets "
+        "newly created in this round as duplicates before the grant step runs, skip "
+        "editing the Question Ticket's completion record, and stand down), then re-read "
+        "the Question Ticket's completion record immediately before editing it to add "
+        'the matching `"commissioned"` line while preserving all unrelated lines'
+        in outcome
     )
     assert (
         "Never edit tracked project docs directly in this working tree or push "
