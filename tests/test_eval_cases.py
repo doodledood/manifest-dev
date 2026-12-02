@@ -304,6 +304,7 @@ def test_every_case_is_classified_with_a_reason(suite: Path) -> None:
 # Holds the decision in docs/adr/20261013-runs-build-and-maintain-a-project-verification-surface.md.
 # Holds in part docs/adr/20261202-interaction-and-error-proofing-guidance-across-starter-principles-and-skills.md.
 # Holds in part docs/adr/20261202-situational-tone-voice-boundaries-and-opt-in-redesign-transitions.md.
+# Holds in part docs/adr/20261202-visual-hierarchy-de-emphasis-destructive-restraint-and-ui-craft-defaults.md.
 @pytest.mark.parametrize(
     "suite", [EVALS, EVALS / "define"], ids=["figure-out", "define"]
 )

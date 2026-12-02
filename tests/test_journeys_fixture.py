@@ -108,6 +108,7 @@ def _signed_out_arrival(app: App) -> str:
     return app.get("/trips/lisbon?mode=plan")[1]
 
 
+# Holds in part docs/adr/20261102-features-a-person-uses-are-driven-through-their-journeys.md.
 def test_1_signed_out_visitor_from_a_shared_link(fixed: App, seeded: App) -> None:
     assert "Sign in to see the places your group saved" in _signed_out_arrival(fixed)
     assert "<body></body>" in _signed_out_arrival(seeded)

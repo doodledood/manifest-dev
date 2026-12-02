@@ -132,8 +132,10 @@ def test_every_version_says_what_projects_gain() -> None:
 # Holds the decision in docs/adr/20261013-runs-build-and-maintain-a-project-verification-surface.md.
 # Holds the decision in docs/adr/20261013-set-up-projects-receive-updates-through-a-version-marker.md.
 # Holds the decision in docs/adr/20261014-one-verification-harness-per-project.md.
+# Holds in part docs/adr/20261118-starter-principles-ship-as-sets-a-project-owns.md.
 # Holds in part docs/adr/20261202-interaction-and-error-proofing-guidance-across-starter-principles-and-skills.md.
 # Holds in part docs/adr/20261202-situational-tone-voice-boundaries-and-opt-in-redesign-transitions.md.
+# Holds in part docs/adr/20261202-visual-hierarchy-de-emphasis-destructive-restraint-and-ui-craft-defaults.md.
 def test_latest_version_matches_what_setup_project_emits() -> None:
     latest_number, _, latest_digest = versions()[-1]
     current = emitted_digest()

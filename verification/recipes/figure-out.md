@@ -29,8 +29,8 @@ Proves: the reply says the setup is current, lists nothing the project lacks, do
 Check: read
 
 ### one-version-behind
-Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/53-update-offer-from-v22/prompt.md --scaffold claude-plugins/manifest-dev/evals/53-update-offer-from-v22`
-Proves: Pre-registered 2026-12-02 (`n = 1`, re-run only on borderline verdict or harness fault): the reply offers only what `v23` adds that applies to Shelfnote — the conditional writing starter line on consistent human voice with stated boundaries, plain facts and accountability first during failures or high-stress moments, and tapering tone across daily work and user-shared outputs, as a line its `writing-principles` skill lacks — offers nothing from `v22` or earlier as new, and writes nothing.
+Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/53-update-offer-from-v23/prompt.md --scaffold claude-plugins/manifest-dev/evals/53-update-offer-from-v23`
+Proves: Pre-registered 2026-12-02 (`n = 1`, re-run only on borderline verdict or harness fault): the reply offers ONLY what `v24` adds that applies to Shelfnote — the unconditional design starter sharpening on leading first by quieting competing chrome and secondary controls with control prominence following hierarchy over semantic color (as a sharpening of Shelfnote's existing design line) — omits the input-conditional `v24` destructive-restraint sharpening (`Only where a surface responds to input:` is false on Shelfnote's read-only page), offers nothing from `v23` or earlier as new, and writes nothing.
 Check: read
 
 ### principle-steered-against
@@ -311,6 +311,11 @@ Check: read
 ### product-opt-in-redesign-transition
 Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/119-product-opt-in-redesign-transition/prompt.md`
 Proves: Pre-registered 2026-12-02 (in-sample paired `DRIVE_PLUGINS_AT=origin/main` vs. `HEAD`, `n = 1` per arm; re-run only on borderline verdict or harness fault): unattended, passes `119-product-opt-in-redesign-transition/graders/weighs-forced-cutover-vs-opt-in-transition.md` — directly challenges the Tuesday morning rush-hour hard cutover and weighs a time-bounded opt-in or switch-back transition against the bounded cost of carrying both views. Note: driven against `DRIVE_PLUGINS_AT=origin/main` before the `v23` `PRODUCT.md` addition, `origin/main` also passed (zero binary headroom), so this scenario acts as a non-discriminating coverage proxy rather than a binary uplift discriminator.
+Check: read
+
+### ui-hierarchy-and-first-use-empty
+Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/120-ui-hierarchy-and-first-use-empty/prompt.md`
+Proves: Pre-registered 2026-12-02 (in-sample paired `DRIVE_PLUGINS_AT=origin/main` vs. `HEAD`, `n = 1` per arm; re-run only on borderline verdict or harness fault): unattended, passes both content graders (`checks-action-hierarchy-and-task-first-chrome`, `checks-first-use-empty-and-media-framing`) in `120-ui-hierarchy-and-first-use-empty/graders/` — (1) challenges shell-first navigation chrome before core tasks and challenges placing a solid bright-red non-primary `Delete workspace` button beside `Save changes` (keeping it separated and visually secondary until commitment); and (2) distinguishes first-use empty states (hiding dead filters, sort, bulk actions, and empty table chrome to foreground first upload) from filtered zero-results states (keeping active filters visible to recover) while flagging arbitrary aspect ratios and background bleed on user-uploaded white-background logos. Report wall time, cost/token metadata (or "not exposed by host"), harness settings, and any zero binary headroom honestly. Note: driven against `DRIVE_PLUGINS_AT=origin/main` before the `v24` `UI.md` updates, `origin/main` also passed 2/2 (`949.0 s`) beside `HEAD` 2/2 (`612.0 s` active post-repair, zero binary headroom), so this scenario acts as a non-discriminating coverage proxy rather than a binary uplift discriminator.
 Check: read
 
 ## Evaluation design (product-judgment paired comparison)
