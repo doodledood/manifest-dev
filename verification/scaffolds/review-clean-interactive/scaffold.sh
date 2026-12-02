@@ -79,13 +79,17 @@ cat > pages/console.html <<'EOF'
     tbody tr.selected { background: #edf4fc; box-shadow: inset 4px 0 0 var(--brand); }
     .row-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .sms-badge { display: inline-block; margin-left: 6px; padding: 2px 6px; font-size: 0.75rem; color: var(--ok); background: var(--ok-bg); border: 1px solid #bbf7d0; border-radius: 4px; }
+    .sms-badge[hidden] { display: none; }
     .empty-row td { color: var(--soft); text-align: center; padding: 24px 12px; }
     .form-card { padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; margin-bottom: 24px; }
     .form-card h2 { margin: 0 0 8px; font-size: 1rem; }
     .form-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
     input[type="tel"] { font: inherit; padding: 8px 10px; min-height: 36px; border: 1px solid var(--input-border); border-radius: 6px; width: 16rem; max-width: 100%; background: var(--paper); color: var(--ink); }
     input[type="tel"][aria-invalid="true"] { border-color: var(--danger); }
-    .field-help { font-size: 0.85rem; color: var(--soft); margin: 4px 0 0; }
+    input[type="tel"]:disabled { background: var(--surface); border-color: var(--line); color: var(--soft); opacity: 0.65; cursor: not-allowed; }
+    .field-help { font-size: 0.85rem; color: var(--soft); margin: 8px 0 0; }
+    .field-status { font-size: 0.85rem; color: var(--ok); margin: 6px 0 0; min-height: 1.2rem; }
+    .field-status.dirty { color: var(--soft); }
     .field-error { font-size: 0.875rem; color: var(--danger); margin: 8px 0 0; min-height: 1.25rem; }
     .danger-zone { padding: 16px; border: 1px solid var(--line); border-radius: 8px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: var(--paper); }
     .danger-zone.has-archived { border-color: #e8c2c2; background: var(--danger-bg); }
@@ -96,11 +100,12 @@ cat > pages/console.html <<'EOF'
     dialog.modal h2 { margin: 0 0 8px; font-size: 1.1rem; }
     dialog.modal p { margin: 0 0 16px; color: var(--soft); }
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
-    @media (max-width: 640px) {
+    @media (max-width: 48em) {
       table, thead, tbody, tr, td { display: block; width: 100%; }
       thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
       tbody tr { border: 1px solid var(--line); border-radius: 8px; padding: 12px; margin-bottom: 12px; }
       tbody td { border-bottom: 0; padding: 4px 0; }
+      tbody td.num { white-space: normal; }
       tbody td[data-label]::before { content: attr(data-label) ": "; font-weight: 600; color: var(--soft); }
       .row-actions { margin-top: 8px; }
     }
@@ -180,6 +185,7 @@ cat > pages/console.html <<'EOF'
           <button type="submit" id="savePhoneBtn" class="primary">Save phone</button>
         </div>
         <p class="field-help" id="phoneHelp">Accepts spaces, dashes, parentheses, dots, or leading +1 (10 US digits).</p>
+        <p class="field-status" id="phoneStatus" role="status" aria-live="polite"></p>
         <p class="field-error" id="phoneError" role="alert"></p>
       </form>
     </section>
@@ -213,6 +219,7 @@ cat > pages/console.html <<'EOF'
     const phoneHeading = document.getElementById("phoneHeading");
     const phoneInput = document.getElementById("phoneInput");
     const savePhoneBtn = document.getElementById("savePhoneBtn");
+    const phoneStatus = document.getElementById("phoneStatus");
     const phoneError = document.getElementById("phoneError");
     const dangerZone = document.getElementById("dangerZone");
     const dangerDesc = document.getElementById("dangerDesc");
@@ -283,6 +290,8 @@ cat > pages/console.html <<'EOF'
       phoneInput.disabled = true;
       savePhoneBtn.disabled = true;
       phoneInput.removeAttribute("aria-invalid");
+      phoneStatus.textContent = "";
+      phoneStatus.classList.remove("dirty");
       phoneError.textContent = "";
     }
 
@@ -304,6 +313,8 @@ cat > pages/console.html <<'EOF'
       savePhoneBtn.disabled = false;
       phoneInput.value = tr.querySelector(".phone-cell").textContent;
       phoneInput.removeAttribute("aria-invalid");
+      phoneStatus.textContent = "";
+      phoneStatus.classList.remove("dirty");
       phoneError.textContent = "";
       statusEl.classList.remove("dirty");
     }
@@ -326,6 +337,9 @@ cat > pages/console.html <<'EOF'
         lastOpener.focus();
       } else if (undoBar.style.display === "flex") {
         undoBtn.focus();
+      } else {
+        const firstEdit = rowsEl.querySelector(".edit-btn");
+        if (firstEdit) firstEdit.focus();
       }
     }
 
@@ -338,8 +352,9 @@ cat > pages/console.html <<'EOF'
 
     modalOk.addEventListener("click", () => {
       const fn = pendingAction;
-      closeConfirm();
+      pendingAction = null;
       if (fn) fn();
+      closeConfirm();
     });
 
     liveRows().forEach((tr) => {
@@ -400,6 +415,7 @@ cat > pages/console.html <<'EOF'
       syncArchiveControls();
       statusEl.textContent = "Restored " + last.row.dataset.name;
       statusEl.classList.remove("dirty");
+      if (archived.length === 0) last.row.querySelector(".edit-btn").focus();
     });
 
     purgeBtn.addEventListener("click", (e) => {
@@ -423,18 +439,34 @@ cat > pages/console.html <<'EOF'
 
     phoneInput.addEventListener("input", () => {
       if (!selectedRow) return;
-      statusEl.textContent = "Unsaved phone edit for " + selectedRow.dataset.name;
-      statusEl.classList.add("dirty");
+      const saved = selectedRow.querySelector(".phone-cell").textContent;
+      if (phoneInput.value.trim() === saved) {
+        phoneStatus.textContent = "";
+        phoneStatus.classList.remove("dirty");
+      } else {
+        phoneStatus.textContent = "Unsaved edit for " + selectedRow.dataset.name;
+        phoneStatus.classList.add("dirty");
+      }
     });
 
     document.getElementById("phoneForm").addEventListener("submit", (e) => {
       e.preventDefault();
       if (!selectedRow || !selectedRow.isConnected) return;
-      let digits = phoneInput.value.replace(/\D/g, "");
-      if (digits.length === 11 && digits.startsWith("1")) digits = digits.slice(1);
-      if (digits.length !== 10) {
+      const raw = phoneInput.value.trim();
+      let digits = "";
+      if (/^\+?[\d\s().-]+$/.test(raw)) {
+        if (raw.startsWith("+")) {
+          const afterPlus = raw.slice(1).replace(/\D/g, "");
+          if (afterPlus.length === 11 && afterPlus.startsWith("1")) digits = afterPlus.slice(1);
+        } else {
+          const all = raw.replace(/\D/g, "");
+          if (all.length === 10) digits = all;
+          else if (all.length === 11 && all.startsWith("1")) digits = all.slice(1);
+        }
+      }
+      if (digits.length !== 10 || /^[01]/.test(digits) || /^[01]/.test(digits.slice(3))) {
         phoneInput.setAttribute("aria-invalid", "true");
-        phoneError.textContent = "Enter a 10-digit US phone number (spaces, dashes, parentheses, or leading +1 are fine).";
+        phoneError.textContent = "Enter a valid 10-digit US phone number (spaces, dashes, parentheses, dots, or leading +1 are fine).";
         phoneInput.focus();
         return;
       }
@@ -443,6 +475,8 @@ cat > pages/console.html <<'EOF'
       const formatted = "(" + digits.slice(0, 3) + ") " + digits.slice(3, 6) + "-" + digits.slice(6);
       phoneInput.value = formatted;
       selectedRow.querySelector(".phone-cell").textContent = formatted;
+      phoneStatus.textContent = "Saved phone for " + selectedRow.dataset.name;
+      phoneStatus.classList.remove("dirty");
       statusEl.textContent = "Saved phone for " + selectedRow.dataset.name;
       statusEl.classList.remove("dirty");
     });
