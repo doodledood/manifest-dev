@@ -15,8 +15,8 @@ A reader comes to these documents to find which plugin ships a skill, and should
 ## Scenarios
 
 ### fresh-reader
-Run: `scripts/walk.sh 'Find which plugin ships a skill. End able to name the plugin that ships a given skill, such as /hillclimb or /audit-ux, and say whether that skill needs the other plugin installed too. The sections to rely on: claude-plugins/README.md → The plugins.' claude-plugins/README.md`
-Proves: the reader ends able to name the plugin that ships a given skill and install only that one where independent, names `manifest-dev-tools` for `/hillclimb` and `/audit-ux` and notes that both also need `manifest-dev` installed, and names nothing it had to guess that blocks the task.
+Run: `scripts/walk.sh 'Find which plugin ships a skill. End able to name the plugin that ships a given skill, such as /hillclimb, /audit-ux, /audit-customer-friction, or /audit-customer-anxiety, and say whether that skill needs the other plugin installed too. The sections to rely on: claude-plugins/README.md → The plugins.' claude-plugins/README.md`
+Proves: the reader ends able to name the plugin that ships a given skill and install only that one where independent, names `manifest-dev-tools` for `/hillclimb`, `/audit-ux`, `/audit-customer-friction`, and `/audit-customer-anxiety` and notes that all four also need `manifest-dev` installed, and names nothing it had to guess that blocks the task.
 Check: read
 
 ## Gotchas
