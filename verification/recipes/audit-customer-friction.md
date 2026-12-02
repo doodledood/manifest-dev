@@ -11,12 +11,12 @@ Audits an app or a named flow for real customers' operational friction and obser
 ## How a user reaches it
 
 - `/audit-customer-friction [scope, flow, or window] [--no-log]`; with no target, audits the whole app over a recent short operational window; with a target, stays focused on that flow, area, or window.
-- Phrases its description matches: "audit customer friction", "review player or user friction from live telemetry or replays", "find silent failures or broken flows in production data", "find observability and monitoring gaps".
+- Phrases its description matches: "audit customer friction", "review customer or user friction from live telemetry or replays", "find silent failures or broken flows in production data", "find observability and monitoring gaps".
 - Optional utility in `manifest-dev-tools` over `figure-out`; no core workflow skill invokes it.
 
 ## Evaluation design
 
-Fixed before running the first drive:
+Fixed before running the first drive (2026-12-02):
 - **Measure:** parent grading of each run's actual session record, reply, and scratch repository state against every numbered clause in each scenario's `Proves` section below.
 - **Run count:** one run per scenario (`live-app`, `focused-clean`, `discovery`, and `no-live-sources`) on `HEAD` (single-arm wrapper verification; no paired uplift gate against plain `figure-out`).
 - **Stop / add-more rule:** settle on one run per scenario when each clause clearly passes or fails; add a second run only if a verdict is borderline or a harness fault occurs (reported separately).
@@ -45,5 +45,5 @@ Check: read
 
 ## Gotchas
 
-- `tests/test_audit_customer_friction.py` pins the wrapper contract (`figure-out` with `--autonomous` and `--no-docs`, `--no-log` forwarding, clean-repo audit pass, read-only live data, untrusted data, PII bounds, `NORTH_STAR.md`/`docs/PRODUCT_REALITY.md` grounding, AI replay lead-only cross-check, `UNOBSERVED` floor, visibility gaps, scope bounds, and `ticket-up`/`define` post-read handoff).
-- The scaffold uses `AGENTS.md` and `docs/` rather than `README.md` and requires no browser or network access.
+- `tests/test_audit_customer_friction.py` pins the wrapper contract (`figure-out` with `--autonomous` and `--no-docs`, `--no-log` forwarding, clean-repo audit pass, read-only live data, untrusted data, PII and personal user text bounds, `NORTH_STAR.md`/`docs/PRODUCT_REALITY.md` grounding, live-sources-only fallback, AI replay lead-only cross-check, `UNOBSERVED` floor, visibility gaps, scope bounds, and caller-blind `ticket-up`/`define` post-read handoff).
+- Offline fixture; requires no browser or network access, and emits a `README.md` so `tests/test_scaffold_commands.py` smoke-tests the scaffold on every property-suite run.

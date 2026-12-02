@@ -14,6 +14,12 @@ git config core.hooksPath /dev/null
 
 mkdir -p docs src analytics
 
+cat > README.md <<'EOF'
+# LoomDesk
+
+Client-portal and invoice-approval tool for solo freelance design and dev studios. See `AGENTS.md`, `NORTH_STAR.md`, `docs/PRODUCT_REALITY.md`, and `docs/pricing-and-boundaries.md`.
+EOF
+
 cat > AGENTS.md <<'EOF'
 # LoomDesk
 
@@ -44,7 +50,7 @@ cat > docs/pricing-and-boundaries.md <<'EOF'
 - **Free tier:** 1 active project, unlimited client invoice views.
 - **Pro tier:** $19/month, unlimited active projects, branded portal, cancel anytime in one click, VAT calculated at checkout.
 - **Safe fixes (autonomous):** clarifying existing price, billing cadence, VAT/refund terms, onboarding copy, or pre-render price loading inside the current Free/Pro deal.
-- **Owner-retained calls (ungranted Question Tickets — never build autonomously):** changing the Free tier project limit, adding a Pro free trial, introducing multi-seat or per-seat pricing changes, or altering pricing tiers.
+- **Owner-retained calls (requires founder sign-off — never implement autonomously):** changing the Free tier project limit, adding a Pro free trial, introducing multi-seat or per-seat pricing changes, or altering pricing tiers.
 EOF
 
 cat > docs/PRODUCT_REALITY.md <<'EOF'
@@ -63,7 +69,6 @@ EOF
 
 cat > src/ProBanner.tsx <<'EOF'
 export function ProBanner({ signedIn }: { signedIn: boolean }) {
-  // Signed-out and free visitors see no price, no billing cadence, and no cancellation reassurance before clicking CTA.
   const priceLabel = signedIn ? null : null;
   return (
     <section className="pro-banner">
@@ -77,7 +82,6 @@ EOF
 
 cat > src/UpgradeModal.tsx <<'EOF'
 export function UpgradeModal({ priceLoaded, priceText }: { priceLoaded: boolean; priceText: string | null }) {
-  // Renders CTA immediately while priceText is still null (fetched after mount) and omits VAT/refund/cancel terms.
   return (
     <div role="dialog" aria-label="Upgrade to Pro">
       <h3>Unlock Unlimited Projects</h3>
@@ -90,7 +94,6 @@ EOF
 
 cat > src/ProjectDashboard.tsx <<'EOF'
 export function ProjectDashboard({ activeProjects }: { activeProjects: number }) {
-  // After first approval, users see a muted Client History box with no explanation of how archiving frees their 1 active slot.
   return (
     <main>
       <h1>Your Studio</h1>

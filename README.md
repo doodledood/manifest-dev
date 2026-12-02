@@ -108,7 +108,7 @@ Two plugins ship from this repository:
 | Plugin | What it covers |
 |--------|----------------|
 | [`manifest-dev`](claude-plugins/manifest-dev) | Standalone inquiry, finite work, optional outcome coordination, project setup, ticket authoring and execution, first-principles design with composable guides and optional measurement tools (`/design`), artifact review, a state-machine audit of existing code (`/audit-state-machines`), per-area principles skills a team's agents load before design, product or architecture work (`/create-principles-skill`), and the review skills the criteria call on |
-| [`manifest-dev-tools`](claude-plugins/manifest-dev-tools) | Pull-request collaboration, hill-climbing an existing artifact toward a goal (`/hillclimb`), UI/UX auditing across an app or subsystem (`/audit-ux`), live customer operational friction (`/audit-customer-friction`) and JTBD trust/conversion anxiety (`/audit-customer-anxiety`) audits, prompt work, standalone goals from a Manifest, a figure-out read or a request (`/write-goal`), teaching, explaining, and handoff between sessions |
+| [`manifest-dev-tools`](claude-plugins/manifest-dev-tools) | Pull-request collaboration, hill-climbing an existing artifact toward a goal (`/hillclimb`), UI/UX auditing across an app or subsystem (`/audit-ux`), live customer operational friction (`/audit-customer-friction`) and Jobs-to-be-Done trust and conversion anxiety (`/audit-customer-anxiety`) audits, prompt work, standalone goals from a Manifest, a figure-out read or a request (`/write-goal`), teaching, explaining, and handoff between sessions |
 
 Each plugin's README lists what it ships.
 
