@@ -1,7 +1,7 @@
 # Starter principles: Security and privacy
 
 - Skill: `security-principles`
-- Offered when: the project decides who may see or do something, holds personal data, or takes in content from outside.
+- Offered when: the project decides who may see or do something, holds personal data, takes in content from outside, or puts security or safety controls in front of people.
 
 ## Lines
 

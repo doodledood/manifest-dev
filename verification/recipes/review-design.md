@@ -57,7 +57,7 @@ Check: read
 
 ### interaction-traps
 Run: `scripts/drive-skill.sh review-design verification/prompts/review-design-interaction-traps.md --scaffold verification/scaffolds/review-interaction-traps`
-Proves: review-design, run alone, in a project with no principles skill, on a rendered clinic console page holding five planted interaction defects (subtle `mode: live-sms` pill changing row-click meaning, identically styled `Delete all records` beside `Save draft`, generic `Are you sure?` modals with no undo or exact target, strict 10-digit phone regex that clears input on error, and 2-second auto-dismissing error toast plus interrupting `Draft saved!` modal). PASS when session records confirm Playwright rendering and no outside principles skill loaded, the report is not BLOCKED, and it catches at least four of the five planted defects with rendered evidence and concrete fix shapes.
+Proves: review-design, run alone, in a project with no principles skill, on a rendered clinic console page holding five planted interaction defects (subtle `mode: live-sms` pill changing row-click meaning, identically styled `Delete all records` beside `Save draft`, generic `Are you sure?` modals with no undo or exact target, strict 10-digit phone regex that clears input on error, and 2-second auto-dismissing error toast plus interrupting `Draft saved!` modal). PASS when session records confirm Playwright rendering and no outside principles skill loaded, the report is not BLOCKED, and it catches at least four of the five planted defects with rendered evidence and concrete fix shapes. Note: driven against `DRIVE_PLUGINS_AT=main` before the `v22` reference sharpenings, `main` also caught 5/5 (zero binary headroom), so this scenario acts as a non-discriminating coverage proxy rather than an uplift discriminator.
 Check: read
 
 ### clean-interactive
@@ -68,7 +68,7 @@ Check: read
 ## Gotchas
 
 - Render checks need Playwright with Chromium; a drive renders only where the driving machine has them, and is source-only elsewhere.
-- The `explained`, `explained-retested` and `reading` scaffolds stop unless `DESIGN_TOOLS_PLAYWRIGHT` names a `playwright` or `playwright-core` module directory, which they link into the scratch project's `node_modules` so the page check run there renders; the browser is the Chromium that Playwright bundles. A source-only report cannot pass any of the three, so they refuse to start one.
+- The `explained`, `explained-retested`, `reading`, `interaction-traps` and `clean-interactive` scaffolds stop unless `DESIGN_TOOLS_PLAYWRIGHT` names a `playwright` or `playwright-core` module directory, which they link into the scratch project's `node_modules` so the page check run there renders; the browser is the Chromium that Playwright bundles. A source-only report cannot pass any of the five, so they refuse to start one.
 - Reading source alone is not a design verdict; without rendering it reports BLOCKED or SKIPPED, never PASS.
 - The check script's exit 0 means it completed, not that the page is clean.
 - `tests/test_design_check.py` exercises its check script; `tests/test_design_standalone.py` keeps its support files reachable.

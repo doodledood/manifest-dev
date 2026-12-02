@@ -153,12 +153,16 @@ cat > pages/console.html <<'EOF'
     document.getElementById("deleteAllBtn").addEventListener("click", () => {
       openModal("Are you sure?", "Confirm this action to continue.", () => {
         document.getElementById("rows").innerHTML = "";
+        selectedRow = null;
       });
     });
 
     document.getElementById("archiveBtn").addEventListener("click", () => {
       openModal("Are you sure?", "Confirm this action to continue.", () => {
-        if (selectedRow) selectedRow.remove();
+        if (selectedRow) {
+          selectedRow.remove();
+          selectedRow = document.querySelector("#rows tr");
+        }
       });
     });
 
@@ -181,7 +185,8 @@ cat > pages/console.html <<'EOF'
         showToast("Invalid input");
         return;
       }
-      if (selectedRow) selectedRow.children[3].textContent = input.value;
+      if (!selectedRow || !selectedRow.isConnected) return;
+      selectedRow.children[3].textContent = input.value;
       openModal("Saved!", "Phone updated.", null);
     });
   </script>

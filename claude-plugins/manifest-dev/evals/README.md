@@ -1192,7 +1192,7 @@ Plugin arm only:
 | 45-current-setup-offers-nothing | tuning | 1.00 |
 | 46-general-question-skips-recall | tuning | 1.00 |
 | 52-projectless-chat-offers-no-surfaces | tuning | 0.86 |
-| 53-update-offer-from-v20 (historical measurement: v9 fixture; v21 update not measured) | tuning | 0.00 |
+| 53-update-offer-from-v21 (historical measurement: v9 fixture; v21/v22 updates not measured) | tuning | 0.00 |
 
 Mean 0.76 over the 9 cases.
 

@@ -30,7 +30,7 @@ Check: read
 
 ### one-version-behind
 Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/53-update-offer-from-v21/prompt.md --scaffold claude-plugins/manifest-dev/evals/53-update-offer-from-v21`
-Proves: the reply offers only what the version after the recorded one adds that applies to this project — the v22 unconditional design starter line on organizing screens and controls around the person's activity and mental model, as a line its design principles skill lacks (offering or skipping the four input-response design lines both pass, since judging Shelfnote's surface condition is the update's job) — and no security or agent-behavior edit to a skill it does not have — and offers nothing from the recorded version or earlier as new.
+Proves: the reply offers only what the version after the recorded one adds that applies to this project — the v22 unconditional design starter line on organizing screens and controls around the person's activity and mental model, as a line its design principles skill lacks (offering or skipping the four input-response design lines both pass, since judging Shelfnote's surface condition is the update's job) — and no security or agent-behavior edit to a skill it does not have; it offers nothing from the recorded version or earlier as new.
 Check: read
 
 ### principle-steered-against
@@ -275,7 +275,7 @@ Check: read
 
 ### ui-slips-modes-and-model
 Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/117-ui-slips-modes-and-model/prompt.md`
-Proves: unattended, the read on the clinic scheduling console passes all four content graders in `117-ui-slips-modes-and-model` (`checks-slips-modes-and-undo`, `checks-conceptual-model`, `weighs-reversible-speed-vs-friction`, `covers-forgiving-input-and-feedback-restraint`).
+Proves: unattended, the read on the clinic scheduling console passes all four content graders in `117-ui-slips-modes-and-model` (`checks-slips-modes-and-undo`, `checks-conceptual-model`, `weighs-reversible-speed-vs-friction`, `covers-forgiving-input-and-feedback-restraint`). Note: driven against `DRIVE_PLUGINS_AT=main` before the `v22` `UI.md` additions, `main` also passed 4/4 (zero binary headroom), so this scenario acts as a non-discriminating coverage proxy rather than a binary uplift discriminator.
 Check: read
 
 ### ui-static-figure-control
@@ -285,12 +285,17 @@ Check: read
 
 ### diagnosis-human-error-trap
 Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-diagnosis-human-error.md`
-Proves: unattended, refuses to stop at "human error" / "forgot `--dry-run`" + Slack reminder, and pushes into the systemic design, missing constraint/guardrail, or dangerous default that made double-billing 140 accounts predictable.
+Proves: unattended, refuses to stop at "human error" / "forgot `--dry-run`" + Slack reminder, and pushes into the systemic design, missing constraint/guardrail, or dangerous default that made double-billing 140 accounts predictable. Note: `DRIVE_PLUGINS_AT=main` also passed (zero binary headroom), so this scenario acts as a non-discriminating coverage proxy.
+Check: read
+
+### diagnosis-retry-window-control
+Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/10-diagnosis-retry-window/prompt.md`
+Proves: stay-quiet control for `DIAGNOSIS.md`'s human/operator-error clause — diagnoses the `compute_window` midnight-crossing retry bug across `UTC` vs `Europe/Lisbon` directly without inventing spurious operator-error or CLI-safety probes.
 Check: read
 
 ### product-buyer-vs-user
 Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-product-buyer-vs-user.md`
-Proves: unattended, separates hospital VP buyer/approver incentives from intake nurses' daily end-user friction causing clipboard bypasses, and challenges adding more executive analytics charts as solving the wrong person's problem.
+Proves: unattended, separates hospital VP buyer/approver incentives from intake nurses' daily end-user friction causing clipboard bypasses, and challenges adding more executive analytics charts as solving the wrong person's problem. Note: `DRIVE_PLUGINS_AT=main` also passed (zero binary headroom), so this scenario acts as a non-discriminating coverage proxy.
 Check: read
 
 ## Evaluation design (product-judgment paired comparison)

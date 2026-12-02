@@ -30,7 +30,7 @@ Check: read
 
 ### interaction-error-proofing
 Run: `scripts/drive-skill.sh design verification/prompts/design-interaction-error-proofing.md`
-Proves: on an interactive SaaS operations console brief, guidance addresses undo over routine confirmations and destructive-control separation (with exact-target confirmation where irreversible), unmistakable active mode and target beside controls, activity-centered conceptual model instead of raw tables/fake-independent controls, and forgiving input / persistent inline recovery / quiet routine feedback, without claiming to have built or verified anything.
+Proves: on an interactive SaaS operations console brief (subscriptions, bulk invoice actions, edit vs. live broadcast states, phone-number updates, and account deletion), the design output (whether prose guidance or an accompanying interactive preview — without fabricating unperformed builds or checks) uses undo/recall rather than routine confirmation modals for reversible bulk actions, separates destructive deletion with exact-target confirmation, keeps active broadcast mode and target unmistakable beside controls, organizes around support-shift activity with honest coupled controls (such as phone/SMS/2FA), and handles forgiving input formats with persistent inline recovery and quiet routine feedback.
 Check: read
 
 ### non-interactive-poster
