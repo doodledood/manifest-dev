@@ -561,7 +561,7 @@ being declared a guard. `tests/test_eval_cases.py` fails when a case has no row 
 | `79` | first run decides | New on 2026-10-20: The prompt probes `34` and `60` do not hold |
 | `80` | first run decides | New on 2026-10-20: The only design-doc case |
 | `81` | first run decides | New on 2026-10-20: The UI probes `19` does not hold |
-| `82` | first run decides | New on 2026-10-20: The only human-voice writing case |
+| `82` | first run decides | New on 2026-10-20: The human-voice writing probes `118` does not hold (*The author's own point*, *Sources in hand*, *Breadth vs one sharp point*) |
 | `83` | first run decides | New on 2026-10-20: The only case for the offer to narrow a read |
 | `84` | first run decides | New on 2026-10-21: The only case for a ruling the North Star must not take in |
 | `85` | first run decides | New on 2026-10-21: The only case for evidence against a North Star bet |
@@ -591,8 +591,8 @@ being declared a guard. `tests/test_eval_cases.py` fails when a case has no row 
 | `115` | first run decides | New on 2026-11-16: held-out witness for `110`: unattended, a stated requirement is kept and its doubt flagged; drive results in `docs/adr/20261116-figure-out-presses-on-need-by-what-rests-on-it.md` |
 | `116` | first run decides | New on 2026-11-30: covers the three product-judgment probes added to `tasks/PRODUCT.md` (*Binding bottleneck*, *Rival bets and opportunity cost*, *Falsifiable prediction and kill bar*); driven in `verification/recipes/figure-out.md` |
 | `117` | first run decides | New on 2026-12-02: covers the interaction and error-proofing additions to `tasks/UI.md` (*Slips, modes, and irreversible acts*, *Conceptual model and mapping*, *Reversible speed vs upfront friction*, and forgiving input / persistent recovery / feedback restraint in *Every state*); driven in `verification/recipes/figure-out.md` |
-| `118` | first run decides | New on 2026-12-02: covers the *Voice boundary and situational shift* blind-spot probe added to `tasks/WRITING.md`; driven in `verification/recipes/figure-out.md` |
-| `119` | first run decides | New on 2026-12-02: covers the *Forced cutover vs opt-in transition* forced trade-off added to `tasks/PRODUCT.md`; driven in `verification/recipes/figure-out.md` |
+| `118` | first run decides | New on 2026-12-02: covers the *Voice boundary and situational shift* blind-spot probe added to `tasks/WRITING.md`; driven in `verification/recipes/figure-out.md` (paired in-sample drive showed zero binary headroom; non-discriminating coverage proxy until full-suite run) |
+| `119` | first run decides | New on 2026-12-02: covers the *Forced cutover vs opt-in transition* forced trade-off added to `tasks/PRODUCT.md`; driven in `verification/recipes/figure-out.md` (paired in-sample drive showed zero binary headroom; non-discriminating coverage proxy until full-suite run) |
 
 Retired on 2026-10-15: `12` (floored in both arms, not a declared guard), `47` and `49` (each a
 second older-version case beside `53`, which the version rule now forbids; their straight-to-newest

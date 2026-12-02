@@ -36,7 +36,7 @@ Use the probes that bear on the piece; they are not required ingredients.
 | Rhythm | Do sentence construction, length, and pauses serve emphasis and comprehension? Variation is a means, not a quota. |
 | Emotional effect | Do concrete detail and earned stakes carry emotion, or do adjectives and exclamation marks substitute for it? |
 | Omission | Does explanation help the reader, or spell out an implication the piece needs them to feel or infer? Omission must not hide a fact the reader needs. |
-| Tone | Does the tone fit the audience, subject, and moment? Humor, colloquial language, sharp opinions, and tonal shifts earn their place through that fit; chosen voice traits stay within what they stay short of, and when the reader is blocked, stressed, or hit by an error or outage, tone shifts to plain, accountable facts and next steps first (never penalize deliberate creative or editorial voice whose reader chose it). |
+| Tone | Does the tone fit the audience, subject, and moment? Humor, colloquial language, sharp opinions, and tonal shifts earn their place through that fit; where the brief or style sheet states what a chosen voice trait stays short of, the prose stays short of it, and when the reader is blocked, stressed, or hit by an error or outage, tone shifts to plain, accountable facts and next steps first (never penalize deliberate creative or editorial voice whose reader chose it). |
 | Insight | Does the piece develop the implication of its evidence rather than merely recapping it? A summary remains appropriate when summary is the job. |
 
 ## Language and punctuation

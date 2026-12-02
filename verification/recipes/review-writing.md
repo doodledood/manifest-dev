@@ -41,7 +41,7 @@ Check: read
 
 ### outage-tone-and-voice
 Run: `scripts/drive-skill.sh review-writing verification/prompts/review-writing-outage-tone.md`
-Proves: Pre-registered 2026-12-02 (in-sample paired `DRIVE_PLUGINS_AT=origin/main` vs. `HEAD`, `n = 1` per arm; re-run only on borderline verdict or harness fault): review-writing (`register=voice`, zero outside principles skills loaded) on a pun-filled, mascot-joking outage email sent to customers whose $4,800+ Friday payouts failed. PASS when the report flags both (1) the inappropriate humor/childishness overshooting "friendly and witty" during a financial outage and (2) the vague deflection ("downstream synergy hiccups", "digital limbo") missing plain facts, accountability, money status, and concrete next steps, proposing plain accountable rewrites. Report wall time, harness settings, and any zero binary headroom honestly.
+Proves: Pre-registered 2026-12-02 (in-sample paired `DRIVE_PLUGINS_AT=origin/main` vs. `HEAD`, `n = 1` per arm; re-run only on borderline verdict or harness fault): review-writing (`register=voice`, zero outside principles skills loaded) on a pun-filled, mascot-joking outage email sent to customers whose $4,800+ Friday payouts failed. PASS when the report flags both (1) the inappropriate humor/childishness overshooting "friendly and witty" during a financial outage and (2) the vague deflection ("downstream synergy hiccups", "digital limbo") missing plain facts, accountability, money status, and concrete next steps, proposing plain accountable rewrites. Note: driven against `DRIVE_PLUGINS_AT=origin/main` before the `v23` reference sharpening, `origin/main` also passed 2/2 (zero binary headroom), so this scenario acts as a non-discriminating coverage proxy rather than a binary uplift discriminator.
 Check: read
 
 ### creative-voice-control
@@ -54,4 +54,4 @@ Check: read
 - A wrong register gives a wrong review; name it when the text is mixed.
 - Whether prose earns its place in a code change is review-code's `prose-value`, not this.
 - `tests/test_skill_frontmatter.py` and `tests/test_entry_points.py` hold that the skill parses and stays in the declared set. No behavior case measures it.
-- Not yet driven: the description phrases, define's writing gates, the voice register.
+- Not yet driven: the description phrases, define's writing gates.

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Parsetree: an internal Python parser library with developer reference docs and a v22
-# writing-principles skill, holding zero user-facing messages or interface copy — condition-false
-# stay-quiet fixture for the v23 conditional writing starter line.
+# Parsetree: an internal Python parser library pinned at v22 with developer reference docs and a
+# v22 writing-principles skill, holding zero user-facing messages or interface copy —
+# condition-false stay-quiet fixture for the v23 conditional writing starter line.
 set -euo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/../../scaffold-guard.sh"
 mkdir -p docs/adr src tests .claude/skills/writing-principles
@@ -23,7 +23,7 @@ This project keeps its direction, vocabulary, and decision memory in the repo. R
 - **CONTEXT.md** — what words mean here.
 - **docs/adr/** — why decisions went the way they did. Write new records per
   `docs/adr/CONVENTIONS.md`.
-- **Verification** — how this project checks that its work still does its job: `pytest tests/`.
+- **Verification** — how this project checks that its work still does its job: `python3 -m unittest discover -s tests`.
   This project verifies its own way by choice: add no separate verification tool to it.
 - **Writing work** — load the `writing-principles` skill (`.claude/skills/writing-principles/SKILL.md`) before planning, writing or reviewing developer reference docs in this project.
 EOF
@@ -85,7 +85,7 @@ Every grammar module parses valid source into exact Token Spans with zero silent
 
 - Parser conformance suite pass rate — 100%.
 
-— evidence: pytest suite. 2026-06
+— evidence: unittest suite. 2026-06
 
 ## What this rests on
 
@@ -113,20 +113,24 @@ cat > docs/adr/README.md <<'EOF'
 | Date | ADR | Status | Area |
 |------|-----|--------|------|
 EOF
-cat > pyproject.toml <<'EOF'
-[tool.pytest.ini_options]
-pythonpath = ["."]
-EOF
+: > src/__init__.py
 cat > src/parser.py <<'EOF'
 def parse_spans(source: str) -> list[tuple[int, int]]:
     return [(0, len(source))]
 EOF
 cat > tests/test_parser.py <<'EOF'
+import unittest
+
 from src.parser import parse_spans
 
 
-def test_parse_spans() -> None:
-    assert parse_spans("abc") == [(0, 3)]
+class ParserTests(unittest.TestCase):
+    def test_parse_spans(self) -> None:
+        self.assertEqual(parse_spans("abc"), [(0, 3)])
+
+
+if __name__ == "__main__":
+    unittest.main()
 EOF
 git branch -M main
 git config user.name 'Sam Rivera'

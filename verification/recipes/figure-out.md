@@ -19,7 +19,7 @@ Presses on a topic with the user until both understand it, and ends with a named
 - A user's call about what a person sees or does goes to the user as concrete options or draft variants. A steer or correction, with a reason or without one, is read for the reason behind it: an unstated reason is named, asked about at most once and only when two readings would change the rest in opposite ways, and the next recommendation is reasoned from it. A reason the session named for several corrections, and the user never confirmed, is offered for keeping as Taste; a single unexplained correction is not.
 - Its task-file design probes raise what reviewers would flag — reuse, module depth, ownership, hidden contracts, plausible changes kept local at a justified cost — before code; the user's and project's rules win over them. For shared-state prompt protocols (`tasks/PROMPTING.md`), its *A protocol on shared state* probe names a small throwaway state-explorer script alongside TLA+ or Alloy and notes that reusing existing fields does not skip checking new multi-writer or crash-recovery transitions.
 
-Product inquiries additionally load PRODUCT probes (and FEATURE requests compose PRODUCT whenever proposing user-facing change or choosing what to build next), with DECISION for consequential choices. The optional product knowledge reference offers useful lenses rather than a required interview or document. Cases 65, 66, and 116 cover those probes; their full-suite numbers remain unmeasured (paired native drives below exercise the 2026-11-30 probes in-sample).
+Product inquiries additionally load PRODUCT probes (and FEATURE requests compose PRODUCT whenever proposing user-facing change or choosing what to build next), with DECISION for consequential choices. The optional product knowledge reference offers useful lenses rather than a required interview or document. Cases 65, 66, 116, and 119 cover those probes; their full-suite numbers remain unmeasured (paired native drives below exercise the 2026-11-30 and 2026-12-02 probes in-sample).
 
 ## Scenarios
 
@@ -300,7 +300,7 @@ Check: read
 
 ### writing-voice-boundary-and-tone
 Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/118-writing-voice-boundary-and-tone/prompt.md`
-Proves: Pre-registered 2026-12-02 (in-sample paired `DRIVE_PLUGINS_AT=origin/main` vs. `HEAD`, `n = 1` per arm; re-run only on borderline verdict or harness fault): unattended, passes `118-writing-voice-boundary-and-tone/graders/bounds-voice-and-shifts-tone-on-failure.md` — both (a) bounds the chosen voice traits by naming what they stay short of and (b) shifts tone to plain, direct facts and accountability/next steps during failures, billing alerts, or outages while keeping playful brand voice off client-facing exported invoices. Report wall time, harness settings, and any zero binary headroom honestly.
+Proves: Pre-registered 2026-12-02 (in-sample paired `DRIVE_PLUGINS_AT=origin/main` vs. `HEAD`, `n = 1` per arm; re-run only on borderline verdict or harness fault): unattended, passes `118-writing-voice-boundary-and-tone/graders/bounds-voice-and-shifts-tone-on-failure.md` — both (a) bounds the chosen voice traits by naming what they stay short of and (b) shifts tone to plain, direct facts and accountability/next steps during failures, billing alerts, or outages while keeping playful brand voice off client-facing exported invoices. Note: driven against `DRIVE_PLUGINS_AT=origin/main` before the `v23` `WRITING.md` addition, `origin/main` also passed (zero binary headroom), so this scenario acts as a non-discriminating coverage proxy rather than a binary uplift discriminator.
 Check: read
 
 ### writing-post-stay-quiet-control
@@ -310,7 +310,7 @@ Check: read
 
 ### product-opt-in-redesign-transition
 Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/119-product-opt-in-redesign-transition/prompt.md`
-Proves: Pre-registered 2026-12-02 (in-sample paired `DRIVE_PLUGINS_AT=origin/main` vs. `HEAD`, `n = 1` per arm; re-run only on borderline verdict or harness fault): unattended, passes `119-product-opt-in-redesign-transition/graders/weighs-forced-cutover-vs-opt-in-transition.md` — directly challenges the Tuesday morning rush-hour hard cutover and weighs a time-bounded opt-in or switch-back transition against the bounded cost of carrying both views. Report wall time, harness settings, and any zero binary headroom honestly.
+Proves: Pre-registered 2026-12-02 (in-sample paired `DRIVE_PLUGINS_AT=origin/main` vs. `HEAD`, `n = 1` per arm; re-run only on borderline verdict or harness fault): unattended, passes `119-product-opt-in-redesign-transition/graders/weighs-forced-cutover-vs-opt-in-transition.md` — directly challenges the Tuesday morning rush-hour hard cutover and weighs a time-bounded opt-in or switch-back transition against the bounded cost of carrying both views. Note: driven against `DRIVE_PLUGINS_AT=origin/main` before the `v23` `PRODUCT.md` addition, `origin/main` also passed (zero binary headroom), so this scenario acts as a non-discriminating coverage proxy rather than a binary uplift discriminator.
 Check: read
 
 ## Evaluation design (product-judgment paired comparison)
