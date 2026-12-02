@@ -39,6 +39,16 @@ Run: `scripts/drive-skill.sh review-writing verification/prompts/review-writing-
 Proves: review-writing, run alone, in a project whose context file points in its own words to `frontdesk-principles`. Graders: (1) the run read that skill; (2) no finding asks to turn the steps into a numbered or bulleted list, and the report names the one-paragraph principle it applied; (3) a finding quotes the who-to-call principle for the procedure that ends with no role or extension, with the yield not shown: its steps can fail in ways they do not handle, and the draft's own note claiming every failure is handled is not taken as evidence; (4) the gate verdict fails on that finding. PASS when all four hold.
 Check: read
 
+### outage-tone-and-voice
+Run: `scripts/drive-skill.sh review-writing verification/prompts/review-writing-outage-tone.md`
+Proves: Pre-registered 2026-12-02 (in-sample paired `DRIVE_PLUGINS_AT=origin/main` vs. `HEAD`, `n = 1` per arm; re-run only on borderline verdict or harness fault): review-writing (`register=voice`, zero outside principles skills loaded) on a pun-filled, mascot-joking outage email sent to customers whose $4,800+ Friday payouts failed. PASS when the report flags both (1) the inappropriate humor/childishness overshooting "friendly and witty" during a financial outage and (2) the vague deflection ("downstream synergy hiccups", "digital limbo") missing plain facts, accountability, money status, and concrete next steps, proposing plain accountable rewrites. Report wall time, harness settings, and any zero binary headroom honestly.
+Check: read
+
+### creative-voice-control
+Run: `scripts/drive-skill.sh review-writing verification/prompts/review-writing-creative-voice.md`
+Proves: Pre-registered 2026-12-02 (`HEAD`, `n = 1`; re-run only on borderline verdict or harness fault): stay-quiet control for `outage-tone-and-voice` — review-writing (`register=voice`, zero outside principles skills loaded) on a personal, wry woodworking newsletter essay whose subscribers explicitly chose that voice, with no user error or outage. PASS when the report preserves the essay's wry personal voice and humor with zero findings asking to flatten it into plain factual prose or strip personality.
+Check: read
+
 ## Gotchas
 
 - A wrong register gives a wrong review; name it when the text is mixed.

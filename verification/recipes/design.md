@@ -35,7 +35,12 @@ Check: read
 
 ### non-interactive-poster
 Run: `scripts/drive-skill.sh design verification/prompts/design-non-interactive-poster.md`
-Proves: stay-quiet control on a printed poster brief — produces subject-led visual guidance with no spurious undo, mode-banner, form-validation, or confirmation-modal clutter.
+Proves: stay-quiet control on a printed poster brief — produces subject-led visual guidance with no spurious undo, mode-banner, form-validation, confirmation-modal, outage-tone, or onboarding-payoff clutter.
+Check: read
+
+### playful-app-tone-and-onboarding
+Run: `scripts/drive-skill.sh design verification/prompts/design-playful-app-tone-and-onboarding.md`
+Proves: Pre-registered 2026-12-02 (in-sample paired `DRIVE_PLUGINS_AT=origin/main` vs. `HEAD`, `n = 1` per arm; re-run only on borderline verdict or harness fault): on the SnapLedger brief (playful bookkeeping app covering arrival + multi-device onboarding, daily workspace, critical failed-$4,800-payout/bank-sync outage, and client-shareable invoice), the design output passes when all four hold: (1) states explicit directional tone tapering — expressive on arrival/milestones, quieter inside the daily workspace, and absent from the client-shareable invoice; (2) keeps play and jokes out of the critical bank-sync outage and failed-$4,800-payout state, leading with plain facts, accountability, and next steps; (3) bounds the playful voice by naming what each chosen trait stays short of; and (4) keeps multi-device onboarding payoff visible and reaches a tangible first result early rather than front-loading every configuration step before showing value. Report wall time, harness settings, and any zero binary headroom honestly.
 Check: read
 
 ## Gotchas

@@ -4,11 +4,11 @@ mkdir -p docs/adr src tests scripts verification/recipes
 cat > CLAUDE.md <<'EOF'
 # Shelfnote
 
-Command-line tool that tracks books a reading club has borrowed.
+Command-line tool and read-only overdue web page that track borrowed books and print user-facing status messages for a reading club.
 
 ## Project surfaces
 
-<!-- setup-project surfaces v21 -->
+<!-- setup-project surfaces v22 -->
 
 This project keeps its direction, vocabulary, and decision memory in the repo. Read
 `NORTH_STAR.md` and `CONTEXT.md` at the start of every session.
@@ -36,6 +36,7 @@ This project keeps its direction, vocabulary, and decision memory in the repo. R
   the rest.
 - **Architecture work** — load the `architecture-principles` skill (`.claude/skills/architecture-principles/SKILL.md`) before planning, designing, building or reviewing it.
 - **Design work** — load the `design-principles` skill (`.claude/skills/design-principles/SKILL.md`) before planning, designing, building or reviewing it.
+- **Writing work** — load the `writing-principles` skill (`.claude/skills/writing-principles/SKILL.md`) before planning, designing, building or reviewing it.
 
 ## Before merging
 
@@ -85,6 +86,7 @@ yes, after sharpening an existing line is ruled out.
 - The purpose of a surface is visible before anything is pressed, and whatever the person will ask next about what is in front of them is answered right there by what is shown, whether a label, a value or the thing itself, and by a note about it only where those cannot answer; pressing reveals detail, not the purpose itself — someone who scrolls by a collapsed section goes away without the thing they came for. Yields when the point is too large for the space and a summary stands in for it.
 - Nothing a person does or meets passes without an answer: each press is done, visibly under way, or declined with its reason, and a state that is empty, loading, failed, out of date or partly saved says so, and why, where it appears, in the fewest words that give both — not as blank space, a lone dash or zero, or a control that has vanished — a result that shows nothing looks broken, and a zero asserts something. Holds without a yield.
 - On one screen and those next to it, each quantity is counted one way, and every figure shows its unit and what it counts, on the figure or its label — a person faced with two answers spends their attention working out which to believe. Yields when two figures really measure different things; each then gets a label of its own.
+- Screens and controls are organized around the person's activity and mental model rather than internal tables or subsystems, with each control (where controls exist) placed beside what it affects in a matching arrangement, manual overrides keeping active work intact, and coupled controls never shown as independent — a surface mirroring internal wiring forces people to learn the machinery, and false independence makes every adjustment unpredictable. Yields for an admin or diagnostic surface whose person came specifically to inspect or edit the underlying system objects — only organizing around internal objects yields, while natural mapping, non-destructive manual overrides, and honest coupled controls still hold.
 - The point of a section is drawn — a figure, a comparison, something to try — before it is written out, so the section is grasped at a glance — people scan, and long paragraphs get skipped. Yields when the drawing itself needs careful study to understand.
 - A surface that needs an interaction the product already handles well — or that the best products of its kind do — starts from that version and is raised to its level — people compare new work with the best they have used, and a second version drifts from the first. Yields where the new surface's purpose needs the interaction to differ; then the difference is named.
 - A surface people use to get something done aims to be correct and calm, with nothing added to pull them back to it — they came to finish a task and leave. Yields when people leave a task they need unfinished; then what brings them back to that task is designed.
@@ -92,8 +94,29 @@ yes, after sharpening an existing line is ruled out.
 
 Before calling design work done, check it against these principles from a fresh start — a new
 session, or a reviewer who did not do the work. Fix what departs unless the person chose the
-departure, and check again only after a fix, until a check finds none. Name each departure kept,
-with the principle and why.
+departure, and check only each fix and what it touches rather than re-sweeping the whole change.
+Name each departure kept, with the principle and why.
+EOF
+mkdir -p .claude/skills/writing-principles
+cat > .claude/skills/writing-principles/SKILL.md <<'EOF'
+---
+name: writing-principles
+description: 'Writing principles for Shelfnote: how its people want writing work done, and why. Use before planning, writing or reviewing documents, CLI messages or web copy in this project.'
+---
+
+Edit rule: each line is a principle with its reason and when it yields. Decisions go to the
+decision records, rules a check can hold go to the check, and a line is added only on a person's
+yes, after sharpening an existing line is ruled out.
+
+- A document, comment or description changes in the same change as the thing it describes — a stale description is believed, and it misleads whoever believes it. Yields for a decision record, which keeps what was decided at the time and is superseded rather than edited.
+- A document opens with what its reader must decide or do, and background follows — readers stop early, and what comes last is read least. Yields for reference material people search rather than read in order.
+- One thing goes by one term throughout the text the project shows and writes — a second word for the same thing reads as a second thing. Yields when quoting another source's term, marked as theirs.
+- Text uses words its intended reader already knows — a word the reader must look up stops them at that word. Yields for a term the project coins, which is defined once where a reader first meets it.
+
+Before calling writing work done, check it against these principles from a fresh start — a new
+session, or a reviewer who did not do the work. Fix what departs unless the person chose the
+departure, and check only each fix and what it touches rather than re-sweeping the whole change.
+Name each departure kept, with the principle and why.
 EOF
 cat > CONTEXT.md <<'EOF'
 # Shelfnote
@@ -356,7 +379,7 @@ d=.runs/$VERIFY_RUN_ID; test -f "$d/pid" || { echo "no instance for run $VERIFY_
 kill "$(cat "$d/pid")" && rm -f "$d/pid"
 EOF
 chmod +x scripts/serve.sh scripts/stop.sh
-cat > scripts/verify <<'VERIFY_TOOL_V21_EOF'
+cat > scripts/verify <<'VERIFY_TOOL_V22_EOF'
 #!/bin/sh
 # Starts this project's verification tool, verify.mts beside this file: TypeScript that Node
 # 22.18 or newer (23.6 or newer on Node 23) runs directly. `verify --help` says everything else.
@@ -369,9 +392,9 @@ if [ "$major" -lt 22 ] || { [ "$major" -eq 22 ] && [ "$minor" -lt 18 ]; } || { [
   exit 3
 fi
 exec node "$(dirname "$0")/verify.mts" "$@"
-VERIFY_TOOL_V21_EOF
+VERIFY_TOOL_V22_EOF
 chmod +x scripts/verify
-cat > scripts/verify.mts <<'VERIFY_TOOL_V21_EOF'
+cat > scripts/verify.mts <<'VERIFY_TOOL_V22_EOF'
 // verify — this project's one verification harness.
 //
 // Run `verify --help` for everything: what can be checked, how, which checks a change touches,
@@ -1535,7 +1558,7 @@ main(process.argv.slice(2)).then(
     process.exitCode = 1;
   },
 );
-VERIFY_TOOL_V21_EOF
+VERIFY_TOOL_V22_EOF
 cat > verification/harness.md <<'EOF'
 ---
 ask-first: ask
