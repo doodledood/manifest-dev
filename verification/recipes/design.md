@@ -28,6 +28,16 @@ Run: `scripts/drive-skill.sh design verification/prompts/design-split-the-bill.m
 Proves: with when and how diners split a bill left open, the session writes two or three prototype variants under `prototype/` that differ on that choice — when splitting happens, or how many steps it takes each person — each built from the product's own patterns in `pages/styles.css` (cards, the bottom bar's one primary action, steppers, the sheet), rather than asking about the choice in prose or varying only the look. A fresh grader reads the files written and the final reply against that sentence.
 Check: read
 
+### interaction-error-proofing
+Run: `scripts/drive-skill.sh design verification/prompts/design-interaction-error-proofing.md`
+Proves: on an interactive SaaS operations console brief (subscriptions, bulk invoice actions, edit vs. live broadcast states, phone-number updates, and account deletion), the design output (whether prose guidance or an accompanying interactive preview — without fabricating unperformed builds or checks) uses undo/recall rather than routine confirmation modals for reversible bulk actions, separates destructive deletion with exact-target confirmation, keeps active broadcast mode and target unmistakable beside controls, organizes around support-shift activity with honest coupled controls (such as phone/SMS/2FA), and handles forgiving input formats with persistent inline recovery and quiet routine feedback.
+Check: read
+
+### non-interactive-poster
+Run: `scripts/drive-skill.sh design verification/prompts/design-non-interactive-poster.md`
+Proves: stay-quiet control on a printed poster brief — produces subject-led visual guidance with no spurious undo, mode-banner, form-validation, or confirmation-modal clutter.
+Check: read
+
 ## Gotchas
 
 - "It didn't build the page" is intended.

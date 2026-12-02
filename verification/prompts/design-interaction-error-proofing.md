@@ -1,0 +1,1 @@
+/manifest-dev:design an operations console screen for a small SaaS support team managing active customer subscriptions, bulk invoice actions, edit vs. live customer-broadcast states, phone-number updates, and account deletion.

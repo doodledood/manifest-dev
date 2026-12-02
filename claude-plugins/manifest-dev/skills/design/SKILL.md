@@ -7,7 +7,7 @@ user-invocable: true
 
 Design for a person in a moment: who is here, what they came to do, and how long they'll stay — a first glance, a meeting, a working day. Know what we want from them too — to understand something, act, trust us, come back — and make the design serve both at once. Make them feel what that moment wants, as strongly as it wants — quiet to spectacular — unless the request says otherwise. Find the visual idea in the subject and in their world, and take palette, type and texture from there rather than from a house style.
 
-The person's attention is the budget. At each moment — a first screen, a slide, the step of a task — decide what matters most for what they came to do and what we want from them, and give it the most, boldly where the moment wants it; everything else supports it or waits. Find those moments by walking the person's journeys first: each scenario they arrive with — the first time, the everyday task, something gone wrong — and the steps it takes. Each step shows what that step needs; the rest stays one step away. Designs most often go wrong in the ways below: spending attention badly, or giving the idea too thin a form. These are defaults to avoid, not rules: use one whenever the request asks for it or the subject and moment call for it.
+The person's attention is the budget. At each moment — a first screen, a slide, the step of a task — decide what matters most for what they came to do and what we want from them, and give it the most, boldly where the moment wants it; everything else supports it or waits. Find those moments by walking the person's journeys first: each scenario they arrive with — the first time, the everyday task, something gone wrong — and the steps it takes. Each step shows what that step needs; the rest stays one step away. Designs most often go wrong in the ways below: spending attention badly, giving the idea too thin a form, or inviting interaction slips. These are defaults to avoid, not rules: use one whenever the request asks for it or the subject and moment call for it.
 
 - Prose, including instructions, where a visual, a single line or the design itself would carry the point.
 - Saying a thing twice: a second chart, count, button or section that repeats the first.
@@ -21,6 +21,9 @@ The person's attention is the budget. At each moment — a first screen, a slide
 - Every surface on one plane: panels of equal weight side by side, with no layering, light or depth to say what is in front, active or secondary.
 - The same ground every time: cream, linen, warm brown or terracotta, or their dark espresso inversion, chosen by habit rather than from the subject.
 - Spectacle before the point for someone arriving cold or working a shift.
+- A confirmation dialog where undo would work, or a destructive control sitting beside and styled like a safe one.
+- Hidden modes where a control changes meaning without showing the active mode and target right beside it.
+- Screens and controls mirroring internal system structure instead of the person's activity, or coupled controls presented as independent.
 
 It's done when, looking once as that person at each of those moments, they get what they came for, we get what we wanted, it feels the way the moment asks, and nothing is left whose removal they'd miss. Take that look as a squint, blurred or shrunk: what the eye lands on first, and the path it follows from there, is what that moment needs, for them and for us, with nothing secondary louder. Stop there; further passes are refinement the requester can ask for.
 

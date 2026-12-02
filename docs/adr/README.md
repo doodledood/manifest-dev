@@ -302,3 +302,4 @@
 | 2026-11-30 | [Staged external actions and a fail-closed operating envelope follow product judgment](20261130-staged-external-actions-and-fail-closed-operating-envelope.md) | Accepted | Ticketing |
 | 2026-12-01 | [Look-again convergence uses bounded endings, scratch protocol modeling, and repair-cascade step-backs](20261201-look-again-convergence-uses-bounded-endings-scratch-modeling-and-cascade-step-backs.md) | Accepted | define / do |
 | 2026-12-01 | [Principles checks follow bounded review endings instead of fresh-start re-check loops](20261201-principles-checks-follow-bounded-review-endings.md) | Accepted | Code review |
+| 2026-12-02 | [Interaction and error-proofing guidance widens starter principles (surfaces v22), design, review-design references, and figure-out task probes](20261202-interaction-and-error-proofing-guidance-across-starter-principles-and-skills.md) | Accepted | Project context |
