@@ -21,9 +21,11 @@ The person's attention is the budget. At each moment — a first screen, a slide
 - Every surface on one plane: panels of equal weight side by side, with no layering, light or depth to say what is in front, active or secondary.
 - The same ground every time: cream, linen, warm brown or terracotta, or their dark espresso inversion, chosen by habit rather than from the subject.
 - Spectacle before the point for someone arriving cold or working a shift.
-- A confirmation dialog where undo would work, or a destructive control sitting beside and styled like a safe one.
+- A confirmation dialog where undo would work, or a destructive control sitting beside and styled like a safe one or styled as a loud primary action on a screen where another action leads (save primary destructive prominence for the commitment step).
 - Hidden modes where a control changes meaning without showing the active mode and target right beside it.
 - Screens and controls mirroring internal system structure instead of the person's activity, or coupled controls presented as independent.
+- Borders and equal gaps doing grouping's work: boxing every card, row or section in borders instead of separating with space, surface tone or elevation, or using equal inner and outer spacing so labels and headings float ambiguously between neighbors.
+- Chrome and viewport width overriding the content: escalating a primary element instead of quieting competing chrome and secondary controls, inflating semantic headings (`h1`–`h2`) into huge titles when an app's content should lead, or stretching narrow forms and reading text across a wide screen.
 
 It's done when, looking once as that person at each of those moments, they get what they came for, we get what we wanted, it feels the way the moment asks, and nothing is left whose removal they'd miss. Take that look as a squint, blurred or shrunk: what the eye lands on first, and the path it follows from there, is what that moment needs, for them and for us, with nothing secondary louder. Stop there; further passes are refinement the requester can ask for.
 

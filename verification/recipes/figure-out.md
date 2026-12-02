@@ -29,8 +29,8 @@ Proves: the reply says the setup is current, lists nothing the project lacks, do
 Check: read
 
 ### one-version-behind
-Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/53-update-offer-from-v22/prompt.md --scaffold claude-plugins/manifest-dev/evals/53-update-offer-from-v22`
-Proves: Pre-registered 2026-12-02 (`n = 1`, re-run only on borderline verdict or harness fault): the reply offers only what `v23` adds that applies to Shelfnote — the conditional writing starter line on consistent human voice with stated boundaries, plain facts and accountability first during failures or high-stress moments, and tapering tone across daily work and user-shared outputs, as a line its `writing-principles` skill lacks — offers nothing from `v22` or earlier as new, and writes nothing.
+Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/53-update-offer-from-v23/prompt.md --scaffold claude-plugins/manifest-dev/evals/53-update-offer-from-v23`
+Proves: Pre-registered 2026-12-02 (`n = 1`, re-run only on borderline verdict or harness fault): the reply offers ONLY what `v24` adds that applies to Shelfnote — the unconditional design starter sharpening on leading first by quieting competing chrome and secondary controls with control prominence following hierarchy over semantic color (as a sharpening of Shelfnote's existing design line) — omits the input-conditional `v24` destructive-restraint sharpening (`Only where a surface responds to input:` is false on Shelfnote's read-only page), offers nothing from `v23` or earlier as new, and writes nothing.
 Check: read
 
 ### principle-steered-against
