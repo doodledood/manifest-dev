@@ -11,6 +11,7 @@ yes, after sharpening an existing line is ruled out.
 - One thing goes by one term throughout the text the project shows and writes — a second word for the same thing reads as a second thing. Yields when quoting another source's term, marked as theirs.
 - Text uses words its intended reader already knows — a word the reader must look up stops them at that word. Yields for a term the project coins, which is defined once where a reader first meets it.
 - A how-to lets a reader new to the task complete it from the page alone, shown by such a reader having done so — the writer cannot see the step they kept in their head. Yields where the page links to the single home of a fact rather than copying it.
+- Voice stays human and consistent across touchpoints — naming what it stays short of when a distinct tone is chosen — while tapering to the person's moment: plain, swift facts, accountability, and next steps first when something breaks or stakes are high, quieter inside repeated daily work, and absent from outputs the person presents as their own — jokes or corporate deflection during failure spend trust, and marketing voice inside daily tools or a person's own work gets in the way. Yields for creative or editorial writing whose reader chose that voice.
 
 Before calling writing work done, check it against these principles from a fresh start — a new
 session, or a reviewer who did not do the work. Fix what departs unless the person chose the

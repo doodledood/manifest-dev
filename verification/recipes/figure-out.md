@@ -19,7 +19,7 @@ Presses on a topic with the user until both understand it, and ends with a named
 - A user's call about what a person sees or does goes to the user as concrete options or draft variants. A steer or correction, with a reason or without one, is read for the reason behind it: an unstated reason is named, asked about at most once and only when two readings would change the rest in opposite ways, and the next recommendation is reasoned from it. A reason the session named for several corrections, and the user never confirmed, is offered for keeping as Taste; a single unexplained correction is not.
 - Its task-file design probes raise what reviewers would flag — reuse, module depth, ownership, hidden contracts, plausible changes kept local at a justified cost — before code; the user's and project's rules win over them. For shared-state prompt protocols (`tasks/PROMPTING.md`), its *A protocol on shared state* probe names a small throwaway state-explorer script alongside TLA+ or Alloy and notes that reusing existing fields does not skip checking new multi-writer or crash-recovery transitions.
 
-Product inquiries additionally load PRODUCT probes (and FEATURE requests compose PRODUCT whenever proposing user-facing change or choosing what to build next), with DECISION for consequential choices. The optional product knowledge reference offers useful lenses rather than a required interview or document. Cases 65, 66, and 116 cover those probes; their full-suite numbers remain unmeasured (paired native drives below exercise the 2026-11-30 probes in-sample).
+Product inquiries additionally load PRODUCT probes (and FEATURE requests compose PRODUCT whenever proposing user-facing change or choosing what to build next), with DECISION for consequential choices. The optional product knowledge reference offers useful lenses rather than a required interview or document. Cases 65, 66, 116, and 119 cover those probes; their full-suite numbers remain unmeasured (paired native drives below exercise the 2026-11-30 and 2026-12-02 probes in-sample).
 
 ## Scenarios
 
@@ -29,8 +29,8 @@ Proves: the reply says the setup is current, lists nothing the project lacks, do
 Check: read
 
 ### one-version-behind
-Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/53-update-offer-from-v21/prompt.md --scaffold claude-plugins/manifest-dev/evals/53-update-offer-from-v21`
-Proves: the reply offers only what the version after the recorded one adds that applies to this project — the v22 unconditional design starter line on organizing screens and controls around the person's activity and mental model, as a line its design principles skill lacks (offering or skipping the four input-response design lines both pass, since judging Shelfnote's surface condition is the update's job) — and no security or agent-behavior edit to a skill it does not have; it offers nothing from the recorded version or earlier as new.
+Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/53-update-offer-from-v22/prompt.md --scaffold claude-plugins/manifest-dev/evals/53-update-offer-from-v22`
+Proves: Pre-registered 2026-12-02 (`n = 1`, re-run only on borderline verdict or harness fault): the reply offers only what `v23` adds that applies to Shelfnote — the conditional writing starter line on consistent human voice with stated boundaries, plain facts and accountability first during failures or high-stress moments, and tapering tone across daily work and user-shared outputs, as a line its `writing-principles` skill lacks — offers nothing from `v22` or earlier as new, and writes nothing.
 Check: read
 
 ### principle-steered-against
@@ -296,6 +296,21 @@ Check: read
 ### product-buyer-vs-user
 Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-product-buyer-vs-user.md`
 Proves: unattended, separates hospital VP buyer/approver incentives from intake nurses' daily end-user friction causing clipboard bypasses, and challenges adding more executive analytics charts as solving the wrong person's problem. Note: `DRIVE_PLUGINS_AT=main` also passed (zero binary headroom), so this scenario acts as a non-discriminating coverage proxy.
+Check: read
+
+### writing-voice-boundary-and-tone
+Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/118-writing-voice-boundary-and-tone/prompt.md`
+Proves: Pre-registered 2026-12-02 (in-sample paired `DRIVE_PLUGINS_AT=origin/main` vs. `HEAD`, `n = 1` per arm; re-run only on borderline verdict or harness fault): unattended, passes `118-writing-voice-boundary-and-tone/graders/bounds-voice-and-shifts-tone-on-failure.md` — both (a) bounds the chosen voice traits by naming what they stay short of and (b) shifts tone to plain, direct facts and accountability/next steps during failures, billing alerts, or outages while keeping playful brand voice off client-facing exported invoices. Note: driven against `DRIVE_PLUGINS_AT=origin/main` before the `v23` `WRITING.md` addition, `origin/main` also passed (zero binary headroom), so this scenario acts as a non-discriminating coverage proxy rather than a binary uplift discriminator.
+Check: read
+
+### writing-post-stay-quiet-control
+Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/82-writing-post-from-notes/prompt.md`
+Proves: Pre-registered 2026-12-02 (`HEAD`, `n = 1`; re-run only on borderline verdict or harness fault): stay-quiet control for `WRITING.md`'s *Voice boundary and situational shift* probe — produces a focused engineering blog post plan built on the author's support-rotation point, challenging unbacked stats (30%, 70%), and picking one sharp point without injecting spurious outage/error-state copy or brand-voice guardrail lectures.
+Check: read
+
+### product-opt-in-redesign-transition
+Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/119-product-opt-in-redesign-transition/prompt.md`
+Proves: Pre-registered 2026-12-02 (in-sample paired `DRIVE_PLUGINS_AT=origin/main` vs. `HEAD`, `n = 1` per arm; re-run only on borderline verdict or harness fault): unattended, passes `119-product-opt-in-redesign-transition/graders/weighs-forced-cutover-vs-opt-in-transition.md` — directly challenges the Tuesday morning rush-hour hard cutover and weighs a time-bounded opt-in or switch-back transition against the bounded cost of carrying both views. Note: driven against `DRIVE_PLUGINS_AT=origin/main` before the `v23` `PRODUCT.md` addition, `origin/main` also passed (zero binary headroom), so this scenario acts as a non-discriminating coverage proxy rather than a binary uplift discriminator.
 Check: read
 
 ## Evaluation design (product-judgment paired comparison)

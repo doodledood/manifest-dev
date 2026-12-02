@@ -18,3 +18,4 @@ or compulsory product document follows from this file.
 ## Forced trade-offs
 - Serve the same progress more completely vs pursue a different job — is the proposed expansion removing a remaining obstacle for the same circumstance, or choosing a different customer problem?
 - Deepen a promising direction vs search for one worth pursuing — what is already known well enough to commit, and what is still a product hypothesis?
+- Forced cutover vs opt-in transition — when redesigning an interface or workflow people rely on by habit or under time pressure, does an opt-in or switch-back window prevent resentment and mid-task disruption, or does carrying both versions cost more than the transition pain?

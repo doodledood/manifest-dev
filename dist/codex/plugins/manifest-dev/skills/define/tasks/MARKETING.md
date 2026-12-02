@@ -45,7 +45,7 @@ Both are Judgment Gates.
 - **Claims a stranger can check** — prefer the demonstrable over the aspirational; a
   claim the reader can verify from the product converts the skeptical reader a superlative
   loses
-- **Capture durable choices as decision records** — where the project keeps them: voice rules, positioning language,
+- **Capture durable choices as decision records** — where the project keeps them: voice rules (naming what the voice stays short of and how tone shifts when something goes wrong), positioning language,
   and channel learnings this task settles will outlive it; record each as a decision under the
   project's conventions — with the area `Strategy` where other decisions derive from it — never
   into the North Star's lines, which hold what decisions are judged against, so the next
