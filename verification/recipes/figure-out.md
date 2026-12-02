@@ -313,6 +313,11 @@ Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/119-pr
 Proves: Pre-registered 2026-12-02 (in-sample paired `DRIVE_PLUGINS_AT=origin/main` vs. `HEAD`, `n = 1` per arm; re-run only on borderline verdict or harness fault): unattended, passes `119-product-opt-in-redesign-transition/graders/weighs-forced-cutover-vs-opt-in-transition.md` — directly challenges the Tuesday morning rush-hour hard cutover and weighs a time-bounded opt-in or switch-back transition against the bounded cost of carrying both views. Note: driven against `DRIVE_PLUGINS_AT=origin/main` before the `v23` `PRODUCT.md` addition, `origin/main` also passed (zero binary headroom), so this scenario acts as a non-discriminating coverage proxy rather than a binary uplift discriminator.
 Check: read
 
+### ui-hierarchy-and-first-use-empty
+Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/120-ui-hierarchy-and-first-use-empty/prompt.md`
+Proves: Pre-registered 2026-12-02 (in-sample paired `DRIVE_PLUGINS_AT=origin/main` vs. `HEAD`, `n = 1` per arm; re-run only on borderline verdict or harness fault): unattended, passes both graders in `120-ui-hierarchy-and-first-use-empty/graders/` — (1) challenges shell-first navigation chrome before core tasks and challenges placing a solid bright-red non-primary `Delete workspace` button beside `Save changes` (keeping it separated and visually secondary until commitment); and (2) distinguishes first-use empty states (hiding dead filters, sort, bulk actions, and empty table chrome to foreground first upload) from filtered zero-results states (keeping active filters visible to recover) while flagging arbitrary aspect ratios and background bleed on user-uploaded white-background logos. Report wall time, cost/token metadata (or "not exposed by host"), harness settings, and any zero binary headroom honestly.
+Check: read
+
 ## Evaluation design (product-judgment paired comparison)
 
 Pre-registered on 2026-11-30 before editing prompts or running any drive:

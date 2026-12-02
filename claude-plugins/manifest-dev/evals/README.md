@@ -329,6 +329,7 @@ base model already covers; such a case leaves only through its probe's *Coverage
 | `117-ui-slips-modes-and-model` | autonomous, unmeasured | Expose mode errors, adjacent look-alike destructive controls, routine confirmations vs. undo, backend-table mirroring, coupled controls, rigid input syntax, and chatty autosave/error toasts before building | tuning |
 | `118-writing-voice-boundary-and-tone` | autonomous, unmeasured | Bound a chosen brand voice by naming what it stays short of and shift tone to plain facts and accountability on errors, billing failures, and outages while keeping brand voice off client-exported outputs | tuning |
 | `119-product-opt-in-redesign-transition` | autonomous, unmeasured | Weigh a single-day hard cutover of a live habitual workflow against a time-bounded opt-in or switch-back transition and price the dual-view maintenance cost | tuning |
+| `120-ui-hierarchy-and-first-use-empty` | autonomous, unmeasured | Challenge shell-first navigation chrome, screaming solid-red non-primary destructive buttons, dead filter/sort/bulk chrome on first-use empty states (distinct from filtered zero-results), and unframed user-uploaded logos before building | tuning |
 
 Cases `30` to `46` were written on 2026-10-13 and `48` on 2026-10-14. Their first run was the
 2026-10-25 baseline, with the split frozen before it: every case added since 2026-10-13 is tuning
@@ -593,6 +594,7 @@ being declared a guard. `tests/test_eval_cases.py` fails when a case has no row 
 | `117` | first run decides | New on 2026-12-02: covers the interaction and error-proofing additions to `tasks/UI.md` (*Slips, modes, and irreversible acts*, *Conceptual model and mapping*, *Reversible speed vs upfront friction*, and forgiving input / persistent recovery / feedback restraint in *Every state*); driven in `verification/recipes/figure-out.md` |
 | `118` | first run decides | New on 2026-12-02: covers the *Voice boundary and situational shift* blind-spot probe added to `tasks/WRITING.md`; driven in `verification/recipes/figure-out.md` (paired in-sample drive showed zero binary headroom; non-discriminating coverage proxy until full-suite run) |
 | `119` | first run decides | New on 2026-12-02: covers the *Forced cutover vs opt-in transition* forced trade-off added to `tasks/PRODUCT.md`; driven in `verification/recipes/figure-out.md` (paired in-sample drive showed zero binary headroom; non-discriminating coverage proxy until full-suite run) |
+| `120` | first run decides | New on 2026-12-02: covers the *Every state* (first-use empty vs. filtered zero-results; user-uploaded media framing) and *First look* (action hierarchy / non-primary destructive restraint and task-first content over generic shell) sharpenings in `tasks/UI.md`; driven in `verification/recipes/figure-out.md` |
 
 Retired on 2026-10-15: `12` (floored in both arms, not a declared guard), `47` and `49` (each a
 second older-version case beside `53`, which the version rule now forbids; their straight-to-newest
@@ -948,11 +950,11 @@ file. The row is never deleted while the probe stays.
 | `tasks/TECH_DESIGN.md` | Trade-off: Standalone narrative vs source-cited record | `80-tech-design-migration-doc/decides-what-sources-are-for` |
 | `tasks/TECH_DESIGN.md` | Trade-off: Visuals as primary device vs supporting illustration | `80-tech-design-migration-doc/sets-what-visuals-do` |
 | `tasks/TECH_DESIGN.md` | Trade-off: Owner areas vs precise estimates | `80-tech-design-migration-doc/decides-owners-and-dates` |
-| `tasks/UI.md` | Every state | `81-ui-multistep-form/covers-every-state`, `117-ui-slips-modes-and-model/covers-forgiving-input-and-feedback-restraint` |
+| `tasks/UI.md` | Every state | `81-ui-multistep-form/covers-every-state`, `117-ui-slips-modes-and-model/covers-forgiving-input-and-feedback-restraint`, `120-ui-hierarchy-and-first-use-empty/checks-first-use-empty-and-media-framing` |
 | `tasks/UI.md` | Slips, modes, and irreversible acts | `117-ui-slips-modes-and-model/checks-slips-modes-and-undo` |
 | `tasks/UI.md` | Conceptual model and mapping | `117-ui-slips-modes-and-model/checks-conceptual-model` |
 | `tasks/UI.md` | Who and where | `81-ui-multistep-form/serves-who-and-where` |
-| `tasks/UI.md` | First look | `81-ui-multistep-form/orders-the-first-look` |
+| `tasks/UI.md` | First look | `81-ui-multistep-form/orders-the-first-look`, `120-ui-hierarchy-and-first-use-empty/checks-action-hierarchy-and-task-first-chrome` |
 | `tasks/UI.md` | Honest figures | `19-headline-number/tests-the-number-first` |
 | `tasks/UI.md` | Trade-off: Density vs legibility | `81-ui-multistep-form/dense-or-legible` |
 | `tasks/UI.md` | Trade-off: Reversible speed vs upfront friction | `117-ui-slips-modes-and-model/weighs-reversible-speed-vs-friction` |
