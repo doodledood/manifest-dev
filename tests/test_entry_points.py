@@ -42,6 +42,10 @@ USER_INVOCABLE = {
         "ticket-up",
     },
     "manifest-dev-tools": {
+        # Optional live-customer audit wrappers over figure-out; core never invokes them.
+        # See docs/adr/20261202-tools-wrappers-audit-live-customer-friction-and-customer-anxiety.md.
+        "audit-customer-anxiety",
+        "audit-customer-friction",
         # An optional UI/UX audit wrapper over figure-out and review-design; core never invokes it.
         # See docs/adr/20261129-a-tools-wrapper-audits-an-apps-ui-and-ux.md.
         "audit-ux",

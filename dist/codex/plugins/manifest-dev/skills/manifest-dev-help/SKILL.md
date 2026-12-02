@@ -128,6 +128,8 @@ time, install it as well. When it is not installed, these skills are not availab
 | Skill | Use it to |
 |---|---|
 | `/audit-ux` | Audit a whole app or a named part for UI and UX issues using rendered evidence. It does not change files. |
+| `/audit-customer-friction` | Audit real customers' operational friction and observability gaps from live signals and code. It does not change files during the audit pass. |
+| `/audit-customer-anxiety` | Audit why real customers hesitate, drop off, or decline to pay or return using live evidence and shipped flows. It does not change files during the audit pass. |
 | `/babysit-pr` | Move your open pull request through CI, review comments and conflicts until it can merge. It does not merge. |
 | `/review-pr` | Review a pull request and post comments under your account. |
 | `/walk-pr` | Go through a pull request or a large diff with the agent, one part at a time. |
