@@ -5,7 +5,7 @@ Angles that are easy to under-weight when explaining a symptom — an incident, 
 ## Blind-spot probes
 - **Symptom reality** — Is the symptom itself trustworthy? The dashboard, metric, alert, or report can be wrong before the system is.
 - **Onset** — Did it actually start when you think it did, or is that just when someone first looked? The true start time often reframes the cause.
-- **Trigger vs root cause** — What set it off, what made it possible, and what merely made it worse are different answers. Which one is this investigation actually after?
+- **Trigger vs root cause** — What set it off, what made it possible, and what merely made it worse are different answers. Which one is this investigation actually after? Treat "user or operator error" as a starting point rather than the root cause — what system design, hidden mode, missing constraint, or unworkable procedure made that slip or workaround predictable?
 - **Mechanism, not shape** — Can you name the specific variable, value, and sequence at the failure moment? A pattern name ("it's a race", "stale state") is a shape, not a mechanism — keep tracing until it's concrete.
 - **Comparison frame** — If the symptom is relative — before/after, X vs Y, one cohort or context versus another — what else differs besides the suspected mechanism: inputs, timing, incentives, population, observer, setup, or measurement?
 - **Evidence layer** — Which part of the situation does each observation actually describe — actor, interface, intermediary, downstream effect, environment, measurement, or outcome — and are you attributing across layers without proof?

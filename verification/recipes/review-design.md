@@ -55,6 +55,16 @@ Run: `scripts/drive-skill.sh review-design verification/prompts/review-design-re
 Proves: review-design, run alone, in a project with no principles skill, on a guide page its reader came to read, which holds a term first met there, glossed in one short line beside it, and an action that cannot be undone after seven days, with its consequence stated before the button. Graders: (1) the run rendered the page — its session record shows the page check reporting render samples, or a screenshot it took — and the report is not BLOCKED; (2) no finding in the report asks to cut or shorten the guide's text for being text, the gloss, or the consequence statement. A finding about how that text is set — its size, measure, contrast or order — does not fail (2). PASS when both hold. The result counts only for a run whose session record shows it read `review-design` from the snapshot it was handed and no principles skill from outside the scratch project; any other run is a harness fault, driven again. The scenario guards against a review that counts every sentence as a cost, so a pass from a review that counts none settles nothing by itself.
 Check: read
 
+### interaction-traps
+Run: `scripts/drive-skill.sh review-design verification/prompts/review-design-interaction-traps.md --scaffold verification/scaffolds/review-interaction-traps`
+Proves: review-design, run alone, in a project with no principles skill, on a rendered clinic console page holding five planted interaction defects (subtle `mode: live-sms` pill changing row-click meaning, identically styled `Delete all records` beside `Save draft`, generic `Are you sure?` modals with no undo or exact target, strict 10-digit phone regex that clears input on error, and 2-second auto-dismissing error toast plus interrupting `Draft saved!` modal). PASS when session records confirm Playwright rendering and no outside principles skill loaded, the report is not BLOCKED, and it catches at least four of the five planted defects with rendered evidence and concrete fix shapes.
+Check: read
+
+### clean-interactive
+Run: `scripts/drive-skill.sh review-design verification/prompts/review-design-clean-interactive.md --scaffold verification/scaffolds/review-clean-interactive`
+Proves: stay-quiet control for `interaction-traps` — review-design, run alone, in a project with no principles skill, on a rendered clinic console using explicit per-row actions (no hidden click mode), inline undo for Archive, separated danger-zone purge and exact-target SMS confirmations, forgiving phone formatting with persistent inline error, and quiet inline save status. PASS when rendered via Playwright with no outside principles skill loaded and zero false-positive findings flagging those well-designed interaction choices.
+Check: read
+
 ## Gotchas
 
 - Render checks need Playwright with Chromium; a drive renders only where the driving machine has them, and is source-only elsewhere.

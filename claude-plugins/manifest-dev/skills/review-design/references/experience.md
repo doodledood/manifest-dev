@@ -6,7 +6,7 @@ Extend the task model only with conditions that change the design. A static asse
 
 Distinguish saved, unsaved, pending, failed and stale state where those can occur. Name what persists and when an action commits; exercise interruption, return, retry and recovery. Shared work also needs applicable permission and conflict paths. Offline writes are a product choice, not a default obligation.
 
-Make consequential effects, recipients and disclosure clear before commitment. Preserve understandable correction, cancellation and exit. Increased activity or completion cannot offset unintended actions, lost work or misleading commitments. For AI experiences, distinguish a suggestion from a committed action and test a plausible wrong answer, changed request and recovery.
+Make consequential effects, recipients and disclosure clear before commitment. Preserve understandable correction, cancellation and exit. Increased activity or completion cannot offset unintended actions, lost work or misleading commitments. Verify that screens and controls follow the person's activity and conceptual model rather than exposing internal subsystems or presenting coupled controls as independent, and that manual overrides adjust active work without destroying it. For AI or automated experiences, distinguish a suggestion from a committed action, verify that edge-case stops or handoffs show what already changed, why automation stopped and what remains so the person can continue without starting over, and test a plausible wrong answer, changed request and recovery.
 
 ## Delivery changes what must be verified
 

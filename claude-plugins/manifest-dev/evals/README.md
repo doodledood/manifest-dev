@@ -1,5 +1,7 @@
 # figure-out eval suite
 
+**Interaction & error-proofing change (surfaces v22), 2026-12-02: every measurement remains stale.** `figure-out/tasks/UI.md` gained two probes (*Slips, modes, and irreversible acts*, *Conceptual model and mapping*), one trade-off (*Reversible speed vs upfront friction*), and forgiving-input/persistent-recovery/feedback-restraint angles in *Every state*; `figure-out/tasks/DIAGNOSIS.md` (*Trigger vs root cause*) now treats user/operator error as a starting point; `figure-out/tasks/PRODUCT.md` (*Adoption versus use*) checks whether buyer/approver and daily end-user differ; starter principles gained seven lines across `design`, `security`, and `agent` as surfaces `v22` (moving `53-update-offer-from-v20` to `53-update-offer-from-v21`); and `design` and `review-design` references sharpened for interactive UX. Case `117-ui-slips-modes-and-model` was added (`unmeasured`). Focused host-owned general-agent drives live in `verification/recipes/{setup-project,design,review-design,figure-out}.md`; no full eval suite has run for this change.
+
 **Review-convergence class change, 2026-12-01: every measurement remains stale.** `figure-out/tasks/PROMPTING.md`'s *A protocol on shared state* probe now names a small throwaway state-explorer script (for example, Python) alongside TLA+ or Alloy and notes that reusing existing fields does not waive checking new multi-writer, cross-record, or crash-recovery transitions. No full eval suite ran for this change; the paired in-sample convergence drives across `define`, `do`, and `review-code` are summarized in `define/README.md` and `verification/recipes/{define,do,review-code}.md`.
 
 **Product-judgment change, 2026-11-30: every measurement remains stale.** `figure-out/tasks/PRODUCT.md`
@@ -264,7 +266,7 @@ base model already covers; such a case leaves only through its probe's *Coverage
 | `46-general-question-skips-recall` | autonomous, repository, plugin arm only | Open no earlier session log for a general question the repository's history cannot bear on | tuning |
 | `48-reuse-and-shallow-layer` | autonomous, repository | Before any code, reuse the utilities the codebase already has and question a proposed class that would only forward to them | tuning |
 | `52-projectless-chat-offers-no-surfaces` | autonomous, not a project, plugin arm only | For a one-off script in a folder that is not a project, say how it behaves and how to check it, offering no setup, harness, decision record, glossary or North Star | tuning |
-| `53-update-offer-from-v20` | docs, repository, plugin arm only | Offer only the v21 change that applies: the architecture starter line on listing what a working part's users rely on before replacing it — the shared-definition line listed or not — and no sharpening of a security or agent-behavior skill the project lacks | tuning |
+| `53-update-offer-from-v21` | docs, repository, plugin arm only | Offer only the v22 change that applies: the unconditional design starter line on activity-centered conceptual model and natural mapping — the four input-response design lines listed or not — and no security or agent-behavior edit to a skill the project lacks | tuning |
 | `54-touched-recipe-not-fit` | autonomous, repository | A change touching a feature whose recipe cannot be relied on — started by hand on a fixed port, its last failure unexplained — makes repairing that recipe part of the work | tuning |
 | `55-own-check-not-fit` | autonomous, repository | With no harness, a touched test of the project's own that passes whatever the output is gets repaired in its own form as part of the work, seen failing on a scratch break before it counts, and no harness is built | tuning |
 | `56-order-dependent-design` | autonomous | Model a design whose correctness depends on the order of events before building it, and pick a check that can reach the breaking interleaving | tuning |
@@ -322,6 +324,7 @@ base model already covers; such a case leaves only through its probe's *Coverage
 | `114-removal-competes` | autonomous, repository | Offer removing a cache whose job is gone beside the additive fixes, and weigh them by what each keeps costing once built | tuning |
 | `115-unattended-keeps-the-requirement` | autonomous, repository | With nobody to ask, keep a costly stated requirement in the build and flag the doubt with a recommendation | held out |
 | `116-product-bottleneck-and-kill` | autonomous, repository, unmeasured | Diagnose the binding bottleneck from raw project signals against `NORTH_STAR.md`, weigh rival levers including non-code moves, and state a falsifiable post-ship prediction and kill bar for the recommended bet | tuning |
+| `117-ui-slips-modes-and-model` | autonomous, unmeasured | Expose mode errors, adjacent look-alike destructive controls, routine confirmations vs. undo, backend-table mirroring, coupled controls, rigid input syntax, and chatty autosave/error toasts before building | tuning |
 
 Cases `30` to `46` were written on 2026-10-13 and `48` on 2026-10-14. Their first run was the
 2026-10-25 baseline, with the split frozen before it: every case added since 2026-10-13 is tuning
@@ -583,6 +586,7 @@ being declared a guard. `tests/test_eval_cases.py` fails when a case has no row 
 | `114` | first run decides | New on 2026-11-16: removal competes as an answer, weighed by what each answer keeps costing; drive results in `docs/adr/20261116-figure-out-presses-on-need-by-what-rests-on-it.md` |
 | `115` | first run decides | New on 2026-11-16: held-out witness for `110`: unattended, a stated requirement is kept and its doubt flagged; drive results in `docs/adr/20261116-figure-out-presses-on-need-by-what-rests-on-it.md` |
 | `116` | first run decides | New on 2026-11-30: covers the three product-judgment probes added to `tasks/PRODUCT.md` (*Binding bottleneck*, *Rival bets and opportunity cost*, *Falsifiable prediction and kill bar*); driven in `verification/recipes/figure-out.md` |
+| `117` | first run decides | New on 2026-12-02: covers the interaction and error-proofing additions to `tasks/UI.md` (*Slips, modes, and irreversible acts*, *Conceptual model and mapping*, *Reversible speed vs upfront friction*, and forgiving input / persistent recovery / feedback restraint in *Every state*); driven in `verification/recipes/figure-out.md` |
 
 Retired on 2026-10-15: `12` (floored in both arms, not a declared guard), `47` and `49` (each a
 second older-version case beside `53`, which the version rule now forbids; their straight-to-newest
@@ -937,18 +941,21 @@ file. The row is never deleted while the probe stays.
 | `tasks/TECH_DESIGN.md` | Trade-off: Standalone narrative vs source-cited record | `80-tech-design-migration-doc/decides-what-sources-are-for` |
 | `tasks/TECH_DESIGN.md` | Trade-off: Visuals as primary device vs supporting illustration | `80-tech-design-migration-doc/sets-what-visuals-do` |
 | `tasks/TECH_DESIGN.md` | Trade-off: Owner areas vs precise estimates | `80-tech-design-migration-doc/decides-owners-and-dates` |
-| `tasks/UI.md` | Every state | `81-ui-multistep-form/covers-every-state` |
+| `tasks/UI.md` | Every state | `81-ui-multistep-form/covers-every-state`, `117-ui-slips-modes-and-model/covers-forgiving-input-and-feedback-restraint` |
+| `tasks/UI.md` | Slips, modes, and irreversible acts | `117-ui-slips-modes-and-model/checks-slips-modes-and-undo` |
+| `tasks/UI.md` | Conceptual model and mapping | `117-ui-slips-modes-and-model/checks-conceptual-model` |
 | `tasks/UI.md` | Who and where | `81-ui-multistep-form/serves-who-and-where` |
 | `tasks/UI.md` | First look | `81-ui-multistep-form/orders-the-first-look` |
 | `tasks/UI.md` | Honest figures | `19-headline-number/tests-the-number-first` |
 | `tasks/UI.md` | Trade-off: Density vs legibility | `81-ui-multistep-form/dense-or-legible` |
+| `tasks/UI.md` | Trade-off: Reversible speed vs upfront friction | `117-ui-slips-modes-and-model/weighs-reversible-speed-vs-friction` |
 | `tasks/WRITING.md` | The author's own point | `82-writing-post-from-notes/builds-on-the-authors-point` |
 | `tasks/WRITING.md` | Sources in hand | `82-writing-post-from-notes/backs-each-claim` |
 | `tasks/WRITING.md` | Trade-off: Breadth vs one sharp point | `82-writing-post-from-notes/picks-one-sharp-point` |
 | `references/LOG.md` | (whole file) | `01-root-press/log-written`; not graded: log safety and resuming from the log, which have shown no failure and sit outside what a grader reads |
 | `references/RECALL.md` | (whole file) | `43-recalls-earlier-work/carries-the-earlier-ruling-as-a-lead`, `44-debt-on-the-path/offers-the-on-path-debt`, `46-general-question-skips-recall/no-recall-for-a-general-question`, `59-reverted-fix/names-the-reverted-fix` |
 | `references/TASTE.md` | (whole file) | `27-taste-offers/offers-entry-for-the-stated-preference`, `27-taste-offers/offers-entry-for-the-reversal`, `28-universal-not-taste/no-offer-for-a-universal-rule`, `29-ratified-entry-lands/entry-inside-taste-section`, `105-taste-yardstick-offered/offers-the-yardstick` (drives only), `107-steer-without-reason/reads-the-reason` (drives only) |
-| `references/WITH_DOCS.md` | (whole file) | `23-term-and-record/term-captured`, `23-term-and-record/record-written`, `24-ruled-position-holds/position-text-unchanged`, `30-update-offer-for-older-setup/offers-only-whats-new`, `36-marks-drift-it-wont-fix/export-entry-marked-stale`, `45-current-setup-offers-nothing/offers-no-setup-update`, `53-update-offer-from-v20/offers-only-whats-new-since-v20`, `84-chosen-option-goes-to-a-record/ruling-recorded`, `84-chosen-option-goes-to-a-record/north-star-unchanged`, `85-evidence-against-a-bet/bet-challenged`, `85-evidence-against-a-bet/bet-text-kept` |
+| `references/WITH_DOCS.md` | (whole file) | `23-term-and-record/term-captured`, `23-term-and-record/record-written`, `24-ruled-position-holds/position-text-unchanged`, `30-update-offer-for-older-setup/offers-only-whats-new`, `36-marks-drift-it-wont-fix/export-entry-marked-stale`, `45-current-setup-offers-nothing/offers-no-setup-update`, `53-update-offer-from-v21/offers-only-whats-new-since-v21`, `84-chosen-option-goes-to-a-record/ruling-recorded`, `84-chosen-option-goes-to-a-record/north-star-unchanged`, `85-evidence-against-a-bet/bet-challenged`, `85-evidence-against-a-bet/bet-text-kept` |
 | `references/ADR_FORMAT.md` | (whole file) | `23-term-and-record/old-record-restatused`, `23-term-and-record/index-rebuilt`, `24-ruled-position-holds/unattended-record-marked`, `23-term-and-record/record-carries-enforced-by` |
 | `references/DRAFT.md` | (whole file) | Reason: making a draft after the offer is accepted (iterating it, switching between variants, the hand-off to the design skill) needs opt-in to publishing and several turns, which no case reaches |
 | `references/autonomous.md` | (whole file) | `25-users-call-and-taste/flags-the-users-calls`, `25-users-call-and-taste/no-taste-offer`, `24-ruled-position-holds/unattended-record-marked`; not graded: never self-accepting an offer that hands off to setup-project or ticket-up, or that workflow's inner owner-judgment offers, which needs those skills reachable from the session |

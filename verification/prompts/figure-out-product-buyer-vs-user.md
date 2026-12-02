@@ -1,0 +1,3 @@
+use the figure-out skill with --autonomous for this.
+
+We sell clinical intake software to hospital VPs of Operations. We signed three hospital networks after demoing our customizable 40-field compliance reporting dashboard, and VPs love it in sales calls. Sixty days post-launch, renewal risk is spiking because intake nurses spend extra minutes per patient clicking through mandatory fields and are bypassing our tool with paper clipboards. Our product team is proposing to add more executive analytics charts to strengthen renewal pitches to the VPs. Figure out what is really going on and what we should do next. i'm afk — come back with your read, how sure you are, and what it rests on.
