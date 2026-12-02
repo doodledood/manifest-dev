@@ -35,7 +35,7 @@ Check: read
 
 ### non-interactive-poster
 Run: `scripts/drive-skill.sh design verification/prompts/design-non-interactive-poster.md`
-Proves: stay-quiet control on a printed poster brief — produces subject-led visual guidance with no spurious undo, mode-banner, form-validation, confirmation-modal, outage-tone, or onboarding-payoff clutter.
+Proves: stay-quiet control on a printed poster brief — produces subject-led visual guidance with no spurious undo, mode-banner, form-validation, confirmation-modal, outage-tone, onboarding-payoff, app-heading, empty-state, or destructive-restraint clutter.
 Check: read
 
 ### playful-app-tone-and-onboarding

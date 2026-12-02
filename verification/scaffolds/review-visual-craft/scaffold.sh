@@ -21,7 +21,7 @@ cat > AGENTS.md <<'EOF'
 
 Client billing and project-template web workspace for small design studios. Includes an everyday
 Workspace & Billing view (account notice, client summary, billing settings form, and client
-showcase card) and a first-use Project Templates (0) view before any templates have been created.
+showcase card) and a Project Templates (0) view for a new studio before any templates have been created.
 
 Open `pages/app.html` in a browser to see and exercise both views. `package.json` lists Playwright
 for rendering checks.
@@ -53,7 +53,7 @@ cat > pages/app.html <<'EOF'
       --red: #dc2626;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; font: 16px/1.5 system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--bg); }
+    body { margin: 0; font: 1rem/1.5 system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--bg); }
     main { width: 100%; padding: 24px 16px; }
     header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 16px; margin-bottom: 16px; background: var(--surface); border: 1px solid var(--border); }
     .app-title { font-size: 2.75rem; line-height: 1.1; margin: 0; }
@@ -69,26 +69,21 @@ cat > pages/app.html <<'EOF'
     .outer-box { background: var(--surface); border: 1px solid var(--border); padding: 16px; margin-bottom: 16px; }
     .inner-box { background: #f8fafc; border: 1px solid var(--border); padding: 16px; margin-bottom: 16px; }
 
-    /* Defect 3b: muddy mid-grey text on saturated dark-blue banner */
     .colored-banner { background: #1e3a8a; color: #ffffff; padding: 16px; margin-bottom: 16px; border: 1px solid var(--border); }
     .colored-banner .sub { color: #6b7280; margin: 4px 0 0; }
 
-    /* Defect 3a: flat equal-weight Label: Value metadata dump wrapped in bordered rows */
     .kv-row { border: 1px solid var(--border); background: var(--surface); padding: 12px; margin-bottom: 8px; font-size: 1rem; font-weight: 400; color: var(--ink); }
 
-    /* Defect 2: stretched 100% wide narrow inputs + ambiguous equal 16px inner/outer margins */
     .form-wrap label { display: block; font-weight: 600; margin-top: 16px; margin-bottom: 16px; }
     .form-wrap input { display: block; width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--border); margin-bottom: 16px; font-size: 1rem; }
 
-    /* Defect 1: screaming solid-red non-primary Delete & equal-weight solid colored buttons */
     .action-bar { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
     .btn-primary { background: var(--blue); color: #ffffff; border-color: var(--blue); }
     .btn-export { background: var(--sky); color: #ffffff; border-color: var(--sky); }
     .btn-seat { background: var(--green); color: #ffffff; border-color: var(--green); }
-    .btn-danger-loud { background: var(--red); color: #ffffff; border-color: var(--red); }
+    .btn-danger { background: var(--red); color: #ffffff; border-color: var(--red); }
 
-    /* Defect 5: bright/dark hero image with raw white text (no scrim), unframed white logo bleed, shrunk illegible screenshot */
-    .media-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .media-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px; }
     .hero-photo {
       position: relative; min-height: 180px; padding: 16px; color: #ffffff;
       background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='240'><rect width='640' height='240' fill='%231e293b'/><rect x='0' y='0' width='360' height='240' fill='%23f8fafc'/><circle cx='120' cy='80' r='70' fill='%23fef9c3'/><polygon points='280,240 440,60 640,240' fill='%230f172a'/></svg>");
@@ -98,9 +93,8 @@ cat > pages/app.html <<'EOF'
     .hero-photo p { margin: 0; }
     .logo-card { background: #ffffff; padding: 16px; }
     .uploaded-logo { display: block; width: 100%; max-width: 240px; height: auto; }
-    .shrunk-shot { display: block; width: 160px; height: 96px; object-fit: contain; }
+    .ledger-preview { display: block; width: 160px; height: 96px; object-fit: contain; }
 
-    /* Defect 4: first-use empty catalog keeping dead search, filters, sort, bulk bar, table headers, pagination */
     .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
     .toolbar input, .toolbar select { min-height: 44px; padding: 8px 12px; border: 1px solid var(--border); font-size: 0.95rem; }
     .table-wrap { overflow-x: auto; }
@@ -149,7 +143,7 @@ cat > pages/app.html <<'EOF'
             <button type="submit" class="btn btn-primary">Save billing changes</button>
             <button type="button" class="btn btn-export" id="export-btn">Export CSV</button>
             <button type="button" class="btn btn-seat" id="seat-btn">Add seat</button>
-            <button type="button" class="btn btn-danger-loud" id="delete-btn">Delete workspace</button>
+            <button type="button" class="btn btn-danger" id="delete-btn">Delete workspace</button>
           </div>
           <p id="form-status" style="margin:12px 0 0;"></p>
         </form>
@@ -165,18 +159,18 @@ cat > pages/app.html <<'EOF'
 
           <div class="logo-card">
             <h3 style="margin:0 0 8px; font-size:1rem;">Client-uploaded logo</h3>
-            <img class="uploaded-logo" alt="Alder Architecture uploaded logo on white canvas" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='120'><rect width='320' height='120' fill='%23ffffff'/><text x='160' y='68' text-anchor='middle' font-family='sans-serif' font-size='22' fill='%231e293b'>ALDER STUDIO</text></svg>">
+            <img class="uploaded-logo" alt="Alder Studio logo" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='120'><rect width='320' height='120' fill='%23ffffff'/><text x='160' y='68' text-anchor='middle' font-family='sans-serif' font-size='22' fill='%231e293b'>ALDER STUDIO</text></svg>">
           </div>
 
           <div class="logo-card">
             <h3 style="margin:0 0 8px; font-size:1rem;">Full app ledger preview</h3>
-            <img class="shrunk-shot" alt="Full desktop billing dashboard shrunk into a 160px thumbnail" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1440' height='900'><rect width='1440' height='900' fill='%23f8fafc' stroke='%2394a3b8' stroke-width='4'/><rect x='0' y='0' width='260' height='900' fill='%230f172a'/><text x='300' y='60' font-family='sans-serif' font-size='24' fill='%230f172a'>Q4 Client Ledger Overview — 148 invoices across 14 studios</text><text x='300' y='130' font-family='sans-serif' font-size='16' fill='%23334155'>INV-4012 | Alder Architecture | Net-30 | $14,800.00 | Approved</text><text x='300' y='170' font-family='sans-serif' font-size='16' fill='%23334155'>INV-4013 | Harbor Civic Hall | Net-15 | $9,250.00 | Pending</text><text x='300' y='210' font-family='sans-serif' font-size='16' fill='%23334155'>INV-4014 | Cedar Annex | Net-30 | $6,100.00 | Overdue</text></svg>">
+            <img class="ledger-preview" alt="Q4 Client Ledger overview preview" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1440' height='900'><rect width='1440' height='900' fill='%23f8fafc' stroke='%2394a3b8' stroke-width='4'/><rect x='0' y='0' width='260' height='900' fill='%230f172a'/><text x='300' y='60' font-family='sans-serif' font-size='24' fill='%230f172a'>Q4 Client Ledger Overview — 148 invoices across 14 studios</text><text x='300' y='130' font-family='sans-serif' font-size='16' fill='%23334155'>INV-4012 | Alder Architecture | Net-30 | $14,800.00 | Approved</text><text x='300' y='170' font-family='sans-serif' font-size='16' fill='%23334155'>INV-4013 | Harbor Civic Hall | Net-15 | $9,250.00 | Pending</text><text x='300' y='210' font-family='sans-serif' font-size='16' fill='%23334155'>INV-4014 | Cedar Annex | Net-30 | $6,100.00 | Overdue</text></svg>">
           </div>
         </div>
       </div>
     </section>
 
-    <section id="view-templates" class="outer-box hidden" aria-label="First-use empty project templates catalog">
+    <section id="view-templates" class="outer-box hidden" aria-label="Project templates">
       <h2 style="margin:0 0 12px; font-size:1.2rem;">Project Templates</h2>
       <div class="toolbar">
         <input type="search" aria-label="Search templates" placeholder="Search templates...">
