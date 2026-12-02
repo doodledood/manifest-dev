@@ -117,6 +117,7 @@ def coverage_problems(skill: Path, evals: Path, readme: Path) -> list[str]:
 
 
 # Holds in part docs/adr/20261202-interaction-and-error-proofing-guidance-across-starter-principles-and-skills.md.
+# Holds in part docs/adr/20261202-situational-tone-voice-boundaries-and-opt-in-redesign-transitions.md.
 def test_every_figure_out_unit_has_a_coverage_row() -> None:
     problems = coverage_problems(FIGURE_OUT, EVALS, README)
     assert not problems, "coverage table out of step:\n" + "\n".join(problems)
