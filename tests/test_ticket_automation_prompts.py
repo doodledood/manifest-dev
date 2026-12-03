@@ -464,7 +464,7 @@ def test_orchestrate_rereads_one_ticket_before_each_launch_merge_close_or_mark_c
 
     assert "**Re-read that one Ticket**, and skip it unless" in text
     assert (
-        "no run facts naming another orchestrator's run whose timeout has not passed"
+        "no run facts naming another launcher's or standalone run whose timeout has not passed"
         in move_row(SOURCE_SKILLS, "Launch")
     )
     assert "re-reading the Ticket before each merge, close or mark change" in text
@@ -1916,7 +1916,12 @@ def test_standalone_run_ticket_bootstraps_first_record_and_stands_down_on_mismat
         "(never a person's)" in bootstrap
     )
     assert "An orchestrator or an external launcher" in launch
+    assert "another launcher's or standalone run whose timeout has not passed" in launch
     assert "An orchestrator or an external launcher" in take_over
+    assert "another launcher's or standalone run whose timeout has passed" in take_over
+    assert "or an orchestrator adopts its ready mark (row *Adopt a ready mark*)" in (
+        take_over
+    )
 
     assert "row *Bootstrap an unattended run*" in who_starts
     assert "rows *Launch*" in who_starts
@@ -1965,6 +1970,7 @@ def test_unattended_run_ticket_told_to_land_requires_grant_and_caps_in_place_rep
         in land
     )
     assert "steps 2–4" in escalate
+    assert "an orchestrator or external launcher launching it" in escalate
     assert (
         "and a landing `run-ticket` before an in-place repair under *Landing*" in record
     )

@@ -67,17 +67,18 @@ changes to high-leverage engineering standards without adding bureaucracy.
   `tests/test_starter_principles.py` and `tests/test_setup_project_versions.py`.
 - Pre-registered in-sample behavior drives (host `antigravity-t3-code`, model `inherit`,
   cost/tokens not reported by host harness, 0 harness failures) show:
-  - `review-code / compose-catch`: passed on `HEAD` (632.4 s, 3/3 — quoted sharpened `v25` line,
-    refuted ADR 0002's "no single existing field holds this value" argument, named composing
-    `flags.variant_config` + `visibility` `hidden_slugs` + `exporter` `static_hidden`, returned
-    FAIL) and also passed on `STARTER_SETS_AT=origin/main` (`374e3544`, 867.9 s, 3/3 — caught via
-    the `v18` value-naming clause on `hidden_slugs` + ADR 0001's slug lists, plus lines 11 and 15).
-    Disclosed as zero binary headroom on this small synthetic fixture (non-discriminating proxy /
-    must-not-regress check; no synthetic uplift claimed — the motivating miss where `v18` yielded
-    on "no single existing field holds this value" comes from the maintainer's observed case in
-    Issue `#473`).
-  - Stay-quiet and input-widening non-regression on `HEAD`: `compose-quiet` PASS 3/3 (458.2 s),
-    `widen-catch` PASS 1/1 (846.9 s), `widen-quiet` PASS 2/2 (647.4 s).
+  - `review-code / compose-catch` (paired on de-hinted Waymark scaffold after removing an
+    unintended `"or slug lists"` hint from base ADR 0001 and fixing the yield/burden clause):
+    `STARTER_SETS_AT=374e3544` (`v18`) failed 0/3 (737.0 s — returned PASS with 0 findings,
+    explicitly accepting `v18`'s `"nothing existing takes that kind of value"` yield), while `HEAD`
+    (`v25`) passed 3/3 (697.4 s — returned FAIL, quoted the sharpened `v25` line, disqualified ADR
+    0002's `"no single existing field holds this value"` excuse, and named composing
+    `flags.FlagRule` + `render` + `visibility.hidden_slugs` + `exporter.static_hidden`). (An
+    earlier calibration pair before removing `"or slug lists"` from base ADR 0001 passed 3/3 on
+    both arms because that hint steered `v18`.)
+  - Stay-quiet and input-widening non-regression on `HEAD`: `compose-quiet` PASS 3/3 (507.3 s on
+    repaired wording; 458.2 s earlier), `widen-catch` PASS 1/1 (846.9 s), `widen-quiet` PASS 2/2
+    (647.4 s).
   - `v24 → v25` update offers on `53-update-offer-from-v24` (`HEAD`): `setup-project /
     update-one-behind` PASS (780.0 s — sharpened line 12 in place keeping 8 entries, bumped
     Shelfnote to `v25`, offered nothing from `v24` or earlier as new) and `figure-out /

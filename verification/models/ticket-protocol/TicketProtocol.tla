@@ -160,7 +160,7 @@ Init ==
 \* The sort, category by category, in its order.
 \* Quote orchestrate/SKILL.md: "Each Ticket takes the first category below whose conditions hold, so it is in exactly one."
 \* Quote orchestrate/SKILL.md: "A run that is not yours belongs to another orchestrator until row *Take over* lets you take its Ticket; leave it alone until then"
-\* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "| **Take over** | The run facts name another orchestrator's run whose timeout has passed |"
+\* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "| **Take over** | The run facts name another launcher's or standalone run whose timeout has passed |"
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "when it is deferred, its `Revisit when` condition read as met at the source it names"
 \* Quote orchestrate/SKILL.md: "*Left alone*, each with its reason: held by a person; escalated"
 LeftAlone(o) ==

@@ -36,9 +36,11 @@ where each skill stands alone without requiring `orchestrate`.
   down.
 - Once any trusted attempt record exists, an unattended `--run` run whose run ID does not match the
   deciding record stands down without writing (row *Stand down*). Admit **An external launcher** in
-  `*Who acts*`, row *Launch*, and row *Take over* so an external launcher starting a retry,
-  takeover, or relaunch applies rows *Launch* (and *Take over* when needed) before starting
-  `--run <new-id>`.
+  `*Who acts*`, row *Launch*, row *Take over*, and row *Escalate* (launching), and broaden rows
+  *Launch* and *Take over*'s foreign-run wording to cover another launcher's or standalone run
+  (keeping ready-mark adoption on orchestrators via row *Adopt a ready mark*) so an external
+  launcher starting a retry, takeover, or relaunch applies rows *Launch*, *Take over*, and
+  *Escalate* consistently before starting `--run <new-id>`.
 - Reconcile `run-ticket/SKILL.md` → *Resolve and claim*: Auto remains unchecked to begin and
   neither Auto nor an escalation mark stops a hand run, while unattended `--run` obeys the
   escalation stop in rows *Bootstrap an unattended run* and *Stand down*.
