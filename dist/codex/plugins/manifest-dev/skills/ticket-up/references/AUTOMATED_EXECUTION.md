@@ -274,8 +274,11 @@ each consecutive repair); past three consecutive repairs it escalates instead (*
    Re-read applicable grants and retained decisions as well as the marker. A withdrawn or
    narrower instruction governs now. An accepted artifact/version must match the result being
    landed; a material change returns retained acceptance to waiting. Auto never overrides team
-   protections or a narrower instruction. Record the specific decision needed in the existing
-   escalation record when authority is missing; do not relaunch the unchanged wait.
+   protections or a narrower instruction. When an Auto grant is absent or withdrawn on an
+   unattended landing, stop without merging or escalating so the ready pull request waits for a
+   person to land; when retained acceptance is missing or a narrower instruction blocks landing,
+   record the specific decision needed in the existing escalation record and do not relaunch the
+   unchanged wait.
 3. **Checks the base.** When the base has moved since the base commit the record names, the run
    merges the base in, reads what landed, and checks any cross-cut both ways: a change that alters
    how every instance of something must look, beside one that adds an instance. It extends its work
