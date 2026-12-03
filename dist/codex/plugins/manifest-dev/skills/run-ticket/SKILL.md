@@ -85,9 +85,8 @@ Reconcile the farthest durable state first:
   nothing to redo only when the pull request's head is the head the record names, the base has
   not moved, and the recorded evidence still applies to the current criteria and actual subject,
   including relevant external state. Refresh changed or unavailable evidence before relying on
-  the ready mark. When the base has moved since the base commit it names, take landing step 3 in
-  `../ticket-up/references/AUTOMATED_EXECUTION.md` → *Landing*: merge the base in, check cross-cuts
-  both ways, refresh the Outcome evidence and re-run the gates that step names, and mark it ready again. When the head holds commits
+  the ready mark. When the base has moved since the base commit it names, follow landing step 3 in
+  `../ticket-up/references/AUTOMATED_EXECUTION.md` → *Landing* and mark it ready again. When the head holds commits
   after the head the record names, or a required check fails, they are new work: re-assess the Outcome and re-run every gate
   on them before marking it ready. Either way, the ready mark names this run. Otherwise go to
   *Finish at a ready pull request*.

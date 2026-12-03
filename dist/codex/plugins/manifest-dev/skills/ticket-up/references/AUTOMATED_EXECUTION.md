@@ -300,8 +300,9 @@ follows it only when its prompt says to land. The lander:
    (*The attempt record*, with `repairs a landing: yes`) on each repair and escalates past three
    (*Transitions*, row *Escalate*), matching row *Launch*'s bound. A
    required check failing the same way on the target base is the base's failure, not the Ticket's:
-   nothing is repaired, and the lander names that cause (*Transitions*, rows *Pause by an
-   orchestrator* and *Write a repair Ticket*) — unless making that check pass is the Ticket's own work,
+   nothing is repaired — an orchestrator names that cause (*Transitions*, rows *Pause by an
+   orchestrator* and *Write a repair Ticket*), and a landing `run-ticket` records that cause in the
+   attempt record's progress and stops without merging — unless making that check pass is the Ticket's own work,
    as it is for that repair Ticket; then the failure is repaired like any other. A
    required check still pending leaves the merge for a later turn, and one still pending a run
    timeout after the head was pushed counts as failing. When the merge waits only on a review the

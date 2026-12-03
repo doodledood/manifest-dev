@@ -1082,12 +1082,12 @@ def test_a_red_base_gets_one_repair_ticket(root: Path) -> None:
     assert "unless making that check pass is the Ticket's own work" in run_ticket
     # The effort pauses once on the cause.
     assert "one Ticket for a required check that fails the same way on the base" in (
-        move_row(SOURCE_SKILLS, "Pause by an orchestrator")
+        move_row(root, "Pause by an orchestrator")
     )
     # One repair Ticket per cause, written in either mode and deduplicated.
     assert "A code-fixable cause gets one repair Ticket instead" in orchestrate
     assert "whose pause names no open repair Ticket" in move_row(
-        SOURCE_SKILLS, "Write a repair Ticket"
+        root, "Write a repair Ticket"
     )
     assert "scoped to making that check pass on the base, in either mode" in orchestrate
     assert "`ticket-up` reuses an open Ticket that already covers it" in orchestrate
@@ -1106,7 +1106,7 @@ def test_a_red_base_gets_one_repair_ticket(root: Path) -> None:
     assert (
         "Paused only by orchestrator's pauses, each for a code-fixable cause, with no person's "
         "`Paused:` line; the Ticket is the repair Ticket a pause names"
-        in move_row(SOURCE_SKILLS, "Launch a repair Ticket")
+        in move_row(root, "Launch a repair Ticket")
     )
     assert "no landing turn — except the repair Ticket" not in orchestrate
     # Its Auto comes from the mode's grant step, never from the run that found the failure.
@@ -1115,7 +1115,7 @@ def test_a_red_base_gets_one_repair_ticket(root: Path) -> None:
     assert (
         "Paused by an orchestrator for a code-fixable cause whose pause names no open repair "
         "Ticket, while that check still fails the same way on the base"
-        in move_row(SOURCE_SKILLS, "Write a repair Ticket")
+        in move_row(root, "Write a repair Ticket")
     )
     assert (
         "it is the pause's one item on the list of what waits on the person"

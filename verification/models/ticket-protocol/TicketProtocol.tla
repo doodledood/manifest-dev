@@ -238,7 +238,7 @@ OClaim(o) ==
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "An orchestrator, re-reading the Ticket before it writes and after"
 OVerify(o) ==
   /\ opc[o] = "verify"
-  /\ IF Named(o) /\ ~closed /\ ~mark /\ claim # "person" /\ ~Held
+  /\ IF Named(o) /\ ~closed /\ ~mark /\ claim = "auto" /\ ~Held
      THEN /\ opc' = [opc EXCEPT ![o] = "launch"] /\ UNCHANGED recs
      ELSE /\ recs' = IF HasRec /\ TheRec.run = RunOf(o) THEN recs
                      ELSE SelectSeq(recs, LAMBDA x : x.run # RunOf(o))

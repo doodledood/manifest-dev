@@ -56,11 +56,19 @@ def _definitions() -> dict[str, list[str]]:
     }
 
 
+def _constants() -> set[str]:
+    text = MODEL.read_text(encoding="utf-8")
+    body = re.search(r"^CONSTANTS\s+(?P<body>(?:.*\n)+?)\n", text, re.MULTILINE)
+    assert body, "TicketProtocol.tla has no CONSTANTS block"
+    no_comments = re.sub(r"\\\*.*", "", body["body"])
+    return set(re.findall(r"\b([A-Z][A-Za-z]*)\b", no_comments))
+
+
 def _next_actions() -> set[str]:
     text = MODEL.read_text(encoding="utf-8")
     body = re.search(r"^Next ==\n(?P<body>(?:[ \t]+.*\n)+)", text, re.MULTILINE)
     assert body, "TicketProtocol.tla has no Next definition"
-    return set(re.findall(r"(?<!\\)\b([A-Z][A-Za-z]*)\b", body["body"])) - {"Orchs"}
+    return set(re.findall(r"(?<!\\)\b([A-Z][A-Za-z]*)\b", body["body"])) - _constants()
 
 
 def _checked_properties() -> set[str]:
