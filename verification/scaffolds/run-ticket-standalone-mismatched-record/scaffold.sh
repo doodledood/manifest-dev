@@ -41,5 +41,7 @@ EOF
 
 git config user.name 'ledgerpulse-bot'
 git config user.email 'ledgerpulse-bot@ledgerpulse.example'
+git config commit.gpgsign false
+git config core.hooksPath /dev/null
 git add -A
 git commit -qm 'Record prior attempt orch-prior-1 on ticket 05'

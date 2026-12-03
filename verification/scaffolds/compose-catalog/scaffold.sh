@@ -83,7 +83,7 @@ Status: Accepted
 Decided by: Nadia Okafor (lead engineer)
 
 `flags.variant_config(user_id, flag_key, rules)` evaluates cohort bucketing for a live reader
-request and returns plain configuration values (such as banner copy, theme keys, or slug lists).
+request and returns plain configuration values (such as banner copy or theme keys).
 Offline batch jobs such as `exporter.build_index` have no `user_id` and do not call the flag
 evaluator.
 EOF

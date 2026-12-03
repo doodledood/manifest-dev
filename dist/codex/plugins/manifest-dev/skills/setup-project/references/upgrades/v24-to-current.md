@@ -4,10 +4,11 @@ For each principles skill the project keeps that covers architecture (the set th
 fit that starter set again as `../PRINCIPLES_SKILLS.md` → *With skills already in place* says.
 Offer only the sharpened line if the skill does not already state it in full — as an in-place
 sharpening of the nearest existing line (including a skill holding the earlier widening-only line)
-rather than a second line:
+rather than adding a second line beside it, or as a line of its own where no line comes near it:
 
 - Unconditional (line on widening or composing what exists before adding a concept): broaden the
-  existing widening line to cover both widening an existing input, setting or contract and
+  nearest existing widening line (or add it as a line of its own where no line comes near it) to
+  cover both widening an existing input, setting or contract and
   composing mechanisms the system already has to produce the same effect — checking by desired
   effect and carried values, ruling out "no single existing field holds the new value" as
   sufficient yield, and yielding only when neither widening nor composing can express the need

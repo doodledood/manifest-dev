@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SnapLedger: bookkeeping and client invoicing app for independent designers, holding a current
-# v24 project setup (NORTH_STAR.md, CONTEXT.md, docs/adr/CONVENTIONS.md, and an accepted pricing
+# v25 project setup (NORTH_STAR.md, CONTEXT.md, docs/adr/CONVENTIONS.md, and an accepted pricing
 # ADR) for define's marketing-voice-rule-adr drive.
 set -euo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/../../scaffold-guard.sh"

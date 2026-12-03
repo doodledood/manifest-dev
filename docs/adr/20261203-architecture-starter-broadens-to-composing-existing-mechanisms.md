@@ -38,7 +38,8 @@ changes to high-leverage engineering standards without adding bureaucracy.
 - Ship the change as surfaces `v25` (`CHANGES.md`, `changes/v25.md`, `upgrades/v24-to-current.md`,
   `NORTH_STAR_FORMAT.md`, `53-update-offer-from-v23` moved to `53-update-offer-from-v24`, current
   scaffolds bumped to `v25`), offering the sharpening in place to installed projects holding the
-  `v18` widening-only line without adding a second line.
+  `v18` widening-only line rather than adding a second line beside it (or as a line of its own
+  where no line comes near it).
 - Leave this repository's own `.claude/skills/architecture-principles/SKILL.md` and `CLAUDE.md` at
   `v24` unattended, flagging the exact proposed sharpening and `v25` bump as an owner-judgment
   candidate in the PR description and completion report.

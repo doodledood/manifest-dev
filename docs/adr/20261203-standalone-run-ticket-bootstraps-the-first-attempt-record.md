@@ -30,20 +30,25 @@ where each skill stands alone without requiring `orchestrate`.
   and re-reads the Ticket after writing.
 - Post-write re-read cleanup handles both races safely: (a) if another trusted attempt record was
   created first, the run removes only its own non-first comment (leaving the automation claim
-  intact) and stands down; (b) if its own comment is first yet a post-write *Stand down* stop now
-  holds (closed, escalated, or claimed by a person), it deletes that just-created comment, drops
-  any automation claim it applied (never a person's), and stands down.
+  intact) and stands down; (b) if its own comment is first yet a post-write stop now holds
+  (closed, escalated, or not held by automation), it deletes that just-created comment, drops any
+  automation claim it applied when no other attempt record remains (never a person's), and stands
+  down.
 - Once any trusted attempt record exists, an unattended `--run` run whose run ID does not match the
-  deciding record stands down without writing (row *Stand down*). An external launcher starting a
-  retry, takeover, or relaunch must claim the Ticket and update the run facts under row *Launch*
-  (checking before and after writing) before starting `--run <new-id>`.
+  deciding record stands down without writing (row *Stand down*). Admit **An external launcher** in
+  `*Who acts*`, row *Launch*, and row *Take over* so an external launcher starting a retry,
+  takeover, or relaunch applies rows *Launch* (and *Take over* when needed) before starting
+  `--run <new-id>`.
 - Reconcile `run-ticket/SKILL.md` → *Resolve and claim*: Auto remains unchecked to begin and
-  escalation never stops a hand run, while unattended `--run` obeys the escalation stop in rows
-  *Bootstrap an unattended run* and *Stand down*.
-- Update *Who acts*, row *Land*, and *Landing* step 4: an unattended `--run --land` run may land
-  its own ready run only after positively verifying the Ticket's stored `Auto` grant (never landing
-  an ungranted Ticket), and in-place landing repairs across *Landing* steps 3 and 4 advance the
-  launch count (`repairs a landing: yes`) and escalate past three (row *Escalate*).
+  neither Auto nor an escalation mark stops a hand run, while unattended `--run` obeys the
+  escalation stop in rows *Bootstrap an unattended run* and *Stand down*.
+- Update *Who acts*, row *Land*, row *Escalate* (`steps 2–4`), *The attempt record*, and *Landing*:
+  an unattended `--run --land` run may land its own ready run only after positively verifying the
+  Ticket's stored `Auto` grant (never landing an ungranted Ticket), and before each in-place
+  landing repair in *Landing* steps 3 or 4 it sets `repairs a landing: yes` and computes the next
+  launch count per *The attempt record* (one on the first landing repair after a non-repair
+  outcome, then one more on each consecutive repair), escalating past three consecutive repairs
+  (row *Escalate*).
 
 ## Alternatives Considered
 - **Strict pre-write only (Option 2 — refuse every missing attempt record under `--run`)**: Keeps
@@ -67,9 +72,11 @@ where each skill stands alone without requiring `orchestrate`.
   `RWriteReady` for non-orchestrator runners (which have no live holder refreshing their start time).
 
 ### Evidence and its limits
-- `verification/models/ticket-protocol/` (`standalone`: 427,471 distinct states; `standalone-land`:
-  126,996 distinct states; `prefix-standalone` expected `OneAttemptRecord` violation) passes TLC
-  with zero violations on the fixed protocol and catches unverified bootstrap.
+- `verification/models/ticket-protocol/` (`standalone`: 434,434 distinct states; `standalone-land`:
+  431,226 distinct states; `prefix-standalone` expected `OneAttemptRecord` violation;
+  `prefix-standalone-cap` expected `LandingRepairsBounded` violation in 2,772 distinct states)
+  passes TLC with zero violations on the fixed protocol and catches both unverified bootstrap and
+  uncapped in-place landing repairs.
 - Pre-registered in-sample behavior drives (`verification/recipes/run-ticket.md`, host
   `antigravity-t3-code`, model `inherit`, cost/tokens not reported by host harness, 0 harness
   failures) show paired discrimination on `standalone-missing-record` (`DRIVE_PLUGINS_AT=origin/main`
@@ -98,8 +105,8 @@ Runtime venue API behavior beyond the model's bound stays judgment.
 
 ## Revisit when
 External launchers routinely need `run-ticket --run` to take over timed-out failed runs on its own
-without pre-writing launch facts, observed in repeated stand-down reports across standalone bot
-issues in `doodledood/manifest-dev` issues.
+without pre-writing launch facts, observed in repeated stand-down reports from standalone bots in
+`doodledood/manifest-dev` issues.
 
 ## Source
 - Issue: https://github.com/doodledood/manifest-dev/issues/469

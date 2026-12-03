@@ -1897,6 +1897,8 @@ def test_standalone_run_ticket_bootstraps_first_record_and_stands_down_on_mismat
     root: Path,
 ) -> None:
     bootstrap = move_row(root, "Bootstrap an unattended run")
+    launch = move_row(root, "Launch")
+    take_over = move_row(root, "Take over")
     who_starts = flat(section(automation_text(root), "Who starts a run"))
     record = flat(section(automation_text(root), "The attempt record"))
     run = flat(section(skill_text(root, "run-ticket"), "Resolve and claim"))
@@ -1905,24 +1907,31 @@ def test_standalone_run_ticket_bootstraps_first_record_and_stands_down_on_mismat
     assert "verified automation identity" in bootstrap
     assert "launch count one" in bootstrap
     assert "`repairs a landing: no`" in bootstrap
+    assert "held by automation, and its comment is first" in bootstrap
     assert "removes only its own non-first comment" in bootstrap
     assert "leaving the automation claim intact" in bootstrap
     assert "deletes that just-created comment" in bootstrap
-    assert "drops any automation claim it applied (never a person's)" in bootstrap
+    assert (
+        "drops any automation claim it applied when no other attempt record remains "
+        "(never a person's)" in bootstrap
+    )
+    assert "An orchestrator or an external launcher" in launch
+    assert "An orchestrator or an external launcher" in take_over
 
     assert "row *Bootstrap an unattended run*" in who_starts
-    assert "row *Launch*" in who_starts
+    assert "rows *Launch*" in who_starts
     assert "row *Stand down*" in who_starts
     assert "row *Bootstrap an unattended run*" in record
 
     assert "row *Bootstrap an unattended run*" in run
     assert (
-        "An unattended run whose existing trusted record names another run ID "
-        "stands down without writing (row *Stand down*)" in run
+        "On an unattended `--run` run whose existing trusted record names another run ID, "
+        "stand down without writing (row *Stand down*)" in run
     )
-    assert "write fresh launch facts under row *Launch* first" in run
+    assert "needs fresh launch facts under row *Launch*" in run
 
 
+# Holds docs/adr/20261203-standalone-run-ticket-bootstraps-the-first-attempt-record.md.
 @pytest.mark.parametrize("root", [SOURCE_SKILLS, DIST_SKILLS], ids=["source", "codex"])
 def test_unattended_run_ticket_told_to_land_requires_grant_and_caps_in_place_repairs(
     root: Path,
@@ -1935,8 +1944,11 @@ def test_unattended_run_ticket_told_to_land_requires_grant_and_caps_in_place_rep
         ]
     )
     land = move_row(root, "Land")
+    escalate = move_row(root, "Escalate")
     landing = flat(section(automation_text(root), "Landing"))
+    record = flat(section(automation_text(root), "The attempt record"))
 
+    assert "An external launcher" in who_acts
     assert "told to land, it is the lander (only on a granted Ticket, row *Land*)" in (
         who_acts
     )
@@ -1952,9 +1964,14 @@ def test_unattended_run_ticket_told_to_land_requires_grant_and_caps_in_place_rep
         "never an orchestrator on an ungranted Ticket, which only a person lands"
         in land
     )
+    assert "steps 2–4" in escalate
     assert (
-        "A landing `run-ticket` performing in-place repairs across steps 3 and 4 "
-        "advances the launch count (*The attempt record*, with `repairs a landing: yes`) "
-        "on each repair and escalates past three (*Transitions*, row *Escalate*)"
-        in landing
+        "and a landing `run-ticket` before an in-place repair under *Landing*" in record
+    )
+    assert (
+        "Before each in-place repair a landing `run-ticket` makes in steps 3 or 4, it sets "
+        "`repairs a landing: yes` and computes the next launch count per *The attempt record* "
+        "(one on the first landing repair after a non-repair outcome, then one more on each "
+        "consecutive repair); past three consecutive repairs it escalates instead "
+        "(*Transitions*, row *Escalate*)." in landing
     )

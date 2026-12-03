@@ -4,7 +4,8 @@ covers: verification/models, claude-plugins/manifest-dev/skills/ticket-up/refere
 ---
 # ticket-protocol-model
 
-A TLA+ model of the Ticket protocol — the attempt record, launches, takeovers, the landing
+A TLA+ model of the Ticket protocol — the attempt record, launches, standalone unattended `--run`
+bootstraps and landings, takeovers, the landing
 procedure, the escalation mark, a deferred Ticket's signpost, who set an Auto grant, a person's pick
 and the hand run they start under it, and an effort paused by a person or by an orchestrator for
 each cause, with the repair Ticket's exception — as `orchestrate`, `run-ticket`, `next-ticket` and
@@ -92,14 +93,15 @@ whoever holds its claim.
 Run: `verification/models/ticket-protocol/check.sh standalone && verification/models/ticket-protocol/check.sh standalone-land`
 Proves: a standalone unattended `--run` run bootstrapping on a Ticket with no trusted attempt
 record races an orchestrator and human events (pick, mark, close, claim, crash, timeout) without
-leaving two attempt records, taking a person's pick, overwriting an existing attempt record, or
-leaving a phantom record on post-write stand-down; and two standalone `--run --land` runs racing
-across grant withdrawal, forged grant, escalation, base move, push and red check merge only at the
-recorded head, land only when granted, never land while escalated, and cap in-place landing repairs
-at three.
+leaving two attempt records, taking a person's pick, launching while unclaimed, overwriting an
+existing attempt record, or leaving a phantom record or leaking/stripping claims on post-write
+stand-down; and two standalone `--run --land` runs racing across grant withdrawal, forged grant,
+escalation, two base moves, push and red check merge only at the recorded head, land only when
+granted, never land while escalated, cap in-place landing repairs at three, and escalate on a
+fourth repair trigger.
 
 ### prefix
-Run: `f=0; for c in record stall escalated deferred stranded grant dispatch pick handrun repair percause handclose checkins standalone; do verification/models/ticket-protocol/check.sh --expect-violation prefix-$c || f=1; done; exit $f`
+Run: `f=0; for c in record stall escalated deferred stranded grant dispatch pick handrun repair percause handclose checkins standalone standalone-cap; do verification/models/ticket-protocol/check.sh --expect-violation prefix-$c || f=1; done; exit $f`
 Proves: the check can fail. Each prefix configuration restores one old behavior, a rule as it stood
 before a fix, and TLC reports, with its trace: a second attempt record; a landing that stalls; a
 landing of a Ticket a person marked escalated; a claim of a Ticket whose signpost reads as unmet; a
@@ -109,8 +111,9 @@ wrote its claim as the automation identity; a hand run standing down on its star
 repair Ticket starting under a person's `Paused:` line; an effort unpaused while an outage
 persists, once it carried one pause rather than one per cause; a person's merge left unrecorded
 while they hold the claim; an orchestrator checking in without end on a pause only the person
-can clear; and a standalone unattended `--run` run leaving two attempt records once it skips its
-post-write re-read. The scenario fails when any is not
+can clear; a standalone unattended `--run` run leaving two attempt records once it skips its
+post-write re-read; and a standalone landing run exceeding three in-place landing repairs once the
+cap is removed. The scenario fails when any is not
 reported.
 
 ## Gotchas
@@ -133,8 +136,9 @@ reported.
   model's orchestrator plans for itself, so `LaunchesOnlyDispatchable` checks a grant that counts or
   an author with write access. Nor is a hand run told to land: the model's hand run stops at its
   ready mark.
-  A stall that needs more than that is not checked here, nor is the launch count's escalation after
-  three failed launches or landing repairs.
+  A stall that needs more than that is not checked here, nor is orchestrator escalation after three
+  failed launches (standalone in-place landing repair escalation past three is checked by
+  `standalone-land` with `"base2"` in `Env` and `prefix-standalone-cap`).
 - `PreFix` names the old behaviors a configuration restores; passing configurations set it to
   `{}`. A new prefix configuration restores one behavior, so another cannot hide its violation.
 - An orchestrator stops at most once, and only in `stopped` and `prefix-stranded`, where the run's
