@@ -70,21 +70,23 @@ def states(root: Path) -> str:
     return flat(text[text.index("**States.**") : text.index("| Move |")])
 
 
-# Holds the decision in docs/adr/20260812-run-ticket-owns-attempt-not-dispatch.md.
+# Holds the decision in docs/adr/20260812-run-ticket-owns-attempt-not-dispatch.md (as amended).
 def test_run_ticket_has_exact_input_and_dispatch_boundaries() -> None:
     text = skill_text(SOURCE_SKILLS, "run-ticket")
+    body = flat(text)
 
     assert "identifies exactly one Ticket" in text
     assert "Never scan the store, rank work, or invoke `next-ticket`" in text
+    assert "Do not check for the Auto grant to decide whether to begin" in body
     assert (
-        "Do not check for the Auto grant or an escalation mark to decide whether to begin"
-        in (flat(text))
+        "an unattended `--run` run obeys the escalation stop in rows "
+        "*Bootstrap an unattended run* and *Stand down*" in body
     )
     assert "Open, whatever its grant or escalation mark" in move_row(
         SOURCE_SKILLS, "Hand run"
     )
     assert "invoke `auto`" in text
-    assert "Any other claim stops the attempt" in flat(text)
+    assert "Any other claim stops the attempt" in body
 
 
 # Holds the decision in docs/adr/20261018-orchestrate-lands-and-run-ticket-stops-at-a-ready-pull-request.md.
@@ -1885,3 +1887,74 @@ def test_no_two_rows_state_one_condition(root: Path) -> None:
         if len(moves) > 1
     ]
     assert not shared, "\n".join(shared)
+
+
+# A standalone caller invoking `run-ticket <ticket> --run <id>` without `orchestrate` met no
+# attempt record on the Ticket and had no protocol rule for creating one or retrying.
+# Holds docs/adr/20261203-standalone-run-ticket-bootstraps-the-first-attempt-record.md.
+@pytest.mark.parametrize("root", [SOURCE_SKILLS, DIST_SKILLS], ids=["source", "codex"])
+def test_standalone_run_ticket_bootstraps_first_record_and_stands_down_on_mismatch(
+    root: Path,
+) -> None:
+    bootstrap = move_row(root, "Bootstrap an unattended run")
+    who_starts = flat(section(automation_text(root), "Who starts a run"))
+    record = flat(section(automation_text(root), "The attempt record"))
+    run = flat(section(skill_text(root, "run-ticket"), "Resolve and claim"))
+
+    assert "with no trusted attempt record yet" in bootstrap
+    assert "verified automation identity" in bootstrap
+    assert "launch count one" in bootstrap
+    assert "`repairs a landing: no`" in bootstrap
+    assert "removes only its own non-first comment" in bootstrap
+    assert "leaving the automation claim intact" in bootstrap
+    assert "deletes that just-created comment" in bootstrap
+    assert "drops any automation claim it applied (never a person's)" in bootstrap
+
+    assert "row *Bootstrap an unattended run*" in who_starts
+    assert "row *Launch*" in who_starts
+    assert "row *Stand down*" in who_starts
+    assert "row *Bootstrap an unattended run*" in record
+
+    assert "row *Bootstrap an unattended run*" in run
+    assert (
+        "An unattended run whose existing trusted record names another run ID "
+        "stands down without writing (row *Stand down*)" in run
+    )
+    assert "write fresh launch facts under row *Launch* first" in run
+
+
+@pytest.mark.parametrize("root", [SOURCE_SKILLS, DIST_SKILLS], ids=["source", "codex"])
+def test_unattended_run_ticket_told_to_land_requires_grant_and_caps_in_place_repairs(
+    root: Path,
+) -> None:
+    who_acts = flat(
+        transitions(root)[
+            transitions(root)
+            .index("**Who acts.**") : transitions(root)
+            .index("**States.**")
+        ]
+    )
+    land = move_row(root, "Land")
+    landing = flat(section(automation_text(root), "Landing"))
+
+    assert "told to land, it is the lander (only on a granted Ticket, row *Land*)" in (
+        who_acts
+    )
+    assert (
+        "the run whose prompt says to land (an unattended run only when granted, "
+        "or a hand run)" in land
+    )
+    assert (
+        "on an unattended landing, also granted; row *Stand down* covers the escalation mark"
+        in land
+    )
+    assert (
+        "never an orchestrator on an ungranted Ticket, which only a person lands"
+        in land
+    )
+    assert (
+        "A landing `run-ticket` performing in-place repairs across steps 3 and 4 "
+        "advances the launch count (*The attempt record*, with `repairs a landing: yes`) "
+        "on each repair and escalates past three (*Transitions*, row *Escalate*)"
+        in landing
+    )

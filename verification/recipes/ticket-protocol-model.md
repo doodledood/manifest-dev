@@ -88,8 +88,18 @@ on its starter's claim; and once the person merges a pull request marked ready, 
 picker reading the store or a run that starts on it records the landing and closes the Ticket,
 whoever holds its claim.
 
+### standalone
+Run: `verification/models/ticket-protocol/check.sh standalone && verification/models/ticket-protocol/check.sh standalone-land`
+Proves: a standalone unattended `--run` run bootstrapping on a Ticket with no trusted attempt
+record races an orchestrator and human events (pick, mark, close, claim, crash, timeout) without
+leaving two attempt records, taking a person's pick, overwriting an existing attempt record, or
+leaving a phantom record on post-write stand-down; and two standalone `--run --land` runs racing
+across grant withdrawal, forged grant, escalation, base move, push and red check merge only at the
+recorded head, land only when granted, never land while escalated, and cap in-place landing repairs
+at three.
+
 ### prefix
-Run: `f=0; for c in record stall escalated deferred stranded grant dispatch pick handrun repair percause handclose checkins; do verification/models/ticket-protocol/check.sh --expect-violation prefix-$c || f=1; done; exit $f`
+Run: `f=0; for c in record stall escalated deferred stranded grant dispatch pick handrun repair percause handclose checkins standalone; do verification/models/ticket-protocol/check.sh --expect-violation prefix-$c || f=1; done; exit $f`
 Proves: the check can fail. Each prefix configuration restores one old behavior, a rule as it stood
 before a fix, and TLC reports, with its trace: a second attempt record; a landing that stalls; a
 landing of a Ticket a person marked escalated; a claim of a Ticket whose signpost reads as unmet; a
@@ -98,8 +108,9 @@ by someone without authority; an orchestrator recovering a Ticket a person picke
 wrote its claim as the automation identity; a hand run standing down on its starter's claim; the
 repair Ticket starting under a person's `Paused:` line; an effort unpaused while an outage
 persists, once it carried one pause rather than one per cause; a person's merge left unrecorded
-while they hold the claim; and an orchestrator checking in without end on a pause only the person
-can clear. The scenario fails when any is not
+while they hold the claim; an orchestrator checking in without end on a pause only the person
+can clear; and a standalone unattended `--run` run leaving two attempt records once it skips its
+post-write re-read. The scenario fails when any is not
 reported.
 
 ## Gotchas

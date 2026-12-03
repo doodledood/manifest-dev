@@ -1,7 +1,7 @@
 # ADR: run-ticket owns an execution attempt, not dispatch
 
 ## Status
-Accepted; amended by 20261023-assignment-bounds-delegated-decisions-and-retained-acceptance: assignment scope, delegated decisions and retained acceptance
+Accepted; amended by 20261023-assignment-bounds-delegated-decisions-and-retained-acceptance: assignment scope, delegated decisions and retained acceptance; amended by 20261203-standalone-run-ticket-bootstraps-the-first-attempt-record: Auto remains unchecked to begin and hand runs ignore escalation, while unattended `--run` obeys the escalation stop in rows *Bootstrap an unattended run* and *Stand down*
 
 ## Area
 Ticketing

@@ -1,7 +1,7 @@
 # ADR: The Ticket protocol's moves have one owning table, kept single by a test
 
 ## Status
-Accepted
+Accepted; amended by 20261203-standalone-run-ticket-bootstraps-the-first-attempt-record: adds row *Bootstrap an unattended run*, extends row *Land* and *Who acts* to granted unattended `--run --land`, and extends the TLA+ model to standalone unattended runners
 
 ## Area
 Ticketing
