@@ -145,8 +145,8 @@ CATEGORIES: list[tuple[str, Callable[[State], bool], list[str]]] = [
             "Ticket reconciles (*Check in* step 4); or passed over by the type filter.",
             "A run that is not yours belongs to another orchestrator until row *Take over* lets "
             "you take its Ticket; leave it alone until then",
-            "| **Take over** | The run facts name another orchestrator's run whose timeout has "
-            "passed |",
+            "| **Take over** | The run facts name another launcher's or standalone run whose "
+            "timeout has passed |",
         ],
     ),
     ("running", running, ["*Running*: its run facts name a live run."]),

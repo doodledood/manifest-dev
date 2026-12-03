@@ -13,6 +13,14 @@ they are alive. The venue reference says how each record and check below renders
 Invoke the run-ticket skill with: "<canonical Ticket reference> --run <run ID>"
 ```
 
+Another launcher or bot may invoke `run-ticket` directly with `--run <run ID>` (and `--land` when
+it wants a granted Ticket landed). When the Ticket carries no trusted attempt record yet,
+`run-ticket` establishes that initial record itself (*Transitions*, row *Bootstrap an unattended
+run*). Once a trusted attempt record exists, an external launcher starting a retry, takeover or
+relaunch applies *Transitions*, rows *Launch* (and *Take over* when needed), before starting
+`--run <new run ID>`; without that pre-write, `run-ticket` reads another run ID in the deciding
+record and stops without writing (row *Stand down*).
+
 A person may start a run by hand, with the bare reference (*Transitions*, row *Hand run*). A
 scheduler the user already runs may start `orchestrate --autonomous`; manifest-dev ships no
 scheduler. Which Tickets unattended work may touch is decided where the run is started
@@ -69,9 +77,13 @@ acceptance* here, and `orchestrate`'s sort and check-in.
 - **A picker** — a session choosing a Ticket for a person and claiming it in their name.
 - **An orchestrator** — `orchestrate`, writing as the automation identity; at a landing turn it is
   the lander.
-- **The run** — the `run-ticket` run the run facts name. An unattended run writes as the automation
-  identity. A **hand run**, one a person starts by invoking `run-ticket` with a bare reference,
-  writes as whatever account its session writes as, which stands in for the automation identity
+- **An external launcher** — a bot or runner other than `orchestrate`, writing as the verified
+  automation identity when starting, retrying, or taking over a `--run` run.
+- **The run** — the `run-ticket` run the run facts name, or an unattended `--run` run establishing
+  its first record under row *Bootstrap an unattended run*. An unattended run writes as the
+  automation identity; told to land, it is the lander (only on a granted Ticket, row *Land*). A
+  **hand run**, one a person starts by invoking `run-ticket` with a bare reference, writes as
+  whatever account its session writes as, which stands in for the automation identity
   (*The automation identity*); told to land, it is the lander.
 - **The environment** — a session that ends, a timeout that passes, a host that cannot start a
   session.
@@ -119,16 +131,17 @@ acceptance* here, and `orchestrate`'s sort and check-in.
 | **Pick** | Ready | A person, or a picker in their name; a picker never writes the claim as the automation identity, and where its session's account is that identity it assigns the person where the venue can name them, and otherwise leaves the Ticket unclaimed | Held by that person |
 | **Release a stale claim** | A claim that looks abandoned | A person, or a session tidying the store for one; a picker only names it and leaves its release to a person | Unclaimed |
 | **Hand run** | Open, whatever its grant or escalation mark; no live run of another named, unless the person says that run is gone; unclaimed, held by automation, or held by the account the run writes as or by the person who started it | A person, by starting the run | The run claims, leaving a claim the person who started it holds in their name, writes its launch facts and is live |
-| **Launch** | Open, not escalated, no person holding the claim, every Ticket it depends on closed and any deferred condition read as met; and dispatchable, to recover, or ready to land and sent back by *Landing* steps 3 or 4. No live run, no run facts naming another orchestrator's run whose timeout has not passed, and the effort not paused unless *Launch a repair Ticket* applies | An orchestrator, re-reading the Ticket before it writes and after | Held by automation; the run facts name the new run, which is live, and carry the launch count *The attempt record* defines. A landing repair that would take the launch count past three goes to *Escalate* instead |
+| **Launch** | Open, not escalated, no person holding the claim, every Ticket it depends on closed and any deferred condition read as met; and dispatchable, to recover, or ready to land and sent back by *Landing* steps 3 or 4. No live run, no run facts naming another launcher's or standalone run still within its timeout, and the effort not paused unless *Launch a repair Ticket* applies | An orchestrator or an external launcher, re-reading the Ticket before it writes and after | Held by automation; the run facts name the new run, which is live, and carry the launch count *The attempt record* defines. A landing repair that would take the launch count past three goes to *Escalate* instead |
+| **Bootstrap an unattended run** | Open, unescalated, unclaimed or held by automation, with no trusted attempt record yet | The run started with `--run <run ID>` writing as the verified automation identity, checking the Ticket before and after creating its record | Held by automation; one trusted attempt record created naming that run ID, launch count one, `repairs a landing: no`, and start time (plus session if named), making the run live once the post-write read confirms the Ticket stays open, unescalated, held by automation, and its comment is first. If the post-write read sees an earlier trusted attempt record, the run removes only its own non-first comment (leaving the automation claim intact) and stands down; if its own comment is first yet a post-write stop now holds (closed, escalated, or not held by automation), it deletes that just-created comment, drops any automation claim it applied when no other attempt record remains (never a person's), and stands down |
 | **Fail a launch** | A live run | The environment: the host cannot start the session, or the session ends or passes its timeout before the run writes an outcome | A failed launch, so to recover. The third failed launch in a row goes to *Escalate* instead |
-| **Take over** | The run facts name another orchestrator's run whose timeout has passed | An orchestrator | The run facts name a run of its own with a fresh start time, so its timeout runs from the takeover; it then launches the Ticket to recover it or adopts its ready mark. An open Ticket with a non-live drafted answer awaiting acceptance does not wait for that timeout; leave its run facts and drafting run ID intact while holding it or completing row *Accept an answer* |
+| **Take over** | The run facts name another launcher's or standalone run whose timeout has passed | An orchestrator or an external launcher | The run facts name a run of its own with a fresh start time, so its timeout runs from the takeover; it then launches the Ticket to recover it, or (for an orchestrator) adopts the ready mark under row *Adopt a ready mark*. An open Ticket with a non-live drafted answer awaiting acceptance does not wait for that timeout; leave its run facts and drafting run ID intact while holding it or completing row *Accept an answer* |
 | **Adopt a ready mark** | Ready to land, the timeout of the run that wrote the mark passed, and no live run | An orchestrator | The run facts and the mark name a run of its own; it keeps the head and base commits the mark names, the launch count and whether the last launch repaired a landing, and starts no run. An adoption is not a launch: the launch count still reads the last launch |
 | **Hold a ready mark** | Ready to land, held by the orchestrator that launched or adopted it: at a check-in once half the timeout has passed since the start time, and at its last check-in before it stops or before it runs a batch in its own session, whenever the start time was written | That orchestrator | The start time rewritten. That timeout stands for the holder's absence, not the run's age, so no other orchestrator adopts the mark while its holder checks in |
 | **Write an outcome** | A live run | The run, re-reading the record first; row *Stand down* says when it stops instead | Ready to land, an answer drafted, escalated, or closed |
 | **Stand down** | A live run, or a landing turn, when the run ID in the record is not its own; when the Ticket is closed; when a person holds the claim other than the identity it writes as or, on a hand run, the person who started it; or, on an unattended run or landing, when the Ticket is escalated | The run, or an orchestrator at its landing turn | It stops without writing |
-| **Land** | Ready to land, the mark naming the run the run facts name, the run facts written by the automation identity and naming the lander's own run (one it launched or took over, or itself on a hand run); not reopened after its merge; on an unattended landing, also granted; row *Stand down* covers the escalation mark | An orchestrator at its landing turn, or a hand run whose prompt says to land; never an orchestrator on an ungranted Ticket, which only a person lands | Closed once the merge is observed, then the automation claim released. *Landing* is the procedure |
+| **Land** | Ready to land, the mark naming the run the run facts name, the run facts written by the automation identity and naming the lander's own run (one it launched or took over, or itself when the run is the lander); not reopened after its merge; on an unattended landing, also granted; row *Stand down* covers the escalation mark | An orchestrator at its landing turn, or the run whose prompt says to land (an unattended run only when granted, or a hand run); never an orchestrator on an ungranted Ticket, which only a person lands | Closed once the merge is observed, then the automation claim released. *Landing* is the procedure |
 | **Merge by a person** | An open pull request | A person with write access | A landing, unless the Ticket is reopened after it. On a Ticket not escalated, whichever session meets that landing first, whoever holds the claim — an orchestrator's check-in, a picker's read of the store, a session tidying it, or a hand run — records it and closes the Ticket |
-| **Escalate** | A live run meets a blocker only a person can clear; a launch goes here from *Fail a launch*; or a landing *Landing* steps 2 and 4 send to a person | The run; an orchestrator launching or landing it | Escalated: the escalation record and mark first, then the automation claim released. It stays open, and keeps Auto when granted |
+| **Escalate** | A live run meets a blocker only a person can clear; a launch goes here from *Fail a launch*; or a landing *Landing* steps 2–4 send to a person | The run; an orchestrator or external launcher launching it, or an orchestrator landing it | Escalated: the escalation record and mark first, then the automation claim released. It stays open, and keeps Auto when granted |
 | **Clear the mark** | Escalated | A person, after recording the continuation context; or an orchestrator for them (*Who acts*) | Not escalated, and any automation claim cleared too, so it can be dispatchable again |
 | **Close** | Open | The run or an orchestrator, once a landing is observed or, for a granted Question Ticket, its answer is recorded; an orchestrator, after a fresh check of the Ticket and effort pause state, to clear an unclaimed, unjudged, unescalated, automation-authored duplicate or obsolete Ticket with no attempt record or open pull request, never reopened after such a close (recording that duplicate or obsolete reason rather than a landing); a picker or a session tidying the store, once it observes a landing row *Merge by a person* made; or a person | Closed, then the automation claim released |
 | **Reopen** | Closed | A person | Open. Reopened after its merge, granted close, or accepted answer, it is new work its next launch starts |
@@ -153,7 +166,7 @@ adds a second one. It holds:
 | Part | Contents | Written by, and when |
 |---|---|---|
 | Branch | The canonical Ticket, its one stable branch, and the recovery purpose | The run, before substantial work |
-| Run facts | The run ID; the session that runs it, where the host names one; when it started; whether the launch repairs a landing; the launch count, defined below | The launcher — `orchestrate`, or `run-ticket` itself on a hand run — just before the run starts. Where the host names the session only once the run has started, the run records its own session on its first write instead |
+| Run facts | The run ID; the session that runs it, where the host names one; when it started; whether the launch repairs a landing; the launch count, defined below | The launcher — `orchestrate`, an external launcher under row *Launch*, or `run-ticket` itself on a hand run or under row *Bootstrap an unattended run* — just before the run starts, and a landing `run-ticket` before an in-place repair under *Landing*. Where the host names the session only once the run has started, the run records its own session on its first write instead |
 | | The base commit the Outcome and gates last passed against; whether it is ready to land, naming the head commit and the run ID that marked it, or the drafted answer for a Question Ticket, naming the same | The run, at each pushed checkpoint and when it finishes |
 | Assignment and authority | The assigned activity, current authority source and limits, retained decisions, and any accepted artifact/version; a wait carries its resolving condition and continuation | The run, from trusted applicable instructions at start, on steering and on resumption |
 | Progress | The step — `understand`, `define`, `build`, `verify` or `ready` — and the compact continuation state named below | The run, when its step changes and at each pushed checkpoint |
@@ -186,8 +199,9 @@ the run facts name. That binding decides sorting and landing: a relaunched
 run reads an earlier run's mark as where the work stands. The ready mark has one other writer: an orchestrator adopting it
 (*Transitions*, row *Adopt a ready mark*), so a ready pull request whose orchestrator stopped still
 lands under *Landing* and is never relaunched merely to change hands, while a holder that still
-checks in keeps it (row *Hold a ready mark*). A launcher writes under row *Launch*, and a run under
-rows *Write an outcome* and *Stand down*. A comment edit
+checks in keeps it (row *Hold a ready mark*). A launcher writes under row *Launch*, a fresh
+unattended run may create the initial record under row *Bootstrap an unattended run*, and a run
+under rows *Write an outcome* and *Stand down*. A comment edit
 replaces the whole comment, so the last writer wins: a re-read narrows a race to the one write after
 it and cannot close it. git rejects a push that does not build on the branch's head, so a stale
 run's push fails rather than discarding commits. A Manifest too long for the venue's comment limit
@@ -246,7 +260,11 @@ no-branch proposed project-doc update (`applied`, `ticketed: <Ticket ID>`, or
 ## Landing
 
 This is the one landing procedure. `orchestrate` follows it at each landing turn, and `run-ticket`
-follows it only when its prompt says to land. The lander:
+follows it only when its prompt says to land. Before each in-place repair a landing `run-ticket`
+makes in steps 3 or 4, it sets `repairs a landing: yes` and computes the next launch count per
+*The attempt record* (one on the first landing repair after a non-repair outcome, then one more on
+each consecutive repair); past three consecutive repairs it escalates instead (*Transitions*, row
+*Escalate*). The lander:
 
 1. **Re-reads the Ticket.** It stands down as *Transitions*, row *Stand down*, says, and goes on
    only from the state row *Land* starts from. A merged pull request counts as the Ticket's landing only when the Ticket was not
@@ -256,8 +274,11 @@ follows it only when its prompt says to land. The lander:
    Re-read applicable grants and retained decisions as well as the marker. A withdrawn or
    narrower instruction governs now. An accepted artifact/version must match the result being
    landed; a material change returns retained acceptance to waiting. Auto never overrides team
-   protections or a narrower instruction. Record the specific decision needed in the existing
-   escalation record when authority is missing; do not relaunch the unchanged wait.
+   protections or a narrower instruction. When an Auto grant is absent or withdrawn on an
+   unattended landing, stop without merging or escalating so the ready pull request waits for a
+   person to land; when retained acceptance is missing or a narrower instruction blocks landing,
+   record the specific decision needed in the existing escalation record and do not relaunch the
+   unchanged wait.
 3. **Checks the base.** When the base has moved since the base commit the record names, the run
    merges the base in, reads what landed, and checks any cross-cut both ways: a change that alters
    how every instance of something must look, beside one that adds an instance. It extends its work
@@ -284,8 +305,9 @@ follows it only when its prompt says to land. The lander:
    relaunches the run to repair it, and a landing `run-ticket` repairs it in place; the run treats
    commits after the head the record names as new work and re-runs the Outcome and every gate. A
    required check failing the same way on the target base is the base's failure, not the Ticket's:
-   nothing is repaired, and the lander names that cause (*Transitions*, rows *Pause by an
-   orchestrator* and *Write a repair Ticket*) — unless making that check pass is the Ticket's own work,
+   nothing is repaired — an orchestrator names that cause (*Transitions*, rows *Pause by an
+   orchestrator* and *Write a repair Ticket*), and a landing `run-ticket` records that cause in the
+   attempt record's progress and stops without merging — unless making that check pass is the Ticket's own work,
    as it is for that repair Ticket; then the failure is repaired like any other. A
    required check still pending leaves the merge for a later turn, and one still pending a run
    timeout after the head was pushed counts as failing. When the merge waits only on a review the

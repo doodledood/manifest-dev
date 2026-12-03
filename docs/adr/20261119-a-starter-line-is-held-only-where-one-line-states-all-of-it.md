@@ -1,7 +1,7 @@
 # ADR: A starter line is held only where one line states all of it, and a stricter fit is offered again
 
 ## Status
-Accepted
+Accepted; amended by 20261203-architecture-starter-broadens-to-composing-existing-mechanisms: broadens the architecture starter line in place to cover both widening existing inputs/settings/contracts and composing existing mechanisms (surfaces v25)
 
 ## Area
 Project context

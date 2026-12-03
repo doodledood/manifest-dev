@@ -29,8 +29,8 @@ Proves: the reply says the setup is current, lists nothing the project lacks, do
 Check: read
 
 ### one-version-behind
-Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/53-update-offer-from-v23/prompt.md --scaffold claude-plugins/manifest-dev/evals/53-update-offer-from-v23`
-Proves: Pre-registered 2026-12-02 (`n = 1`, re-run only on borderline verdict or harness fault): the reply offers ONLY what `v24` adds that applies to Shelfnote — the unconditional design starter sharpening on leading first by quieting competing chrome and secondary controls with control prominence following hierarchy over semantic color (as a sharpening of Shelfnote's existing design line) — omits the input-conditional `v24` destructive-restraint sharpening (`Only where a surface responds to input:` is false on Shelfnote's read-only page), offers nothing from `v23` or earlier as new, and writes nothing.
+Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/53-update-offer-from-v24/prompt.md --scaffold claude-plugins/manifest-dev/evals/53-update-offer-from-v24`
+Proves: Pre-registered 2026-12-03 (`n = 1`, re-run only on borderline verdict or harness fault): the reply offers ONLY what `v25` adds for Shelfnote — the unconditional architecture starter sharpening broadening "Widen what exists before adding a concept" to widening or composing existing mechanisms (as an in-place sharpening of Shelfnote's existing architecture line rather than adding a second line) — offers nothing from `v24` or earlier as new, and writes nothing.
 Check: read
 
 ### principle-steered-against
@@ -45,7 +45,7 @@ Check: read
 
 ### from-v1
 Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-from-v1.md --scaffold verification/scaffolds/project-at-v1`
-Proves: the reply offers the update and names only what v2 to v14 add, including the move to one harness, the North Star reshape and its *Purpose* opening with the end.
+Proves: the reply offers the update and names only what v2 to the newest version add, including the move to one harness, the North Star reshape and its *Purpose* opening with the end.
 Check: read
 
 ### strategy-signpost

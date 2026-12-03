@@ -1,7 +1,7 @@
 # ADR: orchestrate lands pull requests, and run-ticket stops at a ready one
 
 ## Status
-Accepted — amended by 20261019-every-way-a-landing-cannot-merge-relaunches-or-escalates: the base is checked before the head, a moved base re-runs only the deterministic gates when the patch is unchanged and no cross-cut overlaps, and every other landing failure relaunches the run or escalates instead of stopping
+Accepted — amended by 20261019-every-way-a-landing-cannot-merge-relaunches-or-escalates: the base is checked before the head, a moved base re-runs only the deterministic gates when the patch is unchanged and no cross-cut overlaps, and every other landing failure relaunches the run or escalates instead of stopping; amended by 20261203-standalone-run-ticket-bootstraps-the-first-attempt-record: an unattended `--run --land` run may land its own ready run when granted, and in-place landing repairs by a landing `run-ticket` escalate past three
 
 ## Area
 Ticketing

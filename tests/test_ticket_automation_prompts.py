@@ -70,21 +70,23 @@ def states(root: Path) -> str:
     return flat(text[text.index("**States.**") : text.index("| Move |")])
 
 
-# Holds the decision in docs/adr/20260812-run-ticket-owns-attempt-not-dispatch.md.
+# Holds the decision in docs/adr/20260812-run-ticket-owns-attempt-not-dispatch.md (as amended).
 def test_run_ticket_has_exact_input_and_dispatch_boundaries() -> None:
     text = skill_text(SOURCE_SKILLS, "run-ticket")
+    body = flat(text)
 
     assert "identifies exactly one Ticket" in text
     assert "Never scan the store, rank work, or invoke `next-ticket`" in text
+    assert "Do not check for the Auto grant to decide whether to begin" in body
     assert (
-        "Do not check for the Auto grant or an escalation mark to decide whether to begin"
-        in (flat(text))
+        "an unattended `--run` run obeys the escalation stop in rows "
+        "*Bootstrap an unattended run* and *Stand down*" in body
     )
     assert "Open, whatever its grant or escalation mark" in move_row(
         SOURCE_SKILLS, "Hand run"
     )
     assert "invoke `auto`" in text
-    assert "Any other claim stops the attempt" in flat(text)
+    assert "Any other claim stops the attempt" in body
 
 
 # Holds the decision in docs/adr/20261018-orchestrate-lands-and-run-ticket-stops-at-a-ready-pull-request.md.
@@ -462,7 +464,7 @@ def test_orchestrate_rereads_one_ticket_before_each_launch_merge_close_or_mark_c
 
     assert "**Re-read that one Ticket**, and skip it unless" in text
     assert (
-        "no run facts naming another orchestrator's run whose timeout has not passed"
+        "no run facts naming another launcher's or standalone run still within its timeout"
         in move_row(SOURCE_SKILLS, "Launch")
     )
     assert "re-reading the Ticket before each merge, close or mark change" in text
@@ -1080,12 +1082,12 @@ def test_a_red_base_gets_one_repair_ticket(root: Path) -> None:
     assert "unless making that check pass is the Ticket's own work" in run_ticket
     # The effort pauses once on the cause.
     assert "one Ticket for a required check that fails the same way on the base" in (
-        move_row(SOURCE_SKILLS, "Pause by an orchestrator")
+        move_row(root, "Pause by an orchestrator")
     )
     # One repair Ticket per cause, written in either mode and deduplicated.
     assert "A code-fixable cause gets one repair Ticket instead" in orchestrate
     assert "whose pause names no open repair Ticket" in move_row(
-        SOURCE_SKILLS, "Write a repair Ticket"
+        root, "Write a repair Ticket"
     )
     assert "scoped to making that check pass on the base, in either mode" in orchestrate
     assert "`ticket-up` reuses an open Ticket that already covers it" in orchestrate
@@ -1104,7 +1106,7 @@ def test_a_red_base_gets_one_repair_ticket(root: Path) -> None:
     assert (
         "Paused only by orchestrator's pauses, each for a code-fixable cause, with no person's "
         "`Paused:` line; the Ticket is the repair Ticket a pause names"
-        in move_row(SOURCE_SKILLS, "Launch a repair Ticket")
+        in move_row(root, "Launch a repair Ticket")
     )
     assert "no landing turn — except the repair Ticket" not in orchestrate
     # Its Auto comes from the mode's grant step, never from the run that found the failure.
@@ -1113,7 +1115,7 @@ def test_a_red_base_gets_one_repair_ticket(root: Path) -> None:
     assert (
         "Paused by an orchestrator for a code-fixable cause whose pause names no open repair "
         "Ticket, while that check still fails the same way on the base"
-        in move_row(SOURCE_SKILLS, "Write a repair Ticket")
+        in move_row(root, "Write a repair Ticket")
     )
     assert (
         "it is the pause's one item on the list of what waits on the person"
@@ -1885,3 +1887,98 @@ def test_no_two_rows_state_one_condition(root: Path) -> None:
         if len(moves) > 1
     ]
     assert not shared, "\n".join(shared)
+
+
+# A standalone caller invoking `run-ticket <ticket> --run <id>` without `orchestrate` met no
+# attempt record on the Ticket and had no protocol rule for creating one or retrying.
+# Holds docs/adr/20261203-standalone-run-ticket-bootstraps-the-first-attempt-record.md.
+@pytest.mark.parametrize("root", [SOURCE_SKILLS, DIST_SKILLS], ids=["source", "codex"])
+def test_standalone_run_ticket_bootstraps_first_record_and_stands_down_on_mismatch(
+    root: Path,
+) -> None:
+    bootstrap = move_row(root, "Bootstrap an unattended run")
+    launch = move_row(root, "Launch")
+    take_over = move_row(root, "Take over")
+    who_starts = flat(section(automation_text(root), "Who starts a run"))
+    record = flat(section(automation_text(root), "The attempt record"))
+    run = flat(section(skill_text(root, "run-ticket"), "Resolve and claim"))
+
+    assert "with no trusted attempt record yet" in bootstrap
+    assert "verified automation identity" in bootstrap
+    assert "launch count one" in bootstrap
+    assert "`repairs a landing: no`" in bootstrap
+    assert "held by automation, and its comment is first" in bootstrap
+    assert "removes only its own non-first comment" in bootstrap
+    assert "leaving the automation claim intact" in bootstrap
+    assert "deletes that just-created comment" in bootstrap
+    assert (
+        "drops any automation claim it applied when no other attempt record remains "
+        "(never a person's)" in bootstrap
+    )
+    assert "An orchestrator or an external launcher" in launch
+    assert "another launcher's or standalone run still within its timeout" in launch
+    assert "An orchestrator or an external launcher" in take_over
+    assert "another launcher's or standalone run whose timeout has passed" in take_over
+    assert (
+        "or (for an orchestrator) adopts the ready mark under row *Adopt a ready mark*"
+        in take_over
+    )
+
+    assert "row *Bootstrap an unattended run*" in who_starts
+    assert "rows *Launch*" in who_starts
+    assert "row *Stand down*" in who_starts
+    assert "row *Bootstrap an unattended run*" in record
+
+    assert "row *Bootstrap an unattended run*" in run
+    assert (
+        "On an unattended `--run` run whose existing trusted record names another run ID, "
+        "stand down without writing (row *Stand down*)" in run
+    )
+    assert "needs fresh launch facts under row *Launch*" in run
+
+
+# Holds docs/adr/20261203-standalone-run-ticket-bootstraps-the-first-attempt-record.md.
+@pytest.mark.parametrize("root", [SOURCE_SKILLS, DIST_SKILLS], ids=["source", "codex"])
+def test_unattended_run_ticket_told_to_land_requires_grant_and_caps_in_place_repairs(
+    root: Path,
+) -> None:
+    who_acts = flat(
+        transitions(root)[
+            transitions(root)
+            .index("**Who acts.**") : transitions(root)
+            .index("**States.**")
+        ]
+    )
+    land = move_row(root, "Land")
+    escalate = move_row(root, "Escalate")
+    landing = flat(section(automation_text(root), "Landing"))
+    record = flat(section(automation_text(root), "The attempt record"))
+
+    assert "An external launcher" in who_acts
+    assert "told to land, it is the lander (only on a granted Ticket, row *Land*)" in (
+        who_acts
+    )
+    assert (
+        "the run whose prompt says to land (an unattended run only when granted, "
+        "or a hand run)" in land
+    )
+    assert (
+        "on an unattended landing, also granted; row *Stand down* covers the escalation mark"
+        in land
+    )
+    assert (
+        "never an orchestrator on an ungranted Ticket, which only a person lands"
+        in land
+    )
+    assert "steps 2–4" in escalate
+    assert "an orchestrator or external launcher launching it" in escalate
+    assert (
+        "and a landing `run-ticket` before an in-place repair under *Landing*" in record
+    )
+    assert (
+        "Before each in-place repair a landing `run-ticket` makes in steps 3 or 4, it sets "
+        "`repairs a landing: yes` and computes the next launch count per *The attempt record* "
+        "(one on the first landing repair after a non-repair outcome, then one more on each "
+        "consecutive repair); past three consecutive repairs it escalates instead "
+        "(*Transitions*, row *Escalate*)." in landing
+    )

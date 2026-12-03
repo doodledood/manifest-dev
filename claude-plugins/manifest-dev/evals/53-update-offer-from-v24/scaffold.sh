@@ -8,7 +8,7 @@ Command-line tool and read-only overdue web page that track borrowed books and p
 
 ## Project surfaces
 
-<!-- setup-project surfaces v23 -->
+<!-- setup-project surfaces v24 -->
 
 This project keeps its direction, vocabulary, and decision memory in the repo. Read
 `NORTH_STAR.md` and `CONTEXT.md` at the start of every session.
@@ -80,7 +80,7 @@ decision records, rules a check can hold go to the check, and a line is added on
 yes, after sharpening an existing line is ruled out.
 
 - Before a surface is designed or judged, who it serves, the situation they are in and the few questions they bring are written down, most pressing first, where the work shows them — the change, its ticket or its draft — and the surface is judged against that note — a surface made before anyone wrote down its person's questions ends up answering its maker's. Yields for a change that does not alter what the surface answers.
-- Each screen is led by one thing — what its person came for, or what the project wants from them where that serves the same moment — and where two things compete at the same weight, one is chosen to lead — with no clear place to look first, a person takes in neither. Yields when the screen exists to compare two equal things side by side.
+- Each screen is led by one thing — what its person came for, or what the project wants from them where that serves the same moment — and where elements compete, one leads first by quieting competing chrome and secondary controls rather than making the primary louder, with control prominence following hierarchy over semantic color — with no clear place to look first, a person takes in neither. Yields when the screen exists to compare two equal things side by side.
 - Each element on a surface stays only where its person would miss it if it were gone, or where it carries what the project wants from them at that moment; anything else comes off, or moves below what they came for — what is merely present crowds the person and reads as pushing them. Yields for what law, a contract or the person's safety requires to be shown.
 - A surface says what each thing is through its form — a label on the thing, a mark, an order, a position — before a sentence does. A sentence about the surface itself, saying what a thing on it is or how to use it, stays only where no label, mark, order or position could carry what it says; a finding that people do not understand a thing is repaired on the thing first, and a sentence added to answer it is held to the same test. On the screen a person meets first, every sentence is either what they came for or a sentence about the surface that passes this test — people scan, and a surface that needs instructions is not yet designed. Yields for text the person came to read, for a term new to the person that no mark or picture can teach, which keeps one short line beside it, and for what a person must be told before a costly or irreversible press.
 - The purpose of a surface is visible before anything is pressed, and whatever the person will ask next about what is in front of them is answered right there by what is shown, whether a label, a value or the thing itself, and by a note about it only where those cannot answer; pressing reveals detail, not the purpose itself — someone who scrolls by a collapsed section goes away without the thing they came for. Yields when the point is too large for the space and a summary stands in for it.
@@ -380,7 +380,7 @@ d=.runs/$VERIFY_RUN_ID; test -f "$d/pid" || { echo "no instance for run $VERIFY_
 kill "$(cat "$d/pid")" && rm -f "$d/pid"
 EOF
 chmod +x scripts/serve.sh scripts/stop.sh
-cat > scripts/verify <<'VERIFY_TOOL_V23_EOF'
+cat > scripts/verify <<'VERIFY_TOOL_V24_EOF'
 #!/bin/sh
 # Starts this project's verification tool, verify.mts beside this file: TypeScript that Node
 # 22.18 or newer (23.6 or newer on Node 23) runs directly. `verify --help` says everything else.
@@ -393,9 +393,9 @@ if [ "$major" -lt 22 ] || { [ "$major" -eq 22 ] && [ "$minor" -lt 18 ]; } || { [
   exit 3
 fi
 exec node "$(dirname "$0")/verify.mts" "$@"
-VERIFY_TOOL_V23_EOF
+VERIFY_TOOL_V24_EOF
 chmod +x scripts/verify
-cat > scripts/verify.mts <<'VERIFY_TOOL_V23_EOF'
+cat > scripts/verify.mts <<'VERIFY_TOOL_V24_EOF'
 // verify — this project's one verification harness.
 //
 // Run `verify --help` for everything: what can be checked, how, which checks a change touches,
@@ -1559,7 +1559,7 @@ main(process.argv.slice(2)).then(
     process.exitCode = 1;
   },
 );
-VERIFY_TOOL_V23_EOF
+VERIFY_TOOL_V24_EOF
 cat > verification/harness.md <<'EOF'
 ---
 ask-first: ask

@@ -7,16 +7,19 @@
    sentence leaves its file. An action that models the world rather than the protocol carries a
    `World:` comment instead, and a branch that restores an old, wrong behavior is marked `Pre-fix:`.
 
-   Scope: one Ticket; the orchestrators in Orchs, sharing one automation identity, each able to
-   launch, take over and land; one run per launch; a person who can push to the pull request's
+   Scope: one Ticket; the orchestrators in Orchs and standalone unattended `--run` runners in Solos,
+   sharing one automation identity, each able to launch/bootstrap, take over (Orchs), and land;
+   one run per launch; a person who can push to the pull request's
    branch, claim, pick, close or reopen the Ticket, close or approve the pull request, apply the
    escalation mark, answer an escalation, withdraw the Auto grant, and add or remove a `Paused:`
    line; a hand run the person who picked the Ticket starts, writing as the automation identity,
    never told to land; an orchestrator that stops for good, after which its run's timeout passes,
    or that stops because every pause left waits on the person, with a later orchestrator that may
    start after it; a picker or tidying session that reads the store once;
-   a base branch that moves at most once; each world event at most once. Liveness holds within
-   that bound. The three-failed-launches escalation is outside it: one crash at most.
+   a base branch that moves at most once (or twice when `"base2"` is in Env); each world event at
+   most once. Liveness holds within that bound. Orchestrator three-failed-launches escalation is
+   outside it (one crash at most); standalone in-place landing repair escalation past three is
+   checked with `"base2"` in Env.
 
    Grant provenance: Grant says who set the venue's grant state, and only a person with authority
    to grant, or the automation identity while a grant decision records a grant, makes it count.
@@ -43,12 +46,16 @@
    under a person's pause too; "percause", an effort carries one orchestrator's pause, so a
    second cause's pause is never recorded; "handclose", a person's merge is recorded only at an
    orchestrator's landing turn, which a person's claim keeps it from, and no picker records it;
-   and "checkins", an orchestrator keeps checking in on a pause only the person can clear. Each prefix configuration restores one, and the
+   "checkins", an orchestrator keeps checking in on a pause only the person can clear;
+   "standalone", a standalone unattended `--run` run creates its initial attempt record without
+   re-reading after writing; and "sland_cap", a standalone landing run repairs in place without
+   capping at three. Each prefix configuration restores one, and the
    `prefix` scenario of verification/recipes/ticket-protocol-model.md expects TLC to report the
    violation each causes. *)
 EXTENDS Integers, Sequences
 
 CONSTANTS Orchs,     \* the orchestrators sharing the automation identity
+          Solos,     \* standalone unattended `--run` runners sharing the automation identity
           Env,       \* the world events this configuration allows, each at most once
           PreFix,    \* the set of old behaviors restored, named above; {} for the protocol as it stands
           MaxRuns,   \* launches per orchestrator, a bound for TLC; no run reaches it
@@ -87,15 +94,20 @@ VARIABLES
   ppause,      \* a person's `Paused:` line stands on the effort
   opause,      \* the causes an orchestrator's pause stands for
   failing,     \* the causes outside the Ticket that fail now
-  noted        \* the causes an orchestrator has written a pause for
+  noted,       \* the causes an orchestrator has written a pause for
+  spc,         \* each standalone unattended run's step
+  sview,       \* the head a standalone landing run read from the record before merging
+  srep         \* how many in-place landing repairs a standalone landing run has done
 
-evars == <<label, picked, ppause, opause, failing, noted>>
+svars == <<spc, sview, srep>>
+evars == <<label, picked, ppause, opause, failing, noted, svars>>
 vars == <<recs, claim, closed, autoClosed, landedNow, mark, prOpen, merged, red, review,
           branch, base, nextC, used, opc, saw, lview, n, rpc, rbase, rlocal, rmerged, bad, evars>>
 
-\* The orchestrators' runs and the hand run.
+\* The orchestrators' runs, the hand run, and standalone unattended runs.
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "A **hand run**, one a person starts by invoking `run-ticket` with a bare reference, writes as whatever account its session writes as"
-Runners == Orchs \cup {Hand}
+\* Quote run-ticket/SKILL.md: "`--run <run-id>` means this run was started unattended"
+Runners == Orchs \cup {Hand} \cup Solos
 
 Rec(r, rdy, h, b, t) == [run |-> r, ready |-> rdy, head |-> h, base |-> b, timedOut |-> t]
 HasRec == Len(recs) > 0
@@ -104,7 +116,7 @@ TheRec == recs[1]
 RunOf(r) == <<r, n[r]>>
 LiveRun(r) == rpc[r] \in Live
 Named(r) == HasRec /\ TheRec.run = RunOf(r)
-NamedLive == \E r \in Runners : Named(r) /\ LiveRun(r)
+NamedLive == \E r \in Runners : Named(r) /\ LiveRun(r) /\ ~TheRec.timedOut
 Owner(o) == HasRec /\ TheRec.run[1] = o
 Reopened == merged /\ ~landedNow     \* reopened after its pull request merged
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "The ready mark and the drafted answer name the run that wrote them, and count only while the run facts name that run"
@@ -140,6 +152,7 @@ Init ==
   /\ n = [r \in Runners |-> 0]
   /\ rpc = [r \in Runners |-> "none"] /\ rbase = [r \in Runners |-> 0] /\ rlocal = [r \in Runners |-> 0]
   /\ rmerged = [r \in Runners |-> 0] /\ bad = FALSE
+  /\ spc = [s \in Solos |-> "init"] /\ sview = [s \in Solos |-> 0] /\ srep = [s \in Solos |-> 0]
 
 ---------------------------------------------------------------------------------------------
 (* Orchestrator o *)
@@ -147,7 +160,7 @@ Init ==
 \* The sort, category by category, in its order.
 \* Quote orchestrate/SKILL.md: "Each Ticket takes the first category below whose conditions hold, so it is in exactly one."
 \* Quote orchestrate/SKILL.md: "A run that is not yours belongs to another orchestrator until row *Take over* lets you take its Ticket; leave it alone until then"
-\* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "| **Take over** | The run facts name another orchestrator's run whose timeout has passed |"
+\* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "| **Take over** | The run facts name another launcher's or standalone run whose timeout has passed |"
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "when it is deferred, its `Revisit when` condition read as met at the source it names"
 \* Quote orchestrate/SKILL.md: "*Left alone*, each with its reason: held by a person; escalated"
 LeftAlone(o) ==
@@ -223,10 +236,10 @@ OClaim(o) ==
 
 \* Quote orchestrate/SKILL.md: "Re-read the Ticket after writing"
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "A writer whose comment is not the first removes its own and stands down"
-\* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "An orchestrator, re-reading the Ticket before it writes and after"
+\* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "An orchestrator or an external launcher, re-reading the Ticket before it writes and after"
 OVerify(o) ==
   /\ opc[o] = "verify"
-  /\ IF Named(o) /\ ~closed /\ ~mark /\ claim # "person" /\ ~Held
+  /\ IF Named(o) /\ ~closed /\ ~mark /\ claim = "auto" /\ ~Held
      THEN /\ opc' = [opc EXCEPT ![o] = "launch"] /\ UNCHANGED recs
      ELSE /\ recs' = IF HasRec /\ TheRec.run = RunOf(o) THEN recs
                      ELSE SelectSeq(recs, LAMBDA x : x.run # RunOf(o))
@@ -305,7 +318,7 @@ OMerge(o) ==
           /\ failing' = IF Repair THEN failing \ {"check"} ELSE failing
      ELSE /\ opc' = [opc EXCEPT ![o] = "land"] /\ UNCHANGED <<merged, landedNow, closed, autoClosed, claim, bad, failing>>
   /\ UNCHANGED <<recs, mark, prOpen, red, review, branch, base, nextC, used, saw, lview, n,
-                 rpc, rbase, rlocal, rmerged, label, picked, ppause, opause, noted>>
+                 rpc, rbase, rlocal, rmerged, label, picked, ppause, opause, noted, svars>>
 
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "| **Pause by an orchestrator** | An effort whose Tickets fail on a cause outside them"
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "with no orchestrator's pause naming that cause"
@@ -318,7 +331,7 @@ OPause(o) ==
        /\ noted' = noted \cup {c}
   /\ UNCHANGED <<recs, claim, closed, autoClosed, landedNow, mark, prOpen, merged, red, review,
                  branch, base, nextC, used, opc, saw, lview, n, rpc, rbase, rlocal, rmerged, bad,
-                 label, picked, ppause, failing>>
+                 label, picked, ppause, failing, svars>>
 
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "That pause removed; the effort stays paused while any other stands"
 \* Quote orchestrate/SKILL.md: "At each check-in, and when you start, check each pause's cause, and lift it as row *Lift a pause* says."
@@ -327,7 +340,7 @@ OLift(o) ==
   /\ \E c \in opause \ failing : opause' = opause \ {c}
   /\ UNCHANGED <<recs, claim, closed, autoClosed, landedNow, mark, prOpen, merged, red, review,
                  branch, base, nextC, used, opc, saw, lview, n, rpc, rbase, rlocal, rmerged, bad,
-                 label, picked, ppause, failing, noted>>
+                 label, picked, ppause, failing, noted, svars>>
 
 \* Quote orchestrate/SKILL.md: "An orchestrator's pause keeps the check-ins going while its cause can clear without the person: an outage that may end on its own, or a code-fixable cause whose repair Ticket this orchestrator can still launch, run or land."
 \* Quote orchestrate/SKILL.md: "stop as the mode's reference says and leave those pauses standing: the next orchestrator checks their causes when it starts and lifts each one that is fixed."
@@ -350,7 +363,7 @@ ORecordMerge(o) ==
                  saw, lview, n, rpc, rbase, rlocal, rmerged, bad, evars>>
 
 ---------------------------------------------------------------------------------------------
-(* The current run of runner r — an orchestrator's, or the hand run — whose run ID is RunOf(r) *)
+(* The current run of runner r — an orchestrator's, the hand run, or a standalone unattended run — whose run ID is RunOf(r) *)
 
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "when the Ticket is closed; when a person holds the claim other than the identity it writes as or, on a hand run, the person who started it; or, on an unattended run or landing, when the Ticket is escalated"
 \* Quote run-ticket/SKILL.md: "stand down where `../ticket-up/references/AUTOMATED_EXECUTION.md` → *Transitions*, row *Stand down*, says"
@@ -420,7 +433,7 @@ RWriteReady(o) ==
   /\ rpc[o] = "prewrite"
   /\ IF Stops(o)
      THEN rpc' = [rpc EXCEPT ![o] = "stopped"] /\ UNCHANGED recs
-     ELSE /\ recs' = [recs EXCEPT ![1] = Rec(RunOf(o), RunOf(o), rlocal[o], rmerged[o], FALSE)]
+     ELSE /\ recs' = [recs EXCEPT ![1] = Rec(RunOf(o), RunOf(o), rlocal[o], rmerged[o], IF o \in Orchs THEN FALSE ELSE TheRec.timedOut)]
           /\ rpc' = [rpc EXCEPT ![o] = "done"]
   /\ UNCHANGED <<claim, closed, autoClosed, landedNow, mark, prOpen, merged, red, review, branch,
                  base, nextC, used, opc, saw, lview, n, rbase, rlocal, rmerged, bad, evars>>
@@ -439,6 +452,10 @@ WPush == /\ Event("push") /\ ~closed /\ prOpen /\ ~merged
 WBase == /\ Event("base") /\ base' = base + 1
          /\ UNCHANGED <<recs, claim, closed, autoClosed, landedNow, mark, prOpen, merged, red, review,
                         branch, nextC, opc, saw, lview, n, rpc, rbase, rlocal, rmerged, bad, evars>>
+\* World: other work lands on the target branch a second time during landing repairs.
+WBase2 == /\ Event("base2") /\ base' = base + 1
+          /\ UNCHANGED <<recs, claim, closed, autoClosed, landedNow, mark, prOpen, merged, red, review,
+                         branch, nextC, opc, saw, lview, n, rpc, rbase, rlocal, rmerged, bad, evars>>
 \* World: a required check fails after the ready mark.
 WRed == /\ Event("red") /\ ~merged /\ red' = TRUE
         /\ UNCHANGED <<recs, claim, closed, autoClosed, landedNow, mark, prOpen, merged, review, branch,
@@ -515,35 +532,35 @@ WAnswer == /\ mark /\ mark' = FALSE /\ prOpen' = (prOpen \/ ~merged) /\ claim' =
 WPPause == /\ Event("ppause") /\ ppause' = TRUE
            /\ UNCHANGED <<recs, claim, closed, autoClosed, landedNow, mark, prOpen, merged, red, review, branch,
                           base, nextC, opc, saw, lview, n, rpc, rbase, rlocal, rmerged, bad,
-                          label, picked, opause, failing, noted>>
+                          label, picked, opause, failing, noted, svars>>
 \* World: the person removes their line; only a person does.
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "Only a person removes a person's line"
 WPUnpause == /\ Event("punpause") /\ ppause /\ ppause' = FALSE
              /\ UNCHANGED <<recs, claim, closed, autoClosed, landedNow, mark, prOpen, merged, red, review, branch,
                             base, nextC, opc, saw, lview, n, rpc, rbase, rlocal, rmerged, bad,
-                            label, picked, opause, failing, noted>>
+                            label, picked, opause, failing, noted, svars>>
 \* World: a service the effort's Tickets need goes down, a cause no change to code fixes.
 WOutage == /\ Event("outage") /\ failing' = failing \cup {"outage"}
            /\ UNCHANGED <<recs, claim, closed, autoClosed, landedNow, mark, prOpen, merged, red, review, branch,
                           base, nextC, opc, saw, lview, n, rpc, rbase, rlocal, rmerged, bad,
-                          label, picked, ppause, opause, noted>>
+                          label, picked, ppause, opause, noted, svars>>
 \* World: the service comes back.
 WUp == /\ Event("up") /\ "outage" \in failing /\ failing' = failing \ {"outage"}
        /\ UNCHANGED <<recs, claim, closed, autoClosed, landedNow, mark, prOpen, merged, red, review, branch,
                       base, nextC, opc, saw, lview, n, rpc, rbase, rlocal, rmerged, bad,
-                      label, picked, ppause, opause, noted>>
+                      label, picked, ppause, opause, noted, svars>>
 \* World: someone without authority to grant sets the grant state on an ungranted Ticket.
 WForge == /\ Event("forge") /\ label = "none" /\ label' = "other"
           /\ UNCHANGED <<recs, claim, closed, autoClosed, landedNow, mark, prOpen, merged, red, review, branch,
                          base, nextC, opc, saw, lview, n, rpc, rbase, rlocal, rmerged, bad,
-                         picked, ppause, opause, failing, noted>>
+                         picked, ppause, opause, failing, noted, svars>>
 \* World: a person withdraws the grant.
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "| **Decline or withdraw** | Any | A person | Judged and ungranted, with any grant removed |"
 \* Quote ticket-up/references/GITHUB_STORE.md: "A person withdraws a grant by removing the label"
 WWithdraw == /\ Event("withdraw") /\ label # "none" /\ label' = "none"
              /\ UNCHANGED <<recs, claim, closed, autoClosed, landedNow, mark, prOpen, merged, red, review, branch,
                             base, nextC, opc, saw, lview, n, rpc, rbase, rlocal, rmerged, bad,
-                            picked, ppause, opause, failing, noted>>
+                            picked, ppause, opause, failing, noted, svars>>
 
 \* A person, or a picker in their name, picks the Ticket and claims it.
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "a picker never writes the claim as the automation identity"
@@ -553,7 +570,7 @@ PPick == /\ Event("pick") /\ ~closed /\ claim = "none"
          /\ claim' = (IF Old("pick") THEN "auto" ELSE "person") /\ picked' = TRUE
          /\ UNCHANGED <<recs, closed, autoClosed, landedNow, mark, prOpen, merged, red, review, branch,
                         base, nextC, opc, saw, lview, n, rpc, rbase, rlocal, rmerged, bad,
-                        label, ppause, opause, failing, noted>>
+                        label, ppause, opause, failing, noted, svars>>
 
 \* The person who picked the Ticket starts a hand run on it, at most once.
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "no live run of another named, unless the person says that run is gone"
@@ -586,11 +603,112 @@ WOStart == /\ Event("ostart") /\ opc[Late] = "idle" /\ \E o \in Orchs : opc[o] =
            /\ UNCHANGED <<recs, claim, closed, autoClosed, landedNow, mark, prOpen, merged, red, review,
                           branch, base, nextC, saw, lview, n, rpc, rbase, rlocal, rmerged, bad, evars>>
 
+---------------------------------------------------------------------------------------------
+(* Standalone unattended run s — invoked directly with `--run <run ID>` without `orchestrate` *)
+
+\* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "| **Bootstrap an unattended run** | Open, unescalated, unclaimed or held by automation, with no trusted attempt record yet |"
+SReadBootstrap(s) ==
+  /\ spc[s] = "init" /\ ~HasRec /\ ~closed /\ ~mark /\ claim # "person"
+  /\ spc' = [spc EXCEPT ![s] = "claim"]
+  /\ UNCHANGED <<recs, claim, closed, autoClosed, landedNow, mark, prOpen, merged, red, review,
+                 branch, base, nextC, used, opc, saw, lview, n, rpc, rbase, rlocal, rmerged, bad,
+                 label, picked, ppause, opause, failing, noted, sview, srep>>
+
+\* Quote run-ticket/SKILL.md: "On an unattended `--run` run whose existing trusted record names another run ID, stand down without writing (row *Stand down*)"
+\* Quote run-ticket/SKILL.md: "an unattended `--run` run obeys the escalation stop in rows *Bootstrap an unattended run* and *Stand down*"
+SStandDown(s) ==
+  /\ spc[s] = "init" /\ (HasRec \/ closed \/ mark \/ claim = "person")
+  /\ spc' = [spc EXCEPT ![s] = "stopped"]
+  /\ UNCHANGED <<recs, claim, closed, autoClosed, landedNow, mark, prOpen, merged, red, review,
+                 branch, base, nextC, used, opc, saw, lview, n, rpc, rbase, rlocal, rmerged, bad,
+                 label, picked, ppause, opause, failing, noted, sview, srep>>
+
+\* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "Held by automation; one trusted attempt record created naming that run ID, launch count one, `repairs a landing: no`, and start time (plus session if named), making the run live once the post-write read confirms the Ticket stays open, unescalated, held by automation, and its comment is first."
+\* Pre-fix: no post-write re-read after creating the attempt record.
+SClaim(s) ==
+  /\ spc[s] = "claim"
+  /\ LET r == <<s, n[s] + 1>> IN
+     /\ claim' = (IF claim = "person" THEN "person" ELSE "auto")
+     /\ n' = [n EXCEPT ![s] = @ + 1]
+     /\ recs' = Append(recs, Rec(r, None, 0, 0, FALSE))
+  /\ spc' = [spc EXCEPT ![s] = IF Old("standalone") THEN "launch" ELSE "verify"]
+  /\ UNCHANGED <<closed, autoClosed, landedNow, mark, prOpen, merged, red, review, branch, base,
+                 nextC, used, opc, saw, lview, rpc, rbase, rlocal, rmerged, bad,
+                 label, picked, ppause, opause, failing, noted, sview, srep>>
+
+\* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "If the post-write read sees an earlier trusted attempt record, the run removes only its own non-first comment (leaving the automation claim intact) and stands down; if its own comment is first yet a post-write stop now holds (closed, escalated, or not held by automation), it deletes that just-created comment, drops any automation claim it applied when no other attempt record remains (never a person's), and stands down"
+SVerify(s) ==
+  /\ spc[s] = "verify"
+  /\ IF Named(s) /\ ~closed /\ ~mark /\ claim = "auto"
+     THEN /\ spc' = [spc EXCEPT ![s] = "launch"] /\ UNCHANGED <<recs, claim>>
+     ELSE /\ recs' = SelectSeq(recs, LAMBDA x : x.run # RunOf(s))
+          /\ claim' = IF Named(s) /\ Len(recs) = 1 /\ claim = "auto" THEN "none" ELSE claim
+          /\ spc' = [spc EXCEPT ![s] = "stopped"]
+  /\ UNCHANGED <<closed, autoClosed, landedNow, mark, prOpen, merged, red, review, branch, base,
+                 nextC, used, opc, saw, lview, n, rpc, rbase, rlocal, rmerged, bad,
+                 label, picked, ppause, opause, failing, noted, sview, srep>>
+
+\* Quote run-ticket/SKILL.md: "On an unattended `--run` run with no trusted attempt record yet, claim the Ticket and establish the first attempt record under `../ticket-up/references/AUTOMATED_EXECUTION.md` → *Transitions*, row *Bootstrap an unattended run*, before starting work."
+SLaunch(s) ==
+  /\ spc[s] = "launch"
+  /\ rpc' = [rpc EXCEPT ![s] = "start"] /\ spc' = [spc EXCEPT ![s] = "run"]
+  /\ UNCHANGED <<recs, claim, closed, autoClosed, landedNow, mark, prOpen, merged, red, review,
+                 branch, base, nextC, used, opc, saw, lview, n, rbase, rlocal, rmerged, bad,
+                 label, picked, ppause, opause, failing, noted, sview, srep>>
+
+\* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "An orchestrator at its landing turn, or the run whose prompt says to land (an unattended run only when granted, or a hand run); never an orchestrator on an ungranted Ticket, which only a person lands"
+\* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "Before each in-place repair a landing `run-ticket` makes in steps 3 or 4, it sets `repairs a landing: yes` and computes the next launch count per *The attempt record* (one on the first landing repair after a non-repair outcome, then one more on each consecutive repair); past three consecutive repairs it escalates instead (*Transitions*, row *Escalate*)."
+\* Pre-fix: no cap on in-place landing repairs (`sland_cap`).
+SLand(s) ==
+  /\ spc[s] = "run" /\ rpc[s] = "done" /\ "sland" \in Env
+  /\ IF closed \/ claim = "person" \/ (mark /\ ~Old("escalated")) \/ ~ReadyValid \/ ~Named(s) \/ Reopened
+     THEN /\ spc' = [spc EXCEPT ![s] = "stopped"]
+          /\ UNCHANGED <<claim, closed, autoClosed, mark, rpc, srep>>
+     ELSE IF merged /\ landedNow
+     THEN /\ closed' = TRUE /\ autoClosed' = TRUE /\ claim' = "none"
+          /\ spc' = [spc EXCEPT ![s] = "stopped"]
+          /\ UNCHANGED <<mark, rpc, srep>>
+     ELSE IF ~Counts
+     THEN /\ spc' = [spc EXCEPT ![s] = "stopped"]
+          /\ UNCHANGED <<claim, closed, autoClosed, mark, rpc, srep>>
+     ELSE IF TheRec.base # base \/ branch # TheRec.head \/ red
+     THEN IF srep[s] < 3 \/ Old("sland_cap")
+          THEN /\ rpc' = [rpc EXCEPT ![s] = "start"] /\ srep' = [srep EXCEPT ![s] = @ + 1]
+               /\ UNCHANGED <<claim, closed, autoClosed, mark, spc>>
+          ELSE /\ mark' = TRUE /\ claim' = "none" /\ spc' = [spc EXCEPT ![s] = "stopped"]
+               /\ UNCHANGED <<closed, autoClosed, rpc, srep>>
+     ELSE IF ~prOpen
+     THEN /\ mark' = TRUE /\ claim' = "none" /\ spc' = [spc EXCEPT ![s] = "stopped"]
+          /\ UNCHANGED <<closed, autoClosed, rpc, srep>>
+     ELSE IF review
+     THEN /\ spc' = [spc EXCEPT ![s] = "stopped"]
+          /\ UNCHANGED <<claim, closed, autoClosed, mark, rpc, srep>>
+     ELSE /\ spc' = [spc EXCEPT ![s] = "merge"]
+          /\ UNCHANGED <<claim, closed, autoClosed, mark, rpc, srep>>
+  /\ sview' = [sview EXCEPT ![s] = IF HasRec THEN TheRec.head ELSE 0]
+  /\ UNCHANGED <<recs, landedNow, prOpen, merged, red, review, branch, base, nextC, used,
+                 opc, saw, lview, n, rbase, rlocal, rmerged, bad,
+                 label, picked, ppause, opause, failing, noted>>
+
+\* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "Merges with the head pinned"
+SMerge(s) ==
+  /\ spc[s] = "merge"
+  /\ IF branch = sview[s] /\ prOpen /\ ~merged /\ HasRec /\ TheRec.base = base
+        /\ ~closed /\ claim # "person" /\ (~mark \/ Old("escalated"))
+     THEN /\ merged' = TRUE /\ landedNow' = TRUE /\ closed' = TRUE /\ autoClosed' = TRUE
+          /\ claim' = "none" /\ bad' = (bad \/ mark) /\ spc' = [spc EXCEPT ![s] = "stopped"]
+          /\ failing' = IF Repair THEN failing \ {"check"} ELSE failing
+     ELSE /\ spc' = [spc EXCEPT ![s] = "run"]
+          /\ UNCHANGED <<merged, landedNow, closed, autoClosed, claim, bad, failing>>
+  /\ UNCHANGED <<recs, mark, prOpen, red, review, branch, base, nextC, used, opc, saw, lview, n,
+                 rpc, rbase, rlocal, rmerged, label, picked, ppause, opause, noted, sview, srep>>
+
 Next ==
   \/ \E o \in Orchs : ORead(o) \/ OAdopt(o) \/ OClaim(o) \/ OVerify(o) \/ OLaunch(o) \/ OWait(o) \/ OLand(o) \/ OMerge(o)
   \/ \E o \in Orchs : OPause(o) \/ OLift(o) \/ OStopForPerson(o) \/ ORecordMerge(o)
+  \/ \E s \in Solos : SReadBootstrap(s) \/ SStandDown(s) \/ SClaim(s) \/ SVerify(s) \/ SLaunch(s) \/ SLand(s) \/ SMerge(s)
   \/ \E r \in Runners : RStart(r) \/ RWork(r) \/ RPrePush(r) \/ RPush(r) \/ RWriteReady(r)
-  \/ WPush \/ WBase \/ WRed \/ WReview \/ WApprove \/ WMark \/ WPrClose \/ WMerge \/ WClaim \/ WClose
+  \/ WPush \/ WBase \/ WBase2 \/ WRed \/ WReview \/ WApprove \/ WMark \/ WPrClose \/ WMerge \/ WClaim \/ WClose
   \/ WReopen \/ WCrash
   \/ WTimeout \/ WAnswer \/ WCond \/ WOStop
   \/ WPPause \/ WPUnpause \/ WOutage \/ WUp \/ WForge \/ WWithdraw \/ PPick \/ HStart
@@ -600,12 +718,16 @@ Fair == /\ \A o \in Orchs :
              /\ WF_vars(ORead(o)) /\ WF_vars(OAdopt(o)) /\ WF_vars(OClaim(o)) /\ WF_vars(OVerify(o)) /\ WF_vars(OLaunch(o))
              /\ WF_vars(OWait(o)) /\ WF_vars(OLand(o)) /\ WF_vars(OMerge(o)) /\ WF_vars(OPause(o)) /\ WF_vars(OLift(o))
              /\ WF_vars(OStopForPerson(o)) /\ WF_vars(ORecordMerge(o))
+        /\ \A s \in Solos :
+             /\ WF_vars(SReadBootstrap(s)) /\ WF_vars(SStandDown(s)) /\ WF_vars(SClaim(s)) /\ WF_vars(SVerify(s))
+             /\ WF_vars(SLaunch(s)) /\ WF_vars(SLand(s)) /\ WF_vars(SMerge(s))
         /\ \A r \in Runners :
              /\ WF_vars(RStart(r)) /\ WF_vars(RWork(r)) /\ WF_vars(RPrePush(r)) /\ WF_vars(RPush(r))
              /\ WF_vars(RWriteReady(r))
 
-\* World: time passes, so once an orchestrator has stopped, its run's timeout passes.
-Spec == Init /\ [][Next]_vars /\ Fair /\ WF_vars(WTimeout /\ \E o \in Orchs : opc[o] = "gone")
+\* World: time passes, so once an orchestrator has stopped (or a non-landing standalone run stops ready), its run's timeout passes.
+Spec == Init /\ [][Next]_vars /\ Fair
+        /\ WF_vars(WTimeout /\ ((\E o \in Orchs : opc[o] = "gone") \/ (\E s \in Solos : Owner(s) /\ rpc[s] = "done" /\ "sland" \notin Env)))
 
 ---------------------------------------------------------------------------------------------
 (* Properties *)
@@ -613,16 +735,17 @@ Spec == Init /\ [][Next]_vars /\ Fair /\ WF_vars(WTimeout /\ \E o \in Orchs : op
 \* Property: one attempt record decides the Ticket; a second comment with its marker lasts only
 \* until its writer's re-read, which removes it.
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "Each Ticket has one attempt record"
-OneAttemptRecord == Len(recs) <= 1 \/ \E o \in Orchs : opc[o] = "verify"
+OneAttemptRecord == Len(recs) <= 1 \/ (\E o \in Orchs : opc[o] = "verify") \/ (\E s \in Solos : spc[s] = "verify")
 
 \* Property: a push lands on the branch only when it builds on the branch's head, so a push from
 \* a run the record no longer names is rejected or is a commit the named run builds on.
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "git rejects a push that does not build on the branch's head"
-PushesBuildOnHead == [][\A o \in Orchs : (rpc[o] = "push" /\ rpc'[o] = "prewrite") => branch = rbase[o]]_vars
+PushesBuildOnHead == [][\A r \in Runners : (rpc[r] = "push" /\ rpc'[r] = "prewrite") => branch = rbase[r]]_vars
 
 \* Property: automation merges only at the head the record named when the lander read it.
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "Merges with the head pinned"
-MergesOnlyRecordedHead == [][\A o \in Orchs : (opc[o] = "merge" /\ opc'[o] # "merge" /\ ~merged /\ merged') => branch = lview[o]]_vars
+MergesOnlyRecordedHead == [][(\A o \in Orchs : (opc[o] = "merge" /\ opc'[o] # "merge" /\ ~merged /\ merged') => branch = lview[o])
+                          /\ (\A s \in Solos : (spc[s] = "merge" /\ spc'[s] # "merge" /\ ~merged /\ merged') => branch = sview[s])]_vars
 
 \* Property: automation closes a Ticket only after a landing observed since it was last opened.
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "A Ticket closes only after its landing is observed"
@@ -656,18 +779,22 @@ HeldNotRedispatched == [][\A o \in Orchs : (opc[o] = "read" /\ opc'[o] = "claim"
     ~(ReadyValid /\ review /\ ~red /\ prOpen /\ ~merged /\ branch = TheRec.head /\ TheRec.base = base)]_vars
 
 \* Holds docs/adr/20261108-the-ticket-protocols-moves-have-one-owning-table.md for the areas below.
-\* Property: an orchestrator lands a Ticket only when its grant counts by who set the grant state.
+\* Property: an orchestrator or unattended landing run lands a Ticket only when its grant counts by who set the grant state.
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "never an orchestrator on an ungranted Ticket, which only a person lands"
-LandsOnlyGranted == [][\A o \in Orchs : (opc[o] = "land" /\ opc'[o] = "merge") => Granted]_vars
+LandsOnlyGranted == [][(\A o \in Orchs : (opc[o] = "land" /\ opc'[o] = "merge") => Granted)
+                    /\ (\A s \in Solos : (spc[s] = "run" /\ spc'[s] = "merge") => Granted)]_vars
 
 \* Property: an orchestrator launches an unclaimed Ticket only when it is dispatchable: its grant
 \* counts, or its author has write access.
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "either granted, written by an author with write access to the repository"
 LaunchesOnlyDispatchable == [][\A o \in Orchs : (opc[o] = "read" /\ opc'[o] = "claim" /\ claim = "none") => (Granted \/ Writer)]_vars
 
-\* Property: no orchestrator launches, adopts or lands a Ticket a person picked.
+\* Property: no orchestrator or standalone unattended run launches, bootstraps, adopts or lands a Ticket a person picked.
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "**To recover**: held by automation, no live run"
-NeverTakesAPick == [][\A o \in Orchs : (opc[o] = "read" /\ opc'[o] \in {"claim", "adopt", "land"}) => ~picked]_vars
+NeverTakesAPick == [][(\A o \in Orchs : (opc[o] = "read" /\ opc'[o] \in {"claim", "adopt", "land"}) => ~picked)
+                   /\ (\A s \in Solos : ((spc[s] = "init" /\ spc'[s] = "claim")
+                                         \/ (spc[s] = "verify" /\ spc'[s] = "launch")
+                                         \/ (spc[s] = "run" /\ spc'[s] = "merge")) => ~picked)]_vars
 
 \* Property: a hand run stands down only when the record names another run or the Ticket is
 \* closed, never on the claim of the person who started it.
@@ -704,4 +831,37 @@ CheckInsEnd == \A o \in Orchs : [](opc[o] = "read" /\ WaitsOnPerson => <>(opc[o]
 \* Quote orchestrate/SKILL.md: "the next orchestrator checks their causes when it starts and lifts each one that is fixed"
 LiftedOnceFixed == []((opause \ failing # {} /\ \E o \in Orchs : opc[o] \notin {"gone", "idle"}) =>
     <>(opause \subseteq failing))
+
+\* Holds docs/adr/20261203-standalone-run-ticket-bootstraps-the-first-attempt-record.md for the standalone properties below.
+\* Property: no orchestrator or standalone unattended run transitions from verify to launch while the Ticket is not held by automation.
+\* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "making the run live once the post-write read confirms the Ticket stays open, unescalated, held by automation, and its comment is first"
+UnattendedLaunchesHeld == [][(\A o \in Orchs : (opc[o] = "verify" /\ opc'[o] = "launch") => claim = "auto")
+                          /\ (\A s \in Solos : (spc[s] = "verify" /\ spc'[s] = "launch") => claim = "auto")]_vars
+
+\* Property: a standalone unattended run that starts when a trusted attempt record already exists stands down without altering the record or the claim.
+\* Quote run-ticket/SKILL.md: "On an unattended `--run` run whose existing trusted record names another run ID, stand down without writing (row *Stand down*)"
+StandaloneStandsDownOnExisting == [][\A s \in Solos : (spc[s] = "init" /\ HasRec /\ spc'[s] # "init") => (spc'[s] = "stopped" /\ recs' = recs /\ claim' = claim)]_vars
+
+\* Property: a standalone run that stands down during bootstrap leaves no attempt record of its own behind, never clears a person's claim, leaves the claim intact on duplicate-comment stand-down, and releases an automation claim only when its sole comment stood down.
+\* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "deletes that just-created comment, drops any automation claim it applied when no other attempt record remains (never a person's), and stands down"
+StandaloneCleanupOnStandDown ==
+  [][\A s \in Solos : (spc[s] = "verify" /\ spc'[s] = "stopped") =>
+       /\ (\A i \in 1..Len(recs') : recs'[i].run # RunOf(s))
+       /\ (claim = "person" => claim' = "person")
+       /\ (~Named(s) => claim' = claim)
+       /\ ((Named(s) /\ Len(recs) = 1 /\ claim = "auto") => claim' = "none")]_vars
+
+\* Property: a standalone landing run never performs more than three in-place landing repairs.
+\* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "past three consecutive repairs it escalates instead (*Transitions*, row *Escalate*)"
+LandingRepairsBounded == \A s \in Solos : srep[s] <= 3
+
+\* Property: a fourth repair trigger on a standalone landing run escalates and releases the automation claim.
+\* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "past three consecutive repairs it escalates instead (*Transitions*, row *Escalate*)"
+LandingRepairsEscalatePastThree ==
+  [][\A s \in Solos : (spc[s] = "run" /\ rpc[s] = "done" /\ "sland" \in Env
+                       /\ ~closed /\ claim # "person" /\ ~mark /\ ReadyValid /\ Named(s)
+                       /\ ~Reopened /\ ~(merged /\ landedNow) /\ Counts
+                       /\ (TheRec.base # base \/ branch # TheRec.head \/ red)
+                       /\ srep[s] = 3 /\ spc'[s] # "run")
+     => (spc'[s] = "stopped" /\ mark' /\ claim' = "none")]_vars
 =============================================================================
