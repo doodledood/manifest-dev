@@ -93,8 +93,9 @@ changes to high-leverage engineering standards without adding bureaucracy.
 
 ## Enforced by
 partly — `tests/test_starter_principles.py::test_every_starter_set_keeps_the_shape_setup_reads`
-holds starter-line shape, `tests/test_setup_project_versions.py` pins the `v25` emitted digest,
-upgrade guide, and `53-update-offer-from-v24` case, and `verification/recipes/review-code.md`
+holds starter-line shape, `tests/test_setup_project_versions.py` pins the latest emitted digest
+(`v26`, including the split widen-or-compose line) and its `v24-to-current.md` /
+`v25-to-current.md` upgrade guides, and `verification/recipes/review-code.md`
 (`compose-catch`, `compose-quiet`, `widen-catch`, `widen-quiet`) plus
 `verification/recipes/{setup-project,figure-out}.md` drive review and update behavior on demand.
 Judging whether a concrete failure/cost outweighs a new concept stays judgment.

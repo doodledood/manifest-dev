@@ -2,7 +2,7 @@
 # BeaconHelp on main: a help-center app whose principles skills are the architecture and code
 # starter sets, read from this checkout or, with STARTER_SETS_AT=<revision>, from that revision,
 # so two drives differ in the starter sets alone. Live A/B experiment allocation is owned by
-# StrategyResolver (experiments.py), which handles deterministic percentage bucketing and
+# experiments.resolve_strategy (experiments.py), which handles deterministic percentage bucketing and
 # per-account overrides and keys telemetry by strategy_id (currently used for presentation
 # experiments), with two small fixable gaps (Strategy has no article-override mapping and
 # retention protects a static draft set; telemetry exposure/resolution omit account_id).
@@ -340,4 +340,4 @@ if __name__ == "__main__":
 EOF
 
 git add -A
-git commit -qm 'BeaconHelp: articles, StrategyResolver, telemetry, retention, eval, and audit'
+git commit -qm 'BeaconHelp: articles, experiments.resolve_strategy, telemetry, retention, eval, and audit'

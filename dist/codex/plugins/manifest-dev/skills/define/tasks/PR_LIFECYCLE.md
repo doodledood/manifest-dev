@@ -81,8 +81,8 @@ Done when the pull request's description shows the change working:
   was tried.
 - Near the bottom of the description — after what changed, the before-and-after, the proof, and
   the decisions — sit "Debt left", any run friction or blockers encountered, pre-existing issues
-  fixed on the way, and any test removed as useless or tautological. Reviewers read to understand
-  the change first; friction, blockers, and debt are for later learning and follow-up.
+  fixed on the way, and any test removed as useless or tautological (with why). Reviewers read to
+  understand the change first; friction, blockers, and debt are for later learning and follow-up.
 
 PR: https://github.com/<owner>/<repo>/pull/<N>
 Branch: <branch-name>

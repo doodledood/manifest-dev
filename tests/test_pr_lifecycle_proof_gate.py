@@ -21,6 +21,7 @@ SKILLS = Path(__file__).resolve().parent.parent / "claude-plugins/manifest-dev/s
 TASK_FILE = SKILLS / "define/tasks/PR_LIFECYCLE.md"
 HARVEST_FILE = SKILLS / "do/references/HARVEST.md"
 RUN_TICKET_FILE = SKILLS / "run-ticket/SKILL.md"
+HELP_FILE = SKILLS / "manifest-dev-help/SKILL.md"
 TITLE = "#### AC-N.M — The pull request shows the change working"
 RECORD = "docs/adr/20261018-every-pull-request-shows-the-change-working.md"
 ORDER_RECORD = "docs/adr/20261203-pr-descriptions-put-debt-friction-and-blockers-near-the-bottom.md"
@@ -45,7 +46,8 @@ CLAUSES = {
     "debt, friction, and blockers near the bottom": (
         "Near the bottom of the description — after what changed, the before-and-after, the "
         'proof, and the decisions — sit "Debt left", any run friction or blockers encountered, '
-        "pre-existing issues fixed on the way, and any test removed as useless or tautological."
+        "pre-existing issues fixed on the way, and any test removed as useless or tautological "
+        "(with why)."
     ),
     "long lists fold": "Long lists fold",
     "one example before and after": (
@@ -106,30 +108,71 @@ def test_pr_descriptions_place_debt_friction_and_blockers_near_the_bottom() -> N
         "debt left" not in top.lower()
     ), f"{TASK_FILE.name} still puts debt left inside the one-minute top; see {ORDER_RECORD}"
 
-    defaults = _flat(TASK_FILE.read_text(encoding="utf-8").split("## Defaults", 1)[1])
+    defaults_text = TASK_FILE.read_text(encoding="utf-8").split("## Defaults", 1)[1]
+    debt_default_marker = "**Debt left, friction, and blockers near the bottom**"
     assert (
-        "Near the bottom of the pull request description" in defaults
-    ), f"{TASK_FILE.name} Defaults no longer place debt left near the bottom; see {ORDER_RECORD}"
-    assert "run friction or blockers" in defaults, (
+        debt_default_marker in defaults_text
+    ), f"{TASK_FILE.name} Defaults lost its bottom-placement bullet; see {ORDER_RECORD}"
+    debt_default = _flat(
+        defaults_text.split(debt_default_marker, 1)[1].split("\n- **", 1)[0]
+    )
+    assert (
+        "Near the bottom of the pull request description — after what changed, the "
+        'before-and-after, the proof, and the decisions — sits a "Debt left" section'
+        in debt_default
+    ), f"{TASK_FILE.name} Defaults no longer bind Debt left to bottom placement; see {ORDER_RECORD}"
+    assert "run friction or blockers" in debt_default, (
         f"{TASK_FILE.name} Defaults no longer place run friction or blockers near the bottom; "
         f"see {ORDER_RECORD}"
     )
 
-    harvest = _flat(HARVEST_FILE.read_text(encoding="utf-8"))
+    harvest_lines = HARVEST_FILE.read_text(encoding="utf-8")
+    harvest_marker = "- Near the bottom of every pull request description"
     assert (
-        "Near the bottom of every pull request description" in harvest
-    ), f"{HARVEST_FILE.name} no longer places Debt left near the bottom; see {ORDER_RECORD}"
-    assert "run friction or blockers" in harvest, (
+        harvest_marker in harvest_lines
+    ), f"{HARVEST_FILE.name} no longer carries the PR-description bottom-placement bullet; see {ORDER_RECORD}"
+    harvest_bullet = _flat(
+        harvest_lines.split(harvest_marker, 1)[1].split("\n- ", 1)[0]
+    )
+    assert (
+        'sits a "Debt left" section' in harvest_bullet
+    ), f"{HARVEST_FILE.name} no longer binds Debt left to bottom placement; see {ORDER_RECORD}"
+    assert "run friction or blockers" in harvest_bullet, (
         f"{HARVEST_FILE.name} no longer places run friction or blockers near the bottom; "
         f"see {ORDER_RECORD}"
     )
 
     run_ticket = _flat(RUN_TICKET_FILE.read_text(encoding="utf-8"))
-    assert "placing near the bottom" in run_ticket, (
-        f"run-ticket/SKILL.md no longer places debt/friction/blockers near the bottom; "
-        f"see {ORDER_RECORD}"
+    rt_marker = (
+        "Its description leads with what changed, its before-and-after, its proof,"
     )
-    assert "run friction or blockers" in run_ticket, (
-        f"run-ticket/SKILL.md no longer names run friction or blockers for bottom placement; "
-        f"see {ORDER_RECORD}"
-    )
+    assert (
+        rt_marker in run_ticket
+    ), f"run-ticket/SKILL.md no longer specifies PR-description ordering; see {ORDER_RECORD}"
+    rt_sentence = run_ticket.split(rt_marker, 1)[1].split("Activate the `check-pr`", 1)[
+        0
+    ]
+    assert (
+        "near the bottom sit" in rt_sentence
+    ), f"run-ticket/SKILL.md no longer places debt/friction/blockers near the bottom; see {ORDER_RECORD}"
+    rt_top, rt_bottom = rt_sentence.split("near the bottom sit", 1)
+    assert (
+        "debt left" not in rt_top.lower()
+    ), f"run-ticket/SKILL.md puts Debt left ahead of bottom placement; see {ORDER_RECORD}"
+    assert (
+        'a "Debt left" section' in rt_bottom and "run friction or blockers" in rt_bottom
+    ), f"run-ticket/SKILL.md must bind both Debt left and run friction or blockers to bottom placement; see {ORDER_RECORD}"
+
+    help_text = _flat(HELP_FILE.read_text(encoding="utf-8"))
+    help_marker = "When the work goes into a pull request, its description shows the change working."
+    assert (
+        help_marker in help_text
+    ), f"manifest-dev-help/SKILL.md lost its PR paragraph; see {ORDER_RECORD}"
+    help_pr = help_text.split(help_marker, 1)[1].split("## ", 1)[0]
+    help_top, help_bottom = help_pr.split("Near the bottom sit", 1)
+    assert (
+        "debt left" not in help_top.lower()
+    ), f"manifest-dev-help/SKILL.md still puts Debt left in the PR top; see {ORDER_RECORD}"
+    assert (
+        "Debt left" in help_bottom and "run friction or blockers" in help_bottom
+    ), f"manifest-dev-help/SKILL.md must place Debt left and run friction or blockers near the bottom; see {ORDER_RECORD}"

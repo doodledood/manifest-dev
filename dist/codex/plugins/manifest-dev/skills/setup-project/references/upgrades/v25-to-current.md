@@ -20,19 +20,21 @@ already holds in full** (same rule, scope, and yield):
   replacement-parity, and additive-schema if the skill already holds them in full.
 - **Design:** Offer replacing any compound partial-yield line the skill carries with its clean
   single-concern split lines, keeping only lines whose `Only where` condition the project meets:
-  (1) activity/mental-model organization (unconditional) + natural mapping, honest coupled
-  controls, and intact manual overrides (input-only — drop the input clauses on read-only
-  surfaces); (2) undo over routine confirmations with exact target/effect when irreversible +
-  destructive control separation and visually secondary restraint until commitment (both
-  input-only); (3) forgiving human input formats + entered work surviving errors and persistent
-  inline recovery yielding for sensitive credentials (both input-only). Skip pure prose trims or
-  terminology broadenings on lines the skill already holds in full (screen-leading,
-  form-before-sentence, purpose-visible, pattern-reuse, or already-held action/state feedback).
+  (1) activity/mental-model organization (unconditional), spatial natural mapping (input-only),
+  and honest coupled controls with non-destructive manual overrides (input-only — drop the
+  input-only lines on read-only surfaces); (2) undo over routine confirmations with exact
+  target/effect when irreversible + destructive control separation and visually secondary
+  restraint until commitment (both input-only); (3) forgiving human input formats, entered work
+  surviving validation errors and retries yielding for sensitive credentials, and persistent
+  inline recovery guidance (all three input-only). Skip pure prose trims or terminology
+  broadenings on lines the skill already holds in full (screen-leading, form-before-sentence,
+  purpose-visible, pattern-reuse, or already-held action/state feedback).
 - **Security and privacy:** Offer only the conditional lines whose `Only where` condition the
   project meets: secrets custody/scoping/rotation; service/job/credential least privilege; vetted
   standard primitives for auth/sessions/crypto/password hashing; and, if the project sends outside
-  content to a query, shell, template, or browser (beyond a model), sharpening the injection line.
-  Skip pure prose trims on personal-data deletion if already held in full.
+  content to a query, shell, template, or browser (beyond a model), adding (or sharpening in
+  place) the injection line. Skip pure prose trims on personal-data deletion if already held in
+  full.
 - **Agent behavior:** Offer the two new unconditional lines (single-concern rule authoring;
   prompt/context leanness) and sharpening the model-judgment line in place into a two-sided
   code-vs-model boundary.

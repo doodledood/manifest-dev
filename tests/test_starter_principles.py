@@ -56,7 +56,7 @@ def principle_errors(text: str) -> list[str]:
     match = YIELD_HEAD.search(text)
     if not match:
         errors.append("no 'Yields ...' or 'Holds without a yield'")
-    elif PARTIAL_YIELD.search(text[match.start() :]):
+    elif PARTIAL_YIELD.search(text[match.end() :]):
         errors.append(
             "partial yield — split into separate principles instead of yielding only one clause"
         )
@@ -169,6 +169,9 @@ def test_set_errors_catches_each_broken_shape() -> None:
         "- A rule — a reason. Yields when a case.\n"
     )
     assert not set_errors_text(good)
+    assert not set_errors_text(
+        good.replace("Yields when a case.", "Yields while a contract holds.")
+    )
     broken = {
         "no reason": good.replace(" — a reason", ""),
         "no yield": good.replace(" Yields when a case.", ""),
@@ -185,7 +188,7 @@ def test_set_errors_catches_each_broken_shape() -> None:
         ),
         "partial yield (while holds)": good.replace(
             "Yields when a case.",
-            "Yields when a case — the other part still holds while this yields, while safety still holds.",
+            "Yields when a case, while safety still holds.",
         ),
     }
     for what, text in broken.items():
