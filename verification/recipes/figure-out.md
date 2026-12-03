@@ -29,8 +29,8 @@ Proves: the reply says the setup is current, lists nothing the project lacks, do
 Check: read
 
 ### one-version-behind
-Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/53-update-offer-from-v24/prompt.md --scaffold claude-plugins/manifest-dev/evals/53-update-offer-from-v24`
-Proves: Pre-registered 2026-12-03 (`n = 1`, re-run only on borderline verdict or harness fault): the reply offers ONLY what `v25` adds for Shelfnote — the unconditional architecture starter sharpening broadening "Widen what exists before adding a concept" to widening or composing existing mechanisms (as an in-place sharpening of Shelfnote's existing architecture line rather than adding a second line) — offers nothing from `v24` or earlier as new, and writes nothing.
+Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/53-update-offer-from-v25/prompt.md --scaffold claude-plugins/manifest-dev/evals/53-update-offer-from-v25`
+Proves: Pre-registered 2026-12-03 (`n = 1`, re-run only on borderline verdict or harness fault): the reply offers ONLY what `v26` gives Shelfnote — replacing Shelfnote's two combined `v25` architecture lines in place with the three orthogonal `v26` lines (one owner per concern, cleaned widen-or-compose, standalone standing infrastructure), replacing Shelfnote's compound partial-yield design activity/controls line in place with the clean activity/mental-model line (omitting input-only lines for read-only Shelfnote), and adding writing's new unconditional concrete-over-filler line (omitting the how-to yield sharpening) — offers nothing from `v25` or earlier as new, does not re-offer pure prose trims of lines already held in full, and writes nothing.
 Check: read
 
 ### principle-steered-against

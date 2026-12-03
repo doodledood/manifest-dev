@@ -39,15 +39,27 @@ TABLE_ROW = re.compile(
 )
 
 
+YIELD_HEAD = re.compile(
+    r"(Yields (when|for|where|while|to|inside|once)|Holds without a yield)"
+)
+PARTIAL_YIELD = re.compile(
+    r"\bonly\b[^.]*\byields\b|\bwhile\b[^.]*\b(?:still\s+)?holds?\b",
+    re.IGNORECASE,
+)
+
+
 def principle_errors(text: str) -> list[str]:
-    """What a written principle lacks: its reason after a dash, and its yield statement."""
+    """What a written principle lacks: its reason after a dash, and its single clean yield."""
     errors = []
     if " — " not in text:
         errors.append("no reason after ' — '")
-    if not re.search(
-        r"(Yields (when|for|where|while|to|inside|once)|Holds without a yield)", text
-    ):
+    match = YIELD_HEAD.search(text)
+    if not match:
         errors.append("no 'Yields ...' or 'Holds without a yield'")
+    elif PARTIAL_YIELD.search(text[match.end() :]):
+        errors.append(
+            "partial yield — split into separate principles instead of yielding only one clause"
+        )
     return errors
 
 
@@ -120,6 +132,7 @@ def method_table() -> dict[str, str]:
 # Holds in part docs/adr/20261202-situational-tone-voice-boundaries-and-opt-in-redesign-transitions.md.
 # Holds in part docs/adr/20261202-visual-hierarchy-de-emphasis-destructive-restraint-and-ui-craft-defaults.md.
 # Holds in part docs/adr/20261203-architecture-starter-broadens-to-composing-existing-mechanisms.md.
+# Holds in part docs/adr/20261203-starter-principles-fit-pass-and-concern-ownership.md.
 def test_every_starter_set_keeps_the_shape_setup_reads() -> None:
     failures = {p.name: set_errors(p) for p in sorted(SETS.glob("*.md"))}
     failures = {name: errs for name, errs in failures.items() if errs}
@@ -156,6 +169,9 @@ def test_set_errors_catches_each_broken_shape() -> None:
         "- A rule — a reason. Yields when a case.\n"
     )
     assert not set_errors_text(good)
+    assert not set_errors_text(
+        good.replace("Yields when a case.", "Yields while a contract holds.")
+    )
     broken = {
         "no reason": good.replace(" — a reason", ""),
         "no yield": good.replace(" Yields when a case.", ""),
@@ -166,6 +182,14 @@ def test_set_errors_catches_each_broken_shape() -> None:
         "choice side": good
         + "- Choice — a call. Default side, unless s; then the other side.\n"
         "  - Default side: a — b. Yields when c.\n",
+        "partial yield (only)": good.replace(
+            "Yields when a case.",
+            "Yields when a case — only the first part yields.",
+        ),
+        "partial yield (while holds)": good.replace(
+            "Yields when a case.",
+            "Yields when a case, while safety still holds.",
+        ),
     }
     for what, text in broken.items():
         assert set_errors_text(text), f"a set with a broken {what} passed"

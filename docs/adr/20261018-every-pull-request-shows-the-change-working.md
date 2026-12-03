@@ -1,7 +1,7 @@
 # ADR: Every pull request shows the change working
 
 ## Status
-Accepted; amended by 20261107-a-pull-request-shows-one-example-before-and-after: the description also shows one short example of the change before and after
+Accepted; amended by 20261107-a-pull-request-shows-one-example-before-and-after: the description also shows one short example of the change before and after; amended by 20261203-pr-descriptions-put-debt-friction-and-blockers-near-the-bottom: removes debt left from the one-minute top and places debt left, run friction, blockers encountered, incidental fixes, and removed tests near the bottom after what changed, before-and-after, proof, and decisions
 
 ## Area
 PR lifecycle

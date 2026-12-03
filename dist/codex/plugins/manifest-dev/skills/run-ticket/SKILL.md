@@ -172,9 +172,12 @@ Granted, close the same Ticket as done once the answer is recorded, and then rel
 
 For repository work, `/done` proves the task contract; it does not by itself prove that the work
 is ready to land. Commit and push the coherent result to the stable branch, create or refresh its
-one pull request — its description listing the run's material decisions, each reopened decision record first, then the user's calls,
-the issues fixed on the way and any test removed as useless or tautological, with why, and a "Debt left" section carrying the debt `/done` named, one line each — and drive that pull
-request through the repository's normal checks. Activate the `check-pr` skill for the current pull request
+one pull request, and drive that pull request through the repository's normal checks. Its
+description leads with what changed, its before-and-after, its proof, and the run's material
+decisions (each reopened decision record first, then the user's calls); near the bottom sit any
+run friction or blockers encountered, the issues fixed on the way, any test removed as useless or
+tautological (with why), and a "Debt left" section carrying the debt `/done` named, one line each.
+Activate the `check-pr` skill for the current pull request
 and head. Address agent-resolvable failures and re-check rather than handing routine repair to a
 person; what may remain is only what a person gives, such as a required review. A required check failing the same way on the target base is not this Ticket's to repair or escalate, unless making that check pass is the Ticket's own work: name that cause in the attempt record's progress and finish, so `orchestrate` can pause the effort on it (rows *Pause by an orchestrator* and *Write a repair Ticket*) rather than each run escalating.
 

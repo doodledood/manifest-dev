@@ -8,7 +8,7 @@ Shop where independent weavers sell their patterns.
 
 ## Project surfaces
 
-<!-- setup-project surfaces v25 -->
+<!-- setup-project surfaces v26 -->
 
 This project keeps its direction, vocabulary, and decision memory in the repo. Read
 `NORTH_STAR.md` and `CONTEXT.md` at the start of every session.

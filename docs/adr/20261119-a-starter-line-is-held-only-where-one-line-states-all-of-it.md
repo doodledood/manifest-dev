@@ -1,7 +1,7 @@
 # ADR: A starter line is held only where one line states all of it, and a stricter fit is offered again
 
 ## Status
-Accepted; amended by 20261203-architecture-starter-broadens-to-composing-existing-mechanisms: broadens the architecture starter line in place to cover both widening existing inputs/settings/contracts and composing existing mechanisms (surfaces v25)
+Accepted; amended by 20261203-architecture-starter-broadens-to-composing-existing-mechanisms: broadens the architecture starter line in place to cover both widening existing inputs/settings/contracts and composing existing mechanisms (surfaces v25); amended by 20261203-starter-principles-fit-pass-and-concern-ownership: removes the optional-field widening parenthetical and misplaced review-argument clause from `architecture.md`'s widen/compose line as part of the three-line split in surfaces v26
 
 ## Area
 Project context

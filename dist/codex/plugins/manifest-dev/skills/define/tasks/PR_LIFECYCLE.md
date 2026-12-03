@@ -55,9 +55,9 @@ Authority: working — this proof format lets a reviewer assess the delivered ch
 explicit project proof requirements keep their source authority in the encoded claim.
 
 Done when the pull request's description shows the change working:
-- Its top reads in about a minute: what changed and why, how the change was shown working, the
-  decisions made with any reopened decision record first and the user's calls next, and the
-  debt left. Long lists fold into collapsed sections below it.
+- Its top reads in about a minute: what changed and why, how the change was shown working, and
+  the decisions made with any reopened decision record first and the user's calls next. Long
+  lists fold into collapsed sections below it.
 - Right under that top, one short before-and-after gives a reader a quick feel for what the change
   means to the person who uses it, so they can tell whether the after is what they want: one line
   naming a task, then a sentence or two for each side saying, from that person's side, what they
@@ -79,6 +79,10 @@ Done when the pull request's description shows the change working:
   depend on it.
 - Only when neither way works is the proof command output alone, and the description names what
   was tried.
+- Near the bottom of the description — after what changed, the before-and-after, the proof, and
+  the decisions — sit "Debt left", any run friction or blockers encountered, pre-existing issues
+  fixed on the way, and any test removed as useless or tautological (with why). Reviewers read to
+  understand the change first; friction, blockers, and debt are for later learning and follow-up.
 
 PR: https://github.com/<owner>/<repo>/pull/<N>
 Branch: <branch-name>
@@ -108,4 +112,4 @@ The judgment kind, because whether a top reads in about a minute and whether the
 - **Retrigger discipline** — `check-pr` reports a failing CI check and may suggest a retrigger, but is stateless and does not cap retriggers; runaway protection (when to stop retriggering or waiting) belongs to the caller (`/do`), using its run memory and execution log. Flag known-flaky jobs via steering so the caller gives them more headroom.
 - **Stale base before flake** — A failure in code the change never touched usually means the branch is behind its base; check whether the base has moved past the branch before retriggering
 - **Triage review-bot comments** — Assess automated claims for validity, relevance, and proportionality under `/do`'s external-feedback rule. A correct but optional suggestion can be declined with a reason; correctness alone does not require a code change. Claims about security, auth, billing, data, or migrations need substantive verification, never automatic dismissal.
-- **Debt left in the description** — The pull request description carries a "Debt left" section: what the run found and could not fix on the pull request — an issue whose fix is a project of its own, with why, one that needs a person, or an unrelated one the project's own rules keep out — one line each, so any later runner can read it. It also lists the issues fixed on the way, each its own commit, and any test removed as useless or tautological, with why
+- **Debt left, friction, and blockers near the bottom** — Near the bottom of the pull request description — after what changed, the before-and-after, the proof, and the decisions — sits a "Debt left" section: what the run found and could not fix on the pull request (an issue whose fix is a project of its own, with why, one that needs a person, or an unrelated one the project's own rules keep out), one line each, so any later runner can read it. Any run friction or blockers encountered, the issues fixed on the way (each its own commit), and any test removed as useless or tautological (with why) go down there too, never ahead of what changed and its proof

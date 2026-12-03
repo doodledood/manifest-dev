@@ -1,7 +1,7 @@
 # ADR: Visual hierarchy by de-emphasis, non-primary destructive restraint, and UI craft defaults across starter principles, design guides, reviewer references, and task files
 
 ## Status
-Accepted
+Accepted; amended by 20261203-starter-principles-fit-pass-and-concern-ownership: broadens `design.md`'s unconditional surface-leading line beyond interactive GUIs and moves non-primary destructive visual restraint into its own single-concern starter line in surfaces v26
 
 ## Area
 Project context
@@ -76,7 +76,7 @@ All behavior drives ran strictly sample-first (`setup-project / update-one-behin
   - `no-journeys-gate-on-a-library` (`d30`, stay-quiet, `1294.0 s`): **PASS** — pure Python library `tidyurls`, zero journeys or UI/`review-design` gates.
 
 ## Enforced by
-partly — `tests/test_setup_project_versions.py::test_latest_version_matches_what_setup_project_emits` digests emitted starter sets so any change requires a new surfaces version, `tests/test_starter_principles.py::test_every_starter_set_keeps_the_shape_setup_reads` holds starter-line shape, `tests/test_design_standalone.py::test_entrypoint_stays_design_guidance` keeps `design/SKILL.md` free of execution verbs, `tests/test_figure_out_coverage.py::test_every_figure_out_unit_has_a_coverage_row` checks `figure-out/tasks/UI.md` probe coverage in `evals/README.md`, and `tests/test_eval_cases.py::test_suite_readme_lists_exactly_its_cases` keeps `120-ui-hierarchy-and-first-use-empty` and `53-update-offer-from-v23` indexed. Behavioral adherence is checked on demand by scenarios in `verification/recipes/{setup-project,design,review-design,figure-out,define}.md`; visual craft judgment, layout proportion, and hierarchy trade-offs stay judgment.
+partly — `tests/test_setup_project_versions.py::test_latest_version_matches_what_setup_project_emits` digests emitted starter sets so any change requires a new surfaces version, `tests/test_starter_principles.py::test_every_starter_set_keeps_the_shape_setup_reads` holds starter-line shape, `tests/test_design_standalone.py::test_entrypoint_stays_design_guidance` keeps `design/SKILL.md` free of execution verbs, `tests/test_figure_out_coverage.py::test_every_figure_out_unit_has_a_coverage_row` checks `figure-out/tasks/UI.md` probe coverage in `evals/README.md`, and `tests/test_eval_cases.py::test_suite_readme_lists_exactly_its_cases` keeps `120-ui-hierarchy-and-first-use-empty` indexed. Behavioral adherence is checked on demand by scenarios in `verification/recipes/{setup-project,design,review-design,figure-out,define}.md`; visual craft judgment, layout proportion, and hierarchy trade-offs stay judgment.
 
 ## Revisit when
 Adopting projects repeatedly strike or reword either sharpened `v24` `design.md` line in their principles skills' git history, a stay-quiet control drive recorded under `verification/evidence/{setup-project,design,review-design,figure-out,define}/` begins emitting false-positive visual-craft or destructive-restraint findings, or a future full run of `figure-out-evals` (recorded in `claude-plugins/manifest-dev/evals/README.md`) or `define-evals` (recorded in `claude-plugins/manifest-dev/evals/define/README.md`) shows negative Δ on UI cases.

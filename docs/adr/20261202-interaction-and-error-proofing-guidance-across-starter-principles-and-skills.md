@@ -1,7 +1,7 @@
 # ADR: Interaction and error-proofing guidance widens starter principles (surfaces v22), design, review-design references, and figure-out task probes
 
 ## Status
-Accepted
+Accepted; amended by 20261203-starter-principles-fit-pass-and-concern-ownership: splits `design.md`'s three multi-clause partial-yield lines into six single-concern lines, omits the niche extreme-value check from starter text (keeping it in `design`/`review-design`), and adds a sensitive-credential clearing yield on entered-work preservation in surfaces v26
 
 ## Area
 Project context
@@ -85,7 +85,7 @@ Behavior drives ran using fresh isolated host general agents (`antigravity-t3-co
   - `no-journeys-gate-on-a-library` (`d30`, `HEAD`, `1196.0s`): **PASS** — emitted a clean `manifest.md` for Python library `tidyurls` with zero UI or `review-design` gates.
 
 ## Enforced by
-partly — `tests/test_setup_project_versions.py::test_latest_version_matches_what_setup_project_emits` digests all emitted starter sets so any change requires a new surfaces version, `tests/test_starter_principles.py::test_every_starter_set_keeps_the_shape_setup_reads` holds starter-line shape, `tests/test_design_standalone.py::test_entrypoint_stays_design_guidance` keeps `design/SKILL.md` free of execution verbs, `tests/test_figure_out_coverage.py::test_every_figure_out_unit_has_a_coverage_row` checks `figure-out/tasks/UI.md` coverage in `evals/README.md`, and `tests/test_eval_cases.py::test_suite_readme_lists_exactly_its_cases` keeps `117-ui-slips-modes-and-model` and `53-update-offer-from-v21` indexed. Behavioral adherence is checked on demand by scenarios in `verification/recipes/{setup-project,design,review-design,figure-out,define}.md`; whether a surface's conceptual model or interaction friction fits its users stays judgment.
+partly — `tests/test_setup_project_versions.py::test_latest_version_matches_what_setup_project_emits` digests all emitted starter sets so any change requires a new surfaces version, `tests/test_starter_principles.py::test_every_starter_set_keeps_the_shape_setup_reads` holds starter-line shape, `tests/test_design_standalone.py::test_entrypoint_stays_design_guidance` keeps `design/SKILL.md` free of execution verbs, `tests/test_figure_out_coverage.py::test_every_figure_out_unit_has_a_coverage_row` checks `figure-out/tasks/UI.md` coverage in `evals/README.md`, and `tests/test_eval_cases.py::test_suite_readme_lists_exactly_its_cases` keeps `117-ui-slips-modes-and-model` indexed. Behavioral adherence is checked on demand by scenarios in `verification/recipes/{setup-project,design,review-design,figure-out,define}.md`; whether a surface's conceptual model or interaction friction fits its users stays judgment.
 
 ## Revisit when
 Adopting projects repeatedly strike or reword any of the seven `v22` starter lines in their principles skills' git history, a stay-quiet control drive in `verification/evidence/{design,review-design,figure-out,define}/` begins emitting false-positive interaction or modal clutter, or a future full run of `figure-out-evals` (recorded in `claude-plugins/manifest-dev/evals/README.md`) shows negative Δ on UI, Diagnosis, or Product cases or `define-evals` (recorded in `claude-plugins/manifest-dev/evals/define/README.md`) shows negative Δ on affected spec-encoding cases.
