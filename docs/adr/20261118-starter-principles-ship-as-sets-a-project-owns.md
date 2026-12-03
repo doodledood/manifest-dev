@@ -1,7 +1,7 @@
 # ADR: Starter principles ship as sets of general lines that a project takes into its own principles skills
 
 ## Status
-Accepted — amended by [20261119-a-starter-line-is-held-only-where-one-line-states-all-of-it](20261119-a-starter-line-is-held-only-where-one-line-states-all-of-it.md): a fitted skill holds a starter line only where one line states all of it, and a changed fit is offered again once
+Accepted — amended by [20261119-a-starter-line-is-held-only-where-one-line-states-all-of-it](20261119-a-starter-line-is-held-only-where-one-line-states-all-of-it.md): a fitted skill holds a starter line only where one line states all of it, and a changed fit is offered again once; amended by 20261203-starter-principles-fit-pass-and-concern-ownership: every starter line holds one distinct concern with one clean yield (no partial yields), locked by `tests/test_starter_principles.py`, in surfaces v26
 
 ## Area
 Project context

@@ -17,12 +17,13 @@ import pytest
 
 from tests.prose import flat as _flat
 
-TASK_FILE = (
-    Path(__file__).resolve().parent.parent
-    / "claude-plugins/manifest-dev/skills/define/tasks/PR_LIFECYCLE.md"
-)
+SKILLS = Path(__file__).resolve().parent.parent / "claude-plugins/manifest-dev/skills"
+TASK_FILE = SKILLS / "define/tasks/PR_LIFECYCLE.md"
+HARVEST_FILE = SKILLS / "do/references/HARVEST.md"
+RUN_TICKET_FILE = SKILLS / "run-ticket/SKILL.md"
 TITLE = "#### AC-N.M — The pull request shows the change working"
 RECORD = "docs/adr/20261018-every-pull-request-shows-the-change-working.md"
+ORDER_RECORD = "docs/adr/20261203-pr-descriptions-put-debt-friction-and-blockers-near-the-bottom.md"
 
 
 def proof_gate() -> str:
@@ -38,8 +39,13 @@ def proof_gate() -> str:
 CLAUSES = {
     "one-minute top": (
         "Its top reads in about a minute: what changed and why, how the change was shown "
-        "working, the decisions made with any reopened decision record first and the user's calls "
-        "next, and the debt left."
+        "working, and the decisions made with any reopened decision record first and the user's "
+        "calls next."
+    ),
+    "debt, friction, and blockers near the bottom": (
+        "Near the bottom of the description — after what changed, the before-and-after, the "
+        'proof, and the decisions — sit "Debt left", any run friction or blockers encountered, '
+        "pre-existing issues fixed on the way, and any test removed as useless or tautological."
     ),
     "long lists fold": "Long lists fold",
     "one example before and after": (
@@ -86,3 +92,44 @@ def test_dropping_the_lifecycle_gate_leaves_the_proof_gate() -> None:
         "A rule or Taste entry about the lifecycle gate — CI, review feedback, mergeability — "
         "does not bear on the proof gate" in quality_gates
     ), f"{TASK_FILE.name} no longer keeps the proof gate apart from the lifecycle gate; see {RECORD}"
+
+
+def test_pr_descriptions_place_debt_friction_and_blockers_near_the_bottom() -> None:
+    """Debt left, run friction, and blockers belong near the bottom of PR bodies across every
+    skill that shapes pull request descriptions, never in the one-minute top.
+
+    Holds docs/adr/20261203-pr-descriptions-put-debt-friction-and-blockers-near-the-bottom.md.
+    """
+    gate = proof_gate()
+    top = gate.split("Long lists fold", 1)[0]
+    assert (
+        "debt left" not in top.lower()
+    ), f"{TASK_FILE.name} still puts debt left inside the one-minute top; see {ORDER_RECORD}"
+
+    defaults = _flat(TASK_FILE.read_text(encoding="utf-8").split("## Defaults", 1)[1])
+    assert (
+        "Near the bottom of the pull request description" in defaults
+    ), f"{TASK_FILE.name} Defaults no longer place debt left near the bottom; see {ORDER_RECORD}"
+    assert "run friction or blockers" in defaults, (
+        f"{TASK_FILE.name} Defaults no longer place run friction or blockers near the bottom; "
+        f"see {ORDER_RECORD}"
+    )
+
+    harvest = _flat(HARVEST_FILE.read_text(encoding="utf-8"))
+    assert (
+        "Near the bottom of every pull request description" in harvest
+    ), f"{HARVEST_FILE.name} no longer places Debt left near the bottom; see {ORDER_RECORD}"
+    assert "run friction or blockers" in harvest, (
+        f"{HARVEST_FILE.name} no longer places run friction or blockers near the bottom; "
+        f"see {ORDER_RECORD}"
+    )
+
+    run_ticket = _flat(RUN_TICKET_FILE.read_text(encoding="utf-8"))
+    assert "placing near the bottom" in run_ticket, (
+        f"run-ticket/SKILL.md no longer places debt/friction/blockers near the bottom; "
+        f"see {ORDER_RECORD}"
+    )
+    assert "run friction or blockers" in run_ticket, (
+        f"run-ticket/SKILL.md no longer names run friction or blockers for bottom placement; "
+        f"see {ORDER_RECORD}"
+    )

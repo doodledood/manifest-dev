@@ -1,7 +1,7 @@
 # ADR: Architecture starter line broadens in place to cover composing existing mechanisms (surfaces v25)
 
 ## Status
-Accepted
+Accepted; amended by 20261203-starter-principles-fit-pass-and-concern-ownership: splits `architecture.md`'s combined extending/standing-infrastructure line and 301-word widen/compose line into three orthogonal lines (adding one owner per concern for #475) and moves the review-argument yield-evidence rule to `PRINCIPLES_SKILLS.md` and `PROJECT_PRINCIPLES.md` in surfaces v26
 
 ## Area
 Project context

@@ -195,6 +195,7 @@ def test_review_code_carries_the_review_rule_word_for_word() -> None:
     apart, and review-code's own leading sentence keeps one grade across dimensions.
 
     Holds docs/adr/20261117-a-review-holds-work-to-the-projects-principles-unless-a-person-chose-the-departure.md.
+    Holds in part docs/adr/20261203-starter-principles-fit-pass-and-concern-ownership.md.
     """
     method = review_rule(METHOD)
     for marker in (
@@ -210,6 +211,7 @@ def test_review_code_carries_the_review_rule_word_for_word() -> None:
         "anything the run that produced the change wrote",
         "until then the work departs, unless such a person chose the departure",
         "a condition the evidence leaves open or arguable is not shown",
+        "A reason aimed at a different alternative, or a hypothetical scenario the work or reviewer invents, does not show that a yield holds.",
         "for a line the work under review cannot show either way",
     ):
         assert marker in method, f"the review rule lost {marker!r}"

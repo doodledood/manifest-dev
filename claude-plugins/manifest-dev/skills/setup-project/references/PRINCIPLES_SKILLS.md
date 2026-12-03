@@ -224,7 +224,9 @@ no finding from a standard it departs from, and work that departs from one raise
 those standards would raise none. A principle holds unless its yield is shown or a person with
 authority over it chose the departure. Its yield is shown by evidence that the yield's condition
 holds: the work itself and the rest of the project count, the work's own assertion that it holds
-does not, and a condition the evidence leaves open or arguable is not shown. What a yield then
+does not, and a condition the evidence leaves open or arguable is not shown. A reason aimed at a
+different alternative, or a hypothetical scenario the work or reviewer invents, does not show that
+a yield holds. What a yield then
 allows, such as a narrow version named for its one case, makes the status "yield shown" only once
 its condition is shown; until then the work departs, unless such a person chose the departure. A
 person has authority over a principle when the work is done for them or the project's records give

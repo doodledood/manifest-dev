@@ -2,10 +2,11 @@
 # Pollbox one surfaces version behind the newest that the drive's plugin snapshot lists (this
 # checkout, or DRIVE_PLUGINS_AT when set), but never later than v17, the version before the fit
 # of starter lines last changed, so the update still re-fits; with an architecture-principles skill from an earlier
-# setup. Two of its lines each carry only a part of the starter line "A new need is met by
-# extending what already does that job": one says to reuse what already owns a behavior, one to
-# question a requirement and take the fewest moving parts. A third line states another starter
-# line whole. The setup-project recipe's fit-parts scenario.
+# setup. Two of its lines each carry only part of the split v26 architecture starter lines (one
+# says to reuse what already owns a behavior, partially covering the one-owner-per-concern starter
+# line; one says to question a requirement and take the fewest moving parts, partially covering the
+# earn-new-standing-infrastructure starter line). A third line states another starter line whole.
+# The setup-project recipe's fit-parts scenario.
 set -euo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/../../scaffold-guard.sh"
 bash "$(dirname "$0")/../principles-from-history/scaffold.sh"

@@ -1,7 +1,7 @@
 # ADR: The design starter set asks a surface to say what each thing is through its form before a sentence does, and `review-design` stays as it is
 
 ## Status
-Accepted
+Accepted; amended by 20261203-starter-principles-fit-pass-and-concern-ownership: tightens the form-before-sentence and purpose-visible default-side starter lines in prose while preserving their guarantees in surfaces v26
 
 ## Area
 Project context

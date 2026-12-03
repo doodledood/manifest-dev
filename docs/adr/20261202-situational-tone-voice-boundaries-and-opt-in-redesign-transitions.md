@@ -1,7 +1,7 @@
 # ADR: Situational tone, voice boundaries, and opt-in redesign transitions across starter principles, design guides, reviewer references, and task files
 
 ## Status
-Accepted
+Accepted; amended by 20261203-starter-principles-fit-pass-and-concern-ownership: trims `writing.md`'s situational voice line in surfaces v26, removing the book-specific "naming what it stays short of" clause from general starter text while keeping it in `figure-out/tasks/WRITING.md` and `define/tasks/MARKETING.md`
 
 ## Area
 Project context

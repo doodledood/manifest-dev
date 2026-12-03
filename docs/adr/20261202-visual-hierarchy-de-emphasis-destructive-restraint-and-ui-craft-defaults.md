@@ -1,7 +1,7 @@
 # ADR: Visual hierarchy by de-emphasis, non-primary destructive restraint, and UI craft defaults across starter principles, design guides, reviewer references, and task files
 
 ## Status
-Accepted
+Accepted; amended by 20261203-starter-principles-fit-pass-and-concern-ownership: broadens `design.md`'s unconditional surface-leading line beyond interactive GUIs and moves non-primary destructive visual restraint into its own single-concern starter line in surfaces v26
 
 ## Area
 Project context
