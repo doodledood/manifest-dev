@@ -119,6 +119,7 @@ def method_table() -> dict[str, str]:
 # Holds in part docs/adr/20261202-interaction-and-error-proofing-guidance-across-starter-principles-and-skills.md.
 # Holds in part docs/adr/20261202-situational-tone-voice-boundaries-and-opt-in-redesign-transitions.md.
 # Holds in part docs/adr/20261202-visual-hierarchy-de-emphasis-destructive-restraint-and-ui-craft-defaults.md.
+# Holds in part docs/adr/20261203-architecture-starter-broadens-to-composing-existing-mechanisms.md.
 def test_every_starter_set_keeps_the_shape_setup_reads() -> None:
     failures = {p.name: set_errors(p) for p in sorted(SETS.glob("*.md"))}
     failures = {name: errs for name, errs in failures.items() if errs}

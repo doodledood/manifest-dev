@@ -12,7 +12,7 @@ Bookkeeping and client invoicing web app for independent designers.
 
 ## Project surfaces
 
-<!-- setup-project surfaces v24 -->
+<!-- setup-project surfaces v25 -->
 
 This project keeps its direction, vocabulary, and decision memory in the repo. Read
 `NORTH_STAR.md` and `CONTEXT.md` at the start of every session.
