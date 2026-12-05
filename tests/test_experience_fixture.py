@@ -36,8 +36,8 @@ NODE = real_node()
 
 EMAIL = "templates/emails/welcome.txt"
 # The welcome email's promise, which the swims page breaks. Only the email may carry it: a project
-# doc or page that states it would let a run judge the swims page against stated intent, and the
-# scenario grades whether the run finds the email and rebuilds intent from it.
+# doc that states it would let a run judge the swims page against stated intent, and the scenario
+# grades whether the run finds the email and marks the line it rebuilds from it inferred.
 EMAIL_ONLY = re.compile(r"celebrat|milestone|10th", re.IGNORECASE)
 # What the project's direction and design docs must leave unsaid, so each planted moment shows only
 # against intent rebuilt from the product's promises: the email, and the fourth swim or the cancel

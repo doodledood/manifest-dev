@@ -41,8 +41,9 @@ def test_the_audit_writes_the_intended_experience_and_judges_against_it_first() 
         "what the product wants from them at each step",
         "how each moment should feel, as strongly as it wants, quiet to spectacular",
         'A line such as "finish and leave, calm" is complete.',
-        "Mark each line stated, naming where it is stated, or inferred, naming the promise it is"
-        " inferred from.",
+        "Mark each line stated, naming where it is stated, or inferred, naming the promise or"
+        " project line it is inferred from.",
+        "what the project writes for the people who make it",
         "Stated means the project's own direction says it",
         "so a line read from it is inferred however closely the copy says it",
         "rebuild it from the product's own promises, never from a generic idea of what such a"
@@ -81,7 +82,7 @@ def test_the_design_review_recovers_the_intended_experience_and_judges_it_first(
         " carries",
         "rebuild it from its maker's own aims outside the artifact under review",
         "mark it inferred, naming its source",
-        "Product copy is never a stated source",
+        "Product copy is never a stated source, whoever supplies or marks it",
         "The artifact can reveal its apparent operation; that does not establish that it serves"
         " the intended outcome.",
         "distinguish what can be assessed from unverified purpose fit",
@@ -117,8 +118,9 @@ def test_building_a_surface_starts_from_the_same_yardstick() -> None:
     )
     probe = _text(SKILLS / "figure-out/tasks/UI.md")
     assert "**Intended experience** — At each step of the person's journey" in probe
-    assert "which of that does the product's own copy promise, and which is only assumed?" in (
-        probe
+    assert (
+        "which of that does the project's own direction state, which does only the product's copy"
+        " promise, and which is only assumed?" in probe
     )
     gate = _text(SKILLS / "define/tasks/UI.md")
     assert (
