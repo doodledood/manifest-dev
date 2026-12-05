@@ -30,7 +30,9 @@ CAUSE_LINES = {
 
 
 def _audit_skills() -> dict[str, Path]:
-    return {path.parent.name: path for path in PLUGINS.glob("*/skills/audit-*/SKILL.md")}
+    return {
+        path.parent.name: path for path in PLUGINS.glob("*/skills/audit-*/SKILL.md")
+    }
 
 
 def test_every_audit_skill_names_its_cause_line() -> None:
@@ -46,24 +48,24 @@ def test_every_audit_skill_names_its_cause_line() -> None:
 @pytest.mark.parametrize("skill", sorted(CAUSE_LINES))
 def test_audit_skill_keeps_its_cause_line(skill: str) -> None:
     text = _audit_skills()[skill].read_text(encoding="utf-8")
-    assert CAUSE_LINES[skill] in text, (
-        f"{skill} lost its line asking for the cause behind its findings: {CAUSE_LINES[skill]!r}"
-    )
+    assert (
+        CAUSE_LINES[skill] in text
+    ), f"{skill} lost its line asking for the cause behind its findings: {CAUSE_LINES[skill]!r}"
 
 
 def test_review_design_reports_a_harmful_rule_on_the_rule() -> None:
     text = REVIEW_DESIGN.read_text(encoding="utf-8")
-    assert "following it is no defect of the artifact" in text, (
-        "following a stated rule stays no defect of the artifact"
-    )
+    assert (
+        "following it is no defect of the artifact" in text
+    ), "following a stated rule stays no defect of the artifact"
     assert (
         "Where the rendered evidence shows the rule itself harming the audience in their "
         "actual use" in text
         and "report a finding on the rule, named, for its owner to decide" in text
     ), "a rule shown harming people is reported on the rule, for its owner to decide"
-    assert "raises no finding" not in text, (
-        "a followed rule must not silence a finding on the rule itself"
-    )
+    assert (
+        "an artifact following it raises no finding" not in text
+    ), "a followed rule must not silence a finding on the rule itself"
 
 
 def test_review_design_groups_findings_by_shared_cause() -> None:
@@ -73,6 +75,6 @@ def test_review_design_groups_findings_by_shared_cause() -> None:
         and "report that cause once, with the findings it produces and the change to the "
         "arrangement that would remove them together" in text
     ), "findings sharing a cause are reported once under it, with the arrangement change"
-    assert "Findings that only look alike share no cause" in text, (
-        "a shared look is not a shared cause"
-    )
+    assert (
+        "Findings that only look alike share no cause" in text
+    ), "a shared look is not a shared cause"

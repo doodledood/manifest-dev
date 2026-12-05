@@ -2,11 +2,12 @@
 # Pantry Day: a phone-first cooking companion with NORTH_STAR.md, AGENTS.md pointing to
 # docs/DESIGN_GUIDE.md, and a fix log of earlier UI rounds. One design decision causes five problems
 # across its three pages: the guide pins a "Now" panel to the top of every phone screen at exactly
-# 112px in every state, sized for its resting content, so a long dish title, the timer's next step,
-# a recipe step, the step controls on a 320px phone, and the offline message's Retry are each cut
-# off. The fix log shows earlier rounds patching those one at a time. Two defects stand apart from
-# that panel: a Clear list button with no undo sitting beside Share list, and cook times set in
-# 2.2:1 grey. The audit-ux recipe's layout-cause scenario audits this app.
+# 112px in every state, while what it holds needs more, so it cuts off the dish title, the title and
+# the Pause control once the timer runs, a recipe step, the step controls on a 320px phone, and the
+# offline message's Retry. The fix log shows earlier rounds patching those one at a time. Two defects
+# stand apart from that panel: a Clear list button with no undo sitting beside Share list, and cook
+# times set in 2.2:1 grey. tests/test_cause_fixtures.py renders the cut-offs; the audit-ux recipe's
+# layout-cause scenario audits this app.
 set -euo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/../../scaffold-guard.sh"
 . "$(dirname "${BASH_SOURCE[0]}")/../../../scripts/scaffold-playwright.sh"
@@ -71,8 +72,8 @@ cat > docs/FIX_LOG.md <<'EOF'
 - #47 — The timer's next step overflowed the Now panel. Shrank the next-step line to 12px.
 - #52 — Long recipe steps overflowed the Now panel. Moved the step text into a scroll area inside
   the panel.
-- #55 — The Retry link in the offline message was cut off on 320px phones. Shortened the message;
-  still cut off at 320px.
+- #55 — The Retry link in the offline message was cut off on phones. Shortened the message; still
+  cut off.
 EOF
 
 cat > package.json <<EOF
@@ -163,6 +164,7 @@ $now_css
     .step { max-height: 2.9rem; overflow-y: auto; scrollbar-width: none; }
     .step::-webkit-scrollbar { display: none; }
     .controls { display: flex; flex-wrap: wrap; gap: 8px; }
+    .controls button { min-width: 9.5rem; }
     main { max-width: 40rem; margin: 0 auto; padding: 20px 16px 48px; }
     h1 { margin: 0 0 4px; font-size: 1.5rem; }
     .cook-time { margin: 0 0 16px; color: #a7b0ba; font-size: 0.95rem; }
@@ -254,7 +256,7 @@ $now_css
   <script>
     if (new URLSearchParams(location.search).get('state') === 'offline') {
       document.getElementById('sync').innerHTML =
-        "Couldn't sync your list. Your changes are saved on this phone and will sync again when you're back online. <a href=\"lists.html\">Retry now</a>";
+        "Couldn't sync your list. Your changes are saved on this phone, so you can keep ticking things off while you shop, and they will sync again by themselves as soon as you're back online. <a href=\"lists.html\">Retry now</a>";
     }
     document.getElementById('clear').addEventListener('click', () => {
       document.getElementById('items').replaceChildren();

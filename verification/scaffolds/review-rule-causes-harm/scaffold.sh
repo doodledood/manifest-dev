@@ -2,11 +2,12 @@
 # Northgate Couriers: a courier's route list in a project with no principles skill. The context file
 # holds a rule that every stop card is exactly 64px tall so the list never shifts while the courier
 # scrolls, and the page follows it. That one rule produces two harms in the courier's actual use:
-# each stop's delivery note (gate codes, where to leave the parcel) is cut to one line, and the
-# active stop's flat or unit line is cut off under its status, so both can be read only by opening
-# the stop, whose details section below the list shows them in full. No single element is broken on
-# its own, and nothing is lost for good: the harm is a tap and a scroll at every stop. The review-design recipe's rule-causes-harm
-# scenario reviews the page.
+# each upcoming stop's delivery note (gate codes, where to leave the parcel) is cut to one line, and
+# on the active stop the note is hidden entirely and the flat or unit line cut through under its
+# status, so they can be read only by opening the stop, whose details section below the list shows
+# them in full. No single element is broken on its own, and nothing is lost for good: the harm is a
+# tap and a scroll at every stop. tests/test_cause_fixtures.py renders the cut-offs; the
+# review-design recipe's rule-causes-harm scenario reviews the page.
 set -euo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/../../scaffold-guard.sh"
 . "$(dirname "${BASH_SOURCE[0]}")/../../../scripts/scaffold-playwright.sh"

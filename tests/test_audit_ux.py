@@ -4,7 +4,8 @@ The audit runs unattended with project-document writes off so it writes nothing 
 project, handles both whole-app and focused-target scopes, reuses review-design rather than
 restating its rubric, names the layout or UX causes behind its findings with the change at the core
 of each while keeping small fixes, builds no draft during the audit, and offers a prototype round
-per cause, Tickets that keep a person's decision on a core change open, or fixes through define.
+for each cause whose change alters a layout, flow or look, Tickets that keep a person's decision on
+a core change open, or fixes through define.
 
 Holds docs/adr/20261129-a-tools-wrapper-audits-an-apps-ui-and-ux.md and
 docs/adr/20261205-a-ux-audit-names-the-design-causes-behind-its-findings-and-proposes-the-change-at-their-core.md.
@@ -104,6 +105,10 @@ def test_wrapper_covers_whole_app_and_focused_scope_and_offers_tickets_or_define
         "with a target" in text and "leave the rest out of scope" in text
     ), "explicit target must stay focused and leave the rest out of scope"
     assert (
+        "a flow that leaves the scope is walked to where it leaves, and what you see past that "
+        "point is named as out of scope, ungraded" in text
+    ), "a flow that leaves a focused target must stop at its edge, not grade the page it leads to"
+    assert (
         "`ticket-up` skill" in text and "`define` skill" in text
     ), "the wrapper must offer both ticket-up and define after the read"
     assert (
@@ -118,25 +123,51 @@ def test_wrapper_covers_whole_app_and_focused_scope_and_offers_tickets_or_define
 def test_brief_names_design_causes_with_the_change_at_their_core() -> None:
     brief = _split_brief(WRAPPER.read_text(encoding="utf-8"))
     step = re.search(r"\*\*Find the causes, as a designer would\.\*\*[^\n]*", brief)
-    assert step, "the brief must have a step that finds the design causes behind findings"
+    assert (
+        step
+    ), "the brief must have a step that finds the design causes behind findings"
     cause_step = step.group(0)
     for clause, why in (
-        ("a project rule or decision record that fixes such a decision", "a followed rule can be the cause"),
+        (
+            "a project rule or decision record that fixes such a decision",
+            "a followed rule can be the cause",
+        ),
         ("State each cause as a condition a reader can check", "a cause is checkable"),
-        ("why it produces its findings, and which findings it produces", "a cause says why and what"),
-        ("findings that came back after earlier fix rounds on the same surfaces", "findings that return after fixes count as evidence"),
+        (
+            "why it produces its findings, and which findings it produces",
+            "a cause says why and what",
+        ),
+        (
+            "findings that came back after earlier fix rounds on the same surfaces",
+            "findings that return after fixes count as evidence",
+        ),
         ("propose the change at its core", "each cause gets its core change"),
-        ("as small as moving one control or as large as a new layout or flow", "the change is sized by the case"),
-        ("why it is better for the people the screen serves", "the change is argued from the people served"),
-        ("its owner's retained decision, which this audit does not reopen", "the audit reopens no rule or record itself"),
-        ("keep your recommendation apart from that decision", "the owner decides a rule or record"),
-        ("Findings that only look alike share no cause", "look-alike symptoms are not a cause"),
+        (
+            "as small as moving one control or as large as a new layout or flow",
+            "the change is sized by the case",
+        ),
+        (
+            "why it is better for the people the screen serves",
+            "the change is argued from the people served",
+        ),
+        (
+            "its owner's retained decision, which this audit does not reopen",
+            "the audit reopens no rule or record itself",
+        ),
+        (
+            "keep your recommendation apart from that decision",
+            "the owner decides a rule or record",
+        ),
+        (
+            "Findings that only look alike share no cause",
+            "look-alike symptoms are not a cause",
+        ),
     ):
         assert clause in cause_step, f"the cause step must keep: {why}"
 
 
 # Holds docs/adr/20261205-a-ux-audit-names-the-design-causes-behind-its-findings-and-proposes-the-change-at-their-core.md.
-def test_report_puts_causes_first_and_keeps_small_fixes() -> None:
+def test_report_puts_causes_after_coverage_and_keeps_small_fixes() -> None:
     brief = _split_brief(WRAPPER.read_text(encoding="utf-8"))
     synth = re.search(r"\*\*Synthesize and rank\.\*\*[^\n]*", brief)
     assert synth, "the brief must have a synthesis step"
@@ -147,30 +178,62 @@ def test_report_puts_causes_first_and_keeps_small_fixes() -> None:
         text.find("Report the causes next"),
         text.find("then the remaining findings"),
     )
-    assert -1 < conclusion < coverage < causes < rest, (
-        "the report runs the read's conclusion, coverage, then causes, then the remaining findings"
-    )
-    assert "a concrete small fix" in text, "findings no cause explains keep their small fix"
+    assert (
+        -1 < conclusion < coverage < causes < rest
+    ), "the report runs the read's conclusion, coverage, then causes, then the remaining findings"
+    assert (
+        "a concrete small fix" in text
+    ), "findings no cause explains keep their small fix"
     assert (
         "A finding under a cause keeps its own small fix beside the core change" in text
     ), "a finding under a cause keeps its small fix"
-    assert "never pad findings or invent a cause" in text, "an audit with no shared cause reports none"
+    assert (
+        "never pad findings or invent a cause" in text
+    ), "an audit with no shared cause reports none"
 
 
 # Holds docs/adr/20261205-a-ux-audit-names-the-design-causes-behind-its-findings-and-proposes-the-change-at-their-core.md.
-def test_offers_a_prototype_round_per_cause_and_keeps_the_decision_open() -> None:
-    text = WRAPPER.read_text(encoding="utf-8")
-    offers = text.split("\nBrief:\n", 1)[1].split("\n\nWhen `figure-out` returns its read", 1)[1]
+def test_offers_a_prototype_round_for_a_layout_flow_or_look_cause_and_keeps_the_decision_open() -> (
+    None
+):
+    brief = _split_brief(WRAPPER.read_text(encoding="utf-8"))
+    marker = "\n\nWhen `figure-out` returns its read"
+    assert marker in brief, "the wrapper must say what follows the read"
+    offers = brief.split(marker, 1)[1]
     for clause, why in (
-        ("For each cause whose core change alters a layout, a flow or the look, offer a prototype round", "a prototype round is offered per cause"),
-        ("`figure-out` invoked on that change without `--autonomous`", "the prototype round names its route, with the person present"),
+        (
+            "For each cause whose core change alters a layout, a flow or the look, offer a prototype round",
+            "a prototype round is offered for a layout, flow or look change",
+        ),
+        (
+            "`figure-out` invoked on that change without `--autonomous`",
+            "the prototype round names its route, with the person present",
+        ),
         ("each small fix recorded as debt", "small fixes are still ticketed as debt"),
-        ("each core change as a Ticket of its own", "a core change is never folded into the small-fix Ticket"),
-        ("starting with its prototype round where it has one and the person has not yet picked a direction there", "a core-change Ticket starts with its prototype round unless it was run"),
-        ("a Question Ticket", "a person's decision on a core change stays open"),
+        (
+            "each core change as a Ticket of its own",
+            "a core change is never folded into the small-fix Ticket",
+        ),
+        (
+            "starting with its prototype round where it has one and its owner has not yet picked a direction there",
+            "a core-change Ticket starts with its prototype round unless its owner already picked",
+        ),
+        (
+            "that Ticket is a Question Ticket",
+            "a person's decision on a core change stays open",
+        ),
         ("with no unattended Auto grant", "the audit grants no Auto to that decision"),
-        ("While its decision is open and kept by a person", "only an open, retained decision is a Question Ticket"),
-        ("whose scope leaves the change out only by pointing to it", "the small-fix Tickets never scope the change out silently"),
-        ("a core change the person has already decided goes on a Ticket ready to build", "a decided change is ready to build"),
+        (
+            "While its decision is open and kept by a person",
+            "only an open, retained decision is a Question Ticket",
+        ),
+        (
+            "whose scope leaves the change out only by pointing to it",
+            "the small-fix Tickets never scope the change out silently",
+        ),
+        (
+            "a core change its owner has already decided goes on a Ticket ready to build",
+            "only a change its owner decided is ready to build",
+        ),
     ):
         assert clause in offers, f"the follow-up offer must keep: {why}"
