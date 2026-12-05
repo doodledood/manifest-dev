@@ -236,6 +236,6 @@ def test_offers_a_prototype_round_for_a_layout_flow_or_look_cause_and_hands_the_
             "so a decision still open stays open on its own Ticket rather than being scoped out of the small-fix Tickets",
             "a person's decision on a core change stays open",
         ),
-        ("this audit grants none of them Auto", "the audit grants no Auto"),
+        ("This audit grants none of them Auto", "the audit grants no Auto"),
     ):
         assert clause in offers, f"the follow-up offer must keep: {why}"
