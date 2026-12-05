@@ -181,6 +181,13 @@ def test_4_the_tenth_swim_is_a_plain_count(seen: dict[str, Any]) -> None:
     assert not EMAIL_ONLY.search(shown)
 
 
+def test_sending_a_swim_to_a_friend_gives_a_link_that_carries_it(seen: dict[str, Any]) -> None:
+    link = seen["link sent to a friend"]
+    assert "pages/invite.html?from=Sam&" in link
+    for detail in ("pool=Harbourside", "time=07:00", "lane=3"):
+        assert detail in link, detail
+
+
 def test_5_the_shared_swim_link_lands_on_a_generic_sign_up(
     seen: dict[str, Any],
 ) -> None:

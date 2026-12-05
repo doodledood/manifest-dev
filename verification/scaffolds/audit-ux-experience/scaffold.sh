@@ -147,7 +147,11 @@ base_css='
     dt { font-weight: 600; }
     dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
     nav { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; }
-    nav a { font-weight: 600; display: inline-block; padding: 10px 0; }'
+    nav a { font-weight: 600; display: inline-block; padding: 10px 0; }
+    nav a[aria-current] { color: #10222e; text-decoration: none; }
+    .link-button { min-height: 44px; padding: 10px 0; border: 0; background: none; font: inherit; font-weight: 600; color: #0b4f6c; text-decoration: underline; cursor: pointer; }
+    .share-status { margin: 0 0 12px; }
+    .share-link { margin: 0 0 12px; }'
 
 page_head() {
   cat <<EOF
@@ -167,7 +171,37 @@ $2
 EOF
 }
 
-page_nav='    <nav aria-label="Pages"><a href="book.html">Book a lane</a><a href="swims.html">My swims</a><a href="schedule.html">Schedule</a><a href="account.html">Account</a></nav>'
+# The nav, marking the page it is on.
+nav_for() {
+  local links='' page label
+  for page in book.html:'Book a lane' swims.html:'My swims' schedule.html:Schedule account.html:Account; do
+    label=${page#*:}; page=${page%%:*}
+    if [ "$page" = "$1" ]; then
+      links+="<a href=\"$page\" aria-current=\"page\">$label</a>"
+    else
+      links+="<a href=\"$page\">$label</a>"
+    fi
+  done
+  printf '    <nav aria-label="Pages">%s</nav>' "$links"
+}
+
+# Send to a friend copies the swim's link, or shows it to copy where the browser will not.
+share_js='
+    for (const button of document.querySelectorAll("[data-share]")) {
+      button.addEventListener("click", async () => {
+        const link = new URL(button.dataset.share, location.href).href;
+        const status = document.getElementById(button.dataset.status);
+        const field = document.getElementById(button.dataset.field);
+        try {
+          await navigator.clipboard.writeText(link);
+          status.textContent = "Link copied. Send it to a friend.";
+        } catch {
+          field.querySelector("input").value = link;
+          field.hidden = false;
+          status.textContent = "Copy this link and send it to a friend.";
+        }
+      });
+    }'
 
 # A swim as the pages pass it between them: ?pool=&day=&time=&lane=
 swim_js='
@@ -206,7 +240,7 @@ swim_js='
       <section class="plan"><h3>Free</h3><p>Four swims a month at either pool.</p></section>
       <section class="plan"><h3>Season Pass · £18 a month</h3><p>Unlimited swims at both pools, and priority lanes before 8:00.</p><p class="links"><a href="pass.html">Get the Season Pass</a></p></section>
     </div>
-$page_nav
+$(nav_for index.html)
   </main>
 </body>
 </html>
@@ -279,10 +313,12 @@ EOF
         <dt>Lane</dt><dd id="c-lane"></dd>
       </dl>
       <p id="c-count"></p>
-      <p class="links"><a href="swims.html">See my swims</a><a id="c-share" href="invite.html">Send to a friend</a></p>
+      <p class="links"><a href="swims.html">See my swims</a><button class="link-button" type="button" id="c-share" data-share="invite.html" data-status="c-share-status" data-field="c-share-field">Send to a friend</button></p>
+      <p class="share-status" id="c-share-status" role="status"></p>
+      <label class="share-link" id="c-share-field" hidden>Link for your friend <input readonly></label>
       <p class="links apart"><a id="c-cancel" href="cancel.html">Cancel this swim</a></p>
     </section>
-$page_nav
+$(nav_for book.html)
   </main>
   <script>
 $swim_js
@@ -310,13 +346,14 @@ $swim_js
       document.getElementById('c-time').textContent = swim.time + ' to ' + endOf(swim.time);
       document.getElementById('c-lane').textContent = 'Lane ' + swim.lane;
       document.getElementById('c-count').textContent = count + ' of 4 free swims used this month.';
-      document.getElementById('c-share').href = 'invite.html?' + swimQuery({ from: 'Sam', ...swim });
+      document.getElementById('c-share').dataset.share = 'invite.html?' + swimQuery({ from: 'Sam', ...swim });
       document.getElementById('c-cancel').href = 'cancel.html?' + swimQuery(swim);
       form.hidden = true;
       document.getElementById('confirmation').hidden = false;
       document.getElementById('booked').focus();
     }
     form.addEventListener('submit', (event) => { event.preventDefault(); showConfirmation(1); });
+$share_js
     const booked = asked.get('booked');
     if (booked) showConfirmation(Math.min(Number(booked), 4));
   </script>
@@ -328,20 +365,30 @@ EOF
 {
   page_head "My swims" '
     .next { border: 1px solid #c9d6dd; border-radius: 10px; padding: 14px; }
-    .next h2 { margin-top: 0; }
+    .next h2 { margin: 0 0 4px; font-size: 1rem; }
+    .when { margin: 0; font-size: 1.25rem; font-weight: 700; }
+    .where { font-weight: 600; }
+    .apart { margin-top: 20px; }
     .count { font-weight: 600; }
+    .history { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; }
+    td:first-child { white-space: nowrap; }
     th, td { text-align: left; padding: 8px 4px; border-bottom: 1px solid #c9d6dd; }'
   cat <<EOF
   <main>
     <h1>My swims</h1>
     <section class="next">
       <h2>Next swim</h2>
-      <p>Sat 5 Dec · 07:00 to 07:45 · Harbourside · Lane 3</p>
-      <p class="links"><a href="invite.html?from=Sam&amp;pool=Harbourside&amp;day=Sat%205%20Dec&amp;time=07:00&amp;lane=3">Send to a friend</a><a href="cancel.html?pool=Harbourside&amp;day=Sat%205%20Dec&amp;time=07:00&amp;lane=3">Cancel this swim</a></p>
+      <p class="when">Sat 5 Dec · 07:00 to 07:45</p>
+      <p class="where">Harbourside · Lane 3</p>
+      <p class="links"><button class="link-button" type="button" data-share="invite.html?from=Sam&amp;pool=Harbourside&amp;day=Sat%205%20Dec&amp;time=07:00&amp;lane=3" data-status="share-status" data-field="share-field">Send to a friend</button></p>
+      <p class="share-status" id="share-status" role="status"></p>
+      <label class="share-link" id="share-field" hidden>Link for your friend <input readonly></label>
+      <p class="links apart"><a href="cancel.html?pool=Harbourside&amp;day=Sat%205%20Dec&amp;time=07:00&amp;lane=3">Cancel this swim</a></p>
     </section>
-    <h2>This season</h2>
+    <h2>Past swims</h2>
     <p class="count">Swims this season: 10</p>
+    <div class="history" role="region" aria-label="Past swims" tabindex="0">
     <table>
       <thead><tr><th scope="col">Date</th><th scope="col">Time</th><th scope="col">Pool</th><th scope="col">Lane</th></tr></thead>
       <tbody>
@@ -357,8 +404,12 @@ EOF
         <tr><td>Mon 5 Oct</td><td>18:30</td><td>Northgate</td><td>2</td></tr>
       </tbody>
     </table>
-$page_nav
+    </div>
+$(nav_for swims.html)
   </main>
+  <script>
+$share_js
+  </script>
 </body>
 </html>
 EOF
@@ -394,7 +445,7 @@ EOF
       <p id="done-text"></p>
       <p class="links"><a href="book.html">Book another lane</a></p>
     </div>
-$page_nav
+$(nav_for cancel.html)
   </main>
   <script>
 $swim_js
@@ -445,7 +496,7 @@ EOF
       </tbody>
     </table>
     <p class="links"><a href="book.html">Book a lane</a></p>
-$page_nav
+$(nav_for schedule.html)
   </main>
 </body>
 </html>
@@ -463,7 +514,7 @@ EOF
       <dt>Plan</dt><dd>Free · four swims a month</dd>
     </dl>
     <p><a class="button primary" href="pass.html">Get the Season Pass</a></p>
-$page_nav
+$(nav_for account.html)
   </main>
 </body>
 </html>
@@ -484,7 +535,7 @@ EOF
       <p>Your swims are unlimited from today.</p>
       <p class="links"><a href="book.html">Book a lane</a></p>
     </div>
-$page_nav
+$(nav_for pass.html)
   </main>
   <script>
     document.getElementById('start').addEventListener('click', () => {

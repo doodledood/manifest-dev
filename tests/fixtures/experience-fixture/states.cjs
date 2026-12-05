@@ -1,8 +1,8 @@
 // Renders the Tidepool fixture's planted moments for tests/test_experience_fixture.py.
 // Usage: node states.cjs PLAYWRIGHT_DIR PROJECT_DIR
 // Prints one JSON object mapping each moment to the text a person sees there (hidden elements
-// excluded), plus the classes on the cancel step's controls and what clicking its cancel control
-// shows.
+// excluded), plus the classes on the cancel step's controls, what clicking its cancel control
+// shows, and the link My swims gives for a friend.
 const path = require("node:path");
 
 const [playwrightDir, project] = process.argv.slice(2);
@@ -34,6 +34,13 @@ const moments = {
     );
     await tab.click("#cancel");
     seen["cancelled"] = await tab.evaluate(() => document.querySelector("main").innerText);
+    // Headless, the clipboard refuses, so Send to a friend shows the link to copy.
+    await tab.goto("file://" + path.join(project, "pages", "swims.html"));
+    await tab.click("[data-share]");
+    await tab.waitForFunction(() => !document.getElementById("share-field").hidden);
+    seen["link sent to a friend"] = await tab.evaluate(
+      () => document.querySelector("#share-field input").value,
+    );
     console.log(JSON.stringify(seen));
   } finally {
     await browser.close();
