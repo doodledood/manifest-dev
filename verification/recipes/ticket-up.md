@@ -14,7 +14,7 @@ Writes self-sufficient Tickets into the project's Ticket store — from a Manife
 - Phrases its description matches: "create tickets", "ticket up the plan", "hand this to a teammate".
 - figure-out when questions stop depending on each other; `run-ticket` for follow-ups; audits such as `audit-ux` for the findings they hand over; `orchestrate` for the debt Tickets it writes, the tracked doc-upkeep Tickets and product-inquiry Tickets it commissions, and the Auto grants it makes.
 - From a Manifest it splits by Deliverable only when asked for delegation.
-- Findings from an audit, a review or another Ticket are grouped by the cause their source names, where it names one. A remedy whose decision is open goes on a Question Ticket of its own, linked from the Shaped Tickets for the rest. A decision is open when the project's instructions leave it to a named person, or when the remedy changes a layout, a flow or the look and has more than one reasonable answer.
+- Findings from an audit, a review or another Ticket are grouped by the cause their source names, where it names one. A remedy whose decision is open goes on a Question Ticket of its own, linked from the Shaped Tickets for the rest. A decision is open when the project's instructions leave it to a named person, or when the remedy changes a layout, a flow or the look, has more than one reasonable answer, and the instructions do not delegate that choice to whoever does the work.
 - Follow-ups carry Auto only when a person, or `orchestrate --autonomous` under the grant criterion, grants it at that step, whatever the source carries; the run that found the work never does.
 - Venues: a file store, GitHub Issues, or another tracker named in the store config.
 

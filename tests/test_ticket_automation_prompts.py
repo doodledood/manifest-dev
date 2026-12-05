@@ -416,8 +416,8 @@ def test_ticket_up_keeps_a_persons_decision_on_findings_open() -> None:
             "a rule or record is always its owner's decision",
         ),
         (
-            "while the remedy changes a layout, a flow or the look and has more than one reasonable answer",
-            "a layout, flow or look remedy with several answers is open",
+            "while the remedy changes a layout, a flow or the look, has more than one reasonable answer, and the applicable instructions do not delegate that choice to whoever does the work",
+            "a layout, flow or look remedy with several answers is open unless that choice is delegated",
         ),
         (
             "A fix with one reasonable answer that brings the product to a standard the finding names, the project's own or a general one, is no such decision",
