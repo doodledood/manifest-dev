@@ -387,12 +387,12 @@ def test_ticket_up_keeps_a_persons_decision_on_findings_open() -> None:
         "findings an audit or review hands over" in text
     ), "findings from an audit or review with no source Ticket enter ticket-up"
     lead, next_lead = (
-        "**Findings input keeps a person's decision open.**",
+        "**Findings input.**",
         "**Follow-up input remains distinct",
     )
     assert (
         lead in text and next_lead in text
-    ), "the findings rule keeps its own paragraph"
+    ), "the findings rules keep their own paragraphs"
     findings = text.split(lead, 1)[1].split(next_lead, 1)[0]
     for clause, why in (
         (
@@ -416,8 +416,8 @@ def test_ticket_up_keeps_a_persons_decision_on_findings_open() -> None:
             "a rule or record is always its owner's decision",
         ),
         (
-            "more than one reasonable answer that would change what is built",
-            "a remedy with several answers is open",
+            "while the remedy changes a layout, a flow or the look and has more than one reasonable answer",
+            "a layout, flow or look remedy with several answers is open",
         ),
         (
             "A fix with one reasonable answer that brings the product to a standard the finding names, the project's own or a general one, is no such decision",

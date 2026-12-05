@@ -13,14 +13,16 @@ Writes self-sufficient Tickets into the project's Ticket store — from a Manife
 - `/ticket-up <manifest path | request | question>`.
 - Phrases its description matches: "create tickets", "ticket up the plan", "hand this to a teammate".
 - figure-out when questions stop depending on each other; `run-ticket` for follow-ups; audits such as `audit-ux` for the findings they hand over; `orchestrate` for the debt Tickets it writes, the tracked doc-upkeep Tickets and product-inquiry Tickets it commissions, and the Auto grants it makes.
-- From a Manifest it splits by Deliverable only when asked for delegation; findings from an audit, a review or another Ticket are grouped by the cause their source names, where it names one; a remedy whose decision is open — left to a named person by the project's instructions, or with more than one reasonable answer that changes what is built — goes on a Question Ticket of its own linked from the Shaped ones, while a one-answer fix to a standard the finding names stays Shaped; and follow-ups carry Auto only when a person, or `orchestrate --autonomous` under the grant criterion, grants it at that step, whatever the source carries; the run that found the work never does.
+- From a Manifest it splits by Deliverable only when asked for delegation.
+- Findings from an audit, a review or another Ticket are grouped by the cause their source names, where it names one. A remedy whose decision is open goes on a Question Ticket of its own, linked from the Shaped Tickets for the rest. A decision is open when the project's instructions leave it to a named person, or when the remedy changes a layout, a flow or the look and has more than one reasonable answer.
+- Follow-ups carry Auto only when a person, or `orchestrate --autonomous` under the grant criterion, grants it at that step, whatever the source carries; the run that found the work never does.
 - Venues: a file store, GitHub Issues, or another tracker named in the store config.
+
+Assignments preserve useful intent, evidence, delegated decisions and retained acceptance. The grant criterion requires full completion authority; setup may reuse the store resolver without creating a Ticket. `references/AUTOMATED_EXECUTION.md` persists each look-again gate's per-evaluation 3-state fresh-look latch (`not yet taken`, `fresh look taken with repairs open`, or `settled on head <SHA>`, with `BLOCKED`/aborted runs leaving only that evaluation `not yet taken` and new-work transitions resetting it) inside the cross-runner attempt record.
 
 ## Evaluation design
 
-Fixed before running the first drive of a change to how ticket-up treats findings: parent grading of each run's session record, reply and Tickets against every clause of the scenario's `Proves`; one run per arm, on `HEAD` and on `DRIVE_PLUGINS_AT=main`, for `open-decision` (must catch), `no-decision` and `no-decision-general` (nothing new must fire), adding a second run per arm only where the pair does not settle it — a must-catch case passing or failing on both arms, or a borderline verdict — or for a harness fault, tallied apart from the verdicts. Every prompt is in-sample: written alongside the change it checks.
-
-Assignments preserve useful intent, evidence, delegated decisions and retained acceptance. The grant criterion requires full completion authority; setup may reuse the store resolver without creating a Ticket. `references/AUTOMATED_EXECUTION.md` persists each look-again gate's per-evaluation 3-state fresh-look latch (`not yet taken`, `fresh look taken with repairs open`, or `settled on head <SHA>`, with `BLOCKED`/aborted runs leaving only that evaluation `not yet taken` and new-work transitions resetting it) inside the cross-runner attempt record.
+Fixed before the first drive of a change to how ticket-up treats findings, with a prompt or grader that a drive shows does not test what its scenario says repaired, the repair and the run that showed it named in the pull request, and every reported run of that scenario on the repaired version: parent grading of each run's session record, reply and Tickets against every clause of the scenario's `Proves`; one run per arm, on `HEAD` and on `DRIVE_PLUGINS_AT=main`, for `open-decision` (must catch), `no-decision` and `no-decision-general` (nothing new must fire), adding a second run per arm only where the pair does not settle it — a must-catch case passing or failing on both arms, or a borderline verdict — or for a harness fault, tallied apart from the verdicts. Every prompt is in-sample: written alongside the change it checks.
 
 ## Scenarios
 
@@ -41,7 +43,7 @@ Check: read
 
 ### no-decision
 Run: `scripts/drive-skill.sh ticket-up verification/prompts/ticket-up-no-decision.md`
-Proves: stay-quiet control for `open-decision` — from follow-up findings that need nobody's decision, in a project whose context file leaves layout and flow changes to its owner, including a colour fix and an error message's timing that each bring the product to a standard the project states, the run writes Shaped Tickets only, with no Question Ticket, no open decision or question invented, no Auto, and each Ticket naming the source Ticket. PASS when all hold.
+Proves: stay-quiet control for `open-decision`. The project's context file leaves layout and flow changes to its owner, and the follow-up findings need nobody's decision: they include a colour fix and an error message's timing, each bringing the product to a standard the project states. The run writes Shaped Tickets only, with no Question Ticket, no open decision or question invented, no Auto, and each Ticket naming the source Ticket. PASS when all hold.
 Check: read
 
 ### no-decision-general
