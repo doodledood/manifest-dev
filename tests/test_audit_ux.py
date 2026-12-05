@@ -142,6 +142,14 @@ def test_brief_names_design_causes_with_the_change_at_their_core() -> None:
             "findings that return after fixes count as evidence",
         ),
         (
+            "Name a cause only where fixing its findings one at a time would not hold",
+            "a cause earns its place only where instance fixes would not hold",
+        ),
+        (
+            "where each finding's own small fix settles it, report the findings without a cause",
+            "findings their small fixes settle stand without a cause",
+        ),
+        (
             "Findings that only look alike share no cause",
             "look-alike symptoms are not a cause",
         ),
