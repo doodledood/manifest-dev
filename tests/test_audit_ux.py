@@ -147,9 +147,7 @@ def test_brief_names_design_causes_with_the_change_at_their_core() -> None:
         ),
     ):
         assert clause in cause_step, f"the cause step must keep: {why}"
-    core = re.search(
-        r"\*\*Propose the change at each cause's core\.\*\*[^\n]*", brief
-    )
+    core = re.search(r"\*\*Propose the change at each cause's core\.\*\*[^\n]*", brief)
     assert core, "the brief must have a step proposing each cause's core change"
     core_step = core.group(0)
     for clause, why in (
