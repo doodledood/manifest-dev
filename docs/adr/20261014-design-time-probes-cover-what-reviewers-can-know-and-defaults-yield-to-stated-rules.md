@@ -1,7 +1,7 @@
 # ADR: Design-time probes cover what the reviewers can know, and every shipped default yields to the user's and the project's rules
 
 ## Status
-Accepted — narrowed by 20261117-a-review-holds-work-to-the-projects-principles-unless-a-person-chose-the-departure: a project principle also raises findings where a shipped default raises none
+Accepted — narrowed by 20261117-a-review-holds-work-to-the-projects-principles-unless-a-person-chose-the-departure: a project principle also raises findings where a shipped default raises none; narrowed by 20261205-a-ux-audit-names-the-design-causes-behind-its-findings-and-proposes-the-change-at-their-core: in `review-design`, a followed rule the rendered evidence shows harming the artifact's people raises a finding on the rule, for its owner to decide
 
 ## Area
 Task guidance
