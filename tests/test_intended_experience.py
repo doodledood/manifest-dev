@@ -81,8 +81,9 @@ def test_the_design_review_recovers_the_intended_experience_and_judges_it_first(
         "mark it stated, naming its source; keep any stated or inferred mark the brief already"
         " carries",
         "rebuild it from its maker's own aims outside the artifact under review",
-        "mark it inferred, naming its source",
-        "Product copy is never a stated source, whoever supplies or marks it",
+        "a project document written for the people who make it",
+        "mark it inferred, naming the promise or project line it rests on",
+        "help pages and other copy — is never a stated source, whoever supplies or marks it",
         "The artifact can reveal its apparent operation; that does not establish that it serves"
         " the intended outcome.",
         "distinguish what can be assessed from unverified purpose fit",
