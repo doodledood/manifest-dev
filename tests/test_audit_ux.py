@@ -132,7 +132,19 @@ def test_brief_names_design_causes_with_the_change_at_their_core() -> None:
             "a project rule or decision record that fixes such a decision",
             "a followed rule can be the cause",
         ),
+        (
+            "Name each cause by the decision that produces its findings, not by the screen or component where they show",
+            "a cause is named by its decision, not its surface",
+        ),
+        (
+            "causes on different screens that trace back to one decision, such as one budget for a screen's space or one rule, are one cause",
+            "causes from one decision on several screens merge into one",
+        ),
         ("State each cause as a condition a reader can check", "a cause is checkable"),
+        (
+            "the rule or decision record that holds it in place, found by searching the project's records and design guides for that value or arrangement, or a note that none was found",
+            "a cause names the record that holds it, found by searching for it",
+        ),
         (
             "why it produces its findings, and which findings it produces",
             "a cause says why and what",
