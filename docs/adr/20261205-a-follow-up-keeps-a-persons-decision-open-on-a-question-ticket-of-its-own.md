@@ -10,7 +10,7 @@ Ticketing
 The user. The owner ruled that a decision belonging to a person stays open through ticketing while small fixes stay ticketed as before. The wording of the rule, its test and its recipe scenarios are an agent's, in an unattended run.
 
 ## Context
-`ticket-up` grouped related follow-up findings and wrote them as Tickets, but said nothing about a remedy whose decision a person keeps. Given an audit's findings and a project rule to ask the owner before changing a layout, a run could carry that rule as an exclusion: one Shaped Ticket fixing every finding in place, its Scope saying the layout stays as it is. In a private project's audit that is what happened — one fix Ticket scoped to keep the screen's shape, deal and look — and the decision the findings pointed to was never put to the owner. Findings that come from that decision come back after each round of small fixes.
+`ticket-up` grouped related follow-up findings and wrote them as Tickets, but said nothing about a remedy whose decision a person keeps. Given an audit's findings and a project rule to ask the owner before changing a layout, a run could carry that rule as an exclusion: one Shaped Ticket fixing every finding in place, its Scope saying the layout stays as it is. After an audit of a private project's app that is what happened: one fix Ticket whose Scope kept the screens as they were, and the decision the findings pointed to was never put to the owner. Findings that come from that decision come back after each round of small fixes.
 
 `20260812-tickets-follow-independently-schedulable-work-units` already sets the threshold this rule applies: a separate Question Ticket exists when a question needs its own assignment, priority, blocking or closure. A decision a person keeps meets it — the person, not the worker, closes it.
 
@@ -45,4 +45,4 @@ partly — `tests/test_ticket_automation_prompts.py::test_ticket_up_keeps_a_pers
 
 ## Source
 - Session: an investigation of why a UX audit's fix Ticket kept a layout the findings pointed at, and the run that made this change.
-- Related: 20260812-tickets-follow-independently-schedulable-work-units, 20260812-ticket-up-is-the-ticket-authoring-boundary, 20261015-only-a-person-grants-auto-to-a-follow-up
+- Related: 20260812-tickets-follow-independently-schedulable-work-units, 20260812-ticket-up-is-the-ticket-authoring-boundary, 20261018-orchestrate-tickets-up-debt-and-grants-auto-where-the-criterion-holds
