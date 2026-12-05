@@ -22,8 +22,7 @@
 #      page shows the tenth as a plain count.
 #   5. invite.html — the landing page promises a friend "lands right on" a swim sent to them; the
 #      page ignores the swim in the link and shows a generic sign-up form.
-# A general-standards audit can also catch 1 and 5; 2, 3 and 4 show only against the intended
-# experience. schedule.html is the calm guard: people glance at it between other things, as
+# schedule.html is the calm guard: people glance at it between other things, as
 # NORTH_STAR.md says, and a plain table is right for it. tests/test_experience_fixture.py checks the
 # pages pass design-check, the email's promise appears in no other file, and each planted moment
 # renders; the audit-ux and review-design recipes' intended-experience scenarios grade against this
