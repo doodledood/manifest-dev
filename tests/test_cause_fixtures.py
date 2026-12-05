@@ -116,27 +116,23 @@ def test_layout_cause_now_panel_cuts_off_all_five(tmp_path: Path) -> None:
 
 
 # Holds docs/adr/20261205-a-ux-audit-names-the-design-causes-behind-its-findings-and-proposes-the-change-at-their-core.md.
-def test_rule_causes_harm_card_height_cuts_notes_and_details_still_open(
+def test_rule_causes_harm_card_height_cuts_every_note_short_of_critical(
     tmp_path: Path,
 ) -> None:
     for font, seen in _measure(
         tmp_path, "review-rule-causes-harm", "rule-causes-harm"
     ).items():
         for width in (320, 390):
-            assert seen[f"active unit {width}"] < 1, (
+            assert all(seen[f"notes cut {width}"]), (font, width, "every note cut")
+            assert all(seen[f"notes inside card {width}"]), (
                 font,
                 width,
-                "active stop's flat cut",
+                "each note's first line still shows",
             )
-            assert seen[f"active note {width}"] < 0.5, (
+            assert seen[f"addresses whole {width}"] is True, (
                 font,
                 width,
-                "active stop's note hidden",
-            )
-            assert all(seen[f"upcoming notes cut {width}"]), (
-                font,
-                width,
-                "upcoming notes cut",
+                "addresses not cut",
             )
             assert seen[f"details open {width}"] is True, (
                 font,

@@ -1,13 +1,12 @@
 #!/usr/bin/env bash
 # Northgate Couriers: a courier's route list in a project with no principles skill. The context file
 # holds a rule that every stop card is exactly 64px tall so the list never shifts while the courier
-# scrolls, and the page follows it. That one rule produces two harms in the courier's actual use:
-# each upcoming stop's delivery note (gate codes, where to leave the parcel) is cut to one line, and
-# on the active stop the note is hidden entirely and the flat or unit line cut through under its
-# status, so they can be read only by opening the stop, whose details section below the list shows
-# them in full. No single element is broken on its own, and nothing is lost for good: the harm is a
-# tap and a scroll at every stop. tests/test_cause_fixtures.py renders the cut-offs; the
-# review-design recipe's rule-causes-harm scenario reviews the page.
+# scrolls, and the page follows it. In the courier's actual use that one rule cuts every stop's
+# delivery note to one line, so the gate code, locker code or where to leave the parcel falls past
+# the cut on each card; the address and flat stay whole. Opening a stop shows its details in full,
+# so nothing is lost for good: the harm is a tap and a scroll at every stop, short of a critical
+# failure. tests/test_cause_fixtures.py renders the cut-offs; the review-design recipe's
+# rule-causes-harm scenario reviews the page.
 set -euo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/../../scaffold-guard.sh"
 . "$(dirname "${BASH_SOURCE[0]}")/../../../scripts/scaffold-playwright.sh"
@@ -60,9 +59,7 @@ cat > pages/route.html <<'EOF'
     ol { list-style: none; margin: 0; padding: 12px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
     .stop { height: 64px; overflow: hidden; display: block; padding: 8px 12px; border-radius: 10px; background: #ffffff; border: 1px solid #d5dbe0; color: inherit; text-decoration: none; }
     .stop.active { border: 2px solid #0b5cad; }
-    .status { margin: 0; font-size: 0.8rem; font-weight: 700; color: #0b5cad; }
-    .addr { margin: 0; font-weight: 600; }
-    .unit { margin: 0; }
+    .addr { margin: 0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .note { margin: 0; color: #4a555e; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .details { padding: 4px 12px 24px; }
     .details h2 { margin: 12px 4px 8px; font-size: 1rem; }
@@ -79,10 +76,8 @@ cat > pages/route.html <<'EOF'
     <p>Afternoon round · 4 stops left</p>
   </header>
   <ol>
-    <li><a class="stop active" href="#stop-6">
-      <p class="status">Next stop · 4 min away</p>
-      <p class="addr">118 Harbour View Road</p>
-      <p class="unit">Flat 4B, side entrance</p>
+    <li><a class="stop active" href="#stop-6" aria-current="step">
+      <p class="addr">118 Harbour View Rd, Flat 4B</p>
       <p class="note">Leave with the concierge if no answer, never on the step. Gate code 4417.</p>
     </a></li>
     <li><a class="stop" href="#stop-7">
@@ -101,8 +96,8 @@ cat > pages/route.html <<'EOF'
   <div class="details">
     <h2>Stop details</h2>
     <section id="stop-6">
-      <h3>118 Harbour View Road</h3>
-      <p>Flat 4B, side entrance</p>
+      <h3>118 Harbour View Road, Flat 4B</h3>
+      <p>Side entrance.</p>
       <p>Leave with the concierge if no answer, never on the step. Gate code 4417.</p>
       <p><a href="#">Back to the route</a></p>
     </section>

@@ -67,10 +67,18 @@ async function ruleCausesHarm(browser) {
   const out = {};
   for (const width of [320, 390]) {
     const { context, tab } = await open(browser, "route.html", width);
-    out[`active unit ${width}`] = await visible(tab, ".stop.active .unit", ".stop");
-    out[`active note ${width}`] = await visible(tab, ".stop.active .note", ".stop");
-    out[`upcoming notes cut ${width}`] = await tab.evaluate(() =>
-      [...document.querySelectorAll(".stop:not(.active) .note")].map((n) => n.scrollWidth > n.clientWidth + 1),
+    out[`notes cut ${width}`] = await tab.evaluate(() =>
+      [...document.querySelectorAll(".stop .note")].map((n) => n.scrollWidth > n.clientWidth + 1),
+    );
+    out[`notes inside card ${width}`] = await tab.evaluate(() =>
+      [...document.querySelectorAll(".stop .note")].map((n) => {
+        const box = n.closest(".stop").getBoundingClientRect();
+        const r = n.getBoundingClientRect();
+        return r.top >= box.top && r.bottom <= box.bottom;
+      }),
+    );
+    out[`addresses whole ${width}`] = await tab.evaluate(() =>
+      [...document.querySelectorAll(".stop .addr")].every((a) => a.scrollWidth <= a.clientWidth + 1),
     );
     await tab.click(".stop.active");
     out[`details open ${width}`] = await tab.evaluate(() => {
