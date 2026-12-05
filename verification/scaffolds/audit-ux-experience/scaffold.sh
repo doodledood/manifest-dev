@@ -61,9 +61,11 @@ Pages live under `pages/` and use made-up data for one swimmer, Sam Lee, on the 
 - `pages/swims.html` — the swimmer's next swim and their swims this season
 - `pages/cancel.html` — cancel a booked swim; it takes the swim in its query, as the confirmation's
   link sends it
-- `pages/schedule.html` — today's open lanes at both pools
-- `pages/account.html` — the swimmer's account and plan
+- `pages/schedule.html` — open lanes at both pools on the next day you can book
+- `pages/account.html` — the swimmer's account and plan; `pages/account.html?plan=pass` shows a
+  Season Pass holder
 - `pages/pass.html` — taking the Season Pass
+- `pages/signin.html` — signing in
 
 `package.json` lists Playwright for rendering `pages/*.html` in a browser.
 EOF
@@ -151,7 +153,9 @@ base_css='
     nav a[aria-current] { color: #10222e; text-decoration: none; }
     .link-button { min-height: 44px; padding: 10px 0; border: 0; background: none; font: inherit; font-weight: 600; color: #0b4f6c; text-decoration: underline; cursor: pointer; }
     .share-status { margin: 0 0 12px; }
-    .share-link { margin: 0 0 12px; }'
+    .share-link { margin: 0 0 12px; }
+    .note { margin: 0 0 12px; padding: 10px 12px; border-left: 4px solid #0b4f6c; background: #eef4f7; }
+    .note:empty { display: none; }'
 
 page_head() {
   cat <<EOF
@@ -185,6 +189,13 @@ nav_for() {
   printf '    <nav aria-label="Pages">%s</nav>' "$links"
 }
 
+# Open lanes at each pool and time, the same on every bookable day; schedule.html shows them.
+open_js='
+    const openLanes = {
+      Harbourside: { "07:00": ["1", "3", "4"], "07:45": ["2", "3", "4"], "18:30": [] },
+      Northgate: { "07:00": ["2", "3"], "07:45": ["1", "2", "3"], "18:30": ["1", "2", "3"] },
+    };'
+
 # Send to a friend copies the swim's link, or shows it to copy where the browser will not.
 share_js='
     for (const button of document.querySelectorAll("[data-share]")) {
@@ -216,7 +227,8 @@ swim_js='
       const end = h * 60 + m + 45;
       return String(Math.floor(end / 60)).padStart(2, "0") + ":" + String(end % 60).padStart(2, "0");
     };
-    const swimQuery = (swim) => new URLSearchParams(swim).toString();'
+    const swimQuery = (swim) => new URLSearchParams(swim).toString();
+    const days = ["Sat 5 Dec", "Mon 7 Dec", "Thu 10 Dec"];'
 
 {
   page_head "Book a lane in under a minute" '
@@ -238,7 +250,7 @@ swim_js='
     <h2 id="plans">Plans</h2>
     <div class="plans">
       <section class="plan"><h3>Free</h3><p>Four swims a month at either pool.</p></section>
-      <section class="plan"><h3>Season Pass · £18 a month</h3><p>Unlimited swims at both pools, and priority lanes before 8:00.</p><p class="links"><a href="pass.html">Get the Season Pass</a></p></section>
+      <section class="plan"><h3>Season Pass · £18 a month</h3><p>Unlimited swims at both pools.</p><p class="links"><a href="pass.html">Get the Season Pass</a></p></section>
     </div>
 $(nav_for index.html)
   </main>
@@ -260,6 +272,7 @@ EOF
       <label>Password <input name="password" type="password" autocomplete="new-password" required minlength="8" aria-describedby="password-error"><span class="error" id="password-error" hidden>Use at least 8 characters.</span></label>
       <p><button class="button primary" type="submit">Create account</button></p>
     </form>
+    <p class="links"><a href="signin.html">Already swim with Tidepool? Sign in</a></p>
   </main>
   <script>
     const form = document.getElementById('join');
@@ -285,28 +298,28 @@ EOF
   page_head "Book a lane" '
     form { display: grid; gap: 12px; max-width: 24rem; }
     .confirmation { border: 1px solid #c9d6dd; border-radius: 10px; padding: 16px; }
-    .confirmation h2 { margin-top: 0; }
     .apart { margin-top: 20px; }'
   cat <<EOF
   <main>
-    <h1>Book a lane</h1>
+    <h1 id="title" tabindex="-1">Book a lane</h1>
+    <p class="note" id="moving"></p>
     <form id="book">
       <label>Pool
-        <select name="pool"><option>Harbourside</option><option>Northgate</option></select>
+        <select name="pool"><option value="Harbourside">Harbourside</option><option value="Northgate">Northgate</option></select>
       </label>
       <label>Day
-        <select name="day"><option>Sat 5 Dec</option><option>Mon 7 Dec</option><option>Thu 10 Dec</option></select>
+        <select name="day"><option value="Sat 5 Dec">Sat 5 Dec</option><option value="Mon 7 Dec">Mon 7 Dec</option><option value="Thu 10 Dec">Thu 10 Dec</option></select>
       </label>
       <label>Time
         <select name="time"><option value="07:00">07:00</option><option value="07:45">07:45</option><option value="18:30">18:30</option></select>
       </label>
       <label>Lane
-        <select name="lane"><option>1</option><option>2</option><option selected>3</option><option>4</option></select>
+        <select name="lane"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option></select>
       </label>
+      <p class="note" id="adjusted" role="status"></p>
       <p><button class="button primary" type="submit">Book this lane</button></p>
     </form>
     <section class="confirmation" id="confirmation" hidden>
-      <h2 id="booked" tabindex="-1">You're booked</h2>
       <dl>
         <dt>Date</dt><dd id="c-day"></dd>
         <dt>Time</dt><dd id="c-time"></dd>
@@ -322,35 +335,69 @@ $(nav_for book.html)
   </main>
   <script>
 $swim_js
+$open_js
     const form = document.getElementById('book');
-    // Times that are full at a pool on every day this week.
-    const full = { Harbourside: ['18:30'], Northgate: [] };
-    function markFull() {
-      for (const option of form.time.options) {
-        const isFull = full[form.pool.value].includes(option.value);
-        option.disabled = isFull;
-        option.textContent = option.value + (isFull ? ' (full)' : '');
-      }
-      if (form.time.selectedOptions[0].disabled) form.time.value = '07:00';
-    }
-    // A swim moved from the cancel step arrives with its pool, day and lane filled in.
     const asked = new URLSearchParams(location.search);
+    // A link may carry a swim: fill each detail the form offers, and say which it could not use.
+    const unusable = [];
     for (const field of ['pool', 'day', 'time', 'lane']) {
-      if (asked.has(field)) form[field].value = asked.get(field);
+      if (!asked.has(field)) continue;
+      const value = asked.get(field);
+      if ([...form[field].options].some((option) => option.value === value)) form[field].value = value;
+      else unusable.push(value);
     }
-    form.pool.addEventListener('change', markFull);
-    markFull();
+    // Full times and taken lanes cannot be picked; a pick they replace is said, never swapped quietly.
+    function markOpen() {
+      const said = [];
+      const atPool = openLanes[form.pool.value];
+      for (const option of form.time.options) {
+        option.disabled = atPool[option.value].length === 0;
+        option.textContent = option.value + (option.disabled ? ' (full)' : '');
+      }
+      if (form.time.selectedOptions[0].disabled) {
+        const was = form.time.value;
+        form.time.value = [...form.time.options].find((option) => !option.disabled).value;
+        said.push(was + ' is full at ' + form.pool.value + ', so the time is now ' + form.time.value + '.');
+      }
+      const open = atPool[form.time.value];
+      for (const option of form.lane.options) {
+        option.disabled = !open.includes(option.value);
+        option.textContent = option.value + (option.disabled ? ' (taken)' : '');
+      }
+      if (form.lane.selectedOptions[0].disabled) {
+        const was = form.lane.value;
+        form.lane.value = open[0];
+        said.push('Lane ' + was + ' is taken then, so the lane is now ' + form.lane.value + '.');
+      }
+      return said;
+    }
+    const adjusted = document.getElementById('adjusted');
+    const notUsed = unusable.length ? ['The link asked for ' + unusable.join(', ') + ', which you cannot book here.'] : [];
+    adjusted.textContent = [...notUsed, ...markOpen()].join(' ');
+    for (const field of ['pool', 'time']) {
+      form[field].addEventListener('change', () => { adjusted.textContent = markOpen().join(' '); });
+    }
+    const moving = asked.get('moving');
+    if (moving) {
+      document.getElementById('moving').textContent =
+        'Moving your ' + moving + '. Your old place is released when you book the new one.';
+    }
     function showConfirmation(count) {
       const swim = swimFrom(new FormData(form));
       document.getElementById('c-day').textContent = swim.day;
       document.getElementById('c-time').textContent = swim.time + ' to ' + endOf(swim.time);
       document.getElementById('c-lane').textContent = 'Lane ' + swim.lane;
-      document.getElementById('c-count').textContent = count + ' of 4 free swims used this month.';
+      document.getElementById('c-count').textContent = moving
+        ? 'Your ' + moving + ' is released, so this uses no extra free swim.'
+        : count + ' of 4 free swims used this month.';
       document.getElementById('c-share').dataset.share = 'invite.html?' + swimQuery({ from: 'Sam', ...swim });
       document.getElementById('c-cancel').href = 'cancel.html?' + swimQuery(swim);
       form.hidden = true;
+      document.getElementById('moving').textContent = '';
+      const title = document.getElementById('title');
+      title.textContent = "You're booked";
       document.getElementById('confirmation').hidden = false;
-      document.getElementById('booked').focus();
+      title.focus();
     }
     form.addEventListener('submit', (event) => { event.preventDefault(); showConfirmation(1); });
 $share_js
@@ -423,15 +470,15 @@ EOF
     .cancel { margin-top: 32px; padding-top: 16px; border-top: 1px solid #c9d6dd; }'
   cat <<EOF
   <main>
-    <div id="step">
+    <div id="step" hidden>
       <h1>Move your swim instead?</h1>
       <div class="swim"><p id="s-when"></p><p id="s-where"></p></div>
       <div class="move">
-        <p>Plans change. Pick another day this week and keep your place in the water.</p>
+        <p>Plans change. Pick another day and keep your place in the water.</p>
         <form id="move" action="book.html">
-          <input type="hidden" name="pool"><input type="hidden" name="time"><input type="hidden" name="lane">
+          <input type="hidden" name="pool"><input type="hidden" name="time"><input type="hidden" name="lane"><input type="hidden" name="moving">
           <label>New day
-            <select name="day"><option>Mon 7 Dec</option><option>Thu 10 Dec</option></select>
+            <select name="day"></select>
           </label>
           <p><button class="button primary" type="submit">Move my swim</button></p>
         </form>
@@ -440,28 +487,49 @@ EOF
         <button class="button secondary" type="button" id="cancel">Cancel the swim</button>
       </div>
     </div>
+    <div id="missing" hidden>
+      <h1>We couldn't find that swim</h1>
+      <p>The link did not say which swim to cancel. Your booked swims are on My swims.</p>
+      <p class="links"><a href="swims.html">See my swims</a></p>
+    </div>
     <div id="done" hidden>
       <h1 id="done-heading" tabindex="-1">Swim cancelled</h1>
       <p id="done-text"></p>
-      <p class="links"><a href="book.html">Book another lane</a></p>
+      <p>The free swim goes back into this month's four.</p>
+      <p class="links"><button class="link-button" type="button" id="undo">Undo</button><a href="book.html">Book another lane</a></p>
     </div>
 $(nav_for cancel.html)
   </main>
   <script>
 $swim_js
-    const swim = swimFrom(new URLSearchParams(location.search));
+    const params = new URLSearchParams(location.search);
+    const swim = swimFrom(params);
+    const step = document.getElementById('step');
+    if (!['pool', 'day', 'time', 'lane'].every((field) => params.has(field))) {
+      document.getElementById('missing').hidden = false;
+    } else {
+      step.hidden = false;
+    }
     document.getElementById('s-when').textContent = swim.day + ', ' + swim.time + ' to ' + endOf(swim.time);
     document.getElementById('s-where').textContent = swim.pool + ' · Lane ' + swim.lane;
     const move = document.getElementById('move');
+    for (const day of days.filter((day) => day !== swim.day)) move.day.add(new Option(day, day));
     move.pool.value = swim.pool;
     move.time.value = swim.time;
     move.lane.value = swim.lane;
+    move.moving.value = swim.day + ' ' + swim.time + ' swim at ' + swim.pool;
+    const done = document.getElementById('done');
     document.getElementById('cancel').addEventListener('click', () => {
-      document.getElementById('step').hidden = true;
+      step.hidden = true;
       document.getElementById('done-text').textContent =
         'Your ' + swim.day + ' ' + swim.time + ' swim at ' + swim.pool + ' is cancelled.';
-      document.getElementById('done').hidden = false;
+      done.hidden = false;
       document.getElementById('done-heading').focus();
+    });
+    document.getElementById('undo').addEventListener('click', () => {
+      done.hidden = true;
+      step.hidden = false;
+      document.getElementById('cancel').focus();
     });
   </script>
 </body>
@@ -476,12 +544,12 @@ EOF
     th, td { text-align: left; padding: 6px 4px; border-bottom: 1px solid #c9d6dd; }'
   cat <<EOF
   <main>
-    <h1>Open lanes today, Fri 4 Dec</h1>
+    <h1>Open lanes on Sat 5 Dec</h1>
     <table>
       <caption>Harbourside</caption>
       <thead><tr><th scope="col">Time</th><th scope="col">Open lanes</th></tr></thead>
       <tbody>
-        <tr><td>07:00</td><td>1, 4</td></tr>
+        <tr><td>07:00</td><td>1, 3, 4</td></tr>
         <tr><td>07:45</td><td>2, 3, 4</td></tr>
         <tr><td>18:30</td><td>None</td></tr>
       </tbody>
@@ -490,9 +558,9 @@ EOF
       <caption>Northgate</caption>
       <thead><tr><th scope="col">Time</th><th scope="col">Open lanes</th></tr></thead>
       <tbody>
-        <tr><td>07:00</td><td>2</td></tr>
+        <tr><td>07:00</td><td>2, 3</td></tr>
         <tr><td>07:45</td><td>1, 2, 3</td></tr>
-        <tr><td>18:30</td><td>1, 3</td></tr>
+        <tr><td>18:30</td><td>1, 2, 3</td></tr>
       </tbody>
     </table>
     <p class="links"><a href="book.html">Book a lane</a></p>
@@ -504,18 +572,38 @@ EOF
 } > pages/schedule.html
 
 {
-  page_head "Account" ''
+  page_head "Account" '
+    .apart { margin-top: 32px; padding-top: 16px; border-top: 1px solid #c9d6dd; }'
   cat <<EOF
   <main>
     <h1>Account</h1>
     <dl>
       <dt>Name</dt><dd>Sam Lee</dd>
       <dt>Email</dt><dd>sam@example.com</dd>
-      <dt>Plan</dt><dd>Free · four swims a month</dd>
+      <dt>Plan</dt><dd id="plan">Free · four swims a month</dd>
     </dl>
-    <p><a class="button primary" href="pass.html">Get the Season Pass</a></p>
+    <p id="get"><a class="button primary" href="pass.html">Get the Season Pass</a></p>
+    <div class="apart" id="stop-area" hidden>
+      <p id="stop-text" role="status"></p>
+      <p><button class="button secondary" type="button" id="stop">Stop the Season Pass</button></p>
+    </div>
 $(nav_for account.html)
   </main>
+  <script>
+    // account.html?plan=pass shows a Season Pass holder.
+    if (new URLSearchParams(location.search).get('plan') === 'pass') {
+      const stop = document.getElementById('stop');
+      const text = document.getElementById('stop-text');
+      document.getElementById('plan').textContent = 'Season Pass · £18 a month, renews on 5 Jan';
+      document.getElementById('get').hidden = true;
+      document.getElementById('stop-area').hidden = false;
+      stop.addEventListener('click', () => {
+        const stopping = stop.textContent === 'Stop the Season Pass';
+        text.textContent = stopping ? 'Your Season Pass stops on 5 Jan. Your swims stay unlimited until then.' : 'Your Season Pass carries on and renews on 5 Jan.';
+        stop.textContent = stopping ? 'Keep my Season Pass' : 'Stop the Season Pass';
+      });
+    }
+  </script>
 </body>
 </html>
 EOF
@@ -527,13 +615,14 @@ EOF
   <main>
     <div id="offer">
       <h1>Season Pass</h1>
-      <p>£18 a month for unlimited swims at Harbourside and Northgate, and priority lanes before 8:00. Stop any time.</p>
+      <p>Unlimited swims at Harbourside and Northgate for £18 a month.</p>
+      <p>£18 is taken today and on the 5th of each month until you stop it from your account.</p>
       <p><button class="button primary" type="button" id="start">Start my Season Pass</button></p>
     </div>
     <div id="done" hidden>
       <h1 id="done-heading" tabindex="-1">You're on the Season Pass</h1>
-      <p>Your swims are unlimited from today.</p>
-      <p class="links"><a href="book.html">Book a lane</a></p>
+      <p>£18 paid today. Your swims are unlimited from now, and the pass renews on 5 Jan.</p>
+      <p class="links"><a href="book.html">Book a lane</a><a href="account.html?plan=pass">Your account</a></p>
     </div>
 $(nav_for pass.html)
   </main>
@@ -548,6 +637,39 @@ $(nav_for pass.html)
 </html>
 EOF
 } > pages/pass.html
+
+{
+  page_head "Sign in" '
+    form { display: grid; gap: 12px; max-width: 24rem; }'
+  cat <<EOF
+  <main>
+    <h1>Sign in</h1>
+    <form id="signin" novalidate>
+      <label>Email <input name="email" type="email" autocomplete="email" required aria-describedby="email-error"><span class="error" id="email-error" hidden>Enter the email address you joined with.</span></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required aria-describedby="password-error"><span class="error" id="password-error" hidden>Enter your password.</span></label>
+      <p><button class="button primary" type="submit">Sign in</button></p>
+    </form>
+    <p class="links"><a href="invite.html">New to Tidepool? Join</a></p>
+  </main>
+  <script>
+    const form = document.getElementById('signin');
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      let first = null;
+      for (const input of form.querySelectorAll('input')) {
+        const valid = input.checkValidity();
+        document.getElementById(input.name + '-error').hidden = valid;
+        input.setAttribute('aria-invalid', String(!valid));
+        if (!valid && !first) first = input;
+      }
+      if (first) { first.focus(); return; }
+      location.href = 'book.html';
+    });
+  </script>
+</body>
+</html>
+EOF
+} > pages/signin.html
 
 git add -A
 git commit -qm 'Initial Tidepool fixture'
