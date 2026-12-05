@@ -105,9 +105,9 @@ def test_wrapper_covers_whole_app_and_focused_scope_and_offers_tickets_or_define
         "with a target" in text and "leave the rest out of scope" in text
     ), "explicit target must stay focused and leave the rest out of scope"
     assert (
-        "a flow that leaves the scope is walked to where it leaves, and what you see past that "
-        "point is named as out of scope, ungraded" in text
-    ), "a flow that leaves a focused target must stop at its edge, not grade the page it leads to"
+        "a flow that enters or leaves the scope is walked from where it enters to where it "
+        "leaves, and what you see outside it is named as out of scope, ungraded" in text
+    ), "a flow that crosses a focused target's edge must stop there, not grade the pages beyond it"
     assert (
         "`ticket-up` skill" in text and "`define` skill" in text
     ), "the wrapper must offer both ticket-up and define after the read"

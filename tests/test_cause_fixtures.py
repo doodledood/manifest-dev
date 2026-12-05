@@ -20,7 +20,7 @@ from typing import Any
 
 import pytest
 
-from tests.node import real_node
+from tests.node import playwright_dir, real_node
 
 ROOT = Path(__file__).resolve().parents[1]
 MEASURE = ROOT / "tests/fixtures/cause-fixtures/measure.cjs"
@@ -30,32 +30,11 @@ NODE = real_node()
 FONTS = ("", "Carlito")
 
 
-def _playwright() -> str:
-    configured = os.environ.get("DESIGN_TOOLS_PLAYWRIGHT")
-    if configured:
-        return configured
-    if NODE is None:
-        pytest.skip("Node unavailable")
-    found = subprocess.run(
-        [
-            NODE,
-            "-p",
-            "require('path').dirname(require.resolve('playwright/package.json'))",
-        ],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    if found.returncode != 0:
-        pytest.skip("Playwright unavailable; set DESIGN_TOOLS_PLAYWRIGHT to render")
-    return found.stdout.strip()
-
-
 def _measure(tmp_path: Path, scaffold: str, fixture: str) -> dict[str, dict[str, Any]]:
     if NODE is None:
         pytest.skip("Node unavailable")
     assert NODE is not None
-    playwright = _playwright()
+    playwright = playwright_dir()
     project = tmp_path / fixture
     project.mkdir()
     subprocess.run(
