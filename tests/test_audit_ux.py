@@ -129,24 +129,28 @@ def test_brief_names_design_causes_with_the_change_at_their_core() -> None:
     cause_step = step.group(0)
     for clause, why in (
         (
-            "a project rule or decision record that fixes such a decision",
+            "treat them as you would a class of bugs",
+            "design findings are solved as classes, like bugs",
+        ),
+        (
+            "where several findings come from one design decision",
+            "a cause is one design decision behind several findings",
+        ),
+        (
+            "or a project rule or record that fixes one",
             "a followed rule can be the cause",
         ),
         (
-            "Name each cause by the decision that produces its findings, not by the screen or component where they show",
-            "a cause is named by its decision, not its surface",
+            "the fix belongs there rather than in a patch per finding",
+            "the fix goes at the root, not a patch per finding",
         ),
         (
-            "causes on different screens that trace back to one decision, such as one budget for a screen's space or one rule, are one cause",
-            "causes from one decision on several screens merge into one",
+            "Name each cause at its decision, not where its findings show",
+            "one decision showing on several screens is one cause",
         ),
-        ("State each cause as a condition a reader can check", "a cause is checkable"),
+        ("as a condition a reader can check where it lives", "a cause is checkable"),
         (
-            "the rule or decision record that holds it in place, found by searching the project's records and design guides for that value or arrangement, or a note that none was found",
-            "a cause names the record that holds it, found by searching for it",
-        ),
-        (
-            "why it produces its findings, and which findings it produces",
+            "with why it produces its findings and which ones",
             "a cause says why and what",
         ),
         (
@@ -158,8 +162,8 @@ def test_brief_names_design_causes_with_the_change_at_their_core() -> None:
             "a cause earns its place only where instance fixes would not hold",
         ),
         (
-            "where each finding's own small fix settles it, report the findings without a cause",
-            "findings their small fixes settle stand without a cause",
+            "a one-off whose own small fix settles it stays a small fix",
+            "one-offs stay small fixes",
         ),
         (
             "Findings that only look alike share no cause",
