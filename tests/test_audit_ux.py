@@ -124,10 +124,11 @@ def test_brief_names_design_causes_with_the_change_at_their_core() -> None:
         ("a project rule or decision record that fixes such a decision", "a followed rule can be the cause"),
         ("State each cause as a condition a reader can check", "a cause is checkable"),
         ("why it produces its findings, and which findings it produces", "a cause says why and what"),
-        ("earlier fix rounds on the same surfaces", "repeat fixes count as evidence"),
+        ("findings that came back after earlier fix rounds on the same surfaces", "findings that return after fixes count as evidence"),
         ("propose the change at its core", "each cause gets its core change"),
         ("as small as moving one control or as large as a new layout or flow", "the change is sized by the case"),
         ("why it is better for the people the screen serves", "the change is argued from the people served"),
+        ("its owner's retained decision, which this audit does not reopen", "the audit reopens no rule or record itself"),
         ("keep your recommendation apart from that decision", "the owner decides a rule or record"),
         ("Findings that only look alike share no cause", "look-alike symptoms are not a cause"),
     ):
@@ -140,12 +141,15 @@ def test_report_puts_causes_first_and_keeps_small_fixes() -> None:
     synth = re.search(r"\*\*Synthesize and rank\.\*\*[^\n]*", brief)
     assert synth, "the brief must have a synthesis step"
     text = synth.group(0)
-    coverage, causes, rest = (
-        text.find("Open with a coverage table"),
+    conclusion, coverage, causes, rest = (
+        text.find("Under the read's conclusion and its before-and-after"),
+        text.find("give a coverage table"),
         text.find("Report the causes next"),
         text.find("then the remaining findings"),
     )
-    assert -1 < coverage < causes < rest, "the report runs coverage, then causes, then the remaining findings"
+    assert -1 < conclusion < coverage < causes < rest, (
+        "the report runs the read's conclusion, coverage, then causes, then the remaining findings"
+    )
     assert "a concrete small fix" in text, "findings no cause explains keep their small fix"
     assert (
         "A finding under a cause keeps its own small fix beside the core change" in text
@@ -158,12 +162,15 @@ def test_offers_a_prototype_round_per_cause_and_keeps_the_decision_open() -> Non
     text = WRAPPER.read_text(encoding="utf-8")
     offers = text.split("\nBrief:\n", 1)[1].split("\n\nWhen `figure-out` returns its read", 1)[1]
     for clause, why in (
-        ("For each cause whose core change alters a layout or a flow, offer a prototype round", "a prototype round is offered per cause"),
-        ("made through `figure-out`'s disposable draft", "the prototype round names its route"),
+        ("For each cause whose core change alters a layout, a flow or the look, offer a prototype round", "a prototype round is offered per cause"),
+        ("`figure-out` invoked on that change without `--autonomous`", "the prototype round names its route, with the person present"),
         ("each small fix recorded as debt", "small fixes are still ticketed as debt"),
         ("each core change as a Ticket of its own", "a core change is never folded into the small-fix Ticket"),
-        ("starting with its prototype round where it has one", "a core-change Ticket starts with its prototype round"),
+        ("starting with its prototype round where it has one and the person has not yet picked a direction there", "a core-change Ticket starts with its prototype round unless it was run"),
         ("a Question Ticket", "a person's decision on a core change stays open"),
         ("with no unattended Auto grant", "the audit grants no Auto to that decision"),
+        ("While its decision is open and kept by a person", "only an open, retained decision is a Question Ticket"),
+        ("whose scope leaves the change out only by pointing to it", "the small-fix Tickets never scope the change out silently"),
+        ("a core change the person has already decided goes on a Ticket ready to build", "a decided change is ready to build"),
     ):
         assert clause in offers, f"the follow-up offer must keep: {why}"

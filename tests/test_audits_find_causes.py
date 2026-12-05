@@ -57,7 +57,7 @@ def test_review_design_reports_a_harmful_rule_on_the_rule() -> None:
         "following a stated rule stays no defect of the artifact"
     )
     assert (
-        "Where the rendered evidence shows the rule itself harming the artifact's people in their "
+        "Where the rendered evidence shows the rule itself harming the audience in their "
         "actual use" in text
         and "report a finding on the rule, named, for its owner to decide" in text
     ), "a rule shown harming people is reported on the rule, for its owner to decide"
@@ -73,6 +73,6 @@ def test_review_design_groups_findings_by_shared_cause() -> None:
         and "report that cause once, with the findings it produces and the change to the "
         "arrangement that would remove them together" in text
     ), "findings sharing a cause are reported once under it, with the arrangement change"
-    assert "findings that only look alike share no cause" in text, (
+    assert "Findings that only look alike share no cause" in text, (
         "a shared look is not a shared cause"
     )
