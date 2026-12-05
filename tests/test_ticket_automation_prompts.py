@@ -380,20 +380,25 @@ def test_ticket_up_preserves_auto_authority_boundary() -> None:
     assert "an agent never grants Auto to work it found" not in convention
 
 
-# Holds the decision in docs/adr/20261205-a-follow-up-keeps-a-persons-decision-open-on-a-question-ticket-of-its-own.md.
-def test_ticket_up_keeps_a_persons_decision_on_a_follow_up_open() -> None:
-    follow_up = flat(skill_text(SOURCE_SKILLS, "ticket-up")).split(
-        "**Follow-up input remains distinct from the source obligation.**", 1
-    )[1].split("## ", 1)[0]
+# Holds the decision in docs/adr/20261205-ticketing-findings-keeps-a-persons-decision-open-on-a-question-ticket-of-its-own.md.
+def test_ticket_up_keeps_a_persons_decision_on_findings_open() -> None:
+    findings = flat(skill_text(SOURCE_SKILLS, "ticket-up")).split(
+        "**Findings input keeps a person's decision open.**", 1
+    )[1].split("**Follow-up input remains distinct", 1)[0]
     for clause, why in (
-        ("by the cause the source names, where it names one", "follow-ups group by the cause their source names"),
-        ("A remedy whose decision a person keeps", "the rule fires on a decision a person keeps"),
-        ("goes on a Question Ticket of its own with the options, a recommendation and no Auto", "that decision stays open on its own Ticket"),
-        ("linked from the Ticket that holds the findings needing no such decision, which stays Shaped", "the small fixes stay Shaped and link to it"),
+        ("findings an audit or review hands over", "findings from an audit or review with no source Ticket enter the rule"),
+        ("by the cause the source names, where it names one", "findings group by the cause their source names"),
+        ("A remedy whose decision is still open and kept by a person", "the rule fires on an open decision a person keeps"),
+        ("one the applicable instructions leave to them", "who keeps a decision comes from the applicable instructions"),
+        ("goes on a Question Ticket of its own with the options and a recommendation, granting it no Auto", "that decision stays open on its own Ticket"),
+        ("each Shaped Ticket written from the same findings links to it", "the small fixes stay Shaped and link to it"),
+        ("A remedy the person has already decided, or a fix that brings the product to a standard the project states, is no such decision", "a decided change or a standards fix stays Shaped"),
         ("never as an exclusion", "asking first never becomes an exclusion"),
-        ("the Shaped Ticket's Scope leaves the change out only by pointing to the Question Ticket", "Scope points to the open decision"),
+        ("a Shaped Ticket's Scope leaves the change out only by pointing to the Question Ticket", "Scope points to the open decision"),
+        ("links back to the audit, review or source Ticket its findings came from", "every Ticket names where its findings came from"),
     ):
-        assert clause in follow_up, f"ticket-up's follow-up rule must keep: {why}"
+        haystack = flat(skill_text(SOURCE_SKILLS, "ticket-up")) if clause.startswith("findings an audit") else findings
+        assert clause in haystack, f"ticket-up's findings rule must keep: {why}"
 
 
 # Holds the decision in docs/adr/20260814-ticket-selection-minimizes-delay-loss-across-available-executors.md.

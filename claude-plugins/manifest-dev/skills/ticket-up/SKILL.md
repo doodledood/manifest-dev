@@ -1,6 +1,6 @@
 ---
 name: ticket-up
-description: 'Author self-sufficient Tickets in the project''s store from a finished Manifest, a direct work request, an open question, or follow-up findings from another Ticket. A Manifest becomes one coherent Shaped Ticket by default; split it by Deliverable only when the caller explicitly wants delegation or parallel pickup. Use when creating Tickets, ticketing up a plan, recording follow-up work, or handing work to a teammate, agent, or later session.'
+description: 'Author self-sufficient Tickets in the project''s store from a finished Manifest, a direct work request, an open question, or findings from an audit, a review or another Ticket. A Manifest becomes one coherent Shaped Ticket by default; split it by Deliverable only when the caller explicitly wants delegation or parallel pickup. Use when creating Tickets, ticketing up a plan, recording follow-up work, or handing work to a teammate, agent, or later session.'
 ---
 
 # ticket-up
@@ -16,7 +16,7 @@ Accept any of these inputs:
 - a finished Manifest;
 - a direct work request that should enter the store;
 - one or more questions that need separate management;
-- findings discovered while running a source Ticket, with that source identified.
+- findings an audit or review hands over, or that were discovered while running a source Ticket, with their source identified.
 
 Without explicit input, use a recent Manifest only when the conversation already establishes it as the intended source; otherwise ask what should become a Ticket.
 
@@ -28,7 +28,9 @@ Whether to split is one question; where the cut falls is another, and the second
 
 **Question input gets a separate Question Ticket only when the question needs its own lifecycle.** A question that the current work can answer, or that merely records an execution choice, stays inside the containing Ticket. Related questions managed together become one Question Ticket. An explicit request to track or delegate a question establishes that separate lifecycle.
 
-**Follow-up input remains distinct from the source obligation.** Current-scope work stays on the source Ticket; a blocker to its definition of done escalates it. Search the effort's open set first, fold the finding into an existing Ticket when it already covers the work, and group related new findings — by the cause the source names, where it names one — before authoring. A remedy whose decision a person keeps, such as a change to a product's shape, flow or look, or to a rule or record its owner must reopen, goes on a Question Ticket of its own with the options, a recommendation and no Auto, linked from the Ticket that holds the findings needing no such decision, which stays Shaped. A rule to ask that person first is carried as that open decision, never as an exclusion: the Shaped Ticket's Scope leaves the change out only by pointing to the Question Ticket. Every emitted follow-up links back to its source and carries the same effort membership unless the finding genuinely belongs elsewhere.
+**Findings input keeps a person's decision open.** Search the effort's open set first, fold a finding into an existing Ticket when it already covers the work, and group related new findings — by the cause the source names, where it names one — before authoring. A remedy whose decision is still open and kept by a person — one the applicable instructions leave to them (`references/AUTHORITY.md`), such as reopening a rule or record its owner holds, or a change to a product's shape, flow or look nobody delegated — goes on a Question Ticket of its own with the options and a recommendation, granting it no Auto, and each Shaped Ticket written from the same findings links to it. A remedy the person has already decided, or a fix that brings the product to a standard the project states, is no such decision. A rule to ask that person first is carried as that open decision, never as an exclusion: a Shaped Ticket's Scope leaves the change out only by pointing to the Question Ticket. Every emitted Ticket links back to the audit, review or source Ticket its findings came from.
+
+**Follow-up input remains distinct from the source obligation.** Current-scope work stays on the source Ticket; a blocker to its definition of done escalates it. Every emitted follow-up carries the source's effort membership unless the finding genuinely belongs elsewhere.
 
 ## Translate knowledge, not machinery
 
