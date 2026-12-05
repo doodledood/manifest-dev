@@ -141,7 +141,7 @@ These run `/figure-out`'s deliberation with people who can't share one session:
 
 | Skill | What it does |
 |-------|--------------|
-| `/figure-out-team` | Runs the same deliberation in a Slack channel or thread, for people who can't all sit in one session. Start it from your own session with `/figure-out-team <topic>`; it infers the channel or thread and who takes part, or asks you once. It needs the host's Slack access, posts each question to the team with its recommended answer, lets the owner named by Slack handle overrule, and posts a wrap-up there when the deliberation lands. |
+| `/figure-out-team` | Runs the same deliberation in a Slack channel or thread, for people who can't all sit in one session. Start it from your own session with `/figure-out-team <topic>`; it infers the channel or thread and who takes part, or asks you once. It needs Slack access in your host, such as a Slack connector or MCP server you set up there first; with it, it posts each question to the team with its recommended answer, lets the owner named by Slack handle overrule, and posts a wrap-up there when the deliberation lands. |
 | `poll-slack` | Reports what's new in a channel or thread since a cursor. Called by `/figure-out-team` rather than invoked by hand. |
 
 ## Help
