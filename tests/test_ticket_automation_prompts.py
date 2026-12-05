@@ -382,23 +382,62 @@ def test_ticket_up_preserves_auto_authority_boundary() -> None:
 
 # Holds the decision in docs/adr/20261205-ticketing-findings-keeps-a-persons-decision-open-on-a-question-ticket-of-its-own.md.
 def test_ticket_up_keeps_a_persons_decision_on_findings_open() -> None:
-    findings = flat(skill_text(SOURCE_SKILLS, "ticket-up")).split(
-        "**Findings input keeps a person's decision open.**", 1
-    )[1].split("**Follow-up input remains distinct", 1)[0]
+    text = flat(skill_text(SOURCE_SKILLS, "ticket-up"))
+    assert (
+        "findings an audit or review hands over" in text
+    ), "findings from an audit or review with no source Ticket enter ticket-up"
+    lead, next_lead = (
+        "**Findings input keeps a person's decision open.**",
+        "**Follow-up input remains distinct",
+    )
+    assert (
+        lead in text and next_lead in text
+    ), "the findings rule keeps its own paragraph"
+    findings = text.split(lead, 1)[1].split(next_lead, 1)[0]
     for clause, why in (
-        ("findings an audit or review hands over", "findings from an audit or review with no source Ticket enter the rule"),
-        ("by the cause the source names, where it names one", "findings group by the cause their source names"),
-        ("A remedy whose decision is still open and kept by a person", "the rule fires on an open decision a person keeps"),
-        ("one the applicable instructions leave to them", "who keeps a decision comes from the applicable instructions"),
-        ("goes on a Question Ticket of its own with the options and a recommendation, granting it no Auto", "that decision stays open on its own Ticket"),
-        ("each Shaped Ticket written from the same findings links to it", "the small fixes stay Shaped and link to it"),
-        ("A remedy the person has already decided, or a fix that brings the product to a standard the project states, is no such decision", "a decided change or a standards fix stays Shaped"),
+        (
+            "by the cause the source names, where it names one",
+            "findings group by the cause their source names",
+        ),
+        (
+            "A remedy whose decision is still open goes on a Question Ticket of its own with the options and a recommendation, granting it no Auto",
+            "an open decision stays open on its own Ticket",
+        ),
+        (
+            "each Shaped Ticket written from the same findings links to it",
+            "the small fixes stay Shaped and link to it",
+        ),
+        (
+            "leave it to a named person or role who has not made it",
+            "who keeps a decision comes from the applicable instructions",
+        ),
+        (
+            "reopening a rule or record its owner holds always is",
+            "a rule or record is always its owner's decision",
+        ),
+        (
+            "more than one reasonable answer that would change what is built",
+            "a remedy with several answers is open",
+        ),
+        (
+            "A fix with one reasonable answer that brings the product to a standard the finding names, the project's own or a general one, is no such decision",
+            "a one-answer standards fix stays Shaped",
+        ),
         ("never as an exclusion", "asking first never becomes an exclusion"),
-        ("a Shaped Ticket's Scope leaves the change out only by pointing to the Question Ticket", "Scope points to the open decision"),
-        ("links back to the audit, review or source Ticket its findings came from", "every Ticket names where its findings came from"),
+        (
+            "a Shaped Ticket's Scope leaves the change out only by pointing to the Question Ticket",
+            "Scope points to the open decision",
+        ),
+        (
+            "names the audit, review or source Ticket its findings came from, and links it where it has a location others can open",
+            "every Ticket names where its findings came from",
+        ),
     ):
-        haystack = flat(skill_text(SOURCE_SKILLS, "ticket-up")) if clause.startswith("findings an audit") else findings
-        assert clause in haystack, f"ticket-up's findings rule must keep: {why}"
+        assert clause in findings, f"ticket-up's findings rule must keep: {why}"
+    assert (
+        "For findings input, name each source and which findings were grouped or deduplicated"
+        in text
+    ), "the report names each source and the grouping for any findings input"
 
 
 # Holds the decision in docs/adr/20260814-ticket-selection-minimizes-delay-loss-across-available-executors.md.
