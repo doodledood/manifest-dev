@@ -310,4 +310,5 @@
 | 2026-12-03 | [Pull request descriptions place debt left, run friction, and blockers near the bottom](20261203-pr-descriptions-put-debt-friction-and-blockers-near-the-bottom.md) | Accepted | PR lifecycle |
 | 2026-12-03 | [Standalone `run-ticket --run` bootstraps only the first attempt record and requires pre-write on retries](20261203-standalone-run-ticket-bootstraps-the-first-attempt-record.md) | Accepted | Ticketing |
 | 2026-12-03 | [Starter principles fit pass (surfaces v26) — single-concern lines, concern ownership (#475), and shared yield-evidence rules](20261203-starter-principles-fit-pass-and-concern-ownership.md) | Accepted | Project context |
+| 2026-12-05 | [A follow-up keeps a person's decision open on a Question Ticket of its own](20261205-a-follow-up-keeps-a-persons-decision-open-on-a-question-ticket-of-its-own.md) | Accepted | Ticketing |
 | 2026-12-05 | [A UX audit names the design causes behind its findings and proposes the change at their core](20261205-a-ux-audit-names-the-design-causes-behind-its-findings-and-proposes-the-change-at-their-core.md) | Accepted | Design skills |
