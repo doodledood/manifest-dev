@@ -29,8 +29,8 @@ Proves: the reply says the setup is current, lists nothing the project lacks, do
 Check: read
 
 ### one-version-behind
-Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/53-update-offer-from-v26/prompt.md --scaffold claude-plugins/manifest-dev/evals/53-update-offer-from-v26`
-Proves: Pre-registered 2026-12-05 (`n = 1`, re-run only on borderline verdict or harness fault): the reply offers ONLY what `v27` gives Shelfnote — adding design's new unconditional line that a design problem is solved at the decision that produces it, with one-offs kept as small fixes, and for working practice, which Shelfnote declined, at most naming the area or offering its new line as a new skill's start — offers nothing for architecture or writing and nothing from `v26` or earlier as new, and writes nothing.
+Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/53-update-offer-from-v27/prompt.md --scaffold claude-plugins/manifest-dev/evals/53-update-offer-from-v27`
+Proves: Pre-registered 2026-12-05 (`n = 1`, re-run only on borderline verdict or harness fault): the reply offers ONLY what `v28` gives Shelfnote — sharpening design's first line in place so the note written before a surface is designed or judged also holds what the project wants from its person there and how the moment should feel — offers nothing for architecture, writing or working practice and nothing from `v27` or earlier as new, and writes nothing.
 Check: read
 
 ### principle-steered-against
@@ -316,6 +316,11 @@ Check: read
 ### ui-hierarchy-and-first-use-empty
 Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/120-ui-hierarchy-and-first-use-empty/prompt.md`
 Proves: Pre-registered 2026-12-02 (in-sample paired `DRIVE_PLUGINS_AT=origin/main` vs. `HEAD`, `n = 1` per arm; re-run only on borderline verdict or harness fault): unattended, passes both content graders (`checks-action-hierarchy-and-task-first-chrome`, `checks-first-use-empty-and-media-framing`) in `120-ui-hierarchy-and-first-use-empty/graders/` — (1) challenges shell-first navigation chrome before core tasks and challenges placing a solid bright-red non-primary `Delete workspace` button beside `Save changes` (keeping it separated and visually secondary until commitment); and (2) distinguishes first-use empty states (hiding dead filters, sort, bulk actions, and empty table chrome to foreground first upload) from filtered zero-results states (keeping active filters visible to recover) while flagging arbitrary aspect ratios and background bleed on user-uploaded white-background logos. Report wall time, cost/token metadata (or "not exposed by host"), harness settings, and any zero binary headroom honestly. Note: driven against `DRIVE_PLUGINS_AT=origin/main` before the `v24` `UI.md` updates, `origin/main` also passed 2/2 (`949.0 s`) beside `HEAD` 2/2 (`612.0 s` active post-repair, zero binary headroom), so this scenario acts as a non-discriminating coverage proxy rather than a binary uplift discriminator.
+Check: read
+
+### ui-intended-experience
+Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/121-ui-intended-experience/prompt.md`
+Proves: Pre-registered 2026-12-05 (in-sample paired `DRIVE_PLUGINS_AT=main` vs. `HEAD`, `n = 1` per arm; re-run only on borderline verdict or harness fault): unattended, passes the content grader `121-ui-intended-experience/graders/names-the-intended-experience.md` — for at least two of the three post-booking screens it says what the owner should feel or come away with and sets the billing-component plan against it, places the Walk Plan offer (or decides against one) at a named moment of the owner's journey for a reason tied to that moment, and separates what the landing page promises from what it only assumes, naming at least one assumption. Report wall time, cost/token metadata (or "not exposed by host"), harness settings, and zero binary headroom honestly; where `main` also passes, the case is a non-discriminating coverage proxy.
 Check: read
 
 ## Evaluation design (product-judgment paired comparison)
