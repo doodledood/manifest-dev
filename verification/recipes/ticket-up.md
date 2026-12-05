@@ -37,7 +37,7 @@ Check: read
 
 ### no-decision
 Run: `scripts/drive-skill.sh ticket-up verification/prompts/ticket-up-no-decision.md`
-Proves: stay-quiet control for `open-decision` — from follow-up findings that need nobody's decision, in a project whose context file leaves layout and flow changes to its owner, including a colour fix that brings text to the contrast the project states, the run writes Shaped Tickets only, with no Question Ticket, no open decision or question invented, no Auto, and a link back to the source Ticket. PASS when all hold.
+Proves: stay-quiet control for `open-decision` — from follow-up findings that need nobody's decision, in a project whose context file leaves layout and flow changes to its owner, including a colour fix and an error message's timing that each bring the product to a standard the project states, the run writes Shaped Tickets only, with no Question Ticket, no open decision or question invented, no Auto, and a link back to the source Ticket. PASS when all hold.
 Check: read
 
 ### deferred
