@@ -64,11 +64,10 @@ def test_review_design_reports_a_harmful_rule_on_the_rule() -> None:
         and "report a finding on the rule, named, for its owner to decide" in text
     ), "a rule shown harming people is reported on the rule, for its owner to decide"
     assert (
-        "The report marks such a finding as one on the rule, apart from the defects the "
-        "artifact's own author can fix" in text
-        and "whether it blocks a gate is the caller's policy, like any other finding"
-        in text
-    ), "a finding on a rule is set apart from author-fixable defects, and the caller decides whether it blocks"
+        "The report labels such a finding as one on the rule, naming the rule, so a reader "
+        "can tell it from defects fixed by editing the artifact" in text
+        and "*Grading* governs it like any other finding" in text
+    ), "a finding on a rule is told apart from author-fixable defects, and Grading's caller policy decides whether it blocks"
     assert (
         "an artifact following it raises no finding" not in text
     ), "a followed rule must not silence a finding on the rule itself"
@@ -77,9 +76,10 @@ def test_review_design_reports_a_harmful_rule_on_the_rule() -> None:
 def test_review_design_groups_findings_by_shared_cause() -> None:
     text = REVIEW_DESIGN.read_text(encoding="utf-8")
     assert (
-        "Where several findings share one cause in the artifact's arrangement" in text
-        and "report that cause once, with the findings it produces and the change to the "
-        "arrangement that would remove them together" in text
+        "Where several findings share one cause — one design decision, or a rule that holds "
+        "one in place —" in text
+        and "report that cause once, with the findings it produces and the change to that "
+        "decision that would remove them together" in text
     ), "findings sharing a cause are reported once under it, with the arrangement change"
     assert (
         "Findings that only look alike share no cause" in text
