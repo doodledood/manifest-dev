@@ -103,7 +103,7 @@ EOF
 cat > templates/emails/welcome.txt <<'EOF'
 Subject: Welcome to Tidepool
 
-Hi there,
+Hi {first_name},
 
 Thanks for joining Tidepool. Your first four swims each month are on us.
 
@@ -363,14 +363,19 @@ $open_js
         said.push(was + ' is full at ' + form.pool.value + ', so the time is now ' + form.time.value + '.');
       }
       const open = lanesOpen(form.pool.value, form.day.value, form.time.value);
+      const yours = (lane) => form.pool.value === samsSwim.pool && form.day.value === samsSwim.day
+        && form.time.value === samsSwim.time && lane === samsSwim.lane;
+      const why = (lane) => (yours(lane) ? 'your swim' : 'taken');
       for (const option of form.lane.options) {
         option.disabled = !open.includes(option.value);
-        option.textContent = option.value + (option.disabled ? ' (taken)' : '');
+        option.textContent = option.value + (option.disabled ? ' (' + why(option.value) + ')' : '');
       }
       if (form.lane.selectedOptions[0].disabled) {
         const was = form.lane.value;
         form.lane.value = open[0];
-        said.push('Lane ' + was + ' is taken then, so the lane is now ' + form.lane.value + '.');
+        said.push(yours(was)
+          ? 'Lane ' + was + ' is already your swim then, so the lane is now ' + form.lane.value + '.'
+          : 'Lane ' + was + ' is taken then, so the lane is now ' + form.lane.value + '.');
       }
       return said;
     }
@@ -439,6 +444,8 @@ EOF
       <label class="share-link" id="share-field" hidden>Link for your friend <input readonly></label>
       <p class="links apart"><a href="cancel.html?pool=Northgate&amp;day=Mon%207%20Dec&amp;time=18:30&amp;lane=2">Cancel this swim</a></p>
     </section>
+    <h2>Later swims</h2>
+    <p>No other swims booked. <a href="book.html">Book a lane</a></p>
     <h2>Past swims</h2>
     <p class="count">Swims this season: 10</p>
     <div class="history" role="region" aria-label="Past swims" tabindex="0">

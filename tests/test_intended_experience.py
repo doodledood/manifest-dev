@@ -81,7 +81,7 @@ def test_the_design_review_recovers_the_intended_experience_and_judges_it_first(
         "mark it stated, naming its source; keep any stated or inferred mark the brief already"
         " carries",
         "rebuild it from its maker's own aims outside the artifact under review",
-        "a project document written for the people who make the product",
+        "a project document written for its makers",
         "say a line, write it and mark it stated, naming its source",
         "mark it inferred, naming what it rests on.",
         "help pages and other copy — is never a stated source, whoever supplies or marks it",
