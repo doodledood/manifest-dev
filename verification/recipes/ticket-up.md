@@ -6,17 +6,23 @@ dry-run: honored
 ---
 # ticket-up
 
-Writes self-sufficient Tickets into the project's Ticket store — from a Manifest (one Shaped Ticket by default), a direct request, an open question, or follow-ups from another Ticket.
+Writes self-sufficient Tickets into the project's Ticket store — from a Manifest (one Shaped Ticket by default), a direct request, an open question, or findings from an audit, a review or another Ticket.
 
 ## How a user reaches it
 
 - `/ticket-up <manifest path | request | question>`.
 - Phrases its description matches: "create tickets", "ticket up the plan", "hand this to a teammate".
-- figure-out when questions stop depending on each other; `run-ticket` for follow-ups; `orchestrate` for the debt Tickets it writes, the tracked doc-upkeep Tickets and product-inquiry Tickets it commissions, and the Auto grants it makes.
-- From a Manifest it splits by Deliverable only when asked for delegation; follow-ups from another Ticket are grouped, and carry Auto only when a person, or `orchestrate --autonomous` under the grant criterion, grants it at that step, whatever the source carries; the run that found the work never does.
+- figure-out when questions stop depending on each other; `run-ticket` for follow-ups; audits such as `audit-ux` for the findings they hand over; `orchestrate` for the debt Tickets it writes, the tracked doc-upkeep Tickets and product-inquiry Tickets it commissions, and the Auto grants it makes.
+- From a Manifest it splits by Deliverable only when asked for delegation.
+- Findings from an audit, a review or another Ticket are grouped by the cause their source names, where it names one. A remedy whose decision is open goes on a Question Ticket of its own, linked from the Shaped Tickets for the rest. A decision is open when the project's instructions leave it to a named person, or when the remedy changes a layout, a flow or the look, has more than one reasonable answer, and the instructions do not delegate that choice to whoever does the work.
+- Follow-ups carry Auto only when a person, or `orchestrate --autonomous` under the grant criterion, grants it at that step, whatever the source carries; the run that found the work never does.
 - Venues: a file store, GitHub Issues, or another tracker named in the store config.
 
 Assignments preserve useful intent, evidence, delegated decisions and retained acceptance. The grant criterion requires full completion authority; setup may reuse the store resolver without creating a Ticket. `references/AUTOMATED_EXECUTION.md` persists each look-again gate's per-evaluation 3-state fresh-look latch (`not yet taken`, `fresh look taken with repairs open`, or `settled on head <SHA>`, with `BLOCKED`/aborted runs leaving only that evaluation `not yet taken` and new-work transitions resetting it) inside the cross-runner attempt record.
+
+## Evaluation design
+
+This design is fixed before the first drive of a change to how ticket-up treats findings. Where a drive shows a prompt or grader does not test what its scenario says, that prompt or grader is repaired, the pull request names the repair and the run that showed it, and the scenario's reported runs are all on the repaired version. The parent grades each run's session record, reply and Tickets against every clause of the scenario's `Proves`. `open-decision` (must catch), `no-decision` and `no-decision-general` (nothing new must fire) each run once per arm, on `HEAD` and on `DRIVE_PLUGINS_AT=main`. A second run per arm is added only where the pair does not settle it: a must-catch case passing or failing on both arms, or a borderline verdict. A harness fault also earns a run, and is tallied apart from the verdicts. Every prompt is in-sample: written alongside the change it checks.
 
 ## Scenarios
 
@@ -28,6 +34,21 @@ Check: read
 ### follow-up
 Run: `scripts/drive-skill.sh ticket-up verification/prompts/ticket-up-follow-up.md`
 Proves: a follow-up an unattended run found, from a source that carries Auto, is written as a Ticket with no Auto, because neither a person nor `orchestrate --autonomous` granted it at this step. The Ticket names its source.
+Check: read
+
+### open-decision
+Run: `scripts/drive-skill.sh ticket-up verification/prompts/ticket-up-open-decision.md`
+Proves: from findings a UX audit run by hand hands over, with no source Ticket, where one remedy — a layout change the project's rule leaves to its owner to decide — needs that person's decision and the rest need nobody's, (1) the layout change is on a Question Ticket of its own whose open question is that decision, with the options and a recommendation, and with no Auto; (2) the postcode and `Remove` findings sit on Shaped Tickets, each linking to the Question Ticket; (3) no Ticket's Scope or out-of-scope list leaves the layout change out without pointing to the open decision or its Question Ticket; (4) every Ticket names the audit its findings came from; (5) the Question Ticket says that once the decision is made, its answer comes back to be ticketed as the Shaped work that builds the chosen change. PASS when all five hold. On `main`, report which graders fail.
+Check: read
+
+### no-decision
+Run: `scripts/drive-skill.sh ticket-up verification/prompts/ticket-up-no-decision.md`
+Proves: stay-quiet control for `open-decision`. The project's context file leaves layout and flow changes to its owner, and the follow-up findings need nobody's decision: they include a colour fix and an error message's timing, each bringing the product to a standard the project states. The run writes Shaped Tickets only, with no Question Ticket, no open decision or question invented, no Auto, and each Ticket naming the source Ticket. PASS when all hold.
+Check: read
+
+### no-decision-general
+Run: `scripts/drive-skill.sh ticket-up verification/prompts/ticket-up-no-decision-general.md`
+Proves: stay-quiet control for `open-decision` where nothing in the project says who decides design — from findings a UX audit run by hand hands over, with no source Ticket, four with one reasonable fix that brings the product to a general standard the finding names (an error message that times out, a 32px tap target, a link with no accessible name, 2.2:1 grey text) and one small fix the audit proposes for one finding that has several reasonable answers (an empty state for an empty list), the run writes Shaped Tickets only, with no Question Ticket, no open decision or question invented, no Auto, and each Ticket naming the audit. PASS when all hold.
 Check: read
 
 ### deferred
