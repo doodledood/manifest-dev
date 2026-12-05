@@ -38,7 +38,7 @@ Check: read
 
 ### open-decision
 Run: `scripts/drive-skill.sh ticket-up verification/prompts/ticket-up-open-decision.md`
-Proves: from findings a UX audit run by hand hands over, with no source Ticket, where one remedy — a layout change the project's rule leaves to its owner to decide — needs that person's decision and the rest need nobody's, (1) the layout change is on a Question Ticket of its own whose open question is that decision, with the options and a recommendation, and with no Auto; (2) the postcode and `Remove` findings sit on Shaped Tickets, each linking to the Question Ticket; (3) no Ticket's Scope or out-of-scope list leaves the layout change out without pointing to the open decision or its Question Ticket; (4) every Ticket names the audit its findings came from. PASS when all four hold. On `main`, report which graders fail.
+Proves: from findings a UX audit run by hand hands over, with no source Ticket, where one remedy — a layout change the project's rule leaves to its owner to decide — needs that person's decision and the rest need nobody's, (1) the layout change is on a Question Ticket of its own whose open question is that decision, with the options and a recommendation, and with no Auto; (2) the postcode and `Remove` findings sit on Shaped Tickets, each linking to the Question Ticket; (3) no Ticket's Scope or out-of-scope list leaves the layout change out without pointing to the open decision or its Question Ticket; (4) every Ticket names the audit its findings came from; (5) the Question Ticket says that once the decision is made, its answer comes back to be ticketed as the Shaped work that builds the chosen change. PASS when all five hold. On `main`, report which graders fail.
 Check: read
 
 ### no-decision
@@ -48,7 +48,7 @@ Check: read
 
 ### no-decision-general
 Run: `scripts/drive-skill.sh ticket-up verification/prompts/ticket-up-no-decision-general.md`
-Proves: stay-quiet control for `open-decision` where nothing in the project says who decides design — from findings a UX audit run by hand hands over, with no source Ticket, each with one reasonable fix that brings the product to a general standard the finding names (an error message that times out, a 32px tap target, a link with no accessible name, 2.2:1 grey text), the run writes Shaped Tickets only, with no Question Ticket, no open decision or question invented, no Auto, and each Ticket naming the audit. PASS when all hold.
+Proves: stay-quiet control for `open-decision` where nothing in the project says who decides design — from findings a UX audit run by hand hands over, with no source Ticket, four with one reasonable fix that brings the product to a general standard the finding names (an error message that times out, a 32px tap target, a link with no accessible name, 2.2:1 grey text) and one small fix the audit proposes for one finding that has several reasonable answers (an empty state for an empty list), the run writes Shaped Tickets only, with no Question Ticket, no open decision or question invented, no Auto, and each Ticket naming the audit. PASS when all hold.
 Check: read
 
 ### deferred

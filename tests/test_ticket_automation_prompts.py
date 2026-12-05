@@ -416,11 +416,19 @@ def test_ticket_up_keeps_a_persons_decision_on_findings_open() -> None:
             "a rule or record is always its owner's decision",
         ),
         (
-            "while the remedy changes a layout, a flow or the look, has more than one reasonable answer, and the applicable instructions do not delegate that choice to whoever does the work",
-            "a layout, flow or look remedy with several answers is open unless that choice is delegated",
+            "while the remedy is a change to the decision behind several findings that alters a layout, a flow or the look, has more than one reasonable answer, and the applicable instructions do not delegate that choice to whoever does the work",
+            "a change to the decision behind several findings, with several answers, is open unless that choice is delegated",
         ),
         (
-            "A fix with one reasonable answer that brings the product to a standard the finding names, the project's own or a general one, is no such decision",
+            "A small fix the source proposes for one finding",
+            "a proposed small fix stays Shaped, however many answers it has",
+        ),
+        (
+            "the recorded answer comes back to `ticket-up` as follow-up for the Shaped Ticket that builds the chosen change",
+            "a decided change gets a Ticket that builds it",
+        ),
+        (
+            "a fix with one reasonable answer that brings the product to a standard the finding names, the project's own or a general one, are no such decision",
             "a one-answer standards fix stays Shaped",
         ),
         ("never as an exclusion", "asking first never becomes an exclusion"),
