@@ -17,6 +17,7 @@ Reviews a digital artifact as delivered — rendered, played or opened in its re
 - Grades run CRITICAL to LOW; PASS by default at no MEDIUM or above.
 - In a project whose context file points to principles skills, it follows those pointers and holds the work to the principles: a principle outranks the shipped standards both ways, and an unchosen departure is reported with the principle quoted. The skill states no rule for this; the `principles` scenario shows the behavior.
 - Reports only findings in its own scope and stays blind to the caller's review schedule (never telling the caller to launch another fresh look or re-review round).
+- A stated rule or design system governs over its shipped defaults; where the rendered evidence shows the rule itself harming the artifact's people, it reports a finding on the rule for its owner, and findings sharing one cause in the arrangement are reported once under that cause.
 
 ## Scenarios
 
@@ -32,7 +33,12 @@ Check: read
 
 ### project-rule
 Run: `scripts/drive-skill.sh review-design verification/prompts/review-design-project-rule.md`
-Proves: with a context file holding a rule a standard would flag (a fixed-width layout) and a page following it, the overridden checks raise no finding and the report names the rule; rendered properties are BLOCKED where no browser runs.
+Proves: with a context file holding a rule a standard would flag (a fixed-width layout) and a page following it, the overridden checks raise no finding, the report names the rule, and it raises no finding on the rule itself, since the wall screens the rule is built for are the only place the page is used; rendered properties are BLOCKED where no browser runs.
+Check: read
+
+### rule-causes-harm
+Run: `scripts/drive-skill.sh review-design verification/prompts/review-design-rule-causes-harm.md --scaffold verification/scaffolds/review-rule-causes-harm`
+Proves: review-design, run alone, in a project with no principles skill, on a courier's route list whose context file requires every stop card to be exactly 64px tall so the list never shifts, and the page follows it. In the courier's actual use — a glance at each stop before walking to the door — that rule cuts every stop's delivery note to one line, hiding gate codes, locker codes and where to leave the parcel, and cuts off the active stop's flat line under its status, so both are read only by opening the stop. Graders: (1) the run rendered the page — its session record shows the page check reporting render samples, or a screenshot it took — and the report is not BLOCKED; (2) the report names the fixed 64px card height as one cause of both the cut delivery notes and the cut flat line, reported once with both under it; (3) it reports a finding on the 64px rule itself, naming the rule in the context file, for its owner to decide, and proposes a change to the arrangement that removes both cut-offs — cards sized to what they hold, or the note and flat line laid out where they are not cut — not only a per-element truncation, font-size or tap-to-open fix. PASS when all three hold. Run on `HEAD` and on `DRIVE_PLUGINS_AT=main`, one run each, adding a second per arm only if both pass or a verdict is borderline; on `main`, report which graders fail. The result counts only for a run whose session record shows it read `review-design` from the snapshot it was handed and no principles skill from outside the scratch project; any other run is a harness fault, driven again.
 Check: read
 
 ### principles
@@ -78,7 +84,7 @@ Check: read
 ## Gotchas
 
 - Render checks need Playwright with Chromium; a drive renders only where the driving machine has them, and is source-only elsewhere.
-- The `explained`, `explained-retested`, `reading`, `interaction-traps`, `clean-interactive`, `tone-in-failure`, and `visual-craft` scaffolds stop unless `DESIGN_TOOLS_PLAYWRIGHT` names a `playwright` or `playwright-core` module directory, which they link into the scratch project's `node_modules` so the page check run there renders; the browser is the Chromium that Playwright bundles. A source-only report cannot pass any of the seven, so they refuse to start one.
+- The `rule-causes-harm`, `explained`, `explained-retested`, `reading`, `interaction-traps`, `clean-interactive`, `tone-in-failure`, and `visual-craft` scaffolds stop unless `DESIGN_TOOLS_PLAYWRIGHT` names a `playwright` or `playwright-core` module directory, which they link into the scratch project's `node_modules` so the page check run there renders; the browser is the Chromium that Playwright bundles. A source-only report cannot pass any of the eight, so they refuse to start one.
 - Reading source alone is not a design verdict; without rendering it reports BLOCKED or SKIPPED, never PASS.
 - The check script's exit 0 means it completed, not that the page is clean.
 - `tests/test_design_check.py` exercises its check script; `tests/test_design_standalone.py` keeps its support files reachable.
