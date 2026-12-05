@@ -90,8 +90,18 @@ async function ruleCausesHarm(browser) {
   return out;
 }
 
+// Exit code 3 tells the test this machine cannot launch a browser, so it skips; any other failure
+// fails it.
+const CANNOT_LAUNCH = 3;
+
 (async () => {
-  const browser = await chromium.launch();
+  let browser;
+  try {
+    browser = await chromium.launch();
+  } catch (error) {
+    process.stderr.write(String(error && error.stack ? error.stack : error));
+    process.exit(CANNOT_LAUNCH);
+  }
   try {
     const run = { "layout-cause": layoutCause, "rule-causes-harm": ruleCausesHarm }[fixture];
     if (!run) throw new Error(`unknown fixture ${fixture}`);

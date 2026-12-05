@@ -12,53 +12,27 @@ Playwright skips them; a configured `DESIGN_TOOLS_PLAYWRIGHT` that cannot render
 
 from __future__ import annotations
 
-import json
-import os
-import subprocess
 from pathlib import Path
 from typing import Any
 
-import pytest
-
-from tests.node import playwright_dir, real_node
+from tests.render import build_scaffold, playwright_dir, render
 
 ROOT = Path(__file__).resolve().parents[1]
 MEASURE = ROOT / "tests/fixtures/cause-fixtures/measure.cjs"
-NODE = real_node()
 # Calibri metrics: narrower than most system UI fonts, which is where a wrap-dependent cut-off
 # disappears first.
 FONTS = ("", "Carlito")
 
 
 def _measure(tmp_path: Path, scaffold: str, fixture: str) -> dict[str, dict[str, Any]]:
-    if NODE is None:
-        pytest.skip("Node unavailable")
-    assert NODE is not None
-    playwright = playwright_dir()
     project = tmp_path / fixture
     project.mkdir()
-    subprocess.run(
-        ["bash", str(ROOT / "verification/scaffolds" / scaffold / "scaffold.sh")],
-        cwd=project,
-        env={**os.environ, "DESIGN_TOOLS_PLAYWRIGHT": playwright},
-        check=True,
-        capture_output=True,
-    )
-    results = {}
-    for font in FONTS:
-        run = subprocess.run(
-            [NODE, str(MEASURE), playwright, fixture, str(project), font],
-            capture_output=True,
-            text=True,
-            check=False,
-            timeout=120,
-        )
-        if run.returncode != 0:
-            if os.environ.get("DESIGN_TOOLS_PLAYWRIGHT"):
-                pytest.fail("Configured render capability failed: " + run.stderr)
-            pytest.skip("Render capability unavailable: " + run.stderr[-300:])
-        results[font or "system-ui"] = json.loads(run.stdout)
-    return results
+    playwright = playwright_dir()
+    build_scaffold(scaffold, project, playwright)
+    return {
+        font or "system-ui": render(MEASURE, playwright, fixture, str(project), font)
+        for font in FONTS
+    }
 
 
 # Holds docs/adr/20261205-a-ux-audit-names-the-design-causes-behind-its-findings-and-proposes-the-change-at-their-core.md.

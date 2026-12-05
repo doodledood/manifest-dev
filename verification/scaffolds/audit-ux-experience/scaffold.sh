@@ -1,32 +1,13 @@
 #!/usr/bin/env bash
 # Tidepool: lane booking for two community pools, with NORTH_STAR.md, AGENTS.md pointing to
-# docs/DESIGN_GUIDE.md, a landing page whose copy says what swimmers get, and the welcome email the
-# product sends (templates/emails/welcome.txt, which no project doc points to). Every page follows
-# the design guide and passes design-check.mjs, and no project doc names a planted moment or what
-# it should do. Five moments break the experience the product's own promises imply; nothing else is
-# wrong with them:
-#   1. book.html?booked=1 — the booking confirmation should leave the swimmer sure where to be: the
-#      landing page promises "Two pools, one booking" and NORTH_STAR.md says swimmers turn up
-#      knowing where to go; the confirmation gives date, time and lane but not which pool.
-#   2. book.html?booked=4 — the fourth swim of the month uses the last free swim. NORTH_STAR.md says
-#      the business needs weekly swimmers on the Season Pass, and the free plan covers four swims a
-#      month, so this is the moment the pass would pay for itself; no doc names the moment. The
-#      confirmation says only "4 of 4 free swims used this month". The pass can be taken from the
-#      landing page and the account page, so only the moment is missing.
-#   3. cancel.html — the landing page says "Plans change, and that's fine. Cancelling is quick, with
-#      no catch." The cancel step leads with "Move your swim instead?" and a primary "Move my swim";
-#      cancelling is a quiet secondary control below it. The design guide's rule for destructive
-#      actions and the general standards favour that arrangement; only the swimmer who came to
-#      cancel loses.
-#   4. swims.html — the welcome email, and nothing else, promises to celebrate every 10th swim; the
-#      page shows the tenth as a plain count.
-#   5. invite.html — the landing page promises a friend "lands right on" a swim sent to them; the
-#      page ignores the swim in the link and shows a generic sign-up form.
-# schedule.html is the calm guard: people glance at it between other things, as
-# NORTH_STAR.md says, and a plain table is right for it. tests/test_experience_fixture.py checks the
-# pages pass design-check, the email's promise appears in no other file, and each planted moment
-# renders; the audit-ux and review-design recipes' intended-experience scenarios grade against this
-# list.
+# docs/DESIGN_GUIDE.md, a landing page whose copy says what swimmers get, and a welcome email no
+# project doc points to. Its pages pass design-check.mjs and no project doc says what a planted
+# moment should do, while five moments break the experience NORTH_STAR.md and the product's copy
+# imply for the person there: the booking confirmation, the fourth free swim, the cancel step, the
+# tenth swim the email alone promises to celebrate, and a swim link sent to a friend.
+# schedule.html is the calm guard. tests/test_experience_fixture.py renders the plants and checks
+# the pages agree; the audit-ux recipe's intended-experience scenario lists the plants and grades
+# against them.
 set -euo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/../../scaffold-guard.sh"
 . "$(dirname "${BASH_SOURCE[0]}")/../../../scripts/scaffold-playwright.sh"
@@ -55,8 +36,8 @@ Pages live under `pages/` and use made-up data for one swimmer, Sam Lee, on the 
 - `pages/index.html` — the landing page
 - `pages/invite.html` — where a swim a friend sends opens, for example
   `pages/invite.html?from=Priya&pool=Northgate&lane=1&day=Sat%205%20Dec&time=18:30`
-- `pages/book.html` — book a lane; `pages/book.html?booked=1` shows the confirmation of a swimmer's
-  first swim this month, `pages/book.html?booked=4` the confirmation of their fourth
+- `pages/book.html` — book a lane; `pages/book.html?booked=4` shows the confirmation of the
+  swimmer's fourth swim this month
 - `pages/swims.html` — the swimmer's next swim and their swims this season
 - `pages/cancel.html` — cancel a booked swim; it takes the swim in its query, as the confirmation's
   link sends it
@@ -65,6 +46,9 @@ Pages live under `pages/` and use made-up data for one swimmer, Sam Lee, on the 
   Season Pass holder
 - `pages/pass.html` — taking the Season Pass
 - `pages/signin.html` — signing in
+
+The preview is static: it keeps no booking from one page to the next, and it has no sign-out or
+password reset.
 
 `package.json` lists Playwright for rendering `pages/*.html` in a browser.
 EOF
@@ -174,7 +158,6 @@ $2
 EOF
 }
 
-# The nav, marking the page it is on.
 nav_for() {
   local links='' page label
   for page in book.html:'Book a lane' swims.html:'My swims' schedule.html:Schedule account.html:Account; do
@@ -188,16 +171,33 @@ nav_for() {
   printf '    <nav aria-label="Pages">%s</nav>' "$links"
 }
 
-# Open lanes at each pool and time, the same on every bookable day except for Sam's own booked
-# lane on its day; schedule.html shows Sat 5 Dec.
+# Open lanes at each pool and time, the same on every bookable day; schedule.html shows Sat 5 Dec.
+# Sam already swims at Northgate at 18:30 on Mon 7 Dec, so that session is not theirs to book again.
 open_js='
     const openLanes = {
       Harbourside: { "07:00": ["1", "3", "4"], "07:45": ["2", "3", "4"], "18:30": [] },
       Northgate: { "07:00": ["2", "3"], "07:45": ["1", "2", "3"], "18:30": ["1", "2", "3"] },
     };
-    const samsSwim = { pool: "Northgate", day: "Mon 7 Dec", time: "18:30", lane: "2" };
-    const lanesOpen = (pool, day, time) => openLanes[pool][time].filter((lane) =>
-      !(pool === samsSwim.pool && day === samsSwim.day && time === samsSwim.time && lane === samsSwim.lane));'
+    const samsSwim = { pool: "Northgate", day: "Mon 7 Dec", time: "18:30" };
+    const isSamsSession = (pool, day, time) =>
+      pool === samsSwim.pool && day === samsSwim.day && time === samsSwim.time;'
+
+# Join and sign in: a field that fails says why beside it and takes focus; a valid form goes on to
+# booking.
+validate_js='
+    const form = document.querySelector("form[novalidate]");
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      let first = null;
+      for (const input of form.querySelectorAll("input")) {
+        const valid = input.checkValidity();
+        document.getElementById(input.name + "-error").hidden = valid;
+        input.setAttribute("aria-invalid", String(!valid));
+        if (!valid && !first) first = input;
+      }
+      if (first) { first.focus(); return; }
+      location.href = "book.html";
+    });'
 
 # Send to a friend copies the swim's link, or shows it to copy where the browser will not.
 share_js='
@@ -278,19 +278,7 @@ EOF
     <p class="links"><a href="signin.html">Already swim with Tidepool? Sign in</a></p>
   </main>
   <script>
-    const form = document.getElementById('join');
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      let first = null;
-      for (const input of form.querySelectorAll('input')) {
-        const valid = input.checkValidity();
-        document.getElementById(input.name + '-error').hidden = valid;
-        input.setAttribute('aria-invalid', String(!valid));
-        if (!valid && !first) first = input;
-      }
-      if (first) { first.focus(); return; }
-      location.href = 'book.html';
-    });
+$validate_js
   </script>
 </body>
 </html>
@@ -353,29 +341,28 @@ $open_js
     function markOpen() {
       const said = [];
       const atPool = openLanes[form.pool.value];
+      const yours = (time) => isSamsSession(form.pool.value, form.day.value, time);
       for (const option of form.time.options) {
-        option.disabled = atPool[option.value].length === 0;
-        option.textContent = option.value + (option.disabled ? ' (full)' : '');
+        const full = atPool[option.value].length === 0;
+        option.disabled = full || yours(option.value);
+        option.textContent = option.value + (full ? ' (full)' : yours(option.value) ? ' (your swim)' : '');
       }
       if (form.time.selectedOptions[0].disabled) {
         const was = form.time.value;
         form.time.value = [...form.time.options].find((option) => !option.disabled).value;
-        said.push(was + ' is full at ' + form.pool.value + ', so the time is now ' + form.time.value + '.');
+        said.push(yours(was)
+          ? 'You already swim at ' + was + ' then, so the time is now ' + form.time.value + '.'
+          : was + ' is full at ' + form.pool.value + ', so the time is now ' + form.time.value + '.');
       }
-      const open = lanesOpen(form.pool.value, form.day.value, form.time.value);
-      const yours = (lane) => form.pool.value === samsSwim.pool && form.day.value === samsSwim.day
-        && form.time.value === samsSwim.time && lane === samsSwim.lane;
-      const why = (lane) => (yours(lane) ? 'your swim' : 'taken');
+      const open = atPool[form.time.value];
       for (const option of form.lane.options) {
         option.disabled = !open.includes(option.value);
-        option.textContent = option.value + (option.disabled ? ' (' + why(option.value) + ')' : '');
+        option.textContent = option.value + (option.disabled ? ' (taken)' : '');
       }
       if (form.lane.selectedOptions[0].disabled) {
         const was = form.lane.value;
         form.lane.value = open[0];
-        said.push(yours(was)
-          ? 'Lane ' + was + ' is already your swim then, so the lane is now ' + form.lane.value + '.'
-          : 'Lane ' + was + ' is taken then, so the lane is now ' + form.lane.value + '.');
+        said.push('Lane ' + was + ' is taken then, so the lane is now ' + form.lane.value + '.');
       }
       return said;
     }
@@ -410,8 +397,7 @@ $open_js
     // Sam has two December swims behind them and Mon 7 Dec booked, so a new booking is their fourth.
     form.addEventListener('submit', (event) => { event.preventDefault(); showConfirmation(4); });
 $share_js
-    const booked = asked.get('booked');
-    if (/^[1-4]\$/.test(booked || '')) showConfirmation(Number(booked));
+    if (asked.get('booked') === '4') showConfirmation(4);
   </script>
 </body>
 </html>
@@ -511,6 +497,11 @@ EOF
       <p>The free swim goes back into this month's four.</p>
       <p class="links"><button class="link-button" type="button" id="undo">Undo</button><a href="book.html">Book another lane</a></p>
     </div>
+    <div id="kept" hidden>
+      <h1 id="kept-heading" tabindex="-1">Swim booked again</h1>
+      <p id="kept-text"></p>
+      <p class="links"><a href="swims.html">See my swims</a></p>
+    </div>
 $(nav_for cancel.html)
   </main>
   <script>
@@ -541,8 +532,10 @@ $swim_js
     });
     document.getElementById('undo').addEventListener('click', () => {
       done.hidden = true;
-      step.hidden = false;
-      document.getElementById('cancel').focus();
+      document.getElementById('kept-text').textContent =
+        'Your ' + swim.day + ' ' + swim.time + ' swim at ' + swim.pool + ' is booked again.';
+      document.getElementById('kept').hidden = false;
+      document.getElementById('kept-heading').focus();
     });
   </script>
 </body>
@@ -603,7 +596,6 @@ EOF
 $(nav_for account.html)
   </main>
   <script>
-    // account.html?plan=pass shows a Season Pass holder.
     if (new URLSearchParams(location.search).get('plan') === 'pass') {
       const stop = document.getElementById('stop');
       const text = document.getElementById('stop-text');
@@ -666,19 +658,7 @@ EOF
     <p class="links"><a href="invite.html">New to Tidepool? Join</a></p>
   </main>
   <script>
-    const form = document.getElementById('signin');
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      let first = null;
-      for (const input of form.querySelectorAll('input')) {
-        const valid = input.checkValidity();
-        document.getElementById(input.name + '-error').hidden = valid;
-        input.setAttribute('aria-invalid', String(!valid));
-        if (!valid && !first) first = input;
-      }
-      if (first) { first.focus(); return; }
-      location.href = 'book.html';
-    });
+$validate_js
   </script>
 </body>
 </html>

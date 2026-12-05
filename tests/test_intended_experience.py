@@ -16,14 +16,12 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from tests.prose import flat_file
+
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT_UX = ROOT / "claude-plugins/manifest-dev-tools/skills/audit-ux/SKILL.md"
 SKILLS = ROOT / "claude-plugins/manifest-dev/skills"
 REVIEW_DESIGN = SKILLS / "review-design/SKILL.md"
-
-
-def _text(path: Path) -> str:
-    return " ".join(path.read_text(encoding="utf-8").split())
 
 
 def _in_order(text: str, *clauses: str) -> None:
@@ -33,7 +31,7 @@ def _in_order(text: str, *clauses: str) -> None:
 
 # Holds docs/adr/20261205-surfaces-are-judged-against-the-intended-experience-first.md.
 def test_the_audit_writes_the_intended_experience_and_judges_against_it_first() -> None:
-    text = _text(AUDIT_UX)
+    text = flat_file(AUDIT_UX)
     for clause in (
         "**Write down the intended experience before judging.**",
         "the first time, the everyday task, something gone wrong, coming back",
@@ -73,8 +71,10 @@ def test_the_audit_writes_the_intended_experience_and_judges_against_it_first() 
 
 
 # Holds docs/adr/20261205-surfaces-are-judged-against-the-intended-experience-first.md.
-def test_the_design_review_recovers_the_intended_experience_and_judges_it_first() -> None:
-    text = _text(REVIEW_DESIGN)
+def test_the_design_review_recovers_the_intended_experience_and_judges_it_first() -> (
+    None
+):
+    text = flat_file(REVIEW_DESIGN)
     for clause in (
         "**Recover the intended experience and work, and write them down**",
         "what its maker wants from them there and how it should feel",
@@ -109,7 +109,9 @@ def test_the_design_review_recovers_the_intended_experience_and_judges_it_first(
 
 # Holds docs/adr/20261205-surfaces-are-judged-against-the-intended-experience-first.md.
 def test_building_a_surface_starts_from_the_same_yardstick() -> None:
-    starter = _text(SKILLS / "setup-project/references/starter-principles/design.md")
+    starter = flat_file(
+        SKILLS / "setup-project/references/starter-principles/design.md"
+    )
     assert (
         "what the project wants from them there and how the moment should feel are written down"
         in starter
@@ -118,13 +120,13 @@ def test_building_a_surface_starts_from_the_same_yardstick() -> None:
         "Yields for a change that alters none of what the surface answers, what the project wants"
         " from its person there, or how it should feel." in starter
     )
-    probe = _text(SKILLS / "figure-out/tasks/UI.md")
+    probe = flat_file(SKILLS / "figure-out/tasks/UI.md")
     assert "**Intended experience** — At each step of the person's journey" in probe
     assert (
         "which of that does the project's own direction state, which does only the product's copy"
         " promise, and which is only assumed?" in probe
     )
-    gate = _text(SKILLS / "define/tasks/UI.md")
+    gate = flat_file(SKILLS / "define/tasks/UI.md")
     assert (
         "experience fit (whether the person gets what they came for and the project gets what it"
         " wants from them) and, within it, task fit" in gate
