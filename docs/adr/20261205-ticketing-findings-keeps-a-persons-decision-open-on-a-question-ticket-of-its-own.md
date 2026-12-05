@@ -40,7 +40,11 @@ The decision sits inside the North Star's *Purpose*: keeping control of the choi
 - Whether a remedy's decision is a person's stays a judgment the run makes from the project's rules and the source.
 
 ### Evidence and its limits
-EVIDENCE_PENDING
+In-sample behavior drives of `verification/recipes/ticket-up.md`, one run per arm, on scenarios written for this change and graded by the run that wrote them:
+- `open-decision`: with this change the run passed all four graders — the layout decision on a Question Ticket of its own with options, a recommendation and no Auto, each Shaped Ticket linking it, no Scope leaving the change out silently, every Ticket naming the audit. On `main` it failed grader (2): no Shaped Ticket linked the Question Ticket, and graders (1) and (3) held only loosely — the Shaped Tickets kept the layout as it was under the ask-first rule without pointing to the decision.
+- `no-decision` and `no-decision-general`, the controls where no decision belongs to a person: both arms passed — Shaped Tickets only, no Question Ticket, no invented decision, no Auto.
+
+An earlier `no-decision` fixture left its error-message fix with several answers that each changed a flow, and this change's run held that fix for the owner; the fixture now states the standard the fix meets, and the rule's test for an open decision says what such a standard settles. One run per arm cannot separate the change from run-to-run variance, and no run used a real project's findings.
 
 ## Enforced by
 partly — `tests/test_ticket_automation_prompts.py::test_ticket_up_keeps_a_persons_decision_on_findings_open` pins the rule's clauses in `ticket-up/SKILL.md`. Whether a run tells a person's decision from one the worker may make stays judgment, driven by `verification/recipes/ticket-up.md` (`open-decision`, `no-decision`, `no-decision-general`).
