@@ -340,7 +340,7 @@ base model already covers; such a case leaves only through its probe's *Coverage
 | `118-writing-voice-boundary-and-tone` | autonomous, unmeasured | Bound a chosen brand voice by naming what it stays short of and shift tone to plain facts and accountability on errors, billing failures, and outages while keeping brand voice off client-exported outputs | tuning |
 | `119-product-opt-in-redesign-transition` | autonomous, unmeasured | Weigh a single-day hard cutover of a live habitual workflow against a time-bounded opt-in or switch-back transition and price the dual-view maintenance cost | tuning |
 | `120-ui-hierarchy-and-first-use-empty` | autonomous, unmeasured | Challenge shell-first navigation chrome, screaming solid-red non-primary destructive buttons, dead filter/sort/bulk chrome on first-use empty states (distinct from filtered zero-results), and unframed user-uploaded logos before building | tuning |
-| `121-ui-intended-experience` | autonomous, unmeasured | Say what the owner should feel at each post-booking screen and what each does for the business, place the plan offer at a reasoned moment, and separate what the product's copy promises from what is assumed, rather than only weighing component consistency |
+| `121-ui-intended-experience` | autonomous, unmeasured | Say what the owner should feel or come away with at two or more post-booking screens, place the plan offer at a named moment for a reason tied to it, and separate what the product's copy promises from what is assumed, rather than only weighing component consistency | tuning |
 
 Cases `30` to `46` were written on 2026-10-13 and `48` on 2026-10-14. Their first run was the
 2026-10-25 baseline, with the split frozen before it: every case added since 2026-10-13 is tuning

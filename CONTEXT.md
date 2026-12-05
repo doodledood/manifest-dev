@@ -60,7 +60,7 @@ A figure-out question-selection rule that resolves the highest-level unresolved 
 _Avoid_: BDFS.
 
 **Intended Experience**:
-The note a surface is judged and designed against: per journey, who the person is and how they arrive, what they came for, what the product wants from them at each step, how each moment should feel and how strongly, and each surface's job for the business or project behind it. Each line is marked stated, naming the project's own direction that says it, or inferred, naming what it rests on — product copy, however closely it says a line, yields an inferred one; where nothing states a line, it is rebuilt from the product's own promises and what the project does state, never from a generic ideal or from the surface under review. `audit-ux` and `review-design` write it before judging and open their reports with it, judging findings against it first and general standards second; the floors — access, lost work, a misleading promise — hold whatever it says, and an inferred line never outranks a stated one.
+The note a surface is judged and designed against: per journey, who the person is and how they arrive, what they came for, what the product wants from them at each step, how each moment should feel and how strongly, and each surface's job for the business or project behind it. Each line is marked stated, naming the project's own direction that says it, or inferred, naming what it rests on — product copy, however closely it says a line, yields an inferred one; where nothing states a line, it is rebuilt from the product's own promises and what the project does state, never from a generic ideal or from the surface under review. `audit-ux` and `review-design` write it before judging and show it in their reports ahead of the findings, judging findings against it first and general standards second; the floors — access, lost work, a misleading promise — hold whatever it says, and an inferred line never outranks a stated one.
 _Avoid_: Persona, user story, brand feel.
 
 **Fog**:
@@ -355,7 +355,7 @@ _Avoid_: Ticket sweep, batch runner, scheduler.
 - A **Default** becomes **Process Guidance** in a **Manifest**, except one whose violation would be unsafe or irreversible, which becomes a **Global Invariant** so it binds.
 - The **Bearer Test** governs which advisory-tier **Quality Gates** a **Manifest** omits; defect-finding dimensions, deterministic project gates, and safety-critical **Global Invariants** are never eligible.
 - A figure-out **Read** ships with the **Evidence Ledger** it rests on.
-- `audit-ux` and `review-design` write an **Intended Experience** before judging and open their reports with it; the starter design line and figure-out's UI probe carry the same note into building a surface, and define's UI gate names it as what the review judges first.
+- `audit-ux` and `review-design` write an **Intended Experience** before judging and show it in their reports ahead of the findings; the starter design line and figure-out's UI probe carry the same note into building a surface, and define's UI gate names it as what the review judges first.
 - **Parent-before-child Crux Priority** orders figure-out's crux selection before impact tie-breaking among same-level questions.
 - `/define` encodes the understanding a figure-out **Read** establishes into a **Manifest** rather than re-deriving or re-investigating it.
 - Every **Acceptance Criterion** and **Global Invariant** is one **Gate Text** in the **Manifest**; `/do` points an evaluator at it by ID rather than copying it into a prompt.

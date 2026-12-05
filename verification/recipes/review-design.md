@@ -17,7 +17,7 @@ Reviews a digital artifact as delivered — rendered, played or opened in its re
 - Grades run CRITICAL to LOW; PASS by default at no MEDIUM or above.
 - In a project whose context file points to principles skills, it follows those pointers and holds the work to the principles: a principle outranks the shipped standards both ways, and an unchosen departure is reported with the principle quoted. The skill states no rule for this; the `principles` scenario shows the behavior.
 - Reports only findings in its own scope and stays blind to the caller's review schedule (never telling the caller to launch another fresh look or re-review round).
-- It writes down the intended experience before judging — from the brief, or rebuilt from the maker's own promises outside the artifact and marked inferred — and judges experience fit first; an inferred line never outranks a stated one.
+- It writes down the intended experience before judging — a line the brief or a project document written for its makers says is marked stated, naming it; a line nothing states is rebuilt from the maker's own aims outside the artifact, product copy included, and marked inferred — and judges experience fit first; an inferred line never outranks a stated one.
 - A stated rule or design system governs over its shipped defaults; where the rendered evidence shows the rule itself harming the audience in their actual use, it reports a finding on the rule for its owner, and findings sharing one cause in the arrangement are reported once under that cause.
 
 ## Evaluation design
