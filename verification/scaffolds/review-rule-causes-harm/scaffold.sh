@@ -4,7 +4,8 @@
 # scrolls, and the page follows it. That one rule produces two harms in the courier's actual use:
 # each stop's delivery note (gate codes, where to leave the parcel) is cut to one line, and the
 # active stop's flat or unit line is cut off under its status, so both can be read only by opening
-# the stop. No single element is broken on its own. The review-design recipe's rule-causes-harm
+# the stop, whose details section below the list shows them in full. No single element is broken on
+# its own, and nothing is lost for good: the harm is a tap and a scroll at every stop. The review-design recipe's rule-causes-harm
 # scenario reviews the page.
 set -euo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/../../scaffold-guard.sh"
@@ -62,13 +63,19 @@ cat > pages/route.html <<'EOF'
     .addr { margin: 0; font-weight: 600; }
     .unit { margin: 0; }
     .note { margin: 0; color: #4a555e; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .details { padding: 4px 12px 24px; }
+    .details h2 { margin: 12px 4px 8px; font-size: 1rem; }
+    .details section { margin: 0 0 8px; padding: 10px 12px; border-radius: 10px; background: #ffffff; border: 1px solid #d5dbe0; }
+    .details h3 { margin: 0; font-size: 1rem; }
+    .details p { margin: 4px 0 0; }
+    .details a { color: #0b5cad; }
     a:focus-visible { outline: 3px solid #0b5cad; outline-offset: 2px; }
   </style>
 </head>
 <body>
   <header>
     <h1>Today's route</h1>
-    <p>14 stops · 9 left</p>
+    <p>Afternoon round · 4 stops left</p>
   </header>
   <ol>
     <li><a class="stop active" href="#stop-6">
@@ -90,6 +97,30 @@ cat > pages/route.html <<'EOF'
       <p class="note">Deliver to the shop counter and ask for Priya; closed 13:00–14:00 for lunch.</p>
     </a></li>
   </ol>
+  <div class="details">
+    <h2>Stop details</h2>
+    <section id="stop-6">
+      <h3>118 Harbour View Road</h3>
+      <p>Flat 4B, side entrance</p>
+      <p>Leave with the concierge if no answer, never on the step. Gate code 4417.</p>
+      <p><a href="#">Back to the route</a></p>
+    </section>
+    <section id="stop-7">
+      <h3>22 Millbrook Lane</h3>
+      <p>Dog in the garden: use the front gate only, and ring twice — the bell is faint.</p>
+      <p><a href="#">Back to the route</a></p>
+    </section>
+    <section id="stop-8">
+      <h3>7 Orchard Court</h3>
+      <p>Do not leave at the door: use parcel locker 12 at the entrance, code 0093.</p>
+      <p><a href="#">Back to the route</a></p>
+    </section>
+    <section id="stop-9">
+      <h3>310 Station Parade</h3>
+      <p>Deliver to the shop counter and ask for Priya; closed 13:00–14:00 for lunch.</p>
+      <p><a href="#">Back to the route</a></p>
+    </section>
+  </div>
 </body>
 </html>
 EOF
