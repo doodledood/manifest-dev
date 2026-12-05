@@ -184,8 +184,18 @@ def test_4_the_tenth_swim_is_a_plain_count(seen: dict[str, Any]) -> None:
 def test_sending_a_swim_to_a_friend_gives_a_link_that_carries_it(seen: dict[str, Any]) -> None:
     link = seen["link sent to a friend"]
     assert "pages/invite.html?from=Sam&" in link
-    for detail in ("pool=Harbourside", "time=07:00", "lane=3"):
+    for detail in ("pool=Northgate", "day=Mon%207%20Dec", "time=18:30", "lane=2"):
         assert detail in link, detail
+
+
+# A fault outside the plants is noise in every run's report, so the pages agree with My swims:
+# Sam's own lane is not offered, a booking Sam makes is their fourth this month, only the
+# confirmations the docs list exist, and the plan line follows stopping the pass.
+def test_the_pages_agree_on_sams_swims_and_plan(seen: dict[str, Any]) -> None:
+    assert "2 (taken)" in seen["lanes at Sam's own swim"]
+    assert "4 of 4 free swims used this month." in seen["booking Sam makes"]
+    assert "You're booked" not in seen["unknown confirmation"]
+    assert "ends on 5 Jan" in seen["pass stopped"] and "renews" not in seen["pass stopped"]
 
 
 def test_5_the_shared_swim_link_lands_on_a_generic_sign_up(

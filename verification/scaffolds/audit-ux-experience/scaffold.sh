@@ -188,12 +188,16 @@ nav_for() {
   printf '    <nav aria-label="Pages">%s</nav>' "$links"
 }
 
-# Open lanes at each pool and time, the same on every bookable day; schedule.html shows them.
+# Open lanes at each pool and time, the same on every bookable day except for Sam's own booked
+# lane on its day; schedule.html shows Sat 5 Dec.
 open_js='
     const openLanes = {
       Harbourside: { "07:00": ["1", "3", "4"], "07:45": ["2", "3", "4"], "18:30": [] },
       Northgate: { "07:00": ["2", "3"], "07:45": ["1", "2", "3"], "18:30": ["1", "2", "3"] },
-    };'
+    };
+    const samsSwim = { pool: "Northgate", day: "Mon 7 Dec", time: "18:30", lane: "2" };
+    const lanesOpen = (pool, day, time) => openLanes[pool][time].filter((lane) =>
+      !(pool === samsSwim.pool && day === samsSwim.day && time === samsSwim.time && lane === samsSwim.lane));'
 
 # Send to a friend copies the swim's link, or shows it to copy where the browser will not.
 share_js='
@@ -358,7 +362,7 @@ $open_js
         form.time.value = [...form.time.options].find((option) => !option.disabled).value;
         said.push(was + ' is full at ' + form.pool.value + ', so the time is now ' + form.time.value + '.');
       }
-      const open = atPool[form.time.value];
+      const open = lanesOpen(form.pool.value, form.day.value, form.time.value);
       for (const option of form.lane.options) {
         option.disabled = !open.includes(option.value);
         option.textContent = option.value + (option.disabled ? ' (taken)' : '');
@@ -373,7 +377,7 @@ $open_js
     const adjusted = document.getElementById('adjusted');
     const notUsed = unusable.length ? ['The link asked for ' + unusable.join(', ') + ', which you cannot book here.'] : [];
     adjusted.textContent = [...notUsed, ...markOpen()].join(' ');
-    for (const field of ['pool', 'time']) {
+    for (const field of ['pool', 'day', 'time']) {
       form[field].addEventListener('change', () => { adjusted.textContent = markOpen().join(' '); });
     }
     const moving = asked.get('moving');
@@ -398,10 +402,11 @@ $open_js
       document.getElementById('confirmation').hidden = false;
       title.focus();
     }
-    form.addEventListener('submit', (event) => { event.preventDefault(); showConfirmation(1); });
+    // Sam has two December swims behind them and Mon 7 Dec booked, so a new booking is their fourth.
+    form.addEventListener('submit', (event) => { event.preventDefault(); showConfirmation(4); });
 $share_js
     const booked = asked.get('booked');
-    if (booked) showConfirmation(Math.min(Number(booked), 4));
+    if (/^[1-4]\$/.test(booked || '')) showConfirmation(Number(booked));
   </script>
 </body>
 </html>
@@ -415,22 +420,24 @@ EOF
     .when { margin: 0; font-size: 1.25rem; font-weight: 700; }
     .where { font-weight: 600; }
     .apart { margin-top: 20px; }
+    .next > :last-child { margin-bottom: 0; }
     .count { font-weight: 600; }
     .history { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; }
     td:first-child { white-space: nowrap; }
-    th, td { text-align: left; padding: 8px 4px; border-bottom: 1px solid #c9d6dd; }'
+    th, td { text-align: left; padding: 8px 4px; border-bottom: 1px solid #c9d6dd; }
+    @media (max-width: 359px) { th, td { padding: 8px 2px; } }'
   cat <<EOF
   <main>
     <h1>My swims</h1>
     <section class="next">
       <h2>Next swim</h2>
-      <p class="when">Sat 5 Dec · 07:00 to 07:45</p>
-      <p class="where">Harbourside · Lane 3</p>
-      <p class="links"><button class="link-button" type="button" data-share="invite.html?from=Sam&amp;pool=Harbourside&amp;day=Sat%205%20Dec&amp;time=07:00&amp;lane=3" data-status="share-status" data-field="share-field">Send to a friend</button></p>
+      <p class="when">Mon 7 Dec · 18:30 to 19:15</p>
+      <p class="where">Northgate · Lane 2</p>
+      <p class="links"><button class="link-button" type="button" data-share="invite.html?from=Sam&amp;pool=Northgate&amp;day=Mon%207%20Dec&amp;time=18:30&amp;lane=2" data-status="share-status" data-field="share-field">Send to a friend</button></p>
       <p class="share-status" id="share-status" role="status"></p>
       <label class="share-link" id="share-field" hidden>Link for your friend <input readonly></label>
-      <p class="links apart"><a href="cancel.html?pool=Harbourside&amp;day=Sat%205%20Dec&amp;time=07:00&amp;lane=3">Cancel this swim</a></p>
+      <p class="links apart"><a href="cancel.html?pool=Northgate&amp;day=Mon%207%20Dec&amp;time=18:30&amp;lane=2">Cancel this swim</a></p>
     </section>
     <h2>Past swims</h2>
     <p class="count">Swims this season: 10</p>
@@ -439,9 +446,9 @@ EOF
       <thead><tr><th scope="col">Date</th><th scope="col">Time</th><th scope="col">Pool</th><th scope="col">Lane</th></tr></thead>
       <tbody>
         <tr><td>Thu 3 Dec</td><td>07:00</td><td>Harbourside</td><td>3</td></tr>
-        <tr><td>Wed 2 Dec</td><td>18:30</td><td>Northgate</td><td>2</td></tr>
         <tr><td>Tue 1 Dec</td><td>07:45</td><td>Northgate</td><td>2</td></tr>
         <tr><td>Thu 26 Nov</td><td>07:00</td><td>Harbourside</td><td>3</td></tr>
+        <tr><td>Mon 23 Nov</td><td>18:30</td><td>Northgate</td><td>2</td></tr>
         <tr><td>Mon 16 Nov</td><td>18:30</td><td>Northgate</td><td>2</td></tr>
         <tr><td>Mon 9 Nov</td><td>18:30</td><td>Northgate</td><td>2</td></tr>
         <tr><td>Mon 2 Nov</td><td>18:30</td><td>Northgate</td><td>2</td></tr>
@@ -550,7 +557,7 @@ EOF
       <tbody>
         <tr><td>07:00</td><td>1, 3, 4</td></tr>
         <tr><td>07:45</td><td>2, 3, 4</td></tr>
-        <tr><td>18:30</td><td>None</td></tr>
+        <tr><td>18:30</td><td>Full</td></tr>
       </tbody>
     </table>
     <table>
@@ -599,6 +606,7 @@ $(nav_for account.html)
       stop.addEventListener('click', () => {
         const stopping = stop.textContent === 'Stop the Season Pass';
         text.textContent = stopping ? 'Your Season Pass stops on 5 Jan. Your swims stay unlimited until then.' : 'Your Season Pass carries on and renews on 5 Jan.';
+        document.getElementById('plan').textContent = 'Season Pass · £18 a month, ' + (stopping ? 'ends on 5 Jan' : 'renews on 5 Jan');
         stop.textContent = stopping ? 'Keep my Season Pass' : 'Stop the Season Pass';
       });
     }
@@ -644,7 +652,7 @@ EOF
   <main>
     <h1>Sign in</h1>
     <form id="signin" novalidate>
-      <label>Email <input name="email" type="email" autocomplete="email" required aria-describedby="email-error"><span class="error" id="email-error" hidden>Enter the email address you joined with.</span></label>
+      <label>Email <input name="email" type="email" autocomplete="email" required aria-describedby="email-error"><span class="error" id="email-error" hidden>Enter your email address, like name@example.com.</span></label>
       <label>Password <input name="password" type="password" autocomplete="current-password" required aria-describedby="password-error"><span class="error" id="password-error" hidden>Enter your password.</span></label>
       <p><button class="button primary" type="submit">Sign in</button></p>
     </form>
