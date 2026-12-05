@@ -4,7 +4,7 @@ Holds docs/adr/20261205-surfaces-are-judged-against-the-intended-experience-firs
 
 The UX audit and the design review each write down the intended experience — per journey, what the
 person came for, what the product wants from them and how the moment should feel — with every line
-marked stated or inferred, rebuild it from the product's own promises where nothing states it, and
+marked stated or inferred, rebuild a line nothing states from the product's own promises and what the project does state, and
 judge against it before general standards, with the floors holding whatever it says. The starter
 design line and figure-out's UI probe carry the same yardstick into the work that builds a surface,
 and define's UI gate names it as what the review judges first. Each clause below is one of those
@@ -41,13 +41,13 @@ def test_the_audit_writes_the_intended_experience_and_judges_against_it_first() 
         "what the product wants from them at each step",
         "how each moment should feel, as strongly as it wants, quiet to spectacular",
         'A line such as "finish and leave, calm" is complete.',
-        "Mark each line stated, naming where it is stated, or inferred, naming the promise or"
-        " project line it is inferred from.",
+        "Mark each line stated, naming where it is stated, or inferred, naming what it is inferred"
+        " from.",
         "what the project writes for the people who make it",
         "Stated means the project's own direction says it",
         "so a line read from it is inferred however closely the copy says it",
-        "rebuild it from the product's own promises, never from a generic idea of what such a"
-        " product should be",
+        "rebuild it from the product's own promises and what the project does state, never from a"
+        " generic idea of what such a product should be",
         "The surface under audit never sets its own intent",
         "mark its purpose fit unverified",
         "judge every finding and cause against it first and against general standards second",
@@ -81,8 +81,9 @@ def test_the_design_review_recovers_the_intended_experience_and_judges_it_first(
         "mark it stated, naming its source; keep any stated or inferred mark the brief already"
         " carries",
         "rebuild it from its maker's own aims outside the artifact under review",
-        "a project document written for the people who make it",
-        "mark it inferred, naming the promise or project line it rests on",
+        "a project document written for the people who make the product",
+        "say a line, write it and mark it stated, naming its source",
+        "mark it inferred, naming what it rests on.",
         "help pages and other copy — is never a stated source, whoever supplies or marks it",
         "The artifact can reveal its apparent operation; that does not establish that it serves"
         " the intended outcome.",

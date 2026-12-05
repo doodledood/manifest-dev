@@ -255,10 +255,10 @@ question. It answers the highest open question first, before the details below i
 higher level can make the details unnecessary.
 
 ### Intended Experience
-<!-- context: 776a318110e8 -->
+<!-- context: 0e76fcd68ff3 -->
 The Intended Experience is a short note about the people that a surface serves. For each journey, it says who the person is and how they arrive. It also says what they came for and what the product wants from them at each step. It says how each moment must feel, and how strongly. It also says what each surface does for the business or the project.
 
-Each line is "stated" or "inferred". A stated line names the project direction that states it, for example the North Star or a design document. An inferred line names the product promise or project line that it comes from, for example a line in an email. A line from the copy of the product is always inferred, because the copy tells people what they get, not what each moment must be. If nothing states the intent, the note is built again from the promises of the product. It never comes from a general idea of what such a product must be, or from the surface under review.
+Each line is "stated" or "inferred". A stated line names the project direction that states it, for example the North Star or a design document. An inferred line names what it comes from, for example a promise in an email or a line in the North Star. A line from the copy of the product is always inferred, because the copy tells people what they get, not what each moment must be. If nothing states a line, it is built again from the promises of the product and from what the project states. It never comes from a general idea of what such a product must be, or from the surface under review.
 
 `audit-ux` and `review-design` write the note before they judge, and their reports start with it. They judge each finding against the note first and against general standards second. Access, lost work and false promises are always problems, whatever the note says. A stated line always wins over an inferred line.
 
