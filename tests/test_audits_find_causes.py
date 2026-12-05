@@ -64,6 +64,12 @@ def test_review_design_reports_a_harmful_rule_on_the_rule() -> None:
         and "report a finding on the rule, named, for its owner to decide" in text
     ), "a rule shown harming people is reported on the rule, for its owner to decide"
     assert (
+        "The report marks such a finding as one on the rule, apart from the defects the "
+        "artifact's own author can fix" in text
+        and "whether it blocks a gate is the caller's policy, like any other finding"
+        in text
+    ), "a finding on a rule is set apart from author-fixable defects, and the caller decides whether it blocks"
+    assert (
         "an artifact following it raises no finding" not in text
     ), "a followed rule must not silence a finding on the rule itself"
 
