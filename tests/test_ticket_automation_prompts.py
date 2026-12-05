@@ -380,6 +380,22 @@ def test_ticket_up_preserves_auto_authority_boundary() -> None:
     assert "an agent never grants Auto to work it found" not in convention
 
 
+# Holds the decision in docs/adr/20261205-a-follow-up-keeps-a-persons-decision-open-on-a-question-ticket-of-its-own.md.
+def test_ticket_up_keeps_a_persons_decision_on_a_follow_up_open() -> None:
+    follow_up = flat(skill_text(SOURCE_SKILLS, "ticket-up")).split(
+        "**Follow-up input remains distinct from the source obligation.**", 1
+    )[1].split("## ", 1)[0]
+    for clause, why in (
+        ("by the cause the source names, where it names one", "follow-ups group by the cause their source names"),
+        ("A remedy whose decision a person keeps", "the rule fires on a decision a person keeps"),
+        ("goes on a Question Ticket of its own with the options, a recommendation and no Auto", "that decision stays open on its own Ticket"),
+        ("linked from the Ticket that holds the findings needing no such decision, which stays Shaped", "the small fixes stay Shaped and link to it"),
+        ("never as an exclusion", "asking first never becomes an exclusion"),
+        ("the Shaped Ticket's Scope leaves the change out only by pointing to the Question Ticket", "Scope points to the open decision"),
+    ):
+        assert clause in follow_up, f"ticket-up's follow-up rule must keep: {why}"
+
+
 # Holds the decision in docs/adr/20260814-ticket-selection-minimizes-delay-loss-across-available-executors.md.
 def test_ticket_priority_uses_delay_loss_and_executor_time() -> None:
     convention = convention_text(SOURCE_SKILLS)
