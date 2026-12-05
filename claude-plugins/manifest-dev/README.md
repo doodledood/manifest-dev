@@ -36,7 +36,7 @@ Four skills cover one piece of work, and each is useful on its own:
 | `/figure-out` | Works out what you mean. It reads your code, finds the question that decides the work, and asks you only what the code can't answer, with its recommended answer first. It holds a position under pushback and changes it on evidence. Useful on its own, whether or not anything gets built after. |
 | `/define` | Writes the intended Outcome, Deliverables, hard requirements and revisable working claims, with evidence methods for judging them. Calls `/figure-out` first if the work isn't understood yet. Before you see it, a fresh context checks it against the session and the rules it was written under, and the summary lists every number the work will be held to. |
 | `/do` | Achieves the Outcome and current gates on fresh evidence. It can revise its working claims through evidenced amendment while preserving hard requirements. |
-| `/auto` | Runs all three in one go, without stopping for approval between them. |
+| `/auto` | Runs all three in one go, without stopping for approval between them: `/auto <task>`. It asks nothing along the way; what needs you comes back as a blocker or in its report. |
 
 Asking `/figure-out`, `/define` or `/auto` to make an existing artifact as good as it can be for its goal — a hill-climb — loads climb guidance. That guidance proves the measure before the first round, keeps a change only on a confirmed gain, tries changes the way the cost of measuring allows, and stops when rounds bring no confirmed gain. `/hillclimb` in the tools plugin (install `manifest-dev-tools`) starts one directly with the same guidance: use it when you want a climb without phrasing the request yourself.
 
@@ -61,6 +61,8 @@ One skill sets the project up:
 
 The check command is recommended, not required. A project that verifies its own way opts out, and runs then use the project's own tests and scripts and never add the command. Where it is kept, it reads one recipe — a short file saying how to exercise one thing — per feature, skill, document, eval suite, and the checks run across the whole tree. A check that costs money, quota, or effects outside the repository asks first.
 
+All of these are plain files committed with the project. By default the North Star is `NORTH_STAR.md`, the glossary `CONTEXT.md`, decision records live in `docs/adr/`, the check command is `scripts/verify` with its recipes in `verification/recipes/`, and principles skills sit in the project's skills folder for its host; the project's context file points every session at them. A run's own log stays outside the repository, and the debt it leaves is listed in its pull request and on its Ticket.
+
 The same commands keep the codebase easier to change, with nothing extra to run:
 
 - **Design before code** — `/figure-out` sketches the shape of a change, compares a second one, and screens both for patterns the next agent would copy; `/define` puts a behavior-preserving restructuring first when the area resists the change.
@@ -79,7 +81,7 @@ Two skills write and pick the work:
 
 ## Coordinate an outcome or run a queue
 
-`/orchestrate lending` proposes a plan over the lending effort's ready Tickets and waits for approval by default. `--autonomous` runs within the assignment without those plan approvals. A finite queue assignment ends when its work is exhausted; the flag does not turn it into ongoing project operation.
+`/orchestrate lending` proposes a plan over the lending effort's ready Tickets and waits for approval by default. `/orchestrate lending --autonomous` runs within the assignment without those plan approvals. A finite queue assignment ends when its work is exhausted; the flag does not turn it into ongoing project operation.
 
 For outcome coordination, give the outcome, relevant evidence, and limits. For example:
 
@@ -109,9 +111,9 @@ Manifest criteria call these; you can also invoke them directly:
 
 | Skill | What it does |
 |-------|--------------|
-| `/review-code` | Reviews a change along one named quality dimension and reports findings. Manifest criteria call it by dimension. |
+| `/review-code` | Reviews a change along one named quality dimension — `code-bugs`, `code-design`, `test-quality`, `docs` and ten more — and reports findings, for example `/review-code code-bugs src/auth/`. A full review is one run per dimension; Manifest criteria call it by dimension. |
 | `/review-writing` | Reviews prose against this project's writing standards, in whichever register the text is in. |
-| `/review-design` | Reviews artifacts using the delivered medium, applicable access and fidelity standards, bounded machine checks, and exercised behavior. Covers UX and usability as well as visual design. Reports findings and unavailable verification; style defaults alone are not failures. Manifest criteria call it for design gates, and `/review-pr` calls it when a pull request changes something a person sees. |
+| `/review-design` | Reviews artifacts using the delivered medium, applicable access and fidelity standards, bounded machine checks, and exercised behavior. Covers UX and usability as well as visual design. Reports findings and unavailable verification. Findings that share one cause are reported once under it, and a project rule the evidence shows harming people gets a finding of its own, for its owner to decide; style defaults alone are not failures. Manifest criteria call it for design gates, and `/review-pr` calls it when a pull request changes something a person sees. |
 | `/check-pr` | Inspects a pull request's state and reports whether it's ready. Read-only; never merges. |
 | `/audit-state-machines` | Finds every state machine in a codebase — a status, or flags that act as states, explicit or implicit — rebuilds each from all its writers, checks every state against every event, and reports each bug it confirms on the real code, with the fix. Changes no code, and offers to turn the findings into Tickets. `/review-code`'s code-bugs dimension applies the same check to a change. |
 | `/create-principles-skill` | Creates or refreshes one area's principles skill — a project skill, such as `design-principles`, holding how the project's people want that area's work done, each line a principle with its reason and when it yields — starting from the area's starter principles and honed by what they already said, writing a line only on a person's yes. With no area named, it offers the areas worth one. |
@@ -139,7 +141,7 @@ These run `/figure-out`'s deliberation with people who can't share one session:
 
 | Skill | What it does |
 |-------|--------------|
-| `/figure-out-team` | Runs the same deliberation in a Slack channel or thread, for people who can't all sit in one session. |
+| `/figure-out-team` | Runs the same deliberation in a Slack channel or thread, for people who can't all sit in one session. Start it from your own session with `/figure-out-team <topic>`; it infers the channel or thread and who takes part, or asks you once. It needs Slack access in your host, such as a Slack connector or MCP server you set up there first; with it, it posts each question to the team with its recommended answer, lets the owner named by Slack handle overrule, and posts a wrap-up there when the deliberation lands. |
 | `poll-slack` | Reports what's new in a channel or thread since a cursor. Called by `/figure-out-team` rather than invoked by hand. |
 
 ## Help
@@ -162,14 +164,14 @@ A Manifest has six sections, each with its own ID scheme:
 
 | Section | Purpose | IDs |
 |---------|---------|-----|
-| Intent | Outcome, its assessment, problem, appetite and bounds | `OUTCOME` |
+| Intent | The Outcome `/do` owes and how it is assessed; the problem, the appetite (the size of change it is worth, revisable on evidence) and what is out of bounds, which becomes a Global Invariant | `OUTCOME` |
 | Initial Approach | Starting direction, departable | — |
-| Global Invariants | Rules that hold across the whole run | `INV-G{N}` |
+| Global Invariants | Gates that hold across every Deliverable | `INV-G{N}` |
 | Process Guidance | Advice on how to work; weighed, not enforced | `PG-{N}` |
-| Known Assumptions | Items resolved with a recorded default | `ASM-{N}` |
-| Deliverables | Work items with their criteria, least-proven first | `AC-{D}.{N}` |
+| Known Assumptions | Unresolved assumptions and material choices, each with its reason, the alternative and what it costs if wrong; `(auto)` marks one made without asking. They bind nothing and never waive the Outcome or a hard claim | `ASM-{N}` |
+| Deliverables | Work items, each exercised end to end, with their Acceptance Criteria as gates; the least-proven come first so a wrong direction shows early | `AC-{D}.{N}` |
 
-Each gate states its authority, claim, evidence method and kind. A hard claim names its actual source; a working claim names the outcome it serves. Evidence methods remain revisable unless explicitly required. The kind tells `/do` how to re-verify it, and a review gate's Evidence says whether it looks once (one full look, then a check of each repair) or looks again after each repair (finishing, when no later review is named, with one fresh defect-finder look whose fixes get checks only).
+The gates are the Global Invariants and each Deliverable's Acceptance Criteria. Each gate states its authority, claim, evidence method and kind; its title and its why add no requirement. A hard claim names its actual source; a working claim names the outcome it serves. Evidence methods remain revisable unless explicitly required. The kind tells `/do` how to re-verify it — a deterministic gate re-runs in full, a judgment gate checks what changed since its last look — and a review gate's Evidence says whether it looks once (one full look, then a check of each repair) or looks again after each repair (finishing, when no later review is named, with one fresh defect-finder look whose fixes get checks only).
 
 ## Example manifest
 

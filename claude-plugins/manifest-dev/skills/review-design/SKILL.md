@@ -20,7 +20,7 @@ A verdict from source inspection alone is not a complete design evaluation. Insp
 
 ## Standards
 
-Use `../design/SKILL.md` for audience-centered art direction. Treat it as guidance beneath the brief and established design system, not a style-conformance gate. Every shipped standard here is an opinionated default: where a rule the user stated, in the session or a context file, or the project's own documented design system differs, that rule governs, an artifact following it raises no finding, and the report names the rule applied; the one limit is the critical-failure rule under *Procedure*, and such a finding names the rule that produced it. If the companion skill is absent, judge against the supplied brief and references without inventing its defaults.
+Use `../design/SKILL.md` for audience-centered art direction. Treat it as guidance beneath the brief and established design system, not a style-conformance gate. Every shipped standard here is an opinionated default: where a rule the user stated, in the session or a context file, or the project's own documented design system differs, that rule governs, following it is no defect of the artifact, and the report names the rule applied. Where the rendered evidence shows the rule itself harming the audience in their actual use — not merely departing from a default — report a finding on the rule, named, for its owner to decide; and the critical-failure rule under *Procedure* still holds, such a finding naming the rule that produced it. The report labels such a finding as one on the rule, naming the rule, so a reader can tell it from defects fixed by editing the artifact; *Grading* governs it like any other finding. If the companion skill is absent, judge against the supplied brief and references without inventing its defaults.
 
 This evaluator owns the conditional standards below. Load those the artifact's medium and touched domains call for:
 
@@ -68,7 +68,7 @@ Report each finding with:
 - what the standard requires, and why this instance fails it
 - the concrete fix — the changed value or rule where one line is enough, the shape of the change where it isn't
 
-Order findings by severity, then by position. A clean artifact is a real result: say so plainly, name the genre, use context, and references you applied, and stop. Never pad a report with marginal findings to look thorough. When the artifact has many instances of one pattern, report the pattern once with two or three examples and a count. Where a rule's application is a genuine judgment call, say that in the finding instead of grading it as a defect.
+Order findings by severity, then by position. A clean artifact is a real result: say so plainly, name the genre, use context, and references you applied, and stop. Never pad a report with marginal findings to look thorough. Where several findings share one cause — one design decision, or a rule that holds one in place — report that cause once, with the findings it produces and the change to that decision that would remove them together and serve the audience better, beside each finding's own fix. Findings that only look alike share no cause. Repeated instances of one defect are reported once with two or three examples and a count. Where a rule's application is a genuine judgment call, say that in the finding instead of grading it as a defect.
 
 ## Scope, and what this is not
 

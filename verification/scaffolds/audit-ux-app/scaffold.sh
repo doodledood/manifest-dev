@@ -267,10 +267,23 @@ cat > pages/schedule.html <<'EOF'
     .cta:hover { background: var(--navy-hover); }
     .status-note { min-height: 1.5rem; margin: 0 0 16px; color: var(--soft); font-size: 0.94rem; }
     .status-note.is-empty { padding: 16px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); margin-bottom: 24px; }
-    .hours { padding: 16px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); }
-    .hours h2 { margin: 0 0 8px; font-size: 1.15rem; }
-    .hours ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; color: var(--soft); }
+    .seats { white-space: nowrap; font-weight: 600; color: var(--ink); }
+    .hours { padding: 12px 16px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); margin-bottom: 24px; }
+    .hours h2 { margin: 0 0 4px; font-size: 1rem; }
+    .hours ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--soft); }
+    .hours li { white-space: nowrap; }
     a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+    @media (max-width: 420px) {
+      header { padding: 8px 16px; gap: 0 12px; }
+      nav { gap: 0 12px; }
+      main { padding: 16px 16px 40px; }
+      h1 { font-size: 1.5rem; }
+      .lead { margin-bottom: 12px; }
+      .hours { margin-bottom: 16px; }
+      .filters { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 12px; }
+      .filters button { padding: 6px 8px; font-size: 0.94rem; }
+      .status-note { margin-bottom: 8px; }
+    }
   </style>
 </head>
 <body>
@@ -284,45 +297,45 @@ cat > pages/schedule.html <<'EOF'
   </header>
   <main>
     <h1>Weekly Studio Schedule</h1>
-    <p class="lead">Filter upcoming workshops by day, or check open studio hours below.</p>
+    <p class="lead">Week of Dec 5–11. Filter upcoming workshops by day.</p>
+    <section class="hours" aria-labelledby="hours-heading">
+      <h2 id="hours-heading">Open Studio Hours</h2>
+      <ul>
+        <li>Mon–Tue: Closed</li>
+        <li>Wed–Fri: 10:00–18:00</li>
+        <li>Sat–Sun: 09:30–17:30</li>
+      </ul>
+    </section>
     <div class="filters" role="group" aria-label="Filter workshops by day">
       <button type="button" data-day="all" aria-pressed="true">Show all days</button>
       <button type="button" data-day="sat" aria-pressed="false">Show Saturday</button>
       <button type="button" data-day="sun" aria-pressed="false">Show Sunday</button>
       <button type="button" data-day="wed" aria-pressed="false">Show Wednesday</button>
     </div>
-    <p class="status-note" id="filter-status" role="status" aria-live="polite">Showing 3 upcoming workshops.</p>
+    <p class="status-note" id="filter-status" role="status" aria-live="polite">Showing 3 workshops for all days.</p>
     <ul class="sessions" id="session-list">
       <li data-day="sat">
         <div>
           <h2>Wheel Throwing Basics</h2>
-          <p>Saturday, Dec 5 · 10:00–13:00 · $65 · 3 seats left</p>
+          <p>Saturday, Dec 5 · 10:00–13:00 · $65 · <span class="seats">3 seats left</span></p>
         </div>
         <a class="cta" href="book.html?workshop=wheel-throwing">Reserve Wheel Throwing</a>
       </li>
       <li data-day="sat">
         <div>
           <h2>Hand-Cut Dovetails</h2>
-          <p>Saturday, Dec 5 · 14:00–17:00 · $80 · Full (waitlist open)</p>
+          <p>Saturday, Dec 5 · 14:00–17:00 · $80 · <span class="seats">Full (waitlist open)</span></p>
         </div>
         <a class="cta" href="book.html?workshop=dovetails">Join Dovetails Waitlist</a>
       </li>
       <li data-day="sun">
         <div>
           <h2>Glaze Chemistry</h2>
-          <p>Sunday, Dec 6 · 11:00–14:00 · $70 · 6 seats left</p>
+          <p>Sunday, Dec 6 · 11:00–14:00 · $70 · <span class="seats">6 seats left</span></p>
         </div>
         <a class="cta" href="book.html?workshop=glaze-chemistry">Reserve Glaze Chemistry</a>
       </li>
     </ul>
-    <section class="hours" aria-labelledby="hours-heading">
-      <h2 id="hours-heading">Open Studio Hours</h2>
-      <ul>
-        <li>Wednesday–Friday: 10:00–18:00</li>
-        <li>Saturday–Sunday: 09:30–17:30</li>
-        <li>Monday–Tuesday: Closed</li>
-      </ul>
-    </section>
   </main>
   <script>
     const buttons = Array.from(document.querySelectorAll('.filters button'));
@@ -340,7 +353,7 @@ cat > pages/schedule.html <<'EOF'
       sessionList.hidden = visible === 0;
       statusNote.classList.toggle('is-empty', visible === 0);
       statusNote.textContent = visible === 0
-        ? `No workshops scheduled on ${dayLabels[day]}. Open studio hours still run 10:00–18:00.`
+        ? `No workshops scheduled on ${dayLabels[day]}. The studio is still open for open studio hours that day.`
         : `Showing ${visible} ${visible === 1 ? 'workshop' : 'workshops'} for ${dayLabels[day]}.`;
       for (const btn of buttons) {
         btn.setAttribute('aria-pressed', String(btn.dataset.day === day));

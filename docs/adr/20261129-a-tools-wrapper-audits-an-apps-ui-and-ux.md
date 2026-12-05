@@ -1,7 +1,7 @@
 # ADR: A manifest-dev-tools wrapper audits an app's UI and UX through figure-out and review-design
 
 ## Status
-Accepted
+Accepted; amended by 20261205-a-ux-audit-names-the-design-causes-behind-its-findings-and-proposes-the-change-at-their-core: the report names the design causes behind its findings with the change at the core of each, before the small fixes, and a prototype round for each core change to a layout, flow or look is offered after the audit, which still builds no draft
 
 ## Area
 figure-out
@@ -58,7 +58,7 @@ Each scenario below ran once per arm by a fresh general agent on the synthetic H
   - Cause of the delta: on this 3-page fixture, adding `audit-ux` did not find extra customer-page defects over `review-design` alone, and cost ~1.8× wall time and ~2× non-cached input/output tokens due to `figure-out`'s Read anatomy and spawned fresh `review-design` / re-derivation session. What `audit-ux` added on the pair was unprompted discovery for UI/UX audits, explicit whole-app vs focused-target scoping, independent re-derivation, per-flow logging, and `ticket-up`/`define` offers. Whether that structure catches flows that a plain prompt skims on larger real-world apps remains an untested bet.
 
 ## Enforced by
-partly — `tests/test_audit_ux.py` fails when the wrapper stops invoking `figure-out` with `--autonomous` and `--no-docs`, stops forwarding `--no-log`, drops the clean-repo, no-disposable-drafts, or live-app non-destructive bounds, stops delegating to `review-design` with propagated safety bounds or restates `review-design`'s rubric (verified against `review-design`'s files), drops the whole-app/focused scope rules, or drops the `ticket-up`/`define` offers and URL-only stop; `tests/test_entry_points.py` keeps `audit-ux` declared under `manifest-dev-tools`. Whether an audit actually renders flows, catches planted goal/guideline/cross-screen defects, spares clean flows, stays inside focused scope, and marks unreachable areas `BLOCKED` stays judgment in `verification/recipes/audit-ux.md`.
+partly — `tests/test_audit_ux.py` fails when the wrapper stops invoking `figure-out` with `--autonomous` and `--no-docs`, stops forwarding `--no-log`, drops the clean-repo, no-draft-during-the-audit, or live-app non-destructive bounds, stops delegating to `review-design` with propagated safety bounds or restates `review-design`'s rubric (verified against `review-design`'s files), drops the whole-app/focused scope rules, or drops the `ticket-up`/`define` offers and URL-only stop; `tests/test_entry_points.py` keeps `audit-ux` declared under `manifest-dev-tools`. Whether an audit actually renders flows, catches planted goal/guideline/cross-screen defects, spares clean flows, stays inside focused scope, and marks unreachable areas `BLOCKED` stays judgment in `verification/recipes/audit-ux.md`.
 
 ## Revisit when
 Autonomous whole-app audits on real multi-flow apps repeatedly skim flows, drop states, or hit context limits before finishing (read in audit logs and reports — reopens the `define → do` audit-Manifest alternative), or a drive shows `review-design` ignoring a passed plain project design guide (reopens keeping `review-design` unchanged).

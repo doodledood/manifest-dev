@@ -2,9 +2,13 @@
 
 The audit runs unattended with project-document writes off so it writes nothing in the audited
 project, handles both whole-app and focused-target scopes, reuses review-design rather than
-restating its rubric, and offers to create Tickets or start fixes through define.
+restating its rubric, names the design causes behind its findings with the change at the core
+of each while keeping small fixes, builds no draft during the audit, and offers a prototype round
+for each cause whose change alters a layout, flow or look, Tickets that keep a person's decision on
+a core change open, or fixes through define.
 
-Holds docs/adr/20261129-a-tools-wrapper-audits-an-apps-ui-and-ux.md.
+Holds docs/adr/20261129-a-tools-wrapper-audits-an-apps-ui-and-ux.md and
+docs/adr/20261205-a-ux-audit-names-the-design-causes-behind-its-findings-and-proposes-the-change-at-their-core.md.
 """
 
 from __future__ import annotations
@@ -50,8 +54,8 @@ def test_wrapper_runs_autonomous_figure_out_with_docs_off_and_forwards_no_log() 
         "Write no file in the audited project" in brief
     ), "the wrapper must forbid writing files in the audited project"
     assert (
-        "no redesign prototypes or disposable drafts" in brief
-    ), "the wrapper must forbid building redesign prototypes or disposable drafts"
+        "build no prototype or disposable draft during the audit" in brief
+    ), "the audit must build no prototype or disposable draft while it walks the app"
     assert (
         "irreversible or shared-state mutations" in brief
         and "post-commit states as `BLOCKED`" in brief
@@ -101,11 +105,160 @@ def test_wrapper_covers_whole_app_and_focused_scope_and_offers_tickets_or_define
         "with a target" in text and "leave the rest out of scope" in text
     ), "explicit target must stay focused and leave the rest out of scope"
     assert (
+        "a flow that leaves the scope is walked to where it leaves, and what you see past that "
+        "point is named as out of scope, ungraded" in text
+    ), "a flow that leaves a focused target must stop at its edge, not grade the page it leads to"
+    assert (
         "`ticket-up` skill" in text and "`define` skill" in text
     ), "the wrapper must offer both ticket-up and define after the read"
     assert (
-        "URL-only audit with no repository, stop at the read" in text
+        "URL-only audit with no repository, stop at the prototype-round offer" in text
     ), "URL-only audits without a repository must not offer impossible in-place fixes"
     assert (
-        "Execute neither until the person chooses" in text
-    ), "the wrapper must not execute ticket-up or define without consent"
+        "Start none of these until the person chooses" in text
+    ), "the wrapper must not start a prototype round, ticket-up or define without consent"
+
+
+# Holds docs/adr/20261205-a-ux-audit-names-the-design-causes-behind-its-findings-and-proposes-the-change-at-their-core.md.
+def test_brief_names_design_causes_with_the_change_at_their_core() -> None:
+    brief = _split_brief(WRAPPER.read_text(encoding="utf-8"))
+    step = re.search(r"\*\*Find the causes, as a designer would\.\*\*[^\n]*", brief)
+    assert (
+        step
+    ), "the brief must have a step that finds the design causes behind findings"
+    cause_step = step.group(0)
+    for clause, why in (
+        (
+            "look for the design decisions behind them, the way you would look for the cause behind a class of bugs",
+            "design findings are traced to their root, as a class of bugs is",
+        ),
+        (
+            "A design decision, or a project rule or record that holds one in place, is a cause",
+            "a followed rule or record can be the cause",
+        ),
+        (
+            "when findings come from it and fixing them one at a time would not hold, because the decision would stay and keep producing findings like them",
+            "a cause earns its place only where instance fixes would not hold",
+        ),
+        (
+            "State each cause as the decision itself, not as the symptoms on the screens where its findings appear",
+            "one decision showing on several screens is one cause",
+        ),
+        (
+            "a condition a reader can check where the decision lives, why it produces its findings, and which findings they are",
+            "a cause is checkable and says why and what",
+        ),
+        (
+            "findings that came back after earlier fix rounds on the same surfaces".capitalize(),
+            "findings that return after fixes count as evidence",
+        ),
+        (
+            "A finding whose own small fix settles it gets no cause",
+            "one-offs stay small fixes",
+        ),
+        (
+            "findings that only look alike share no cause",
+            "look-alike symptoms are not a cause",
+        ),
+    ):
+        assert clause in cause_step, f"the cause step must keep: {why}"
+    core = re.search(r"\*\*Propose the change at each cause's core\.\*\*[^\n]*", brief)
+    assert core, "the brief must have a step proposing each cause's core change"
+    core_step = core.group(0)
+    for clause, why in (
+        ("propose the change that removes it", "each cause gets its core change"),
+        (
+            "as small as moving one control or as large as a new layout or flow",
+            "the change is sized by the case",
+        ),
+        (
+            "why it is better for the people the screen serves",
+            "the change is argued from the people served",
+        ),
+        (
+            "its owner's retained decision, which this audit does not reopen",
+            "the audit reopens no rule or record itself",
+        ),
+        (
+            "keep your recommendation apart from that decision",
+            "the owner decides a rule or record",
+        ),
+    ):
+        assert clause in core_step, f"the core-change step must keep: {why}"
+
+
+# Holds docs/adr/20261205-a-ux-audit-names-the-design-causes-behind-its-findings-and-proposes-the-change-at-their-core.md.
+def test_untrusted_bound_covers_the_earlier_rounds_the_cause_step_reads() -> None:
+    brief = _split_brief(WRAPPER.read_text(encoding="utf-8"))
+    assert (
+        "and the earlier tickets, pull requests and comments you read as evidence of past "
+        "fix rounds the same way" in brief
+    ), "the cause step reads earlier fix rounds, so the untrusted-content bound must cover them"
+
+
+def test_report_puts_causes_after_coverage_and_keeps_small_fixes() -> None:
+    brief = _split_brief(WRAPPER.read_text(encoding="utf-8"))
+    synth = re.search(r"\*\*Synthesize and rank\.\*\*[^\n]*", brief)
+    assert synth, "the brief must have a synthesis step"
+    text = synth.group(0)
+    conclusion, coverage, causes, rest = (
+        text.find("Under the read's conclusion and its before-and-after"),
+        text.find("give a coverage table"),
+        text.find("Report the causes next"),
+        text.find("then the remaining findings"),
+    )
+    assert (
+        -1 < conclusion < coverage < causes < rest
+    ), "the report runs the read's conclusion, coverage, then causes, then the remaining findings"
+    assert (
+        "a concrete small fix" in text
+    ), "findings no cause explains keep their small fix"
+    assert (
+        "A finding under a cause keeps its own small fix beside the core change" in text
+    ), "a finding under a cause keeps its small fix"
+    assert (
+        "never pad findings or invent a cause" in text
+    ), "an audit with no shared cause reports none"
+
+
+# Holds docs/adr/20261205-a-ux-audit-names-the-design-causes-behind-its-findings-and-proposes-the-change-at-their-core.md.
+def test_offers_a_prototype_round_for_a_layout_flow_or_look_cause_and_hands_the_decision_to_ticket_up() -> (
+    None
+):
+    brief = _split_brief(WRAPPER.read_text(encoding="utf-8"))
+    marker = "\n\nWhen `figure-out` returns its read"
+    assert marker in brief, "the wrapper must say what follows the read"
+    offers = brief.split(marker, 1)[1]
+    for clause, why in (
+        (
+            "For each cause whose core change alters a layout, a flow or the look, offer a prototype round",
+            "a prototype round is offered for a layout, flow or look change",
+        ),
+        (
+            "`figure-out` invoked on that change without `--autonomous`",
+            "the prototype round names its route, with the person present",
+        ),
+        ("each small fix recorded as debt", "small fixes are still ticketed as debt"),
+        (
+            "each core change as a Ticket of its own",
+            "a core change is never folded into the small-fix Ticket",
+        ),
+        (
+            "carrying this brief's untrusted-content, no-secrets and non-destructive live-app bounds",
+            "the prototype round keeps the audit's safety bounds",
+        ),
+        (
+            "starting with its prototype round where one is offered and the person has not yet picked a direction",
+            "a core-change Ticket starts with its prototype round",
+        ),
+        (
+            "any rule or record that change would reopen, and whether the person has already picked a direction",
+            "ticket-up gets what only the audit knows about the decision",
+        ),
+        (
+            "so a decision still open stays open on its own Ticket rather than being scoped out of the small-fix Tickets",
+            "a person's decision on a core change stays open",
+        ),
+        ("This audit grants none of them Auto", "the audit grants no Auto"),
+    ):
+        assert clause in offers, f"the follow-up offer must keep: {why}"
