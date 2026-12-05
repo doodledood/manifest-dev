@@ -455,11 +455,11 @@ EOF
         <tr><td>Thu 3 Dec</td><td>07:00</td><td>Harbourside</td><td>3</td></tr>
         <tr><td>Tue 1 Dec</td><td>07:45</td><td>Northgate</td><td>2</td></tr>
         <tr><td>Thu 26 Nov</td><td>07:00</td><td>Harbourside</td><td>3</td></tr>
-        <tr><td>Mon 23 Nov</td><td>18:30</td><td>Northgate</td><td>2</td></tr>
         <tr><td>Mon 16 Nov</td><td>18:30</td><td>Northgate</td><td>2</td></tr>
         <tr><td>Mon 9 Nov</td><td>18:30</td><td>Northgate</td><td>2</td></tr>
         <tr><td>Mon 2 Nov</td><td>18:30</td><td>Northgate</td><td>2</td></tr>
         <tr><td>Mon 26 Oct</td><td>18:30</td><td>Northgate</td><td>1</td></tr>
+        <tr><td>Mon 19 Oct</td><td>18:30</td><td>Northgate</td><td>2</td></tr>
         <tr><td>Thu 15 Oct</td><td>07:00</td><td>Harbourside</td><td>4</td></tr>
         <tr><td>Mon 5 Oct</td><td>18:30</td><td>Northgate</td><td>2</td></tr>
       </tbody>

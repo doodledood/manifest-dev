@@ -105,6 +105,13 @@ def test_each_planted_moment_has_its_promise_in_the_product(project: Path) -> No
         assert "Get the Season Pass" in _text(project, f"pages/{page}.html"), page
 
 
+# Sam is on the free plan, so no month of their history holds more swims than it covers.
+def test_no_month_of_sams_swims_exceeds_the_free_plan(project: Path) -> None:
+    rows = re.findall(r"<tr><td>\w{3} \d+ (\w{3})</td>", _text(project, "pages/swims.html"))
+    assert len(rows) == 10
+    assert max(rows.count(month) for month in set(rows)) <= 4
+
+
 def test_every_page_passes_design_check(project: Path) -> None:
     if NODE is None:
         pytest.skip("Node unavailable")
