@@ -141,7 +141,19 @@ def test_brief_names_design_causes_with_the_change_at_their_core() -> None:
             "findings that came back after earlier fix rounds on the same surfaces",
             "findings that return after fixes count as evidence",
         ),
-        ("propose the change at its core", "each cause gets its core change"),
+        (
+            "Findings that only look alike share no cause",
+            "look-alike symptoms are not a cause",
+        ),
+    ):
+        assert clause in cause_step, f"the cause step must keep: {why}"
+    core = re.search(
+        r"\*\*Propose the change at each cause's core\.\*\*[^\n]*", brief
+    )
+    assert core, "the brief must have a step proposing each cause's core change"
+    core_step = core.group(0)
+    for clause, why in (
+        ("propose the change that removes it", "each cause gets its core change"),
         (
             "as small as moving one control or as large as a new layout or flow",
             "the change is sized by the case",
@@ -158,12 +170,8 @@ def test_brief_names_design_causes_with_the_change_at_their_core() -> None:
             "keep your recommendation apart from that decision",
             "the owner decides a rule or record",
         ),
-        (
-            "Findings that only look alike share no cause",
-            "look-alike symptoms are not a cause",
-        ),
     ):
-        assert clause in cause_step, f"the cause step must keep: {why}"
+        assert clause in core_step, f"the core-change step must keep: {why}"
 
 
 # Holds docs/adr/20261205-a-ux-audit-names-the-design-causes-behind-its-findings-and-proposes-the-change-at-their-core.md.
@@ -193,7 +201,7 @@ def test_report_puts_causes_after_coverage_and_keeps_small_fixes() -> None:
 
 
 # Holds docs/adr/20261205-a-ux-audit-names-the-design-causes-behind-its-findings-and-proposes-the-change-at-their-core.md.
-def test_offers_a_prototype_round_for_a_layout_flow_or_look_cause_and_keeps_the_decision_open() -> (
+def test_offers_a_prototype_round_for_a_layout_flow_or_look_cause_and_hands_the_decision_to_ticket_up() -> (
     None
 ):
     brief = _split_brief(WRAPPER.read_text(encoding="utf-8"))
@@ -215,25 +223,21 @@ def test_offers_a_prototype_round_for_a_layout_flow_or_look_cause_and_keeps_the_
             "a core change is never folded into the small-fix Ticket",
         ),
         (
-            "starting with its prototype round where it has one and its owner has not yet picked a direction there",
-            "a core-change Ticket starts with its prototype round unless its owner already picked",
+            "carrying this brief's untrusted-content, no-secrets and non-destructive live-app bounds",
+            "the prototype round keeps the audit's safety bounds",
         ),
         (
-            "that Ticket is a Question Ticket",
+            "starting with its prototype round where it has one",
+            "a core-change Ticket starts with its prototype round",
+        ),
+        (
+            "any rule or record that change would reopen, and whether the person has already picked a direction",
+            "ticket-up gets what only the audit knows about the decision",
+        ),
+        (
+            "so a decision still open stays open on its own Ticket rather than being scoped out of the small-fix Tickets",
             "a person's decision on a core change stays open",
         ),
-        ("with no unattended Auto grant", "the audit grants no Auto to that decision"),
-        (
-            "While its decision is open and kept by a person",
-            "only an open, retained decision is a Question Ticket",
-        ),
-        (
-            "whose scope leaves the change out only by pointing to it",
-            "the small-fix Tickets never scope the change out silently",
-        ),
-        (
-            "a core change its owner has already decided goes on a Ticket ready to build",
-            "only a change its owner decided is ready to build",
-        ),
+        ("this audit grants none of them Auto", "the audit grants no Auto"),
     ):
         assert clause in offers, f"the follow-up offer must keep: {why}"
