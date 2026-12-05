@@ -43,6 +43,8 @@ def test_the_audit_writes_the_intended_experience_and_judges_against_it_first() 
         'A line such as "finish and leave, calm" is complete.',
         "Mark each line stated, naming where it is stated, or inferred, naming the promise it is"
         " inferred from.",
+        "Stated means the project's own direction says it",
+        "so a line read from it is inferred however closely the copy says it",
         "rebuild it from the product's own promises, never from a generic idea of what such a"
         " product should be",
         "The surface under audit never sets its own intent",
@@ -79,6 +81,7 @@ def test_the_design_review_recovers_the_intended_experience_and_judges_it_first(
         " carries",
         "rebuild it from its maker's own aims outside the artifact under review",
         "mark it inferred, naming its source",
+        "Product copy is never a stated source",
         "The artifact can reveal its apparent operation; that does not establish that it serves"
         " the intended outcome.",
         "distinguish what can be assessed from unverified purpose fit",

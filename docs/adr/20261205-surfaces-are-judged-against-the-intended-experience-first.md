@@ -1,0 +1,50 @@
+# ADR: Surfaces are judged against the intended experience first
+
+## Status
+Accepted
+
+## Area
+Design skills
+
+## Decided by
+The user ruled that the experience a product means to give the people on each journey — what they came for, what the product wants from them, how each moment should feel, and each surface's job for the business — becomes the yardstick wherever a surface is judged or built; that this reaches `audit-ux`, `review-design` (and so `review-pr` and define's UI gates), the starter design line as surfaces v28, and one figure-out UI probe; that where a project states no intent, the run rebuilds it from the product's own promises and marks each line stated or inferred, never judging against a generic ideal; that one general principle already in the `design` skill is reused rather than a new UX checklist; and that the evidence is behavior drives on a new fixture plus one replay of a private project's real app, read as a field check with nothing tuned to it. An agent in an unattended run decided the rest: the wording of each skill line, the floors and the rule that an inferred line never outranks a stated one, putting how a moment feels on define's look-once gate, the fixture, its graders and the pass rules, and the replay's map and pass rule.
+
+## Context
+`audit-ux` judged an app against user flows, the project's design guidelines and general UI/UX standards. `review-design` judged a surface against the user's task and its delivery medium, and told the reviewer not to invent a goal and convict against it. Neither asked what the product means the person to get, do and feel at each moment, or what each surface does for the business. An audit could therefore pass a booking confirmation that shows every detail but the one place the person must be, an upgrade the product says it wants offered nowhere at the moment the person is most ready, or a promised celebration shown as a plain count — every page meeting every general standard. An audit of a private project's real app on 2026-12-05 had the same shape: its findings were general-standard defects, and its owner asked whether the audit embodied the person, the journey they are taken through and the business's goals, which shape a product's UX at least as much as general principles do.
+
+The `design` skill already held the principle: design for a person in a moment, know what we want from them, make them feel what the moment wants, walk their journeys, and be done when they get what they came for, we get what we wanted, and it feels the way the moment asks. The review and audit skills that judge design did not use it.
+
+The decision sits inside the North Star's *Purpose*: progress that matters to the people a project serves, and work trusted enough to use.
+
+## Decision
+- `audit-ux` writes down the intended experience before judging anything: the journeys in scope (the first time, the everyday task, something gone wrong, coming back) and for each, who the person is and how they arrive, what they came for, what the product wants from them at each step, how each moment should feel and how strongly — quiet counts — and each surface's job for the business or project behind it. Each line is marked stated, naming where, or inferred, naming the product promise it rests on: the landing page, pricing, onboarding, emails and other copy. Where nothing states the intent, the note is rebuilt from those promises, never from a generic idea of what such a product should be, and never from the surface under audit; where nothing speaks to a moment, the audit says so and marks its purpose fit unverified. It walks each journey as that person, judges every finding and cause against the note first and general standards second, states each cause and core change by what it breaks in the experience, opens its report with the note so its owner can correct a line in one pass, and says so on a finding that rests only on an inferred line.
+- `review-design` recovers and writes down the same note in step 2, from the brief or a project document, or rebuilt from its maker's own aims outside the artifact, keeping any mark the brief carries. Its bar moves from "do not invent a goal" to "never judge against a generic idea of what such an artifact should be": rebuilding intent from the product's own promises is allowed, and the sentence that an artifact's apparent operation does not establish that it serves the intended outcome stays. Step 6 judges experience fit first, with task fit inside it, and the report opens with the note.
+- The floors — access, lost work, a misleading promise — hold whatever the note says, and an inferred line never outranks a stated line or a project rule; a disagreement between them is reported for its owner.
+- The starter design line that writes down who a surface serves before it is designed or judged also writes down what the project wants from that person there and how the moment should feel (surfaces v28). figure-out's UI task file gains an *Intended experience* probe, and define's UI gate names experience fit ahead of task fit, with how a moment feels judged on the look-once gate beside register fit.
+
+## Alternatives Considered
+- **A UX checklist of experience patterns** (confirmations, upgrade moments, cancel flows, celebrations): it would grow without end and fit only the cases it names — rejected for the one general principle the `design` skill already states.
+- **Judge only against intent a project states**: most projects state little, so the audit would keep judging most surfaces against general standards only — rejected for rebuilding intent from the product's own promises, marked inferred so its owner can correct it.
+- **Keep "do not invent a goal" in `review-design`**: it also barred reading intent from the product's own promises outside the artifact — narrowed to its real job, which is never judging against a generic ideal or against the artifact's own apparent operation.
+- **Put how a moment feels on define's look-again gate**: feel is an advisory quality like register fit, and continued looks on it would spend repair rounds on mood — rejected; what the person and the project get stays on look-again.
+
+## Consequences
+
+### Positive
+- An audit or review can find experience failures that pass every general standard, and states each one against the promise it breaks.
+- The owner sees the yardstick before the findings and can correct an inferred line once, rather than disputing findings one by one.
+- Building a surface starts from the same note its review will judge against.
+
+### Negative
+- An inferred line can be wrong; the mark makes that visible but does not prevent a finding resting on it. Whether an inferred-only finding may fail a gate stays with the gate's caller.
+- Audit and review reports grow by the note.
+
+## Enforced by
+partly — `tests/test_intended_experience.py` pins each clause in `audit-ux`, `review-design`, the starter design line, figure-out's UI probe and define's UI gate, including the report's order and step 6's order; `tests/test_experience_fixture.py` holds the fixture's planted moments and its calm page; `tests/test_review_convergence.py` pins define's UI gate's look-again and look-once split. Whether a run rebuilds intent well and judges against it stays judgment, driven by `verification/recipes/audit-ux.md` (`intended-experience`), `verification/recipes/review-design.md` (`intended-experience`) and `verification/recipes/figure-out.md` (`ui-intended-experience`).
+
+## Revisit when
+Audit or review reports made with this change show owners rejecting inferred lines as invented more often than they correct them, or findings judged against an inferred line that a stated rule should have overruled, read in those reports and the Tickets made from them.
+
+## Source
+- Session: an unattended define-and-do run, 2026-12-05.
+- Related: amends 20261205-a-ux-audit-names-the-design-causes-behind-its-findings-and-proposes-the-change-at-their-core

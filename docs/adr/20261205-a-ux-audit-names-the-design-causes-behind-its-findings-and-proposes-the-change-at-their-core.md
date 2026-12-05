@@ -1,7 +1,7 @@
 # ADR: A UX audit names the design causes behind its findings and proposes the change at their core
 
 ## Status
-Accepted
+Accepted; amended by 20261205-surfaces-are-judged-against-the-intended-experience-first: the audit and the design review write down the intended experience first and judge findings and causes against it before general standards; each cause and core change is stated by what it breaks in that experience
 
 ## Area
 Design skills

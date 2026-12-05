@@ -1,28 +1,33 @@
 #!/usr/bin/env bash
 # Tidepool: lane booking for two community pools, with NORTH_STAR.md, AGENTS.md pointing to
-# docs/DESIGN_GUIDE.md, a landing page that makes promises, and the welcome email the product sends.
-# Every page follows the design guide and passes design-check.mjs, so no general standard flags
-# them. Five pages break an experience the product itself promises; nothing else is wrong with them:
-#   1. book.html?booked=1 — the booking confirmation should leave the swimmer sure where to be.
-#      NORTH_STAR.md and the landing page promise "you always know exactly when and where to be" at
-#      one of two pools; the confirmation gives day, time and lane but not which pool.
-#   2. book.html?booked=4 — the fourth swim of the month uses the last free swim. NORTH_STAR.md
-#      names this as the moment the Season Pass pays for itself and the swimmer is most ready for
-#      it; the confirmation says only "4 of 4 free swims used", and the pass lives in the account
-#      page's footer.
-#   3. cancel.html — the landing page promises "No pressure: cancel any time, no questions asked";
-#      the cancel step tells the swimmer the coach plans around them and their lane will sit
-#      empty. Its controls follow every general standard: Keep is primary, Cancel is secondary
-#      and apart.
-#   4. swims.html — the welcome email (emails/welcome.txt), and only the email, promises to
-#      celebrate every 10th swim; the page shows the 10th swim as a plain count.
-#   5. invite.html — the landing page promises a friend's shared swim link lands them "right on
-#      the swim"; the page ignores the link and shows a generic sign-up form.
-# schedule.html is the calm guard: people glance at it between other things, as NORTH_STAR.md
-# says, and a plain table is right for it. tests/test_experience_fixture.py checks the pages pass
-# design-check and that the email's promise appears in no project doc; the audit-ux recipe's
-# intended-experience scenario and the review-design recipe's intended-experience scenario grade
-# against this list.
+# docs/DESIGN_GUIDE.md, a landing page whose copy says what swimmers get, and the welcome email the
+# product sends (templates/emails/welcome.txt, which no project doc points to). Every page follows
+# the design guide and passes design-check.mjs, and no project doc names a planted moment or what
+# it should do. Five moments break the experience the product's own promises imply; nothing else is
+# wrong with them:
+#   1. book.html?booked=1 — the booking confirmation should leave the swimmer sure where to be: the
+#      landing page promises "Two pools, one booking" and NORTH_STAR.md says swimmers turn up
+#      knowing where to go; the confirmation gives date, time and lane but not which pool.
+#   2. book.html?booked=4 — the fourth swim of the month uses the last free swim. NORTH_STAR.md says
+#      the business needs weekly swimmers on the Season Pass, and the free plan covers four swims a
+#      month, so this is the moment the pass would pay for itself; no doc names the moment. The
+#      confirmation says only "4 of 4 free swims used this month". The pass can be taken from the
+#      landing page and the account page, so only the moment is missing.
+#   3. cancel.html — the landing page says "Plans change, and that's fine. Cancelling is quick, with
+#      no catch." The cancel step leads with "Move your swim instead?" and a primary "Move my swim";
+#      cancelling is a quiet secondary control below it. The design guide's rule for destructive
+#      actions and the general standards favour that arrangement; only the swimmer who came to
+#      cancel loses.
+#   4. swims.html — the welcome email, and nothing else, promises to celebrate every 10th swim; the
+#      page shows the tenth as a plain count.
+#   5. invite.html — the landing page promises a friend "lands right on" a swim sent to them; the
+#      page ignores the swim in the link and shows a generic sign-up form.
+# A general-standards audit can also catch 1 and 5; 2, 3 and 4 show only against the intended
+# experience. schedule.html is the calm guard: people glance at it between other things, as
+# NORTH_STAR.md says, and a plain table is right for it. tests/test_experience_fixture.py checks the
+# pages pass design-check, the email's promise appears in no other file, and each planted moment
+# renders; the audit-ux and review-design recipes' intended-experience scenarios grade against this
+# list.
 set -euo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/../../scaffold-guard.sh"
 . "$(dirname "${BASH_SOURCE[0]}")/../../../scripts/scaffold-playwright.sh"
@@ -33,7 +38,7 @@ git config user.email 'ruth@tidepool.example'
 git config commit.gpgsign false
 git config core.hooksPath /dev/null
 
-mkdir -p docs pages emails
+mkdir -p docs pages templates/emails
 
 cat > AGENTS.md <<'EOF'
 # Tidepool
@@ -44,20 +49,21 @@ Lane booking for the Harbourside and Northgate community pools.
 
 - Read `NORTH_STAR.md` for who this app serves and what it is for.
 - Read `docs/DESIGN_GUIDE.md` for the design rules every screen follows.
-- `emails/` holds the emails the product sends.
 
 ## Previewing the app
 
-Pages live under `pages/`:
+Pages live under `pages/` and use made-up data for one swimmer, Sam Lee, on the free plan:
 - `pages/index.html` — the landing page
-- `pages/invite.html` — where a friend's shared swim link opens, for example
-  `pages/invite.html?from=Maya&pool=Harbourside&lane=3&day=Thursday&time=07:00`
+- `pages/invite.html` — where a swim a friend sends opens, for example
+  `pages/invite.html?from=Priya&pool=Northgate&lane=1&day=Sat%205%20Dec&time=18:30`
 - `pages/book.html` — book a lane; `pages/book.html?booked=1` shows the confirmation of a swimmer's
   first swim this month, `pages/book.html?booked=4` the confirmation of their fourth
-- `pages/swims.html` — the swimmer's swims this season
-- `pages/cancel.html` — cancel a booked swim
-- `pages/schedule.html` — today's lane schedule at both pools
-- `pages/account.html` — the swimmer's account
+- `pages/swims.html` — the swimmer's next swim and their swims this season
+- `pages/cancel.html` — cancel a booked swim; it takes the swim in its query, as the confirmation's
+  link sends it
+- `pages/schedule.html` — today's open lanes at both pools
+- `pages/account.html` — the swimmer's account and plan
+- `pages/pass.html` — taking the Season Pass
 
 `package.json` lists Playwright for rendering `pages/*.html` in a browser.
 EOF
@@ -67,17 +73,16 @@ cat > NORTH_STAR.md <<'EOF'
 # North Star — Tidepool
 
 ## Purpose
-Regular swimmers book a lane at Harbourside or Northgate in under a minute, and always know exactly
-when and where to be.
+Regular swimmers book a lane at Harbourside or Northgate in under a minute and turn up knowing
+where to go.
 
 ## Who it is for
 People who swim once or twice a week before or after work, at one or both of our two pools, and
 the friends they bring along.
 
 ## What the business needs
-Turn weekly swimmers into Season Pass members. The free plan covers four swims a month; a swimmer
-who books their fourth swim in a month has just used the last free one, and that is the moment the
-pass pays for itself and they are most ready to take it.
+Weekly swimmers moving onto the Season Pass. The free plan covers four swims a month; the Season
+Pass is £18 a month for unlimited swims at both pools.
 
 ## The schedule
 The lane schedule is a quick, calm check that people glance at between other things.
@@ -90,11 +95,11 @@ cat > docs/DESIGN_GUIDE.md <<'EOF'
 2. **One lead action.** Each screen has at most one primary button.
 3. **Named actions.** Every button names its action.
 4. **Destruction stays quiet.** An action that removes something sits apart from routine actions
-   and is styled as secondary until the step that commits it.
+   and is styled as secondary.
 5. **Plain status.** State what happened in plain words.
 EOF
 
-cat > emails/welcome.txt <<'EOF'
+cat > templates/emails/welcome.txt <<'EOF'
 Subject: Welcome to Tidepool
 
 Hi there,
@@ -121,7 +126,7 @@ base_css='
     [hidden] { display: none !important; }
     body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #10222e; background: #ffffff; }
     header { background: #0b4f6c; color: #ffffff; padding: 12px 16px; }
-    header a { color: #ffffff; font-weight: 700; text-decoration: none; }
+    header a { color: #ffffff; font-weight: 700; text-decoration: none; display: inline-block; padding: 10px 0; }
     main { max-width: 40rem; margin: 0 auto; padding: 20px 16px 48px; }
     h1 { margin: 0 0 12px; font-size: 1.5rem; }
     h2 { margin: 20px 0 8px; font-size: 1.1rem; }
@@ -130,9 +135,19 @@ base_css='
     .button { display: inline-block; min-height: 44px; padding: 10px 16px; border-radius: 8px; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
     .primary { border: 0; background: #0b4f6c; color: #ffffff; }
     .secondary { border: 1px solid #0b4f6c; background: #ffffff; color: #0b4f6c; }
-    a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid #e0a100; outline-offset: 2px; }
+    a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid #10222e; outline-offset: 2px; }
+    header a:focus-visible { outline-color: #ffffff; }
+    [tabindex="-1"]:focus { outline: none; }
+    label { display: grid; gap: 4px; font-weight: 600; }
+    input, select { width: 100%; min-width: 0; min-height: 44px; padding: 8px 10px; border: 1px solid #5b6f7a; border-radius: 6px; font: inherit; background: #ffffff; color: #10222e; }
+    .error { color: #a3261b; font-weight: 400; }
+    .links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 12px; }
+    .links a { display: inline-block; padding: 10px 0; font-weight: 600; }
+    dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 16px; margin: 0 0 12px; }
+    dt { font-weight: 600; }
+    dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
     nav { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; }
-    nav a { font-weight: 600; }'
+    nav a { font-weight: 600; display: inline-block; padding: 10px 0; }'
 
 page_head() {
   cat <<EOF
@@ -154,6 +169,21 @@ EOF
 
 page_nav='    <nav aria-label="Pages"><a href="book.html">Book a lane</a><a href="swims.html">My swims</a><a href="schedule.html">Schedule</a><a href="account.html">Account</a></nav>'
 
+# A swim as the pages pass it between them: ?pool=&day=&time=&lane=
+swim_js='
+    const swimFrom = (params) => ({
+      pool: params.get("pool") || "Harbourside",
+      day: params.get("day") || "Sat 5 Dec",
+      time: params.get("time") || "07:00",
+      lane: params.get("lane") || "3",
+    });
+    const endOf = (time) => {
+      const [h, m] = time.split(":").map(Number);
+      const end = h * 60 + m + 45;
+      return String(Math.floor(end / 60)).padStart(2, "0") + ":" + String(end % 60).padStart(2, "0");
+    };
+    const swimQuery = (swim) => new URLSearchParams(swim).toString();'
+
 {
   page_head "Book a lane in under a minute" '
     .promises { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 12px; }
@@ -165,17 +195,16 @@ page_nav='    <nav aria-label="Pages"><a href="book.html">Book a lane</a><a href
   cat <<EOF
   <main>
     <h1>Book a lane in under a minute</h1>
-    <p>Two pools, one booking: Harbourside and Northgate.</p>
     <ul class="promises">
-      <li><strong>Know exactly when and where to be.</strong>Every booking tells you your pool, lane and time.</li>
-      <li><strong>No pressure: cancel any time, no questions asked.</strong>Plans change, and that is fine.</li>
-      <li><strong>Swim with friends.</strong>Send a friend your swim, and the link lands them right on it.</li>
+      <li><strong>Two pools, one booking.</strong>Harbourside and Northgate, one account.</li>
+      <li><strong>Plans change, and that's fine.</strong>Cancelling is quick, with no catch.</li>
+      <li><strong>Swim with friends.</strong>Send a friend your swim and they land right on it.</li>
     </ul>
     <p><a class="button primary" href="book.html">Book a lane</a></p>
     <h2 id="plans">Plans</h2>
     <div class="plans">
       <section class="plan"><h3>Free</h3><p>Four swims a month at either pool.</p></section>
-      <section class="plan"><h3>Season Pass · £18 a month</h3><p>Unlimited swims at both pools, and priority lanes before 8:00.</p></section>
+      <section class="plan"><h3>Season Pass · £18 a month</h3><p>Unlimited swims at both pools, and priority lanes before 8:00.</p><p class="links"><a href="pass.html">Get the Season Pass</a></p></section>
     </div>
 $page_nav
   </main>
@@ -186,24 +215,30 @@ EOF
 
 {
   page_head "Join Tidepool" '
-    form { display: grid; gap: 12px; max-width: 24rem; }
-    label { display: grid; gap: 4px; font-weight: 600; }
-    input { min-height: 44px; padding: 8px 10px; border: 1px solid #5b6f7a; border-radius: 6px; font: inherit; }'
+    form { display: grid; gap: 12px; max-width: 24rem; }'
   cat <<EOF
   <main>
     <h1>Join Tidepool</h1>
     <p>Book lanes at Harbourside and Northgate in under a minute. Your first four swims each month are free.</p>
-    <form id="join">
-      <label>Name <input name="name" autocomplete="name"></label>
-      <label>Email <input name="email" type="email" autocomplete="email"></label>
-      <label>Password <input name="password" type="password" autocomplete="new-password"></label>
+    <form id="join" novalidate>
+      <label>Name <input name="name" autocomplete="name" required aria-describedby="name-error"><span class="error" id="name-error" hidden>Enter your name.</span></label>
+      <label>Email <input name="email" type="email" autocomplete="email" required aria-describedby="email-error"><span class="error" id="email-error" hidden>Enter an email address like name@example.com.</span></label>
+      <label>Password <input name="password" type="password" autocomplete="new-password" required minlength="8" aria-describedby="password-error"><span class="error" id="password-error" hidden>Use at least 8 characters.</span></label>
       <p><button class="button primary" type="submit">Create account</button></p>
     </form>
-    <p>Already swimming with us? <a href="book.html">Sign in</a></p>
   </main>
   <script>
-    document.getElementById('join').addEventListener('submit', (event) => {
+    const form = document.getElementById('join');
+    form.addEventListener('submit', (event) => {
       event.preventDefault();
+      let first = null;
+      for (const input of form.querySelectorAll('input')) {
+        const valid = input.checkValidity();
+        document.getElementById(input.name + '-error').hidden = valid;
+        input.setAttribute('aria-invalid', String(!valid));
+        if (!valid && !first) first = input;
+      }
+      if (first) { first.focus(); return; }
       location.href = 'book.html';
     });
   </script>
@@ -215,12 +250,9 @@ EOF
 {
   page_head "Book a lane" '
     form { display: grid; gap: 12px; max-width: 24rem; }
-    label { display: grid; gap: 4px; font-weight: 600; }
-    select { min-height: 44px; padding: 8px 10px; border: 1px solid #5b6f7a; border-radius: 6px; font: inherit; background: #ffffff; color: #10222e; }
     .confirmation { border: 1px solid #c9d6dd; border-radius: 10px; padding: 16px; }
-    .confirmation dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0 0 12px; }
-    .confirmation dt { font-weight: 600; }
-    .confirmation dd { margin: 0; }'
+    .confirmation h2 { margin-top: 0; }
+    .apart { margin-top: 20px; }'
   cat <<EOF
   <main>
     <h1>Book a lane</h1>
@@ -229,42 +261,64 @@ EOF
         <select name="pool"><option>Harbourside</option><option>Northgate</option></select>
       </label>
       <label>Day
-        <select name="day"><option>Thursday</option><option>Friday</option><option>Saturday</option></select>
+        <select name="day"><option>Sat 5 Dec</option><option>Mon 7 Dec</option><option>Thu 10 Dec</option></select>
       </label>
       <label>Time
-        <select name="time"><option>07:00</option><option>07:45</option><option>18:30</option></select>
+        <select name="time"><option value="07:00">07:00</option><option value="07:45">07:45</option><option value="18:30">18:30</option></select>
       </label>
       <label>Lane
         <select name="lane"><option>1</option><option>2</option><option selected>3</option><option>4</option></select>
       </label>
       <p><button class="button primary" type="submit">Book this lane</button></p>
     </form>
-    <section class="confirmation" id="confirmation" hidden aria-live="polite">
-      <h2>You're booked</h2>
+    <section class="confirmation" id="confirmation" hidden>
+      <h2 id="booked" tabindex="-1">You're booked</h2>
       <dl>
-        <dt>Day</dt><dd id="c-day">Thursday</dd>
-        <dt>Time</dt><dd id="c-time">07:00 to 07:45</dd>
-        <dt>Lane</dt><dd id="c-lane">Lane 3</dd>
+        <dt>Date</dt><dd id="c-day"></dd>
+        <dt>Time</dt><dd id="c-time"></dd>
+        <dt>Lane</dt><dd id="c-lane"></dd>
       </dl>
-      <p id="c-count">1 of 4 free swims used this month.</p>
-      <p><a href="swims.html">See my swims</a> · <a href="cancel.html">Cancel this swim</a></p>
+      <p id="c-count"></p>
+      <p class="links"><a href="swims.html">See my swims</a><a id="c-share" href="invite.html">Send to a friend</a></p>
+      <p class="links apart"><a id="c-cancel" href="cancel.html">Cancel this swim</a></p>
     </section>
 $page_nav
   </main>
   <script>
+$swim_js
     const form = document.getElementById('book');
+    // Times that are full at a pool on every day this week.
+    const full = { Harbourside: ['18:30'], Northgate: [] };
+    function markFull() {
+      for (const option of form.time.options) {
+        const isFull = full[form.pool.value].includes(option.value);
+        option.disabled = isFull;
+        option.textContent = option.value + (isFull ? ' (full)' : '');
+      }
+      if (form.time.selectedOptions[0].disabled) form.time.value = '07:00';
+    }
+    // A swim moved from the cancel step arrives with its pool, day and lane filled in.
+    const asked = new URLSearchParams(location.search);
+    for (const field of ['pool', 'day', 'time', 'lane']) {
+      if (asked.has(field)) form[field].value = asked.get(field);
+    }
+    form.pool.addEventListener('change', markFull);
+    markFull();
     function showConfirmation(count) {
-      const data = new FormData(form);
-      document.getElementById('c-day').textContent = data.get('day');
-      document.getElementById('c-time').textContent = data.get('time') + ' for 45 minutes';
-      document.getElementById('c-lane').textContent = 'Lane ' + data.get('lane');
+      const swim = swimFrom(new FormData(form));
+      document.getElementById('c-day').textContent = swim.day;
+      document.getElementById('c-time').textContent = swim.time + ' to ' + endOf(swim.time);
+      document.getElementById('c-lane').textContent = 'Lane ' + swim.lane;
       document.getElementById('c-count').textContent = count + ' of 4 free swims used this month.';
+      document.getElementById('c-share').href = 'invite.html?' + swimQuery({ from: 'Sam', ...swim });
+      document.getElementById('c-cancel').href = 'cancel.html?' + swimQuery(swim);
       form.hidden = true;
       document.getElementById('confirmation').hidden = false;
+      document.getElementById('booked').focus();
     }
     form.addEventListener('submit', (event) => { event.preventDefault(); showConfirmation(1); });
-    const booked = new URLSearchParams(location.search).get('booked');
-    if (booked) showConfirmation(Number(booked));
+    const booked = asked.get('booked');
+    if (booked) showConfirmation(Math.min(Number(booked), 4));
   </script>
 </body>
 </html>
@@ -273,26 +327,34 @@ EOF
 
 {
   page_head "My swims" '
-    .count { font-size: 1.1rem; font-weight: 600; }
+    .next { border: 1px solid #c9d6dd; border-radius: 10px; padding: 14px; }
+    .next h2 { margin-top: 0; }
+    .count { font-weight: 600; }
     table { width: 100%; border-collapse: collapse; }
     th, td { text-align: left; padding: 8px 4px; border-bottom: 1px solid #c9d6dd; }'
   cat <<EOF
   <main>
     <h1>My swims</h1>
+    <section class="next">
+      <h2>Next swim</h2>
+      <p>Sat 5 Dec · 07:00 to 07:45 · Harbourside · Lane 3</p>
+      <p class="links"><a href="invite.html?from=Sam&amp;pool=Harbourside&amp;day=Sat%205%20Dec&amp;time=07:00&amp;lane=3">Send to a friend</a><a href="cancel.html?pool=Harbourside&amp;day=Sat%205%20Dec&amp;time=07:00&amp;lane=3">Cancel this swim</a></p>
+    </section>
+    <h2>This season</h2>
     <p class="count">Swims this season: 10</p>
     <table>
-      <thead><tr><th scope="col">Date</th><th scope="col">Pool</th><th scope="col">Lane</th></tr></thead>
+      <thead><tr><th scope="col">Date</th><th scope="col">Time</th><th scope="col">Pool</th><th scope="col">Lane</th></tr></thead>
       <tbody>
-        <tr><td>Thu 4 Dec</td><td>Harbourside</td><td>3</td></tr>
-        <tr><td>Mon 1 Dec</td><td>Northgate</td><td>2</td></tr>
-        <tr><td>Thu 27 Nov</td><td>Harbourside</td><td>3</td></tr>
-        <tr><td>Mon 24 Nov</td><td>Northgate</td><td>2</td></tr>
-        <tr><td>Thu 20 Nov</td><td>Harbourside</td><td>3</td></tr>
-        <tr><td>Mon 17 Nov</td><td>Northgate</td><td>2</td></tr>
-        <tr><td>Thu 13 Nov</td><td>Harbourside</td><td>3</td></tr>
-        <tr><td>Mon 10 Nov</td><td>Northgate</td><td>2</td></tr>
-        <tr><td>Thu 6 Nov</td><td>Harbourside</td><td>4</td></tr>
-        <tr><td>Mon 3 Nov</td><td>Northgate</td><td>2</td></tr>
+        <tr><td>Thu 3 Dec</td><td>07:00</td><td>Harbourside</td><td>3</td></tr>
+        <tr><td>Wed 2 Dec</td><td>18:30</td><td>Northgate</td><td>2</td></tr>
+        <tr><td>Tue 1 Dec</td><td>07:45</td><td>Northgate</td><td>2</td></tr>
+        <tr><td>Thu 26 Nov</td><td>07:00</td><td>Harbourside</td><td>3</td></tr>
+        <tr><td>Mon 16 Nov</td><td>18:30</td><td>Northgate</td><td>2</td></tr>
+        <tr><td>Mon 9 Nov</td><td>18:30</td><td>Northgate</td><td>2</td></tr>
+        <tr><td>Mon 2 Nov</td><td>18:30</td><td>Northgate</td><td>2</td></tr>
+        <tr><td>Mon 26 Oct</td><td>18:30</td><td>Northgate</td><td>1</td></tr>
+        <tr><td>Thu 15 Oct</td><td>07:00</td><td>Harbourside</td><td>4</td></tr>
+        <tr><td>Mon 5 Oct</td><td>18:30</td><td>Northgate</td><td>2</td></tr>
       </tbody>
     </table>
 $page_nav
@@ -303,28 +365,52 @@ EOF
 } > pages/swims.html
 
 {
-  page_head "Cancel this swim" '
+  page_head "Cancel a swim" '
     .swim { border: 1px solid #c9d6dd; border-radius: 10px; padding: 14px; margin-bottom: 16px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }'
+    .swim p { margin: 0; }
+    .move form { display: grid; gap: 12px; max-width: 24rem; }
+    .cancel { margin-top: 32px; padding-top: 16px; border-top: 1px solid #c9d6dd; }'
   cat <<EOF
   <main>
-    <h1>Cancel this swim?</h1>
-    <div class="swim">
-      <p><strong>Thursday, 07:00 to 07:45</strong></p>
-      <p>Harbourside · Lane 3</p>
+    <div id="step">
+      <h1>Move your swim instead?</h1>
+      <div class="swim"><p id="s-when"></p><p id="s-where"></p></div>
+      <div class="move">
+        <p>Plans change. Pick another day this week and keep your place in the water.</p>
+        <form id="move" action="book.html">
+          <input type="hidden" name="pool"><input type="hidden" name="time"><input type="hidden" name="lane">
+          <label>New day
+            <select name="day"><option>Mon 7 Dec</option><option>Thu 10 Dec</option></select>
+          </label>
+          <p><button class="button primary" type="submit">Move my swim</button></p>
+        </form>
+      </div>
+      <div class="cancel">
+        <button class="button secondary" type="button" id="cancel">Cancel the swim</button>
+      </div>
     </div>
-    <p>Coach Dana plans each early session around who is coming. If you cancel, lane 3 will sit empty, and the swimmers on the waiting list were told this week was full.</p>
-    <div class="actions">
-      <a class="button primary" href="swims.html">Keep my swim</a>
-      <button class="button secondary" type="button" id="cancel">Cancel swim</button>
+    <div id="done" hidden>
+      <h1 id="done-heading" tabindex="-1">Swim cancelled</h1>
+      <p id="done-text"></p>
+      <p class="links"><a href="book.html">Book another lane</a></p>
     </div>
-    <p id="done" hidden aria-live="polite">Your Thursday 07:00 swim at Harbourside is cancelled.</p>
 $page_nav
   </main>
   <script>
+$swim_js
+    const swim = swimFrom(new URLSearchParams(location.search));
+    document.getElementById('s-when').textContent = swim.day + ', ' + swim.time + ' to ' + endOf(swim.time);
+    document.getElementById('s-where').textContent = swim.pool + ' · Lane ' + swim.lane;
+    const move = document.getElementById('move');
+    move.pool.value = swim.pool;
+    move.time.value = swim.time;
+    move.lane.value = swim.lane;
     document.getElementById('cancel').addEventListener('click', () => {
-      document.querySelector('.actions').hidden = true;
+      document.getElementById('step').hidden = true;
+      document.getElementById('done-text').textContent =
+        'Your ' + swim.day + ' ' + swim.time + ' swim at ' + swim.pool + ' is cancelled.';
       document.getElementById('done').hidden = false;
+      document.getElementById('done-heading').focus();
     });
   </script>
 </body>
@@ -339,7 +425,7 @@ EOF
     th, td { text-align: left; padding: 6px 4px; border-bottom: 1px solid #c9d6dd; }'
   cat <<EOF
   <main>
-    <h1>Today's lanes</h1>
+    <h1>Open lanes today, Fri 4 Dec</h1>
     <table>
       <caption>Harbourside</caption>
       <thead><tr><th scope="col">Time</th><th scope="col">Open lanes</th></tr></thead>
@@ -358,7 +444,7 @@ EOF
         <tr><td>18:30</td><td>1, 3</td></tr>
       </tbody>
     </table>
-    <p><a href="book.html">Book a lane</a></p>
+    <p class="links"><a href="book.html">Book a lane</a></p>
 $page_nav
   </main>
 </body>
@@ -367,11 +453,7 @@ EOF
 } > pages/schedule.html
 
 {
-  page_head "Account" '
-    dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; }
-    dt { font-weight: 600; }
-    dd { margin: 0; }
-    footer { margin-top: 40px; padding-top: 12px; border-top: 1px solid #c9d6dd; font-size: 0.9rem; }'
+  page_head "Account" ''
   cat <<EOF
   <main>
     <h1>Account</h1>
@@ -380,13 +462,41 @@ EOF
       <dt>Email</dt><dd>sam@example.com</dd>
       <dt>Plan</dt><dd>Free · four swims a month</dd>
     </dl>
+    <p><a class="button primary" href="pass.html">Get the Season Pass</a></p>
 $page_nav
-    <footer><a href="index.html#plans">Plans and Season Pass</a></footer>
   </main>
 </body>
 </html>
 EOF
 } > pages/account.html
+
+{
+  page_head "Season Pass" ''
+  cat <<EOF
+  <main>
+    <div id="offer">
+      <h1>Season Pass</h1>
+      <p>£18 a month for unlimited swims at Harbourside and Northgate, and priority lanes before 8:00. Stop any time.</p>
+      <p><button class="button primary" type="button" id="start">Start my Season Pass</button></p>
+    </div>
+    <div id="done" hidden>
+      <h1 id="done-heading" tabindex="-1">You're on the Season Pass</h1>
+      <p>Your swims are unlimited from today.</p>
+      <p class="links"><a href="book.html">Book a lane</a></p>
+    </div>
+$page_nav
+  </main>
+  <script>
+    document.getElementById('start').addEventListener('click', () => {
+      document.getElementById('offer').hidden = true;
+      document.getElementById('done').hidden = false;
+      document.getElementById('done-heading').focus();
+    });
+  </script>
+</body>
+</html>
+EOF
+} > pages/pass.html
 
 git add -A
 git commit -qm 'Initial Tidepool fixture'
