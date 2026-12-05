@@ -248,7 +248,7 @@ def test_offers_a_prototype_round_for_a_layout_flow_or_look_cause_and_hands_the_
             "the prototype round keeps the audit's safety bounds",
         ),
         (
-            "starting with its prototype round where it has one",
+            "starting with its prototype round where one is offered and the person has not yet picked a direction",
             "a core-change Ticket starts with its prototype round",
         ),
         (
