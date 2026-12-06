@@ -12,6 +12,9 @@ const { chromium } = require(playwrightDir);
 // fails it.
 const CANNOT_LAUNCH = 3;
 const WIDTHS = [1280, 390];
+// A step Playwright does not time out, such as an evaluate whose promise never settles, fails its
+// choice after this long rather than hanging the whole run.
+const CHOICE_LIMIT_MS = 20000;
 const row = (name) => `tr[data-name="${name}"]`;
 
 const status = (tab) =>
@@ -24,6 +27,18 @@ const error = (tab) =>
     document.getElementById("phoneError").textContent,
     document.getElementById("phoneInput").getAttribute("aria-invalid"),
   ]);
+const formStatus = (tab) => tab.textContent("#phoneStatus");
+// The announcement is written a frame after it is cleared, so a repeated message is read again.
+const announced = (tab) =>
+  tab.evaluate(
+    () =>
+      new Promise((done) =>
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => done(document.getElementById("announce")?.textContent ?? "no #announce region")),
+        ),
+      ),
+  );
+const visibility = (tab, selector) => tab.evaluate((s) => getComputedStyle(document.querySelector(s)).visibility, selector);
 const focused = (tab) => tab.evaluate(() => document.activeElement.getAttribute("aria-label") || document.activeElement.id);
 // Measured from the top of the document, since a click scrolls its target into view.
 const top = (tab, selector) =>
@@ -35,15 +50,28 @@ const choices = {
     await tab.click(`${row("Marcus Bell")} .edit-btn`);
     await tab.fill("#phoneInput", "415-555-0148");
     at["the saved number in another format"] = await status(tab);
+    const tableTop = () => top(tab, "table");
+    const atRest = await tableTop();
     await tab.click(`${row("Elena Gomez")} .edit-btn`);
     await tab.fill("#phoneInput", "415 555 0100");
     at["with an unsaved edit"] = await status(tab);
+    await tab.click(`${row("Priya Nair")} .edit-btn`);
+    await tab.fill("#phoneInput", "415 555 01");
+    await tab.click("#savePhoneBtn");
+    at["drafts shown on their rows"] = [
+      await tab.textContent(`${row("Elena Gomez")} .draft-note`),
+      await tab.textContent(`${row("Priya Nair")} .draft-note`),
+      await tab.textContent(`${row("Marcus Bell")} .draft-note`),
+    ];
     await tab.click(`${row("Marcus Bell")} .sms-btn`);
     await tab.click("#modalOk");
-    at["an action beside an unsaved edit"] = await status(tab);
+    at["an action beside unsaved edits"] = [await status(tab), await announced(tab)];
+    at["table moved by the status"] = (await tableTop()) !== atRest;
+    await tab.click(`${row("Priya Nair")} .edit-btn`);
+    await tab.press("#phoneInput", "Escape");
     await tab.click(`${row("Elena Gomez")} .edit-btn`);
     await tab.click("#savePhoneBtn");
-    at["after saving"] = await status(tab);
+    at["after saving"] = [await status(tab), await formStatus(tab), await announced(tab)];
   },
   async "phone input"(tab, at) {
     at["autocomplete"] = await tab.getAttribute("#phoneInput", "autocomplete");
@@ -83,7 +111,10 @@ const choices = {
     await tab.fill("#phoneInput", "415 555 0123");
     at["discard offered"] = await tab.isVisible("#discardBtn");
     await tab.press("#phoneInput", "Escape");
-    at["after Escape"] = [await tab.inputValue("#phoneInput"), await status(tab), await tab.isVisible("#discardBtn")];
+    at["after Escape"] = [await tab.inputValue("#phoneInput"), await status(tab), await formStatus(tab), await tab.isVisible("#discardBtn")];
+    await tab.fill("#phoneInput", "415 555 0124");
+    await tab.click("#savePhoneBtn");
+    at["discard after a save"] = [await tab.isVisible("#discardBtn"), await formStatus(tab)];
   },
   async "SMS"(tab, at) {
     await tab.click(`${row("Elena Gomez")} .edit-btn`);
@@ -106,13 +137,17 @@ const choices = {
     await tab.click(`${row("Marcus Bell")} .sms-btn`);
     await tab.click("#modalOk");
     at["row moved by the send"] = JSON.stringify(await place()) !== JSON.stringify(before);
-    at["mark"] = await tab.evaluate(
-      (s) => {
-        const badge = document.querySelector(s);
-        return [badge.textContent, getComputedStyle(badge).visibility];
-      },
-      `${row("Marcus Bell")} .sms-badge`,
-    );
+    at["mark"] = [await tab.textContent(`${row("Marcus Bell")} .sms-badge`), await visibility(tab, `${row("Marcus Bell")} .sms-badge`)];
+    await tab.click(`${row("Marcus Bell")} .edit-btn`);
+    await tab.fill("#phoneInput", "415 555 0149");
+    await tab.click("#savePhoneBtn");
+    at["after the number changed"] = [
+      await visibility(tab, `${row("Marcus Bell")} .sms-badge`),
+      await tab.textContent(`${row("Marcus Bell")} .sms-btn`),
+    ];
+    await tab.click(`${row("Marcus Bell")} .sms-btn`);
+    at["dialog after the number changed"] = await tab.textContent("#modalBody");
+    await tab.click("#modalCancel");
   },
   async "archive"(tab, at, width) {
     const before = await top(tab, `${row("Marcus Bell")} .archive-btn`);
@@ -121,6 +156,7 @@ const choices = {
     await tab.click(`${row("Elena Gomez")} .archive-btn`);
     at["next row moved"] = (await top(tab, `${row("Marcus Bell")} .archive-btn`)) - before;
     at["note"] = await tab.textContent(`${row("Elena Gomez")} .archived-note`);
+    at["count"] = await tab.textContent("#apptCount");
     at["focus"] = await focused(tab);
     // The note fits its row at the other width too, as after a resize or zoom.
     await tab.setViewportSize({ width: WIDTHS.find((other) => other !== width), height: 900 });
@@ -151,14 +187,62 @@ const choices = {
       await focused(tab),
     ];
     await tab.click("#modalOk");
-    at["status"] = await status(tab);
+    at["status"] = [await status(tab), await tab.textContent("#dangerDesc"), await announced(tab)];
     at["focus"] = await focused(tab);
     await tab.click(`${row("Marcus Bell")} .archive-btn`);
     await tab.click("#purgeBtn");
     await tab.click("#modalOk");
     at["focus after purging every row"] = await focused(tab);
     at["schedule after purging every row"] = await tab.textContent("#rows");
-    at["form after purging every row"] = await tab.textContent("#phoneHeading");
+    at["form and delete zone after purging every row"] = [await tab.isHidden("#formCard"), await tab.isHidden("#dangerZone")];
+  },
+  // Every cell's first line sits on one baseline, at this width and at a narrow desktop width, with
+  // and without an SMS mark or an unsaved number in the row. A phone stacks each row's cells, so the
+  // check runs at the desktop width only.
+  async "row layout"(tab, at, width) {
+    if (width <= 768) return;
+    const offset = () =>
+      tab.evaluate(() =>
+        Math.max(...[...document.querySelectorAll("tr[data-id]")].map((tr) => {
+          const line = (node) => {
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            return range.getClientRects()[0].bottom;
+          };
+          const firsts = [tr.cells[0].firstChild, tr.querySelector("strong"), tr.cells[2], tr.querySelector(".saved")].map(line);
+          return Math.max(...firsts) - Math.min(...firsts);
+        })),
+      );
+    at["first lines apart"] = [await offset()];
+    await tab.click(`${row("Marcus Bell")} .sms-btn`);
+    await tab.click("#modalOk");
+    await tab.click(`${row("Priya Nair")} .edit-btn`);
+    await tab.fill("#phoneInput", "415 555 0100");
+    at["first lines apart"].push(await offset());
+    await tab.setViewportSize({ width: 800, height: 900 });
+    at["first lines apart"].push(await offset());
+  },
+  async "unsaved guard"(tab, at) {
+    await tab.click(`${row("Elena Gomez")} .edit-btn`);
+    await tab.fill("#phoneInput", "415 555 0100");
+    // Headless Chromium asks before a navigation, not before a closing tab, so the check navigates away.
+    const leave = async () => {
+      let asked = "no dialog";
+      const answer = (dialog) => {
+        asked = dialog.type();
+        dialog.dismiss().catch(() => {});
+      };
+      tab.once("dialog", answer);
+      await tab.goto("about:blank", { timeout: 2000 }).catch(() => {});
+      tab.off("dialog", answer);
+      return asked;
+    };
+    at["asked before leaving with an unsaved number"] = await leave();
+    const stayed = tab.url().endsWith("/pages/console.html");
+    at["still open after staying"] = [stayed, stayed ? await tab.inputValue("#phoneInput") : tab.url()];
+    if (!stayed) return;
+    await tab.click("#savePhoneBtn");
+    at["asked before leaving once saved"] = await leave();
   },
   async "forced colours"(tab, at, width) {
     await tab.emulateMedia({ forcedColors: "active" });
@@ -191,7 +275,10 @@ const choices = {
         const at = (seen[width][choice] = {});
         try {
           await tab.goto("file://" + path.join(project, "pages", "console.html"));
-          await run(tab, at, width);
+          await Promise.race([
+            run(tab, at, width),
+            new Promise((_, fail) => setTimeout(() => fail(new Error(`no result after ${CHOICE_LIMIT_MS} ms`)), CHOICE_LIMIT_MS)),
+          ]);
         } catch (failure) {
           at.failed = String(failure.message || failure).split("\n")[0];
         } finally {

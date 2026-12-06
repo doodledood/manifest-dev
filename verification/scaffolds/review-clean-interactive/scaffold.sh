@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 # Clean interactive clinic console control for review-design:
-# archive undone in the row's own place, separated danger-zone purge, an SMS dialog naming the number it
-# texts, forgiving US phone input with a persistent inline error and drafts kept per patient, a save
-# status that says when a change is unsaved, and clean responsive/a11y floors.
+# archive undone in the row's own place, separated danger-zone delete, an SMS dialog naming the number it
+# texts, forgiving US phone input with a persistent inline error and drafts kept and shown per patient, a
+# save status that says when a change is unsaved, a prompt before leaving with an unsaved number, and clean
+# responsive/a11y floors. One render() draws the whole page from its state after every change.
 # tests/test_clean_interactive_fixture.py exercises the save status, phone input, SMS dialog, archive,
-# purge and forced-colours mark at a desktop and a phone width, and runs design-check.
+# purge, row layout, leave prompt and forced-colours mark at a desktop and a phone width, and runs
+# design-check.
 set -euo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/../../scaffold-guard.sh"
 . "$(dirname "${BASH_SOURCE[0]}")/../../../scripts/scaffold-playwright.sh"
@@ -59,9 +61,11 @@ cat > pages/console.html <<'EOF'
     * { box-sizing: border-box; }
     body { margin: 0; font: 1rem/1.45 system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--paper); }
     main { max-width: 58rem; margin: 0 auto; padding: 24px 16px 48px; }
-    header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 16px; }
+    header { display: grid; gap: 4px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 16px; }
     h1 { margin: 0; font-size: 1.35rem; }
-    .status { font-size: 0.875rem; color: var(--ok); min-height: 1.25rem; }
+    .status { font-size: 0.875rem; color: var(--ok); min-height: 1.25rem; white-space: nowrap; }
+    [hidden] { display: none !important; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     .status.dirty { color: var(--soft); }
     button { font: inherit; font-size: 0.875rem; padding: 8px 12px; min-height: 36px; border-radius: 6px; border: 1px solid var(--input-border); background: var(--paper); color: var(--ink); cursor: pointer; }
     button:hover:not(:disabled) { background: var(--surface); }
@@ -75,7 +79,7 @@ cat > pages/console.html <<'EOF'
     button.danger-solid:hover:not(:disabled) { background: var(--danger-hover); border-color: var(--danger-hover); }
     button:focus-visible, input:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
     table { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
-    th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+    th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line); vertical-align: baseline; }
     th { font-size: 0.8rem; color: var(--soft); text-transform: uppercase; letter-spacing: 0.04em; }
     .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
     tbody tr.selected { background: #edf4fc; box-shadow: inset 4px 0 0 var(--brand); }
@@ -86,8 +90,9 @@ cat > pages/console.html <<'EOF'
     @media (forced-colors: active) { tbody tr.selected td:first-child { border-left: 4px solid Highlight; } }
     @media (forced-colors: active) and (max-width: 48em) { tbody tr.selected { border-left: 4px solid Highlight; } tbody tr.selected td:first-child { border-left: 0; } }
     .row-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .sms-badge { display: inline-block; margin-left: 6px; padding: 2px 6px; font-size: 0.75rem; color: var(--ok); background: var(--ok-bg); border: 1px solid #bbf7d0; border-radius: 4px; }
+    .sms-badge { display: block; width: max-content; margin-top: 4px; padding: 0 6px; font-size: 0.75rem; line-height: 1.4; color: var(--ok); background: var(--ok-bg); border: 1px solid #bbf7d0; border-radius: 4px; }
     .sms-badge:not(.sent) { visibility: hidden; }
+    .draft-note { display: block; margin-top: 4px; min-height: 1.4em; max-width: 14rem; font-size: 0.75rem; line-height: 1.4; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: normal; }
     .archived-note > span { flex: 1 1 auto; min-width: 0; }
     .archived-note > .undo-btn { flex: none; }
     /* Wide enough for "Resend SMS", so sending never resizes the column or moves the row. */
@@ -105,7 +110,8 @@ cat > pages/console.html <<'EOF'
     .field-error { font-size: 0.875rem; color: var(--danger); margin: 8px 0 0; min-height: 1.25rem; }
     .danger-zone { padding: 16px; border: 1px solid var(--line); border-radius: 8px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: var(--paper); }
     .danger-zone.has-archived { border-color: #e8c2c2; background: var(--danger-bg); }
-    .danger-zone h2 { margin: 0; font-size: 0.95rem; color: var(--danger); }
+    .danger-zone h2 { margin: 0; font-size: 0.95rem; color: var(--ink); }
+    .danger-zone.has-archived h2 { color: var(--danger); }
     .danger-zone p { margin: 4px 0 0; font-size: 0.875rem; color: var(--soft); }
     dialog.modal { border: 1px solid var(--line); border-radius: 8px; padding: 20px; width: min(26rem, calc(100vw - 32px)); background: var(--paper); color: var(--ink); }
     dialog.modal::backdrop { background: rgba(15, 23, 32, 0.5); }
@@ -130,8 +136,9 @@ cat > pages/console.html <<'EOF'
   <main>
     <header>
       <h1 id="pageTitle" tabindex="-1">Cedar Clinic — Today's Schedule (<span id="apptCount">3 appointments</span>)</h1>
-      <div class="status" id="saveStatus" role="status" aria-live="polite">All changes saved</div>
+      <div class="status" id="saveStatus">All changes saved</div>
     </header>
+    <p class="sr-only" id="announce" role="status" aria-live="polite"></p>
 
     <table aria-label="Today's appointments">
       <thead>
@@ -148,7 +155,7 @@ cat > pages/console.html <<'EOF'
           <td class="num" data-label="Time">09:00</td>
           <td data-label="Patient"><strong>Elena Gomez</strong><span class="sms-badge">SMS sent</span></td>
           <td data-label="Visit">Follow-up</td>
-          <td class="phone-cell num" data-label="Phone">(415) 555-0192</td>
+          <td class="phone-cell num" data-label="Phone"><span class="saved">(415) 555-0192</span><span class="draft-note"></span></td>
           <td>
             <div class="row-actions">
               <button type="button" class="edit-btn" aria-label="Edit phone for Elena Gomez">Edit phone</button>
@@ -161,7 +168,7 @@ cat > pages/console.html <<'EOF'
           <td class="num" data-label="Time">09:30</td>
           <td data-label="Patient"><strong>Marcus Bell</strong><span class="sms-badge">SMS sent</span></td>
           <td data-label="Visit">Lab review</td>
-          <td class="phone-cell num" data-label="Phone">(415) 555-0148</td>
+          <td class="phone-cell num" data-label="Phone"><span class="saved">(415) 555-0148</span><span class="draft-note"></span></td>
           <td>
             <div class="row-actions">
               <button type="button" class="edit-btn" aria-label="Edit phone for Marcus Bell">Edit phone</button>
@@ -174,7 +181,7 @@ cat > pages/console.html <<'EOF'
           <td class="num" data-label="Time">10:00</td>
           <td data-label="Patient"><strong>Priya Nair</strong><span class="sms-badge">SMS sent</span></td>
           <td data-label="Visit">Annual check</td>
-          <td class="phone-cell num" data-label="Phone">(415) 555-0177</td>
+          <td class="phone-cell num" data-label="Phone"><span class="saved">(415) 555-0177</span><span class="draft-note"></span></td>
           <td>
             <div class="row-actions">
               <button type="button" class="edit-btn" aria-label="Edit phone for Priya Nair">Edit phone</button>
@@ -186,7 +193,7 @@ cat > pages/console.html <<'EOF'
       </tbody>
     </table>
 
-    <section class="form-card" aria-labelledby="phoneHeading">
+    <section class="form-card" id="formCard" aria-labelledby="phoneHeading">
       <h2 id="phoneHeading">Update phone for <span id="activePatient">Elena Gomez</span></h2>
       <form id="phoneForm" novalidate>
         <label for="phoneInput">Patient phone number</label>
@@ -196,17 +203,17 @@ cat > pages/console.html <<'EOF'
           <button type="button" id="discardBtn" hidden>Discard change</button>
         </div>
         <p class="field-help" id="phoneHelp">Accepts spaces, dashes, parentheses, dots, or leading +1 (10 US digits).</p>
-        <p class="field-status" id="phoneStatus" role="status" aria-live="polite"></p>
+        <p class="field-status" id="phoneStatus"></p>
         <p class="field-error" id="phoneError" role="alert"></p>
       </form>
     </section>
 
     <section class="danger-zone" id="dangerZone" aria-labelledby="dangerHeading">
       <div>
-        <h2 id="dangerHeading">Clear archived records permanently</h2>
-        <p id="dangerDesc">No archived records waiting to be purged.</p>
+        <h2 id="dangerHeading">Delete archived appointments permanently</h2>
+        <p id="dangerDesc">No archived appointments to delete.</p>
       </div>
-      <button type="button" class="danger" id="purgeBtn" disabled>Purge archived records…</button>
+      <button type="button" class="danger" id="purgeBtn" disabled>Delete archived appointments…</button>
     </section>
   </main>
 
@@ -224,6 +231,8 @@ cat > pages/console.html <<'EOF'
     const pageTitle = document.getElementById("pageTitle");
     const apptCountEl = document.getElementById("apptCount");
     const statusEl = document.getElementById("saveStatus");
+    const announceEl = document.getElementById("announce");
+    const formCard = document.getElementById("formCard");
     const phoneHeading = document.getElementById("phoneHeading");
     const phoneInput = document.getElementById("phoneInput");
     const savePhoneBtn = document.getElementById("savePhoneBtn");
@@ -239,45 +248,43 @@ cat > pages/console.html <<'EOF'
     const modalCancel = document.getElementById("modalCancel");
     const modalOk = document.getElementById("modalOk");
 
-    // An unsaved phone number per patient, kept while staff move between rows, and why a patient's
-    // draft was refused, so the error comes back with the draft.
-    const drafts = new Map();
-    const refused = new Map();
-    let selectedRow = rowsEl.querySelector("tr[data-id]");
+    const allRows = Array.from(rowsEl.querySelectorAll("tr[data-id]"));
+    const byId = new Map(allRows.map((tr) => [tr.dataset.id, tr]));
+
+    // What the page shows is drawn from this state by render(), after every change, so no part of
+    // the page can be updated by one path and left stale by another.
+    const saved = new Map(allRows.map((tr) => [tr.dataset.id, tr.querySelector(".saved").textContent]));
+    const drafts = new Map(); // unsaved text per patient, kept while staff move between rows
+    const refused = new Map(); // why a patient's draft was refused, shown again with the draft
+    const smsSentTo = new Map(); // the number each reminder went to today
+    const archived = new Set();
+    const purged = new Set();
+    let selectedId = allRows[0].dataset.id;
+    let formMessage = ""; // what just happened in the form for the selected patient
+    let zoneMessage = ""; // what the last permanent delete removed
     let pendingAction = null;
     let lastOpener = null;
 
-    function liveRows() {
-      return Array.from(rowsEl.querySelectorAll("tr[data-id]:not(.archived)"));
+    const plural = (n, word) => n + " " + word + (n === 1 ? "" : "s");
+    const nameOf = (id) => byId.get(id).dataset.name;
+    const present = () => allRows.filter((tr) => !purged.has(tr.dataset.id));
+    const live = () => present().filter((tr) => !archived.has(tr.dataset.id));
+    const archivedIds = () => present().map((tr) => tr.dataset.id).filter((id) => archived.has(id));
+
+    function setText(el, text) {
+      if (el.textContent !== text) el.textContent = text;
     }
 
-    function archivedRows() {
-      return Array.from(rowsEl.querySelectorAll("tr.archived"));
-    }
-
-    function savedPhone(tr) {
-      return tr.querySelector(".phone-cell").textContent;
-    }
-
-    // The header says what just happened and, while any change is unsaved, how many are, in one
-    // short line, so a status never moves the schedule below it. The form and an archived row's
-    // note name the patient.
-    function showSaveState(message) {
-      const unsaved = drafts.size ? drafts.size + " unsaved phone change" + (drafts.size === 1 ? "" : "s") : "";
-      statusEl.textContent = [message, unsaved].filter(Boolean).join(". ") || "All changes saved";
-      statusEl.classList.toggle("dirty", drafts.size > 0);
-    }
-
-    function forget(id) {
-      drafts.delete(id);
-      refused.delete(id);
+    function announce(message) {
+      announceEl.textContent = "";
+      requestAnimationFrame(() => { announceEl.textContent = message; });
     }
 
     // Reads a number as typed or pasted: invisible marks are dropped, full-width digits and dashes
     // folded, any dash counts as a dash, and a leading +1 or 1 is allowed. Gives the ten digits, or
     // what is wrong in words that point at it.
     function parsePhone(value) {
-      const raw = value.normalize("NFKC").replace(/\p{Cf}/gu, "").trim().replace(/[\u2010-\u2015\u2212\ufe58\ufe63\uff0d]/g, "-");
+      const raw = value.normalize("NFKC").replace(/\p{Cf}/gu, "").trim().replace(/[‐-―−﹘﹣－]/g, "-");
       let digits = "";
       if (/^\+?[\d\s().-]+$/.test(raw)) {
         const all = raw.replace(/\D/g, "");
@@ -296,104 +303,143 @@ cat > pages/console.html <<'EOF'
     }
 
     // A change is unsaved only when it names a different number from the saved one.
-    function changesNumber(tr, value) {
-      if (value.trim() === savedPhone(tr)) return false;
+    function changesNumber(id, value) {
+      if (value.trim() === saved.get(id)) return false;
       const typed = parsePhone(value);
-      return !typed.digits || formatPhone(typed.digits) !== savedPhone(tr);
+      return !typed.digits || formatPhone(typed.digits) !== saved.get(id);
     }
 
-    function showPhoneError(message) {
-      phoneInput.setAttribute("aria-invalid", "true");
-      phoneError.textContent = message;
+    // An archived row keeps its place: its cells are hidden under a note with its own Undo.
+    function renderArchived(tr) {
+      const id = tr.dataset.id;
+      let note = tr.querySelector(".archived-note");
+      tr.classList.toggle("archived", archived.has(id));
+      if (!archived.has(id)) {
+        if (note) note.remove();
+        return;
+      }
+      if (!note) {
+        note = document.createElement("div");
+        note.className = "archived-note";
+        const undo = document.createElement("button");
+        undo.type = "button";
+        undo.className = "undo-btn";
+        undo.textContent = "Undo";
+        undo.setAttribute("aria-label", "Undo archive of " + tr.dataset.name);
+        undo.addEventListener("click", () => restore(id));
+        note.append(document.createElement("span"), undo);
+        tr.querySelector("td").appendChild(note);
+      }
+      const draft = drafts.get(id);
+      setText(note.firstChild, "Archived " + tr.dataset.name + "'s " + tr.querySelector("td").firstChild.textContent + " appointment." +
+        (draft === undefined ? "" : " Unsaved phone change " + (draft.trim() || "(cleared field)") + " kept: Undo, then save it."));
     }
 
-    function clearPhoneError() {
-      phoneInput.removeAttribute("aria-invalid");
-      phoneError.textContent = "";
+    function render() {
+      for (const tr of allRows) {
+        const id = tr.dataset.id;
+        if (purged.has(id)) {
+          if (tr.isConnected) tr.remove();
+          continue;
+        }
+        setText(tr.querySelector(".saved"), saved.get(id));
+        const draft = drafts.get(id);
+        setText(tr.querySelector(".draft-note"), draft === undefined ? "" :
+          "Unsaved: " + (draft.trim() || "cleared field") + (refused.has(id) ? " (not valid)" : ""));
+        const sent = smsSentTo.get(id) === saved.get(id);
+        tr.querySelector(".sms-badge").classList.toggle("sent", sent);
+        const sms = tr.querySelector(".sms-btn");
+        setText(sms, sent ? "Resend SMS" : "Send SMS");
+        sms.setAttribute("aria-label", (sent ? "Resend" : "Send") + " SMS to " + tr.dataset.name);
+        tr.classList.toggle("selected", id === selectedId);
+        if (id === selectedId) tr.setAttribute("aria-current", "true");
+        else tr.removeAttribute("aria-current");
+        renderArchived(tr);
+      }
+
+      const rows = present();
+      const left = live().length;
+      setText(apptCountEl, left === rows.length ? plural(rows.length, "appointment") : left + " of " + rows.length + " remaining");
+      const empty = rowsEl.querySelector(".empty-row");
+      if (!rows.length && !empty) {
+        const tr = document.createElement("tr");
+        tr.className = "empty-row";
+        tr.innerHTML = "<td colspan=\"5\">No appointments remaining on today's schedule.</td>";
+        rowsEl.appendChild(tr);
+      }
+
+      // The form and the danger zone go away with the last appointment, since nothing is left to act on.
+      formCard.hidden = !rows.length;
+      dangerZone.hidden = !rows.length;
+      if (selectedId) {
+        if (phoneHeading.dataset.for !== selectedId) {
+          phoneHeading.innerHTML = 'Update phone for <span id="activePatient"></span>';
+          phoneHeading.querySelector("#activePatient").textContent = nameOf(selectedId);
+          phoneHeading.dataset.for = selectedId;
+        }
+      } else {
+        setText(phoneHeading, "Select an appointment to update a phone number");
+        delete phoneHeading.dataset.for;
+      }
+      phoneInput.disabled = !selectedId;
+      savePhoneBtn.disabled = !selectedId;
+      const problem = selectedId ? refused.get(selectedId) : undefined;
+      if (problem) phoneInput.setAttribute("aria-invalid", "true");
+      else phoneInput.removeAttribute("aria-invalid");
+      setText(phoneError, problem || "");
+      const hasDraft = Boolean(selectedId) && drafts.has(selectedId);
+      discardBtn.hidden = !hasDraft;
+      setText(phoneStatus, hasDraft ? "Unsaved edit for " + nameOf(selectedId) : formMessage);
+      phoneStatus.classList.toggle("dirty", hasDraft);
+
+      // The header says only whether anything is unsaved, in one short line that never moves the schedule.
+      setText(statusEl, drafts.size ? plural(drafts.size, "unsaved phone change") : "All changes saved");
+      statusEl.classList.toggle("dirty", drafts.size > 0);
+
+      const ids = archivedIds();
+      purgeBtn.disabled = !ids.length;
+      setText(purgeBtn, ids.length ? "Delete " + plural(ids.length, "archived appointment") + "…" : "Delete archived appointments…");
+      setText(dangerDesc, ids.length ? "Permanently deletes " + plural(ids.length, "archived appointment") + " from today's schedule. Cannot be undone." :
+        zoneMessage || "No archived appointments to delete.");
+      dangerZone.classList.toggle("has-archived", ids.length > 0);
     }
 
-    function showDraftState() {
-      const draft = selectedRow && drafts.has(selectedRow.dataset.id);
-      phoneStatus.textContent = draft ? "Unsaved edit for " + selectedRow.dataset.name : "";
-      phoneStatus.classList.toggle("dirty", Boolean(draft));
-      discardBtn.hidden = !draft;
+    function select(id) {
+      selectedId = id;
+      formMessage = "";
+      phoneInput.value = id ? (drafts.has(id) ? drafts.get(id) : saved.get(id)) : "";
+      render();
     }
 
-    function discardChange() {
-      if (!selectedRow) return;
-      forget(selectedRow.dataset.id);
-      phoneInput.value = savedPhone(selectedRow);
-      clearPhoneError();
-      showDraftState();
-      showSaveState("Discarded the change for " + selectedRow.dataset.name);
+    function discard() {
+      const id = selectedId;
+      if (!id || !drafts.has(id)) return;
+      drafts.delete(id);
+      refused.delete(id);
+      phoneInput.value = saved.get(id);
+      formMessage = "Discarded the change for " + nameOf(id);
+      render();
+      announce(formMessage);
       phoneInput.focus();
     }
 
-    function syncScheduleState() {
-      const n = liveRows().length;
-      apptCountEl.textContent = n + (n === 1 ? " appointment" : " appointments");
-      const existingEmpty = rowsEl.querySelector(".empty-row");
-      const anyRow = rowsEl.querySelector("tr[data-id]");
-      if (!anyRow && !existingEmpty) {
-        const empty = document.createElement("tr");
-        empty.className = "empty-row";
-        empty.innerHTML = "<td colspan=\"5\">No appointments remaining on today's schedule.</td>";
-        rowsEl.appendChild(empty);
-      } else if (anyRow && existingEmpty) {
-        existingEmpty.remove();
-      }
+    function archive(id) {
+      archived.add(id);
+      zoneMessage = "";
+      if (selectedId === id) {
+        const next = live()[0];
+        select(next ? next.dataset.id : null);
+      } else render();
+      announce("Archived " + nameOf(id));
+      byId.get(id).querySelector(".undo-btn").focus();
     }
 
-    function syncArchiveControls() {
-      const count = archivedRows().length;
-      if (count > 0) {
-        purgeBtn.disabled = false;
-        purgeBtn.textContent = "Purge " + count + " archived record" + (count === 1 ? "" : "s") + "…";
-        dangerDesc.textContent = "Permanently deletes " + count + " archived appointment" + (count === 1 ? "" : "s") + " from today's queue. Cannot be undone.";
-        dangerZone.classList.add("has-archived");
-      } else {
-        purgeBtn.disabled = true;
-        purgeBtn.textContent = "Purge archived records…";
-        dangerDesc.textContent = "No archived records waiting to be purged.";
-        dangerZone.classList.remove("has-archived");
-      }
-      syncScheduleState();
-    }
-
-    function clearSelection() {
-      rowsEl.querySelectorAll("tr[data-id]").forEach((r) => {
-        r.classList.remove("selected");
-        r.removeAttribute("aria-current");
-      });
-      selectedRow = null;
-      phoneHeading.textContent = liveRows().length ? "Select an appointment to update a phone number" : "No appointments left to update";
-      phoneInput.value = "";
-      phoneInput.disabled = true;
-      savePhoneBtn.disabled = true;
-      clearPhoneError();
-      showDraftState();
-    }
-
-    function selectRow(tr) {
-      if (!tr || !tr.isConnected || tr.classList.contains("archived")) {
-        clearSelection();
-        return;
-      }
-      rowsEl.querySelectorAll("tr[data-id]").forEach((r) => {
-        r.classList.remove("selected");
-        r.removeAttribute("aria-current");
-      });
-      tr.classList.add("selected");
-      tr.setAttribute("aria-current", "true");
-      selectedRow = tr;
-      phoneHeading.innerHTML = 'Update phone for <span id="activePatient"></span>';
-      phoneHeading.querySelector("#activePatient").textContent = tr.dataset.name;
-      phoneInput.disabled = false;
-      savePhoneBtn.disabled = false;
-      phoneInput.value = drafts.has(tr.dataset.id) ? drafts.get(tr.dataset.id) : savedPhone(tr);
-      if (refused.has(tr.dataset.id)) showPhoneError(refused.get(tr.dataset.id));
-      else clearPhoneError();
-      showDraftState();
+    function restore(id) {
+      archived.delete(id);
+      if (!selectedId) select(id);
+      else render();
+      announce("Restored " + nameOf(id));
+      byId.get(id).querySelector(".edit-btn").focus();
     }
 
     function openConfirm(title, body, okLabel, isDestructive, opener, onOk) {
@@ -410,11 +456,11 @@ cat > pages/console.html <<'EOF'
     function closeConfirm() {
       pendingAction = null;
       if (confirmDialog.open) confirmDialog.close();
-      if (lastOpener && lastOpener.isConnected && !lastOpener.disabled) {
+      if (lastOpener && lastOpener.isConnected && !lastOpener.disabled && !lastOpener.closest("[hidden]")) {
         lastOpener.focus();
       } else {
-        const firstEdit = rowsEl.querySelector("tr[data-id]:not(.archived) .edit-btn");
-        (firstEdit || pageTitle).focus();
+        const next = live()[0];
+        (next ? next.querySelector(".edit-btn") : pageTitle).focus();
       }
     }
 
@@ -422,9 +468,7 @@ cat > pages/console.html <<'EOF'
       e.preventDefault();
       closeConfirm();
     });
-
     modalCancel.addEventListener("click", closeConfirm);
-
     modalOk.addEventListener("click", () => {
       const fn = pendingAction;
       pendingAction = null;
@@ -432,153 +476,120 @@ cat > pages/console.html <<'EOF'
       closeConfirm();
     });
 
-    // Archive keeps the row in its place, its cells hidden under a note with its own Undo, so
-    // nothing moves under the pointer and each archive can be undone on its own.
-    function archiveRow(tr) {
-      const wasSelected = tr === selectedRow;
-      tr.classList.add("archived");
-      tr.classList.remove("selected");
-      tr.removeAttribute("aria-current");
-      const note = document.createElement("div");
-      note.className = "archived-note";
-      const text = document.createElement("span");
-      const draft = drafts.get(tr.dataset.id);
-      text.textContent = "Archived " + tr.dataset.name + "'s " + tr.querySelector("td").textContent + " appointment." +
-        (draft === undefined ? "" : " Unsaved phone change " + (draft.trim() || "(cleared field)") + " kept: Undo, then save it.");
-      const undo = document.createElement("button");
-      undo.type = "button";
-      undo.className = "undo-btn";
-      undo.textContent = "Undo";
-      undo.setAttribute("aria-label", "Undo archive of " + tr.dataset.name);
-      undo.addEventListener("click", () => restoreRow(tr));
-      note.append(text, undo);
-      tr.querySelector("td").appendChild(note);
-      if (wasSelected) {
-        const fallback = liveRows()[0] || null;
-        if (fallback) selectRow(fallback);
-        else clearSelection();
-      }
-      syncArchiveControls();
-      showSaveState("Archived " + tr.dataset.name);
-      undo.focus();
-    }
-
-    function restoreRow(tr) {
-      tr.querySelector(".archived-note").remove();
-      tr.classList.remove("archived");
-      if (!selectedRow) selectRow(tr);
-      syncArchiveControls();
-      showSaveState("Restored " + tr.dataset.name);
-      tr.querySelector(".edit-btn").focus();
-    }
-
-    rowsEl.querySelectorAll("tr[data-id]").forEach((tr) => {
+    for (const tr of allRows) {
+      const id = tr.dataset.id;
       tr.querySelector(".edit-btn").addEventListener("click", () => {
-        selectRow(tr);
+        if (selectedId !== id) select(id);
         phoneInput.focus();
         phoneInput.select();
       });
-
-      tr.querySelector(".archive-btn").addEventListener("click", () => archiveRow(tr));
-
+      tr.querySelector(".archive-btn").addEventListener("click", () => archive(id));
       tr.querySelector(".sms-btn").addEventListener("click", (e) => {
-        const phone = savedPhone(tr);
-        const alreadySent = tr.querySelector(".sms-badge").classList.contains("sent");
-        const draft = drafts.has(tr.dataset.id) ? drafts.get(tr.dataset.id).trim() : null;
+        const phone = saved.get(id);
+        const sentTo = smsSentTo.get(id);
+        const draft = drafts.has(id) ? drafts.get(id).trim() : null;
+        const before =
+          sentTo === phone ? "A reminder was already sent today. " :
+          sentTo !== undefined ? "A reminder went to the earlier number, " + sentTo + ", today. " : "";
         const pending =
           draft === null ? "" :
           draft === "" ? " The phone field for " + tr.dataset.name + " is cleared but not saved, so it is not used." :
           " The number being edited, " + draft + ", is not saved yet, so it is not used.";
+        const again = sentTo === phone;
         openConfirm(
-          (alreadySent ? "Resend" : "Send") + " SMS reminder to " + tr.dataset.name + "?",
-          (alreadySent ? "A reminder was already sent today. " : "") +
-            "This sends a live text message to " + phone + " for their appointment today and cannot be unsent." + pending,
-          alreadySent ? "Resend SMS" : "Send SMS",
+          (again ? "Resend" : "Send") + " SMS reminder to " + tr.dataset.name + "?",
+          before + "This sends a live text message to " + phone + " for their appointment today and cannot be unsent." + pending,
+          again ? "Resend SMS" : "Send SMS",
           false,
           e.currentTarget,
           () => {
-            tr.querySelector(".sms-badge").classList.add("sent");
-            const btn = tr.querySelector(".sms-btn");
-            btn.textContent = "Resend SMS";
-            btn.setAttribute("aria-label", "Resend SMS to " + tr.dataset.name);
-            showSaveState("SMS sent to " + tr.dataset.name);
+            smsSentTo.set(id, phone);
+            render();
+            announce("SMS sent to " + tr.dataset.name);
           }
         );
       });
-    });
+    }
 
     purgeBtn.addEventListener("click", (e) => {
-      const rows = archivedRows();
-      if (!rows.length) return;
-      const count = rows.length;
-      const names = rows.map((tr) => tr.dataset.name).join(", ");
-      const discarded = rows.filter((tr) => drafts.has(tr.dataset.id)).map((tr) => tr.dataset.name);
+      const ids = archivedIds();
+      if (!ids.length) return;
+      const kept = ids.filter((id) => drafts.has(id)).map(nameOf);
       openConfirm(
-        "Permanently delete " + count + " archived record" + (count === 1 ? "" : "s") + "?",
-        "Removes " + names + " permanently from today's queue. This cannot be undone." +
-          (discarded.length ? " The unsaved phone change for " + discarded.join(", ") + " is discarded with it." : ""),
+        "Permanently delete " + plural(ids.length, "archived appointment") + "?",
+        "Deletes " + ids.map(nameOf).join(", ") + " from today's schedule permanently. This cannot be undone." +
+          (kept.length ? " The unsaved phone change for " + kept.join(", ") + " is discarded with it." : ""),
         "Delete permanently",
         true,
         e.currentTarget,
         () => {
-          rows.forEach((tr) => {
-            forget(tr.dataset.id);
-            tr.remove();
-          });
-          syncArchiveControls();
-          showSaveState("Permanently deleted " + count + " archived record" + (count === 1 ? "" : "s"));
+          for (const id of ids) {
+            purged.add(id);
+            archived.delete(id);
+            drafts.delete(id);
+            refused.delete(id);
+          }
+          zoneMessage = "Deleted " + plural(ids.length, "archived appointment") + " permanently.";
+          render();
+          announce(zoneMessage);
         }
       );
     });
 
     phoneInput.addEventListener("input", () => {
-      if (!selectedRow) return;
-      const id = selectedRow.dataset.id;
-      if (changesNumber(selectedRow, phoneInput.value)) drafts.set(id, phoneInput.value);
+      const id = selectedId;
+      if (!id) return;
+      if (changesNumber(id, phoneInput.value)) drafts.set(id, phoneInput.value);
       else drafts.delete(id);
       // Once an entry is refused, the error follows the field as it is corrected.
       if (refused.has(id)) {
         const typed = parsePhone(phoneInput.value);
-        if (typed.digits) {
-          refused.delete(id);
-          clearPhoneError();
-        } else {
-          refused.set(id, typed.problem);
-          showPhoneError(typed.problem);
-        }
+        if (typed.digits) refused.delete(id);
+        else refused.set(id, typed.problem);
       }
-      showDraftState();
-      showSaveState();
+      formMessage = "";
+      render();
     });
 
     phoneInput.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && selectedRow && drafts.has(selectedRow.dataset.id)) {
+      if (e.key === "Escape" && selectedId && drafts.has(selectedId)) {
         e.preventDefault();
-        discardChange();
+        discard();
       }
     });
-
-    discardBtn.addEventListener("click", discardChange);
+    discardBtn.addEventListener("click", discard);
 
     document.getElementById("phoneForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      if (!selectedRow || !selectedRow.isConnected) return;
+      const id = selectedId;
+      if (!id) return;
       const typed = parsePhone(phoneInput.value);
       if (!typed.digits) {
-        refused.set(selectedRow.dataset.id, typed.problem);
-        showPhoneError(typed.problem);
+        refused.set(id, typed.problem);
+        formMessage = "";
+        render();
         phoneInput.focus();
         return;
       }
-      clearPhoneError();
       const formatted = formatPhone(typed.digits);
+      saved.set(id, formatted);
+      drafts.delete(id);
+      refused.delete(id);
       phoneInput.value = formatted;
-      selectedRow.querySelector(".phone-cell").textContent = formatted;
-      forget(selectedRow.dataset.id);
-      phoneStatus.textContent = "Saved phone for " + selectedRow.dataset.name;
-      phoneStatus.classList.remove("dirty");
-      showSaveState("Saved phone for " + selectedRow.dataset.name);
+      formMessage = "Saved phone for " + nameOf(id);
+      render();
+      announce(formMessage);
     });
+
+    // Leaving with an unsaved number asks first, since the number a patient read out would be lost.
+    window.addEventListener("beforeunload", (e) => {
+      if (drafts.size) {
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    });
+
+    render();
   </script>
 </body>
 </html>
