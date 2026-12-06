@@ -19,17 +19,18 @@ that bear on the work; load more as the work reaches other areas. At each call o
 line that covers it — its words and reason reach the case, and its yield does not hold — and follow
 it, or hold the work under review to it, unless a person with authority over it chose the departure:
 named the line or set it aside, or a record or delegation names it. A call a covering line settles
-is decided, not asked, except that only its holder sets aside a decision record a person holds, and
-a North Star line that would cut an option goes to a person where one is present and is followed,
-its challenge raised, where none is. A line that does not cover the case decides nothing. When a
-person present asks for what a line rules out, or for something where no way of meeting it stays
-inside a covering line, ask them first whether the line has moved or this is an exception, showing
-the line as it would read if it moved — even if they chose the departure, and with any doubt about
-whether the line reaches the case asked inside that question. With none present and no departure
-chosen, follow the line and report the conflict first: what was asked, the line, what was done
-instead, and the one change that restores what was asked. A review reads the direction as it stood
-before the change under review, and reviews any edit the change makes to it. Wherever calls or
-findings are reported, one that rests on a line names it, quoted, with where it lives.
+is decided, not asked. A decision record holds while its reasons do, and only its holder, or a
+delegation from them, sets aside one a person holds; a North Star line that would cut an option goes
+to a person where one is present and is followed, its challenge raised, where none is. A line that
+does not cover the case decides nothing. Outside a review, when a person waiting on your reply asks
+for what a covering line rules out, or for something where no way of meeting it stays inside one,
+ask them first whether the line has moved or this is an exception, showing the line as it would read
+if it moved, unless they already said which; put any doubt about whether the line reaches the case
+into that same question. With no such person and no departure chosen, follow the line and report the
+conflict first: what was asked, the line, what was done instead, and the one change that restores
+what was asked. A review reads the direction as it stood before the change under review, and reviews
+any edit the change makes to it. Wherever calls or findings are reported, one that rests on a line
+names it, quoted, with where it lives.
 
 **Receives:** the PR description and conversation, relevant project direction, decisions and
 area principles with their sources and authority, linked-PR context, the full PR-head diff

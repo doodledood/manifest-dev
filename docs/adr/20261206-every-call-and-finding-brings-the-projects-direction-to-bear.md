@@ -38,13 +38,15 @@ principles skill for each area the work touches, whatever the pointer line says 
 finds the decision records that bear on the work, loading more as the work reaches other areas. A
 line covers a case when its words and reason reach it and its yield does not hold; a covering rule,
 principle or record settles the call — decided, not asked — unless a person with authority chose
-the departure. A decision record holds while its reasons do, and a North Star line that covers the
-case goes to a person where one is present and is followed, with its challenge raised, where none
+the departure. A decision record holds while its reasons do, and only its holder, or a delegation
+from them, sets aside one a person holds; a North Star line that covers the case goes to a person where one is present and is followed, with its challenge raised, where none
 is. What was asked conflicts with a line only where no way of meeting it stays inside that line,
-and a request that names what the line rules out is not met by a substitute; a person present is
-asked first whether the line has moved or this is an exception, shown the line as it would read
-if it moved, even where they chose the departure, so the line is rewritten or the exception named;
-a doubt about whether the line reaches the case goes inside that question. A drive showed the
+and a request that names what the line rules out is not met by a substitute. Outside a review, a
+person waiting on the reply is asked first whether the line has moved or this is an exception,
+shown the line as it would read if it moved, even where they chose the departure unless they said
+which, so the line is rewritten or the exception named; a doubt about whether the line reaches the
+case goes into that question. A run that does not wait for answers, such as `do`, takes a
+steering message that names the line as a departure chosen. A drive showed the
 ask buried mid-paragraph did not fire, so the block states it as a direct instruction. A
 review reads the direction as it stood before the change under review and reviews any edit the
 change makes to it, so a change cannot relax the rule it is judged by. Wherever calls or findings
@@ -66,8 +68,8 @@ the rendered evidence shows it harming the audience.
 Skills that make no call of their own are exempt, each named with its reason: wrappers whose calls
 are made by a skill that carries the block (auto, hillclimb, create-principles-skill,
 figure-out-team, and the audits that run as a figure-out read), the installer of the surfaces the
-block reads, the pull-request lifecycle check, which reports state for babysit-pr, a carrier
-that acts on its findings, and skills that explain or relay without judging work.
+block reads, the pull-request lifecycle check, which reports lifecycle state and holds the work
+to no standard a project sets, while babysit-pr and review-pr, which carry the block, do, and skills that explain or relay without judging work.
 
 Surfaces v30 adds deciding to the moments the pointer-line and description templates name, and
 the working-practice line reads "before deciding on or changing anything"; a v29 project takes it
