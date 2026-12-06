@@ -56,6 +56,8 @@ def test_the_audit_writes_the_intended_experience_and_judges_against_it_first() 
         "onto whichever surface it points to",
         "for each kind of person on each journey that takes it, coming back included, as the person"
         " on that journey",
+        # A line the note shares between kinds of person does not let one walk stand for the others.
+        "a line of the note that names several kinds of person is still walked as each of them;",
         "a flow on the list that no journey in the note takes means the note has missed a kind of"
         " person or a journey — unless nothing in the product leads to that flow, which is a finding"
         " of its own — and a journey in the note that takes no flow on the list means the list has"
