@@ -98,4 +98,4 @@ Check: read
 - Reading source alone is not a design verdict; without rendering it reports BLOCKED or SKIPPED, never PASS.
 - The check script's exit 0 means it completed, not that the page is clean.
 - `tests/test_design_check.py` exercises its check script; `tests/test_design_standalone.py` keeps its support files reachable.
-- Not yet driven: the description phrases, define's UI gates.
+- Not yet driven: the description phrases, a run started from define's UI gates. The define recipe's `ui-gate-carries-the-intended-experience` drives only how define writes those gates.
