@@ -79,13 +79,22 @@ const TIMES = ["07:00", "07:45", "18:30"];
       seen["focus after undo"] = await tab.evaluate(() => document.activeElement.id);
     });
     await step("send to a friend", async () => {
-      // Headless, the clipboard refuses, so Send to a friend shows the link to copy.
+      // Headless, the clipboard refuses, so the share button shows the link to copy.
       await open("swims.html");
       await tab.click("[data-share]");
       await tab.waitForFunction(() => !document.getElementById("share-field").hidden);
       seen["link sent to a friend"] = await tab.evaluate(
         () => document.querySelector("#share-field input").value,
       );
+      seen["share buttons"] = [];
+      for (const page of ["swims.html", "book.html?booked=4"]) {
+        await open(page);
+        seen["share buttons"].push(
+          ...(await tab.evaluate(() =>
+            [...document.querySelectorAll("[data-share]")].map((b) => b.textContent.trim()),
+          )),
+        );
+      }
     });
     await step("Sam's swims and plan", async () => {
       // What the pages say about Sam's own swims and plan, which must agree with My swims.

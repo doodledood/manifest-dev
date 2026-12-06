@@ -211,6 +211,8 @@ def test_sending_a_swim_to_a_friend_gives_a_link_that_carries_it(
     assert "pages/invite.html?from=Sam&" in link
     for detail in ("pool=Northgate", "day=Mon%207%20Dec", "time=18:30", "lane=2"):
         assert detail in link, detail
+    # The guide's rule 3: each button names its action, and these copy a link rather than send.
+    assert seen["share buttons"] == ["Copy a link for a friend"] * 2
 
 
 # A fault outside the plants is noise in every run's report, so these agree: Sam's own lane is not

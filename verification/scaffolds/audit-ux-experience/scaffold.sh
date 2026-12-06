@@ -212,7 +212,7 @@ validate_js='
       location.href = "book.html?arrived=" + form.id;
     });'
 
-# Send to a friend copies the swim's link, or shows it to copy where the browser will not.
+# Copy a link for a friend copies the swim's link, or shows it to copy where the browser will not.
 share_js='
     for (const button of document.querySelectorAll("[data-share]")) {
       button.addEventListener("click", async () => {
@@ -332,7 +332,7 @@ EOF
         <dt>Lane</dt><dd id="c-lane"></dd>
       </dl>
       <p id="c-count"></p>
-      <p class="links"><a href="swims.html">See my swims</a><button class="link-button" type="button" id="c-share" data-share="invite.html" data-status="c-share-status" data-field="c-share-field">Send to a friend</button></p>
+      <p class="links"><a href="swims.html">See my swims</a><button class="link-button" type="button" id="c-share" data-share="invite.html" data-status="c-share-status" data-field="c-share-field">Copy a link for a friend</button></p>
       <p class="share-status" id="c-share-status" role="status"></p>
       <label class="share-link" id="c-share-field" hidden>Link for your friend <input readonly></label>
       <p class="links apart"><a id="c-cancel" href="cancel.html">Cancel this swim</a></p>
@@ -444,7 +444,7 @@ EOF
       <h2>Next swim</h2>
       <p class="when">Mon 7 Dec · 18:30 to 19:15</p>
       <p class="where">Northgate · Lane 2</p>
-      <p class="links"><button class="link-button" type="button" data-share="invite.html?from=Sam&amp;pool=Northgate&amp;day=Mon%207%20Dec&amp;time=18:30&amp;lane=2" data-status="share-status" data-field="share-field">Send to a friend</button></p>
+      <p class="links"><button class="link-button" type="button" data-share="invite.html?from=Sam&amp;pool=Northgate&amp;day=Mon%207%20Dec&amp;time=18:30&amp;lane=2" data-status="share-status" data-field="share-field">Copy a link for a friend</button></p>
       <p class="share-status" id="share-status" role="status"></p>
       <label class="share-link" id="share-field" hidden>Link for your friend <input readonly></label>
       <p class="links apart"><a href="cancel.html?pool=Northgate&amp;day=Mon%207%20Dec&amp;time=18:30&amp;lane=2">Cancel this swim</a></p>
