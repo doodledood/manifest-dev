@@ -40,8 +40,18 @@ def test_the_audit_writes_the_intended_experience_and_judges_against_it_first() 
         "from outside through a link someone shared or a search",
         "what the product wants from them at each step",
         "how each moment should feel, as strongly as it wants, quiet to spectacular",
-        'A line as short as "checkout: check the total and pay, calm; its job, a sale the buyer'
-        " does not regret (inferred from the pricing page's 'no surprises')\" is complete.",
+        'A line as short as "a buyer coming back, at checkout: check the total and pay, calm; its'
+        " job, a sale the buyer does not regret (inferred from the pricing page's 'no surprises')\""
+        " is complete.",
+        # The note and the walk cover each kind of person on each journey, so a surface several
+        # kinds of person reach is judged for each rather than for its main user alone.
+        "Name each kind of person the scope serves and the journeys each takes",
+        "for each kind of person on each journey write how they arrive",
+        "A surface several kinds of person reach gets a line for each: what it should give and want"
+        " from each can differ even where it looks the same.",
+        "once for each kind of person whose journeys take it",
+        "never graded from source or from another kind of person's walk",
+        "give a coverage table listing each kind of person's journeys",
         "Mark each line stated, naming its source, or inferred, naming what it rests on.",
         "the project context file",
         "rebuild it from the product's own promises and what the project does state, and mark it"
