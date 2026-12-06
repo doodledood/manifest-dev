@@ -59,8 +59,9 @@ def test_the_audit_writes_the_intended_experience_and_judges_against_it_first() 
         "is reported as `BLOCKED` for that combination",
         "never graded from source or from another kind of person's or another journey's walk; the"
         " walks it did get are judged as usual.",
-        "give a coverage table listing each flow or area and, under it, each kind of person on each"
-        " journey that takes it, each such walk marked checked or `BLOCKED` (with what unlocks it)",
+        "give a coverage table listing each flow or area as checked, `BLOCKED` (with what unlocks"
+        " it), or out of scope (areas excluded by the target), and under each flow, each kind of"
+        " person on each journey that takes it, marked checked or `BLOCKED` (with what unlocks it).",
         "Mark each line stated, naming its source, or inferred, naming what it rests on.",
         "the project context file",
         "rebuild it from the product's own promises and what the project does state, and mark it"
