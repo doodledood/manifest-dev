@@ -8,13 +8,19 @@ notice. These tests build each scaffold, render its pages with Playwright's bund
 assert every planted cut-off — under this machine's system font and under a second font with other
 metrics, so a cut-off that rests on one font's text wrap fails here first. A machine with no
 Playwright skips them; a configured `DESIGN_TOOLS_PLAYWRIGHT` that cannot render fails them.
+
+Outside its cut-offs, Pantry Day must carry no fault of its own, since a run spends its findings on
+any it meets: its links take the app's link colour, its offline message promises only what the list
+does, and its pages agree on where the cook is. The last is read from the built pages without
+rendering, so it runs everywhere.
 """
 
 from __future__ import annotations
 
-import re
 from pathlib import Path
 from typing import Any
+
+import pytest
 
 from tests.prose import flat
 from tests.render import build_scaffold, playwright_dir, render, stub_playwright
@@ -26,8 +32,8 @@ MEASURE = ROOT / "tests/fixtures/cause-fixtures/measure.cjs"
 FONTS = ("", "Carlito")
 
 
-def _measure(tmp_path: Path, scaffold: str, fixture: str) -> dict[str, dict[str, Any]]:
-    project = tmp_path / fixture
+def _measure(directory: Path, scaffold: str, fixture: str) -> dict[str, dict[str, Any]]:
+    project = directory / fixture
     project.mkdir()
     playwright = playwright_dir()
     build_scaffold(scaffold, project, playwright)
@@ -37,11 +43,20 @@ def _measure(tmp_path: Path, scaffold: str, fixture: str) -> dict[str, dict[str,
     }
 
 
+@pytest.fixture(scope="module")
+def layout_cause(
+    tmp_path_factory: pytest.TempPathFactory,
+) -> dict[str, dict[str, Any]]:
+    return _measure(
+        tmp_path_factory.mktemp("measure"), "audit-ux-layout-cause", "layout-cause"
+    )
+
+
 # Holds docs/adr/20261205-a-ux-audit-names-the-design-causes-behind-its-findings-and-proposes-the-change-at-their-core.md.
-def test_layout_cause_now_panel_cuts_off_all_five(tmp_path: Path) -> None:
-    for font, seen in _measure(
-        tmp_path, "audit-ux-layout-cause", "layout-cause"
-    ).items():
+def test_layout_cause_now_panel_cuts_off_all_five(
+    layout_cause: dict[str, dict[str, Any]],
+) -> None:
+    for font, seen in layout_cause.items():
         for width in (320, 375, 390):
             assert seen[f"today title cut at rest {width}"] is True, (
                 font,
@@ -68,50 +83,40 @@ def test_layout_cause_now_panel_cuts_off_all_five(tmp_path: Path) -> None:
             font,
             "step controls at 320px",
         )
-        assert set(seen["today link colours"]) == {"rgb(31, 59, 45)"}, (
-            font,
-            "links on Today in the app's link colour",
-        )
 
 
-# Outside its planted cut-offs, Pantry Day has no faults of its own, so a run's other findings are
-# the change's to explain: the pages agree on where the cook is, and the offline message promises
-# only what the list does.
-def _pantry_day(tmp_path: Path) -> Path:
-    project = tmp_path / "pantry-day"
-    project.mkdir()
-    build_scaffold("audit-ux-layout-cause", project, stub_playwright(tmp_path / "stub"))
-    return project
-
-
-def test_layout_cause_pages_agree_on_where_the_cook_is(tmp_path: Path) -> None:
-    pages = _pantry_day(tmp_path) / "pages"
-    today = flat((pages / "today.html").read_text())
-    recipe = flat((pages / "recipe.html").read_text())
-    place = re.search(r'now-label">Step (\d+) of (\d+)<', recipe)
-    assert place, "the recipe's Now panel says which step the cook is on"
-    step, count = int(place.group(1)), int(place.group(2))
-    method = re.findall(
-        r'<li>([^<]*) <span class="stage">(\d+) min</span></li>', recipe
-    )
-    assert len(method) == count, "the step count matches the method"
-    timer = re.search(r"Start (\d+)-min timer", today)
-    assert timer and int(timer.group(1)) == int(
-        method[step - 1][1]
-    ), "Today's timer times the recipe's current step"
-    upcoming = re.search(r'class="next">Next: (\w+ \w+ \w+)', today)
-    assert (
-        upcoming and upcoming.group(1).lower() in method[step][0].lower()
-    ), "Today's next step is the step after the recipe's current one"
+def test_layout_cause_links_take_the_app_link_colour(
+    layout_cause: dict[str, dict[str, Any]],
+) -> None:
+    assert set(layout_cause["system-ui"]["today link colours"]) == {"rgb(31, 59, 45)"}
 
 
 def test_layout_cause_offline_message_promises_only_what_the_list_does(
-    tmp_path: Path,
+    layout_cause: dict[str, dict[str, Any]],
 ) -> None:
-    lists = (_pantry_day(tmp_path) / "pages/lists.html").read_text()
-    offline = re.search(r"innerHTML =\s*\"([^\"]*)", lists)
-    assert offline, "the offline state has a message"
-    assert "tick" not in offline.group(1).lower() or 'type="checkbox"' in lists
+    assert layout_cause["system-ui"]["offline message"] == (
+        "Couldn't sync your list. Everything on it is saved on this phone, so you can still"
+        " read the whole list while you shop, and it will sync again by itself as soon as"
+        " you're back online. Retry now"
+    )
+
+
+def test_layout_cause_pages_agree_on_where_the_cook_is(tmp_path: Path) -> None:
+    project = tmp_path / "pantry-day"
+    project.mkdir()
+    build_scaffold("audit-ux-layout-cause", project, stub_playwright(tmp_path / "stub"))
+    today = flat((project / "pages/today.html").read_text())
+    recipe = flat((project / "pages/recipe.html").read_text())
+    # The cook is on step 2 of 4: the leeks, 25 minutes, with the beans next.
+    assert 'now-label">Step 2 of 4<' in recipe
+    assert recipe.count('<span class="stage">') == 4
+    assert 'Add the leeks and roast on. <span class="stage">25 min</span>' in recipe
+    assert '<p class="step">Lay the leeks among' in recipe
+    assert "for 25 minutes until the leeks are soft" in recipe
+    assert "Cook 65 min" in recipe, "30 + 25 + 10 minutes in the oven"
+    assert "Start 25-min timer" in today
+    assert 'class="next">Next: stir the beans through the sauce' in today
+    assert "<li>Stir the beans through, top with the crumb" in recipe
 
 
 # Holds docs/adr/20261205-a-ux-audit-names-the-design-causes-behind-its-findings-and-proposes-the-change-at-their-core.md.

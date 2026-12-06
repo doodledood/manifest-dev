@@ -111,6 +111,15 @@ def render(script: Path, playwright: str, *args: str) -> Any:
     return json.loads(run.stdout)
 
 
+class Seen(dict[str, Any]):
+    """What a render script recorded; a missing key names the step that failed before recording it."""
+
+    def __missing__(self, key: str) -> Any:
+        raise AssertionError(
+            f"{key!r} was not recorded; failed steps: {self.get('failed')}"
+        )
+
+
 def design_check(project: Path, page: Path) -> str:
     """Run design-check on `page` inside `project` and return its report, skipping as above."""
     run = subprocess.run(

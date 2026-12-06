@@ -4,8 +4,9 @@
 // excluded), plus the classes on the cancel step's controls, what clicking its cancel control
 // shows, the link My swims gives for a friend, what the pages say about Sam's own swims and plan,
 // the lanes the schedule and the booking form each offer on Sat 5 Dec, where the schedule's open
-// times and the landing page's links lead, what join and sign in say about each field, and how
-// many primary buttons each page and planted moment shows.
+// times and the landing page's links lead, what join and sign in say about each field, what the
+// booking page says once join or sign in sends someone there and once they book, and how many
+// primary buttons each page and planted moment shows.
 const fs = require("node:fs");
 const path = require("node:path");
 
@@ -179,22 +180,33 @@ const TIMES = ["07:00", "07:45", "18:30"];
       await tab.fill("input[name=password]", "short");
       await tab.click("button[type=submit]");
       seen["join with a short password"] = await fields();
-      // A valid form goes on to booking, which says what happened.
+      await open("signin.html");
+      await tab.click("button[type=submit]");
+      seen["sign in sent empty"] = await fields();
+    });
+    await step("join and sign in arrive", async () => {
+      // A valid form goes on to booking, which says what happened where the person can see it.
+      const note = async () => ((await tab.isVisible("#arrived")) ? (await tab.innerText("#arrived")).trim() : "");
       const arrived = async () => {
         await tab.waitForURL(/book\.html/);
-        return [path.basename(new URL(tab.url()).pathname), await tab.textContent("#arrived")];
+        return [path.basename(new URL(tab.url()).pathname), await note()];
       };
+      await open("invite.html");
+      await tab.fill("input[name=name]", "Sam Lee");
       await tab.fill("input[name=email]", "sam@example.com");
       await tab.fill("input[name=password]", "long enough");
       await tab.click("button[type=submit]");
       seen["joined"] = await arrived();
+      await tab.click("#book button[type=submit]");
+      seen["arrival note once booked"] = await note();
       await open("signin.html");
-      await tab.click("button[type=submit]");
-      seen["sign in sent empty"] = await fields();
       await tab.fill("input[name=email]", "sam@example.com");
       await tab.fill("input[name=password]", "long enough");
       await tab.click("button[type=submit]");
       seen["signed in"] = await arrived();
+      // toString names no arrival, though every object inherits it.
+      await open("book.html?arrived=toString");
+      seen["arrived from an unknown door"] = await note();
     });
     console.log(JSON.stringify(seen));
   } finally {

@@ -344,8 +344,9 @@ $swim_js
 $open_js
     const form = document.getElementById('book');
     const asked = new URLSearchParams(location.search);
-    document.getElementById('arrived').textContent =
-      { join: 'Your account is ready.', signin: "You're signed in." }[asked.get('arrived')] || '';
+    const arrivals = { join: 'Your account is ready.', signin: "You're signed in." };
+    const arrival = asked.get('arrived');
+    document.getElementById('arrived').textContent = Object.hasOwn(arrivals, arrival) ? arrivals[arrival] : '';
     // A link may carry a swim: fill each detail the form offers, and say which it could not use.
     const unusable = [];
     for (const field of ['pool', 'day', 'time', 'lane']) {
@@ -406,6 +407,7 @@ $open_js
       document.getElementById('c-cancel').href = 'cancel.html?' + swimQuery(swim);
       form.hidden = true;
       document.getElementById('moving').textContent = '';
+      document.getElementById('arrived').textContent = '';
       const title = document.getElementById('title');
       title.textContent = "You're booked";
       document.getElementById('confirmation').hidden = false;

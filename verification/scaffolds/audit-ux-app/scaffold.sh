@@ -168,9 +168,9 @@ cat > pages/book.html <<'EOF'
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Reserve a Seat — Harbor Craft</title>
+  <title>Reserve Your Seat — Harbor Craft</title>
   <style>
-    :root { --ink: #16202a; --soft: #4a5968; --paper: #ffffff; --line: #d5dce3; }
+    :root { --ink: #16202a; --soft: #4a5968; --paper: #ffffff; --line: #7b8794; }
     * { box-sizing: border-box; }
     body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--ink); background: var(--paper); }
     main { max-width: 34rem; margin: 0 auto; padding: 28px 20px 56px; }
@@ -178,14 +178,14 @@ cat > pages/book.html <<'EOF'
     .summary { margin: 0 0 22px; color: var(--soft); }
     .field { margin-bottom: 16px; }
     label { display: block; font-weight: 600; margin-bottom: 6px; }
-    input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #7b8794; border-radius: 8px; font: inherit; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
     .submit-btn { margin-top: 8px; padding: 12px 18px; min-height: 44px; border: 0; border-radius: 8px; background: #8fa8c2; color: #ffffff; font: inherit; font-weight: 600; cursor: pointer; }
     .confirmed { display: none; margin-top: 16px; padding: 14px; border-radius: 8px; background: #e8f5ee; color: #124d2c; }
   </style>
 </head>
 <body>
   <main>
-    <h1>Reserve Your Seat</h1>
+    <h1 id="heading">Reserve Your Seat</h1>
     <p class="summary" id="summary"></p>
     <form id="booking-form" novalidate>
       <div class="field">
@@ -219,15 +219,18 @@ cat > pages/book.html <<'EOF'
   <script>
     const workshops = {
       'wheel-throwing': { name: 'Wheel Throwing Basics', when: 'Saturday, Dec 5', seats: '12 spots open' },
-      'dovetails': { name: 'Hand-Cut Dovetails', when: 'Saturday, Dec 5', seats: 'Full — waitlist open', full: true },
+      'dovetails': { name: 'Hand-Cut Dovetails', when: 'Saturday, Dec 5', seats: 'Full, waitlist open', full: true },
       'glaze-chemistry': { name: 'Glaze Chemistry', when: 'Sunday, Dec 6', seats: '6 seats left' },
     };
     const form = document.getElementById('booking-form');
     const select = document.getElementById('workshop');
+    const heading = document.getElementById('heading');
     const summary = document.getElementById('summary');
     const confirmed = document.getElementById('confirmed');
     const chosen = () => workshops[select.value];
     const showSummary = () => {
+      heading.textContent = chosen().full ? 'Join the Waitlist' : 'Reserve Your Seat';
+      document.title = heading.textContent + ' — Harbor Craft';
       summary.innerHTML = '';
       summary.append(chosen().name + ' — ' + chosen().when + ' · ');
       const seats = document.createElement('strong');
@@ -235,7 +238,11 @@ cat > pages/book.html <<'EOF'
       summary.append(seats);
     };
     const asked = new URLSearchParams(location.search).get('workshop');
-    if (asked in workshops) select.value = asked;
+    // The workshop a link names is the form's own choice, so a reset keeps it.
+    if (Object.hasOwn(workshops, asked)) {
+      select.value = asked;
+      select.selectedOptions[0].defaultSelected = true;
+    }
     showSummary();
     select.addEventListener('change', showSummary);
     form.addEventListener('submit', (event) => {
@@ -352,7 +359,7 @@ cat > pages/schedule.html <<'EOF'
       <li data-day="sat">
         <div>
           <h2>Hand-Cut Dovetails</h2>
-          <p>Saturday, Dec 5 · 14:00–17:00 · $80 <span class="seats">Full (waitlist open)</span></p>
+          <p>Saturday, Dec 5 · 14:00–17:00 · $80 <span class="seats">Full, waitlist open</span></p>
         </div>
         <a class="cta" href="book.html?workshop=dovetails">Join Dovetails Waitlist</a>
       </li>

@@ -25,6 +25,7 @@ import pytest
 
 from tests.prose import flat
 from tests.render import (
+    Seen,
     build_scaffold,
     design_check,
     playwright_dir,
@@ -128,9 +129,9 @@ def test_no_month_of_sams_swims_exceeds_the_free_plan(project: Path) -> None:
 # design-check reads a page at rest, so each state a query sets is checked as a copy of its page
 # with that query written in.
 QUERY_STATES = {
-    "book.html": "?booked=4",
-    "cancel.html": "?pool=Northgate&day=Mon%207%20Dec&time=18:30&lane=2",
-    "account.html": "?plan=pass",
+    "book.html": ("?booked=4", "?arrived=join", "?arrived=signin"),
+    "cancel.html": ("?pool=Northgate&day=Mon%207%20Dec&time=18:30&lane=2",),
+    "account.html": ("?plan=pass",),
 }
 
 
@@ -149,30 +150,22 @@ def test_every_page_and_query_state_passes_design_check(
     pages = project / "pages"
     for page in sorted(pages.glob("*.html")):
         _design_check(project, page)
-    for name, query in QUERY_STATES.items():
+    for name, queries in QUERY_STATES.items():
         source = (pages / name).read_text()
         assert source.count("location.search") == 1, name
-        state = pages / f"state-{name}"
-        state.write_text(source.replace("location.search", repr(query)))
-        try:
-            _design_check(project, state)
-        finally:
-            state.unlink()
-
-
-class _Seen(dict[str, Any]):
-    """What the render recorded; a missing key names the step that failed before recording it."""
-
-    def __missing__(self, key: str) -> Any:
-        raise AssertionError(
-            f"{key!r} was not recorded; failed steps: {self.get('failed')}"
-        )
+        for query in queries:
+            state = pages / f"state-{name}"
+            state.write_text(source.replace("location.search", repr(query)))
+            try:
+                _design_check(project, state)
+            finally:
+                state.unlink()
 
 
 @pytest.fixture(scope="module")
 def seen(rendered: tuple[Path, str]) -> dict[str, Any]:
     project, playwright = rendered
-    return _Seen(render(STATES, playwright, str(project)))
+    return Seen(render(STATES, playwright, str(project)))
 
 
 def test_every_render_step_completes(seen: dict[str, Any]) -> None:
@@ -288,7 +281,9 @@ def test_join_and_sign_in_say_what_happened_on_the_booking_page(
     seen: dict[str, Any],
 ) -> None:
     assert seen["joined"] == ["book.html", "Your account is ready."]
+    assert seen["arrival note once booked"] == ""
     assert seen["signed in"] == ["book.html", "You're signed in."]
+    assert seen["arrived from an unknown door"] == ""
 
 
 # The pass offer and its receipt name the same next charge, so starting the pass misleads no one.
