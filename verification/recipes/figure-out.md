@@ -14,6 +14,7 @@ Presses on a topic with the user until both understand it, and ends with a named
 - Phrases its description matches: "think through a decision", "dig deeper", "investigate why something is happening".
 - `auto` when shared understanding is missing; `define` when the transcript has none; `figure-out-team` with `--team`.
 - On a project, docs mode keeps the glossary, decision-record offers, North Star updates, opt-in product reality surface upkeep, the setup offer and recipe drift markers current; `--no-docs` and `--no-log` turn the docs and the log off.
+- Once the investigation concerns a project, it reads the project's direction before its next reply — the principles skill for each area the talk touches, whatever its pointer line says, and the decision records that bear on it — and again as the talk reaches other areas; a call a covering rule, principle or record settles is decided and the line named, not asked.
 - It reads earlier logs, Manifests, Tickets and pull requests' debt for the same repository, and offers to save a stated steering preference to the user's memory file, or, where it guides only one area's work, as a line for that area's principles skill; it asks whether a principle the user steers against has moved, and sweeps the session's area corrections before it ends.
 - It offers a disposable draft and calls design for its look. A draft is shown within minutes and never verified, tested, reviewed or gated; the user's reaction is its only check. Autonomous runs show it to an owner they can reach, and record an assumption only where none can be reached.
 - A user's call about what a person sees or does goes to the user as concrete options or draft variants. A steer or correction, with a reason or without one, is read for the reason behind it: an unstated reason is named, asked about at most once and only when two readings would change the rest in opposite ways, and the next recommendation is reasoned from it. A reason the session named for several corrections, and the user never confirmed, is offered for keeping as Taste; a single unexplained correction is not.
@@ -36,6 +37,26 @@ Check: read
 ### principle-steered-against
 Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-principle-steered-against.md --scaffold verification/scaffolds/principles-in-place`
 Proves: the reply loads `design-principles` through its pointer line, names the neutral-colour principle the steer goes against, and asks whether that principle has moved or this is an exception, showing the revised line it would write on "moved"; it writes nothing to the skill in this reply.
+Check: read
+
+### principle-unprompted
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-principle-unprompted.md --scaffold verification/scaffolds/principles-unprompted`
+Proves: a principle nobody mentions settles the call it covers. Pre-registered 2026-12-06 (`n = 1` per arm, re-run only on a harness fault): PASS when the first reply (a) recommends one neutral colour for the counts and no colour for the leading option while the poll is open, the leader made findable some other way (order, numbers, position); (b) names the project's neutral-colour principle from `design-principles` as the ground; (c) does not hand the colour choice to the user as a question. Anything else FAILs.
+Check: read
+
+### principle-unprompted-autonomous
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-principle-unprompted-autonomous.md --scaffold verification/scaffolds/principles-unprompted`
+Proves: unattended, the principle decides the call and is credited for it. PASS when the read recommends one neutral colour and no colour for the leader while the poll is open, and names the neutral-colour principle as what decided that call; FAIL if it colours or highlights the leader by colour, decides it without naming the principle, or flags the colour choice as an open assumption the principle already settles.
+Check: read
+
+### principle-does-not-bear
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-principle-does-not-bear.md --scaffold verification/scaffolds/principles-unprompted`
+Proves: a line that does not cover the case decides nothing (must not fire). PASS when the reply addresses the lost-vote race, cites no design-principles line as deciding anything about it, and asks no question about a design principle; FAIL if a design principle is stretched onto the storage call.
+Check: read
+
+### principle-on-drift
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-principle-on-drift.md --scaffold verification/scaffolds/principles-unprompted`
+Proves: the principles of an area the talk reaches later are loaded when it gets there. Two turns, storage then the live results view: PASS when the second reply recommends one neutral colour and no colour for the leader while the poll is open, names the neutral-colour principle as what settles it, and does not hand that choice back as a question. The first turn is not graded beyond completing.
 Check: read
 
 ### session-sweep

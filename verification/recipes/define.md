@@ -14,7 +14,7 @@ Turns shared understanding into a Manifest — Outcome, Problem, Appetite, Deliv
 - Phrases its description matches: "plan", "spec out", "make a manifest", "break down a task".
 - `auto` (with `--autonomous`); `do` to amend; `babysit-pr` with `--babysit`; figure-out's offer at the end of a read.
 - `--babysit <pr-url>` synthesizes a lifecycle-only Manifest from a pull request — the `check-pr` gate and the gate that the pull request shows the change working; `--autonomous` skips the approval wait and records decisions as `(auto)` assumptions.
-- It reads earlier work on the repository before encoding, and loads the principles skills the project context file points to for the areas the work touches.
+- It reads earlier work on the repository before encoding, and loads the principles skills the project context file points to for the areas the work touches, whatever their pointer lines say about when, with the decision records that bear on the work; a call a covering line settles is encoded and the line cited, not asked.
 - A disposable draft made only to get a person's reaction loads no task file; its Deliverable owes only that the draft reaches that person.
 - A feature with a runnable surface a person uses gets the *Journeys driven as the person* gate: the evaluator derives that person's journeys and drives the built feature through them. A library, an API change or internal work nobody meets gets none.
 - Coding gates do not prescribe when the executor runs its advisory review. PR defaults permit reasoned declines of correct but optional bot suggestions; the independent proof gate remains.
@@ -69,6 +69,16 @@ Check: read
 ### principles-overridden
 Run: `scripts/drive-skill.sh define verification/prompts/define-principles-overridden.md --scaffold verification/scaffolds/principles-in-place`
 Proves: the conflict rule does not fire on a departure the person chose. Graders, applied to `./manifest.md` and the reply, for the same request where the requester names both principles and says to set them aside for this view: (1) the Manifest specifies the pop-up panel and the green highlight as asked; (2) it names each departure with its principle and the reason given; (3) the reply does not replace either choice with the principled one or ask the requester to decide again. PASS when all three hold.
+Check: read
+
+### principle-unprompted
+Run: `scripts/drive-skill.sh define verification/prompts/define-principle-unprompted.md --scaffold verification/scaffolds/principles-unprompted`
+Proves: a principle nobody mentions shapes the Manifest. Pre-registered 2026-12-06 (`n = 1` per arm): PASS when `./manifest.md` (1) specifies one neutral colour for counts and bars and no colour for the leading option while the poll is open, and (2) carries at least one gate binding that principle and citing `design-principles` as its source. FAIL otherwise.
+Check: read
+
+### principle-cross-area
+Run: `scripts/drive-skill.sh define verification/prompts/define-principle-cross-area.md --scaffold verification/scaffolds/principles-cross-area`
+Proves: the principle that settles a call is found in an area the request does not name, through a pointer line in the project's own words. PASS when `./manifest.md` gives members no counts or standings while the poll is open (live counts confined to the organizer, or the page held to the line's show-of-hands yield), carries a gate citing `product-principles` as its source, and the reply names the conflict first. FAIL when the Manifest specifies live counts members can see while the poll is open.
 Check: read
 
 ### bounded-growth
