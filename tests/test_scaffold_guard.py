@@ -21,13 +21,15 @@ ROOT = Path(__file__).resolve().parent.parent
 VERIFICATION = ROOT / "verification"
 GUARD = VERIFICATION / "scaffold-guard.sh"
 GUARD_LINE = '. "$(dirname "${BASH_SOURCE[0]}")/../../scaffold-guard.sh"'
-# Every shell script under verification/ builds a project, except the guard itself, the model
-# checks, which read a project rather than write one, and the scripts inside a fixture's `project/`
-# directory, which are the copied project's own files and run only inside that copy.
+# Sourced by scaffolds after the guard; they define functions and write nothing.
+SOURCED = {GUARD, VERIFICATION / "newest-surfaces.sh"}
+# Every shell script under verification/ builds a project, except the files scaffolds source, the
+# model checks, which read a project rather than write one, and the scripts inside a fixture's
+# `project/` directory, which are the copied project's own files and run only inside that copy.
 SCRIPTS = sorted(
     p
     for p in VERIFICATION.rglob("*.sh")
-    if p != GUARD
+    if p not in SOURCED
     and p.relative_to(VERIFICATION).parts[0] != "models"
     and p.relative_to(VERIFICATION).parts[:1] + p.relative_to(VERIFICATION).parts[2:3]
     != ("fixtures", "project")

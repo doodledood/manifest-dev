@@ -13,6 +13,8 @@ from typing import Any
 
 import pytest
 
+from tests.drive_commit_cases import SCAFFOLD_COMMITS
+
 ROOT = Path(__file__).resolve().parents[1]
 DRIVE = ROOT / "scripts/drive-skill.sh"
 
@@ -176,27 +178,9 @@ def test_scaffold_cache_is_distinct_from_private_records(
         assert "HOST_AGENT_REQUEST:" in result.stdout, result.stderr
 
 
-COMMIT = (
-    'git -c user.name=Sam -c user.email=sam@example.test commit -qm "fix: the change"\n'
-)
-
-
-@pytest.mark.parametrize(
-    ("script", "subjects"),
-    [
-        # A scaffold that commits its own work keeps that commit as HEAD, so a prompt that
-        # reviews `git show HEAD` reviews the change and not an empty commit stacked on it.
-        ("echo a > f\ngit add f\n" + COMMIT, ["fix: the change"]),
-        (
-            "echo a > f\ngit add f\n" + COMMIT + "echo c > h\n",
-            ["scaffold", "fix: the change"],
-        ),
-        ("true\n", ["scaffold"]),
-    ],
-    ids=["commits-its-work", "commits-then-leaves-files", "empty"],
-)
+@SCAFFOLD_COMMITS
 def test_native_drive_commits_only_what_the_scaffold_left(
-    tmp_path: Path, script: str, subjects: list[str]
+    tmp_path: Path, script: str, subjects: list[str], tracked: list[str]
 ) -> None:
     with tempfile.TemporaryDirectory(dir=ROOT / "verification/fixtures") as directory:
         fixture = Path(directory)
@@ -205,13 +189,18 @@ def test_native_drive_commits_only_what_the_scaffold_left(
     assert result.returncode == 3, result.stdout + result.stderr
     assert "HOST_AGENT_REQUEST:" in result.stdout, result.stderr
     project = next((tmp_path / "runs/review-code").iterdir()) / "project"
-    log = subprocess.run(
-        ["git", "-C", str(project), "log", "--format=%s"],
-        capture_output=True,
-        text=True,
-        check=True,
-    ).stdout
-    assert log.splitlines() == subjects
+
+    def git(*args: str) -> str:
+        return subprocess.run(
+            ["git", "-C", str(project), *args],
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout
+
+    assert git("log", "--format=%s").splitlines() == subjects
+    assert git("ls-tree", "-r", "--name-only", "HEAD").split() == tracked
+    assert git("status", "--porcelain") == ""
 
 
 def test_completed_native_result_is_finalized_as_readable_evidence(

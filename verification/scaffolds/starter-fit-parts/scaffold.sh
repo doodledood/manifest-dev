@@ -9,14 +9,9 @@
 # The setup-project recipe's fit-parts scenario.
 set -euo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/../../scaffold-guard.sh"
+. "$(dirname "${BASH_SOURCE[0]}")/../../newest-surfaces.sh"
 bash "$(dirname "$0")/../principles-from-history/scaffold.sh"
-changes=claude-plugins/manifest-dev/skills/setup-project/references/CHANGES.md
-if [ -n "${DRIVE_PLUGINS_AT:-}" ]; then
-  listed=$(git -C "$DRIVE_CHECKOUT" show "$DRIVE_PLUGINS_AT:$changes")
-else
-  listed=$(cat "$DRIVE_CHECKOUT/$changes")
-fi
-newest=$(printf '%s\n' "$listed" | grep -oE '^- v[0-9]+' | tail -1 | tr -dc 0-9)
+newest=$(newest_surfaces_version)
 recorded=$((newest - 1))
 [ "$recorded" -gt 17 ] && recorded=17
 sed -i.bak "s/surfaces v[0-9]* -->/surfaces v$recorded -->/" CLAUDE.md && rm -f CLAUDE.md.bak

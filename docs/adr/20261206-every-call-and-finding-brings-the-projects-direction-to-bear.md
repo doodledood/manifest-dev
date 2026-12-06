@@ -11,8 +11,7 @@ The user, for the rule: every shipped skill that makes a call on the work or rep
 
 ## Context
 A person talking a design through with figure-out in a project whose principles skill already
-settled the question had to tell it to consider the principles before it did. Reading the skills
-showed why that can happen. No skill was required to bring the project's direction to bear: each
+settled the question had to tell it to consider the principles before it did. No skill was required to bring the project's direction to bear: each
 decided alone. figure-out loaded a principles skill in its *Probes* section, beside optional task
 files whose content it was told to "fold in what's load-bearing and ignore the rest", with no
 timing. The shared per-call check (the user's-call block in figure-out, define, do, done,
@@ -25,9 +24,10 @@ inside. Reviewers each had their own partial lookup: review-code through its con
 review-pr through its judgment pass, audit-ux by named skills, and others none.
 
 Behavior drives on clean sessions of the skills before this change passed every principle scenario
-written for it (8 of 8), so the failure is intermittent rather than reproducible in those
-scenarios; the one failure seen was a confounded run. The decision rests on the structural gaps
-above and on the owner's report of the failure in use.
+written for it (8 of 8), so the failure was not reproduced in those scenarios. It was seen once, in a
+drive run inside a session whose own context file told the subject to load principles skills, which
+confounds it. The decision rests on the structural gaps above and on the owner's report of the
+failure in use.
 
 ## Decision
 Every shipped skill that makes a call on the work or reports findings about it carries one block,
@@ -49,8 +49,10 @@ The shared per-call check follows an applicable delegation first, then the line 
 direction that covers the call, then Taste entries, and reports what decided each call — the line or
 entry followed, or that none applied. figure-out reads the direction in its loading layer once the
 investigation concerns a project, before its next reply, and each further area's principles skill
-as the talk reaches it, whatever the flags. The partial lookups in define, review-code, review-pr
-and audit-ux fold into the block, keeping only what is specific to each.
+as the talk reaches it, whatever the flags. The partial lookups in define, review-code and review-pr
+fold into the block, keeping only what is specific to each; audit-ux's grounding names the
+principles skills the context file points to rather than two by name, and figure-out's block
+covers its findings.
 
 Skills that make no call of their own are exempt, each named with its reason: wrappers whose calls
 are made by a skill that carries the block (auto, hillclimb, create-principles-skill,
@@ -90,10 +92,14 @@ through `upgrades/v29-to-current.md`.
   its effect on that failure is unmeasured.
 
 ## Enforced by
-partly — `tests/test_shared_blocks.py`: `test_block_is_verbatim_in_each_file[direction]` and
-`test_block_lives_only_in_declared_files[direction]` fail when a carrier drops or alters the block,
-and `test_every_skill_carries_the_direction_or_says_why_not` fails when a shipped skill neither
-carries it nor is listed exempt; `[users-call]` pins the per-call check's order and report slot.
+partly — `tests/test_shared_blocks.py`: `test_every_skill_carries_the_direction_or_says_why_not`
+fails when a skill a marketplace plugin ships neither carries the block word for word nor is listed
+in `NO_DIRECTION_BLOCK`, when an exempt skill carries it, or when an exemption names no shipped
+skill; `test_block_is_verbatim_in_each_file[direction]` and
+`test_block_lives_only_in_declared_files[direction]` fail when a carrier alters the block or another
+file states it; `test_the_users_call_rides_with_the_direction` fails when a skill carries the
+per-call check, which defers to the block, without the block; `[users-call]` pins the per-call
+check's order and report slot.
 Whether a run follows the block stays judgment, checked by the drive scenarios in
 `verification/recipes/figure-out.md`, `define.md`, `design.md` and `review-code.md`.
 
@@ -102,5 +108,5 @@ Whether a run follows the block stays judgment, checked by the drive scenarios i
 - Amends 20261012-taste-is-checked-per-call-and-captured-from-explained-reversals: the per-call check consults the project's direction before Taste, and reports the line or entry followed.
 - Amends 20261109-area-principles-live-in-project-skills: every skill that decides or judges loads the principles skills for the areas the work touches, whatever the pointer line says about when, and a shipped file may carry the shared block in place of pointing to the method.
 - Narrows 20261109-an-unattended-run-keeps-to-a-principle-over-a-conflicting-request: what was asked conflicts with a principle only where no way of meeting it stays inside the line.
-- Extends 20261117-a-review-holds-work-to-the-projects-principles-unless-a-person-chose-the-departure: every reviewer and audit holds the work to the project's direction as it stood before the change, not only review-code.
+- Extends 20261117-a-review-holds-work-to-the-projects-principles-unless-a-person-chose-the-departure: every reviewer, not only review-code, holds the work to the project's direction as it stood before the change; audits do so through figure-out's read.
 - Related: 20261026-north-star-lines-and-strategy-records-get-a-fit-check, 20261026-decision-records-give-grounds-not-a-veto

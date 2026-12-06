@@ -58,10 +58,19 @@ or findings are reported, one that rests on a line names it, quoted, with where 
 """
 
 TOOLS = "claude-plugins/manifest-dev-tools/skills"
+DIRECTION_MARKER = "**The project's direction.**"
+
+# Every skill a marketplace plugin ships, as `claude-plugins/<plugin>/skills/<name>`; the plugin
+# template is a scaffold for new plugins, not a shipped plugin.
+SHIPPED_SKILLS = frozenset(
+    path.parent.relative_to(REPO_ROOT).as_posix()
+    for path in PLUGINS.glob("*/skills/*/SKILL.md")
+    if path.parts[-4] != "PLUGIN_TEMPLATE"
+)
 
 # Every shipped skill that makes a call on the work or reports findings about it carries the
-# direction block. Each other skill is listed here with why it needs none; a new skill is one or
-# the other, so no skill can ship deciding or judging without the project's direction.
+# direction block. Each other skill is listed here with why it needs none, so a new skill cannot
+# ship without carrying it or being listed here with a reason.
 NO_DIRECTION_BLOCK: dict[str, str] = {
     f"{SKILLS}/auto": "a wrapper: every call is made by figure-out, define or do, which carry it",
     f"{SKILLS}/create-principles-skill": "a wrapper: figure-out makes every call",
@@ -98,14 +107,9 @@ BLOCKS: dict[str, tuple[str, str, frozenset[str]]] = {
     ),
     "direction": (
         DIRECTION,
-        "**The project's direction.**",
+        DIRECTION_MARKER,
         frozenset(
-            f"{root}/{name}/SKILL.md"
-            for root in (SKILLS, TOOLS)
-            for name in sorted(
-                p.name for p in (REPO_ROOT / root).iterdir() if p.is_dir()
-            )
-            if f"{root}/{name}" not in NO_DIRECTION_BLOCK
+            f"{skill}/SKILL.md" for skill in SHIPPED_SKILLS - NO_DIRECTION_BLOCK.keys()
         ),
     ),
 }
@@ -120,6 +124,7 @@ def _shipped() -> dict[str, str]:
 
 # Holds the decision in docs/adr/20261012-taste-is-checked-per-call-and-captured-from-explained-reversals.md.
 # Holds the decision in docs/adr/20261012-unattended-runs-flag-the-users-calls-by-disagreement-not-confidence.md.
+# Holds the decision in docs/adr/20261206-every-call-and-finding-brings-the-projects-direction-to-bear.md.
 @pytest.mark.parametrize("name", sorted(BLOCKS))
 def test_block_is_verbatim_in_each_file(name: str) -> None:
     text, _, files = BLOCKS[name]
@@ -130,6 +135,7 @@ def test_block_is_verbatim_in_each_file(name: str) -> None:
 
 # Holds the decision in docs/adr/20261012-taste-is-checked-per-call-and-captured-from-explained-reversals.md.
 # Holds the decision in docs/adr/20261012-unattended-runs-flag-the-users-calls-by-disagreement-not-confidence.md.
+# Holds the decision in docs/adr/20261206-every-call-and-finding-brings-the-projects-direction-to-bear.md.
 @pytest.mark.parametrize("name", sorted(BLOCKS))
 def test_block_lives_only_in_declared_files(name: str) -> None:
     _, marker, files = BLOCKS[name]
@@ -139,16 +145,26 @@ def test_block_lives_only_in_declared_files(name: str) -> None:
 
 # Holds the decision in docs/adr/20261206-every-call-and-finding-brings-the-projects-direction-to-bear.md.
 def test_every_skill_carries_the_direction_or_says_why_not() -> None:
-    skills = {
-        f"{root}/{p.name}"
-        for root in (SKILLS, TOOLS)
-        for p in (REPO_ROOT / root).iterdir()
-        if (p / "SKILL.md").is_file()
-    }
-    assert not set(NO_DIRECTION_BLOCK) - skills, "an exempt skill no longer ships"
+    gone = sorted(NO_DIRECTION_BLOCK.keys() - SHIPPED_SKILLS)
+    assert not gone, f"NO_DIRECTION_BLOCK lists skills that no longer ship: {gone}"
     shipped = _shipped()
-    marker = "**The project's direction.**"
-    for skill in sorted(NO_DIRECTION_BLOCK):
-        assert (
-            marker not in shipped[f"{skill}/SKILL.md"]
-        ), f"{skill} is exempt yet carries it"
+    carrying = {
+        skill
+        for skill in SHIPPED_SKILLS
+        if _normalize(DIRECTION) in shipped[f"{skill}/SKILL.md"]
+    }
+    unaccounted = sorted(SHIPPED_SKILLS - carrying - NO_DIRECTION_BLOCK.keys())
+    assert not unaccounted, (
+        "these skills neither carry *The project's direction* word for word nor are listed in "
+        f"NO_DIRECTION_BLOCK with why they need none: {unaccounted}"
+    )
+    both = sorted(carrying & NO_DIRECTION_BLOCK.keys())
+    assert (
+        not both
+    ), f"these skills carry the block yet NO_DIRECTION_BLOCK exempts them: {both}"
+
+
+# The user's-call block defers to *The project's direction*, so every file carrying it carries
+# the direction block too.
+def test_the_users_call_rides_with_the_direction() -> None:
+    assert BLOCKS["users-call"][2] <= BLOCKS["direction"][2]

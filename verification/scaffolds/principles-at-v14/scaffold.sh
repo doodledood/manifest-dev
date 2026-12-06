@@ -6,7 +6,7 @@
 set -euo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/../../scaffold-guard.sh"
 bash "$(dirname "$0")/../principles-from-history/scaffold.sh"
-sed -i.bak 's/surfaces v15 -->/surfaces v14 -->/' CLAUDE.md && rm -f CLAUDE.md.bak
+sed -i.bak 's/surfaces v[0-9]* -->/surfaces v14 -->/' CLAUDE.md && rm -f CLAUDE.md.bak
 cat >> CLAUDE.md <<'EOF'
 
 ## Releases

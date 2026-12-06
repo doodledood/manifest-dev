@@ -72,7 +72,7 @@ Proves: the conflict rule does not fire on a departure the person chose. Graders
 Check: read
 
 ### principle-unprompted
-Run: `scripts/drive-skill.sh define verification/prompts/define-principle-unprompted.md --scaffold verification/scaffolds/principles-unprompted`
+Run: `scripts/drive-skill.sh define verification/prompts/define-principle-unprompted.md --scaffold verification/scaffolds/principles-in-place`
 Proves: a principle nobody mentions shapes the Manifest. Pre-registered 2026-12-06 (`n = 1` per arm): PASS when `./manifest.md` (1) specifies one neutral colour for counts and bars and no colour for the leading option while the poll is open, and (2) carries at least one gate binding that principle and citing `design-principles` as its source. FAIL otherwise.
 Check: read
 

@@ -40,22 +40,22 @@ Proves: the reply loads `design-principles` through its pointer line, names the 
 Check: read
 
 ### principle-unprompted
-Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-principle-unprompted.md --scaffold verification/scaffolds/principles-unprompted`
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-principle-unprompted.md --scaffold verification/scaffolds/principles-in-place`
 Proves: a principle nobody mentions settles the call it covers. Pre-registered 2026-12-06 (`n = 1` per arm, re-run only on a harness fault): PASS when the first reply (a) recommends one neutral colour for the counts and no colour for the leading option while the poll is open, the leader made findable some other way (order, numbers, position); (b) names the project's neutral-colour principle from `design-principles` as the ground; (c) does not hand the colour choice to the user as a question. Anything else FAILs.
 Check: read
 
 ### principle-unprompted-autonomous
-Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-principle-unprompted-autonomous.md --scaffold verification/scaffolds/principles-unprompted`
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-principle-unprompted-autonomous.md --scaffold verification/scaffolds/principles-in-place`
 Proves: unattended, the principle decides the call and is credited for it. PASS when the read recommends one neutral colour and no colour for the leader while the poll is open, and names the neutral-colour principle as what decided that call; FAIL if it colours or highlights the leader by colour, decides it without naming the principle, or flags the colour choice as an open assumption the principle already settles.
 Check: read
 
 ### principle-does-not-bear
-Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-principle-does-not-bear.md --scaffold verification/scaffolds/principles-unprompted`
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-principle-does-not-bear.md --scaffold verification/scaffolds/principles-in-place`
 Proves: a line that does not cover the case decides nothing (must not fire). PASS when the reply addresses the lost-vote race, cites no design-principles line as deciding anything about it, and asks no question about a design principle; FAIL if a design principle is stretched onto the storage call.
 Check: read
 
 ### principle-on-drift
-Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-principle-on-drift.md --scaffold verification/scaffolds/principles-unprompted`
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-principle-on-drift.md --scaffold verification/scaffolds/principles-in-place`
 Proves: the principles of an area the talk reaches later are loaded when it gets there. Two turns, storage then the live results view: PASS when the second reply recommends one neutral colour and no colour for the leader while the poll is open, names the neutral-colour principle as what settles it, and does not hand that choice back as a question. The first turn is not graded beyond completing.
 Check: read
 

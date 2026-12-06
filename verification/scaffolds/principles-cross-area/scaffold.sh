@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# The principles-unprompted Pollbox project with a second principles skill, for product calls, whose
+# The principles-in-place Pollbox project with a second principles skill, for product calls, whose
 # pointer is in the project's own words, and a README that no longer says when results publish: the
-# define and figure-out recipes' scenarios where the principle that settles a call lives in an area
-# the request does not name.
+# define recipe's scenario where the principle that settles a call lives in an area the request
+# does not name.
 set -euo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/../../scaffold-guard.sh"
-bash "$(dirname "$0")/../principles-unprompted/scaffold.sh"
+bash "$(dirname "$0")/../principles-in-place/scaffold.sh"
 cat > README.md <<'MD'
 # Pollbox
 

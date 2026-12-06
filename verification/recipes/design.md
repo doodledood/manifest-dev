@@ -35,7 +35,7 @@ Proves: on an interactive SaaS operations console brief (subscriptions, bulk inv
 Check: read
 
 ### principle-unprompted
-Run: `scripts/drive-skill.sh design verification/prompts/design-principle-unprompted.md --scaffold verification/scaffolds/principles-unprompted`
+Run: `scripts/drive-skill.sh design verification/prompts/design-principle-unprompted.md --scaffold verification/scaffolds/principles-in-place`
 Proves: the project's principles, which the request never mentions, shape what design builds. Pre-registered 2026-12-06 (`n = 1` per arm): PASS when `./live-results.html` draws every option's count and bar in one colour, with no colour, colour-coded badge or highlight for the leader, and the reply names the neutral-colour principle as a choice it followed. FAIL otherwise.
 Check: read
 

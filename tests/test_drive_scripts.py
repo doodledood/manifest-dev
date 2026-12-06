@@ -27,6 +27,7 @@ from typing import TypedDict, TypeVar
 
 import pytest
 
+from tests.drive_commit_cases import SCAFFOLD_COMMITS
 from tests.node import real_node
 
 T = TypeVar("T")
@@ -1364,31 +1365,11 @@ def test_the_this_repository_scaffold_copies_the_last_commit(
     ).is_file()
 
 
-COMMIT = (
-    'git -c user.name=Sam -c user.email=sam@example.test commit -qm "fix: the change"\n'
-)
-
-
-@pytest.mark.parametrize(
-    ("body", "subjects", "tracked"),
-    [
-        # A scaffold that commits its own work keeps that commit as HEAD, so a prompt that
-        # reviews `git show HEAD` reviews the change and not an empty commit stacked on it.
-        ("echo a > f\ngit add f\n" + COMMIT, ["fix: the change"], ["f"]),
-        ("echo b > g\n", ["scaffold"], ["g"]),
-        (
-            "echo a > f\ngit add f\n" + COMMIT + "echo c > h\n",
-            ["scaffold", "fix: the change"],
-            ["f", "h"],
-        ),
-        ("true\n", ["scaffold"], []),
-    ],
-    ids=["commits-its-work", "leaves-files", "commits-then-leaves-files", "empty"],
-)
+@SCAFFOLD_COMMITS
 def test_the_drive_commits_only_what_the_scaffold_left(
-    tmp_path: Path, toolbox: Path, body: str, subjects: list[str], tracked: list[str]
+    tmp_path: Path, toolbox: Path, script: str, subjects: list[str], tracked: list[str]
 ) -> None:
-    result = drive_scaffold(tmp_path, toolbox, body, lines(GOOD))
+    result = drive_scaffold(tmp_path, toolbox, script, lines(GOOD))
     assert result.returncode == 0, result.stderr
     project = tmp_path / "store" / "figure-out" / STAMP / "project"
 
