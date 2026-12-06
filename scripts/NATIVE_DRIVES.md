@@ -37,12 +37,14 @@ not an operating-system sandbox or a claim of equal results across models.
    wrong requests and partial/failed results cannot pass. **The parent then grades actual
    artifacts and replies against the recipe.** A completed session is not a behavior verdict.
 
-`RUN_DIRECTORY` is under `MANIFEST_DEV_FEATURES_EVIDENCE` or the local evidence store outside
-this checkout. Workflow records go in its `records` directory. The host retains its detailed
-session record; local evidence keeps terminal replies, settings, snapshots and artifacts.
-Recording is the parent's trust boundary: hashes catch input/result mismatches, not an invented
-caller claim about having run an agent. Native plugin registration remains a separate instrument;
-reading a copied skill alone does not prove that a host installed or registered the plugin.
+`RUN_DIRECTORY` is under `MANIFEST_DEV_FEATURES_EVIDENCE` or the local evidence store outside this
+checkout. Workflow records go in its `records` directory, and the agent's scripts, screenshots and
+other scratch files in its `scratch` directory, so runs side by side never share one. The host
+retains its detailed session record; local evidence keeps terminal replies, settings, snapshots and
+artifacts. Recording is the parent's trust boundary: hashes catch input/result mismatches, not an
+invented caller claim about having run an agent. Native plugin registration remains a separate
+instrument; reading a copied skill alone does not prove that a host installed or registered the
+plugin.
 
 Document walks use the same flow with only the task and document snapshots. After reading the
 brief, their reader answers from those documents without further tools or a skill catalog.
