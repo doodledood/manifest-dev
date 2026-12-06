@@ -112,7 +112,7 @@ def render(script: Path, playwright: str, *args: str) -> Any:
 
 
 class Seen(dict[str, Any]):
-    """What a render script recorded; a missing key names the step that failed before recording it."""
+    """What a render script recorded; a missing key names the step that failed to record it."""
 
     def __missing__(self, key: str) -> Any:
         raise AssertionError(
