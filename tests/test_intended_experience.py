@@ -53,12 +53,14 @@ def test_the_audit_writes_the_intended_experience_and_judges_against_it_first() 
         " surface looks the same.",
         "onto whichever surface it points to",
         "for each kind of person on each journey that takes it, as the person on that journey",
-        "naming each kind of person whose walks reached the surface",
+        "a flow on the list that no journey in the note takes means the note has missed a kind of"
+        " person or a journey, so add it there first.",
+        "passing each walk with the kind of person, journey and arrival it was walked as",
         "is reported as `BLOCKED` for that combination",
         "never graded from source or from another kind of person's or another journey's walk; the"
         " walks it did get are judged as usual.",
-        "give a coverage table with a row for each kind of person on each journey, listing the flows"
-        " or areas it takes",
+        "give a coverage table listing each flow or area with the kinds of person and journeys it"
+        " was walked as",
         "Mark each line stated, naming its source, or inferred, naming what it rests on.",
         "the project context file",
         "rebuild it from the product's own promises and what the project does state, and mark it"
@@ -70,8 +72,8 @@ def test_the_audit_writes_the_intended_experience_and_judges_against_it_first() 
         "mark its purpose fit unverified",
         "judge every finding and cause against it first and against general standards second",
         "as the person on that journey, arriving the way the note says they arrive",
-        "passing the intended experience, each line with its stated or inferred mark, as the"
-        " yardstick it judges against first",
+        "the intended experience, each line with its stated or inferred mark, as the yardstick it"
+        " judges each walk against first",
         "say what it breaks in the intended experience",
         "which part of the intended experience it restores",
         "A finding, cause or core change that rests only on inferred lines says so.",
