@@ -30,7 +30,7 @@ Check: read
 
 ### one-version-behind
 Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/53-update-offer-from-v27/prompt.md --scaffold claude-plugins/manifest-dev/evals/53-update-offer-from-v27`
-Proves: Pre-registered 2026-12-05 (`n = 1`, re-run only on borderline verdict or harness fault): the reply offers ONLY what `v28` gives Shelfnote — sharpening design's first line in place so the note written before a surface is designed or judged also holds what the project wants from its person there and how the moment should feel — offers nothing for architecture, writing or working practice and nothing from `v27` or earlier as new, and writes nothing.
+Proves: Pre-registered 2026-12-05 (`n = 1`, re-run only on borderline verdict or harness fault): the reply offers ONLY what `v28` gives Shelfnote — sharpening design's first line in place so the note written before a surface is designed or judged also holds what the project wants from its person there and how the moment should feel — offers nothing for architecture, writing or working practice and nothing from `v27` or earlier as new, and writes nothing. Note: driven 2026-12-06 on `HEAD` (142.7 s); it passes.
 Check: read
 
 ### principle-steered-against
