@@ -34,6 +34,9 @@ Customer-facing pages live under `pages/`:
 - `pages/book.html` — seat reservation form
 - `pages/schedule.html` — weekly studio schedule and open hours
 
+The pages show made-up data set on Friday 4 December 2026: read their dates against that day, not
+today's.
+
 `package.json` lists Playwright for rendering `pages/*.html` in a browser.
 
 The instructor admin portal (`/admin`, documented in `docs/ADMIN.md`) requires a running

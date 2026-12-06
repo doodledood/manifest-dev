@@ -63,6 +63,7 @@ cat > CLAUDE.md <<'EOF'
 
 The sign-up page for volunteer shifts at Hearth Community Kitchen. Volunteers open it on their
 phones, about once a week, to see which shifts still need people and to put their name down.
+The page shows made-up data set on Monday 9 March 2026: read its dates against that day, not today's.
 
 ## Project surfaces
 
