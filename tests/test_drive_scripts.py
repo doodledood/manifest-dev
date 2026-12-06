@@ -1364,6 +1364,45 @@ def test_the_this_repository_scaffold_copies_the_last_commit(
     ).is_file()
 
 
+COMMIT = 'git -c user.name=Sam -c user.email=sam@example.test commit -qm "fix: the change"\n'
+
+
+@pytest.mark.parametrize(
+    ("body", "subjects", "tracked"),
+    [
+        # A scaffold that commits its own work keeps that commit as HEAD, so a prompt that
+        # reviews `git show HEAD` reviews the change and not an empty commit stacked on it.
+        ("echo a > f\ngit add f\n" + COMMIT, ["fix: the change"], ["f"]),
+        ("echo b > g\n", ["scaffold"], ["g"]),
+        (
+            "echo a > f\ngit add f\n" + COMMIT + "echo c > h\n",
+            ["scaffold", "fix: the change"],
+            ["f", "h"],
+        ),
+        ("true\n", ["scaffold"], []),
+    ],
+    ids=["commits-its-work", "leaves-files", "commits-then-leaves-files", "empty"],
+)
+def test_the_drive_commits_only_what_the_scaffold_left(
+    tmp_path: Path, toolbox: Path, body: str, subjects: list[str], tracked: list[str]
+) -> None:
+    result = drive_scaffold(tmp_path, toolbox, body, lines(GOOD))
+    assert result.returncode == 0, result.stderr
+    project = tmp_path / "store" / "figure-out" / STAMP / "project"
+
+    def git(*args: str) -> str:
+        return subprocess.run(
+            ["git", "-C", str(project), *args],
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout
+
+    assert git("log", "--format=%s").splitlines() == subjects
+    assert git("ls-tree", "-r", "--name-only", "HEAD").split() == tracked
+    assert git("status", "--porcelain") == ""
+
+
 def test_a_scaffold_that_seeds_a_home_is_not_driven(
     tmp_path: Path, toolbox: Path
 ) -> None:

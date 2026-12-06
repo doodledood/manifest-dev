@@ -199,8 +199,13 @@ if [[ -n $scaffold ]]; then
   fi
 fi
 git -C "$project" add -A
-git -C "$project" -c user.email=drive@localhost -c user.name=drive -c commit.gpgsign=false \
-  -c core.hooksPath=/dev/null commit -qm scaffold --allow-empty
+# Commit only what the scaffold left uncommitted, or an empty first commit where it made none: a
+# commit stacked on a scaffold that committed its own work would make HEAD empty, and a prompt
+# that reviews `git show HEAD` would find nothing there.
+if ! git -C "$project" diff --cached --quiet || ! git -C "$project" rev-parse -q --verify HEAD >/dev/null; then
+  git -C "$project" -c user.email=drive@localhost -c user.name=drive -c commit.gpgsign=false \
+    -c core.hooksPath=/dev/null commit -qm scaffold --allow-empty
+fi
 # The session's home: a link to each entry of yours, so it signs in as you, except
 # ~/.manifest-dev, which starts empty. Your own records stay out of what it can read.
 session_home="$out/home"
