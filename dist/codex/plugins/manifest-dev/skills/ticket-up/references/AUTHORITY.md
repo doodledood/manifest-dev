@@ -59,11 +59,13 @@ anyone else gives or accepts goes to that person instead. Record it as a decisio
 them, under the rules below for writing a person's words: a yes supersedes or narrows the held
 record and every record amending it; a no amends it, keeps its kind, a rejection staying a
 rejection, and names the evidence weighed; and "not yet" is a deferral of the raise, kept with its
-condition. A raise that goes on a Ticket is a Question Ticket whose answer carries that record's
-exact text as a proposed project-doc update, which reaches the project the way a Question Ticket's
-other proposed updates do; while a raise of the same case is open, cite it rather than raise the
-same case again. A session that names the record in its report instead also puts the answer, with
-that text, on the raise's open Ticket where it can write to the store.
+condition — on a Ticket, the raise stays open with that condition as its `Revisit when`. A raise
+that goes on a Ticket is a Question Ticket whose acceptance of its answer is retained by the person
+who holds the decision, and whose answer carries that record's exact text as a proposed
+project-doc update, which reaches the project the way a Question Ticket's other proposed updates
+do; while a raise of the same case is open, cite it rather than raise the same case again. A
+session that records the answer, or names its record in its report instead, also puts the answer,
+with that record's text, on the raise's open Ticket where it can write to the store.
 
 **A rejection stays rejected.** Before proposing work — an option, a finding's fix, a Ticket, a
 plan, a follow-up — check the project's decision records; a rejection record's title opens with

@@ -45,8 +45,9 @@ reasoning. It writes no record superseding it. The answer is a decision when the
 the record gives or accepts it; anyone else's answer goes to that person. It is recorded as a
 decision record naming them: a yes supersedes or narrows the held record and every record amending
 it; a no amends it, keeping its kind, with the evidence weighed; "not yet" is a deferral of the
-raise. A raise that goes on a Ticket is a Question Ticket whose answer carries that record's exact
-text as a proposed project-doc update, the channel a Question Ticket's other proposed updates
+raise, its Ticket kept open with that condition. A raise that goes on a Ticket is a Question Ticket
+whose holder retains acceptance of its answer, and whose answer carries that record's exact text
+as a proposed project-doc update, the channel a Question Ticket's other proposed updates
 already take, so a later run's record check meets the answer once it is written. While the raise is
 open, a run cites it instead of raising it again. The one exception is an assignment that explicitly
 delegates that decision; general leave to reopen records, such as the older conventions default,

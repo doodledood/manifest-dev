@@ -83,6 +83,9 @@ GROUPS: dict[str, tuple[tuple[str, ...], ...]] = {
             "carries that record's exact text as a proposed project-doc update",
             "cite it rather than raise the same case again",
             "on the raise's open Ticket",
+            "retained by the person who holds the decision",
+            "with that condition as its `Revisit when`",
+            "A session that records the answer, or names its record in its report instead",
         ),
         # A rejection given in the assignment is written, not only reported.
         ("is their yes given in advance: write its record naming them",),
@@ -151,6 +154,7 @@ GROUPS: dict[str, tuple[tuple[str, ...], ...]] = {
             "never Shaped and with no Auto",
             "Every Question Ticket that puts a decision to a person",
             "cites an open raise of the same case instead of repeating it",
+            "names that person as retaining acceptance of its answer",
             "as a proposed project-doc update, the exact decision record of that person's answer",
             "naming the record it reopens and the person whose ruling reopens it",
         ),
