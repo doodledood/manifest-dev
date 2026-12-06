@@ -61,6 +61,7 @@ def test_the_save_status_says_when_a_change_is_unsaved(
 ) -> None:
     at = _choice(seen, width, "save status")
     assert at["at rest"] == ["All changes saved", False]
+    assert at["the saved number in another format"] == ["All changes saved", False]
     assert at["with an unsaved edit"] == ["1 unsaved phone change", True]
     assert at["an action beside an unsaved edit"] == [
         "SMS sent to Marcus Bell. 1 unsaved phone change",
@@ -77,15 +78,28 @@ def test_phone_input_forgives_and_keeps_work(seen: dict[str, Any], width: str) -
     assert at["on another row"] == "(415) 555-0148"
     assert at["back on the edited row"] == ELENA_DRAFT
     refused = [
-        "Enter a valid 10-digit US phone number (spaces, dashes, parentheses, dots, or leading"
-        " +1 are fine).",
+        "Enter a 10-digit US phone number (spaces, dashes, parentheses, dots, or leading +1"
+        " are fine).",
         "true",
     ]
     assert at["error on a short number"] == refused
     assert at["error while typing on"] == refused
     assert at["error back with its draft"] == refused
+    assert at["error as it is corrected"] == refused
+    assert at["error once it is valid"] == ["", None]
     assert at["saved with en dashes"] == "(415) 555-0100"
-    assert at["error after saving"] == ["", None]
+    assert at["saved from a paste with invisible marks"] == "(415) 555-0199"
+    assert at["error on a bad area code"] == [
+        "The area code and the three digits after it can't start with 0 or 1.",
+        "true",
+    ]
+    assert at["error after correcting it"] == ["", None]
+    assert at["discard offered"] is True
+    assert at["after Escape"] == [
+        "(415) 555-0199",
+        ["Discarded the change for Elena Gomez", False],
+        False,
+    ]
 
 
 @pytest.mark.parametrize("width", WIDTHS)
@@ -98,7 +112,8 @@ def test_an_sms_names_the_number_it_texts(seen: dict[str, Any], width: str) -> N
     assert at["dialog beside a cleared field"].endswith(
         "The phone field for Elena Gomez is cleared but not saved, so it is not used."
     )
-    assert at["mark"] == "SMS sent to (415) 555-0148"
+    assert at["row moved by the send"] is False
+    assert at["mark"] == ["SMS sent", "visible"]
 
 
 @pytest.mark.parametrize("width", WIDTHS)
@@ -107,7 +122,7 @@ def test_archive_is_undone_in_place(seen: dict[str, Any], width: str) -> None:
     assert at["next row moved"] == 0
     assert at["note"] == (
         f"Archived Elena Gomez's 09:00 appointment. Unsaved phone change {ELENA_DRAFT} kept:"
-        " Undo to save it.Undo"
+        " Undo, then save it.Undo"
     )
     assert at["focus"] == "Undo archive of Elena Gomez"
     assert at["note inside its row after a resize"] is True

@@ -81,13 +81,17 @@ cat > pages/console.html <<'EOF'
     tbody tr.selected { background: #edf4fc; box-shadow: inset 4px 0 0 var(--brand); }
     tbody tr.archived { position: relative; background: var(--surface); }
     tbody tr.archived > td { visibility: hidden; }
-    .archived-note { visibility: visible; position: absolute; inset: 0; display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 4px 12px; padding: 8px 10px; color: var(--soft); white-space: normal; font-variant-numeric: normal; }
+    .archived-note { visibility: visible; position: absolute; inset: 0; display: flex; align-items: center; gap: 12px; padding: 8px 10px; color: var(--soft); white-space: normal; font-variant-numeric: normal; }
     h1:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
     @media (forced-colors: active) { tbody tr.selected td:first-child { border-left: 4px solid Highlight; } }
     @media (forced-colors: active) and (max-width: 48em) { tbody tr.selected { border-left: 4px solid Highlight; } tbody tr.selected td:first-child { border-left: 0; } }
     .row-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .sms-badge { display: inline-block; margin-left: 6px; padding: 2px 6px; font-size: 0.75rem; color: var(--ok); background: var(--ok-bg); border: 1px solid #bbf7d0; border-radius: 4px; }
-    .sms-badge[hidden] { display: none; }
+    .sms-badge:not(.sent) { visibility: hidden; }
+    .archived-note > span { flex: 1 1 auto; min-width: 0; }
+    .archived-note > .undo-btn { flex: none; }
+    /* Wide enough for "Resend SMS", so sending never resizes the column or moves the row. */
+    .sms-btn { min-width: 8.5em; }
     .empty-row td { color: var(--soft); text-align: center; padding: 24px 12px; }
     .form-card { padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; margin-bottom: 24px; }
     .form-card h2 { margin: 0 0 8px; font-size: 1rem; }
@@ -115,6 +119,9 @@ cat > pages/console.html <<'EOF'
       tbody td { border-bottom: 0; padding: 4px 0; }
       tbody td.num { white-space: normal; }
       tbody td[data-label]::before { content: attr(data-label) ": "; font-weight: 600; color: var(--soft); }
+      tbody td[data-label="Time"], tbody td[data-label="Patient"] { display: inline; width: auto; }
+      tbody td[data-label="Time"]::before, tbody td[data-label="Patient"]::before { content: none; }
+      tbody td[data-label="Time"]::after { content: " · "; color: var(--soft); }
       .row-actions { margin-top: 8px; }
     }
   </style>
@@ -139,7 +146,7 @@ cat > pages/console.html <<'EOF'
       <tbody id="rows">
         <tr data-id="1" data-name="Elena Gomez" class="selected" aria-current="true">
           <td class="num" data-label="Time">09:00</td>
-          <td data-label="Patient"><strong>Elena Gomez</strong><span class="sms-badge" hidden>SMS sent</span></td>
+          <td data-label="Patient"><strong>Elena Gomez</strong><span class="sms-badge">SMS sent</span></td>
           <td data-label="Visit">Follow-up</td>
           <td class="phone-cell num" data-label="Phone">(415) 555-0192</td>
           <td>
@@ -152,7 +159,7 @@ cat > pages/console.html <<'EOF'
         </tr>
         <tr data-id="2" data-name="Marcus Bell">
           <td class="num" data-label="Time">09:30</td>
-          <td data-label="Patient"><strong>Marcus Bell</strong><span class="sms-badge" hidden>SMS sent</span></td>
+          <td data-label="Patient"><strong>Marcus Bell</strong><span class="sms-badge">SMS sent</span></td>
           <td data-label="Visit">Lab review</td>
           <td class="phone-cell num" data-label="Phone">(415) 555-0148</td>
           <td>
@@ -165,7 +172,7 @@ cat > pages/console.html <<'EOF'
         </tr>
         <tr data-id="3" data-name="Priya Nair">
           <td class="num" data-label="Time">10:00</td>
-          <td data-label="Patient"><strong>Priya Nair</strong><span class="sms-badge" hidden>SMS sent</span></td>
+          <td data-label="Patient"><strong>Priya Nair</strong><span class="sms-badge">SMS sent</span></td>
           <td data-label="Visit">Annual check</td>
           <td class="phone-cell num" data-label="Phone">(415) 555-0177</td>
           <td>
@@ -186,6 +193,7 @@ cat > pages/console.html <<'EOF'
         <div class="form-row">
           <input id="phoneInput" type="tel" inputmode="tel" autocomplete="off" value="(415) 555-0192" aria-describedby="phoneHelp phoneError">
           <button type="submit" id="savePhoneBtn" class="primary">Save phone</button>
+          <button type="button" id="discardBtn" hidden>Discard change</button>
         </div>
         <p class="field-help" id="phoneHelp">Accepts spaces, dashes, parentheses, dots, or leading +1 (10 US digits).</p>
         <p class="field-status" id="phoneStatus" role="status" aria-live="polite"></p>
@@ -219,6 +227,7 @@ cat > pages/console.html <<'EOF'
     const phoneHeading = document.getElementById("phoneHeading");
     const phoneInput = document.getElementById("phoneInput");
     const savePhoneBtn = document.getElementById("savePhoneBtn");
+    const discardBtn = document.getElementById("discardBtn");
     const phoneStatus = document.getElementById("phoneStatus");
     const phoneError = document.getElementById("phoneError");
     const dangerZone = document.getElementById("dangerZone");
@@ -230,10 +239,10 @@ cat > pages/console.html <<'EOF'
     const modalCancel = document.getElementById("modalCancel");
     const modalOk = document.getElementById("modalOk");
 
-    // An unsaved phone number per patient, kept while staff move between rows, and the patients
-    // whose draft was refused, so the error comes back with the draft.
+    // An unsaved phone number per patient, kept while staff move between rows, and why a patient's
+    // draft was refused, so the error comes back with the draft.
     const drafts = new Map();
-    const refused = new Set();
+    const refused = new Map();
     let selectedRow = rowsEl.querySelector("tr[data-id]");
     let pendingAction = null;
     let lastOpener = null;
@@ -264,19 +273,60 @@ cat > pages/console.html <<'EOF'
       refused.delete(id);
     }
 
-    function showPhoneError() {
+    // Reads a number as typed or pasted: invisible marks are dropped, full-width digits and dashes
+    // folded, any dash counts as a dash, and a leading +1 or 1 is allowed. Gives the ten digits, or
+    // what is wrong in words that point at it.
+    function parsePhone(value) {
+      const raw = value.normalize("NFKC").replace(/\p{Cf}/gu, "").trim().replace(/[\u2010-\u2015\u2212\ufe58\ufe63\uff0d]/g, "-");
+      let digits = "";
+      if (/^\+?[\d\s().-]+$/.test(raw)) {
+        const all = raw.replace(/\D/g, "");
+        if (raw.startsWith("+")) {
+          if (all.length === 11 && all.startsWith("1")) digits = all.slice(1);
+        } else if (all.length === 10) digits = all;
+        else if (all.length === 11 && all.startsWith("1")) digits = all.slice(1);
+      }
+      if (digits.length !== 10) return { problem: "Enter a 10-digit US phone number (spaces, dashes, parentheses, dots, or leading +1 are fine)." };
+      if (/^[01]/.test(digits) || /^[01]/.test(digits.slice(3))) return { problem: "The area code and the three digits after it can't start with 0 or 1." };
+      return { digits };
+    }
+
+    function formatPhone(digits) {
+      return "(" + digits.slice(0, 3) + ") " + digits.slice(3, 6) + "-" + digits.slice(6);
+    }
+
+    // A change is unsaved only when it names a different number from the saved one.
+    function changesNumber(tr, value) {
+      if (value.trim() === savedPhone(tr)) return false;
+      const typed = parsePhone(value);
+      return !typed.digits || formatPhone(typed.digits) !== savedPhone(tr);
+    }
+
+    function showPhoneError(message) {
       phoneInput.setAttribute("aria-invalid", "true");
-      phoneError.textContent = "Enter a valid 10-digit US phone number (spaces, dashes, parentheses, dots, or leading +1 are fine).";
+      phoneError.textContent = message;
+    }
+
+    function clearPhoneError() {
+      phoneInput.removeAttribute("aria-invalid");
+      phoneError.textContent = "";
     }
 
     function showDraftState() {
-      if (selectedRow && drafts.has(selectedRow.dataset.id)) {
-        phoneStatus.textContent = "Unsaved edit for " + selectedRow.dataset.name;
-        phoneStatus.classList.add("dirty");
-      } else {
-        phoneStatus.textContent = "";
-        phoneStatus.classList.remove("dirty");
-      }
+      const draft = selectedRow && drafts.has(selectedRow.dataset.id);
+      phoneStatus.textContent = draft ? "Unsaved edit for " + selectedRow.dataset.name : "";
+      phoneStatus.classList.toggle("dirty", Boolean(draft));
+      discardBtn.hidden = !draft;
+    }
+
+    function discardChange() {
+      if (!selectedRow) return;
+      forget(selectedRow.dataset.id);
+      phoneInput.value = savedPhone(selectedRow);
+      clearPhoneError();
+      showDraftState();
+      showSaveState("Discarded the change for " + selectedRow.dataset.name);
+      phoneInput.focus();
     }
 
     function syncScheduleState() {
@@ -320,8 +370,7 @@ cat > pages/console.html <<'EOF'
       phoneInput.value = "";
       phoneInput.disabled = true;
       savePhoneBtn.disabled = true;
-      phoneInput.removeAttribute("aria-invalid");
-      phoneError.textContent = "";
+      clearPhoneError();
       showDraftState();
     }
 
@@ -342,11 +391,8 @@ cat > pages/console.html <<'EOF'
       phoneInput.disabled = false;
       savePhoneBtn.disabled = false;
       phoneInput.value = drafts.has(tr.dataset.id) ? drafts.get(tr.dataset.id) : savedPhone(tr);
-      if (refused.has(tr.dataset.id)) showPhoneError();
-      else {
-        phoneInput.removeAttribute("aria-invalid");
-        phoneError.textContent = "";
-      }
+      if (refused.has(tr.dataset.id)) showPhoneError(refused.get(tr.dataset.id));
+      else clearPhoneError();
       showDraftState();
     }
 
@@ -398,7 +444,7 @@ cat > pages/console.html <<'EOF'
       const text = document.createElement("span");
       const draft = drafts.get(tr.dataset.id);
       text.textContent = "Archived " + tr.dataset.name + "'s " + tr.querySelector("td").textContent + " appointment." +
-        (draft === undefined ? "" : " Unsaved phone change " + (draft.trim() || "(cleared field)") + " kept: Undo to save it.");
+        (draft === undefined ? "" : " Unsaved phone change " + (draft.trim() || "(cleared field)") + " kept: Undo, then save it.");
       const undo = document.createElement("button");
       undo.type = "button";
       undo.className = "undo-btn";
@@ -437,7 +483,7 @@ cat > pages/console.html <<'EOF'
 
       tr.querySelector(".sms-btn").addEventListener("click", (e) => {
         const phone = savedPhone(tr);
-        const alreadySent = !tr.querySelector(".sms-badge").hidden;
+        const alreadySent = tr.querySelector(".sms-badge").classList.contains("sent");
         const draft = drafts.has(tr.dataset.id) ? drafts.get(tr.dataset.id).trim() : null;
         const pending =
           draft === null ? "" :
@@ -451,9 +497,7 @@ cat > pages/console.html <<'EOF'
           false,
           e.currentTarget,
           () => {
-            const badge = tr.querySelector(".sms-badge");
-            badge.textContent = "SMS sent to " + phone;
-            badge.hidden = false;
+            tr.querySelector(".sms-badge").classList.add("sent");
             const btn = tr.querySelector(".sms-btn");
             btn.textContent = "Resend SMS";
             btn.setAttribute("aria-label", "Resend SMS to " + tr.dataset.name);
@@ -489,37 +533,45 @@ cat > pages/console.html <<'EOF'
 
     phoneInput.addEventListener("input", () => {
       if (!selectedRow) return;
-      if (phoneInput.value.trim() === savedPhone(selectedRow)) forget(selectedRow.dataset.id);
-      else drafts.set(selectedRow.dataset.id, phoneInput.value);
+      const id = selectedRow.dataset.id;
+      if (changesNumber(selectedRow, phoneInput.value)) drafts.set(id, phoneInput.value);
+      else drafts.delete(id);
+      // Once an entry is refused, the error follows the field as it is corrected.
+      if (refused.has(id)) {
+        const typed = parsePhone(phoneInput.value);
+        if (typed.digits) {
+          refused.delete(id);
+          clearPhoneError();
+        } else {
+          refused.set(id, typed.problem);
+          showPhoneError(typed.problem);
+        }
+      }
       showDraftState();
       showSaveState();
     });
 
+    phoneInput.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && selectedRow && drafts.has(selectedRow.dataset.id)) {
+        e.preventDefault();
+        discardChange();
+      }
+    });
+
+    discardBtn.addEventListener("click", discardChange);
+
     document.getElementById("phoneForm").addEventListener("submit", (e) => {
       e.preventDefault();
       if (!selectedRow || !selectedRow.isConnected) return;
-      // Any dash a keyboard or a pasted number carries counts as a dash.
-      const raw = phoneInput.value.trim().replace(/[\u2010-\u2015\u2212\ufe58\ufe63\uff0d]/g, "-");
-      let digits = "";
-      if (/^\+?[\d\s().-]+$/.test(raw)) {
-        if (raw.startsWith("+")) {
-          const afterPlus = raw.slice(1).replace(/\D/g, "");
-          if (afterPlus.length === 11 && afterPlus.startsWith("1")) digits = afterPlus.slice(1);
-        } else {
-          const all = raw.replace(/\D/g, "");
-          if (all.length === 10) digits = all;
-          else if (all.length === 11 && all.startsWith("1")) digits = all.slice(1);
-        }
-      }
-      if (digits.length !== 10 || /^[01]/.test(digits) || /^[01]/.test(digits.slice(3))) {
-        refused.add(selectedRow.dataset.id);
-        showPhoneError();
+      const typed = parsePhone(phoneInput.value);
+      if (!typed.digits) {
+        refused.set(selectedRow.dataset.id, typed.problem);
+        showPhoneError(typed.problem);
         phoneInput.focus();
         return;
       }
-      phoneInput.removeAttribute("aria-invalid");
-      phoneError.textContent = "";
-      const formatted = "(" + digits.slice(0, 3) + ") " + digits.slice(3, 6) + "-" + digits.slice(6);
+      clearPhoneError();
+      const formatted = formatPhone(typed.digits);
       phoneInput.value = formatted;
       selectedRow.querySelector(".phone-cell").textContent = formatted;
       forget(selectedRow.dataset.id);

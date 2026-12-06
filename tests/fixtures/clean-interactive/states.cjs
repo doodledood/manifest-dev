@@ -32,6 +32,9 @@ const top = (tab, selector) =>
 const choices = {
   async "save status"(tab, at) {
     at["at rest"] = await status(tab);
+    await tab.click(`${row("Marcus Bell")} .edit-btn`);
+    await tab.fill("#phoneInput", "415-555-0148");
+    at["the saved number in another format"] = await status(tab);
     await tab.click(`${row("Elena Gomez")} .edit-btn`);
     await tab.fill("#phoneInput", "415 555 0100");
     at["with an unsaved edit"] = await status(tab);
@@ -62,10 +65,25 @@ const choices = {
     await tab.click(`${row("Marcus Bell")} .edit-btn`);
     await tab.click(`${row("Elena Gomez")} .edit-btn`);
     at["error back with its draft"] = await error(tab);
-    await tab.fill("#phoneInput", "415–555–0100");
+    await tab.fill("#phoneInput", "415 555 01");
+    at["error as it is corrected"] = await error(tab);
+    await tab.type("#phoneInput", "00");
+    at["error once it is valid"] = await error(tab);
+    await tab.fill("#phoneInput", "415\u2013555\u20130100");
     await tab.click("#savePhoneBtn");
     at["saved with en dashes"] = await tab.textContent(`${row("Elena Gomez")} .phone-cell`);
-    at["error after saving"] = await error(tab);
+    await tab.fill("#phoneInput", "\u202d+1 (415) 555-0199\u202c");
+    await tab.click("#savePhoneBtn");
+    at["saved from a paste with invisible marks"] = await tab.textContent(`${row("Elena Gomez")} .phone-cell`);
+    await tab.fill("#phoneInput", "(115) 555-0148");
+    await tab.click("#savePhoneBtn");
+    at["error on a bad area code"] = await error(tab);
+    await tab.fill("#phoneInput", "(415) 555-0199");
+    at["error after correcting it"] = await error(tab);
+    await tab.fill("#phoneInput", "415 555 0123");
+    at["discard offered"] = await tab.isVisible("#discardBtn");
+    await tab.press("#phoneInput", "Escape");
+    at["after Escape"] = [await tab.inputValue("#phoneInput"), await status(tab), await tab.isVisible("#discardBtn")];
   },
   async "SMS"(tab, at) {
     await tab.click(`${row("Elena Gomez")} .edit-btn`);
@@ -77,9 +95,24 @@ const choices = {
     await tab.click(`${row("Elena Gomez")} .sms-btn`);
     at["dialog beside a cleared field"] = await tab.textContent("#modalBody");
     await tab.click("#modalCancel");
+    const place = () =>
+      tab.evaluate((s) => {
+        const box = (el) => el.getBoundingClientRect();
+        const tr = document.querySelector(s);
+        const button = box(tr.querySelector(".sms-btn"));
+        return [box(tr).height, button.left + window.scrollX, button.top + window.scrollY];
+      }, row("Marcus Bell"));
+    const before = await place();
     await tab.click(`${row("Marcus Bell")} .sms-btn`);
     await tab.click("#modalOk");
-    at["mark"] = await tab.textContent(`${row("Marcus Bell")} .sms-badge`);
+    at["row moved by the send"] = JSON.stringify(await place()) !== JSON.stringify(before);
+    at["mark"] = await tab.evaluate(
+      (s) => {
+        const badge = document.querySelector(s);
+        return [badge.textContent, getComputedStyle(badge).visibility];
+      },
+      `${row("Marcus Bell")} .sms-badge`,
+    );
   },
   async "archive"(tab, at, width) {
     const before = await top(tab, `${row("Marcus Bell")} .archive-btn`);
