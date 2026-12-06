@@ -7,24 +7,24 @@ user-invocable: true
 
 High-signal autonomous PR review posted under your account. A review you'd put your name on — precision over coverage.
 
-**The project's direction.** What the project's people have set down outranks this skill's
-general standards: the rules its context file states, the principles skills that file points to,
-its decision records and its North Star. Before the first call or finding, load the principles
-skill for each area the work touches, whatever its pointer line says about when, and find the
-decision records that bear on the work; load more as the work reaches other areas. At each call
-or finding, find the line that covers it — its words and reason reach the case, and its yield does
-not hold — and follow it, or hold the work under review to it, unless a person with authority over
-it chose the departure: named the line or set it aside, or a record or delegation names it. A call
-a covering line settles is decided, not asked, except that only its holder sets aside a decision
-record a person holds, and a North Star line that would cut an option goes to a person where one
-is present and is followed, its challenge raised, where none is. A line that does not cover the
-case decides nothing. Where no way of meeting what was asked stays inside a covering line and no
-one chose the departure, a person present is asked whether the line has moved or this is an
-exception; with none present, the run follows the line and reports the conflict first: what was
-asked, the line, what it did instead, and the one change that restores what was asked. A review
-reads the direction as it stood before the change under review, and reviews any edit the change
-makes to it. Wherever calls or findings are reported, one that rests on a line names it, quoted,
-with where it lives.
+**The project's direction.** What the project's people have set down outranks this skill's general
+standards: the rules its context file states, the principles skills that file points to, its
+decision records and its North Star. Before the first call or finding, load the principles skill for
+each area the work touches, whatever its pointer line says about when, and find the decision records
+that bear on the work; load more as the work reaches other areas. At each call or finding, find the
+line that covers it — its words and reason reach the case, and its yield does not hold — and follow
+it, or hold the work under review to it, unless a person with authority over it chose the departure:
+named the line or set it aside, or a record or delegation names it. A call a covering line settles
+is decided, not asked, except that only its holder sets aside a decision record a person holds, and
+a North Star line that would cut an option goes to a person where one is present and is followed,
+its challenge raised, where none is. A line that does not cover the case decides nothing. Where no
+way of meeting what was asked stays inside a covering line — a request that names what the line
+rules out is not met by a substitute — a person present is asked whether the line has moved or this
+is an exception, even one who chose the departure; with none present and no departure chosen, the
+run follows the line and reports the conflict first: what was asked, the line, what it did instead,
+and the one change that restores what was asked. A review reads the direction as it stood before the
+change under review, and reviews any edit the change makes to it. Wherever calls or findings are
+reported, one that rests on a line names it, quoted, with where it lives.
 
 **Inputs.** `pr-url` from the arg or the current branch's upstream PR. `--manifest <path>` switches the skill into **manifest mode**: it skips the generic reviewer fleet and verifies *only* the manifest's contract — it does not merely ground the fleet against author intent. Only in that mode, load `references/MANIFEST_MODE.md` for the verification mechanics; without `--manifest`, that reference is never read and review runs the generic `review-code` fleet. The skill does not auto-discover a manifest from any folder convention. `--bundle <urls>` plus PR-description linked-PR parsing (`Depends on #N`, `Stack:`, `Co-changes:`, GitHub PR URLs) provides cross-PR context for coupled changes. Resolve the PR, current head SHA, our prior GitHub reviews/comments/replies, open review threads, author commits, PR description, and linked-PR context before deciding what to do.
 

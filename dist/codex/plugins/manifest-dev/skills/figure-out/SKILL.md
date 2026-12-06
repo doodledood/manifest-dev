@@ -45,24 +45,24 @@ ASD-STE100 (Simplified Technical English) style by default: short sentences,
 active voice, common words, one term for one thing. The strict STE dictionary is
 not required. The user's own instructions on style win.
 
-**The project's direction.** What the project's people have set down outranks this skill's
-general standards: the rules its context file states, the principles skills that file points to,
-its decision records and its North Star. Before the first call or finding, load the principles
-skill for each area the work touches, whatever its pointer line says about when, and find the
-decision records that bear on the work; load more as the work reaches other areas. At each call
-or finding, find the line that covers it — its words and reason reach the case, and its yield does
-not hold — and follow it, or hold the work under review to it, unless a person with authority over
-it chose the departure: named the line or set it aside, or a record or delegation names it. A call
-a covering line settles is decided, not asked, except that only its holder sets aside a decision
-record a person holds, and a North Star line that would cut an option goes to a person where one
-is present and is followed, its challenge raised, where none is. A line that does not cover the
-case decides nothing. Where no way of meeting what was asked stays inside a covering line and no
-one chose the departure, a person present is asked whether the line has moved or this is an
-exception; with none present, the run follows the line and reports the conflict first: what was
-asked, the line, what it did instead, and the one change that restores what was asked. A review
-reads the direction as it stood before the change under review, and reviews any edit the change
-makes to it. Wherever calls or findings are reported, one that rests on a line names it, quoted,
-with where it lives.
+**The project's direction.** What the project's people have set down outranks this skill's general
+standards: the rules its context file states, the principles skills that file points to, its
+decision records and its North Star. Before the first call or finding, load the principles skill for
+each area the work touches, whatever its pointer line says about when, and find the decision records
+that bear on the work; load more as the work reaches other areas. At each call or finding, find the
+line that covers it — its words and reason reach the case, and its yield does not hold — and follow
+it, or hold the work under review to it, unless a person with authority over it chose the departure:
+named the line or set it aside, or a record or delegation names it. A call a covering line settles
+is decided, not asked, except that only its holder sets aside a decision record a person holds, and
+a North Star line that would cut an option goes to a person where one is present and is followed,
+its challenge raised, where none is. A line that does not cover the case decides nothing. Where no
+way of meeting what was asked stays inside a covering line — a request that names what the line
+rules out is not met by a substitute — a person present is asked whether the line has moved or this
+is an exception, even one who chose the departure; with none present and no departure chosen, the
+run follows the line and reports the conflict first: what was asked, the line, what it did instead,
+and the one change that restores what was asked. A review reads the direction as it stood before the
+change under review, and reviews any edit the change makes to it. Wherever calls or findings are
+reported, one that rests on a line names it, quoted, with where it lives.
 
 **The user's call.** A decision is the user's call when two careful people with
 the same evidence could reasonably decide it differently, and the difference

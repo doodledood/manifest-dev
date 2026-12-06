@@ -40,7 +40,10 @@ line covers a case when its words and reason reach it and its yield does not hol
 principle or record settles the call — decided, not asked — unless a person with authority chose
 the departure. A decision record holds while its reasons do, and a North Star line that covers the
 case goes to a person where one is present and is followed, with its challenge raised, where none
-is. What was asked conflicts with a line only where no way of meeting it stays inside that line. A
+is. What was asked conflicts with a line only where no way of meeting it stays inside that line,
+and a request that names what the line rules out is not met by a substitute; a person present is
+then asked whether the line has moved or this is an exception, even where they chose the
+departure, so the line is rewritten or the exception named. A
 review reads the direction as it stood before the change under review and reviews any edit the
 change makes to it, so a change cannot relax the rule it is judged by. Wherever calls or findings
 are reported, one that rests on a line names it, quoted, with where it lives.

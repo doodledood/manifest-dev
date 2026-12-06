@@ -13,24 +13,24 @@ Receive the Manifest path from `/do`, along with the affected gates and the actu
 
 Also name material autonomous decisions and their rationale, including material working-claim and evidence revisions with their basis, and Appetite revisions and the benefit that justified their added complexity or maintenance; any Process Guidance departed from; any deviation from the Initial Approach or the Deliverable order; the issues fixed on the way; the debt `/do` hands over, which is only what the run could not fix, item by item as supplied, offering `ticket-up` for any the user wants worked, never a finding below a gate's bar or a pre-existing issue fixed on the way; and each offer flagged for a person rather than accepted — whether the run flagged it or the Manifest's `ASM-*` entries carry it — and each decision record written with an agent as its decider, with what accepting the offer or reviewing the record would change. Include these even when the execution log already holds them. Carry any drafted Taste entry `/do` supplies verbatim, with its question for the user's yes.
 
-**The project's direction.** What the project's people have set down outranks this skill's
-general standards: the rules its context file states, the principles skills that file points to,
-its decision records and its North Star. Before the first call or finding, load the principles
-skill for each area the work touches, whatever its pointer line says about when, and find the
-decision records that bear on the work; load more as the work reaches other areas. At each call
-or finding, find the line that covers it — its words and reason reach the case, and its yield does
-not hold — and follow it, or hold the work under review to it, unless a person with authority over
-it chose the departure: named the line or set it aside, or a record or delegation names it. A call
-a covering line settles is decided, not asked, except that only its holder sets aside a decision
-record a person holds, and a North Star line that would cut an option goes to a person where one
-is present and is followed, its challenge raised, where none is. A line that does not cover the
-case decides nothing. Where no way of meeting what was asked stays inside a covering line and no
-one chose the departure, a person present is asked whether the line has moved or this is an
-exception; with none present, the run follows the line and reports the conflict first: what was
-asked, the line, what it did instead, and the one change that restores what was asked. A review
-reads the direction as it stood before the change under review, and reviews any edit the change
-makes to it. Wherever calls or findings are reported, one that rests on a line names it, quoted,
-with where it lives.
+**The project's direction.** What the project's people have set down outranks this skill's general
+standards: the rules its context file states, the principles skills that file points to, its
+decision records and its North Star. Before the first call or finding, load the principles skill for
+each area the work touches, whatever its pointer line says about when, and find the decision records
+that bear on the work; load more as the work reaches other areas. At each call or finding, find the
+line that covers it — its words and reason reach the case, and its yield does not hold — and follow
+it, or hold the work under review to it, unless a person with authority over it chose the departure:
+named the line or set it aside, or a record or delegation names it. A call a covering line settles
+is decided, not asked, except that only its holder sets aside a decision record a person holds, and
+a North Star line that would cut an option goes to a person where one is present and is followed,
+its challenge raised, where none is. A line that does not cover the case decides nothing. Where no
+way of meeting what was asked stays inside a covering line — a request that names what the line
+rules out is not met by a substitute — a person present is asked whether the line has moved or this
+is an exception, even one who chose the departure; with none present and no departure chosen, the
+run follows the line and reports the conflict first: what was asked, the line, what it did instead,
+and the one change that restores what was asked. A review reads the direction as it stood before the
+change under review, and reviews any edit the change makes to it. Wherever calls or findings are
+reported, one that rests on a line names it, quoted, with where it lives.
 
 **The user's call.** A decision is the user's call when two careful people with
 the same evidence could reasonably decide it differently, and the difference

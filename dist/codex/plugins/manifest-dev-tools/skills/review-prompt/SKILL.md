@@ -8,24 +8,24 @@ Review LLM prompts. Report findings; modify no file.
 
 **First**: invoke the prompt-engineering skill to load the principles. Evaluate the prompt against them. They are opinionated defaults: where a rule the user stated, in the session or a context file, or a convention the project states or documents differs, that rule governs, a prompt following it raises no finding, and the report names the rule applied — except a High issue on the scale below that makes the prompt miss its goal, which is still reported, naming the rule that produced it.
 
-**The project's direction.** What the project's people have set down outranks this skill's
-general standards: the rules its context file states, the principles skills that file points to,
-its decision records and its North Star. Before the first call or finding, load the principles
-skill for each area the work touches, whatever its pointer line says about when, and find the
-decision records that bear on the work; load more as the work reaches other areas. At each call
-or finding, find the line that covers it — its words and reason reach the case, and its yield does
-not hold — and follow it, or hold the work under review to it, unless a person with authority over
-it chose the departure: named the line or set it aside, or a record or delegation names it. A call
-a covering line settles is decided, not asked, except that only its holder sets aside a decision
-record a person holds, and a North Star line that would cut an option goes to a person where one
-is present and is followed, its challenge raised, where none is. A line that does not cover the
-case decides nothing. Where no way of meeting what was asked stays inside a covering line and no
-one chose the departure, a person present is asked whether the line has moved or this is an
-exception; with none present, the run follows the line and reports the conflict first: what was
-asked, the line, what it did instead, and the one change that restores what was asked. A review
-reads the direction as it stood before the change under review, and reviews any edit the change
-makes to it. Wherever calls or findings are reported, one that rests on a line names it, quoted,
-with where it lives.
+**The project's direction.** What the project's people have set down outranks this skill's general
+standards: the rules its context file states, the principles skills that file points to, its
+decision records and its North Star. Before the first call or finding, load the principles skill for
+each area the work touches, whatever its pointer line says about when, and find the decision records
+that bear on the work; load more as the work reaches other areas. At each call or finding, find the
+line that covers it — its words and reason reach the case, and its yield does not hold — and follow
+it, or hold the work under review to it, unless a person with authority over it chose the departure:
+named the line or set it aside, or a record or delegation names it. A call a covering line settles
+is decided, not asked, except that only its holder sets aside a decision record a person holds, and
+a North Star line that would cut an option goes to a person where one is present and is followed,
+its challenge raised, where none is. A line that does not cover the case decides nothing. Where no
+way of meeting what was asked stays inside a covering line — a request that names what the line
+rules out is not met by a substitute — a person present is asked whether the line has moved or this
+is an exception, even one who chose the departure; with none present and no departure chosen, the
+run follows the line and reports the conflict first: what was asked, the line, what it did instead,
+and the one change that restores what was asked. A review reads the direction as it stood before the
+change under review, and reviews any edit the change makes to it. Wherever calls or findings are
+reported, one that rests on a line names it, quoted, with where it lives.
 
 The provenance question leads: for each line, where did it come from — a user ruling, knowledge outside what the run will read, or a default it counteracts? Identify material the author merely derived from what the run also receives, and show the consequence of retaining it. Judge a prompt by what its lines do for its actual goal, inputs and consumer, never by sections it lacks: a short prompt with nothing spare is the target, not a deficient one.
 
