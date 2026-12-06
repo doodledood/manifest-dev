@@ -176,7 +176,9 @@ def test_scaffold_cache_is_distinct_from_private_records(
         assert "HOST_AGENT_REQUEST:" in result.stdout, result.stderr
 
 
-COMMIT = 'git -c user.name=Sam -c user.email=sam@example.test commit -qm "fix: the change"\n'
+COMMIT = (
+    'git -c user.name=Sam -c user.email=sam@example.test commit -qm "fix: the change"\n'
+)
 
 
 @pytest.mark.parametrize(
@@ -185,7 +187,10 @@ COMMIT = 'git -c user.name=Sam -c user.email=sam@example.test commit -qm "fix: t
         # A scaffold that commits its own work keeps that commit as HEAD, so a prompt that
         # reviews `git show HEAD` reviews the change and not an empty commit stacked on it.
         ("echo a > f\ngit add f\n" + COMMIT, ["fix: the change"]),
-        ("echo a > f\ngit add f\n" + COMMIT + "echo c > h\n", ["scaffold", "fix: the change"]),
+        (
+            "echo a > f\ngit add f\n" + COMMIT + "echo c > h\n",
+            ["scaffold", "fix: the change"],
+        ),
         ("true\n", ["scaffold"]),
     ],
     ids=["commits-its-work", "commits-then-leaves-files", "empty"],

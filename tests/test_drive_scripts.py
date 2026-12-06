@@ -1364,7 +1364,9 @@ def test_the_this_repository_scaffold_copies_the_last_commit(
     ).is_file()
 
 
-COMMIT = 'git -c user.name=Sam -c user.email=sam@example.test commit -qm "fix: the change"\n'
+COMMIT = (
+    'git -c user.name=Sam -c user.email=sam@example.test commit -qm "fix: the change"\n'
+)
 
 
 @pytest.mark.parametrize(

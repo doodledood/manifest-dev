@@ -102,7 +102,9 @@ BLOCKS: dict[str, tuple[str, str, frozenset[str]]] = {
         frozenset(
             f"{root}/{name}/SKILL.md"
             for root in (SKILLS, TOOLS)
-            for name in sorted(p.name for p in (REPO_ROOT / root).iterdir() if p.is_dir())
+            for name in sorted(
+                p.name for p in (REPO_ROOT / root).iterdir() if p.is_dir()
+            )
             if f"{root}/{name}" not in NO_DIRECTION_BLOCK
         ),
     ),
@@ -147,4 +149,6 @@ def test_every_skill_carries_the_direction_or_says_why_not() -> None:
     shipped = _shipped()
     marker = "**The project's direction.**"
     for skill in sorted(NO_DIRECTION_BLOCK):
-        assert marker not in shipped[f"{skill}/SKILL.md"], f"{skill} is exempt yet carries it"
+        assert (
+            marker not in shipped[f"{skill}/SKILL.md"]
+        ), f"{skill} is exempt yet carries it"
