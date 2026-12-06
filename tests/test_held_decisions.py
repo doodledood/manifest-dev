@@ -57,6 +57,7 @@ SHORT = (
     "a record a person holds",
     "`Strategy`",
     "strong case that something material changed",
+    "unless its assignment explicitly delegates that decision",
 )
 SPEND_LINE = (
     "spends more money waits for a named person",
@@ -79,12 +80,12 @@ GROUPS: dict[str, tuple[tuple[str, ...], ...]] = {
             "every record amending it",
             "keeps its kind",
             "names the evidence weighed",
-            "is a deferral of the raise",
+            '"not yet" amends it the same way',
             "carries that record's exact text as a proposed project-doc update",
             "cite it rather than raise the same case again",
             "on the raise's open Ticket",
             "retained by the person who holds the decision",
-            "with that condition as its `Revisit when`",
+            "with the condition they gave as its `Revisit when`",
             "A session that records the answer, or names its record in its report instead",
         ),
         # A rejection given in the assignment is written, not only reported.
@@ -128,6 +129,9 @@ GROUPS: dict[str, tuple[tuple[str, ...], ...]] = {
                 "cites it rather than raising it again",
             ),
             ("Adding a missing `Decided by`",),
+            (
+                '"not yet" amends it the same way, with their condition as its `Revisit when`',
+            ),
             # The *Decided by* reading: no decider, or an unclear one, is a person's.
             ("a record with no `Decided by`", "counts as a person's"),
         ),
@@ -142,6 +146,20 @@ GROUPS: dict[str, tuple[tuple[str, ...], ...]] = {
         ("unless adopting it spends more money",),
     ),
     f"{SKILLS}/figure-out/SKILL.md": (("held record whose premise failed", SEAM),),
+    # Only the holder settles a raise's answer through the store.
+    f"{SKILLS}/ticket-up/references/AUTOMATED_EXECUTION.md": (
+        (
+            "**Accept an answer**",
+            "where the Ticket names a person who retains acceptance of its answer, only that person",
+        ),
+    ),
+    # The user-facing glossary keeps the delegation exception.
+    f"{SKILLS}/manifest-dev-help/references/GLOSSARY.md": (
+        (
+            "does not reopen a record that belongs to a person",
+            "gives the run that decision by name",
+        ),
+    ),
     f"{SKILLS}/figure-out/references/WITH_DOCS.md": (
         (
             "A rejection is offered the moment it lands",

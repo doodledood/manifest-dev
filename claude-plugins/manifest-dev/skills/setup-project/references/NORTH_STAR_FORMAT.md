@@ -294,8 +294,7 @@ keeps none.>
   one. A record gives grounds, not a veto: follow it where its reasons still hold, and reopen
   it where a premise no longer holds or a need it did not weigh makes sense. A run with no
   person present never reopens a record a person holds — a person's decision or rejection, a
-  `Strategy` record, or one whose `Decided by` does not plainly say an agent decided it with no
-  person's review — and raises one to that person, citing it, only on a strong case that
+  `Strategy` record, or one whose `Decided by` does not plainly say an agent decided it with no person's review — unless its assignment explicitly delegates that decision; it raises one to that person, citing it, only on a strong case that
   something material changed; a record an agent decided with no person's review it may reopen,
   listing each first in its report and pull request.
   Before proposing work, check the records for a rejection that covers it. Spending more money

@@ -174,7 +174,7 @@ For repository work, `/done` proves the task contract; it does not by itself pro
 is ready to land. Commit and push the coherent result to the stable branch, create or refresh its
 one pull request, and drive that pull request through the repository's normal checks. Its
 description leads with what changed, its before-and-after, its proof, and the run's material
-decisions (each reopened decision record first, then each held record raised to its person, then each rejection record the run could not write, then the user's calls); near the bottom sit any
+decisions (each reopened decision record first, then each held record raised to its person, with its case, then each rejection record the run could not write, then the user's calls); near the bottom sit any
 run friction or blockers encountered, the issues fixed on the way, any test removed as useless or
 tautological (with why), and a "Debt left" section carrying the debt `/done` named, one line each.
 Activate the `check-pr` skill for the current pull request
@@ -227,7 +227,7 @@ continues from it. The handoff record contains:
 - the debt `/escalate` named, one line each;
 - the flagged offers, agent-decided records and drafted Taste entries `/escalate` named, each with what accepting or reviewing it would change;
 - a mention of the person needed next, resolved from the Ticket, project escalation contact, or initiating human;
-- the run's material decisions, each reopened decision record first, then each held record raised to its person, then each rejection record the run could not write, with its exact text, then the user's calls, each with the alternative not taken and what decided it.
+- the run's material decisions, each reopened decision record first, then each held record raised to its person, with its case, then each rejection record the run could not write, with its exact text, then the user's calls, each with the alternative not taken and what decided it.
 
 Escalate as `../ticket-up/references/AUTOMATED_EXECUTION.md` → *Transitions*, row *Escalate*,
 says: the mark lands before the automation claim is released, and a person's claim is never

@@ -327,7 +327,7 @@ session reads a term with the wrong meaning. A term goes into it when the projec
 term.
 
 ### Decision Record
-<!-- context: 246d9eb547d8 -->
+<!-- context: 9efba2b30e6e -->
 A Decision Record is one file that records a decision with a large effect on later work. It is also
 called an ADR. It gives the context, the alternatives, the results, who decided, and the check that
 enforces the decision. After it is published, nobody changes its decision. A newer record replaces
@@ -339,9 +339,10 @@ belongs to a person when a person decided it. A record of a person's rejection a
 also belong to a person. This is also true when the `Decided by` line is missing. It is also true
 when that line does not clearly say that an agent decided with no review.
 
-With no person present, a run does not reopen a record that belongs to a person. It can only send the choice to that person,
-with the record, when something important changed. This is so that a choice that a person made
-stays with that person.
+With no person present, a run does not reopen a record that belongs to a person. It can only send
+the choice to that person, with the record, when something important changed. This is so that a
+choice that a person made stays with that person. The only exception is a task that gives the run
+that decision by name.
 
 A run with no person present can reopen a record that an agent decided with no review. It does this
 when a fact that the record rests on is no longer true. It also does this when a need that the

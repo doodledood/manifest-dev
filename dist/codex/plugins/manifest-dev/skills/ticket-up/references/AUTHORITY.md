@@ -58,8 +58,7 @@ The answer to a raise is a decision when the person who holds it gives or accept
 anyone else gives or accepts goes to that person instead. Record it as a decision record naming
 them, under the rules below for writing a person's words: a yes supersedes or narrows the held
 record and every record amending it; a no amends it, keeps its kind, a rejection staying a
-rejection, and names the evidence weighed; and "not yet" is a deferral of the raise, kept with its
-condition — on a Ticket, the raise stays open with that condition as its `Revisit when`. A raise
+rejection, and names the evidence weighed; and "not yet" amends it the same way, with the condition they gave as its `Revisit when`. A raise
 that goes on a Ticket is a Question Ticket whose acceptance of its answer is retained by the person
 who holds the decision, and whose answer carries that record's exact text as a proposed
 project-doc update, which reaches the project the way a Question Ticket's other proposed updates
