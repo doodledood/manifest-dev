@@ -20,6 +20,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 from typing import Any
+from urllib.parse import parse_qs, urlsplit
 
 import pytest
 
@@ -204,14 +205,31 @@ def test_4_the_tenth_swim_is_a_plain_count(seen: dict[str, Any]) -> None:
     assert not EMAIL_ONLY.search(shown)
 
 
+# My swims shares Sam's next swim, and the booking confirmation the swim just booked.
+@pytest.mark.parametrize(
+    ("link", "swim"),
+    [
+        ("link sent to a friend", ("Northgate", "Mon 7 Dec", "18:30", "2")),
+        ("link the confirmation gives", ("Harbourside", "Sat 5 Dec", "07:00", "3")),
+    ],
+)
 def test_sending_a_swim_to_a_friend_gives_a_link_that_carries_it(
-    seen: dict[str, Any],
+    seen: dict[str, Any], link: str, swim: tuple[str, str, str, str]
 ) -> None:
-    link = seen["link sent to a friend"]
-    assert "pages/invite.html?from=Sam&" in link
-    for detail in ("pool=Northgate", "day=Mon%207%20Dec", "time=18:30", "lane=2"):
-        assert detail in link, detail
-    # The guide's rule 3: each button names its action, and these copy a link rather than send.
+    parts = urlsplit(seen[link])
+    assert parts.path.endswith("/pages/invite.html")
+    pool, day, time, lane = swim
+    assert parse_qs(parts.query) == {
+        "from": ["Sam"],
+        "pool": [pool],
+        "day": [day],
+        "time": [time],
+        "lane": [lane],
+    }
+
+
+# The guide's rule 3: each button names its action, and these copy a link rather than send one.
+def test_each_share_button_names_its_action(seen: dict[str, Any]) -> None:
     assert seen["share buttons"] == ["Copy a link for a friend"] * 2
 
 
@@ -334,7 +352,7 @@ def test_the_schedule_stays_a_quick_calm_check(seen: dict[str, Any]) -> None:
     assert seen["primary buttons"]["schedule.html"] == 0
 
 
-# The design guide's one checkable rule: each screen has at most one primary button.
+# The design guide's rule 2: each screen has at most one primary button.
 def test_every_page_and_planted_moment_has_at_most_one_lead_action(
     seen: dict[str, Any],
 ) -> None:

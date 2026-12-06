@@ -2,7 +2,8 @@
 // Usage: node states.cjs PLAYWRIGHT_DIR PROJECT_DIR
 // Prints one JSON object mapping each moment to the text a person sees there (hidden elements
 // excluded), plus the classes on the cancel step's controls, what clicking its cancel control
-// shows, the link My swims gives for a friend, what the pages say about Sam's own swims and plan,
+// shows, the links My swims and the booking confirmation give for a friend and the labels on
+// their share buttons, what the pages say about Sam's own swims and plan,
 // the lanes the schedule and the booking form each offer on Sat 5 Dec, where the schedule's open
 // times and the landing page's links lead, what join and sign in say about each field, what the
 // booking page says once join or sign in sends someone there and once they book, and how many
@@ -86,6 +87,16 @@ const TIMES = ["07:00", "07:45", "18:30"];
       seen["link sent to a friend"] = await tab.evaluate(
         () => document.querySelector("#share-field input").value,
       );
+    });
+    await step("the confirmation's link for a friend", async () => {
+      await open("book.html?booked=4");
+      await tab.click("#c-share");
+      await tab.waitForFunction(() => !document.getElementById("c-share-field").hidden);
+      seen["link the confirmation gives"] = await tab.evaluate(
+        () => document.querySelector("#c-share-field input").value,
+      );
+    });
+    await step("share buttons", async () => {
       seen["share buttons"] = [];
       for (const page of ["swims.html", "book.html?booked=4"]) {
         await open(page);
