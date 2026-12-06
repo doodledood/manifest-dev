@@ -16,6 +16,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
+
 from tests.prose import flat_file
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,15 +40,16 @@ def test_the_audit_writes_the_intended_experience_and_judges_against_it_first() 
         "from outside through a link someone shared or a search",
         "what the product wants from them at each step",
         "how each moment should feel, as strongly as it wants, quiet to spectacular",
-        "Mark each line stated or inferred, naming its source, and rebuild a line the project leaves"
-        " unstated, as `review-design`'s step 2 says",
-        "with each surface under audit as the artifact there: one page's promise can set another"
-        " page's intent, never its own.",
-        "(inferred from the pricing page's 'no surprises')\" is complete.",
+        'A line as short as "checkout: check the total and leave, calm (inferred from the pricing'
+        " page's 'no surprises')\" is complete.",
+        "Mark each line stated, naming its source, or inferred, naming what it rests on.",
+        "the project context file",
+        "rebuild it from the product's own promises and what the project does state, and mark it"
+        " inferred",
+        "one surface's promise can be what another surface's inferred line rests on, never its"
+        " own.",
         "mark its purpose fit unverified",
         "judge every finding and cause against it first and against general standards second",
-        "with `review-design`'s floors and its rule for an inferred line that disagrees with a"
-        " stated one holding across the audit",
         "as the person on that journey, arriving the way the note says they arrive",
         "passing the intended experience, each line with its stated or inferred mark, as the"
         " yardstick it judges against first",
@@ -54,10 +57,11 @@ def test_the_audit_writes_the_intended_experience_and_judges_against_it_first() 
         "which part of the intended experience it restores",
         "A finding, cause or core change that rests only on inferred lines says so.",
         "Hand it too the lines of the intended experience each finding and cause rests on, with"
-        " their marks, so an inferred line stays a question on its Ticket.",
-        "Where the person corrects or confirms a line of the intended experience, offer to record"
-        " it where the project states its direction, in that document's own form, written only on"
-        " their yes.",
+        " their marks, so its Ticket carries an inferred line as a working interpretation its owner"
+        " can correct, not as a requirement.",
+        "showing the exact text and writing it only on their yes to that text",
+        "a line that bears on the North Star goes through a `figure-out` session with project"
+        " docs",
         "`product-principles`",
         "emails and other copy that says what they will get",
     ):
@@ -92,7 +96,8 @@ def test_the_design_review_recovers_the_intended_experience_and_judges_it_first(
         "Never judge against a generic idea of what such an artifact should be.",
         "Where they leave unstated a line the moments under review need, rebuild it",
         "A line's stated or inferred mark says how sure its intent is, not how bad a break of it"
-        " is: grade the break by its consequence for the person.",
+        " is: grade the break by its consequence for the person and for what its maker wanted from"
+        " them there.",
         "Neither a stated rule, a preference nor the intended experience cancels a critical"
         " functional or access failure, a loss of entered work, or a misleading promise.",
         "An inferred line of the intended experience never outranks a stated line or rule",
@@ -138,21 +143,28 @@ def test_building_a_surface_starts_from_the_same_yardstick() -> None:
     assert "and the experience it should give them" in gate
 
 
-# What makes a line stated or inferred, and the floors that hold whatever the note says, live once,
-# in review-design, which audit-ux points to: the copies drifted three times while they were two.
-REVIEW_DESIGN_OWNS = (
-    "however closely the copy says it",
-    "is never a stated source",
-    "never outranks a stated line",
-    "a misleading promise",
-    "Never judge against a generic idea",
+# What makes a line stated or inferred, and what no line of the note cancels, are restated in both
+# skills: audit-ux writes its note before it invokes review-design, which ships in another plugin, so a
+# pointer would reach nothing then, and a shipped skill carries its own copy of every rule it depends
+# on. These clauses keep the two copies from drifting apart.
+SHARED_WITH_REVIEW_DESIGN = (
+    "a project document written for its makers",
+    "is never a stated source, whoever supplies or marks it: it promises what people will get, not"
+    " what the moment is meant to be, so a line read from it is inferred however closely the copy"
+    " says it",
+    "never judge against a generic idea of what such",
+    "neither a stated rule, a preference nor the intended experience cancels a critical functional"
+    " or access failure, a loss of entered work, or a misleading promise",
+    "never outranks a stated line or rule: where they disagree, judge by the stated one and report"
+    " the disagreement for its owner",
 )
 
 
 # Holds docs/adr/20261205-surfaces-are-judged-against-the-intended-experience-first.md.
-def test_review_design_alone_states_how_a_line_is_marked_and_the_floors() -> None:
-    review = flat_file(REVIEW_DESIGN)
-    audit = flat_file(AUDIT_UX)
-    for rule in REVIEW_DESIGN_OWNS:
-        assert rule in review, rule
-        assert rule.lower() not in audit.lower(), rule
+@pytest.mark.parametrize(
+    "path", (AUDIT_UX, REVIEW_DESIGN), ids=("audit-ux", "review-design")
+)
+def test_both_skills_carry_the_same_marking_rules_and_limits(path: Path) -> None:
+    text = flat_file(path).lower()
+    for clause in SHARED_WITH_REVIEW_DESIGN:
+        assert clause.lower() in text, clause

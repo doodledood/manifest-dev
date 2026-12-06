@@ -136,6 +136,10 @@ The rule that a slice must be exercisable end-to-end on its own — put in front
 
 What counts as a project — a repository or working folder holding, or about to hold, work later sessions will change, with a new one counting — and what does not (a chat with no workspace, a home or scratch folder, a folder holding one finished artifact, a question that does not concern the folder the session runs in) is stated in four shipped skills: `figure-out/SKILL.md` (*Modes and what loads*), `define/SKILL.md`, `do/SKILL.md` and `setup-project/SKILL.md`. The first three also say that one-off work inside a project is still project work, so it keeps its recipe gates. The duplication is deliberate: a shipped skill stands alone, and each of the four decides on its own whether to offer, build, read for or gate on a project surface. Change one, change the others; `tests/test_projectless.py` fails when a copy loses a shared clause. See `docs/adr/20261014-project-surfaces-follow-the-context.md`.
 
+## Intended Experience Marking Ownership
+
+What makes a line of the intended experience stated or inferred, how an unstated line is rebuilt, and what no line of it cancels are stated in two shipped skills: `review-design/SKILL.md` (step 2 and the paragraph after step 6) and `audit-ux/SKILL.md` (*Write down the intended experience before judging*). The duplication is deliberate: `audit-ux` writes its note before it invokes `review-design`, which ships in another plugin. Change one, change the other; `tests/test_intended_experience.py` fails when a copy loses a shared clause. See `docs/adr/20261205-surfaces-are-judged-against-the-intended-experience-first.md`.
+
 ## Versioning
 
 When updating plugin files, bump that plugin's `.claude-plugin/plugin.json`:

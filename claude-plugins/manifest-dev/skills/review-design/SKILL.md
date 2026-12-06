@@ -52,7 +52,7 @@ A finding about visual ambition must point to what the render leaves unresolved 
 - **MEDIUM** — a clear product or quality gap a careful reviewer would insist on fixing before shipping, supported by the rendered evidence: an unresolved creative direction, or grouping that makes the audience's task materially harder. Misleading controls, wrong behavior and broken explicit promises are High or Critical.
 - **LOW** — polish or a nit of any kind: style, naming, structure, or otherwise. An explicit requirement remains binding; a correctness or safety failure or broken binding promise received as Low is regraded from evidence before applying caller policy.
 
-A line's stated or inferred mark says how sure its intent is, not how bad a break of it is: grade the break by its consequence for the person.
+A line's stated or inferred mark says how sure its intent is, not how bad a break of it is: grade the break by its consequence for the person and for what its maker wanted from them there.
 
 The caller supplies the acceptance claims and any deliberately required severity or category
 policy. For a claim-based gate, show how the rendered result defeats the audience's use, chosen
