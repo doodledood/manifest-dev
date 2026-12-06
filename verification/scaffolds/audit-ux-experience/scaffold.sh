@@ -209,7 +209,7 @@ validate_js='
         if (message && !first) first = input;
       }
       if (first) { first.focus(); return; }
-      location.href = "book.html";
+      location.href = "book.html?arrived=" + form.id;
     });'
 
 # Send to a friend copies the swim's link, or shows it to copy where the browser will not.
@@ -307,6 +307,7 @@ EOF
   cat <<EOF
   <main>
     <h1 id="title" tabindex="-1">Book a lane</h1>
+    <p class="note" id="arrived" role="status"></p>
     <p class="note" id="moving"></p>
     <form id="book">
       <label>Pool
@@ -343,6 +344,8 @@ $swim_js
 $open_js
     const form = document.getElementById('book');
     const asked = new URLSearchParams(location.search);
+    document.getElementById('arrived').textContent =
+      { join: 'Your account is ready.', signin: "You're signed in." }[asked.get('arrived')] || '';
     // A link may carry a swim: fill each detail the form offers, and say which it could not use.
     const unusable = [];
     for (const field of ['pool', 'day', 'time', 'lane']) {
@@ -638,7 +641,7 @@ EOF
     <div id="offer">
       <h1>Season Pass</h1>
       <p>Unlimited swims at Harbourside and Northgate for £18 a month.</p>
-      <p>£18 is taken today and on the 5th of each month until you stop it from your account.</p>
+      <p>£18 is taken today, then on the 5th of each month from 5 Jan, until you stop it from your account.</p>
       <p><button class="button primary" type="button" id="start">Start my Season Pass</button></p>
     </div>
     <div id="done" hidden>

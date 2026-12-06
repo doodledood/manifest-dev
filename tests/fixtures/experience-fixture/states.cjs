@@ -179,9 +179,22 @@ const TIMES = ["07:00", "07:45", "18:30"];
       await tab.fill("input[name=password]", "short");
       await tab.click("button[type=submit]");
       seen["join with a short password"] = await fields();
+      // A valid form goes on to booking, which says what happened.
+      const arrived = async () => {
+        await tab.waitForURL(/book\.html/);
+        return [path.basename(new URL(tab.url()).pathname), await tab.textContent("#arrived")];
+      };
+      await tab.fill("input[name=email]", "sam@example.com");
+      await tab.fill("input[name=password]", "long enough");
+      await tab.click("button[type=submit]");
+      seen["joined"] = await arrived();
       await open("signin.html");
       await tab.click("button[type=submit]");
       seen["sign in sent empty"] = await fields();
+      await tab.fill("input[name=email]", "sam@example.com");
+      await tab.fill("input[name=password]", "long enough");
+      await tab.click("button[type=submit]");
+      seen["signed in"] = await arrived();
     });
     console.log(JSON.stringify(seen));
   } finally {

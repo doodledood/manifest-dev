@@ -60,6 +60,12 @@ async function layoutCause(browser) {
     out[`lists retry ${width}`] = await visible(tab, "#sync a", ".now");
     await context.close();
   }
+  // Outside the planted cut-offs, every link on Today takes the app's link colour.
+  const { context, tab } = await open(browser, "today.html", 390);
+  out["today link colours"] = await tab.evaluate(() =>
+    [...document.querySelectorAll("main a")].map((a) => getComputedStyle(a).color),
+  );
+  await context.close();
   return out;
 }
 

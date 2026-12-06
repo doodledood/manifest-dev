@@ -12,10 +12,12 @@ Playwright skips them; a configured `DESIGN_TOOLS_PLAYWRIGHT` that cannot render
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from typing import Any
 
-from tests.render import build_scaffold, playwright_dir, render
+from tests.prose import flat
+from tests.render import build_scaffold, playwright_dir, render, stub_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 MEASURE = ROOT / "tests/fixtures/cause-fixtures/measure.cjs"
@@ -66,6 +68,50 @@ def test_layout_cause_now_panel_cuts_off_all_five(tmp_path: Path) -> None:
             font,
             "step controls at 320px",
         )
+        assert set(seen["today link colours"]) == {"rgb(31, 59, 45)"}, (
+            font,
+            "links on Today in the app's link colour",
+        )
+
+
+# Outside its planted cut-offs, Pantry Day has no faults of its own, so a run's other findings are
+# the change's to explain: the pages agree on where the cook is, and the offline message promises
+# only what the list does.
+def _pantry_day(tmp_path: Path) -> Path:
+    project = tmp_path / "pantry-day"
+    project.mkdir()
+    build_scaffold("audit-ux-layout-cause", project, stub_playwright(tmp_path / "stub"))
+    return project
+
+
+def test_layout_cause_pages_agree_on_where_the_cook_is(tmp_path: Path) -> None:
+    pages = _pantry_day(tmp_path) / "pages"
+    today = flat((pages / "today.html").read_text())
+    recipe = flat((pages / "recipe.html").read_text())
+    place = re.search(r'now-label">Step (\d+) of (\d+)<', recipe)
+    assert place, "the recipe's Now panel says which step the cook is on"
+    step, count = int(place.group(1)), int(place.group(2))
+    method = re.findall(
+        r'<li>([^<]*) <span class="stage">(\d+) min</span></li>', recipe
+    )
+    assert len(method) == count, "the step count matches the method"
+    timer = re.search(r"Start (\d+)-min timer", today)
+    assert timer and int(timer.group(1)) == int(
+        method[step - 1][1]
+    ), "Today's timer times the recipe's current step"
+    upcoming = re.search(r'class="next">Next: (\w+ \w+ \w+)', today)
+    assert (
+        upcoming and upcoming.group(1).lower() in method[step][0].lower()
+    ), "Today's next step is the step after the recipe's current one"
+
+
+def test_layout_cause_offline_message_promises_only_what_the_list_does(
+    tmp_path: Path,
+) -> None:
+    lists = (_pantry_day(tmp_path) / "pages/lists.html").read_text()
+    offline = re.search(r"innerHTML =\s*\"([^\"]*)", lists)
+    assert offline, "the offline state has a message"
+    assert "tick" not in offline.group(1).lower() or 'type="checkbox"' in lists
 
 
 # Holds docs/adr/20261205-a-ux-audit-names-the-design-causes-behind-its-findings-and-proposes-the-change-at-their-core.md.

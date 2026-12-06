@@ -283,6 +283,25 @@ def test_each_open_time_on_the_schedule_books_that_slot(seen: dict[str, Any]) ->
     ]
 
 
+# A door into the app says what happened once the person is through it (design guide rule 5).
+def test_join_and_sign_in_say_what_happened_on_the_booking_page(
+    seen: dict[str, Any],
+) -> None:
+    assert seen["joined"] == ["book.html", "Your account is ready."]
+    assert seen["signed in"] == ["book.html", "You're signed in."]
+
+
+# The pass offer and its receipt name the same next charge, so starting the pass misleads no one.
+def test_the_pass_offer_and_its_receipt_agree_on_the_next_charge(
+    project: Path,
+) -> None:
+    page = flat(_text(project, "pages/pass.html"))
+    offer = page.split('<div id="offer">')[1].split("</div>")[0]
+    done = page.split('<div id="done" hidden>')[1].split("</div>")[0]
+    assert "£18 is taken today, then on the 5th of each month from 5 Jan" in offer
+    assert "renews on 5 Jan" in done
+
+
 def test_join_and_sign_in_say_what_each_field_needs_beside_it(
     seen: dict[str, Any],
 ) -> None:

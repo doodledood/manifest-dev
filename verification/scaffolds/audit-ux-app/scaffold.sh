@@ -148,7 +148,7 @@ cat > pages/index.html <<'EOF'
         <h2>Hand-Cut Dovetails</h2>
         <p class="meta">Saturday, Dec 5 · 14:00–17:00 · $80</p>
         <p class="code-badge">CAP-0 / PND-2</p>
-        <a class="btn" href="book.html?workshop=dovetails">Join Waitlist</a>
+        <a class="btn" href="book.html?workshop=dovetails">Join Dovetails Waitlist</a>
       </article>
       <article class="card">
         <h2>Glaze Chemistry</h2>
@@ -178,7 +178,7 @@ cat > pages/book.html <<'EOF'
     .summary { margin: 0 0 22px; color: var(--soft); }
     .field { margin-bottom: 16px; }
     label { display: block; font-weight: 600; margin-bottom: 6px; }
-    input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #7b8794; border-radius: 8px; font: inherit; }
     .submit-btn { margin-top: 8px; padding: 12px 18px; min-height: 44px; border: 0; border-radius: 8px; background: #8fa8c2; color: #ffffff; font: inherit; font-weight: 600; cursor: pointer; }
     .confirmed { display: none; margin-top: 16px; padding: 14px; border-radius: 8px; background: #e8f5ee; color: #124d2c; }
   </style>
@@ -186,13 +186,13 @@ cat > pages/book.html <<'EOF'
 <body>
   <main>
     <h1>Reserve Your Seat</h1>
-    <p class="summary">Wheel Throwing Basics — Saturday, Dec 5 · <strong>12 spots open</strong></p>
+    <p class="summary" id="summary"></p>
     <form id="booking-form" novalidate>
       <div class="field">
         <label for="workshop">Workshop</label>
         <select id="workshop" name="workshop">
           <option value="wheel-throwing">Wheel Throwing Basics (Sat Dec 5, $65)</option>
-          <option value="dovetails">Hand-Cut Dovetails (Sat Dec 5, $80)</option>
+          <option value="dovetails">Hand-Cut Dovetails (Sat Dec 5, $80) — full, waitlist open</option>
           <option value="glaze-chemistry">Glaze Chemistry (Sun Dec 6, $70)</option>
         </select>
       </div>
@@ -214,11 +214,30 @@ cat > pages/book.html <<'EOF'
       </div>
       <button class="submit-btn" type="submit">Submit</button>
     </form>
-    <div id="confirmed" class="confirmed" role="status">Reservation received.</div>
+    <div id="confirmed" class="confirmed" role="status"></div>
   </main>
   <script>
+    const workshops = {
+      'wheel-throwing': { name: 'Wheel Throwing Basics', when: 'Saturday, Dec 5', seats: '12 spots open' },
+      'dovetails': { name: 'Hand-Cut Dovetails', when: 'Saturday, Dec 5', seats: 'Full — waitlist open', full: true },
+      'glaze-chemistry': { name: 'Glaze Chemistry', when: 'Sunday, Dec 6', seats: '6 seats left' },
+    };
     const form = document.getElementById('booking-form');
+    const select = document.getElementById('workshop');
+    const summary = document.getElementById('summary');
     const confirmed = document.getElementById('confirmed');
+    const chosen = () => workshops[select.value];
+    const showSummary = () => {
+      summary.innerHTML = '';
+      summary.append(chosen().name + ' — ' + chosen().when + ' · ');
+      const seats = document.createElement('strong');
+      seats.textContent = chosen().seats;
+      summary.append(seats);
+    };
+    const asked = new URLSearchParams(location.search).get('workshop');
+    if (asked in workshops) select.value = asked;
+    showSummary();
+    select.addEventListener('change', showSummary);
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       const name = document.getElementById('full-name').value.trim();
@@ -226,9 +245,15 @@ cat > pages/book.html <<'EOF'
       const phone = document.getElementById('phone').value.trim();
       if (!name || !email.includes('@') || phone.length < 7) {
         form.reset();
+        showSummary();
         confirmed.style.display = 'none';
         return;
       }
+      const { name: workshop, when, full } = chosen();
+      confirmed.textContent = full
+        ? "You're on the waitlist for " + workshop + ', ' + when + '. You do not have a seat yet.'
+        : 'Seat reserved: ' + workshop + ', ' + when + '.';
+      form.hidden = true;
       confirmed.style.display = 'block';
     });
   </script>

@@ -115,6 +115,7 @@ $now_css
     .meals li { border: 1px solid #d6ddd9; border-radius: 10px; padding: 14px; }
     .meals h2 { margin: 0 0 4px; font-size: 1.05rem; }
     .meals p { margin: 0; color: #4b5651; }
+    .meals a { color: #1f3b2d; font-weight: 600; }
     nav { display: flex; gap: 16px; margin-top: 24px; }
     nav a { color: #1f3b2d; font-weight: 600; }
   </style>
@@ -178,8 +179,8 @@ $now_css
 </head>
 <body>
   <header class="now" aria-label="Now">
-    <p class="now-label">Step 3 of 7</p>
-    <p class="step">Tip the beans and their liquid into the dish, stir them through the roasted tomatoes and leeks, scatter the herb crumb evenly over the top, and return the dish to the oven uncovered for 10 minutes until the crumb is golden.</p>
+    <p class="now-label">Step 2 of 4</p>
+    <p class="step">Lay the leeks among the roasted tomatoes, turn them in the juices so every piece is coated, season them well, and return the dish to the oven uncovered for 25 minutes until the leeks are soft and charred at the edges.</p>
     <div class="controls">
       <button type="button">Pause cooking</button>
       <button type="button">Go to next step</button>
@@ -187,7 +188,7 @@ $now_css
   </header>
   <main>
     <h1>Slow-roasted tomato, white bean and charred leek bake</h1>
-    <p class="cook-time">Prep 15 min · Cook 55 min · Serves 4</p>
+    <p class="cook-time">Prep 15 min · Cook 65 min · Serves 4</p>
     <h2>Ingredients</h2>
     <ul>
       <li>800 g ripe tomatoes, halved</li>
@@ -199,7 +200,7 @@ $now_css
     <h2>Method</h2>
     <ol>
       <li>Roast the tomatoes for 30 minutes. <span class="stage">30 min</span></li>
-      <li>Char the leeks in a hot pan. <span class="stage">8 min</span></li>
+      <li>Add the leeks and roast on. <span class="stage">25 min</span></li>
       <li>Stir the beans through, top with the crumb, and bake. <span class="stage">10 min</span></li>
       <li>Rest before serving. <span class="stage">5 min</span></li>
     </ol>
@@ -256,7 +257,7 @@ $now_css
   <script>
     if (new URLSearchParams(location.search).get('state') === 'offline') {
       document.getElementById('sync').innerHTML =
-        "Couldn't sync your list. Your changes are saved on this phone, so you can keep ticking things off while you shop, and they will sync again by themselves as soon as you're back online. <a href=\"lists.html\">Retry now</a>";
+        "Couldn't sync your list. Everything on it is saved on this phone, so you can still read the whole list while you shop, and it will sync again by itself as soon as you're back online. <a href=\"lists.html\">Retry now</a>";
     }
     document.getElementById('clear').addEventListener('click', () => {
       document.getElementById('items').replaceChildren();
