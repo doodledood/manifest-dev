@@ -208,8 +208,9 @@ line covers is settled by it, not asked. What was asked conflicts with a princip
 way of meeting it stays inside the line, and a request that names what the line rules out is not
 met by a substitute; where it conflicts and the line's own yield does not cover
 the case, the principle holds unless the person chose the departure: they named the principle or said to set it aside, or a decision record or a
-delegation that names the departure covers it. With the person present, ask whether the principle has moved or this is an
-exception, even where they chose the departure. A run with no person present builds to the principle and puts the conflict first in
+delegation that names the departure covers it. With the person present, ask first whether the principle has moved or this is an
+exception, even where they chose the departure, a doubt about whether the line reaches the case
+going inside that ask. A run with no person present builds to the principle and puts the conflict first in
 what it reports: what was asked, the principle, what it built instead, and the one change that
 restores what was asked. A departure the person chose is kept, and named with the principle and
 why.

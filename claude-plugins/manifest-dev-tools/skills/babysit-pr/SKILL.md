@@ -17,14 +17,15 @@ it, or hold the work under review to it, unless a person with authority over it 
 named the line or set it aside, or a record or delegation names it. A call a covering line settles
 is decided, not asked, except that only its holder sets aside a decision record a person holds, and
 a North Star line that would cut an option goes to a person where one is present and is followed,
-its challenge raised, where none is. A line that does not cover the case decides nothing. Where no
-way of meeting what was asked stays inside a covering line — a request that names what the line
-rules out is not met by a substitute — a person present is asked whether the line has moved or this
-is an exception, even one who chose the departure; with none present and no departure chosen, the
-run follows the line and reports the conflict first: what was asked, the line, what it did instead,
-and the one change that restores what was asked. A review reads the direction as it stood before the
-change under review, and reviews any edit the change makes to it. Wherever calls or findings are
-reported, one that rests on a line names it, quoted, with where it lives.
+its challenge raised, where none is. A line that does not cover the case decides nothing. Where what
+was asked names what a line rules out, or no way of meeting it stays inside a covering line, a
+person present is asked first whether the line has moved or this is an exception, even one who chose
+the departure, a doubt about whether the line reaches the case going inside that ask; with none
+present and no departure chosen, the run follows the line and reports the conflict first: what was
+asked, the line, what it did instead, and the one change that restores what was asked. A review
+reads the direction as it stood before the change under review, and reviews any edit the change
+makes to it. Wherever calls or findings are reported, one that rests on a line names it, quoted,
+with where it lives.
 
 **Inputs.** Accept a PR URL, `--manifest <path>`, both, or neither, plus `--ci`, and `--no-log` to disable the default journal. No PR URL means infer the current branch's upstream/open PR; halt with an actionable error when no single PR can be inferred. `--manifest <path>` supplies the strongest PR grounding and skips fresh synthesis. Without `--manifest`, resume the Manifest an earlier tend of this PR recorded in its journal (*Logging*), as if it had been passed with `--manifest`, so amendments made since stay in force; only when no recorded Manifest file still exists, invoke `define` with `--babysit <pr-url> --autonomous`, read its `Manifest complete:` path, then continue.
 

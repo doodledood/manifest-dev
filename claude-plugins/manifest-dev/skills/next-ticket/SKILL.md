@@ -17,14 +17,15 @@ it, or hold the work under review to it, unless a person with authority over it 
 named the line or set it aside, or a record or delegation names it. A call a covering line settles
 is decided, not asked, except that only its holder sets aside a decision record a person holds, and
 a North Star line that would cut an option goes to a person where one is present and is followed,
-its challenge raised, where none is. A line that does not cover the case decides nothing. Where no
-way of meeting what was asked stays inside a covering line — a request that names what the line
-rules out is not met by a substitute — a person present is asked whether the line has moved or this
-is an exception, even one who chose the departure; with none present and no departure chosen, the
-run follows the line and reports the conflict first: what was asked, the line, what it did instead,
-and the one change that restores what was asked. A review reads the direction as it stood before the
-change under review, and reviews any edit the change makes to it. Wherever calls or findings are
-reported, one that rests on a line names it, quoted, with where it lives.
+its challenge raised, where none is. A line that does not cover the case decides nothing. Where what
+was asked names what a line rules out, or no way of meeting it stays inside a covering line, a
+person present is asked first whether the line has moved or this is an exception, even one who chose
+the departure, a doubt about whether the line reaches the case going inside that ask; with none
+present and no departure chosen, the run follows the line and reports the conflict first: what was
+asked, the line, what it did instead, and the one change that restores what was asked. A review
+reads the direction as it stood before the change under review, and reviews any edit the change
+makes to it. Wherever calls or findings are reported, one that rests on a line names it, quoted,
+with where it lives.
 
 **Finding the store.** Read `tickets/store-config.md` — one fixed, repo-relative location naming the venue. A GitHub-venue config means the store is that repo's issues under the efforts' tracking issues; query instead of reading files. A project that deliberately keeps its store elsewhere says so in its own context file, already loaded when you run. Without either, look before asking: if no store exists anywhere, say so plainly and offer the two ways one appears — `ticket-up` on a finished manifest, or writing tickets by hand under the convention — since a project with no work tracked yet needs a store, not a question about which kind. Where something is there, don't assume which venue it is, not even when `tickets/<effort>/` directories are sitting in front of you, since a project whose store moved to a tracker usually still has them. Ask, showing what you found so the answer is cheap to give, and write it to `tickets/store-config.md` so it's asked once.
 
