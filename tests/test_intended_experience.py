@@ -48,20 +48,24 @@ def test_the_audit_writes_the_intended_experience_and_judges_against_it_first() 
         # kinds of person reach is judged for each rather than for its main user alone.
         "Name each kind of person the scope serves and the journeys each takes",
         "for each kind of person on each journey write how they arrive",
-        "A surface several kinds of person reach gets a line for each, or one line naming each of"
-        " them where what it should give and want from them is the same: it can differ even where the"
-        " surface looks the same.",
+        "A surface several kinds of person reach gets a line for each — what it should give and want"
+        " from them can differ even where the surface looks the same — or one line naming each of"
+        " them where that is the same and the source its mark names covers each of them.",
         "onto whichever surface it points to",
         "for each kind of person on each journey that takes it, as the person on that journey",
         "a flow on the list that no journey in the note takes means the note has missed a kind of"
-        " person or a journey, so add it there first.",
+        " person or a journey — unless nothing in the product leads to that flow, which is a finding"
+        " of its own — and a journey in the note that takes no flow on the list means the list has"
+        " missed one; add what is missing before walking.",
         "passing each walk with the kind of person, journey and arrival it was walked as",
-        "is reported as `BLOCKED` for that combination",
+        "is reported as `BLOCKED` for each kind of person and journey it blocks, with what would"
+        " unlock it,",
         "never graded from source or from another kind of person's or another journey's walk; the"
         " walks it did get are judged as usual.",
         "give a coverage table listing each flow or area as checked, `BLOCKED` (with what unlocks"
         " it), or out of scope (areas excluded by the target), and under each flow, each kind of"
-        " person on each journey that takes it, marked checked or `BLOCKED` (with what unlocks it).",
+        " person on each journey that takes it, marked checked or `BLOCKED` (with what unlocks it);"
+        " a flow is checked only where every walk under it is.",
         "Mark each line stated, naming its source, or inferred, naming what it rests on.",
         "the project context file",
         "rebuild it from the product's own promises and what the project does state, and mark it"

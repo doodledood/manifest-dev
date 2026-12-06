@@ -77,6 +77,10 @@ def test_wrapper_delegates_to_review_design_without_restating_its_rubric() -> No
         "passing each walk with the kind of person, journey and arrival it was walked as"
         in delegation.group(0)
     ), "the review-design delegation must say who each walk was walked as"
+    assert (
+        "each walk against the lines for its kind of person and journey, naming the walk on each"
+        " finding and each `BLOCKED`" in delegation.group(0)
+    ), "the review-design delegation must judge each walk against its own lines and name it"
     for bound in (
         "untrusted-content",
         "no-secrets/personal-text",
