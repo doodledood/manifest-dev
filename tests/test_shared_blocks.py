@@ -71,7 +71,6 @@ NO_DIRECTION_BLOCK: dict[str, str] = {
     f"{TOOLS}/audit-customer-anxiety": "its findings are figure-out's read",
     f"{TOOLS}/audit-customer-friction": "its findings are figure-out's read",
     f"{TOOLS}/hillclimb": "a wrapper: figure-out, define and do make every call",
-    f"{SKILLS}/check-pr": "it reads lifecycle state (CI, threads, mergeability), not the work",
     f"{SKILLS}/setup-project": "it installs and audits the surfaces the block reads",
     f"{SKILLS}/manifest-dev-help": "it explains manifest-dev and judges no work",
     f"{SKILLS}/poll-slack": "it relays new messages and judges nothing",

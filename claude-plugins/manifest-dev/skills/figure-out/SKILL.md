@@ -33,7 +33,8 @@ exception follows.
 Where the host offers a question-selection capability — a way to put a question
 to the user as options to pick from, with room to answer in their own words —
 deliver your asks through it by default, with your recommended answer as the
-first option. Through it, asks whose answers cannot change each other may
+first option, naming the line of the project's direction it rests on where one
+does. Through it, asks whose answers cannot change each other may
 share a turn; an ask whose answer could change another's goes first, and the
 other waits for its answer.
 Without that capability, or once the user has asked you to ask in prose, write
