@@ -8,6 +8,27 @@ user-invocable: false
 
 Decide what has happened to one review finding since we posted it. The caller hands over everything; this skill judges and returns, and never posts, resolves, or edits anything itself.
 
+**The project's direction.** What the project's people have set down outranks this skill's general
+standards: the rules its context file states, the principles skills that file points to, its
+decision records and its North Star. Before the first call or finding, load the principles skill for
+each area the work touches, whatever its pointer line says about when, and find the decision records
+that bear on the work; load more as the work reaches other areas. At each call or finding, find the
+line that covers it — its words and reason reach the case, and its yield does not hold — and follow
+it, or hold the work under review to it, unless a person with authority over it chose the departure:
+named the line or set it aside, or a record or delegation names it. A call a covering line settles
+is decided, not asked. A decision record holds while its reasons do, and only its holder, or a
+delegation from them, sets aside one a person holds; a North Star line that would cut an option goes
+to a person where one is present and is followed, its challenge raised, where none is. A line that
+does not cover the case decides nothing. Outside a review, when a person waiting on your reply asks
+for what a covering line rules out, or for something where no way of meeting it stays inside one,
+ask them first whether the line has moved or this is an exception, showing the line as it would read
+if it moved, unless they already said which; put any doubt about whether the line reaches the case
+into that same question. With no such person and no departure chosen, follow the line and report the
+conflict first: what was asked, the line, what was done instead, and the one change that restores
+what was asked. A review reads the direction as it stood before the change under review, and reviews
+any edit the change makes to it. Wherever calls or findings are reported, one that rests on a line
+names it, quoted, with where it lives.
+
 **Receives.** The original finding (its anchor, body, the commit or head SHA it was reviewed at, and the concrete concern it raised); whether the thread is resolved, and by whom; every author reply on the thread since our last message, plus every prior reply we posted there; the current code at the anchor with nearby context, and any commits since the original review that touched the relevant range; the full PR history (all comments, review threads, commit messages, the current PR description, our prior review and comment bodies); bundle context for each linked PR (diff, description, top-level conversation); for judgment threads, the relevant project direction, decisions and prior recommendation with its grounds; and the caller's voice profile — its rules for how a posted comment reads — to apply to any reply drafted here.
 
 **Judges.** Read the concrete concern first and hold it fixed: the question is whether *that* failure mode is gone, conceded, disproven, or still live — not whether the thread has been discussed. A code change counts only when it touches the relevant range and removes the failure mode; a reply counts only when a fair-minded human reviewer would concede it. Push back only on new signal — a new author reply, a code change, or someone else resolving the thread before we pushed back on it — and stay on the specific point under contention; never repeat an argument already made on the thread. A resolution is not a fix: when someone else resolved the thread and neither a fix nor a reply answers the concern, it still stands. A resolution after our pushback, with no new reply or fix, is no new signal: the concern stands and our argument is already there.

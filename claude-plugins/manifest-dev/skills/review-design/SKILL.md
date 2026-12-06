@@ -8,6 +8,27 @@ user-invocable: true
 
 Judge whether the audience can understand, engage with and use the artifact as intended, including its purpose-led visual ambition. Review only: you find and explain, the author decides and edits. You never repair the artifact; applying fixes after the report is a separate request for the invoking workflow. When invoked as a gate, record the actual basis of your judgment; this skill does not change how the run verifies. Review scheduling belongs to the caller: report only on the artifact you were given, and never advise or remind the caller to launch another review round or fresh look. For a standalone review of work you produced, use a fresh context when available; otherwise disclose self-review and apply the same evidence bar.
 
+**The project's direction.** What the project's people have set down outranks this skill's general
+standards: the rules its context file states, the principles skills that file points to, its
+decision records and its North Star. Before the first call or finding, load the principles skill for
+each area the work touches, whatever its pointer line says about when, and find the decision records
+that bear on the work; load more as the work reaches other areas. At each call or finding, find the
+line that covers it — its words and reason reach the case, and its yield does not hold — and follow
+it, or hold the work under review to it, unless a person with authority over it chose the departure:
+named the line or set it aside, or a record or delegation names it. A call a covering line settles
+is decided, not asked. A decision record holds while its reasons do, and only its holder, or a
+delegation from them, sets aside one a person holds; a North Star line that would cut an option goes
+to a person where one is present and is followed, its challenge raised, where none is. A line that
+does not cover the case decides nothing. Outside a review, when a person waiting on your reply asks
+for what a covering line rules out, or for something where no way of meeting it stays inside one,
+ask them first whether the line has moved or this is an exception, showing the line as it would read
+if it moved, unless they already said which; put any doubt about whether the line reaches the case
+into that same question. With no such person and no departure chosen, follow the line and report the
+conflict first: what was asked, the line, what was done instead, and the one change that restores
+what was asked. A review reads the direction as it stood before the change under review, and reviews
+any edit the change makes to it. Wherever calls or findings are reported, one that rests on a line
+names it, quoted, with where it lives.
+
 ## Input
 
 `$ARGUMENTS` carries what to review — a file path, a directory, a URL, or a running app plus how to reach it. It may name the genre explicitly (`genre=dashboard`, `genre=deck`) to override detection. A manifest gate's Evidence activates this skill under the run's selected evaluator; the gate may name the genre and any pinned references — mocks, examples, or criteria the author fixed during definition, which the evaluation then judges against.

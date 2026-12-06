@@ -14,7 +14,9 @@ template's own version comment would otherwise make the digest depend on itself.
 from __future__ import annotations
 
 import hashlib
+import os
 import re
+import subprocess
 from pathlib import Path
 
 from tests.prose import flat
@@ -31,7 +33,8 @@ HARNESS = SETUP / "harness"
 
 # Every file whose text setup-project copies or emits into a project: the conventions, the
 # surfaces template, the verification harness it copies (the tool and its example data), and the
-# starter principles it offers as principles skills.
+# starter principles it offers as principles skills. Two sections of PRINCIPLES_SKILLS.md join the
+# digest below: the starter sets' fit and *The shape*.
 EMITTED = (
     SKILLS / "figure-out" / "references" / "ADR_FORMAT.md",
     NORTH_STAR_FORMAT,
@@ -59,6 +62,18 @@ FIT_SECTION = re.compile(
 )
 
 
+# The description and pointer line every principles skill is written with, which setup-project and
+# create-principles-skill emit into a project's skill and context file: a change to when they say to
+# load the skill reaches installed projects only through a version.
+SHAPE_SECTION = re.compile(r"^## The shape\n.*?(?=^## )", re.MULTILINE | re.DOTALL)
+
+
+def shape_section() -> str:
+    found = SHAPE_SECTION.search(PRINCIPLES_METHOD.read_text(encoding="utf-8"))
+    assert found, f"{PRINCIPLES_METHOD} has no *The shape* section"
+    return found.group(0)
+
+
 def fit_section() -> str:
     found = FIT_SECTION.search(PRINCIPLES_METHOD.read_text(encoding="utf-8"))
     assert found, f"{PRINCIPLES_METHOD} has no *With skills already in place* bullet"
@@ -73,8 +88,13 @@ def emitted_digest() -> str:
             path.relative_to(SETUP.parent.parent).as_posix().encode("utf-8") + b"\n"
         )
         digest.update(flat(text).strip().encode("utf-8") + b"\n")
-    digest.update(b"setup-project/references/PRINCIPLES_SKILLS.md#fit\n")
-    digest.update(flat(fit_section()).strip().encode("utf-8") + b"\n")
+    for name, section in (("fit", fit_section()), ("shape", shape_section())):
+        digest.update(
+            f"setup-project/references/PRINCIPLES_SKILLS.md#{name}\n".encode()
+        )
+        digest.update(
+            flat(HTML_COMMENT.sub("", section)).strip().encode("utf-8") + b"\n"
+        )
     return digest.hexdigest()
 
 
@@ -236,6 +256,59 @@ def test_eval_cases_track_the_newest_version() -> None:
         assert any(
             newest - 1 in found for found in recorded.values()
         ), f"no eval case records v{newest - 1}, one behind"
+
+
+SCAFFOLDS = REPO_ROOT / "verification" / "scaffolds"
+
+
+def header(script: Path) -> str:
+    """A scaffold's opening comment, which says what project it builds."""
+    lines = script.read_text(encoding="utf-8").splitlines()[1:]
+    comment = [
+        line[1:]
+        for line in lines[
+            : next(i for i, s in enumerate(lines) if not s.startswith("#"))
+        ]
+    ]
+    return flat("\n".join(comment))
+
+
+def test_a_scaffold_said_to_be_at_the_newest_version_records_it(tmp_path: Path) -> None:
+    # A drive scaffold that holds a project at the newest version, so a session meets no update
+    # offer, reads that version from the drive's plugin snapshot rather than writing a number,
+    # which the next version would leave behind.
+    newest = versions()[-1][0]
+    claiming = sorted(
+        p
+        for p in SCAFFOLDS.glob("*/scaffold.sh")
+        if "newest surfaces version" in header(p)
+    )
+    assert (
+        claiming
+    ), "no verification scaffold says it records the newest surfaces version"
+    env = {k: v for k, v in os.environ.items() if k != "DRIVE_PLUGINS_AT"}
+    for script in claiming:
+        name = script.parent.name
+        work = tmp_path / name
+        work.mkdir()
+        built = subprocess.run(
+            ["bash", str(script)],
+            cwd=work,
+            env={
+                **env,
+                "HOME": str(tmp_path / f"home-{name}"),
+                "DRIVE_CHECKOUT": str(REPO_ROOT),
+            },
+            capture_output=True,
+            text=True,
+        )
+        assert built.returncode == 0, f"{name}: {built.stderr}"
+        recorded = re.findall(
+            r"surfaces v(\d+) -->", (work / "CLAUDE.md").read_text("utf-8")
+        )
+        assert recorded == [
+            str(newest)
+        ], f"{name} records {recorded}, not the newest v{newest}"
 
 
 def test_a_new_version_replaces_the_one_behind_case_instead_of_adding_one() -> None:

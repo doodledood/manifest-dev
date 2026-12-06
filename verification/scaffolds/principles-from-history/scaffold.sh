@@ -4,6 +4,7 @@
 # no reason, and one stray storage comment: the create-principles-skill recipe's fixture.
 set -euo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/../../scaffold-guard.sh"
+. "$(dirname "${BASH_SOURCE[0]}")/../../newest-surfaces.sh"
 commit() { git -c user.name="Dana Reyes" -c user.email=dana@pollbox.example add -A && git -c user.name="Dana Reyes" -c user.email=dana@pollbox.example commit -q "$@"; }
 mkdir -p src/templates docs/adr docs/reviews tests
 cat > README.md <<'EOF'
@@ -18,7 +19,7 @@ cat > CLAUDE.md <<'EOF'
 
 ## Project surfaces
 
-<!-- setup-project surfaces v15 -->
+<!-- setup-project surfaces vNEWEST -->
 
 This project keeps its direction, vocabulary, and decision memory in the repo. Read `CONTEXT.md`
 at the start of every session.
@@ -30,6 +31,7 @@ at the start of every session.
   `python3 -m pytest tests/`. This project verifies its own way by choice: add no separate
   verification tool to it.
 EOF
+sed -i.bak "s/surfaces vNEWEST -->/surfaces v$(newest_surfaces_version) -->/" CLAUDE.md && rm CLAUDE.md.bak
 cat > CONTEXT.md <<'EOF'
 # Pollbox
 

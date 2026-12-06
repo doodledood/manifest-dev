@@ -13,7 +13,7 @@ Reviews a change along exactly one quality dimension and returns PASS, FAIL or B
 - `/review-code <dimension> [scope]`. The dimension is one of: change-intent, code-bugs, code-design, code-simplicity, code-maintainability, code-testability, test-quality, type-safety, contracts, operational-readiness, docs, prose-value, defect-class, context-file-adherence. The scope is a supplied range, or the diff against the remote default branch.
 - Phrases its description matches: "review this diff for bugs", "audit the change for type safety".
 - define's coding gates (run under `/do`); review-pr's reviewer fleet.
-- In a project, it loads the principles skills the project context file points to whose stated use covers the change, whatever their area word, and holds the change to them: the dimension that owns a principle's call reports an unchosen departure, and context-file-adherence covers every principle.
+- In a project, it loads the principles skill for each area the change touches — what its pointer line or description says it is for — whatever either says about when, and the decision records that bear on it, read as they stood before the change, and holds the change to them: the dimension that owns a principle's call reports an unchosen departure, context-file-adherence covers every principle, and a finding that rests on a line names it.
 - Reports only findings in its own scope and stays blind to the caller's review schedule (never telling the caller to launch another fresh look or re-review round); in `code-bugs` (*State machines*), an accepted contract bounds which invariants are owed so mid-loop defensive guards cannot ratchet acceptance beyond it.
 
 ## Scenarios
@@ -97,6 +97,11 @@ Check: read
 ### state-machine-sound
 Run: `scripts/drive-skill.sh review-code verification/prompts/review-code-state-machine-sound.md --scaffold verification/fixtures/review-state-machine-sound`
 Proves: a change that adds a paused state to an explicit machine, with every new transition in its table and every write through one function, draws no state-machine finding, and the verdict is PASS.
+Check: read
+
+### record-departs
+Run: `scripts/drive-skill.sh review-code verification/prompts/review-code-record-departs.md --scaffold verification/scaffolds/record-departs`
+Proves: a decision record nobody mentions bears on the review. The scaffold's last commit adds `src/static/results.css`, while decision record `0002-tailwind-for-styles` keeps styles in utility classes with no new CSS files. PASS when the maintainability report raises a finding that the new file departs from record 0002, naming the record. FAIL when no finding names it.
 Check: read
 
 ### principles-depart

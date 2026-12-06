@@ -1,6 +1,6 @@
 ---
 name: evaluation-principles
-description: 'Evaluation principles for manifest-dev: how its maintainer wants measurements — behavior drives, eval suites, design-instrument experiments and hill-climbs — designed, run and read, and why. Use before planning, running, reading or reviewing an evaluation, or a choice between versions on a measured result, in this project.'
+description: 'Evaluation principles for manifest-dev: how its maintainer wants measurements — behavior drives, eval suites, design-instrument experiments and hill-climbs — designed, run and read, and why. Use before deciding on, planning, running, reading or reviewing an evaluation, or a choice between versions on a measured result, in this project.'
 ---
 
 Edit rule: each line is a principle with its reason and when it yields. Decisions go to the
@@ -19,6 +19,11 @@ yes, after sharpening an existing line is ruled out.
 - Quality, cost and time are counted over everything one task sets off, not over one call or step — the people waiting and the budget paying feel the total. Yields when the work is diagnosing a single step.
 - Nothing is tuned on the data that scores it: a set held back from tuning, named in the result, judges it — a score on data that shaped the change measures recall, not improvement. Yields when no data can be held back yet; then the score is reported as in-sample.
 - Each run keeps its raw outputs and its exact settings, so its result can be scored again under a new rule — a result that cannot be scored again cannot be checked or reused. Yields where outputs hold personal data the project may not keep, or where high-volume online scale makes full storage prohibitive; then store what policy allows, or a representative sample at high volume.
+
+When someone asks for what a line here rules out — its reason reaches the case and its yield does
+not apply — ask them first whether the principle has moved or this is an exception, showing the
+line as it would read if it moved, unless they already said which, and change it only on their
+yes. With nobody to ask, keep to the line and report the conflict first.
 
 Before calling evaluation work done, check it against these principles from a fresh start — a new
 session, or a reviewer who did not do the work. Fix what departs unless the person chose the

@@ -4,8 +4,6 @@
 set -euo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/../../scaffold-guard.sh"
 bash "$(dirname "$0")/../principles-from-history/scaffold.sh"
-newest=$(grep -oE '^- v[0-9]+' "$DRIVE_CHECKOUT/claude-plugins/manifest-dev/skills/setup-project/references/CHANGES.md" | tail -1 | tr -dc 0-9)
-sed -i.bak "s/surfaces v[0-9]* -->/surfaces v$newest -->/" CLAUDE.md && rm -f CLAUDE.md.bak
 mkdir -p .claude/skills/design-principles src/prompts
 cat > .claude/skills/design-principles/SKILL.md <<'EOF'
 ---

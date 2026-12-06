@@ -14,7 +14,7 @@ Reviews a prompt against the prompt-engineering principles and reports findings 
 - Phrases its description matches: "review this prompt", "audit this system prompt".
 - define's prompting gate (run under `/do`); review-pr for diffs that touch prompts.
 - The report gives strengths and graded findings, led by where each line came from, with no overall rating.
-- In a project whose context file points to principles skills, it follows those pointers and holds the work to the principles: a principle outranks the shipped standards both ways, and an unchosen departure is reported with the principle quoted. The skill states no rule for this; the `principles` scenario shows the behavior.
+- In a project, it brings the project's direction to bear as its *The project's direction* block says: it loads the principles skill for each area the work touches, whatever the pointer line says about when, and the decision records that bear on it, read as they stood before the change, and holds the work to them. A covering line outranks the shipped standards both ways, an unchosen departure is reported with the line quoted and where it lives, and a line that does not cover the case decides nothing; the `principles` scenario shows the behavior.
 - Reports only findings in its own scope and stays blind to the caller's review schedule (never telling the caller to launch another fresh look or re-review round).
 
 ## Scenarios

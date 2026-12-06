@@ -1,6 +1,6 @@
 ---
 name: architecture-principles
-description: 'Architecture principles for manifest-dev: how its maintainer wants skills, wrappers, references, state and the workflow structured, and why. Use before planning, designing, building or reviewing a new skill or entry point, a change to where state or a decision lives, how skills call or coordinate with each other, or a wait or loop a workflow can enter.'
+description: 'Architecture principles for manifest-dev: how its maintainer wants skills, wrappers, references, state and the workflow structured, and why. Use before deciding on, planning, designing, building or reviewing a new skill or entry point, a change to where state or a decision lives, how skills call or coordinate with each other, or a wait or loop a workflow can enter.'
 ---
 
 Edit rule: each line is a principle with its reason and when it yields. Decisions go to the
@@ -18,6 +18,11 @@ yes, after sharpening an existing line is ruled out.
 - Work that may run again — a retry, a repeated event, a second worker, a restart — ends in the same state, each step starting from the state actually present, and an effect that must not happen twice, such as a charge or a message, is guarded by a key recorded before it fires — retries and restarts are certain over time, and work that assumes a single run duplicates or corrupts. Holds without a yield, since a run dying midway is only a matter of time.
 - A decision that depends on shared state takes effect in one atomic step, or checked again after every pause — other writers act during each pause, so what was true before it may be false after. Yields when acting on a stale decision is shown to cost nothing.
 - A record's status moves only through the single place that owns its lifecycle — a status set from several places reaches states no one designed. Holds without a yield.
+
+When someone asks for what a line here rules out — its reason reaches the case and its yield does
+not apply — ask them first whether the principle has moved or this is an exception, showing the
+line as it would read if it moved, unless they already said which, and change it only on their
+yes. With nobody to ask, keep to the line and report the conflict first.
 
 Before calling architecture work done, check it against these principles from a fresh start — a new
 session, or a reviewer who did not do the work. Fix what departs unless the person chose the

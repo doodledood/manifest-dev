@@ -2,8 +2,10 @@
 
 The method — what a line must be, the skill's shape, the pointer line, which areas are worth a
 skill, and how lines are written and pruned — lives in setup-project's PRINCIPLES_SKILLS.md
-alone. Every other shipped file that works with a principles skill points there, so the copies
-cannot drift. create-principles-skill stays a thin wrapper over figure-out that points there too.
+alone. Every other shipped file that works with a principles skill points there or carries the
+shared *The project's direction* block (kept word for word by `test_shared_blocks.py`), so the
+copies cannot drift. create-principles-skill stays a thin wrapper over figure-out that points
+there too.
 The one exception is the review rule: review-code runs alone, so its PROJECT_PRINCIPLES.md carries
 the method's review paragraph word for word, and a test below keeps the two equal.
 
@@ -16,6 +18,7 @@ import re
 from pathlib import Path
 
 from tests.prose import flat
+from tests.test_shared_blocks import DIRECTION
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "claude-plugins" / "manifest-dev" / "skills"
@@ -78,13 +81,22 @@ def test_the_method_lives_in_one_file() -> None:
         ], f"{marker!r} must live in the method alone: {holders}"
 
 
-def test_every_shipped_file_naming_a_principles_skill_points_to_the_method() -> None:
+def without_the_direction(path: Path) -> str:
+    """The file's text with the shared direction block taken out, so a file that carries the block
+    is still held to pointing to the method for anything else it says about principles skills.
+    """
+    return flat(path.read_text(encoding="utf-8")).replace(flat(DIRECTION), "")
+
+
+def test_every_file_naming_a_principles_skill_points_to_the_method_or_carries_the_direction() -> (
+    None
+):
     missing = [
         str(p.relative_to(ROOT))
         for p in instructing_markdown()
         if p != METHOD
-        and re.search(r"principles skill", p.read_text(encoding="utf-8"), re.I)
-        and METHOD_NAME not in p.read_text(encoding="utf-8")
+        and re.search(r"principles skill", (text := without_the_direction(p)), re.I)
+        and METHOD_NAME not in text
     ]
     assert (
         not missing
@@ -135,10 +147,12 @@ def test_this_repositorys_principles_skills_keep_the_shape() -> None:
 
 def test_a_principle_holds_unless_the_person_chose_the_departure() -> None:
     """The method, figure-out and define each say what happens when a request conflicts with a
-    principle: figure-out and define run without the method loaded, so each carries the rule.
+    principle: figure-out and define run without the method loaded, so each carries the rule, in the
+    shared *The project's direction* block.
 
     Holds docs/adr/20261109-an-unattended-run-keeps-to-a-principle-over-a-conflicting-request.md.
     """
+    assert "the principle holds unless the" in flat(METHOD.read_text(encoding="utf-8"))
     for path in (
         METHOD,
         SKILLS / "figure-out" / "SKILL.md",
@@ -146,10 +160,14 @@ def test_a_principle_holds_unless_the_person_chose_the_departure() -> None:
     ):
         text = flat(path.read_text(encoding="utf-8"))
         where = path.relative_to(ROOT)
-        assert "the principle holds unless the" in text, where
         assert "chose the departure" in text, where
         assert "the one change that restores what was asked" in text, where
-        assert "whether the principle has moved or this is an exception" in text, where
+        assert "has moved or this is an exception" in text, where
+        # The conflict is narrowed to a request no way of meeting fits inside the line, as
+        # docs/adr/20261206-every-call-and-finding-brings-the-projects-direction-to-bear.md decides.
+        assert re.search(
+            r"no way of meeting (it|what was asked) stays inside", text
+        ), where
 
 
 REVIEW_CODE = SKILLS / "review-code" / "SKILL.md"

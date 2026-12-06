@@ -48,11 +48,33 @@ unattended caller is asked nothing: decide each call within its delegation and
 record each material one as an `(auto)` item whose `ASM-*` names the rationale
 and impact if wrong.
 
+**The project's direction.** What the project's people have set down outranks this skill's general
+standards: the rules its context file states, the principles skills that file points to, its
+decision records and its North Star. Before the first call or finding, load the principles skill for
+each area the work touches, whatever its pointer line says about when, and find the decision records
+that bear on the work; load more as the work reaches other areas. At each call or finding, find the
+line that covers it — its words and reason reach the case, and its yield does not hold — and follow
+it, or hold the work under review to it, unless a person with authority over it chose the departure:
+named the line or set it aside, or a record or delegation names it. A call a covering line settles
+is decided, not asked. A decision record holds while its reasons do, and only its holder, or a
+delegation from them, sets aside one a person holds; a North Star line that would cut an option goes
+to a person where one is present and is followed, its challenge raised, where none is. A line that
+does not cover the case decides nothing. Outside a review, when a person waiting on your reply asks
+for what a covering line rules out, or for something where no way of meeting it stays inside one,
+ask them first whether the line has moved or this is an exception, showing the line as it would read
+if it moved, unless they already said which; put any doubt about whether the line reaches the case
+into that same question. With no such person and no departure chosen, follow the line and report the
+conflict first: what was asked, the line, what was done instead, and the one change that restores
+what was asked. A review reads the direction as it stood before the change under review, and reviews
+any edit the change makes to it. Wherever calls or findings are reported, one that rests on a line
+names it, quoted, with where it lives.
+
 **The user's call.** A decision is the user's call when two careful people with
 the same evidence could reasonably decide it differently, and the difference
 would matter to the user. Test each material decision against that sentence;
-your own confidence does not settle it. At a user's call, first honor any explicit retained decision or applicable delegation; then check the user's Taste
-entries — ratified preferences in a `## Taste` section of a loaded memory file.
+your own confidence does not settle it. At a user's call, first honor any explicit retained decision or applicable delegation; then
+follow the line of the project's direction that covers it, as *The project's direction* says;
+then check the user's Taste entries — ratified preferences in a `## Taste` section of a loaded memory file.
 Follow an entry only where it clearly bears: it speaks to this kind of call, and
 following it would change the choice. A general lean that would tilt almost any
 call, such as less effort or lower cost, does not bear on its own. Otherwise
@@ -60,8 +82,8 @@ decide on the evidence. Wherever decisions are reported, list first each decisio
 reopened, with the reason set aside and what reversing would cost, then each
 record a person holds that the run raised to them, with its case, then each
 rejection record the run could not write, with its exact text, then the
-user's calls, each with the alternative not taken and what decided it — the entry
-followed, or that no entry applied.
+user's calls, each with the alternative not taken and what decided it — the line or
+entry followed, or that none applied.
 
 **Taste on reversal.** When the user, present in the session, reverses a call an
 earlier run made and states why, and the reason is a preference another user
@@ -243,24 +265,17 @@ changed in a `PG-*` is adjusting it — and each adjusted or omitted one is name
 with why: the rule that overrides it, or what makes it clearly inapplicable. A reader can then
 tell a Default set aside on purpose from one lost. The context file's outcome rules —
 naming, structure, architecture — also constrain the shape the Manifest specifies,
-not only which Defaults it drops. Where the project context file points to a principles skill
-for an area the work touches — a project skill holding how the project's people want that area's
-work done — load it: its principles constrain that shape too and outrank a conflicting Default, and a
-principle the result must not depart from becomes a gate citing the skill as its source. Check
+not only which Defaults it drops. The principles skills *The project's direction* loads constrain
+that shape too and outrank a conflicting Default, and a principle the result must not depart from
+becomes a gate citing the skill as its source. Check
 project principles through the Manifest's bounded review gates rather than an open-ended re-check
-loop: review skills that load project principles (`review-code` and its `context-file-adherence`
-dimension) hold artifact-level principles on their existing gates, and any area principles skill
-those gates do not cover — such as process principles on how measurements or work are run, or
-prompt work with no `context-file-adherence` gate — gets a look-once check rather than repeating
-from a fresh start until nothing departs. Where
-what was asked conflicts with a principle and that line's own yield does not cover the case, the
-principle holds unless the user chose the departure: they named the principle or said to set it
-aside, or a decision record or a delegation that names the departure covers it. With the user present, ask whether the
-principle has moved or this is an exception. For an unattended caller, encode the principle's
-side, record what was asked in an `(auto)` `ASM-*`, and open the digest with the conflict: what
-was asked, the principle, what the Manifest specifies instead, and the one change that restores
-what was asked. A departure the user chose is encoded as asked, and its `ASM-*` names the
-principle and why (`../setup-project/references/PRINCIPLES_SKILLS.md` → *Using one*). Taste
+loop: each review skill carrying *The project's direction* holds artifact-level principles on its
+existing gates, and any area principles skill those gates do not cover — such as process
+principles on how measurements or work are run — gets a look-once check rather than repeating from
+a fresh start until nothing departs. A conflict with a principle left unresolved for an unattended
+caller is encoded on the principle's side, with what was asked in an `(auto)` `ASM-*`; a departure
+the user chose is encoded as asked, its `ASM-*` naming the principle and why
+(`../setup-project/references/PRINCIPLES_SKILLS.md` → *Using one*). Taste
 entries stay weighed per call, as above. Per-repo for
 multi-repo manifests. State what must be true for the artifact's actual users, operators,
 readers and maintainers over its useful life. Keep the task files' applicable review coverage;
@@ -430,7 +445,7 @@ merely accepts a hole the Intent rejects does not settle it. Settle each
 ambiguity by writing one reading into the gate. No second review follows.
 
 Give a plain-language digest. Open it with what needs the person, set apart from the rest: a
-conflict with a principle, as *Task files* above says; then the user's calls, as *The user's call*
+conflict with a principle, as *The project's direction* above says; then the user's calls, as *The user's call*
 above says; then what is theirs to confirm or veto. First the pain and the intended result for the
 person the work is for: a line `Task: <a task that person does>`, then a table with a Before row,
 the pain, and an After row, the intended result, each saying, from that person's side, what they

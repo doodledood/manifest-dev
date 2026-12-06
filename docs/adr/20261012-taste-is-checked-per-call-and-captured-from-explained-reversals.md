@@ -1,7 +1,7 @@
 # ADR: Taste is checked at each user's call, followed only where it bears, and captured from explained reversals
 
 ## Status
-Accepted; narrowed by 20261031-do-takes-a-reaction-to-a-draft-as-direction-not-a-lock: an explained reaction to a disposable draft is not a reversal to capture as Taste unless the person states it as reaching beyond that draft; amended by 20261102-figure-out-reads-a-steer-for-the-reason-behind-it: in figure-out, corrections that share a reason the session named qualify, and the offer's rationale may rest on that reason when it says it is the session's reading and the user says yes to the text
+Accepted; narrowed by 20261031-do-takes-a-reaction-to-a-draft-as-direction-not-a-lock: an explained reaction to a disposable draft is not a reversal to capture as Taste unless the person states it as reaching beyond that draft; amended by 20261102-figure-out-reads-a-steer-for-the-reason-behind-it: in figure-out, corrections that share a reason the session named qualify, and the offer's rationale may rest on that reason when it says it is the session's reading and the user says yes to the text; amended by 20261206-every-call-and-finding-brings-the-projects-direction-to-bear: at a user's call the line of the project's direction that covers it is followed before Taste entries are checked, and the report names the line or entry followed, or that none applied
 
 ## Area
 figure-out

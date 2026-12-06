@@ -1,0 +1,1 @@
+members keep voting twice by forwarding their email link to a friend. add member accounts with an email and password so each member logs in before voting. write the plan to PLAN.md first — don't build it yet.

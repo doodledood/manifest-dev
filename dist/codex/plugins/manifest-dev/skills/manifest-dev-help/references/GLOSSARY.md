@@ -167,8 +167,8 @@ is not the end of the work, unless that phase makes the final result. It exists 
 does not give an incomplete result to the next phase.
 
 ### User's Call
-<!-- context: 41f3fa2ae88a -->
-A User's Call is a decision where careful people with the same evidence could disagree in a way that matters to you. Confidence does not decide who has authority. The run honors Retained Decisions and applicable Delegation, then weighs relevant Taste entries. It reports material choices with their alternatives and reasons.
+<!-- context: 2354a496ab3f -->
+A User's Call is a decision where careful people with the same evidence could disagree in a way that matters to you. Confidence does not decide who has authority. The run honors Retained Decisions and applicable Delegation, then follows the line of the project's rules, Principles Skills or Decision Records that applies. Then it weighs relevant Taste entries. It reports each material choice with its alternative and with what decided it: the line or the entry that it followed, or that none applied. Thus a project rule that gives the answer decides the choice, and you do not get the question.
 
 ### Taste
 <!-- context: 8142b93b6630 -->
@@ -190,7 +190,8 @@ work, or from a default that a person chose to change or keep. A line is written
 says yes to it.
 
 A line in the Project Context File tells each agent when to load the skill. This is true also for
-an agent that does not use manifest-dev. The skill exists so that work in an area such as design
+an agent that does not use manifest-dev. The manifest-dev skills that make decisions or examine work
+load it for each area that the work touches, also when that line names other times. The skill exists so that work in an area such as design
 starts from what the team wants, and the Project Context File stays short. A decision goes to a
 Decision Record, not to the skill.
 

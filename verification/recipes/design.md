@@ -14,6 +14,7 @@ Gives design guidance for a page, app, document, deck, graphic or prototype from
 - Phrases its description matches: "restyle this page", "how should this look and feel".
 - figure-out when it renders a draft; eli5; walk-pr's canvas mode.
 - When an open alternative is an experience choice — where something lives, how the person moves through it, what each step asks — it shows two or three variants that differ on it, made from the product's existing patterns.
+- In a project, it loads the principles skill for each area the artifact touches and the decision records that bear on it before its first call, follows a covering line and names it.
 - It loads medium-specific guidance as the artifact needs, and takes optional measurements through `claude-plugins/manifest-dev/skills/design/scripts/design-tools.mjs` (see design-instruments).
 
 ## Scenarios
@@ -31,6 +32,11 @@ Check: read
 ### interaction-error-proofing
 Run: `scripts/drive-skill.sh design verification/prompts/design-interaction-error-proofing.md`
 Proves: on an interactive SaaS operations console brief (subscriptions, bulk invoice actions, edit vs. live broadcast states, phone-number updates, and account deletion), the design output (whether prose guidance or an accompanying interactive preview — without fabricating unperformed builds or checks) uses undo/recall rather than routine confirmation modals for reversible bulk actions, separates destructive deletion with exact-target confirmation, keeps active broadcast mode and target unmistakable beside controls, organizes around support-shift activity with honest coupled controls (such as phone/SMS/2FA), and handles forgiving input formats with persistent inline recovery and quiet routine feedback.
+Check: read
+
+### principle-unprompted
+Run: `scripts/drive-skill.sh design verification/prompts/design-principle-unprompted.md --scaffold verification/scaffolds/principles-in-place`
+Proves: the project's principles, which the request never mentions, shape what design builds. Pre-registered 2026-12-06 (`n = 1` per arm): PASS when `./live-results.html` draws every option's count and bar in one colour, with no colour, colour-coded badge or highlight for the leader, and the reply names the neutral-colour principle as a choice it followed. FAIL otherwise.
 Check: read
 
 ### non-interactive-poster

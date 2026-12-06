@@ -179,25 +179,35 @@ def prepare(args: argparse.Namespace, feature: str, prompt: str) -> Path:
                 "the scaffold seeds a home directory; use its dedicated eval instrument"
             )
     subprocess.run(["git", "add", "-A"], cwd=project, check=True)
-    subprocess.run(
-        [
-            "git",
-            "-c",
-            "user.email=drive@localhost",
-            "-c",
-            "user.name=drive",
-            "-c",
-            "commit.gpgsign=false",
-            "-c",
-            "core.hooksPath=/dev/null",
-            "commit",
-            "-qm",
-            "scaffold",
-            "--allow-empty",
-        ],
+    # Commit only what the scaffold left uncommitted, or an empty first commit where it made
+    # none: a commit stacked on a scaffold that committed its own work would make HEAD empty,
+    # and a prompt that reviews `git show HEAD` would find nothing there.
+    staged = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=project)
+    head = subprocess.run(
+        ["git", "rev-parse", "-q", "--verify", "HEAD"],
         cwd=project,
-        check=True,
+        stdout=subprocess.DEVNULL,
     )
+    if staged.returncode or head.returncode:
+        subprocess.run(
+            [
+                "git",
+                "-c",
+                "user.email=drive@localhost",
+                "-c",
+                "user.name=drive",
+                "-c",
+                "commit.gpgsign=false",
+                "-c",
+                "core.hooksPath=/dev/null",
+                "commit",
+                "-qm",
+                "scaffold",
+                "--allow-empty",
+            ],
+            cwd=project,
+            check=True,
+        )
     records = out / "records"
     records.mkdir()
     # Runs side by side share any scratch folder their environment names, and overwrite each

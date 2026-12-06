@@ -27,6 +27,7 @@ from typing import TypedDict, TypeVar
 
 import pytest
 
+from tests.drive_commit_cases import SCAFFOLD_COMMITS
 from tests.node import real_node
 
 T = TypeVar("T")
@@ -617,6 +618,57 @@ def test_a_drive_with_tools_hands_in_a_copy_of_each_plugin(
     dirs = [args[i + 1] for i, a in enumerate(args) if a == "--plugin-dir"]
     assert [Path(d).name for d in dirs] == ["manifest-dev", "manifest-dev-tools"]
     assert all(outside_checkout(d) for d in dirs)
+
+
+def test_a_drive_with_no_plugins_hands_in_none(tmp_path: Path, toolbox: Path) -> None:
+    """The control arm a person or agent without manifest-dev would be: no plugin, still isolated."""
+    bare = [{**GOOD[0], "plugins": [], "skills": []}, GOOD[1]]
+    env = setup(tmp_path, toolbox, STANDIN_TRANSCRIPT=lines(bare))
+    result = drive(env, "--no-plugins")
+    assert result.returncode == 0, result.stderr
+    (call,) = calls(tmp_path)
+    assert_isolated(call)
+    assert "--plugin-dir" not in call["args"]
+    assert "- **Plugins loaded:** none (--no-plugins)" in result.stdout
+    assert "- **Other plugins loaded:** none" in result.stdout
+    out = tmp_path / "store" / "figure-out" / STAMP
+    assert (
+        json.loads((out / "summary.json").read_text(encoding="utf-8"))["plugins_from"]
+        == "none"
+    )
+
+
+@pytest.mark.parametrize(
+    ("flags", "extra_env", "says"),
+    [
+        (("--no-plugins", "--tools"), {}, "cannot take --tools"),
+        (("--no-plugins",), {"DRIVE_PLUGINS_AT": "HEAD"}, "DRIVE_PLUGINS_AT has none"),
+    ],
+)
+def test_a_drive_with_no_plugins_refuses_a_flag_that_chooses_plugins(
+    tmp_path: Path,
+    toolbox: Path,
+    flags: tuple[str, ...],
+    extra_env: dict[str, str],
+    says: str,
+) -> None:
+    result = drive({**setup(tmp_path, toolbox), **extra_env}, *flags)
+    assert result.returncode == 1 and says in result.stderr
+    assert calls(tmp_path) == []
+
+
+def test_doctor_refuses_no_plugins(tmp_path: Path, toolbox: Path) -> None:
+    result = subprocess.run(
+        [str(DRIVE), "doctor", "--no-plugins"],
+        env=setup(tmp_path, toolbox),
+        capture_output=True,
+        text=True,
+    )
+    assert (
+        result.returncode == 1
+        and "doctor checks that the plugins load" in result.stderr
+    )
+    assert calls(tmp_path) == []
 
 
 def committed_checkout(tmp_path: Path) -> tuple[Path, str, Path]:
@@ -1362,6 +1414,27 @@ def test_the_this_repository_scaffold_copies_the_last_commit(
     assert (project / "CLAUDE.md").is_file() and (
         project / "scripts/drive-skill.sh"
     ).is_file()
+
+
+@SCAFFOLD_COMMITS
+def test_the_drive_commits_only_what_the_scaffold_left(
+    tmp_path: Path, toolbox: Path, script: str, subjects: list[str], tracked: list[str]
+) -> None:
+    result = drive_scaffold(tmp_path, toolbox, script, lines(GOOD))
+    assert result.returncode == 0, result.stderr
+    project = tmp_path / "store" / "figure-out" / STAMP / "project"
+
+    def git(*args: str) -> str:
+        return subprocess.run(
+            ["git", "-C", str(project), *args],
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout
+
+    assert git("log", "--format=%s").splitlines() == subjects
+    assert git("ls-tree", "-r", "--name-only", "HEAD").split() == tracked
+    assert git("status", "--porcelain") == ""
 
 
 def test_a_scaffold_that_seeds_a_home_is_not_driven(

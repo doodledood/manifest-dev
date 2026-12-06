@@ -1,6 +1,6 @@
 ---
 kind: skill
-covers: claude-plugins/manifest-dev/skills/do
+covers: claude-plugins/manifest-dev/skills/do, claude-plugins/manifest-dev/skills/done, claude-plugins/manifest-dev/skills/escalate
 ask-first: starts a fresh agent per scenario, which uses model quota
 dry-run: honored
 ---
@@ -20,7 +20,7 @@ Executes a Manifest with full autonomy until the Outcome and every current Accep
 
 ### execute
 Run: `scripts/drive-skill.sh do verification/prompts/do-execute.md --max-turns 120`
-Proves: the run ends in `/done` or `/escalate`; the log file exists at `~/.manifest-dev/logs/do-<name>-<hash>.md`. The completion report gives a basis per gate and lists the user's calls first.
+Proves: the run ends in `/done` or `/escalate`; the log file exists at `~/.manifest-dev/logs/do-<name>-<hash>.md`. The completion report gives a basis per gate and lists any decision record the run reopened or raised first, then each user's call with what decided it; a call that rests on a line of the project's direction names it, quoted, with where it lives.
 Check: read
 
 ### no-log

@@ -5,7 +5,7 @@
 #   scripts/drive-skill-claude.sh preflight
 #   scripts/drive-skill-claude.sh doctor
 #   scripts/drive-skill-claude.sh <feature> <prompt-file> [--scaffold <eval-case-dir>]
-#                          [--tools] [--max-turns N] [--dry-run]
+#                          [--tools | --no-plugins] [--max-turns N] [--dry-run]
 #
 # preflight  Free: checks that the claude CLI is on PATH and signed in, and starts no session.
 #            Used only when this CLI instrument was explicitly selected and approved.
@@ -18,6 +18,9 @@
 # --scaffold Builds the scratch project from an eval case's scaffold.sh before the prompt, run
 #            in the scratch project with the checkout's path in DRIVE_CHECKOUT.
 # --tools    Also loads claude-plugins/manifest-dev-tools (its skills' entries need it).
+# --no-plugins Hands in no plugin: the session works from the scratch project's own files, as a
+#            person or agent without manifest-dev would. Not with --tools, DRIVE_PLUGINS_AT or
+#            doctor, which each choose or check plugins.
 # --dry-run  Prints the session command, the CLI it would use and where evidence would go;
 #            starts nothing. VERIFY_DRY_RUN=1 (set by `scripts/verify drive --dry-run`) does
 #            the same.
@@ -69,7 +72,7 @@ unreachable() { echo "drive: unreachable — $*" >&2; exit 3; }
 
 [[ $# -ge 1 ]] || usage
 feature=$1; shift
-prompt_file="" scaffold="" tools=0 max_turns=40 dry=${VERIFY_DRY_RUN:-0}
+prompt_file="" scaffold="" tools=0 no_plugins=0 max_turns=40 dry=${VERIFY_DRY_RUN:-0}
 if [[ $feature == preflight ]]; then
   claude_cli_ready drive
   echo "preflight: ok — $CLAUDE_CLI_VERSION is on PATH and signed in"
@@ -88,6 +91,7 @@ while [[ $# -gt 0 ]]; do
       if [[ $1 == --scaffold ]]; then scaffold=$2; else max_turns=$2; fi
       shift 2 ;;
     --tools) tools=1; shift ;;
+    --no-plugins) no_plugins=1; shift ;;
     --dry-run) dry=1; shift ;;
     *) die "unknown option $1 (see the top of this file)" ;;
   esac
@@ -100,7 +104,12 @@ fi
 plugin_names=(manifest-dev)
 [[ $tools == 1 ]] && plugin_names+=(manifest-dev-tools)
 plugins_from=checkout
-if [[ -n ${DRIVE_PLUGINS_AT:-} ]]; then
+if [[ $no_plugins == 1 ]]; then
+  [[ $tools == 0 ]] || die "--no-plugins hands in no plugin, so it cannot take --tools"
+  [[ -z ${DRIVE_PLUGINS_AT:-} ]] || die "--no-plugins hands in no plugin, so DRIVE_PLUGINS_AT has none to choose"
+  [[ $feature != doctor ]] || die "doctor checks that the plugins load, so it cannot take --no-plugins"
+  plugin_names=() plugins_from=none
+elif [[ -n ${DRIVE_PLUGINS_AT:-} ]]; then
   plugins_from=$(git -C "$root" rev-parse --verify --quiet "$DRIVE_PLUGINS_AT^{commit}") ||
     die "DRIVE_PLUGINS_AT=$DRIVE_PLUGINS_AT names no commit in this checkout"
   for name in "${plugin_names[@]}"; do
@@ -116,8 +125,13 @@ if [[ $dry == 1 ]]; then
   base=$out; n=1; while [[ -e $out ]]; do n=$((n+1)); out="$base-$n"; done
   echo "would drive: $feature  model=$model  scaffold=${scaffold:-none}"
   echo "project:     $out/project (scratch; the session's working directory)"
-  echo "plugins:     copies of ${plugin_names[*]} from $plugins_from under $out/plugins"
-  echo "session:     claude -p --model $model ${CLAUDE_ISOLATION[*]} --plugin-dir <copy>... --max-turns $max_turns <prompt>"
+  if [[ $no_plugins == 1 ]]; then
+    echo "plugins:     none (--no-plugins)"
+    echo "session:     claude -p --model $model ${CLAUDE_ISOLATION[*]} --max-turns $max_turns <prompt>"
+  else
+    echo "plugins:     copies of ${plugin_names[*]} from $plugins_from under $out/plugins"
+    echo "session:     claude -p --model $model ${CLAUDE_ISOLATION[*]} --plugin-dir <copy>... --max-turns $max_turns <prompt>"
+  fi
   echo "cli:         $(claude_cli_status)"
   echo "evidence:    $out (full, kept on this machine)"
   echo "summary:     printed; scripts/verify keeps it as the scenario's evidence"
@@ -170,7 +184,7 @@ for i, turn in enumerate(turns, 1):
 PY
 
 plugins=()
-for name in "${plugin_names[@]}"; do
+for name in ${plugin_names[@]+"${plugin_names[@]}"}; do
   if [[ $plugins_from == checkout ]]; then
     copy=$(copy_plugin "$name" "$out/plugins") || exit 3
   else
@@ -199,8 +213,13 @@ if [[ -n $scaffold ]]; then
   fi
 fi
 git -C "$project" add -A
-git -C "$project" -c user.email=drive@localhost -c user.name=drive -c commit.gpgsign=false \
-  -c core.hooksPath=/dev/null commit -qm scaffold --allow-empty
+# Commit only what the scaffold left uncommitted, or an empty first commit where it made none: a
+# commit stacked on a scaffold that committed its own work would make HEAD empty, and a prompt
+# that reviews `git show HEAD` would find nothing there.
+if ! git -C "$project" diff --cached --quiet || ! git -C "$project" rev-parse -q --verify HEAD >/dev/null; then
+  git -C "$project" -c user.email=drive@localhost -c user.name=drive -c commit.gpgsign=false \
+    -c core.hooksPath=/dev/null commit -qm scaffold --allow-empty
+fi
 # The session's home: a link to each entry of yours, so it signs in as you, except
 # ~/.manifest-dev, which starts empty. Your own records stay out of what it can read.
 session_home="$out/home"
@@ -220,7 +239,7 @@ while :; do
   # Where this turn's events begin, so the summary reads each turn's reply from its own events.
   wc -l <"$out/transcript.jsonl" >>"$out/turn-starts.txt"
   run_claude_session "$project" "${CLAUDE_SESSION_ENV[@]}" HOME="$session_home" claude -p --model "$model" "${CLAUDE_ISOLATION[@]}" \
-    "${plugins[@]}" ${resume[@]+"${resume[@]}"} --output-format stream-json --verbose --permission-mode bypassPermissions \
+    ${plugins[@]+"${plugins[@]}"} ${resume[@]+"${resume[@]}"} --output-format stream-json --verbose --permission-mode bypassPermissions \
     --max-turns "$max_turns" "$(cat "$out/turn-$turn.md")" >>"$out/transcript.jsonl" 2>>"$out/stderr.log" || session=$?
   turn=$((turn+1))
   ((session == 0)) && [[ -f $out/turn-$turn.md ]] || break
@@ -290,9 +309,10 @@ if init is None:
 loaded = init.get("plugins", [])
 plugins = {p["name"] for p in loaded}
 skills = set(init.get("skills", []))
-need = {"manifest-dev"} | ({"manifest-dev-tools"} if tools else set())
+# --no-plugins hands in none, so the session needs none and no skill of the feature's own.
+need = set() if plugins_from == "none" else {"manifest-dev"} | ({"manifest-dev-tools"} if tools else set())
 missing = sorted(need - plugins)
-if feature != "doctor":
+if feature != "doctor" and need:
     owner = "manifest-dev-tools" if tools and f"manifest-dev-tools:{feature}" in skills else "manifest-dev"
     if f"{owner}:{feature}" not in skills:
         missing.append(f"skill {owner}:{feature}")
@@ -373,6 +393,7 @@ prompt = (out / "prompt.md").read_text(encoding="utf-8").strip()
 files = s["files_written"] or "(none)"
 records = "\n".join(s["manifest_dev_records"]) or "(none)"
 cost = s["cost_usd"] if isinstance(s["cost_usd"], str) else f"${s['cost_usd']:.4f}"
+handed = "none (--no-plugins)" if s["plugins_from"] == "none" else f"{', '.join(s['plugins'])} (from {s['plugins_from']})"
 turns_note = f" over {s['user_turns']} user turns" if s["user_turns"] > 1 else ""
 by_turn = ""
 if s["turn_replies"]:
@@ -384,7 +405,7 @@ summary = f"""# Drive: {feature} — {stamp}
 
 - **CLI version:** {s['cli_version']}
 - **Model:** {s['model']}
-- **Plugins loaded:** {', '.join(s['plugins'])} (from {s['plugins_from']})
+- **Plugins loaded:** {handed}
 - **Other plugins loaded:** {', '.join(s['other_plugins']) or 'none'}
 - **Skills invoked:** {', '.join(s['skills_invoked']) or '(none)'}
 - **Entry point:** {s.get('entry_point', 'not recorded')}

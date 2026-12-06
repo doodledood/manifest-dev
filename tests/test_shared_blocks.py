@@ -26,8 +26,9 @@ USERS_CALL = """
 **The user's call.** A decision is the user's call when two careful people with
 the same evidence could reasonably decide it differently, and the difference
 would matter to the user. Test each material decision against that sentence;
-your own confidence does not settle it. At a user's call, first honor any explicit retained decision or applicable delegation; then check the user's Taste
-entries — ratified preferences in a `## Taste` section of a loaded memory file.
+your own confidence does not settle it. At a user's call, first honor any explicit retained decision or applicable delegation; then
+follow the line of the project's direction that covers it, as *The project's direction* says;
+then check the user's Taste entries — ratified preferences in a `## Taste` section of a loaded memory file.
 Follow an entry only where it clearly bears: it speaks to this kind of call, and
 following it would change the choice. A general lean that would tilt almost any
 call, such as less effort or lower cost, does not bear on its own. Otherwise
@@ -35,9 +36,67 @@ decide on the evidence. Wherever decisions are reported, list first each decisio
 reopened, with the reason set aside and what reversing would cost, then each
 record a person holds that the run raised to them, with its case, then each
 rejection record the run could not write, with its exact text, then the
-user's calls, each with the alternative not taken and what decided it — the entry
-followed, or that no entry applied.
+user's calls, each with the alternative not taken and what decided it — the line or
+entry followed, or that none applied.
 """
+
+DIRECTION = """
+**The project's direction.** What the project's people have set down outranks this skill's general
+standards: the rules its context file states, the principles skills that file points to, its
+decision records and its North Star. Before the first call or finding, load the principles skill for
+each area the work touches, whatever its pointer line says about when, and find the decision records
+that bear on the work; load more as the work reaches other areas. At each call or finding, find the
+line that covers it — its words and reason reach the case, and its yield does not hold — and follow
+it, or hold the work under review to it, unless a person with authority over it chose the departure:
+named the line or set it aside, or a record or delegation names it. A call a covering line settles
+is decided, not asked. A decision record holds while its reasons do, and only its holder, or a
+delegation from them, sets aside one a person holds; a North Star line that would cut an option goes
+to a person where one is present and is followed, its challenge raised, where none is. A line that
+does not cover the case decides nothing. Outside a review, when a person waiting on your reply asks
+for what a covering line rules out, or for something where no way of meeting it stays inside one,
+ask them first whether the line has moved or this is an exception, showing the line as it would read
+if it moved, unless they already said which; put any doubt about whether the line reaches the case
+into that same question. With no such person and no departure chosen, follow the line and report the
+conflict first: what was asked, the line, what was done instead, and the one change that restores
+what was asked. A review reads the direction as it stood before the change under review, and reviews
+any edit the change makes to it. Wherever calls or findings are reported, one that rests on a line
+names it, quoted, with where it lives.
+"""
+
+TOOLS = "claude-plugins/manifest-dev-tools/skills"
+DIRECTION_MARKER = "**The project's direction.**"
+
+# Every skill a marketplace plugin ships, as `claude-plugins/<plugin>/skills/<name>`; the plugin
+# template is a scaffold for new plugins, not a shipped plugin.
+SHIPPED_SKILLS = frozenset(
+    path.parent.relative_to(REPO_ROOT).as_posix()
+    for path in PLUGINS.glob("*/skills/*/SKILL.md")
+    if path.parts[-4] != "PLUGIN_TEMPLATE"
+)
+
+# Every shipped skill that makes a call on the work or reports findings about it carries the
+# direction block. Each other skill is listed here with why it needs none, so a new skill cannot
+# ship without carrying it or being listed here with a reason.
+NO_DIRECTION_BLOCK: dict[str, str] = {
+    f"{SKILLS}/auto": "a wrapper: every call is made by figure-out, define or do, which carry it",
+    f"{SKILLS}/create-principles-skill": "a wrapper: figure-out makes every call",
+    f"{SKILLS}/figure-out-team": "a wrapper: figure-out makes every call",
+    f"{SKILLS}/audit-state-machines": "its findings are figure-out's read",
+    f"{TOOLS}/audit-ux": "its findings are figure-out's read",
+    f"{TOOLS}/audit-customer-anxiety": "its findings are figure-out's read",
+    f"{TOOLS}/audit-customer-friction": "its findings are figure-out's read",
+    f"{TOOLS}/hillclimb": "a wrapper: figure-out, define and do make every call",
+    f"{SKILLS}/setup-project": "it installs and audits the surfaces the block reads",
+    f"{SKILLS}/check-pr": "it reports lifecycle state — CI, threads, whether the description "
+    "matches the diff, mergeability — and holds the work to no standard a project sets; "
+    "babysit-pr and review-pr, which carry the block, do",
+    f"{SKILLS}/manifest-dev-help": "it explains manifest-dev and judges no work",
+    f"{SKILLS}/poll-slack": "it relays new messages and judges nothing",
+    f"{TOOLS}/eli5": "it explains a topic and judges no work",
+    f"{TOOLS}/teach-me": "it teaches a topic and judges no work",
+    f"{TOOLS}/handoff": "it carries context across a boundary and judges nothing",
+    f"{TOOLS}/write-goal": "it restates a source as a goal and judges nothing",
+}
 
 # Each block: its text, a phrase that identifies it, and the files that state it.
 BLOCKS: dict[str, tuple[str, str, frozenset[str]]] = {
@@ -55,6 +114,13 @@ BLOCKS: dict[str, tuple[str, str, frozenset[str]]] = {
             }
         ),
     ),
+    "direction": (
+        DIRECTION,
+        DIRECTION_MARKER,
+        frozenset(
+            f"{skill}/SKILL.md" for skill in SHIPPED_SKILLS - NO_DIRECTION_BLOCK.keys()
+        ),
+    ),
 }
 
 
@@ -67,6 +133,7 @@ def _shipped() -> dict[str, str]:
 
 # Holds the decision in docs/adr/20261012-taste-is-checked-per-call-and-captured-from-explained-reversals.md.
 # Holds the decision in docs/adr/20261012-unattended-runs-flag-the-users-calls-by-disagreement-not-confidence.md.
+# Holds the decision in docs/adr/20261206-every-call-and-finding-brings-the-projects-direction-to-bear.md.
 @pytest.mark.parametrize("name", sorted(BLOCKS))
 def test_block_is_verbatim_in_each_file(name: str) -> None:
     text, _, files = BLOCKS[name]
@@ -77,8 +144,36 @@ def test_block_is_verbatim_in_each_file(name: str) -> None:
 
 # Holds the decision in docs/adr/20261012-taste-is-checked-per-call-and-captured-from-explained-reversals.md.
 # Holds the decision in docs/adr/20261012-unattended-runs-flag-the-users-calls-by-disagreement-not-confidence.md.
+# Holds the decision in docs/adr/20261206-every-call-and-finding-brings-the-projects-direction-to-bear.md.
 @pytest.mark.parametrize("name", sorted(BLOCKS))
 def test_block_lives_only_in_declared_files(name: str) -> None:
     _, marker, files = BLOCKS[name]
     stating = {path for path, body in _shipped().items() if marker in body}
     assert stating == files
+
+
+# Holds the decision in docs/adr/20261206-every-call-and-finding-brings-the-projects-direction-to-bear.md.
+def test_every_skill_carries_the_direction_or_says_why_not() -> None:
+    gone = sorted(NO_DIRECTION_BLOCK.keys() - SHIPPED_SKILLS)
+    assert not gone, f"NO_DIRECTION_BLOCK lists skills that no longer ship: {gone}"
+    shipped = _shipped()
+    carrying = {
+        skill
+        for skill in SHIPPED_SKILLS
+        if _normalize(DIRECTION) in shipped[f"{skill}/SKILL.md"]
+    }
+    unaccounted = sorted(SHIPPED_SKILLS - carrying - NO_DIRECTION_BLOCK.keys())
+    assert not unaccounted, (
+        "these skills neither carry *The project's direction* word for word nor are listed in "
+        f"NO_DIRECTION_BLOCK with why they need none: {unaccounted}"
+    )
+    both = sorted(carrying & NO_DIRECTION_BLOCK.keys())
+    assert (
+        not both
+    ), f"these skills carry the block yet NO_DIRECTION_BLOCK exempts them: {both}"
+
+
+# The user's-call block defers to *The project's direction*, so every file carrying it carries
+# the direction block too.
+def test_the_users_call_rides_with_the_direction() -> None:
+    assert BLOCKS["users-call"][2] <= BLOCKS["direction"][2]

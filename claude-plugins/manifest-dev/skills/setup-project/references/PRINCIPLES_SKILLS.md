@@ -39,7 +39,7 @@ Everything else goes somewhere else:
 ```markdown
 ---
 name: <area>-principles
-description: '<Area> principles for <project>: how its people want <area> work done, and why. Use before planning, designing, prototyping, building or reviewing <area> work in this project.'
+description: '<Area> principles for <project>: how its people want <area> work done, and why. Use before deciding on, planning, designing, prototyping, building or reviewing <area> work in this project.'
 ---
 
 Edit rule: each line is a principle with its reason and when it yields. Decisions go to the
@@ -47,6 +47,11 @@ decision records, rules a check can hold go to the check, and a line is added on
 yes, after sharpening an existing line is ruled out.
 
 - <principle> — <why>. Yields when <condition>.
+
+When someone asks for what a line here rules out — its reason reaches the case and its yield does
+not apply — ask them first whether the principle has moved or this is an exception, showing the
+line as it would read if it moved, unless they already said which, and change it only on their
+yes. With nobody to ask, keep to the line and report the conflict first.
 
 Before calling <area> work done, check it against these principles from a fresh start — a new
 session, or a reviewer who did not do the work. Fix what departs unless the person chose the
@@ -63,11 +68,11 @@ folder, never two copies. Use no term of this workflow that the skill does not e
 end where it has no such section, creating the file where the project has none — one per skill,
 saying only when to load it and where it is:
 
-`- **<Area> work** — load the \`<area>-principles\` skill (\`<path to its SKILL.md>\`) before planning, designing, building or reviewing it.`
+`- **<Area> work** — load the \`<area>-principles\` skill (\`<path to its SKILL.md>\`) before deciding on, planning, designing, building or reviewing it.`
 
 A skill about how any change is made, such as working practice, says so in both places: its
-description reads "Use before making any change in this project", and its pointer line says to load
-it before changing anything in the project.
+description reads "Use before deciding on or making any change in this project", and its pointer
+line says to load it before deciding on or changing anything in the project.
 
 ## Where content goes
 
@@ -201,12 +206,16 @@ offers. With no person present, write nothing and report the candidates with the
 
 ## Using one
 
-Before planning, designing, prototyping, building or reviewing work in an area, load the skill its
-pointer line names. A principle shapes the work. Where what was asked conflicts with a
-principle and the line's own yield does not cover the case, the principle holds unless the person
-chose the departure: they named the principle or said to set it aside, or a decision record or a
-delegation that names the departure covers it. With the person present, ask whether the principle has moved or this is an
-exception. A run with no person present builds to the principle and puts the conflict first in
+Load the skill for each area the work touches before the first call or finding on it — deciding as
+much as planning, designing, prototyping, building or reviewing — whatever its pointer line says
+about when, and again as the work reaches other areas. A principle shapes the work, and a call a
+line covers is settled by it, not asked. What was asked conflicts with a principle only where no
+way of meeting it stays inside the line, and a request that names what the line rules out is not
+met by a substitute; where it conflicts and the line's own yield does not cover
+the case, the principle holds unless the person chose the departure: they named the principle or said to set it aside, or a decision record or a
+delegation that names the departure covers it. With the person present, ask first whether the principle has moved or this is an
+exception, showing the line as it would read if it moved, unless they already said which; put
+any doubt about whether the line reaches the case into that same question. A run with no person present builds to the principle and puts the conflict first in
 what it reports: what was asked, the principle, what it built instead, and the one change that
 restores what was asked. A departure the person chose is kept, and named with the principle and
 why.
@@ -216,8 +225,9 @@ them:
 
 A project's principles skills are project skills named `<area>-principles`, with whatever area word
 the project chose, each line a principle with its reason and when it yields. Find them through the
-project context file's pointers, in whatever words those are written, and load each whose stated use
-— what its pointer line or description says it is for — covers the work under review. Apply each
+project context file's pointers, in whatever words those are written, and load each whose area —
+what its pointer line or description says it is for — the work under review touches, whatever
+either says about when. Apply each
 line to the calls it bears on in that work, whatever the skill holding it is called. These
 principles outrank the review's general standards in both directions: work that follows one raises
 no finding from a standard it departs from, and work that departs from one raises a finding where

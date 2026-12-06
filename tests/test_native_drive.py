@@ -13,6 +13,8 @@ from typing import Any
 
 import pytest
 
+from tests.drive_commit_cases import SCAFFOLD_COMMITS
+
 ROOT = Path(__file__).resolve().parents[1]
 DRIVE = ROOT / "scripts/drive-skill.sh"
 
@@ -174,6 +176,31 @@ def test_scaffold_cache_is_distinct_from_private_records(
         assert "HOST_AGENT_REQUEST:" not in result.stdout
     else:
         assert "HOST_AGENT_REQUEST:" in result.stdout, result.stderr
+
+
+@SCAFFOLD_COMMITS
+def test_native_drive_commits_only_what_the_scaffold_left(
+    tmp_path: Path, script: str, subjects: list[str], tracked: list[str]
+) -> None:
+    with tempfile.TemporaryDirectory(dir=ROOT / "verification/fixtures") as directory:
+        fixture = Path(directory)
+        (fixture / "scaffold.sh").write_text(script)
+        result = call(native_env(tmp_path), "--scaffold", str(fixture))
+    assert result.returncode == 3, result.stdout + result.stderr
+    assert "HOST_AGENT_REQUEST:" in result.stdout, result.stderr
+    project = next((tmp_path / "runs/review-code").iterdir()) / "project"
+
+    def git(*args: str) -> str:
+        return subprocess.run(
+            ["git", "-C", str(project), *args],
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout
+
+    assert git("log", "--format=%s").splitlines() == subjects
+    assert git("ls-tree", "-r", "--name-only", "HEAD").split() == tracked
+    assert git("status", "--porcelain") == ""
 
 
 def test_completed_native_result_is_finalized_as_readable_evidence(

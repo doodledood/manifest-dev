@@ -1,6 +1,6 @@
 ---
 name: working-practice-principles
-description: 'Working-practice principles for manifest-dev: how its maintainer wants any change in this project carried out, and why. Use before making any change in this project.'
+description: 'Working-practice principles for manifest-dev: how its maintainer wants any change in this project carried out, and why. Use before deciding on or making any change in this project.'
 ---
 
 Edit rule: each line is a principle with its reason and when it yields. Decisions go to the
@@ -12,6 +12,11 @@ yes, after sharpening an existing line is ruled out.
 - A problem is solved where it comes from, at the decision, rule or shared part that keeps producing problems like it, in code, design, prompts, documents and process alike, so one change removes the whole class rather than the one instance that was noticed — a patch where a problem showed leaves its cause to produce the same kind of problem elsewhere. Yields for a one-off, a problem nothing keeps producing, which stays a small fix; and when the fix is urgent or the change at the cause is large, the small fix lands first and the change at the cause follows as its own ticketed change, named by the first, for whoever owns that cause.
 - Work is sized and ordered by people's demand and by constraints beyond the build itself — reviewers' time, money, another party's wait — and never by the amount to be built, though the larger version still lands as thin slices — where building costs little next to review and waiting, holding finished work back for a batch gains nothing. Yields when a deadline outside the project fixes the scope.
 - The owner chooses the overall look and flow from rendered options, while the smaller design decisions are taken on their behalf and listed for them — two people can agree on a description and picture different things, and an owner judges best by looking. Yields for a decision that alters what people are able to do or are charged, which goes to the owner.
+
+When someone asks for what a line here rules out — its reason reaches the case and its yield does
+not apply — ask them first whether the principle has moved or this is an exception, showing the
+line as it would read if it moved, unless they already said which, and change it only on their
+yes. With nobody to ask, keep to the line and report the conflict first.
 
 Before calling any work done, check it against these principles from a fresh start — a new
 session, or a reviewer who did not do the work. Fix what departs unless the person chose the

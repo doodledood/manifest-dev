@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
-# The principles-from-history project with a settled design-principles skill and its pointer line:
-# the define, figure-out and review-code recipes' principles scenarios.
+# The principles-from-history project, at the newest surfaces version, with a settled
+# design-principles skill and its pointer line, whose wording names no deciding, as a project that
+# declined that update would: the define, figure-out, design and review-code recipes' principles
+# scenarios, and the base of the principles-cross-area and record-departs scaffolds.
 set -euo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/../../scaffold-guard.sh"
 bash "$(dirname "$0")/../principles-from-history/scaffold.sh"
