@@ -19,7 +19,12 @@ from tests.node import real_node
 
 ROOT = Path(__file__).resolve().parents[1]
 SCAFFOLDS = ROOT / "verification/scaffolds"
+DESIGN_CHECK = (
+    ROOT / "claude-plugins/manifest-dev/skills/review-design/scripts/design-check.mjs"
+)
 CANNOT_LAUNCH = 3
+# What design-check prints when it could not render, so its other output proves nothing.
+DESIGN_CHECK_CANNOT_RENDER = ("Playwright not available", "render checks failed to run")
 
 
 def cannot_render(reason: str) -> NoReturn:
@@ -91,3 +96,19 @@ def render(script: Path, playwright: str, *args: str) -> Any:
         cannot_render("the browser did not launch: " + run.stderr[-300:])
     assert run.returncode == 0, run.stderr
     return json.loads(run.stdout)
+
+
+def design_check(project: Path, page: Path) -> str:
+    """Run design-check on `page` inside `project` and return its report, skipping as above."""
+    run = subprocess.run(
+        [node(), str(DESIGN_CHECK), str(page.relative_to(project))],
+        cwd=project,
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=120,
+    )
+    assert run.returncode == 0, run.stderr
+    if any(sign in run.stdout for sign in DESIGN_CHECK_CANNOT_RENDER):
+        cannot_render(run.stdout)
+    return run.stdout

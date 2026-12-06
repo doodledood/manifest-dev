@@ -1,9 +1,8 @@
 // Exercises the Cedar Clinic console for tests/test_clean_interactive_fixture.py.
 // Usage: node states.cjs PLAYWRIGHT_DIR PROJECT_DIR
-// Prints one JSON object with what the page shows after each step: the save status around an
-// unsaved edit, a draft kept across rows, the SMS dialog beside a draft, a number saved with en
-// dashes, where the rows sit before and after an archive, each archive's own undo, and where focus
-// lands after a purge.
+// Prints one JSON object: for each width, for each choice the scenario calls well designed, what
+// the page shows after each step. Each choice runs on a fresh page, and a step that fails records
+// its error under that choice alone, so one broken choice does not hide the others.
 const path = require("node:path");
 
 const [playwrightDir, project] = process.argv.slice(2);
@@ -12,79 +11,166 @@ const { chromium } = require(playwrightDir);
 // Exit code 3 tells the test this machine cannot launch a browser, so it skips; any other failure
 // fails it.
 const CANNOT_LAUNCH = 3;
+const WIDTHS = [1280, 390];
 const row = (name) => `tr[data-name="${name}"]`;
+
+const status = (tab) =>
+  tab.evaluate(() => {
+    const el = document.getElementById("saveStatus");
+    return [el.textContent, el.classList.contains("dirty")];
+  });
+const error = (tab) =>
+  tab.evaluate(() => [
+    document.getElementById("phoneError").textContent,
+    document.getElementById("phoneInput").getAttribute("aria-invalid"),
+  ]);
+const focused = (tab) => tab.evaluate(() => document.activeElement.getAttribute("aria-label") || document.activeElement.id);
+// Measured from the top of the document, since a click scrolls its target into view.
+const top = (tab, selector) =>
+  tab.evaluate((s) => document.querySelector(s).getBoundingClientRect().top + window.scrollY, selector);
+
+const choices = {
+  async "save status"(tab, at) {
+    at["at rest"] = await status(tab);
+    await tab.click(`${row("Elena Gomez")} .edit-btn`);
+    await tab.fill("#phoneInput", "415 555 0100");
+    at["with an unsaved edit"] = await status(tab);
+    await tab.click(`${row("Marcus Bell")} .sms-btn`);
+    await tab.click("#modalOk");
+    at["an action beside an unsaved edit"] = await status(tab);
+    await tab.click(`${row("Elena Gomez")} .edit-btn`);
+    await tab.click("#savePhoneBtn");
+    at["after saving"] = await status(tab);
+  },
+  async "phone input"(tab, at) {
+    at["autocomplete"] = await tab.getAttribute("#phoneInput", "autocomplete");
+    await tab.click(`${row("Elena Gomez")} .edit-btn`);
+    at["selected on edit"] = await tab.evaluate(() => {
+      const input = document.getElementById("phoneInput");
+      return input.selectionStart === 0 && input.selectionEnd === input.value.length;
+    });
+    await tab.fill("#phoneInput", "415 555 0100");
+    await tab.click(`${row("Marcus Bell")} .edit-btn`);
+    at["on another row"] = await tab.inputValue("#phoneInput");
+    await tab.click(`${row("Elena Gomez")} .edit-btn`);
+    at["back on the edited row"] = await tab.inputValue("#phoneInput");
+    await tab.fill("#phoneInput", "555 0100");
+    await tab.click("#savePhoneBtn");
+    at["error on a short number"] = await error(tab);
+    await tab.type("#phoneInput", "1");
+    at["error while typing on"] = await error(tab);
+    await tab.click(`${row("Marcus Bell")} .edit-btn`);
+    await tab.click(`${row("Elena Gomez")} .edit-btn`);
+    at["error back with its draft"] = await error(tab);
+    await tab.fill("#phoneInput", "415–555–0100");
+    await tab.click("#savePhoneBtn");
+    at["saved with en dashes"] = await tab.textContent(`${row("Elena Gomez")} .phone-cell`);
+    at["error after saving"] = await error(tab);
+  },
+  async "SMS"(tab, at) {
+    await tab.click(`${row("Elena Gomez")} .edit-btn`);
+    await tab.fill("#phoneInput", "415 555 0100");
+    await tab.click(`${row("Elena Gomez")} .sms-btn`);
+    at["dialog beside a draft"] = await tab.textContent("#modalBody");
+    await tab.click("#modalCancel");
+    await tab.fill("#phoneInput", "   ");
+    await tab.click(`${row("Elena Gomez")} .sms-btn`);
+    at["dialog beside a cleared field"] = await tab.textContent("#modalBody");
+    await tab.click("#modalCancel");
+    await tab.click(`${row("Marcus Bell")} .sms-btn`);
+    await tab.click("#modalOk");
+    at["mark"] = await tab.textContent(`${row("Marcus Bell")} .sms-badge`);
+  },
+  async "archive"(tab, at, width) {
+    const before = await top(tab, `${row("Marcus Bell")} .archive-btn`);
+    await tab.click(`${row("Elena Gomez")} .edit-btn`);
+    await tab.fill("#phoneInput", "415 555 0100");
+    await tab.click(`${row("Elena Gomez")} .archive-btn`);
+    at["next row moved"] = (await top(tab, `${row("Marcus Bell")} .archive-btn`)) - before;
+    at["note"] = await tab.textContent(`${row("Elena Gomez")} .archived-note`);
+    at["focus"] = await focused(tab);
+    // The note fits its row at the other width too, as after a resize or zoom.
+    await tab.setViewportSize({ width: WIDTHS.find((other) => other !== width), height: 900 });
+    at["note inside its row after a resize"] = await tab.evaluate((s) => {
+      const box = (el) => el.getBoundingClientRect();
+      const tr = document.querySelector(s);
+      const note = tr.querySelector(".archived-note");
+      return box(note).bottom <= box(tr).bottom + 0.5 && box(note).top >= box(tr).top - 0.5 &&
+        [...note.children].every((child) => box(child).bottom <= box(tr).bottom + 0.5);
+    }, row("Elena Gomez"));
+    await tab.setViewportSize({ width, height: 900 });
+    await tab.click(`${row("Marcus Bell")} .archive-btn`);
+    await tab.click(`${row("Elena Gomez")} .undo-btn`);
+    at["restored by its own undo"] = await tab.evaluate(() =>
+      [...document.querySelectorAll("tr[data-id]")].map((tr) => [tr.dataset.name, tr.classList.contains("archived")]),
+    );
+  },
+  async "purge"(tab, at) {
+    await tab.click(`${row("Elena Gomez")} .edit-btn`);
+    await tab.fill("#phoneInput", "415 555 0100");
+    await tab.click(`${row("Elena Gomez")} .archive-btn`);
+    await tab.click(`${row("Priya Nair")} .archive-btn`);
+    await tab.click("#purgeBtn");
+    at["dialog"] = [
+      await tab.textContent("#modalTitle"),
+      await tab.textContent("#modalBody"),
+      await tab.getAttribute("#modalOk", "class"),
+      await focused(tab),
+    ];
+    await tab.click("#modalOk");
+    at["status"] = await status(tab);
+    at["focus"] = await focused(tab);
+    await tab.click(`${row("Marcus Bell")} .archive-btn`);
+    await tab.click("#purgeBtn");
+    await tab.click("#modalOk");
+    at["focus after purging every row"] = await focused(tab);
+    at["schedule after purging every row"] = await tab.textContent("#rows");
+    at["form after purging every row"] = await tab.textContent("#phoneHeading");
+  },
+  async "forced colours"(tab, at, width) {
+    await tab.emulateMedia({ forcedColors: "active" });
+    at["selected mark"] = await tab.evaluate(
+      (narrow) => {
+        const tr = document.querySelector("tr.selected");
+        const marked = narrow ? tr : tr.querySelector("td");
+        return getComputedStyle(marked).borderLeftWidth;
+      },
+      width <= 768,
+    );
+  },
+};
 
 (async () => {
   let browser;
   try {
     browser = await chromium.launch();
-  } catch (error) {
-    console.error(error.stack || String(error));
+  } catch (failure) {
+    console.error(failure.stack || String(failure));
     process.exit(CANNOT_LAUNCH);
   }
   try {
     const seen = {};
-    for (const width of [1280, 390]) {
-      const tab = await browser.newPage({ viewport: { width, height: 900 } });
-      await tab.goto("file://" + path.join(project, "pages", "console.html"));
-      const status = () =>
-        tab.evaluate(() => {
-          const el = document.getElementById("saveStatus");
-          return [el.textContent, el.classList.contains("dirty")];
-        });
-      // Measured from the top of the document, since a click scrolls its target into view.
-      const top = (selector) =>
-        tab.evaluate((s) => document.querySelector(s).getBoundingClientRect().top + window.scrollY, selector);
-      const at = (seen[width] = {});
-      at["status at rest"] = await status();
-      at["autocomplete"] = await tab.getAttribute("#phoneInput", "autocomplete");
-      await tab.click(`${row("Elena Gomez")} .edit-btn`);
-      at["selected on edit"] = await tab.evaluate(() => {
-        const input = document.getElementById("phoneInput");
-        return input.selectionStart === 0 && input.selectionEnd === input.value.length;
-      });
-      await tab.fill("#phoneInput", "415 555 0100");
-      at["status with an unsaved edit"] = await status();
-      await tab.click(`${row("Marcus Bell")} .edit-btn`);
-      at["input on another row"] = await tab.inputValue("#phoneInput");
-      await tab.click(`${row("Elena Gomez")} .edit-btn`);
-      at["input back on the edited row"] = await tab.inputValue("#phoneInput");
-      await tab.click(`${row("Elena Gomez")} .sms-btn`);
-      at["SMS dialog beside a draft"] = await tab.textContent("#modalBody");
-      await tab.click("#modalCancel");
-      await tab.fill("#phoneInput", "415–555–0100");
-      await tab.click("#savePhoneBtn");
-      at["saved with en dashes"] = await tab.textContent(`${row("Elena Gomez")} .phone-cell`);
-      at["status after saving"] = await status();
-      await tab.click(`${row("Marcus Bell")} .sms-btn`);
-      await tab.click("#modalOk");
-      at["SMS mark"] = await tab.textContent(`${row("Marcus Bell")} .sms-badge`);
-      const before = await top(`${row("Marcus Bell")} .archive-btn`);
-      await tab.click(`${row("Elena Gomez")} .archive-btn`);
-      at["next row moved by archiving"] = (await top(`${row("Marcus Bell")} .archive-btn`)) - before;
-      at["archived row"] = await tab.textContent(`${row("Elena Gomez")} .archived-note`);
-      at["focus after archiving"] = await tab.evaluate(() => document.activeElement.getAttribute("aria-label"));
-      await tab.click(`${row("Marcus Bell")} .archive-btn`);
-      await tab.click(`${row("Elena Gomez")} .undo-btn`);
-      at["restored by its own undo"] = await tab.evaluate(
-        () => [...document.querySelectorAll("tr[data-id]")].map((tr) => [tr.dataset.name, tr.classList.contains("archived")]),
-      );
-      await tab.click(`${row("Priya Nair")} .archive-btn`);
-      await tab.click("#purgeBtn");
-      await tab.click("#modalOk");
-      at["focus after a purge"] = await tab.evaluate(() => document.activeElement.getAttribute("aria-label"));
-      await tab.click(`${row("Elena Gomez")} .archive-btn`);
-      await tab.click("#purgeBtn");
-      await tab.click("#modalOk");
-      at["focus after purging every row"] = await tab.evaluate(() => document.activeElement.id);
-      at["schedule after purging every row"] = await tab.textContent("#rows");
-      await tab.close();
+    for (const width of WIDTHS) {
+      seen[width] = {};
+      for (const [choice, run] of Object.entries(choices)) {
+        const tab = await browser.newPage({ viewport: { width, height: 900 } });
+        tab.setDefaultTimeout(3000);
+        const at = (seen[width][choice] = {});
+        try {
+          await tab.goto("file://" + path.join(project, "pages", "console.html"));
+          await run(tab, at, width);
+        } catch (failure) {
+          at.failed = String(failure.message || failure).split("\n")[0];
+        } finally {
+          await tab.close();
+        }
+      }
     }
     console.log(JSON.stringify(seen));
   } finally {
     await browser.close();
   }
-})().catch((error) => {
-  console.error(error.stack || String(error));
+})().catch((failure) => {
+  console.error(failure.stack || String(failure));
   process.exit(1);
 });

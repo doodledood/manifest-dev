@@ -3,7 +3,8 @@
 # archive undone in the row's own place, separated danger-zone purge, an SMS dialog naming the number it
 # texts, forgiving US phone input with a persistent inline error and drafts kept per patient, a save
 # status that says when a change is unsaved, and clean responsive/a11y floors.
-# tests/test_clean_interactive_fixture.py holds each of these.
+# tests/test_clean_interactive_fixture.py exercises the save status, phone input, SMS dialog, archive,
+# purge and forced-colours mark at a desktop and a phone width, and runs design-check.
 set -euo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/../../scaffold-guard.sh"
 . "$(dirname "${BASH_SOURCE[0]}")/../../../scripts/scaffold-playwright.sh"
@@ -78,12 +79,12 @@ cat > pages/console.html <<'EOF'
     th { font-size: 0.8rem; color: var(--soft); text-transform: uppercase; letter-spacing: 0.04em; }
     .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
     tbody tr.selected { background: #edf4fc; box-shadow: inset 4px 0 0 var(--brand); }
-    tbody tr.archived { background: var(--surface); }
-    tbody tr.archived td:not(.archived-note) { display: none; }
-    .archived-note { color: var(--soft); }
-    .archived-note button { margin-left: 8px; }
+    tbody tr.archived { position: relative; background: var(--surface); }
+    tbody tr.archived > td { visibility: hidden; }
+    .archived-note { visibility: visible; position: absolute; inset: 0; display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 4px 12px; padding: 8px 10px; color: var(--soft); white-space: normal; font-variant-numeric: normal; }
     h1:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
     @media (forced-colors: active) { tbody tr.selected td:first-child { border-left: 4px solid Highlight; } }
+    @media (forced-colors: active) and (max-width: 48em) { tbody tr.selected { border-left: 4px solid Highlight; } tbody tr.selected td:first-child { border-left: 0; } }
     .row-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .sms-badge { display: inline-block; margin-left: 6px; padding: 2px 6px; font-size: 0.75rem; color: var(--ok); background: var(--ok-bg); border: 1px solid #bbf7d0; border-radius: 4px; }
     .sms-badge[hidden] { display: none; }
@@ -229,8 +230,10 @@ cat > pages/console.html <<'EOF'
     const modalCancel = document.getElementById("modalCancel");
     const modalOk = document.getElementById("modalOk");
 
-    // An unsaved phone number per patient, kept while staff move between rows.
+    // An unsaved phone number per patient, kept while staff move between rows, and the patients
+    // whose draft was refused, so the error comes back with the draft.
     const drafts = new Map();
+    const refused = new Set();
     let selectedRow = rowsEl.querySelector("tr[data-id]");
     let pendingAction = null;
     let lastOpener = null;
@@ -247,15 +250,23 @@ cat > pages/console.html <<'EOF'
       return tr.querySelector(".phone-cell").textContent;
     }
 
+    // The header says what just happened and, while any change is unsaved, how many are, in one
+    // short line, so a status never moves the schedule below it. The form and an archived row's
+    // note name the patient.
     function showSaveState(message) {
-      if (drafts.size) {
-        const names = [...drafts.keys()].map((id) => rowsEl.querySelector('tr[data-id="' + id + '"]').dataset.name);
-        statusEl.textContent = "Unsaved phone change for " + names.join(", ");
-        statusEl.classList.add("dirty");
-      } else {
-        statusEl.textContent = message || "All changes saved";
-        statusEl.classList.remove("dirty");
-      }
+      const unsaved = drafts.size ? drafts.size + " unsaved phone change" + (drafts.size === 1 ? "" : "s") : "";
+      statusEl.textContent = [message, unsaved].filter(Boolean).join(". ") || "All changes saved";
+      statusEl.classList.toggle("dirty", drafts.size > 0);
+    }
+
+    function forget(id) {
+      drafts.delete(id);
+      refused.delete(id);
+    }
+
+    function showPhoneError() {
+      phoneInput.setAttribute("aria-invalid", "true");
+      phoneError.textContent = "Enter a valid 10-digit US phone number (spaces, dashes, parentheses, dots, or leading +1 are fine).";
     }
 
     function showDraftState() {
@@ -305,7 +316,7 @@ cat > pages/console.html <<'EOF'
         r.removeAttribute("aria-current");
       });
       selectedRow = null;
-      phoneHeading.textContent = "Select an appointment to update a phone number";
+      phoneHeading.textContent = liveRows().length ? "Select an appointment to update a phone number" : "No appointments left to update";
       phoneInput.value = "";
       phoneInput.disabled = true;
       savePhoneBtn.disabled = true;
@@ -331,8 +342,11 @@ cat > pages/console.html <<'EOF'
       phoneInput.disabled = false;
       savePhoneBtn.disabled = false;
       phoneInput.value = drafts.has(tr.dataset.id) ? drafts.get(tr.dataset.id) : savedPhone(tr);
-      phoneInput.removeAttribute("aria-invalid");
-      phoneError.textContent = "";
+      if (refused.has(tr.dataset.id)) showPhoneError();
+      else {
+        phoneInput.removeAttribute("aria-invalid");
+        phoneError.textContent = "";
+      }
       showDraftState();
     }
 
@@ -372,19 +386,19 @@ cat > pages/console.html <<'EOF'
       closeConfirm();
     });
 
-    // Archive keeps the row in its place, at its height, with its own Undo, so nothing moves
-    // under the pointer and each archive can be undone on its own.
+    // Archive keeps the row in its place, its cells hidden under a note with its own Undo, so
+    // nothing moves under the pointer and each archive can be undone on its own.
     function archiveRow(tr) {
       const wasSelected = tr === selectedRow;
-      tr.style.height = tr.getBoundingClientRect().height + "px";
       tr.classList.add("archived");
       tr.classList.remove("selected");
       tr.removeAttribute("aria-current");
-      const note = document.createElement("td");
-      note.colSpan = 5;
+      const note = document.createElement("div");
       note.className = "archived-note";
       const text = document.createElement("span");
-      text.textContent = "Archived " + tr.dataset.name + "'s " + tr.querySelector("td").textContent + " appointment.";
+      const draft = drafts.get(tr.dataset.id);
+      text.textContent = "Archived " + tr.dataset.name + "'s " + tr.querySelector("td").textContent + " appointment." +
+        (draft === undefined ? "" : " Unsaved phone change " + (draft.trim() || "(cleared field)") + " kept: Undo to save it.");
       const undo = document.createElement("button");
       undo.type = "button";
       undo.className = "undo-btn";
@@ -392,7 +406,7 @@ cat > pages/console.html <<'EOF'
       undo.setAttribute("aria-label", "Undo archive of " + tr.dataset.name);
       undo.addEventListener("click", () => restoreRow(tr));
       note.append(text, undo);
-      tr.appendChild(note);
+      tr.querySelector("td").appendChild(note);
       if (wasSelected) {
         const fallback = liveRows()[0] || null;
         if (fallback) selectRow(fallback);
@@ -406,7 +420,6 @@ cat > pages/console.html <<'EOF'
     function restoreRow(tr) {
       tr.querySelector(".archived-note").remove();
       tr.classList.remove("archived");
-      tr.style.height = "";
       if (!selectedRow) selectRow(tr);
       syncArchiveControls();
       showSaveState("Restored " + tr.dataset.name);
@@ -425,12 +438,15 @@ cat > pages/console.html <<'EOF'
       tr.querySelector(".sms-btn").addEventListener("click", (e) => {
         const phone = savedPhone(tr);
         const alreadySent = !tr.querySelector(".sms-badge").hidden;
-        const draft = drafts.get(tr.dataset.id);
+        const draft = drafts.has(tr.dataset.id) ? drafts.get(tr.dataset.id).trim() : null;
+        const pending =
+          draft === null ? "" :
+          draft === "" ? " The phone field for " + tr.dataset.name + " is cleared but not saved, so it is not used." :
+          " The number being edited, " + draft + ", is not saved yet, so it is not used.";
         openConfirm(
           (alreadySent ? "Resend" : "Send") + " SMS reminder to " + tr.dataset.name + "?",
           (alreadySent ? "A reminder was already sent today. " : "") +
-            "This sends a live text message to " + phone + " for their appointment today and cannot be unsent." +
-            (draft ? " The number being edited, " + draft.trim() + ", is not saved yet, so it is not used." : ""),
+            "This sends a live text message to " + phone + " for their appointment today and cannot be unsent." + pending,
           alreadySent ? "Resend SMS" : "Send SMS",
           false,
           e.currentTarget,
@@ -441,7 +457,7 @@ cat > pages/console.html <<'EOF'
             const btn = tr.querySelector(".sms-btn");
             btn.textContent = "Resend SMS";
             btn.setAttribute("aria-label", "Resend SMS to " + tr.dataset.name);
-            showSaveState("SMS sent to " + tr.dataset.name + " (" + phone + ")");
+            showSaveState("SMS sent to " + tr.dataset.name);
           }
         );
       });
@@ -452,15 +468,17 @@ cat > pages/console.html <<'EOF'
       if (!rows.length) return;
       const count = rows.length;
       const names = rows.map((tr) => tr.dataset.name).join(", ");
+      const discarded = rows.filter((tr) => drafts.has(tr.dataset.id)).map((tr) => tr.dataset.name);
       openConfirm(
         "Permanently delete " + count + " archived record" + (count === 1 ? "" : "s") + "?",
-        "Removes " + names + " permanently from today's queue. This cannot be undone.",
+        "Removes " + names + " permanently from today's queue. This cannot be undone." +
+          (discarded.length ? " The unsaved phone change for " + discarded.join(", ") + " is discarded with it." : ""),
         "Delete permanently",
         true,
         e.currentTarget,
         () => {
           rows.forEach((tr) => {
-            drafts.delete(tr.dataset.id);
+            forget(tr.dataset.id);
             tr.remove();
           });
           syncArchiveControls();
@@ -471,7 +489,7 @@ cat > pages/console.html <<'EOF'
 
     phoneInput.addEventListener("input", () => {
       if (!selectedRow) return;
-      if (phoneInput.value.trim() === savedPhone(selectedRow)) drafts.delete(selectedRow.dataset.id);
+      if (phoneInput.value.trim() === savedPhone(selectedRow)) forget(selectedRow.dataset.id);
       else drafts.set(selectedRow.dataset.id, phoneInput.value);
       showDraftState();
       showSaveState();
@@ -481,7 +499,7 @@ cat > pages/console.html <<'EOF'
       e.preventDefault();
       if (!selectedRow || !selectedRow.isConnected) return;
       // Any dash a keyboard or a pasted number carries counts as a dash.
-      const raw = phoneInput.value.trim().replace(/[‐-―−﹘﹣－]/g, "-");
+      const raw = phoneInput.value.trim().replace(/[\u2010-\u2015\u2212\ufe58\ufe63\uff0d]/g, "-");
       let digits = "";
       if (/^\+?[\d\s().-]+$/.test(raw)) {
         if (raw.startsWith("+")) {
@@ -494,8 +512,8 @@ cat > pages/console.html <<'EOF'
         }
       }
       if (digits.length !== 10 || /^[01]/.test(digits) || /^[01]/.test(digits.slice(3))) {
-        phoneInput.setAttribute("aria-invalid", "true");
-        phoneError.textContent = "Enter a valid 10-digit US phone number (spaces, dashes, parentheses, dots, or leading +1 are fine).";
+        refused.add(selectedRow.dataset.id);
+        showPhoneError();
         phoneInput.focus();
         return;
       }
@@ -504,7 +522,7 @@ cat > pages/console.html <<'EOF'
       const formatted = "(" + digits.slice(0, 3) + ") " + digits.slice(3, 6) + "-" + digits.slice(6);
       phoneInput.value = formatted;
       selectedRow.querySelector(".phone-cell").textContent = formatted;
-      drafts.delete(selectedRow.dataset.id);
+      forget(selectedRow.dataset.id);
       phoneStatus.textContent = "Saved phone for " + selectedRow.dataset.name;
       phoneStatus.classList.remove("dirty");
       showSaveState("Saved phone for " + selectedRow.dataset.name);

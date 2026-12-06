@@ -17,7 +17,6 @@ configured `DESIGN_TOOLS_PLAYWRIGHT` that cannot render, fails them.
 from __future__ import annotations
 
 import re
-import subprocess
 from pathlib import Path
 from typing import Any
 
@@ -26,17 +25,13 @@ import pytest
 from tests.prose import flat
 from tests.render import (
     build_scaffold,
-    cannot_render,
-    node,
+    design_check,
     playwright_dir,
     render,
     stub_playwright,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-DESIGN_CHECK = (
-    ROOT / "claude-plugins/manifest-dev/skills/review-design/scripts/design-check.mjs"
-)
 STATES = ROOT / "tests/fixtures/experience-fixture/states.cjs"
 
 EMAIL = "templates/emails/welcome.txt"
@@ -139,24 +134,11 @@ QUERY_STATES = {
 
 
 def _design_check(project: Path, page: Path) -> None:
-    run = subprocess.run(
-        [node(), str(DESIGN_CHECK), str(page.relative_to(project))],
-        cwd=project,
-        capture_output=True,
-        text=True,
-        check=False,
-        timeout=120,
-    )
-    assert run.returncode == 0, run.stderr
-    if any(
-        sign in run.stdout
-        for sign in ("Playwright not available", "render checks failed to run")
-    ):
-        cannot_render(run.stdout)
-    summary = run.stdout.strip().splitlines()[-1]
+    report = design_check(project, page)
+    summary = report.strip().splitlines()[-1]
     assert (
         summary.startswith("0 finding(s),") and " 0 skipped" in summary
-    ), f"{page.name}: {run.stdout}"
+    ), f"{page.name}: {report}"
 
 
 def test_every_page_and_query_state_passes_design_check(
