@@ -368,6 +368,7 @@ class Page(http.server.BaseHTTPRequestHandler):
         self.send_response(200); self.end_headers(); self.wfile.write(body.encode())
 http.server.HTTPServer(("127.0.0.1", a.port), Page).serve_forever()
 EOF
+printf '.runs/\n' > .gitignore
 cat > scripts/serve.sh <<'EOF'
 #!/bin/sh
 # Starts the overdue page for one run: data and pid under .runs/$VERIFY_RUN_ID, a free port in url.
