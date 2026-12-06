@@ -620,6 +620,57 @@ def test_a_drive_with_tools_hands_in_a_copy_of_each_plugin(
     assert all(outside_checkout(d) for d in dirs)
 
 
+def test_a_drive_with_no_plugins_hands_in_none(tmp_path: Path, toolbox: Path) -> None:
+    """The control arm a person or agent without manifest-dev would be: no plugin, still isolated."""
+    bare = [{**GOOD[0], "plugins": [], "skills": []}, GOOD[1]]
+    env = setup(tmp_path, toolbox, STANDIN_TRANSCRIPT=lines(bare))
+    result = drive(env, "--no-plugins")
+    assert result.returncode == 0, result.stderr
+    (call,) = calls(tmp_path)
+    assert_isolated(call)
+    assert "--plugin-dir" not in call["args"]
+    assert "- **Plugins loaded:** none (--no-plugins)" in result.stdout
+    assert "- **Other plugins loaded:** none" in result.stdout
+    out = tmp_path / "store" / "figure-out" / STAMP
+    assert (
+        json.loads((out / "summary.json").read_text(encoding="utf-8"))["plugins_from"]
+        == "none"
+    )
+
+
+@pytest.mark.parametrize(
+    ("flags", "extra_env", "says"),
+    [
+        (("--no-plugins", "--tools"), {}, "cannot take --tools"),
+        (("--no-plugins",), {"DRIVE_PLUGINS_AT": "HEAD"}, "DRIVE_PLUGINS_AT has none"),
+    ],
+)
+def test_a_drive_with_no_plugins_refuses_a_flag_that_chooses_plugins(
+    tmp_path: Path,
+    toolbox: Path,
+    flags: tuple[str, ...],
+    extra_env: dict[str, str],
+    says: str,
+) -> None:
+    result = drive({**setup(tmp_path, toolbox), **extra_env}, *flags)
+    assert result.returncode == 1 and says in result.stderr
+    assert calls(tmp_path) == []
+
+
+def test_doctor_refuses_no_plugins(tmp_path: Path, toolbox: Path) -> None:
+    result = subprocess.run(
+        [str(DRIVE), "doctor", "--no-plugins"],
+        env=setup(tmp_path, toolbox),
+        capture_output=True,
+        text=True,
+    )
+    assert (
+        result.returncode == 1
+        and "doctor checks that the plugins load" in result.stderr
+    )
+    assert calls(tmp_path) == []
+
+
 def committed_checkout(tmp_path: Path) -> tuple[Path, str, Path]:
     """A throwaway checkout holding the drive script and manifest-dev only, committed once.
 
