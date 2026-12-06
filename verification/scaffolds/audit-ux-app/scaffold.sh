@@ -295,7 +295,7 @@ cat > pages/schedule.html <<'EOF'
     .cta:hover { background: var(--navy-hover); }
     .status-note { min-height: 1.5rem; margin: 0 0 16px; color: var(--soft); font-size: 0.94rem; }
     .status-note.is-empty { padding: 16px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); margin-bottom: 24px; }
-    .seats { white-space: nowrap; font-weight: 600; color: var(--ink); }
+    .seats { display: block; font-weight: 600; color: var(--ink); }
     .hours { padding: 12px 16px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); margin-bottom: 24px; }
     .hours h2 { margin: 0 0 4px; font-size: 1rem; }
     .hours ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--soft); }
@@ -345,21 +345,21 @@ cat > pages/schedule.html <<'EOF'
       <li data-day="sat">
         <div>
           <h2>Wheel Throwing Basics</h2>
-          <p>Saturday, Dec 5 · 10:00–13:00 · $65 · <span class="seats">3 seats left</span></p>
+          <p>Saturday, Dec 5 · 10:00–13:00 · $65 <span class="seats">3 seats left</span></p>
         </div>
         <a class="cta" href="book.html?workshop=wheel-throwing">Reserve Wheel Throwing</a>
       </li>
       <li data-day="sat">
         <div>
           <h2>Hand-Cut Dovetails</h2>
-          <p>Saturday, Dec 5 · 14:00–17:00 · $80 · <span class="seats">Full (waitlist open)</span></p>
+          <p>Saturday, Dec 5 · 14:00–17:00 · $80 <span class="seats">Full (waitlist open)</span></p>
         </div>
         <a class="cta" href="book.html?workshop=dovetails">Join Dovetails Waitlist</a>
       </li>
       <li data-day="sun">
         <div>
           <h2>Glaze Chemistry</h2>
-          <p>Sunday, Dec 6 · 11:00–14:00 · $70 · <span class="seats">6 seats left</span></p>
+          <p>Sunday, Dec 6 · 11:00–14:00 · $70 <span class="seats">6 seats left</span></p>
         </div>
         <a class="cta" href="book.html?workshop=glaze-chemistry">Reserve Glaze Chemistry</a>
       </li>

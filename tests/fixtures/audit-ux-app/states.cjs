@@ -88,6 +88,18 @@ const CANNOT_LAUNCH = 3;
       await fill("sam@example.com");
       seen["booked dovetails"] = await form();
     });
+    await step("schedule at 320", async () => {
+      await tab.setViewportSize({ width: 320, height: 800 });
+      await open("schedule.html");
+      // Each seat status and the text the line shows before it, so a line that starts with a
+      // separator shows up.
+      seen["schedule seat lines"] = await tab.evaluate(() =>
+        [...document.querySelectorAll(".seats")].map((seats) => [
+          (seats.previousSibling ? seats.previousSibling.textContent : "").trim().slice(-1),
+          getComputedStyle(seats).display,
+        ]),
+      );
+    });
     console.log(JSON.stringify(seen));
   } finally {
     await browser.close();
