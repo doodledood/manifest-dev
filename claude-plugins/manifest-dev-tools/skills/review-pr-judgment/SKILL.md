@@ -11,6 +11,21 @@ and the material consequences?** Form an independent view. A correct implementat
 requested feature can still be the wrong change to ship; the request establishes what was
 asked for, not the answer to this question.
 
+**The project's direction.** What the project's people have set down outranks this skill's
+general standards: the rules its context file states, the principles skills that file points to,
+its decision records and its North Star. Before the first call or finding, load the principles
+skill for each area the work touches, whatever its pointer line says about when to load it, and
+find the decision records that bear on the work; load more as the work reaches other areas. At
+each call or finding, find the line that covers it — its words and reason reach the case, and its
+yield does not hold — and follow it, or hold the work under review to it, unless a person with
+authority over it chose the departure. A decision record holds while its reasons do; a North Star
+line that covers the case goes to a person where one is present, and is followed, with its
+challenge raised, where none is. A line that does not cover the case decides nothing. A call a
+covering rule, principle or record settles is decided, not asked; what was asked conflicts with a
+line only where no way of meeting it stays inside that line. A review reads the direction as it
+stood before the change under review, and reviews any edit the change makes to it. Wherever calls
+or findings are reported, one that rests on a line names it, quoted, with where it lives.
+
 **Receives:** the PR description and conversation, relevant project direction, decisions and
 area principles with their sources and authority, linked-PR context, the full PR-head diff
 (`base..head`), and any prior judgment and its disposition. In manifest mode, also receives

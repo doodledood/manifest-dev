@@ -1,0 +1,103 @@
+# ADR: Every skill that decides or judges brings the project's direction to bear, and a line that covers a call settles it
+
+## Status
+Accepted
+
+## Area
+Project context
+
+## Decided by
+The user, for the rule: every shipped skill that makes a call on the work or reports findings about it — figure-out, define, do and the chain `auto` runs, `done`, the reviewers and the audits — looks up the project's principles skills, decision records and North Star unprompted and brings them to bear; figure-out's loading of principles skills moves out of its optional probes; the shared per-call check consults the project's direction; and the pointer and description templates name deciding, shipped as surfaces v30 with an upgrade path, all in one pull request. An agent in an unattended run, with no review, for the rest: one shared block carried word for word by every such skill, which skills are exempt and why, the order of the per-call check, narrowing the conflict ask to a request no way of meeting fits inside the line, a review reading the direction as it stood before the change, and the wording of the skills, tests and recipes.
+
+## Context
+A person talking a design through with figure-out in a project whose principles skill already
+settled the question had to tell it to consider the principles before it did. Reading the skills
+showed why that can happen. No skill was required to bring the project's direction to bear: each
+decided alone. figure-out loaded a principles skill in its *Probes* section, beside optional task
+files whose content it was told to "fold in what's load-bearing and ignore the rest", with no
+timing. The shared per-call check (the user's-call block in figure-out, define, do, done,
+escalate and run-ticket) consulted only Taste entries, so its report slot read "the entry followed,
+or that no entry applied" even where a principle had decided the call. The pointer lines that tell
+a session when to load a principles skill listed planning, designing, building and reviewing, but
+never deciding. Where a skill did load a principle, the text framed it as a conflict to ask about,
+so one run asked the person whether a principle still held on a request the principle could be met
+inside. Reviewers each had their own partial lookup: review-code through its context-file pointer,
+review-pr through its judgment pass, audit-ux by named skills, and others none.
+
+Behavior drives on clean sessions of the skills before this change passed every principle scenario
+written for it (8 of 8), so the failure is intermittent rather than reproducible in those
+scenarios; the one failure seen was a confounded run. The decision rests on the structural gaps
+above and on the owner's report of the failure in use.
+
+## Decision
+Every shipped skill that makes a call on the work or reports findings about it carries one block,
+*The project's direction*, word for word: what the project's people have set down — its context
+file's rules, the principles skills that file points to, its decision records and its North Star
+— outranks the skill's general standards. Before its first call or finding the skill loads the
+principles skill for each area the work touches, whatever the pointer line says about when, and
+finds the decision records that bear on the work, loading more as the work reaches other areas. A
+line covers a case when its words and reason reach it and its yield does not hold; a covering rule,
+principle or record settles the call — decided, not asked — unless a person with authority chose
+the departure. A decision record holds while its reasons do, and a North Star line that covers the
+case goes to a person where one is present and is followed, with its challenge raised, where none
+is. What was asked conflicts with a line only where no way of meeting it stays inside that line. A
+review reads the direction as it stood before the change under review and reviews any edit the
+change makes to it, so a change cannot relax the rule it is judged by. Wherever calls or findings
+are reported, one that rests on a line names it, quoted, with where it lives.
+
+The shared per-call check follows an applicable delegation first, then the line of the project's
+direction that covers the call, then Taste entries, and reports what decided each call — the line or
+entry followed, or that none applied. figure-out reads the direction in its loading layer once the
+investigation concerns a project, before its next reply, and each further area's principles skill
+as the talk reaches it, whatever the flags. The partial lookups in define, review-code, review-pr
+and audit-ux fold into the block, keeping only what is specific to each.
+
+Skills that make no call of their own are exempt, each named with its reason: wrappers whose calls
+are made by a skill that carries the block (auto, hillclimb, create-principles-skill,
+figure-out-team, and the audits that run as a figure-out read), the read-only lifecycle check, the
+installer of the surfaces the block reads, and skills that explain or relay without judging work.
+
+Surfaces v30 adds deciding to the moments the pointer-line and description templates name, and
+the working-practice line reads "before deciding on or changing anything"; a v29 project takes it
+through `upgrades/v29-to-current.md`.
+
+## Alternatives Considered
+- **Strengthen figure-out's own paragraph only**: move it and add timing, leaving other skills as
+  they were — rejected: the owner reported principles missed at design time too, and every other
+  skill that decides or judges had the same gap.
+- **A per-skill sentence in each skill's own words**: rejected: copies in different words drift,
+  which is why the user's-call block is shared and locked; one block lets one test hold every copy.
+- **Treat the North Star like a principle**: rejected: the project's conventions say a North Star
+  informs and never binds, and that a covering line goes to a person, which the block keeps.
+- **Keep the conflict ask as it was**: rejected: it fired on requests that could be met inside the
+  principle, handing back to the person a call the principle had settled.
+
+## Consequences
+
+### Positive
+- A covering principle, rule or record settles a call in every skill that decides or judges,
+  without the person having to remind it, and the report names the line.
+- A new skill cannot ship deciding or judging without the block: the registry test fails until it
+  carries the block or is listed exempt with a reason.
+- A review cannot be argued past by a change that edits the rule it is judged by.
+
+### Negative
+- Every carrier's always-loaded body grows by one paragraph, read on every run, including runs in
+  projects with no direction set down.
+- Helpers that receive principles from their caller (review-pr's) may load them again.
+- The drives that exercised this change could not show the original failure on clean sessions, so
+  its effect on that failure is unmeasured.
+
+## Enforced by
+partly — `tests/test_shared_blocks.py`: `test_block_is_verbatim_in_each_file[direction]` and
+`test_block_lives_only_in_declared_files[direction]` fail when a carrier drops or alters the block,
+and `test_every_skill_carries_the_direction_or_says_why_not` fails when a shipped skill neither
+carries it nor is listed exempt; `[users-call]` pins the per-call check's order and report slot.
+Whether a run follows the block stays judgment, checked by the drive scenarios in
+`verification/recipes/figure-out.md`, `define.md`, `design.md` and `review-code.md`.
+
+## Source
+- Session: a figure-out investigation and a define/do run on why principles were not consulted unprompted, 2026-12-06.
+- Amends 20261012-taste-is-checked-per-call-and-captured-from-explained-reversals: the per-call check consults the project's direction before Taste, and reports the line or entry followed.
+- Amends 20261109-area-principles-live-in-project-skills: every skill that decides or judges loads the principles skills for the areas the work touches, whatever the pointer line says about when, and a shipped file may carry the shared block in place of pointing to the method.
+- Related: 20261117-a-review-holds-work-to-the-projects-principles-unless-a-person-chose-the-departure, 20261026-north-star-lines-and-strategy-records-get-a-fit-check, 20261026-decision-records-give-grounds-not-a-veto

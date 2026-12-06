@@ -8,13 +8,28 @@ user-invocable: true
 
 Audit a change along **one** review dimension and report findings. Load only that dimension's reference, plus `references/PROJECT_PRINCIPLES.md` where the project has principles skills.
 
+**The project's direction.** What the project's people have set down outranks this skill's
+general standards: the rules its context file states, the principles skills that file points to,
+its decision records and its North Star. Before the first call or finding, load the principles
+skill for each area the work touches, whatever its pointer line says about when to load it, and
+find the decision records that bear on the work; load more as the work reaches other areas. At
+each call or finding, find the line that covers it — its words and reason reach the case, and its
+yield does not hold — and follow it, or hold the work under review to it, unless a person with
+authority over it chose the departure. A decision record holds while its reasons do; a North Star
+line that covers the case goes to a person where one is present, and is followed, with its
+challenge raised, where none is. A line that does not cover the case decides nothing. A call a
+covering rule, principle or record settles is decided, not asked; what was asked conflicts with a
+line only where no way of meeting it stays inside that line. A review reads the direction as it
+stood before the change under review, and reviews any edit the change makes to it. Wherever calls
+or findings are reported, one that rests on a line names it, quoted, with where it lives.
+
 ## Input
 
 `$ARGUMENTS` carries the **dimension** plus optional scope, e.g. `dimension=code-bugs` or `code-bugs src/foo.ts`. A caller requesting a gate verdict also supplies the claims to assess and any deliberately required severity, category or approval policy. A Manifest gate carries its claim and source authority; its Evidence names the dimension. If no dimension is given, list the available dimensions and ask which one — one invocation, one dimension. With no one to ask, report BLOCKED: no dimension was named, and naming one settles it.
 
 ## Dimensions
 
-Load `references/<dimension>.md` for the requested dimension and follow it. Its standards are opinionated defaults: where a rule the user stated, in the session or a context file, or a convention the project states or documents (not a pattern its code merely repeats) differs, that rule governs, a change following it raises no finding, and the report names the rule applied — except a Critical finding on the ladder below, which is still reported, naming the rule that produced it. Before reviewing, read the project context file's pointers to principles skills — project skills named `<area>-principles`, whatever the area word (`../setup-project/references/PRINCIPLES_SKILLS.md`); where there are any, also load `references/PROJECT_PRINCIPLES.md` and follow it: a project's principles govern a review in both directions. Classify findings by consequence; the caller chooses the acceptance threshold and handling policy.
+Load `references/<dimension>.md` for the requested dimension and follow it. Its standards are opinionated defaults: where a rule the user stated, in the session or a context file, or a convention the project states or documents (not a pattern its code merely repeats) differs, that rule governs, a change following it raises no finding, and the report names the rule applied — except a Critical finding on the ladder below, which is still reported, naming the rule that produced it. Where *The project's direction* loads any principles skill (`../setup-project/references/PRINCIPLES_SKILLS.md`), also load `references/PROJECT_PRINCIPLES.md` and follow it: a project's principles govern a review in both directions. Classify findings by consequence; the caller chooses the acceptance threshold and handling policy.
 
 | Dimension | Reference | Role |
 |-----------|-----------|------|

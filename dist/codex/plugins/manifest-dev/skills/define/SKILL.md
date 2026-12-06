@@ -48,11 +48,27 @@ unattended caller is asked nothing: decide each call within its delegation and
 record each material one as an `(auto)` item whose `ASM-*` names the rationale
 and impact if wrong.
 
+**The project's direction.** What the project's people have set down outranks this skill's
+general standards: the rules its context file states, the principles skills that file points to,
+its decision records and its North Star. Before the first call or finding, load the principles
+skill for each area the work touches, whatever its pointer line says about when to load it, and
+find the decision records that bear on the work; load more as the work reaches other areas. At
+each call or finding, find the line that covers it — its words and reason reach the case, and its
+yield does not hold — and follow it, or hold the work under review to it, unless a person with
+authority over it chose the departure. A decision record holds while its reasons do; a North Star
+line that covers the case goes to a person where one is present, and is followed, with its
+challenge raised, where none is. A line that does not cover the case decides nothing. A call a
+covering rule, principle or record settles is decided, not asked; what was asked conflicts with a
+line only where no way of meeting it stays inside that line. A review reads the direction as it
+stood before the change under review, and reviews any edit the change makes to it. Wherever calls
+or findings are reported, one that rests on a line names it, quoted, with where it lives.
+
 **The user's call.** A decision is the user's call when two careful people with
 the same evidence could reasonably decide it differently, and the difference
 would matter to the user. Test each material decision against that sentence;
-your own confidence does not settle it. At a user's call, first honor any explicit retained decision or applicable delegation; then check the user's Taste
-entries — ratified preferences in a `## Taste` section of a loaded memory file.
+your own confidence does not settle it. At a user's call, first honor any explicit retained decision or applicable delegation; then
+follow the line of the project's direction that covers it, as *The project's direction* says;
+then check the user's Taste entries — ratified preferences in a `## Taste` section of a loaded memory file.
 Follow an entry only where it clearly bears: it speaks to this kind of call, and
 following it would change the choice. A general lean that would tilt almost any
 call, such as less effort or lower cost, does not bear on its own. Otherwise
@@ -60,8 +76,8 @@ decide on the evidence. Wherever decisions are reported, list first each decisio
 reopened, with the reason set aside and what reversing would cost, then each
 record a person holds that the run raised to them, with its case, then each
 rejection record the run could not write, with its exact text, then the
-user's calls, each with the alternative not taken and what decided it — the entry
-followed, or that no entry applied.
+user's calls, each with the alternative not taken and what decided it — the line or
+entry followed, or that none applied.
 
 **Taste on reversal.** When the user, present in the session, reverses a call an
 earlier run made and states why, and the reason is a preference another user
@@ -243,17 +259,17 @@ changed in a `PG-*` is adjusting it — and each adjusted or omitted one is name
 with why: the rule that overrides it, or what makes it clearly inapplicable. A reader can then
 tell a Default set aside on purpose from one lost. The context file's outcome rules —
 naming, structure, architecture — also constrain the shape the Manifest specifies,
-not only which Defaults it drops. Where the project context file points to a principles skill
-for an area the work touches — a project skill holding how the project's people want that area's
-work done — load it: its principles constrain that shape too and outrank a conflicting Default, and a
-principle the result must not depart from becomes a gate citing the skill as its source. Check
+not only which Defaults it drops. The principles skills *The project's direction* loads constrain
+that shape too and outrank a conflicting Default, and a principle the result must not depart from
+becomes a gate citing the skill as its source. Check
 project principles through the Manifest's bounded review gates rather than an open-ended re-check
 loop: review skills that load project principles (`review-code` and its `context-file-adherence`
 dimension) hold artifact-level principles on their existing gates, and any area principles skill
 those gates do not cover — such as process principles on how measurements or work are run, or
 prompt work with no `context-file-adherence` gate — gets a look-once check rather than repeating
 from a fresh start until nothing departs. Where
-what was asked conflicts with a principle and that line's own yield does not cover the case, the
+what was asked conflicts with a principle — no way of meeting it stays inside the line — and that
+line's own yield does not cover the case, the
 principle holds unless the user chose the departure: they named the principle or said to set it
 aside, or a decision record or a delegation that names the departure covers it. With the user present, ask whether the
 principle has moved or this is an exception. For an unattended caller, encode the principle's

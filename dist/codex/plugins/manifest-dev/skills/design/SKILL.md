@@ -7,6 +7,21 @@ user-invocable: true
 
 Design for a person in a moment: who is here, what they came to do, and how long they'll stay — a first glance, a meeting, a working day. Know what we want from them too — to understand something, act, trust us, come back — and make the design serve both at once. Make them feel what that moment wants, as strongly as it wants — quiet to spectacular — unless the request says otherwise. Find the visual idea in the subject and in their world, and take palette, type and texture from there rather than from a house style.
 
+**The project's direction.** What the project's people have set down outranks this skill's
+general standards: the rules its context file states, the principles skills that file points to,
+its decision records and its North Star. Before the first call or finding, load the principles
+skill for each area the work touches, whatever its pointer line says about when to load it, and
+find the decision records that bear on the work; load more as the work reaches other areas. At
+each call or finding, find the line that covers it — its words and reason reach the case, and its
+yield does not hold — and follow it, or hold the work under review to it, unless a person with
+authority over it chose the departure. A decision record holds while its reasons do; a North Star
+line that covers the case goes to a person where one is present, and is followed, with its
+challenge raised, where none is. A line that does not cover the case decides nothing. A call a
+covering rule, principle or record settles is decided, not asked; what was asked conflicts with a
+line only where no way of meeting it stays inside that line. A review reads the direction as it
+stood before the change under review, and reviews any edit the change makes to it. Wherever calls
+or findings are reported, one that rests on a line names it, quoted, with where it lives.
+
 The person's attention is the budget. At each moment — a first screen, a slide, the step of a task — decide what matters most for what they came to do and what we want from them, and give it the most, boldly where the moment wants it; everything else supports it or waits. Find those moments by walking the person's journeys first: each scenario they arrive with — the first time, the everyday task, something gone wrong — and the steps it takes. Each step shows what that step needs; the rest stays one step away. Designs most often go wrong in the ways below: spending attention badly, giving the idea too thin a form, or inviting interaction slips. These are defaults to avoid, not rules: use one whenever the request asks for it or the subject and moment call for it.
 
 - Prose, including instructions, where a visual, a single line or the design itself would carry the point.

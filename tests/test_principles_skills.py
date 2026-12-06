@@ -3,7 +3,8 @@
 The method — what a line must be, the skill's shape, the pointer line, which areas are worth a
 skill, and how lines are written and pruned — lives in setup-project's PRINCIPLES_SKILLS.md
 alone. Every other shipped file that works with a principles skill points there, so the copies
-cannot drift. create-principles-skill stays a thin wrapper over figure-out that points there too.
+cannot drift — or carries the shared *The project's direction* block, which states how any skill
+loads and applies one and which `test_shared_blocks.py` keeps word for word the same. create-principles-skill stays a thin wrapper over figure-out that points there too.
 The one exception is the review rule: review-code runs alone, so its PROJECT_PRINCIPLES.md carries
 the method's review paragraph word for word, and a test below keeps the two equal.
 
@@ -22,6 +23,8 @@ SKILLS = ROOT / "claude-plugins" / "manifest-dev" / "skills"
 METHOD = SKILLS / "setup-project" / "references" / "PRINCIPLES_SKILLS.md"
 WRAPPER = SKILLS / "create-principles-skill" / "SKILL.md"
 METHOD_NAME = "PRINCIPLES_SKILLS.md"
+# The shared block every skill that decides or judges carries; test_shared_blocks.py holds its text.
+DIRECTION_BLOCK = "**The project's direction.**"
 # Wording only the method states; a second shipped file carrying it is a restated method.
 METHOD_MARKERS = (
     "One stray comment in an area is not signal",
@@ -85,6 +88,7 @@ def test_every_shipped_file_naming_a_principles_skill_points_to_the_method() -> 
         if p != METHOD
         and re.search(r"principles skill", p.read_text(encoding="utf-8"), re.I)
         and METHOD_NAME not in p.read_text(encoding="utf-8")
+        and DIRECTION_BLOCK not in p.read_text(encoding="utf-8")
     ]
     assert (
         not missing

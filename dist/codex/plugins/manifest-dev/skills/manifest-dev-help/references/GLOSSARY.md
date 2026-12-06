@@ -167,8 +167,8 @@ is not the end of the work, unless that phase makes the final result. It exists 
 does not give an incomplete result to the next phase.
 
 ### User's Call
-<!-- context: 41f3fa2ae88a -->
-A User's Call is a decision where careful people with the same evidence could disagree in a way that matters to you. Confidence does not decide who has authority. The run honors Retained Decisions and applicable Delegation, then weighs relevant Taste entries. It reports material choices with their alternatives and reasons.
+<!-- context: 2354a496ab3f -->
+A User's Call is a decision where careful people with the same evidence could disagree in a way that matters to you. Confidence does not decide who has authority. The run honors Retained Decisions and applicable Delegation, then follows the line of the project's rules, Principles Skills or Decision Records that applies. Then it weighs relevant Taste entries. It reports each material choice with its alternative and with what decided it: the line or the entry that it followed, or that none applied. Thus a project rule that gives the answer decides the choice, and you do not get the question.
 
 ### Taste
 <!-- context: 8142b93b6630 -->

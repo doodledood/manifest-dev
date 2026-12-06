@@ -7,6 +7,21 @@ user-invocable: true
 
 Babysit an existing PR by running the manifest workflow: drive the author-side lifecycle toward green and mergeable. A reviewer, person or skill, reaches this run only through GitHub PR state.
 
+**The project's direction.** What the project's people have set down outranks this skill's
+general standards: the rules its context file states, the principles skills that file points to,
+its decision records and its North Star. Before the first call or finding, load the principles
+skill for each area the work touches, whatever its pointer line says about when to load it, and
+find the decision records that bear on the work; load more as the work reaches other areas. At
+each call or finding, find the line that covers it — its words and reason reach the case, and its
+yield does not hold — and follow it, or hold the work under review to it, unless a person with
+authority over it chose the departure. A decision record holds while its reasons do; a North Star
+line that covers the case goes to a person where one is present, and is followed, with its
+challenge raised, where none is. A line that does not cover the case decides nothing. A call a
+covering rule, principle or record settles is decided, not asked; what was asked conflicts with a
+line only where no way of meeting it stays inside that line. A review reads the direction as it
+stood before the change under review, and reviews any edit the change makes to it. Wherever calls
+or findings are reported, one that rests on a line names it, quoted, with where it lives.
+
 **Inputs.** Accept a PR URL, `--manifest <path>`, both, or neither, plus `--ci`, and `--no-log` to disable the default journal. No PR URL means infer the current branch's upstream/open PR; halt with an actionable error when no single PR can be inferred. `--manifest <path>` supplies the strongest PR grounding and skips fresh synthesis. Without `--manifest`, resume the Manifest an earlier tend of this PR recorded in its journal (*Logging*), as if it had been passed with `--manifest`, so amendments made since stay in force; only when no recorded Manifest file still exists, invoke `define` with `--babysit <pr-url> --autonomous`, read its `Manifest complete:` path, then continue.
 
 **Logging.** Unless `--no-log` is present, keep a persisted append-only journal across the tend, so a warm session that compacts mid-lifecycle keeps continuity — what was already tried and abandoned, and operational notes (retriggers, waits). It carries the **dead-end memory** GitHub state can't reconstruct: fixes attempted and reverted, approaches considered and rejected that left no commit. The default path is `~/.manifest-dev/logs/babysit-<owner>-<repo>-<N>.md` (`~` = `$HOME` / `%USERPROFILE%`; create the dir, fall back to a writable temp path only when home isn't writable). The path is keyed to the PR, so a reinvocation finds the existing file, reuses it and appends a new run boundary; with no file, create one. As soon as a run has resolved or synthesized its Manifest, it appends a line `Manifest: <absolute path>`, and a later run resumes the newest path such a line records. With `--no-log` or no journal there is no record to resume, so a run synthesizes afresh; pass `--manifest` to keep a tended Manifest. Append only — never rewrite prior entries. Pass prior evidence, finding dispositions, and verified repairs to `/do` for applicability checking against current criteria and PR state. When the journal is unavailable on an ephemeral runner, reconstruct current PR state from GitHub and record that prior abandoned attempts could not be recovered.

@@ -265,7 +265,7 @@ The general lines manifest-dev ships for one area of work — one set per area, 
 _Avoid_: Default principles, principles pack, seed (that is reconstructed history).
 
 **User's Call**:
-A decision where two careful people with the same evidence could reasonably differ in a way that matters to the user; the run honors applicable delegation and retained choices, weighs relevant Taste entries, and reports material choices with their rationale rather than treating confidence as authority.
+A decision where two careful people with the same evidence could reasonably differ in a way that matters to the user; the run honors applicable delegation and retained choices, follows the line of the project's direction that covers the call, weighs relevant Taste entries, and reports material choices with what decided each — the line or entry followed, or that none applied — rather than treating confidence as authority.
 _Avoid_: Low-confidence decision, judgment call.
 
 **Ticket**:

@@ -7,6 +7,21 @@ user-invocable: true
 
 High-signal autonomous PR review posted under your account. A review you'd put your name on — precision over coverage.
 
+**The project's direction.** What the project's people have set down outranks this skill's
+general standards: the rules its context file states, the principles skills that file points to,
+its decision records and its North Star. Before the first call or finding, load the principles
+skill for each area the work touches, whatever its pointer line says about when to load it, and
+find the decision records that bear on the work; load more as the work reaches other areas. At
+each call or finding, find the line that covers it — its words and reason reach the case, and its
+yield does not hold — and follow it, or hold the work under review to it, unless a person with
+authority over it chose the departure. A decision record holds while its reasons do; a North Star
+line that covers the case goes to a person where one is present, and is followed, with its
+challenge raised, where none is. A line that does not cover the case decides nothing. A call a
+covering rule, principle or record settles is decided, not asked; what was asked conflicts with a
+line only where no way of meeting it stays inside that line. A review reads the direction as it
+stood before the change under review, and reviews any edit the change makes to it. Wherever calls
+or findings are reported, one that rests on a line names it, quoted, with where it lives.
+
 **Inputs.** `pr-url` from the arg or the current branch's upstream PR. `--manifest <path>` switches the skill into **manifest mode**: it skips the generic reviewer fleet and verifies *only* the manifest's contract — it does not merely ground the fleet against author intent. Only in that mode, load `references/MANIFEST_MODE.md` for the verification mechanics; without `--manifest`, that reference is never read and review runs the generic `review-code` fleet. The skill does not auto-discover a manifest from any folder convention. `--bundle <urls>` plus PR-description linked-PR parsing (`Depends on #N`, `Stack:`, `Co-changes:`, GitHub PR URLs) provides cross-PR context for coupled changes. Resolve the PR, current head SHA, our prior GitHub reviews/comments/replies, open review threads, author commits, PR description, and linked-PR context before deciding what to do.
 
 **Review organization.** Run the required inspections in this session or delegate them to separate contexts when useful; related work may share a context. Another context can help with independent judgment, separable work, or substantial reading. Without that capability, work inline. Placement does not change the required coverage, skill standards, or result for each thread, dimension, and gate. Honor an explicit request for independent review, and report the context actually used rather than claiming independence from the author when none was present.
@@ -81,8 +96,8 @@ It prunes what the PR already covers, dedupes across reviewers, subordinates def
 **Judgment pass (project consequences).** Runs in **both** modes; manifest mode wires via
 `references/MANIFEST_MODE.md`. Activate the `review-pr-judgment` skill as its own assessment
 before consolidation. Retrieve the project's purpose, intended users, goals, applicable decisions
-and area principles from its available context, documentation and linked discussion, following
-the project context file's pointers to applicable principles skills.
+and area principles from its available context, documentation and linked discussion, as *The
+project's direction* says.
 Distinguish direction already in force from changes this PR proposes, checking the base and
 relevant history when the distinction matters. Pass the sources, their reasons and any evidence
 of authorized changes; name material gaps. This needs neither a Manifest nor a particular
