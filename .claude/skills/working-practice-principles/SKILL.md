@@ -1,6 +1,6 @@
 ---
 name: working-practice-principles
-description: 'Working-practice principles for manifest-dev: how its maintainer wants any change in this project carried out, and why. Use before making any change in this project.'
+description: 'Working-practice principles for manifest-dev: how its maintainer wants any change in this project carried out, and why. Use before deciding on or making any change in this project.'
 ---
 
 Edit rule: each line is a principle with its reason and when it yields. Decisions go to the

@@ -39,7 +39,7 @@ Everything else goes somewhere else:
 ```markdown
 ---
 name: <area>-principles
-description: '<Area> principles for <project>: how its people want <area> work done, and why. Use before planning, designing, prototyping, building or reviewing <area> work in this project.'
+description: '<Area> principles for <project>: how its people want <area> work done, and why. Use before deciding on, planning, designing, prototyping, building or reviewing <area> work in this project.'
 ---
 
 Edit rule: each line is a principle with its reason and when it yields. Decisions go to the
@@ -63,11 +63,11 @@ folder, never two copies. Use no term of this workflow that the skill does not e
 end where it has no such section, creating the file where the project has none — one per skill,
 saying only when to load it and where it is:
 
-`- **<Area> work** — load the \`<area>-principles\` skill (\`<path to its SKILL.md>\`) before planning, designing, building or reviewing it.`
+`- **<Area> work** — load the \`<area>-principles\` skill (\`<path to its SKILL.md>\`) before deciding on, planning, designing, building or reviewing it.`
 
 A skill about how any change is made, such as working practice, says so in both places: its
-description reads "Use before making any change in this project", and its pointer line says to load
-it before changing anything in the project.
+description reads "Use before deciding on or making any change in this project", and its pointer
+line says to load it before deciding on or changing anything in the project.
 
 ## Where content goes
 

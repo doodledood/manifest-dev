@@ -1,6 +1,6 @@
 ---
 name: writing-principles
-description: 'Writing principles for manifest-dev: how its maintainer wants the text people read — READMEs, guides, decision records, the site and pull request descriptions — written, and why. Use before planning, writing or reviewing such text in this project.'
+description: 'Writing principles for manifest-dev: how its maintainer wants the text people read — READMEs, guides, decision records, the site and pull request descriptions — written, and why. Use before deciding on, planning, writing or reviewing such text in this project.'
 ---
 
 Edit rule: each line is a principle with its reason and when it yields. Decisions go to the

@@ -1,6 +1,6 @@
 ---
 name: design-principles
-description: 'Design principles for manifest-dev: how its maintainer wants the visual and interaction design guidance the plugin ships, and the surfaces it builds for people to look at, done, and why. Use before planning, writing, building or reviewing the design skills, their guides and instruments, or a page, canvas or draft a skill renders for a person.'
+description: 'Design principles for manifest-dev: how its maintainer wants the visual and interaction design guidance the plugin ships, and the surfaces it builds for people to look at, done, and why. Use before deciding on, planning, writing, building or reviewing the design skills, their guides and instruments, or a page, canvas or draft a skill renders for a person.'
 ---
 
 Edit rule: each line is a principle with its reason and when it yields. Decisions go to the

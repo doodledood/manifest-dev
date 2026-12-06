@@ -8,7 +8,7 @@ Command-line tool and read-only overdue web page that track borrowed books and p
 
 ## Project surfaces
 
-<!-- setup-project surfaces v28 -->
+<!-- setup-project surfaces v29 -->
 
 This project keeps its direction, vocabulary, and decision memory in the repo. Read
 `NORTH_STAR.md` and `CONTEXT.md` at the start of every session.
@@ -21,9 +21,14 @@ This project keeps its direction, vocabulary, and decision memory in the repo. R
 - **CONTEXT.md** — what words mean here.
 - **docs/adr/** — why decisions went the way they did. A record gives grounds, not a veto:
   follow it where its reasons still hold, and reopen it where a premise no longer holds or a need
-  it did not weigh makes sense. Outside the `Strategy` area, a run with no person present decides
-  for itself and lists each record it reopened first in its report and pull request. Write new
-  records per `docs/adr/CONVENTIONS.md`.
+  it did not weigh makes sense. A run with no person present never reopens a record a person
+  holds — a person's decision or rejection, a `Strategy` record, or one whose `Decided by` does
+  not plainly say an agent decided it with no person's review — unless its assignment explicitly
+  delegates that decision; it raises one to that person, citing it, only on a strong case that
+  something material changed; a record an agent decided with no person's review it may reopen,
+  listing each first in its report and pull request. Before proposing work, check the records for
+  a rejection that covers it. Spending more money is a person's decision. Write new records per
+  `docs/adr/CONVENTIONS.md`.
 - **Verification** — `scripts/verify`: how this project checks that its work still does its job.
   Run it before saying a change works, when reproducing a reported problem, and when a change
   touches something one of its recipes covers (`scripts/verify list` shows them); a change that
@@ -209,9 +214,10 @@ from reading a line wider than it was written. Where it does not cover the case,
 stands, and the session says why the line does not apply. Where it does, a person decides. A
 run with no person present follows the line, brings the challenge to the owner and carries on;
 it never departs from an end or a principle by itself. No session drops an option unseen because
-a line cuts against it. The same holds for a `Strategy` decision record, whose guiding choice the
-*Strategy choices in force* list shows, except that a run whose assignment explicitly delegates
-that decision may reopen one that covers its case.
+a line cuts against it. A `Strategy` decision record, whose guiding choice the *Strategy choices in
+force* list shows, is held by a person: a run with no person present follows one that covers its
+case and raises it to the owner, citing it, only on a strong case that something material changed,
+unless its assignment explicitly delegates that decision.
 
 **This file is this project's North Star convention, and it governs.** Everything needed
 to read, fill, and maintain `NORTH_STAR.md` is here — no tool, plugin, or prior knowledge
@@ -438,17 +444,29 @@ NORTH_STAR_CONVENTIONS_EOF
 cat > docs/adr/CONVENTIONS.md <<'EOF'
 # ADR Conventions
 
-Write a record for a decision that shapes the system or would be costly to reverse.
+Write a record for a decision that shapes the system or would be costly to reverse, and for a
+person's rejection of a proposal a later run could raise again, its title opening `Rejected:`.
 
 ## What a record is for
 
 A record gives grounds, not a veto. A session whose work a record bears on weighs the record's
 reasons against the case: where they still hold, it follows the record and names the reason;
 where a premise no longer holds, or the case has a need the record did not weigh and that need
-makes sense, the choice is open again. A person can reopen a choice at any time. Outside the
-`Strategy` area, a run with no person present decides for itself, writes the new record naming
-itself as decider, and lists each reopened record first in its report and pull request, with the
-reason set aside and what reversing would cost. A `Strategy` record is reopened by a person.
+makes sense, the choice is open again. A person can reopen a choice at any time. A run with no
+person present never reopens a record a person holds — one whose `Decided by` names a person, a
+person's rejection, a `Strategy` record, or one whose decider is missing or unclear: it follows
+it, and only on a strong case that something material changed raises it to that person as a
+decision, citing it, unless its assignment explicitly delegates that decision. The person's answer
+is recorded as a new record naming them. A record an agent decided with no person's review it may
+reopen, writing the new record naming itself as decider and listing each reopened record first in
+its report and pull request, with the reason set aside and what reversing would cost, unless the
+reopening spends more money. A session checks the records before it proposes work and leaves out
+what a rejection covers, naming the record.
+
+Spending more money — what the project or its owner is billed beyond the run's own model usage —
+is a person's decision and waits for the person who pays. Room in a budget or an offsetting saving
+is not that decision, and an unknown billing effect counts as spending more. Spending less is not
+a person's decision by that fact alone.
 
 ## Template
 
@@ -462,7 +480,7 @@ Accepted
 [One short label]
 
 ## Decided by
-The user
+The user | An agent in an unattended run, with no review | The user, for <the part they ruled>. An agent in an unattended run, with no review, for <the rest>.
 ## Context
 ## Decision
 ## Alternatives Considered
@@ -472,7 +490,9 @@ An observable condition and its source.
 ## Source
 ```
 
-Files are `docs/adr/YYYYMMDD-kebab-case-title.md`. Writing a record is one act: the record,
+`Decided by` names each part's decider in a split record; an agent's choice under delegation is
+the agent's, a rejection record names the person who rejected, and a missing or unclear decider
+counts as a person's. Files are `docs/adr/YYYYMMDD-kebab-case-title.md`. Writing a record is one act: the record,
 the restatus of what it changes, and the index.
 
 Only an `Accepted` record is in effect. Backfilling `Enforced by`, building a `not yet` check,
@@ -485,11 +505,12 @@ writing, superseding or retiring such a record rebuilds that list in the same ac
 EOF
 cat >> docs/adr/CONVENTIONS.md <<'EOF'
 Where a decision sits outside the North Star Purpose, say so in Context.
-A met `Revisit when` condition is one reason to look again, not the only one. On a `Strategy`
-record a met signpost still goes to its owner unless the reader's assignment and explicit
-authority cover reopening it.
+A met `Revisit when` condition is one reason to look again, not the only one. On a record a
+person holds, a `Strategy` record among them, a met signpost still goes to that person unless the
+reader's assignment and explicit authority cover reopening it.
 
-A record still on its own open branch is a draft: edit or delete it in place. Deleting a draft, or
+A record still on its own open branch is a draft: edit or delete it in place. A person who knows
+who decided may add a missing `Decided by` in place. Deleting a draft, or
 changing which records it supersedes, narrows or amends, takes back what its restatus did: each
 record it no longer changes gets back its Status and `Enforced by` line, the check that restatus
 retargeted or retired holds that record's decision again, and the index and the North Star's
@@ -647,7 +668,7 @@ d=.runs/$VERIFY_RUN_ID; test -f "$d/pid" || { echo "no instance for run $VERIFY_
 kill "$(cat "$d/pid")" && rm -f "$d/pid"
 EOF
 chmod +x scripts/serve.sh scripts/stop.sh
-cat > scripts/verify <<'VERIFY_TOOL_V28_EOF'
+cat > scripts/verify <<'VERIFY_TOOL_V29_EOF'
 #!/bin/sh
 # Starts this project's verification tool, verify.mts beside this file: TypeScript that Node
 # 22.18 or newer (23.6 or newer on Node 23) runs directly. `verify --help` says everything else.
@@ -660,9 +681,9 @@ if [ "$major" -lt 22 ] || { [ "$major" -eq 22 ] && [ "$minor" -lt 18 ]; } || { [
   exit 3
 fi
 exec node "$(dirname "$0")/verify.mts" "$@"
-VERIFY_TOOL_V28_EOF
+VERIFY_TOOL_V29_EOF
 chmod +x scripts/verify
-cat > scripts/verify.mts <<'VERIFY_TOOL_V28_EOF'
+cat > scripts/verify.mts <<'VERIFY_TOOL_V29_EOF'
 // verify — this project's one verification harness.
 //
 // Run `verify --help` for everything: what can be checked, how, which checks a change touches,
@@ -1826,7 +1847,7 @@ main(process.argv.slice(2)).then(
     process.exitCode = 1;
   },
 );
-VERIFY_TOOL_V28_EOF
+VERIFY_TOOL_V29_EOF
 cat > verification/harness.md <<'EOF'
 ---
 ask-first: ask

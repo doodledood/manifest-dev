@@ -1,6 +1,6 @@
 ---
 name: security-principles
-description: 'Security principles for manifest-dev: how its maintainer wants skills, scripts, workflows and site assets to handle outside content, authorization and action checks, logging or posting, credentials and secrets, and service, job or credential permissions, and why. Use before planning, designing, building or reviewing a skill, script, workflow or asset that handles outside content, decides whether a run may act, logs or posts what a run saw, holds credentials or secrets, or grants permissions to services, jobs or credentials.'
+description: 'Security principles for manifest-dev: how its maintainer wants skills, scripts, workflows and site assets to handle outside content, authorization and action checks, logging or posting, credentials and secrets, and service, job or credential permissions, and why. Use before deciding on, planning, designing, building or reviewing a skill, script, workflow or asset that handles outside content, decides whether a run may act, logs or posts what a run saw, holds credentials or secrets, or grants permissions to services, jobs or credentials.'
 ---
 
 Edit rule: each line is a principle with its reason and when it yields. Decisions go to the

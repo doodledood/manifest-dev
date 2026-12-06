@@ -1,6 +1,6 @@
 ---
 name: product-principles
-description: 'Product principles for manifest-dev: how its maintainer wants calls about what the plugin does for its users made, and why. Use before planning, designing, building or reviewing a skill step, a mode, a default or an offer that manifest-dev ships.'
+description: 'Product principles for manifest-dev: how its maintainer wants calls about what the plugin does for its users made, and why. Use before deciding on, planning, designing, building or reviewing a skill step, a mode, a default or an offer that manifest-dev ships.'
 ---
 
 Edit rule: each line is a principle with its reason and when it yields. Decisions go to the

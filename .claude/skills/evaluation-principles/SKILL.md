@@ -1,6 +1,6 @@
 ---
 name: evaluation-principles
-description: 'Evaluation principles for manifest-dev: how its maintainer wants measurements — behavior drives, eval suites, design-instrument experiments and hill-climbs — designed, run and read, and why. Use before planning, running, reading or reviewing an evaluation, or a choice between versions on a measured result, in this project.'
+description: 'Evaluation principles for manifest-dev: how its maintainer wants measurements — behavior drives, eval suites, design-instrument experiments and hill-climbs — designed, run and read, and why. Use before deciding on, planning, running, reading or reviewing an evaluation, or a choice between versions on a measured result, in this project.'
 ---
 
 Edit rule: each line is a principle with its reason and when it yields. Decisions go to the

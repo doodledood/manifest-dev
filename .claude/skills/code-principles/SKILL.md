@@ -1,6 +1,6 @@
 ---
 name: code-principles
-description: 'Code principles for manifest-dev: how its maintainer wants the repository code — tests, scripts, the verify tool and the code skills ship — written and changed, and why. Use before planning, designing, building or reviewing code in this project.'
+description: 'Code principles for manifest-dev: how its maintainer wants the repository code — tests, scripts, the verify tool and the code skills ship — written and changed, and why. Use before deciding on, planning, designing, building or reviewing code in this project.'
 ---
 
 Edit rule: each line is a principle with its reason and when it yields. Decisions go to the

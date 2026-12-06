@@ -1,6 +1,6 @@
 ---
 name: prompt-principles
-description: 'Prompt principles for manifest-dev: how its maintainer wants the shipped skills, references and other prompts written and checked, and why. Use before planning, writing, restructuring, reviewing or verifying a change to a prompt, a skill or an agent in this repository.'
+description: 'Prompt principles for manifest-dev: how its maintainer wants the shipped skills, references and other prompts written and checked, and why. Use before deciding on, planning, writing, restructuring, reviewing or verifying a change to a prompt, a skill or an agent in this repository.'
 ---
 
 Edit rule: each line is a principle with its reason and when it yields. Decisions go to the

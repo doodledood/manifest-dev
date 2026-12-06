@@ -59,6 +59,18 @@ FIT_SECTION = re.compile(
 )
 
 
+# The description and pointer line every principles skill is written with, which setup-project and
+# create-principles-skill emit into a project's skill and context file: a change to when they say to
+# load the skill reaches installed projects only through a version.
+SHAPE_SECTION = re.compile(r"^## The shape\n.*?(?=^## )", re.MULTILINE | re.DOTALL)
+
+
+def shape_section() -> str:
+    found = SHAPE_SECTION.search(PRINCIPLES_METHOD.read_text(encoding="utf-8"))
+    assert found, f"{PRINCIPLES_METHOD} has no *The shape* section"
+    return found.group(0)
+
+
 def fit_section() -> str:
     found = FIT_SECTION.search(PRINCIPLES_METHOD.read_text(encoding="utf-8"))
     assert found, f"{PRINCIPLES_METHOD} has no *With skills already in place* bullet"
@@ -75,6 +87,8 @@ def emitted_digest() -> str:
         digest.update(flat(text).strip().encode("utf-8") + b"\n")
     digest.update(b"setup-project/references/PRINCIPLES_SKILLS.md#fit\n")
     digest.update(flat(fit_section()).strip().encode("utf-8") + b"\n")
+    digest.update(b"setup-project/references/PRINCIPLES_SKILLS.md#shape\n")
+    digest.update(flat(shape_section()).strip().encode("utf-8") + b"\n")
     return digest.hexdigest()
 
 
