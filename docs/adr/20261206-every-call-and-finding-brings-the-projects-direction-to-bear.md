@@ -42,9 +42,10 @@ the departure. A decision record holds while its reasons do, and a North Star li
 case goes to a person where one is present and is followed, with its challenge raised, where none
 is. What was asked conflicts with a line only where no way of meeting it stays inside that line,
 and a request that names what the line rules out is not met by a substitute; a person present is
-asked first whether the line has moved or this is an exception, even where they chose the
-departure, so the line is rewritten or the exception named, and a doubt about whether the line
-reaches the case goes inside that ask. A
+asked first whether the line has moved or this is an exception, shown the line as it would read
+if it moved, even where they chose the departure, so the line is rewritten or the exception named;
+a doubt about whether the line reaches the case goes inside that question. A drive showed the
+ask buried mid-paragraph did not fire, so the block states it as a direct instruction. A
 review reads the direction as it stood before the change under review and reviews any edit the
 change makes to it, so a change cannot relax the rule it is judged by. Wherever calls or findings
 are reported, one that rests on a line names it, quoted, with where it lives.

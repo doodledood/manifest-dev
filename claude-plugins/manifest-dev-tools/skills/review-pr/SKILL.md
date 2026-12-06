@@ -17,15 +17,15 @@ it, or hold the work under review to it, unless a person with authority over it 
 named the line or set it aside, or a record or delegation names it. A call a covering line settles
 is decided, not asked, except that only its holder sets aside a decision record a person holds, and
 a North Star line that would cut an option goes to a person where one is present and is followed,
-its challenge raised, where none is. A line that does not cover the case decides nothing. Where what
-was asked names what a line rules out, or no way of meeting it stays inside a covering line, a
-person present is asked first whether the line has moved or this is an exception, even one who chose
-the departure, a doubt about whether the line reaches the case going inside that ask; with none
-present and no departure chosen, the run follows the line and reports the conflict first: what was
-asked, the line, what it did instead, and the one change that restores what was asked. A review
-reads the direction as it stood before the change under review, and reviews any edit the change
-makes to it. Wherever calls or findings are reported, one that rests on a line names it, quoted,
-with where it lives.
+its challenge raised, where none is. A line that does not cover the case decides nothing. When a
+person present asks for what a line rules out, or for something where no way of meeting it stays
+inside a covering line, ask them first whether the line has moved or this is an exception, showing
+the line as it would read if it moved — even if they chose the departure, and with any doubt about
+whether the line reaches the case asked inside that question. With none present and no departure
+chosen, follow the line and report the conflict first: what was asked, the line, what was done
+instead, and the one change that restores what was asked. A review reads the direction as it stood
+before the change under review, and reviews any edit the change makes to it. Wherever calls or
+findings are reported, one that rests on a line names it, quoted, with where it lives.
 
 **Inputs.** `pr-url` from the arg or the current branch's upstream PR. `--manifest <path>` switches the skill into **manifest mode**: it skips the generic reviewer fleet and verifies *only* the manifest's contract — it does not merely ground the fleet against author intent. Only in that mode, load `references/MANIFEST_MODE.md` for the verification mechanics; without `--manifest`, that reference is never read and review runs the generic `review-code` fleet. The skill does not auto-discover a manifest from any folder convention. `--bundle <urls>` plus PR-description linked-PR parsing (`Depends on #N`, `Stack:`, `Co-changes:`, GitHub PR URLs) provides cross-PR context for coupled changes. Resolve the PR, current head SHA, our prior GitHub reviews/comments/replies, open review threads, author commits, PR description, and linked-PR context before deciding what to do.
 

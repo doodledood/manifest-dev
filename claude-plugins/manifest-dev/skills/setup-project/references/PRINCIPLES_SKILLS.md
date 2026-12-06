@@ -209,8 +209,8 @@ way of meeting it stays inside the line, and a request that names what the line 
 met by a substitute; where it conflicts and the line's own yield does not cover
 the case, the principle holds unless the person chose the departure: they named the principle or said to set it aside, or a decision record or a
 delegation that names the departure covers it. With the person present, ask first whether the principle has moved or this is an
-exception, even where they chose the departure, a doubt about whether the line reaches the case
-going inside that ask. A run with no person present builds to the principle and puts the conflict first in
+exception, showing the line as it would read if it moved — even where they chose the departure,
+and with any doubt about whether the line reaches the case asked inside that question. A run with no person present builds to the principle and puts the conflict first in
 what it reports: what was asked, the principle, what it built instead, and the one change that
 restores what was asked. A departure the person chose is kept, and named with the principle and
 why.
