@@ -264,8 +264,9 @@ REVIEW_GATE_ENDS = {
     ),
     "define/tasks/UI.md": (
         "A review gate states how it ends",
-        "(experience and task fit, functional states, viewport behavior) looks again, and"
-        " composition, hierarchy, craft, copy, register fit and how the moment feels look once",
+        "(experience fit apart from how the moment feels, task fit, functional states, viewport"
+        " behavior) looks again, and composition, hierarchy, craft, copy, register fit and how the"
+        " moment feels look once",
     ),
     "define/references/SCHEMA.md": (
         "for a review gate, also how it re-verifies after repairs",

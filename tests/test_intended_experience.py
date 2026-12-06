@@ -40,14 +40,16 @@ def test_the_audit_writes_the_intended_experience_and_judges_against_it_first() 
         "from outside through a link someone shared or a search",
         "what the product wants from them at each step",
         "how each moment should feel, as strongly as it wants, quiet to spectacular",
-        'A line as short as "checkout: check the total and leave, calm (inferred from the pricing'
-        " page's 'no surprises')\" is complete.",
+        'A line as short as "checkout: check the total and pay, calm; its job, a sale the buyer'
+        " does not regret (inferred from the pricing page's 'no surprises')\" is complete.",
         "Mark each line stated, naming its source, or inferred, naming what it rests on.",
         "the project context file",
         "rebuild it from the product's own promises and what the project does state, and mark it"
         " inferred",
         "one surface's promise can be what another surface's inferred line rests on, never its"
         " own.",
+        "Where nothing the project states, and no promise outside that surface, speaks to a"
+        " moment, say so",
         "mark its purpose fit unverified",
         "judge every finding and cause against it first and against general standards second",
         "as the person on that journey, arriving the way the note says they arrive",
@@ -59,7 +61,11 @@ def test_the_audit_writes_the_intended_experience_and_judges_against_it_first() 
         "Hand it too the lines of the intended experience each finding and cause rests on, with"
         " their marks, so its Ticket carries an inferred line as a working interpretation its owner"
         " can correct, not as a requirement.",
+        "through the `define` skill, handing it the same lines with their marks.",
         "showing the exact text and writing it only on their yes to that text",
+        "where the project keeps no such document, say so and offer to start one at a path you"
+        " name, written only on a yes to both",
+        "never write it into a principles skill or a decision record",
         "a line that bears on the North Star goes through a `figure-out` session with project"
         " docs",
         "`product-principles`",
@@ -82,7 +88,9 @@ def test_the_design_review_recovers_the_intended_experience_and_judges_it_first(
     text = flat_file(REVIEW_DESIGN)
     for clause in (
         "**Recover the intended experience and work, and write them down**",
+        "the audience, how they arrive and their moment",
         "what its maker wants from them there and how it should feel",
+        "the job the artifact does for its maker",
         "mark it stated, naming its source; keep any stated or inferred mark the brief already"
         " carries",
         "rebuild it from its maker's own aims outside the artifact under review",
@@ -136,11 +144,19 @@ def test_building_a_surface_starts_from_the_same_yardstick() -> None:
         " promise, and which is only assumed?" in probe
     )
     gate = flat_file(SKILLS / "define/tasks/UI.md")
-    assert (
-        "experience fit (whether the person gets what they came for and the project gets what it"
-        " wants from them) and, within it, task fit" in gate
-    )
-    assert "and the experience it should give them" in gate
+    for clause in (
+        "experience fit (whether the person gets what they came for, the project gets what it"
+        " wants from them, and the moment feels the way it should) and, within it, task fit",
+        "(experience fit apart from how the moment feels, task fit, functional states, viewport"
+        " behavior) looks again",
+        "and the experience it should give them",
+        "how each moment should feel in the look-once gate's and the rest in the look-again"
+        " gate's",
+        "each line marked stated, naming its source, or inferred, naming what it rests on",
+        "a line read from the product's own copy stays inferred, and a line nothing rests on"
+        " stays out",
+    ):
+        assert clause in gate, clause
 
 
 # What makes a line stated or inferred, and what no line of the note cancels, are restated in both
@@ -149,6 +165,7 @@ def test_building_a_surface_starts_from_the_same_yardstick() -> None:
 # on. These clauses keep the two copies from drifting apart.
 SHARED_WITH_REVIEW_DESIGN = (
     "a project document written for its makers",
+    "keep any stated or inferred mark the brief already carries",
     "is never a stated source, whoever supplies or marks it: it promises what people will get, not"
     " what the moment is meant to be, so a line read from it is inferred however closely the copy"
     " says it",
