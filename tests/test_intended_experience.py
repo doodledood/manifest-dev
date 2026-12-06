@@ -9,7 +9,7 @@ judge against it before general standards, with the floors holding whatever it s
 design line and figure-out's UI probe carry the same yardstick into the work that builds a surface,
 and define's UI gate names it as what the review judges first. Each clause below is one of those
 rules; losing one lets a run judge a surface against a generic ideal, or against the surface's own
-behavior, again.
+behavior, or report without the whole note it judged against, again.
 """
 
 from __future__ import annotations
@@ -38,7 +38,7 @@ def test_the_audit_writes_the_intended_experience_and_judges_against_it_first() 
         "**Write down the intended experience before judging.**",
         # Coming back is a journey every kind of person takes, so no run leaves it out of the note.
         "the first time, the everyday task, something gone wrong, as this product has them, and"
-        " coming back for every one of them",
+        " coming back, for every kind of person",
         "from outside through a link someone shared or a search",
         "what the product wants from them at each step",
         "how each moment should feel, as strongly as it wants, quiet to spectacular",
@@ -59,7 +59,8 @@ def test_the_audit_writes_the_intended_experience_and_judges_against_it_first() 
         "a flow on the list that no journey in the note takes means the note has missed a kind of"
         " person or a journey — unless nothing in the product leads to that flow, which is a finding"
         " of its own — and a journey in the note that takes no flow on the list means the list has"
-        " missed one; add what is missing before walking.",
+        " missed one — unless the product gives that journey no way in, which is a finding of its"
+        " own; add what is missing before walking.",
         "passing each walk with the kind of person, journey and arrival it was walked as",
         "is reported as `BLOCKED` for each kind of person and journey it blocks, with what would"
         " unlock it,",
@@ -96,15 +97,15 @@ def test_the_audit_writes_the_intended_experience_and_judges_against_it_first() 
         "a line that bears on the North Star goes through a `figure-out` session with project"
         " docs",
         "`product-principles`",
+        # The owner corrects the note in one pass only where the report carries all of it.
+        "give the whole intended experience you judged against in the report itself, every line"
+        " with its mark and the source or promise it names, never only a summary of it or a file the"
+        " report points to",
+        "present the whole read to the person as the audit's report, the intended experience"
+        " included",
         "emails and other copy that says what they will get",
     ):
         assert clause in text, clause
-    # The owner corrects the note in one pass only where the report carries all of it.
-    assert (
-        "give the whole intended experience you judged against in the report itself, every line"
-        " with its mark, never only a summary of it or a file the report points to"
-        in text
-    )
     _in_order(
         text,
         "Under the read's conclusion and its before-and-after, give the whole intended experience"
