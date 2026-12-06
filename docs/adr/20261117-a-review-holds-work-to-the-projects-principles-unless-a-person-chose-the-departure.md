@@ -1,7 +1,7 @@
 # ADR: A review holds work to the project's principles unless a person chose the departure
 
 ## Status
-Accepted; amended by 20261201-principles-checks-follow-bounded-review-endings: Manifests route principles enforcement through existing bounded review gates (with look-once checks for uncovered process or area skills) rather than standalone unbounded fresh-start gates; amended by 20261203-starter-principles-fit-pass-and-concern-ownership: adds the generalized yield-evidence rule disqualifying reasons aimed at a different alternative and invented hypothetical scenarios to PRINCIPLES_SKILLS.md and review-code/references/PROJECT_PRINCIPLES.md
+Accepted; amended by 20261201-principles-checks-follow-bounded-review-endings: Manifests route principles enforcement through existing bounded review gates (with look-once checks for uncovered process or area skills) rather than standalone unbounded fresh-start gates; amended by 20261203-starter-principles-fit-pass-and-concern-ownership: adds the generalized yield-evidence rule disqualifying reasons aimed at a different alternative and invented hypothetical scenarios to PRINCIPLES_SKILLS.md and review-code/references/PROJECT_PRINCIPLES.md; extended by 20261206-every-call-and-finding-brings-the-projects-direction-to-bear: every reviewer and audit, not only review-code, holds the work to the principles skills for the areas it touches, the context file's rules and the decision records that bear on it, read as they stood before the change, and names the line each finding rests on
 
 ## Area
 Code review

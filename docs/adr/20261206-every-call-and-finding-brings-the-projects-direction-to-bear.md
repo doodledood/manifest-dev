@@ -54,8 +54,9 @@ and audit-ux fold into the block, keeping only what is specific to each.
 
 Skills that make no call of their own are exempt, each named with its reason: wrappers whose calls
 are made by a skill that carries the block (auto, hillclimb, create-principles-skill,
-figure-out-team, and the audits that run as a figure-out read), the read-only lifecycle check, the
-installer of the surfaces the block reads, and skills that explain or relay without judging work.
+figure-out-team, and the audits that run as a figure-out read), the installer of the surfaces the
+block reads, and skills that explain or relay without judging work. The pull-request lifecycle
+check carries it, since a rule the context file states for pull requests bears on its findings.
 
 Surfaces v30 adds deciding to the moments the pointer-line and description templates name, and
 the working-practice line reads "before deciding on or changing anything"; a v29 project takes it
@@ -100,4 +101,6 @@ Whether a run follows the block stays judgment, checked by the drive scenarios i
 - Session: a figure-out investigation and a define/do run on why principles were not consulted unprompted, 2026-12-06.
 - Amends 20261012-taste-is-checked-per-call-and-captured-from-explained-reversals: the per-call check consults the project's direction before Taste, and reports the line or entry followed.
 - Amends 20261109-area-principles-live-in-project-skills: every skill that decides or judges loads the principles skills for the areas the work touches, whatever the pointer line says about when, and a shipped file may carry the shared block in place of pointing to the method.
-- Related: 20261117-a-review-holds-work-to-the-projects-principles-unless-a-person-chose-the-departure, 20261026-north-star-lines-and-strategy-records-get-a-fit-check, 20261026-decision-records-give-grounds-not-a-veto
+- Narrows 20261109-an-unattended-run-keeps-to-a-principle-over-a-conflicting-request: what was asked conflicts with a principle only where no way of meeting it stays inside the line.
+- Extends 20261117-a-review-holds-work-to-the-projects-principles-unless-a-person-chose-the-departure: every reviewer and audit holds the work to the project's direction as it stood before the change, not only review-code.
+- Related: 20261026-north-star-lines-and-strategy-records-get-a-fit-check, 20261026-decision-records-give-grounds-not-a-veto

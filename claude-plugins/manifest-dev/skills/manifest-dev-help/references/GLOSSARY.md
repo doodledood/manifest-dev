@@ -190,7 +190,8 @@ work, or from a default that a person chose to change or keep. A line is written
 says yes to it.
 
 A line in the Project Context File tells each agent when to load the skill. This is true also for
-an agent that does not use manifest-dev. The skill exists so that work in an area such as design
+an agent that does not use manifest-dev. The manifest-dev skills that make decisions or examine work
+load it for each area that the work touches, also when that line names other times. The skill exists so that work in an area such as design
 starts from what the team wants, and the Project Context File stays short. A decision goes to a
 Decision Record, not to the skill.
 

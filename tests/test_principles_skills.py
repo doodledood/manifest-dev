@@ -151,6 +151,9 @@ def test_a_principle_holds_unless_the_person_chose_the_departure() -> None:
         text = flat(path.read_text(encoding="utf-8"))
         where = path.relative_to(ROOT)
         assert "the principle holds unless the" in text, where
+        # The conflict is narrowed to a request no way of meeting fits inside the line, as
+        # docs/adr/20261206-every-call-and-finding-brings-the-projects-direction-to-bear.md decides.
+        assert "no way of meeting it stays inside the line" in text, where
         assert "chose the departure" in text, where
         assert "the one change that restores what was asked" in text, where
         assert "whether the principle has moved or this is an exception" in text, where

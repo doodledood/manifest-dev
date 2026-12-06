@@ -1,7 +1,7 @@
 # ADR: An unattended run keeps to a principle over a conflicting request
 
 ## Status
-Accepted — extended to reviews by 20261117-a-review-holds-work-to-the-projects-principles-unless-a-person-chose-the-departure
+Accepted — extended to reviews by 20261117-a-review-holds-work-to-the-projects-principles-unless-a-person-chose-the-departure; narrowed by 20261206-every-call-and-finding-brings-the-projects-direction-to-bear: what was asked conflicts with a principle only where no way of meeting it stays inside the line, so a request that can be met inside the principle is met there, not asked about
 
 ## Area
 Project context
@@ -63,7 +63,8 @@ and in `figure-out` and `define`, which each carry their own copy because each r
 
 ## Enforced by
 partly — `tests/test_principles_skills.py` holds that the method, `figure-out` and `define` each
-state that the principle holds unless the person chose the departure. That a run follows it is
+state that the principle holds unless the person chose the departure, and that what was asked
+conflicts with it only where no way of meeting it stays inside the line. That a run follows it is
 judged by the `define` recipe's `principles-in-place` and `principles-overridden` drives.
 
 ## Source
