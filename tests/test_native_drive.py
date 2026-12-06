@@ -129,6 +129,14 @@ def test_native_prepare_has_copied_skill_and_no_success(tmp_path: Path) -> None:
     assert not (out / "plugins/manifest-dev/evals").exists()
     assert Path(request["project"]).is_relative_to(out)
     assert Path(request["records"]).is_relative_to(out)
+    # Runs side by side keep their scratch files apart.
+    assert Path(request["scratch"]).is_dir() and Path(
+        request["scratch"]
+    ).is_relative_to(out)
+    assert (
+        f"Put scripts, screenshots and other scratch files\nunder {request['scratch']}"
+        in worker
+    )
 
 
 def test_no_plugins_hands_in_no_skill(tmp_path: Path) -> None:

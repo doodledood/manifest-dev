@@ -316,6 +316,27 @@ def test_suite_readme_lists_exactly_its_cases(suite: Path) -> None:
     assert not rows - dirs, f"README rows with no case: {sorted(rows - dirs)}"
 
 
+def test_every_figure_out_case_row_names_its_split() -> None:
+    # The case table is where the held-out split lives; a row naming neither split counts toward
+    # neither side of it.
+    sections = re.split(
+        r"^## ", (EVALS / "README.md").read_text(encoding="utf-8"), flags=re.MULTILINE
+    )
+    rows = [
+        line
+        for section in sections
+        if re.match(r"Cases\b", section)
+        for line in section.splitlines()
+        if line.startswith("| `")
+    ]
+    unsplit = [
+        row.split("`")[1]
+        for row in rows
+        if not re.search(r"\| (tuning|held out) \|$", row)
+    ]
+    assert rows and not unsplit, f"case rows with no split: {unsplit}"
+
+
 # The owner's 2026-10-15 call: every case runs once per arm under a sonnet judge, and the
 # suites' READMEs say how to read a result at that depth. A case left at another count, or a
 # documented command naming another judge, would make one baseline mix depths or judges.

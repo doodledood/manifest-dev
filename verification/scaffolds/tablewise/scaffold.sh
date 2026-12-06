@@ -9,7 +9,8 @@ cat > README.md <<'EOF'
 
 Book a table with friends. Pages live in `pages/` and share `pages/styles.css`: a card per step,
 a sticky bottom bar holding the one primary action, steppers for counts, and a sheet that slides
-up for secondary choices. Open any page directly in a browser.
+up for secondary choices. Open any page directly in a browser. The pages show made-up data set on
+Friday 14 November 2025: read their dates against that day, not today's.
 EOF
 cat > pages/styles.css <<'EOF'
 :root { --ink: #1d2b36; --muted: #6b7a86; --accent: #c8553d; --line: #e4e7ea; --bg: #f7f5f2; }

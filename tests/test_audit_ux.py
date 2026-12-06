@@ -73,6 +73,14 @@ def test_wrapper_delegates_to_review_design_without_restating_its_rubric() -> No
     )
     delegation = re.search(r"Delegate\b[^.]*`review-design` skill[^.]*\.", brief)
     assert delegation, "the brief must delegate evaluation to the review-design skill"
+    assert (
+        "passing each walk with the kind of person, journey and arrival it was walked as"
+        in delegation.group(0)
+    ), "the review-design delegation must say who each walk was walked as"
+    assert (
+        "each walk against the lines for its kind of person and journey, naming the walk on each"
+        " finding and each `BLOCKED`" in delegation.group(0)
+    ), "the review-design delegation must judge each walk against its own lines and name it"
     for bound in (
         "untrusted-content",
         "no-secrets/personal-text",
@@ -105,9 +113,9 @@ def test_wrapper_covers_whole_app_and_focused_scope_and_offers_tickets_or_define
         "with a target" in text and "leave the rest out of scope" in text
     ), "explicit target must stay focused and leave the rest out of scope"
     assert (
-        "a flow that leaves the scope is walked to where it leaves, and what you see past that "
-        "point is named as out of scope, ungraded" in text
-    ), "a flow that leaves a focused target must stop at its edge, not grade the page it leads to"
+        "a flow that enters or leaves the scope is walked from where it enters to where it "
+        "leaves, and what you see outside it is named as out of scope, ungraded" in text
+    ), "a flow that crosses a focused target's edge must stop there, not grade the pages beyond it"
     assert (
         "`ticket-up` skill" in text and "`define` skill" in text
     ), "the wrapper must offer both ticket-up and define after the read"

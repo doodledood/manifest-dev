@@ -100,9 +100,12 @@ skills, prompts with behavior cases, and living documents are all recipes in the
   older summary. A failed or unreachable run also keeps what the declared `logs:` command printed
   for it, so the failure explains itself in the run that met it. Whatever a command started is
   stopped when it ends, SIGTERM first so it can clean up. An interrupted run keeps none; a command
-  that crashes is failed. Evidence stays on the machine that ran: the tool has git ignore the
-  evidence directory, so nothing a run writes is committed. Fuller evidence — transcripts, screenshots — stays where
-  the scenario's command keeps it, and the summary says where.
+  that crashes is failed. Evidence stays on the machine that ran, and nothing a run writes is
+  committed: the tool has git ignore the evidence directory, and the project's ignore rules list
+  anything else a run writes inside the project, such as a control command's data directory or a
+  scenario's screenshots, added when the command that writes it is declared, since the tool cannot
+  know where that is. Fuller evidence — transcripts, screenshots — stays where the scenario's
+  command keeps it, and the summary says where.
 
 A recipe has no status. What a change runs comes from its diff, each recipe's `covers` and the
 paths its scenarios' commands name, such as a fixture or a prompt (`verify affected`), and each run

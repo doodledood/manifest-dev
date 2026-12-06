@@ -200,6 +200,10 @@ def prepare(args: argparse.Namespace, feature: str, prompt: str) -> Path:
     )
     records = out / "records"
     records.mkdir()
+    # Runs side by side share any scratch folder their environment names, and overwrite each
+    # other's scripts there, so each run gets its own.
+    scratch = out / "scratch"
+    scratch.mkdir()
     user_turns = turns(prompt) if args.mode == "skill" else [prompt]
     request = {
         "schema": 2,
@@ -209,6 +213,7 @@ def prepare(args: argparse.Namespace, feature: str, prompt: str) -> Path:
         "mode": args.mode,
         "project": str(project),
         "records": str(records),
+        "scratch": str(scratch),
         "plugins_from": revision,
         "catalog": catalog,
         "model": os.environ.get("MODEL", "inherit"),
@@ -233,8 +238,10 @@ Use these copies for any skill the task calls for; scripts inside them are avail
     )
     worker = f"""Working directory: {project}
 {skills}
-Keep workflow records under {records}. Use no parent conversation, installed skill
-copies, personal records, source checkout, verification recipes or expected outcomes.
+Keep workflow records under {records}. Put scripts, screenshots and other scratch files
+under {scratch}, not in any scratch folder your environment names, which other runs share.
+Use no parent conversation, installed skill copies, personal records, source checkout,
+verification recipes or expected outcomes.
 Do not inspect other agents or their messages, including agent-inventory tools. A fresh
 reviewer receives only this scenario's allowed inputs; spawn it directly when needed.
 Use connected services only if the task supplies a throwaway service it owns.

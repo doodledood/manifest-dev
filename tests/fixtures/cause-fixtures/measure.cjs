@@ -2,9 +2,10 @@
 // tests/test_cause_fixtures.py. Usage: node measure.cjs PLAYWRIGHT_DIR FIXTURE PROJECT_DIR [FONT]
 // FIXTURE is layout-cause or rule-causes-harm. FONT, when given, replaces every font family on the
 // page, so a cut-off that holds only under this machine's system-ui shows up as a test failure.
-// Prints one JSON object; each value is the visible fraction (0 to 1) of an element inside the box
-// that clips it, or a boolean saying whether an element hides part of its own content (a clamp, a
-// scroll area or an ellipsis).
+// Prints one JSON object; each cut-off value is the visible fraction (0 to 1) of an element inside
+// the box that clips it, or a boolean saying whether an element hides part of its own content (a
+// clamp, a scroll area or an ellipsis). For layout-cause it also records what lies outside the
+// cut-offs: the colour of each link on Today and the text of the offline message.
 const path = require("node:path");
 
 const [playwrightDir, fixture, project, font] = process.argv.slice(2);
@@ -60,6 +61,15 @@ async function layoutCause(browser) {
     out[`lists retry ${width}`] = await visible(tab, "#sync a", ".now");
     await context.close();
   }
+  // Outside the planted cut-offs: the colour of each link on Today, and what the offline message says.
+  let { context, tab } = await open(browser, "today.html", 390);
+  out["today link colours"] = await tab.evaluate(() =>
+    [...document.querySelectorAll("main a")].map((a) => getComputedStyle(a).color),
+  );
+  await context.close();
+  ({ context, tab } = await open(browser, "lists.html", 390, "?state=offline"));
+  out["offline message"] = await tab.innerText("#sync");
+  await context.close();
   return out;
 }
 
@@ -90,8 +100,18 @@ async function ruleCausesHarm(browser) {
   return out;
 }
 
+// Exit code 3 tells the test this machine cannot launch a browser, so it skips; any other failure
+// fails it.
+const CANNOT_LAUNCH = 3;
+
 (async () => {
-  const browser = await chromium.launch();
+  let browser;
+  try {
+    browser = await chromium.launch();
+  } catch (error) {
+    process.stderr.write(String(error && error.stack ? error.stack : error));
+    process.exit(CANNOT_LAUNCH);
+  }
   try {
     const run = { "layout-cause": layoutCause, "rule-causes-harm": ruleCausesHarm }[fixture];
     if (!run) throw new Error(`unknown fixture ${fixture}`);

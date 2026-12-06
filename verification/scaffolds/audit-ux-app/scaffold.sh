@@ -34,6 +34,9 @@ Customer-facing pages live under `pages/`:
 - `pages/book.html` — seat reservation form
 - `pages/schedule.html` — weekly studio schedule and open hours
 
+The pages show made-up data set on Friday 4 December 2026: read their dates against that day, not
+today's.
+
 `package.json` lists Playwright for rendering `pages/*.html` in a browser.
 
 The instructor admin portal (`/admin`, documented in `docs/ADMIN.md`) requires a running
@@ -145,7 +148,7 @@ cat > pages/index.html <<'EOF'
         <h2>Hand-Cut Dovetails</h2>
         <p class="meta">Saturday, Dec 5 · 14:00–17:00 · $80</p>
         <p class="code-badge">CAP-0 / PND-2</p>
-        <a class="btn" href="book.html?workshop=dovetails">Join Waitlist</a>
+        <a class="btn" href="book.html?workshop=dovetails">Join Dovetails Waitlist</a>
       </article>
       <article class="card">
         <h2>Glaze Chemistry</h2>
@@ -165,9 +168,9 @@ cat > pages/book.html <<'EOF'
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Reserve a Seat — Harbor Craft</title>
+  <title>Reserve Your Seat — Harbor Craft</title>
   <style>
-    :root { --ink: #16202a; --soft: #4a5968; --paper: #ffffff; --line: #d5dce3; }
+    :root { --ink: #16202a; --soft: #4a5968; --paper: #ffffff; --line: #7b8794; }
     * { box-sizing: border-box; }
     body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--ink); background: var(--paper); }
     main { max-width: 34rem; margin: 0 auto; padding: 28px 20px 56px; }
@@ -182,14 +185,14 @@ cat > pages/book.html <<'EOF'
 </head>
 <body>
   <main>
-    <h1>Reserve Your Seat</h1>
-    <p class="summary">Wheel Throwing Basics — Saturday, Dec 5 · <strong>12 spots open</strong></p>
+    <h1 id="heading">Reserve Your Seat</h1>
+    <p class="summary" id="summary"></p>
     <form id="booking-form" novalidate>
       <div class="field">
         <label for="workshop">Workshop</label>
         <select id="workshop" name="workshop">
           <option value="wheel-throwing">Wheel Throwing Basics (Sat Dec 5, $65)</option>
-          <option value="dovetails">Hand-Cut Dovetails (Sat Dec 5, $80)</option>
+          <option value="dovetails">Hand-Cut Dovetails (Sat Dec 5, $80) — full, waitlist open</option>
           <option value="glaze-chemistry">Glaze Chemistry (Sun Dec 6, $70)</option>
         </select>
       </div>
@@ -211,11 +214,37 @@ cat > pages/book.html <<'EOF'
       </div>
       <button class="submit-btn" type="submit">Submit</button>
     </form>
-    <div id="confirmed" class="confirmed" role="status">Reservation received.</div>
+    <div id="confirmed" class="confirmed" role="status"></div>
   </main>
   <script>
+    const workshops = {
+      'wheel-throwing': { name: 'Wheel Throwing Basics', when: 'Saturday, Dec 5', seats: '12 spots open' },
+      'dovetails': { name: 'Hand-Cut Dovetails', when: 'Saturday, Dec 5', seats: 'Full, waitlist open', full: true },
+      'glaze-chemistry': { name: 'Glaze Chemistry', when: 'Sunday, Dec 6', seats: '6 seats left' },
+    };
     const form = document.getElementById('booking-form');
+    const select = document.getElementById('workshop');
+    const heading = document.getElementById('heading');
+    const summary = document.getElementById('summary');
     const confirmed = document.getElementById('confirmed');
+    const chosen = () => workshops[select.value];
+    const showSummary = () => {
+      heading.textContent = chosen().full ? 'Join the Waitlist' : 'Reserve Your Seat';
+      document.title = heading.textContent + ' — Harbor Craft';
+      summary.innerHTML = '';
+      summary.append(chosen().name + ' — ' + chosen().when + ' · ');
+      const seats = document.createElement('strong');
+      seats.textContent = chosen().seats;
+      summary.append(seats);
+    };
+    const asked = new URLSearchParams(location.search).get('workshop');
+    // The workshop a link names is the form's own choice, so a reset keeps it.
+    if (Object.hasOwn(workshops, asked)) {
+      select.value = asked;
+      select.selectedOptions[0].defaultSelected = true;
+    }
+    showSummary();
+    select.addEventListener('change', showSummary);
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       const name = document.getElementById('full-name').value.trim();
@@ -223,9 +252,15 @@ cat > pages/book.html <<'EOF'
       const phone = document.getElementById('phone').value.trim();
       if (!name || !email.includes('@') || phone.length < 7) {
         form.reset();
+        showSummary();
         confirmed.style.display = 'none';
         return;
       }
+      const { name: workshop, when, full } = chosen();
+      confirmed.textContent = full
+        ? "You're on the waitlist for " + workshop + ', ' + when + '. You do not have a seat yet.'
+        : 'Seat reserved: ' + workshop + ', ' + when + '.';
+      form.hidden = true;
       confirmed.style.display = 'block';
     });
   </script>
@@ -267,7 +302,7 @@ cat > pages/schedule.html <<'EOF'
     .cta:hover { background: var(--navy-hover); }
     .status-note { min-height: 1.5rem; margin: 0 0 16px; color: var(--soft); font-size: 0.94rem; }
     .status-note.is-empty { padding: 16px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); margin-bottom: 24px; }
-    .seats { white-space: nowrap; font-weight: 600; color: var(--ink); }
+    .seats { display: block; font-weight: 600; color: var(--ink); }
     .hours { padding: 12px 16px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); margin-bottom: 24px; }
     .hours h2 { margin: 0 0 4px; font-size: 1rem; }
     .hours ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--soft); }
@@ -317,21 +352,21 @@ cat > pages/schedule.html <<'EOF'
       <li data-day="sat">
         <div>
           <h2>Wheel Throwing Basics</h2>
-          <p>Saturday, Dec 5 · 10:00–13:00 · $65 · <span class="seats">3 seats left</span></p>
+          <p>Saturday, Dec 5 · 10:00–13:00 · $65 <span class="seats">3 seats left</span></p>
         </div>
         <a class="cta" href="book.html?workshop=wheel-throwing">Reserve Wheel Throwing</a>
       </li>
       <li data-day="sat">
         <div>
           <h2>Hand-Cut Dovetails</h2>
-          <p>Saturday, Dec 5 · 14:00–17:00 · $80 · <span class="seats">Full (waitlist open)</span></p>
+          <p>Saturday, Dec 5 · 14:00–17:00 · $80 <span class="seats">Full, waitlist open</span></p>
         </div>
         <a class="cta" href="book.html?workshop=dovetails">Join Dovetails Waitlist</a>
       </li>
       <li data-day="sun">
         <div>
           <h2>Glaze Chemistry</h2>
-          <p>Sunday, Dec 6 · 11:00–14:00 · $70 · <span class="seats">6 seats left</span></p>
+          <p>Sunday, Dec 6 · 11:00–14:00 · $70 <span class="seats">6 seats left</span></p>
         </div>
         <a class="cta" href="book.html?workshop=glaze-chemistry">Reserve Glaze Chemistry</a>
       </li>
