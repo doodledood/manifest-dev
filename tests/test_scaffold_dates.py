@@ -1,10 +1,10 @@
-"""A drive fixture that shows dates says which day its made-up data stands on.
+"""A fixture that shows dates says which day its made-up data stands on.
 
 A run judges a page against the clock it runs at, so a fixture that shows "Sat 5 Dec" as the next
 day you can book reads as broken once that day has passed, and a correct run then reports the
-fixture's own data as a fault, which misgrades the drive. Each scaffold that writes a weekday with a
-date states, in a context file it writes, "set on <Weekday> <D> <Month> <YYYY>: read", and every
-weekday it writes falls on its date in that year.
+fixture's own data as a fault, which misgrades the drive. Each scaffold whose source writes a
+weekday with a date is built, and the project it builds must say, in a file a run reads, "set on
+<Weekday> <D> <Month> <YYYY>: read", with every weekday it shows falling on its date in that year.
 """
 
 from __future__ import annotations
@@ -12,15 +12,25 @@ from __future__ import annotations
 import calendar
 import datetime
 import re
+import subprocess
 from collections.abc import Iterator
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-SCAFFOLDS = ROOT / "verification/scaffolds"
+import pytest
 
-ABBREVIATIONS = [name[:3] for name in calendar.month_name[1:]]
-WEEKDAY = r"(Mon|Tue|Wed|Thu|Fri|Sat|Sun)(?:day|sday|nesday|rsday|urday)?"
-MONTH = rf"({'|'.join(ABBREVIATIONS)})[a-z]*"
+from tests.render import run_scaffold, stub_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+SCAFFOLDS = sorted(
+    [
+        *(ROOT / "verification/scaffolds").glob("*/scaffold.sh"),
+        *ROOT.glob("claude-plugins/*/evals/*/scaffold.sh"),
+    ]
+)
+
+MONTHS = [name[:3] for name in calendar.month_name[1:]]
+WEEKDAY = rf"({'|'.join(calendar.day_abbr)})[a-z]*"
+MONTH = rf"({'|'.join(MONTHS)})[a-z]*"
 DAY_FIRST = re.compile(rf"\b{WEEKDAY},? (\d{{1,2}}) {MONTH}\b")
 MONTH_FIRST = re.compile(rf"\b{WEEKDAY},? {MONTH} (\d{{1,2}})\b")
 SET_ON = re.compile(
@@ -33,36 +43,52 @@ def _shown(text: str) -> Iterator[tuple[str, int, int, str]]:
     """Each weekday written with a date: (weekday, day, month, as written)."""
     for found in DAY_FIRST.finditer(text):
         weekday, day, month = found.groups()
-        yield weekday, int(day), ABBREVIATIONS.index(month) + 1, found.group()
+        yield weekday, int(day), MONTHS.index(month) + 1, found.group()
     for found in MONTH_FIRST.finditer(text):
         weekday, month, day = found.groups()
-        yield weekday, int(day), ABBREVIATIONS.index(month) + 1, found.group()
+        yield weekday, int(day), MONTHS.index(month) + 1, found.group()
 
 
-def _problems(scaffold: Path) -> list[str]:
-    name = scaffold.parent.name
-    text = scaffold.read_text()
-    shown = list(_shown(text))
-    if not shown:
-        return []
-    stated = SET_ON.findall(text)
-    if len(stated) != 1:
-        return [
-            f"{name} shows {shown[0][3]!r} but states {len(stated)} 'set on ...: read' days"
-        ]
-    year = int(stated[0][3])
-    problems = []
-    for weekday, day, month, written in shown:
-        date = datetime.date(year, month, day)
-        if date.strftime("%a") != weekday:
-            problems.append(f"{name}: {written!r} is a {date:%A} in {year}")
-    return problems
+DATED = [script for script in SCAFFOLDS if next(_shown(script.read_text()), None)]
 
 
-def test_a_scaffold_that_shows_dates_says_which_day_they_stand_on() -> None:
-    problems = [
-        problem
-        for scaffold in sorted(SCAFFOLDS.glob("*/scaffold.sh"))
-        for problem in _problems(scaffold)
+def test_the_scan_reads_both_ways_of_writing_a_date() -> None:
+    assert [written for *_, written in _shown("Sat 5 Dec, then Saturday, Dec 5.")] == [
+        "Sat 5 Dec",
+        "Saturday, Dec 5",
     ]
-    assert problems == []
+
+
+def _built(script: Path, directory: Path) -> str:
+    """Build the scaffold as a drive does, in a fresh repository, and read the files it wrote."""
+    project = directory / "project"
+    project.mkdir()
+    subprocess.run(["git", "init", "-q"], cwd=project, check=True)
+    run_scaffold(script, project, stub_playwright(directory / "stub"))
+    return "\n".join(
+        path.read_text(errors="ignore")
+        for path in sorted(project.rglob("*"))
+        if path.is_file()
+        and not path.is_symlink()
+        and not {".git", "node_modules"} & set(path.relative_to(project).parts)
+    )
+
+
+@pytest.mark.parametrize("script", DATED, ids=[script.parent.name for script in DATED])
+def test_a_dated_fixture_says_which_day_its_data_stands_on(
+    script: Path, tmp_path: Path
+) -> None:
+    text = _built(script, tmp_path)
+    shown = list(_shown(text))
+    assert (
+        shown
+    ), "the scaffold's source shows dates, but the project it builds shows none"
+    stated = set(SET_ON.findall(text))
+    assert len(stated) == 1, f"shows {shown[0][3]!r} but states {sorted(stated)}"
+    year = int(next(iter(stated))[3])
+    wrong = [
+        f"{written!r} is a {datetime.date(year, month, day):%A} in {year}"
+        for weekday, day, month, written in shown
+        if datetime.date(year, month, day).strftime("%a") != weekday
+    ]
+    assert wrong == []

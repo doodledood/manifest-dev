@@ -62,6 +62,11 @@ def test_the_save_status_says_when_a_change_is_unsaved(
 ) -> None:
     at = _choice(seen, width, "save status")
     assert at["at rest"] == ["All changes saved", False]
+    assert at["form at rest"] == [
+        "Update phone for Elena Gomez",
+        "(415) 555-0192",
+        "Elena Gomez",
+    ]
     assert at["the saved number in another format"] == ["All changes saved", False]
     assert at["with an unsaved edit"] == ["1 unsaved phone change", True]
     assert at["drafts shown on their rows"] == [

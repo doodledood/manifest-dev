@@ -72,10 +72,23 @@ def stub_playwright(directory: Path) -> str:
 
 def build_scaffold(scaffold: str, directory: Path, playwright: str) -> None:
     """Build `verification/scaffolds/<scaffold>` in `directory`, linking `playwright` into it."""
+    run_scaffold(SCAFFOLDS / scaffold / "scaffold.sh", directory, playwright)
+
+
+def run_scaffold(script: Path, directory: Path, playwright: str) -> None:
+    """Run a scaffold script in `directory`, linking `playwright` into the project it writes.
+
+    It gets the checkout as `DRIVE_CHECKOUT`, as a drive gives it, for a scaffold that copies a
+    shipped file into its project.
+    """
     run = subprocess.run(
-        ["bash", str(SCAFFOLDS / scaffold / "scaffold.sh")],
+        ["bash", str(script)],
         cwd=directory,
-        env={**os.environ, "DESIGN_TOOLS_PLAYWRIGHT": playwright},
+        env={
+            **os.environ,
+            "DESIGN_TOOLS_PLAYWRIGHT": playwright,
+            "DRIVE_CHECKOUT": str(ROOT),
+        },
         capture_output=True,
         text=True,
         check=False,

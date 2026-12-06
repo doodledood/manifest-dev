@@ -165,7 +165,7 @@ class _Seen(dict[str, Any]):
 
     def __missing__(self, key: str) -> Any:
         raise AssertionError(
-            f"{key!r} was not recorded; failed steps: {self['failed']}"
+            f"{key!r} was not recorded; failed steps: {self.get('failed')}"
         )
 
 

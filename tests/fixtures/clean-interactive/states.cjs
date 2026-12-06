@@ -47,6 +47,11 @@ const top = (tab, selector) =>
 const choices = {
   async "save status"(tab, at) {
     at["at rest"] = await status(tab);
+    at["form at rest"] = await tab.evaluate(() => [
+      document.getElementById("phoneHeading").textContent,
+      document.getElementById("phoneInput").value,
+      document.querySelector("tr.selected").dataset.name,
+    ]);
     await tab.click(`${row("Marcus Bell")} .edit-btn`);
     await tab.fill("#phoneInput", "415-555-0148");
     at["the saved number in another format"] = await status(tab);
@@ -275,10 +280,17 @@ const choices = {
         const at = (seen[width][choice] = {});
         try {
           await tab.goto("file://" + path.join(project, "pages", "console.html"));
-          await Promise.race([
-            run(tab, at, width),
-            new Promise((_, fail) => setTimeout(() => fail(new Error(`no result after ${CHOICE_LIMIT_MS} ms`)), CHOICE_LIMIT_MS)),
-          ]);
+          let timer;
+          try {
+            await Promise.race([
+              run(tab, at, width),
+              new Promise((_, fail) => {
+                timer = setTimeout(() => fail(new Error(`no result after ${CHOICE_LIMIT_MS} ms`)), CHOICE_LIMIT_MS);
+              }),
+            ]);
+          } finally {
+            clearTimeout(timer);
+          }
         } catch (failure) {
           at.failed = String(failure.message || failure).split("\n")[0];
         } finally {

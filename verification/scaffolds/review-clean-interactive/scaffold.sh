@@ -1,12 +1,8 @@
 #!/usr/bin/env bash
-# Clean interactive clinic console control for review-design:
-# archive undone in the row's own place, separated danger-zone delete, an SMS dialog naming the number it
-# texts, forgiving US phone input with a persistent inline error and drafts kept and shown per patient, a
-# save status that says when a change is unsaved, a prompt before leaving with an unsaved number, and clean
-# responsive/a11y floors. One render() draws the whole page from its state after every change.
-# tests/test_clean_interactive_fixture.py exercises the save status, phone input, SMS dialog, archive,
-# purge, row layout, leave prompt and forced-colours mark at a desktop and a phone width, and runs
-# design-check.
+# Clean interactive clinic console, the control for review-design's `clean-interactive` scenario. The
+# interaction choices that scenario calls well designed, and the checks that hold each, are listed in
+# tests/test_clean_interactive_fixture.py. One render() draws the whole page from its state after every
+# change.
 set -euo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/../../scaffold-guard.sh"
 . "$(dirname "${BASH_SOURCE[0]}")/../../../scripts/scaffold-playwright.sh"
@@ -151,7 +147,7 @@ cat > pages/console.html <<'EOF'
         </tr>
       </thead>
       <tbody id="rows">
-        <tr data-id="1" data-name="Elena Gomez" class="selected" aria-current="true">
+        <tr data-id="1" data-name="Elena Gomez">
           <td class="num" data-label="Time">09:00</td>
           <td data-label="Patient"><strong>Elena Gomez</strong><span class="sms-badge">SMS sent</span></td>
           <td data-label="Visit">Follow-up</td>
@@ -194,11 +190,11 @@ cat > pages/console.html <<'EOF'
     </table>
 
     <section class="form-card" id="formCard" aria-labelledby="phoneHeading">
-      <h2 id="phoneHeading">Update phone for <span id="activePatient">Elena Gomez</span></h2>
+      <h2 id="phoneHeading">Update phone</h2>
       <form id="phoneForm" novalidate>
         <label for="phoneInput">Patient phone number</label>
         <div class="form-row">
-          <input id="phoneInput" type="tel" inputmode="tel" autocomplete="off" value="(415) 555-0192" aria-describedby="phoneHelp phoneError">
+          <input id="phoneInput" type="tel" inputmode="tel" autocomplete="off" aria-describedby="phoneHelp phoneError">
           <button type="submit" id="savePhoneBtn" class="primary">Save phone</button>
           <button type="button" id="discardBtn" hidden>Discard change</button>
         </div>
@@ -371,16 +367,7 @@ cat > pages/console.html <<'EOF'
       // The form and the danger zone go away with the last appointment, since nothing is left to act on.
       formCard.hidden = !rows.length;
       dangerZone.hidden = !rows.length;
-      if (selectedId) {
-        if (phoneHeading.dataset.for !== selectedId) {
-          phoneHeading.innerHTML = 'Update phone for <span id="activePatient"></span>';
-          phoneHeading.querySelector("#activePatient").textContent = nameOf(selectedId);
-          phoneHeading.dataset.for = selectedId;
-        }
-      } else {
-        setText(phoneHeading, "Select an appointment to update a phone number");
-        delete phoneHeading.dataset.for;
-      }
+      setText(phoneHeading, selectedId ? "Update phone for " + nameOf(selectedId) : "Select an appointment to update a phone number");
       phoneInput.disabled = !selectedId;
       savePhoneBtn.disabled = !selectedId;
       const problem = selectedId ? refused.get(selectedId) : undefined;
@@ -488,14 +475,13 @@ cat > pages/console.html <<'EOF'
         const phone = saved.get(id);
         const sentTo = smsSentTo.get(id);
         const draft = drafts.has(id) ? drafts.get(id).trim() : null;
-        const before =
-          sentTo === phone ? "A reminder was already sent today. " :
-          sentTo !== undefined ? "A reminder went to the earlier number, " + sentTo + ", today. " : "";
+        const again = sentTo === phone;
+        const before = again ? "A reminder was already sent today. " :
+          sentTo === undefined ? "" : "A reminder went to the earlier number, " + sentTo + ", today. ";
         const pending =
           draft === null ? "" :
           draft === "" ? " The phone field for " + tr.dataset.name + " is cleared but not saved, so it is not used." :
           " The number being edited, " + draft + ", is not saved yet, so it is not used.";
-        const again = sentTo === phone;
         openConfirm(
           (again ? "Resend" : "Send") + " SMS reminder to " + tr.dataset.name + "?",
           before + "This sends a live text message to " + phone + " for their appointment today and cannot be unsent." + pending,
@@ -589,7 +575,7 @@ cat > pages/console.html <<'EOF'
       }
     });
 
-    render();
+    select(selectedId);
   </script>
 </body>
 </html>

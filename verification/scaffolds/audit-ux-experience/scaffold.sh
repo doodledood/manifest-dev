@@ -194,7 +194,7 @@ validate_js='
     const problem = (input) => {
       if (!input.value.trim()) return input.dataset.missing;
       if (input.minLength > 0 && input.value.length < input.minLength) return input.dataset.short;
-      if (!input.checkValidity()) return input.dataset.invalid;
+      if (!input.checkValidity()) return input.dataset.invalid || input.validationMessage;
       return "";
     };
     form.addEventListener("submit", (event) => {
