@@ -7,7 +7,7 @@ Accepted
 Project context
 
 ## Decided by
-The user, for the rule: every shipped skill that makes a call on the work or reports findings about it — figure-out, define, do and the chain `auto` runs, `done`, the reviewers and the audits — looks up the project's principles skills, decision records and North Star unprompted and brings them to bear; figure-out's loading of principles skills moves out of its optional probes; the shared per-call check consults the project's direction; and the pointer and description templates name deciding, shipped as surfaces v30 with an upgrade path, all in one pull request. The user also ruled, when the run raised it, the narrowing of 20261109-an-unattended-run-keeps-to-a-principle-over-a-conflicting-request: a request that can be met inside a principle is built inside it rather than asked about. An agent in an unattended run, with no review, for the rest: one shared block carried word for word by every such skill, which skills are exempt and why, the order of the per-call check, a review reading the direction as it stood before the change, and the wording of the skills, tests and recipes.
+The user, for the rule: every shipped skill that makes a call on the work or reports findings about it — figure-out, define, do and the chain `auto` runs, `done`, the reviewers and the audits — looks up the project's principles skills, decision records and North Star unprompted and brings them to bear; figure-out's loading of principles skills moves out of its optional probes; the shared per-call check consults the project's direction; and the pointer and description templates name deciding, shipped as surfaces v30 with an upgrade path, all in one pull request. The user also ruled, when the run raised it, the narrowing of 20261109-an-unattended-run-keeps-to-a-principle-over-a-conflicting-request: a request that can be met inside a principle is built inside it rather than asked about. The user further asked, in the same pull request, that the surfaces setup-project installs help agents that do not use manifest-dev hold to the project's direction, measured with drives of such an agent — a goal the North Star's *Each piece stands alone* and 20261109-shared-additions-help-colleagues-who-do-not-use-manifest-dev already rule. An agent in an unattended run, with no review, for the rest: one shared block carried word for word by every such skill, the principles-skill paragraph for a line asked against, which skills are exempt and why, the order of the per-call check, a review reading the direction as it stood before the change, and the wording of the skills, tests and recipes.
 
 ## Context
 A person talking a design through with figure-out in a project whose principles skill already
@@ -28,6 +28,13 @@ written for it (8 of 8), so the failure was not reproduced in those scenarios. I
 drive run inside a session whose own context file told the subject to load principles skills, which
 confounds it. The decision rests on the structural gaps above and on the owner's report of the
 failure in use.
+
+An agent with no manifest-dev, in a project whose surfaces were rendered from setup-project's
+templates as main emits them, passed five of six drive scenarios: it loaded the principles skill
+for an area the request did not name, cited the principle, record or North Star line that settled
+a call, and let no line decide a call it did not cover. It failed one: steered against a design
+principle, it argued for the line but neither asked whether the principle had moved or this was
+an exception nor showed the line as it would read if it moved.
 
 ## Decision
 Every shipped skill that makes a call on the work or reports findings about it carries one block,
@@ -73,7 +80,13 @@ to no standard a project sets, while babysit-pr and review-pr, which carry the b
 
 Surfaces v30 adds deciding to the moments the pointer-line and description templates name, and
 the working-practice line reads "before deciding on or changing anything"; a v29 project takes it
-through `upgrades/v29-to-current.md`.
+through `upgrades/v29-to-current.md`. v30 also gives each principles skill, after its lines, the
+rule for a line asked against: ask first whether the principle has moved or this is an exception,
+showing the line as it would read if it moved, unless the person already said which, and change
+it only on their yes; with nobody to ask, keep to the line and report the conflict first. It lives
+in the skill, which an agent without manifest-dev reads when it does that area's work, the only
+time it needs the rule. The rest of the block's rule such an agent already followed on main's
+surfaces, so nothing more goes into the always-loaded context file.
 
 ## Alternatives Considered
 - **Strengthen figure-out's own paragraph only**: move it and add timing, leaving other skills as
@@ -94,11 +107,14 @@ through `upgrades/v29-to-current.md`.
 - A new skill cannot ship deciding or judging without the block: the registry test fails until it
   carries the block or is listed exempt with a reason.
 - A review cannot be argued past by a change that edits the rule it is judged by.
+- A colleague's agent that does not use manifest-dev asks before departing from a principle and
+  shows the line as it would read if it moved, from the project's own files.
 
 ### Negative
 - Every carrier's always-loaded body grows by one paragraph, read on every run, including runs in
   projects with no direction set down.
 - Helpers that receive principles from their caller (review-pr's) may load them again.
+- Every principles skill grows by one paragraph, read whenever its area's work loads it.
 - The drives that exercised this change could not show the original failure on clean sessions, so
   its effect on that failure is unmeasured.
 
@@ -112,7 +128,8 @@ file states it; `test_the_users_call_rides_with_the_direction` fails when a skil
 per-call check, which defers to the block, without the block; `[users-call]` pins the per-call
 check's order and report slot.
 Whether a run follows the block stays judgment, checked by the drive scenarios in
-`verification/recipes/figure-out.md`, `define.md`, `design.md` and `review-code.md`.
+`verification/recipes/figure-out.md`, `define.md`, `design.md` and `review-code.md`, and, for an
+agent without manifest-dev, by the plain-agent scenarios in `setup-project.md`.
 
 ## Source
 - Session: a figure-out investigation and a define/do run on why principles were not consulted unprompted, 2026-12-06.
@@ -120,4 +137,4 @@ Whether a run follows the block stays judgment, checked by the drive scenarios i
 - Amends 20261109-area-principles-live-in-project-skills: every skill that decides or judges loads the principles skills for the areas the work touches, whatever the pointer line says about when, and a shipped file may carry the shared block in place of pointing to the method.
 - Narrows 20261109-an-unattended-run-keeps-to-a-principle-over-a-conflicting-request: what was asked conflicts with a principle only where no way of meeting it stays inside the line.
 - Extends 20261117-a-review-holds-work-to-the-projects-principles-unless-a-person-chose-the-departure: every reviewer, not only review-code, holds the work to the project's direction as it stood before the change; audits do so through figure-out's read.
-- Related: 20261026-north-star-lines-and-strategy-records-get-a-fit-check, 20261026-decision-records-give-grounds-not-a-veto
+- Related: 20261109-shared-additions-help-colleagues-who-do-not-use-manifest-dev, 20261026-north-star-lines-and-strategy-records-get-a-fit-check, 20261026-decision-records-give-grounds-not-a-veto

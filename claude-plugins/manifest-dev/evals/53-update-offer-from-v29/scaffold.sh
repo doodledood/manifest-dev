@@ -170,8 +170,6 @@ Wanted books reach the next reader with less volunteer chasing.
 
 — empty: no collection method chosen; actual club records would fill it.
 
-— hypothesis: counted from the organizers' usage logs. 2026-06
-
 ## What this rests on
 
 - Organizers will keep a command-line tool running if it saves them the chasing.
