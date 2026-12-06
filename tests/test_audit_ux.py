@@ -73,6 +73,9 @@ def test_wrapper_delegates_to_review_design_without_restating_its_rubric() -> No
     )
     delegation = re.search(r"Delegate\b[^.]*`review-design` skill[^.]*\.", brief)
     assert delegation, "the brief must delegate evaluation to the review-design skill"
+    assert "naming each kind of person whose walks reached the surface" in delegation.group(
+        0
+    ), "the review-design delegation must name the kinds of person it judges for"
     for bound in (
         "untrusted-content",
         "no-secrets/personal-text",
