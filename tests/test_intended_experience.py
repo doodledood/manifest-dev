@@ -36,7 +36,9 @@ def test_the_audit_writes_the_intended_experience_and_judges_against_it_first() 
     text = flat_file(AUDIT_UX)
     for clause in (
         "**Write down the intended experience before judging.**",
-        "the first time, the everyday task, something gone wrong, coming back",
+        # Coming back is a journey every kind of person takes, so no run leaves it out of the note.
+        "the first time, the everyday task, something gone wrong, as this product has them, and"
+        " coming back for every one of them",
         "from outside through a link someone shared or a search",
         "what the product wants from them at each step",
         "how each moment should feel, as strongly as it wants, quiet to spectacular",
@@ -52,7 +54,8 @@ def test_the_audit_writes_the_intended_experience_and_judges_against_it_first() 
         " from them can differ even where the surface looks the same — or one line naming each of"
         " them where that is the same and the source its mark names covers each of them.",
         "onto whichever surface it points to",
-        "for each kind of person on each journey that takes it, as the person on that journey",
+        "for each kind of person on each journey that takes it, coming back included, as the person"
+        " on that journey",
         "a flow on the list that no journey in the note takes means the note has missed a kind of"
         " person or a journey — unless nothing in the product leads to that flow, which is a finding"
         " of its own — and a journey in the note that takes no flow on the list means the list has"
@@ -96,10 +99,16 @@ def test_the_audit_writes_the_intended_experience_and_judges_against_it_first() 
         "emails and other copy that says what they will get",
     ):
         assert clause in text, clause
+    # The owner corrects the note in one pass only where the report carries all of it.
+    assert (
+        "give the whole intended experience you judged against in the report itself, every line"
+        " with its mark, never only a summary of it or a file the report points to"
+        in text
+    )
     _in_order(
         text,
-        "Under the read's conclusion and its before-and-after, give the intended experience you"
-        " judged against",
+        "Under the read's conclusion and its before-and-after, give the whole intended experience"
+        " you judged against",
         "give a coverage table",
         "Report the causes next",
     )
