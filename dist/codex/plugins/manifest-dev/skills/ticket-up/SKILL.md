@@ -12,17 +12,21 @@ Read `references/TICKET_CONVENTION.md` before emitting. It defines the unit, kin
 **The project's direction.** What the project's people have set down outranks this skill's
 general standards: the rules its context file states, the principles skills that file points to,
 its decision records and its North Star. Before the first call or finding, load the principles
-skill for each area the work touches, whatever its pointer line says about when to load it, and
-find the decision records that bear on the work; load more as the work reaches other areas. At
-each call or finding, find the line that covers it — its words and reason reach the case, and its
-yield does not hold — and follow it, or hold the work under review to it, unless a person with
-authority over it chose the departure. A decision record holds while its reasons do; a North Star
-line that covers the case goes to a person where one is present, and is followed, with its
-challenge raised, where none is. A line that does not cover the case decides nothing. A call a
-covering rule, principle or record settles is decided, not asked; what was asked conflicts with a
-line only where no way of meeting it stays inside that line. A review reads the direction as it
-stood before the change under review, and reviews any edit the change makes to it. Wherever calls
-or findings are reported, one that rests on a line names it, quoted, with where it lives.
+skill for each area the work touches, whatever its pointer line says about when, and find the
+decision records that bear on the work; load more as the work reaches other areas. At each call
+or finding, find the line that covers it — its words and reason reach the case, and its yield does
+not hold — and follow it, or hold the work under review to it, unless a person with authority over
+it chose the departure: named the line or set it aside, or a record or delegation names it. A call
+a covering line settles is decided, not asked, except that only its holder sets aside a decision
+record a person holds, and a North Star line that would cut an option goes to a person where one
+is present and is followed, its challenge raised, where none is. A line that does not cover the
+case decides nothing. Where no way of meeting what was asked stays inside a covering line and no
+one chose the departure, a person present is asked whether the line has moved or this is an
+exception; with none present, the run follows the line and reports the conflict first: what was
+asked, the line, what it did instead, and the one change that restores what was asked. A review
+reads the direction as it stood before the change under review, and reviews any edit the change
+makes to it. Wherever calls or findings are reported, one that rests on a line names it, quoted,
+with where it lives.
 
 ## Resolve the input and Ticket units
 
@@ -45,7 +49,7 @@ Whether to split is one question; where the cut falls is another, and the second
 
 **Findings input.** Search the effort's open set first, fold a finding into an existing Ticket when it already covers the work, and group related new findings — by the cause the source names, where it names one — before authoring. Every emitted Ticket names the audit, review or source Ticket its findings came from, and links it where it has a location others can open.
 
-**A person's decision on findings stays open.** A remedy whose decision is still open goes on a Question Ticket of its own with the options and a recommendation, granting it no Auto, and each Shaped Ticket written from the same findings links to it. Its intent says that the recorded answer comes back to `ticket-up` as follow-up for the Shaped Ticket that builds the chosen change, since a decision recorded and never built leaves its findings to come back. A decision is open while the applicable instructions leave it to a named person or role who has not made it (`references/AUTHORITY.md`) — reopening a rule its owner holds always is, and so is reopening a record a person holds; with no person present, only where the source makes a strong case that something material changed, and without that case the record is followed and its remedy left out, naming the record, as is work a rejection record covers (below) — or while the remedy is a change to the decision behind several findings that alters a layout, a flow or the look, has more than one reasonable answer, and the applicable instructions do not delegate that choice to whoever does the work. A small fix the source proposes for one finding, and a fix with one reasonable answer that brings the product to a standard the finding names, the project's own or a general one, are no such decision unless the instructions leave them to a named person. A rule to ask that person first is carried as that open decision, never as an exclusion: a Shaped Ticket's Scope leaves the change out only by pointing to the Question Ticket.
+**A person's decision on findings stays open.** A remedy whose decision is still open goes on a Question Ticket of its own with the options and a recommendation, granting it no Auto, and each Shaped Ticket written from the same findings links to it. Its intent says that the recorded answer comes back to `ticket-up` as follow-up for the Shaped Ticket that builds the chosen change, since a decision recorded and never built leaves its findings to come back. A decision is open while the applicable instructions leave it to a named person or role who has not made it (`references/AUTHORITY.md`) — reopening a rule its owner holds always is, and so is reopening a record a person holds; with no person present, only where the source makes a strong case that something material changed, and without that case the record is followed and its remedy left out, naming the record, as is work a rejection record covers (below) — or while the remedy is a change to the decision behind several findings that alters a layout, a flow or the look, has more than one reasonable answer, no line of the project's direction settles it, and the applicable instructions do not delegate that choice to whoever does the work. A small fix the source proposes for one finding, and a fix with one reasonable answer that brings the product to a standard the finding names, the project's own or a general one, are no such decision unless the instructions leave them to a named person. A rule to ask that person first is carried as that open decision, never as an exclusion: a Shaped Ticket's Scope leaves the change out only by pointing to the Question Ticket.
 
 **A rejected proposal stays out.** Before authoring proposed work from any input, check the project's decision records. Leave out work a rejection record covers, naming the record, unless the source carries a strong case that something material changed since; author that re-raise as a Question Ticket for the person who holds the decision, citing the record, never Shaped and with no Auto (`references/AUTHORITY.md` → *A rejection stays rejected*). Every Question Ticket that puts a decision to a person — a raise of a record they hold, a re-raise of a rejection, a spend — cites an open raise of the same case instead of repeating it; its authority names that person as retaining acceptance of its answer; and its definition of done asks for the answer to carry, as a proposed project-doc update, the exact decision record of that person's answer that `references/AUTHORITY.md` describes, so that once the record is written a later run's record check meets the answer. A request or ruling from the person who holds that decision, or an assignment that explicitly delegates it, is not proposed work: author it, naming the record it reopens and the person whose ruling reopens it.
 

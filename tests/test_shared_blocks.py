@@ -44,17 +44,21 @@ DIRECTION = """
 **The project's direction.** What the project's people have set down outranks this skill's
 general standards: the rules its context file states, the principles skills that file points to,
 its decision records and its North Star. Before the first call or finding, load the principles
-skill for each area the work touches, whatever its pointer line says about when to load it, and
-find the decision records that bear on the work; load more as the work reaches other areas. At
-each call or finding, find the line that covers it — its words and reason reach the case, and its
-yield does not hold — and follow it, or hold the work under review to it, unless a person with
-authority over it chose the departure. A decision record holds while its reasons do; a North Star
-line that covers the case goes to a person where one is present, and is followed, with its
-challenge raised, where none is. A line that does not cover the case decides nothing. A call a
-covering rule, principle or record settles is decided, not asked; what was asked conflicts with a
-line only where no way of meeting it stays inside that line. A review reads the direction as it
-stood before the change under review, and reviews any edit the change makes to it. Wherever calls
-or findings are reported, one that rests on a line names it, quoted, with where it lives.
+skill for each area the work touches, whatever its pointer line says about when, and find the
+decision records that bear on the work; load more as the work reaches other areas. At each call
+or finding, find the line that covers it — its words and reason reach the case, and its yield does
+not hold — and follow it, or hold the work under review to it, unless a person with authority over
+it chose the departure: named the line or set it aside, or a record or delegation names it. A call
+a covering line settles is decided, not asked, except that only its holder sets aside a decision
+record a person holds, and a North Star line that would cut an option goes to a person where one
+is present and is followed, its challenge raised, where none is. A line that does not cover the
+case decides nothing. Where no way of meeting what was asked stays inside a covering line and no
+one chose the departure, a person present is asked whether the line has moved or this is an
+exception; with none present, the run follows the line and reports the conflict first: what was
+asked, the line, what it did instead, and the one change that restores what was asked. A review
+reads the direction as it stood before the change under review, and reviews any edit the change
+makes to it. Wherever calls or findings are reported, one that rests on a line names it, quoted,
+with where it lives.
 """
 
 TOOLS = "claude-plugins/manifest-dev-tools/skills"
@@ -81,6 +85,8 @@ NO_DIRECTION_BLOCK: dict[str, str] = {
     f"{TOOLS}/audit-customer-friction": "its findings are figure-out's read",
     f"{TOOLS}/hillclimb": "a wrapper: figure-out, define and do make every call",
     f"{SKILLS}/setup-project": "it installs and audits the surfaces the block reads",
+    f"{SKILLS}/check-pr": "it reports lifecycle state for babysit-pr, which carries the block "
+    "and acts on its findings; it judges no work",
     f"{SKILLS}/manifest-dev-help": "it explains manifest-dev and judges no work",
     f"{SKILLS}/poll-slack": "it relays new messages and judges nothing",
     f"{TOOLS}/eli5": "it explains a topic and judges no work",

@@ -107,7 +107,7 @@ def test_the_audit_writes_the_intended_experience_and_judges_against_it_first() 
         "a line that bears on the North Star goes through a `figure-out` session with project"
         " docs",
         # Principles skills ground the note whatever area word a project gives them.
-        "the project context file, the principles skills it points to, design guides",
+        "the project context file, its principles skills, design guides",
         # The owner corrects the note in one pass only where the report carries all of it.
         "give the whole intended experience you judged against in the report itself, every line"
         " with its mark and what that mark names, never only a summary of it or a file the report"

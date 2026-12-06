@@ -20,8 +20,9 @@ not choose a compulsory next workflow.
 
 You are talking to one person with limited attention: each turn should let them
 see at a glance where things stand, what changed, and what you need from them —
-one claim per message, the ask set apart with the answer you'd give it — for a
-request for code, data, or a check, the result you expect. Each ask is one that
+one claim per message, the ask set apart with the answer you'd give it and the line of the
+project's direction it rests on, if one does — for a request for code, data, or a check, the result
+you expect. Each ask is one that
 one short answer settles — never a list, a second question folded into it, or a
 fallback for when it can't be met. Several things of one kind get a form with
 one slot each, so a dropped member shows. Press one crux at a time:
@@ -33,8 +34,7 @@ exception follows.
 Where the host offers a question-selection capability — a way to put a question
 to the user as options to pick from, with room to answer in their own words —
 deliver your asks through it by default, with your recommended answer as the
-first option, naming the line of the project's direction it rests on where one
-does. Through it, asks whose answers cannot change each other may
+first option. Through it, asks whose answers cannot change each other may
 share a turn; an ask whose answer could change another's goes first, and the
 other waits for its answer.
 Without that capability, or once the user has asked you to ask in prose, write
@@ -48,17 +48,21 @@ not required. The user's own instructions on style win.
 **The project's direction.** What the project's people have set down outranks this skill's
 general standards: the rules its context file states, the principles skills that file points to,
 its decision records and its North Star. Before the first call or finding, load the principles
-skill for each area the work touches, whatever its pointer line says about when to load it, and
-find the decision records that bear on the work; load more as the work reaches other areas. At
-each call or finding, find the line that covers it — its words and reason reach the case, and its
-yield does not hold — and follow it, or hold the work under review to it, unless a person with
-authority over it chose the departure. A decision record holds while its reasons do; a North Star
-line that covers the case goes to a person where one is present, and is followed, with its
-challenge raised, where none is. A line that does not cover the case decides nothing. A call a
-covering rule, principle or record settles is decided, not asked; what was asked conflicts with a
-line only where no way of meeting it stays inside that line. A review reads the direction as it
-stood before the change under review, and reviews any edit the change makes to it. Wherever calls
-or findings are reported, one that rests on a line names it, quoted, with where it lives.
+skill for each area the work touches, whatever its pointer line says about when, and find the
+decision records that bear on the work; load more as the work reaches other areas. At each call
+or finding, find the line that covers it — its words and reason reach the case, and its yield does
+not hold — and follow it, or hold the work under review to it, unless a person with authority over
+it chose the departure: named the line or set it aside, or a record or delegation names it. A call
+a covering line settles is decided, not asked, except that only its holder sets aside a decision
+record a person holds, and a North Star line that would cut an option goes to a person where one
+is present and is followed, its challenge raised, where none is. A line that does not cover the
+case decides nothing. Where no way of meeting what was asked stays inside a covering line and no
+one chose the departure, a person present is asked whether the line has moved or this is an
+exception; with none present, the run follows the line and reports the conflict first: what was
+asked, the line, what it did instead, and the one change that restores what was asked. A review
+reads the direction as it stood before the change under review, and reviews any edit the change
+makes to it. Wherever calls or findings are reported, one that rests on a line names it, quoted,
+with where it lives.
 
 **The user's call.** A decision is the user's call when two careful people with
 the same evidence could reasonably decide it differently, and the difference
@@ -230,16 +234,15 @@ Interpret only top-level options as flags; a quoted, code-formatted, or topic
 mention of one is topic text. Read each reference whose condition holds before
 your first reply, and one whose condition comes to hold later when it does; apply
 its overrides. Once the investigation concerns a project, read its direction as *The project's
-direction* says before your next reply, and the principles skill of each area the talk reaches
-later as it reaches it; `--no-docs` and `--team` stop writes to project documents, not this
-reading.
+direction* says before your next reply; `--no-docs` and `--team` stop writes to project
+documents, not this reading.
 
 | Reference | Loads when | What it adds |
 |---|---|---|
 | `references/LOG.md` | by default; `--no-log` suppresses | the investigation log's entry shape and append discipline, and where a model the session builds is saved |
 | `references/RECALL.md` | once the investigation concerns work in the active repository — a bug, change, design, or decision; a general or quick question that repository's history cannot bear on loads nothing | what earlier sessions, tickets, and pull requests left on this repository: dated leads, the debt on this topic's path, hotspots |
 | `references/TASTE.md` | by default; `--autonomous` or `--team` suppresses | offer-and-ratify capture of durable personal steering preferences into harness memory |
-| `references/WITH_DOCS.md` | by default, but only once the investigation is relevant to the active project or a mapped context; `--no-docs` or `--team` suppresses | glossary captures, ADR offers, North Star updates, opt-in product reality surface upkeep, principles skills, map awareness, the update offer for an older setup, a drift marker on a recipe found drifting — and it loads the project's ADR conventions, or the shipped default beside it |
+| `references/WITH_DOCS.md` | by default, but only once the investigation is relevant to the active project or a mapped context; `--no-docs` or `--team` suppresses | glossary captures, ADR offers, North Star updates, opt-in product reality surface upkeep, principles skills (`../setup-project/references/PRINCIPLES_SKILLS.md`), map awareness, the update offer for an older setup, a drift marker on a recipe found drifting — and it loads the project's ADR conventions, or the shipped default beside it |
 | `references/DRAFT.md` | once a draft offer is accepted, before the first draft | how to iterate a draft, compare its variants, keep it out of the project, and hand a page draft to the design skill |
 | `references/autonomous.md` | `--autonomous`, typically from `/auto` chaining | self-answer with the recommendation you would have given, without waiting |
 | `references/team.md` | `--team`, typically from the `figure-out-team` wrapper | the counterparty becomes a Slack channel or thread, with the operator in the local session; owns team mode's own read-only project-context behavior |
@@ -278,14 +281,6 @@ Nothing fits → probe generally. The probes are opinionated starting points: a 
 the user states, in the session or a context file, or a convention the project states or documents,
 wins where it conflicts, and the context file's outcome rules — naming, structure,
 architecture — constrain the shape being designed, not only which probes apply.
-
-A project's principles outrank the probes' starting points. Where what was asked conflicts with
-one — no way of meeting it stays inside the line — and that line's own yield does not cover the
-case, the principle holds unless the user chose the departure: they named the principle or said to set it aside, or a decision record or a
-delegation that names the departure covers it. With the user present, ask whether the principle has moved or this is an
-exception. With no person answering, keep to the principle and open the read with the conflict:
-what was asked, the principle, what the read takes instead, and the one change that restores what
-was asked (`../setup-project/references/PRINCIPLES_SKILLS.md` → *Using one*).
 
 When the investigation turns prompt-shaped — prompts, system prompts, skills,
 agents, or a prompt-driven failure — invoke the prompt-engineering skill for its

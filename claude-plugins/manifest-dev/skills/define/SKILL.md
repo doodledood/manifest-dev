@@ -51,17 +51,21 @@ and impact if wrong.
 **The project's direction.** What the project's people have set down outranks this skill's
 general standards: the rules its context file states, the principles skills that file points to,
 its decision records and its North Star. Before the first call or finding, load the principles
-skill for each area the work touches, whatever its pointer line says about when to load it, and
-find the decision records that bear on the work; load more as the work reaches other areas. At
-each call or finding, find the line that covers it — its words and reason reach the case, and its
-yield does not hold — and follow it, or hold the work under review to it, unless a person with
-authority over it chose the departure. A decision record holds while its reasons do; a North Star
-line that covers the case goes to a person where one is present, and is followed, with its
-challenge raised, where none is. A line that does not cover the case decides nothing. A call a
-covering rule, principle or record settles is decided, not asked; what was asked conflicts with a
-line only where no way of meeting it stays inside that line. A review reads the direction as it
-stood before the change under review, and reviews any edit the change makes to it. Wherever calls
-or findings are reported, one that rests on a line names it, quoted, with where it lives.
+skill for each area the work touches, whatever its pointer line says about when, and find the
+decision records that bear on the work; load more as the work reaches other areas. At each call
+or finding, find the line that covers it — its words and reason reach the case, and its yield does
+not hold — and follow it, or hold the work under review to it, unless a person with authority over
+it chose the departure: named the line or set it aside, or a record or delegation names it. A call
+a covering line settles is decided, not asked, except that only its holder sets aside a decision
+record a person holds, and a North Star line that would cut an option goes to a person where one
+is present and is followed, its challenge raised, where none is. A line that does not cover the
+case decides nothing. Where no way of meeting what was asked stays inside a covering line and no
+one chose the departure, a person present is asked whether the line has moved or this is an
+exception; with none present, the run follows the line and reports the conflict first: what was
+asked, the line, what it did instead, and the one change that restores what was asked. A review
+reads the direction as it stood before the change under review, and reviews any edit the change
+makes to it. Wherever calls or findings are reported, one that rests on a line names it, quoted,
+with where it lives.
 
 **The user's call.** A decision is the user's call when two careful people with
 the same evidence could reasonably decide it differently, and the difference
@@ -263,20 +267,13 @@ not only which Defaults it drops. The principles skills *The project's direction
 that shape too and outrank a conflicting Default, and a principle the result must not depart from
 becomes a gate citing the skill as its source. Check
 project principles through the Manifest's bounded review gates rather than an open-ended re-check
-loop: review skills that load project principles (`review-code` and its `context-file-adherence`
-dimension) hold artifact-level principles on their existing gates, and any area principles skill
-those gates do not cover — such as process principles on how measurements or work are run, or
-prompt work with no `context-file-adherence` gate — gets a look-once check rather than repeating
-from a fresh start until nothing departs. Where
-what was asked conflicts with a principle — no way of meeting it stays inside the line — and that
-line's own yield does not cover the case, the
-principle holds unless the user chose the departure: they named the principle or said to set it
-aside, or a decision record or a delegation that names the departure covers it. With the user present, ask whether the
-principle has moved or this is an exception. For an unattended caller, encode the principle's
-side, record what was asked in an `(auto)` `ASM-*`, and open the digest with the conflict: what
-was asked, the principle, what the Manifest specifies instead, and the one change that restores
-what was asked. A departure the user chose is encoded as asked, and its `ASM-*` names the
-principle and why (`../setup-project/references/PRINCIPLES_SKILLS.md` → *Using one*). Taste
+loop: each review skill carrying *The project's direction* holds artifact-level principles on its
+existing gates, and any area principles skill those gates do not cover — such as process
+principles on how measurements or work are run — gets a look-once check rather than repeating from
+a fresh start until nothing departs. A conflict with a principle left unresolved for an unattended
+caller is encoded on the principle's side, with what was asked in an `(auto)` `ASM-*`; a departure
+the user chose is encoded as asked, its `ASM-*` naming the principle and why
+(`../setup-project/references/PRINCIPLES_SKILLS.md` → *Using one*). Taste
 entries stay weighed per call, as above. Per-repo for
 multi-repo manifests. State what must be true for the artifact's actual users, operators,
 readers and maintainers over its useful life. Keep the task files' applicable review coverage;

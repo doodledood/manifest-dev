@@ -147,10 +147,12 @@ def test_this_repositorys_principles_skills_keep_the_shape() -> None:
 
 def test_a_principle_holds_unless_the_person_chose_the_departure() -> None:
     """The method, figure-out and define each say what happens when a request conflicts with a
-    principle: figure-out and define run without the method loaded, so each carries the rule.
+    principle: figure-out and define run without the method loaded, so each carries the rule, in the
+    shared *The project's direction* block.
 
     Holds docs/adr/20261109-an-unattended-run-keeps-to-a-principle-over-a-conflicting-request.md.
     """
+    assert "the principle holds unless the" in flat(METHOD.read_text(encoding="utf-8"))
     for path in (
         METHOD,
         SKILLS / "figure-out" / "SKILL.md",
@@ -158,13 +160,14 @@ def test_a_principle_holds_unless_the_person_chose_the_departure() -> None:
     ):
         text = flat(path.read_text(encoding="utf-8"))
         where = path.relative_to(ROOT)
-        assert "the principle holds unless the" in text, where
-        # The conflict is narrowed to a request no way of meeting fits inside the line, as
-        # docs/adr/20261206-every-call-and-finding-brings-the-projects-direction-to-bear.md decides.
-        assert "no way of meeting it stays inside the line" in text, where
         assert "chose the departure" in text, where
         assert "the one change that restores what was asked" in text, where
-        assert "whether the principle has moved or this is an exception" in text, where
+        assert "has moved or this is an exception" in text, where
+        # The conflict is narrowed to a request no way of meeting fits inside the line, as
+        # docs/adr/20261206-every-call-and-finding-brings-the-projects-direction-to-bear.md decides.
+        assert re.search(
+            r"no way of meeting (it|what was asked) stays inside", text
+        ), where
 
 
 REVIEW_CODE = SKILLS / "review-code" / "SKILL.md"

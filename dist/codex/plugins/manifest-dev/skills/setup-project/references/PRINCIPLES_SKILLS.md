@@ -205,8 +205,8 @@ Load the skill for each area the work touches before the first call or finding o
 much as planning, designing, prototyping, building or reviewing — whatever its pointer line says
 about when, and again as the work reaches other areas. A principle shapes the work, and a call a
 line covers is settled by it, not asked. What was asked conflicts with a principle only where no
-way of meeting it stays inside the line; where it does and the line's own yield does not cover the
-case, the principle holds unless the person chose the departure: they named the principle or said to set it aside, or a decision record or a
+way of meeting it stays inside the line; where it conflicts and the line's own yield does not cover
+the case, the principle holds unless the person chose the departure: they named the principle or said to set it aside, or a decision record or a
 delegation that names the departure covers it. With the person present, ask whether the principle has moved or this is an
 exception. A run with no person present builds to the principle and puts the conflict first in
 what it reports: what was asked, the principle, what it built instead, and the one change that
@@ -218,8 +218,9 @@ them:
 
 A project's principles skills are project skills named `<area>-principles`, with whatever area word
 the project chose, each line a principle with its reason and when it yields. Find them through the
-project context file's pointers, in whatever words those are written, and load each whose stated use
-— what its pointer line or description says it is for — covers the work under review. Apply each
+project context file's pointers, in whatever words those are written, and load each whose area —
+what its pointer line or description says it is for — the work under review touches, whatever
+either says about when. Apply each
 line to the calls it bears on in that work, whatever the skill holding it is called. These
 principles outrank the review's general standards in both directions: work that follows one raises
 no finding from a standard it departs from, and work that departs from one raises a finding where

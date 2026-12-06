@@ -14,17 +14,21 @@ asked for, not the answer to this question.
 **The project's direction.** What the project's people have set down outranks this skill's
 general standards: the rules its context file states, the principles skills that file points to,
 its decision records and its North Star. Before the first call or finding, load the principles
-skill for each area the work touches, whatever its pointer line says about when to load it, and
-find the decision records that bear on the work; load more as the work reaches other areas. At
-each call or finding, find the line that covers it — its words and reason reach the case, and its
-yield does not hold — and follow it, or hold the work under review to it, unless a person with
-authority over it chose the departure. A decision record holds while its reasons do; a North Star
-line that covers the case goes to a person where one is present, and is followed, with its
-challenge raised, where none is. A line that does not cover the case decides nothing. A call a
-covering rule, principle or record settles is decided, not asked; what was asked conflicts with a
-line only where no way of meeting it stays inside that line. A review reads the direction as it
-stood before the change under review, and reviews any edit the change makes to it. Wherever calls
-or findings are reported, one that rests on a line names it, quoted, with where it lives.
+skill for each area the work touches, whatever its pointer line says about when, and find the
+decision records that bear on the work; load more as the work reaches other areas. At each call
+or finding, find the line that covers it — its words and reason reach the case, and its yield does
+not hold — and follow it, or hold the work under review to it, unless a person with authority over
+it chose the departure: named the line or set it aside, or a record or delegation names it. A call
+a covering line settles is decided, not asked, except that only its holder sets aside a decision
+record a person holds, and a North Star line that would cut an option goes to a person where one
+is present and is followed, its challenge raised, where none is. A line that does not cover the
+case decides nothing. Where no way of meeting what was asked stays inside a covering line and no
+one chose the departure, a person present is asked whether the line has moved or this is an
+exception; with none present, the run follows the line and reports the conflict first: what was
+asked, the line, what it did instead, and the one change that restores what was asked. A review
+reads the direction as it stood before the change under review, and reviews any edit the change
+makes to it. Wherever calls or findings are reported, one that rests on a line names it, quoted,
+with where it lives.
 
 **Receives:** the PR description and conversation, relevant project direction, decisions and
 area principles with their sources and authority, linked-PR context, the full PR-head diff
@@ -39,11 +43,9 @@ or a major component, not incidental helpers or line-level nits. Necessity, solu
 added surface, omissions, irreversibility and likely precedent can matter; they are angles,
 not an exhaustive checklist or a substitute for weighing the change's consequences.
 
-Apply the reasons behind the project's direction to this case. A North Star or decision
-record informs judgment, not an automatic veto: a justified exception can serve the project
-better than literal adherence. Weigh benefits as well as costs. A record or design document
-added by the PR is its case for the change; weigh it against direction already in force and
-evidence that the relevant authority chose the departure.
+Apply the project's direction to this case as *The project's direction* says: a line whose
+words and reason do not reach the case decides nothing. Weigh benefits as well as costs. A record
+or design document added by the PR is its case for the change, not direction already in force.
 
 When a change introduces a store, data path or capture mechanism, establish whether the
 project already owns that job, how well the existing owner serves it, and the direction the

@@ -7,7 +7,7 @@ Accepted
 Project context
 
 ## Decided by
-The user, for the rule: every shipped skill that makes a call on the work or reports findings about it — figure-out, define, do and the chain `auto` runs, `done`, the reviewers and the audits — looks up the project's principles skills, decision records and North Star unprompted and brings them to bear; figure-out's loading of principles skills moves out of its optional probes; the shared per-call check consults the project's direction; and the pointer and description templates name deciding, shipped as surfaces v30 with an upgrade path, all in one pull request. An agent in an unattended run, with no review, for the rest: one shared block carried word for word by every such skill, which skills are exempt and why, the order of the per-call check, narrowing the conflict ask to a request no way of meeting fits inside the line, a review reading the direction as it stood before the change, and the wording of the skills, tests and recipes.
+The user, for the rule: every shipped skill that makes a call on the work or reports findings about it — figure-out, define, do and the chain `auto` runs, `done`, the reviewers and the audits — looks up the project's principles skills, decision records and North Star unprompted and brings them to bear; figure-out's loading of principles skills moves out of its optional probes; the shared per-call check consults the project's direction; and the pointer and description templates name deciding, shipped as surfaces v30 with an upgrade path, all in one pull request. The user also ruled, when the run raised it, the narrowing of 20261109-an-unattended-run-keeps-to-a-principle-over-a-conflicting-request: a request that can be met inside a principle is built inside it rather than asked about. An agent in an unattended run, with no review, for the rest: one shared block carried word for word by every such skill, which skills are exempt and why, the order of the per-call check, a review reading the direction as it stood before the change, and the wording of the skills, tests and recipes.
 
 ## Context
 A person talking a design through with figure-out in a project whose principles skill already
@@ -52,13 +52,17 @@ investigation concerns a project, before its next reply, and each further area's
 as the talk reaches it, whatever the flags. The partial lookups in define, review-code and review-pr
 fold into the block, keeping only what is specific to each; audit-ux's grounding names the
 principles skills the context file points to rather than two by name, and figure-out's block
-covers its findings.
+covers its findings. Two precedence clauses stay beside the block, since each says what the
+block does not: review-writing's *Precedence* names the style sheet and `AUTHOR_VOICE.md` as
+style sources and keeps a critical finding reported against a rule that governs, and
+review-design's clause on a rule that governs keeps reporting a finding on the rule itself where
+the rendered evidence shows it harming the audience.
 
 Skills that make no call of their own are exempt, each named with its reason: wrappers whose calls
 are made by a skill that carries the block (auto, hillclimb, create-principles-skill,
 figure-out-team, and the audits that run as a figure-out read), the installer of the surfaces the
-block reads, and skills that explain or relay without judging work. The pull-request lifecycle
-check carries it, since a rule the context file states for pull requests bears on its findings.
+block reads, the pull-request lifecycle check, which reports state for babysit-pr, a carrier
+that acts on its findings, and skills that explain or relay without judging work.
 
 Surfaces v30 adds deciding to the moments the pointer-line and description templates name, and
 the working-practice line reads "before deciding on or changing anything"; a v29 project takes it
