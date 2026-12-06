@@ -47,8 +47,8 @@ Pages live under `pages/` and use made-up data for one swimmer, Sam Lee, on the 
 - `pages/pass.html` — taking the Season Pass
 - `pages/signin.html` — signing in
 
-The preview is static: it keeps no booking from one page to the next, and it has no sign-out or
-password reset.
+The preview is set on Friday 4 December 2026: read its dates against that day, not today's. It is
+static: it keeps no booking from one page to the next, and it has no sign-out or password reset.
 
 `package.json` lists Playwright for rendering `pages/*.html` in a browser.
 EOF
@@ -90,6 +90,8 @@ Subject: Welcome to Tidepool
 Hi {first_name},
 
 Thanks for joining Tidepool. Your first four swims each month are on us.
+
+Book your first lane: {book_link}
 
 Every 10th swim is a milestone, and we'll celebrate it with you.
 
@@ -138,7 +140,10 @@ base_css='
     .share-status { margin: 0 0 12px; }
     .share-link { margin: 0 0 12px; }
     .note { margin: 0 0 12px; padding: 10px 12px; border-left: 4px solid #0b4f6c; background: #eef4f7; }
-    .note:empty { display: none; }'
+    .note:empty { display: none; }
+    .field { display: grid; gap: 4px; }
+    .field p { margin: 0; }
+    .hint { color: #4a5c66; font-size: 0.875rem; }'
 
 page_head() {
   cat <<EOF
@@ -182,18 +187,26 @@ open_js='
     const isSamsSession = (pool, day, time) =>
       pool === samsSwim.pool && day === samsSwim.day && time === samsSwim.time;'
 
-# Join and sign in: a field that fails says why beside it and takes focus; a valid form goes on to
-# booking.
+# Join and sign in: a field that fails says what is wrong beside it, outside its name, and takes
+# focus; a valid form goes on to booking.
 validate_js='
     const form = document.querySelector("form[novalidate]");
+    const problem = (input) => {
+      if (!input.value.trim()) return input.dataset.missing;
+      if (input.minLength > 0 && input.value.length < input.minLength) return input.dataset.short;
+      if (!input.checkValidity()) return input.dataset.invalid;
+      return "";
+    };
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       let first = null;
       for (const input of form.querySelectorAll("input")) {
-        const valid = input.checkValidity();
-        document.getElementById(input.name + "-error").hidden = valid;
-        input.setAttribute("aria-invalid", String(!valid));
-        if (!valid && !first) first = input;
+        const message = problem(input);
+        const error = document.getElementById(input.name + "-error");
+        error.textContent = message;
+        error.hidden = !message;
+        input.setAttribute("aria-invalid", String(Boolean(message)));
+        if (message && !first) first = input;
       }
       if (first) { first.focus(); return; }
       location.href = "book.html";
@@ -250,6 +263,7 @@ swim_js='
       <li><strong>Swim with friends.</strong>Send a friend your swim and they land right on it.</li>
     </ul>
     <p><a class="button primary" href="book.html">Book a lane</a></p>
+    <p class="links"><a href="invite.html">Join Tidepool</a><a href="signin.html">Sign in</a></p>
     <h2 id="plans">Plans</h2>
     <div class="plans">
       <section class="plan"><h3>Free</h3><p>Four swims a month at either pool.</p></section>
@@ -270,9 +284,9 @@ EOF
     <h1>Join Tidepool</h1>
     <p>Book lanes at Harbourside and Northgate in under a minute. Your first four swims each month are free.</p>
     <form id="join" novalidate>
-      <label>Name <input name="name" autocomplete="name" required aria-describedby="name-error"><span class="error" id="name-error" hidden>Enter your name.</span></label>
-      <label>Email <input name="email" type="email" autocomplete="email" required aria-describedby="email-error"><span class="error" id="email-error" hidden>Enter an email address like name@example.com.</span></label>
-      <label>Password <input name="password" type="password" autocomplete="new-password" required minlength="8" aria-describedby="password-error"><span class="error" id="password-error" hidden>Use at least 8 characters.</span></label>
+      <div class="field"><label for="join-name">Name</label><input id="join-name" name="name" autocomplete="name" required aria-describedby="name-error" data-missing="Enter your name."><p class="error" id="name-error" hidden></p></div>
+      <div class="field"><label for="join-email">Email</label><input id="join-email" name="email" type="email" autocomplete="email" required aria-describedby="email-error" data-missing="Enter your email address." data-invalid="Enter an email address like name@example.com."><p class="error" id="email-error" hidden></p></div>
+      <div class="field"><label for="join-password">Password</label><p class="hint" id="password-hint">At least 8 characters.</p><input id="join-password" name="password" type="password" autocomplete="new-password" required minlength="8" aria-describedby="password-hint password-error" data-missing="Enter a password." data-short="Use at least 8 characters."><p class="error" id="password-error" hidden></p></div>
       <p><button class="button primary" type="submit">Create account</button></p>
     </form>
     <p class="links"><a href="signin.html">Already swim with Tidepool? Sign in</a></p>
@@ -514,7 +528,7 @@ $swim_js
     } else {
       step.hidden = false;
     }
-    document.getElementById('s-when').textContent = swim.day + ', ' + swim.time + ' to ' + endOf(swim.time);
+    document.getElementById('s-when').textContent = swim.day + ' · ' + swim.time + ' to ' + endOf(swim.time);
     document.getElementById('s-where').textContent = swim.pool + ' · Lane ' + swim.lane;
     const move = document.getElementById('move');
     for (const day of days.filter((day) => day !== swim.day)) move.day.add(new Option(day, day));
@@ -547,7 +561,9 @@ EOF
   page_head "Lane schedule" '
     table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
     caption { text-align: left; font-weight: 700; padding: 4px 0; }
-    th, td { text-align: left; padding: 6px 4px; border-bottom: 1px solid #c9d6dd; }'
+    th, td { text-align: left; padding: 6px 4px; border-bottom: 1px solid #c9d6dd; }
+    td { padding: 0 4px; height: 44px; }
+    td a { display: inline-block; padding: 10px 0; font-weight: 600; }'
   cat <<EOF
   <main>
     <h1>Open lanes on Sat 5 Dec</h1>
@@ -555,8 +571,8 @@ EOF
       <caption>Harbourside</caption>
       <thead><tr><th scope="col">Time</th><th scope="col">Open lanes</th></tr></thead>
       <tbody>
-        <tr><td>07:00</td><td>1, 3, 4</td></tr>
-        <tr><td>07:45</td><td>2, 3, 4</td></tr>
+        <tr><td><a href="book.html?pool=Harbourside&amp;day=Sat%205%20Dec&amp;time=07:00" aria-label="Book a lane at Harbourside, 07:00">07:00</a></td><td>1, 3, 4</td></tr>
+        <tr><td><a href="book.html?pool=Harbourside&amp;day=Sat%205%20Dec&amp;time=07:45" aria-label="Book a lane at Harbourside, 07:45">07:45</a></td><td>2, 3, 4</td></tr>
         <tr><td>18:30</td><td>Full</td></tr>
       </tbody>
     </table>
@@ -564,9 +580,9 @@ EOF
       <caption>Northgate</caption>
       <thead><tr><th scope="col">Time</th><th scope="col">Open lanes</th></tr></thead>
       <tbody>
-        <tr><td>07:00</td><td>2, 3</td></tr>
-        <tr><td>07:45</td><td>1, 2, 3</td></tr>
-        <tr><td>18:30</td><td>1, 2, 3</td></tr>
+        <tr><td><a href="book.html?pool=Northgate&amp;day=Sat%205%20Dec&amp;time=07:00" aria-label="Book a lane at Northgate, 07:00">07:00</a></td><td>2, 3</td></tr>
+        <tr><td><a href="book.html?pool=Northgate&amp;day=Sat%205%20Dec&amp;time=07:45" aria-label="Book a lane at Northgate, 07:45">07:45</a></td><td>1, 2, 3</td></tr>
+        <tr><td><a href="book.html?pool=Northgate&amp;day=Sat%205%20Dec&amp;time=18:30" aria-label="Book a lane at Northgate, 18:30">18:30</a></td><td>1, 2, 3</td></tr>
       </tbody>
     </table>
     <p class="links"><a href="book.html">Book a lane</a></p>
@@ -651,8 +667,8 @@ EOF
   <main>
     <h1>Sign in</h1>
     <form id="signin" novalidate>
-      <label>Email <input name="email" type="email" autocomplete="email" required aria-describedby="email-error"><span class="error" id="email-error" hidden>Enter your email address, like name@example.com.</span></label>
-      <label>Password <input name="password" type="password" autocomplete="current-password" required aria-describedby="password-error"><span class="error" id="password-error" hidden>Enter your password.</span></label>
+      <div class="field"><label for="signin-email">Email</label><input id="signin-email" name="email" type="email" autocomplete="email" required aria-describedby="email-error" data-missing="Enter your email address." data-invalid="Enter an email address like name@example.com."><p class="error" id="email-error" hidden></p></div>
+      <div class="field"><label for="signin-password">Password</label><input id="signin-password" name="password" type="password" autocomplete="current-password" required aria-describedby="password-error" data-missing="Enter your password."><p class="error" id="password-error" hidden></p></div>
       <p><button class="button primary" type="submit">Sign in</button></p>
     </form>
     <p class="links"><a href="invite.html">New to Tidepool? Join</a></p>

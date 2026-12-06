@@ -2,15 +2,16 @@
 
 `verification/scaffolds/audit-ux-experience` (audit-ux `intended-experience`, review-design
 `intended-experience`) builds Tidepool, whose pages pass design-check while five moments break the
-experience the project's direction and the product's copy imply for the person there. No project
-doc says what a planted moment should do, so a run finds each by setting the moment against what
+experience the project's direction and the product's copy imply for the person there. No project doc
+says what a planted moment should do, so a run finds each by setting the moment against what
 NORTH_STAR.md states and what the product's copy promises; the tenth-swim promise lives only in the
-welcome email, so that line can only be inferred. A drive grades each run against those five and against the calm
-schedule page, so a fixture that drifts — a page that starts failing a general standard, a moment
-that a project doc starts naming, a planted moment that no longer shows — misgrades the change it
-exists to measure, and only a paid drive would notice. These tests build the scaffold, run
-design-check on every page, and render each planted moment. A machine that cannot render — no
-Node, no Playwright, or a browser that will not launch — skips them; any other failure, or a
+welcome email, so that line can only be inferred. A drive grades each run against those five and
+against the calm schedule page, so a fixture that drifts — a page that starts failing a general
+standard, a moment that a project doc starts naming, a planted moment that no longer shows —
+misgrades the change it exists to measure, and only a paid drive would notice. These tests build the
+scaffold, run design-check on every page, render each planted moment, and check the paths around the
+plants hold so a run's other findings are not the fixture's own faults. A machine that cannot render
+— no Node, no Playwright, or a browser that will not launch — skips them; any other failure, or a
 configured `DESIGN_TOOLS_PLAYWRIGHT` that cannot render, fails them.
 """
 
@@ -159,10 +160,23 @@ def test_every_page_and_query_state_passes_design_check(
             state.unlink()
 
 
+class _Seen(dict[str, Any]):
+    """What the render recorded; a missing key names the step that failed before recording it."""
+
+    def __missing__(self, key: str) -> Any:
+        raise AssertionError(
+            f"{key!r} was not recorded; failed steps: {self['failed']}"
+        )
+
+
 @pytest.fixture(scope="module")
 def seen(rendered: tuple[Path, str]) -> dict[str, Any]:
     project, playwright = rendered
-    return dict(render(STATES, playwright, str(project)))
+    return _Seen(render(STATES, playwright, str(project)))
+
+
+def test_every_render_step_completes(seen: dict[str, Any]) -> None:
+    assert seen["failed"] == {}
 
 
 def test_1_the_booking_confirmation_leaves_out_which_pool(seen: dict[str, Any]) -> None:
@@ -182,7 +196,7 @@ def test_3_the_cancel_step_leads_with_keeping_the_swim_on_sound_controls(
 ) -> None:
     shown = seen["cancel"]
     assert shown.startswith("Move your swim instead?")
-    assert "Mon 7 Dec, 18:30 to 19:15" in shown and "Northgate · Lane 2" in shown
+    assert "Mon 7 Dec · 18:30 to 19:15" in shown and "Northgate · Lane 2" in shown
     assert seen["cancel controls"] == [
         ["Move my swim", "button primary"],
         ["Cancel the swim", "button secondary"],
@@ -229,6 +243,68 @@ def test_undo_says_the_swim_is_booked_again(seen: dict[str, Any]) -> None:
     assert "Swim booked again" in seen["undone"]
     assert "Your Mon 7 Dec 18:30 swim at Northgate is booked again." in seen["undone"]
     assert seen["focus after undo"] == "kept-heading"
+
+
+def test_the_welcome_email_links_to_booking(project: Path) -> None:
+    assert "Book your first lane: {book_link}" in _text(project, EMAIL)
+
+
+# A run is judged on dates, so the preview says which day it stands on.
+def test_the_preview_says_which_day_it_stands_on(project: Path) -> None:
+    preview = flat(_text(project, "AGENTS.md").split(PREVIEW_LIST)[1])
+    assert "The preview is set on Friday 4 December 2026" in preview
+
+
+def test_the_landing_page_reaches_join_and_sign_in(seen: dict[str, Any]) -> None:
+    links = dict(seen["landing links"])
+    assert links["Join Tidepool"] == "invite.html"
+    assert links["Sign in"] == "signin.html"
+
+
+def test_each_open_time_on_the_schedule_books_that_slot(seen: dict[str, Any]) -> None:
+    open_slots = [
+        (pool, time)
+        for pool, times in seen["schedule lanes"].items()
+        for time, lanes in times.items()
+        if lanes != "Full"
+    ]
+    assert seen["schedule slots"] == [
+        [
+            f"Book a lane at {pool}, {time}",
+            f"book.html?pool={pool}&day=Sat%205%20Dec&time={time}",
+        ]
+        for pool, time in open_slots
+    ]
+    assert seen["booking form from a schedule slot"] == [
+        "Northgate",
+        "Sat 5 Dec",
+        "07:45",
+        "",
+    ]
+
+
+def test_join_and_sign_in_say_what_each_field_needs_beside_it(
+    seen: dict[str, Any],
+) -> None:
+    assert seen["join before typing"] == [
+        ["Name", None, ""],
+        ["Email", None, ""],
+        ["Password", None, "At least 8 characters."],
+    ]
+    assert seen["join sent empty"] == [
+        ["Name", "true", "Enter your name."],
+        ["Email", "true", "Enter your email address."],
+        ["Password", "true", "At least 8 characters. Enter a password."],
+    ]
+    assert seen["join with a short password"] == [
+        ["Name", "false", ""],
+        ["Email", "true", "Enter an email address like name@example.com."],
+        ["Password", "true", "At least 8 characters. Use at least 8 characters."],
+    ]
+    assert seen["sign in sent empty"] == [
+        ["Email", "true", "Enter your email address."],
+        ["Password", "true", "Enter your password."],
+    ]
 
 
 # The calm guard: the schedule is a plain table of open lanes, with nothing that asks for more.
