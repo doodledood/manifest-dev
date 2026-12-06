@@ -59,8 +59,14 @@ def test_the_audit_writes_the_intended_experience_and_judges_against_it_first() 
         "a flow on the list that no journey in the note takes means the note has missed a kind of"
         " person or a journey — unless nothing in the product leads to that flow, which is a finding"
         " of its own — and a journey in the note that takes no flow on the list means the list has"
-        " missed one — unless the product gives that journey no way in, which is a finding of its"
-        " own; add what is missing before walking.",
+        " missed one; add what is missing before walking.",
+        # A return the run cannot reach is BLOCKED, never reported as missing from the product, and
+        # a journey with no flow still has a row in the report.
+        "A journey that never enters the scope is out of scope. Where the run finds no way into a"
+        " journey, that journey is `BLOCKED` with what unlocks it if its way in may need a state the"
+        " run cannot reach or lie where it cannot look, such as saved progress or an email; otherwise"
+        " the missing way in is what its walk found, a finding of its own where a line of the note"
+        " wants that person back.",
         "passing each walk with the kind of person, journey and arrival it was walked as",
         "is reported as `BLOCKED` for each kind of person and journey it blocks, with what would"
         " unlock it,",
@@ -69,7 +75,9 @@ def test_the_audit_writes_the_intended_experience_and_judges_against_it_first() 
         "give a coverage table listing each flow or area as checked, `BLOCKED` (with what unlocks"
         " it), or out of scope (areas excluded by the target), and under each flow, each kind of"
         " person on each journey that takes it, marked checked or `BLOCKED` (with what unlocks it);"
-        " a flow is checked only where every walk under it is.",
+        " a flow is checked only where every walk under it is. List too, under its kind of person,"
+        " each journey that takes no flow, with what its walk found or `BLOCKED` (with what unlocks"
+        " it).",
         "Mark each line stated, naming its source, or inferred, naming what it rests on.",
         "the project context file",
         "rebuild it from the product's own promises and what the project does state, and mark it"
@@ -87,8 +95,8 @@ def test_the_audit_writes_the_intended_experience_and_judges_against_it_first() 
         "which part of the intended experience it restores",
         "A finding, cause or core change that rests only on inferred lines says so.",
         "Hand it too the lines of the intended experience each finding and cause rests on, with"
-        " their marks, so its Ticket carries an inferred line as a working interpretation its owner"
-        " can correct, not as a requirement.",
+        " their marks and what each names, so its Ticket carries an inferred line as a working"
+        " interpretation its owner can correct, not as a requirement.",
         "through the `define` skill, handing it the same lines with their marks.",
         "showing the exact text and writing it only on their yes to that text",
         "where the project keeps no such document, say so and offer to start one at a path you"
@@ -99,8 +107,8 @@ def test_the_audit_writes_the_intended_experience_and_judges_against_it_first() 
         "`product-principles`",
         # The owner corrects the note in one pass only where the report carries all of it.
         "give the whole intended experience you judged against in the report itself, every line"
-        " with its mark and the source or promise it names, never only a summary of it or a file the"
-        " report points to",
+        " with its mark and what that mark names, never only a summary of it or a file the report"
+        " points to",
         "present the whole read to the person as the audit's report, the intended experience"
         " included",
         "emails and other copy that says what they will get",
