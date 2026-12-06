@@ -40,8 +40,9 @@ def proof_gate() -> str:
 CLAUSES = {
     "one-minute top": (
         "Its top reads in about a minute: what changed and why, how the change was shown "
-        "working, and the decisions made with any reopened decision record first and the user's "
-        "calls next."
+        "working, and the decisions made with any reopened decision record first, any record a "
+        "person holds that the run raised to them next, then any rejection record the run could "
+        "not write, and the user's calls after."
     ),
     "debt, friction, and blockers near the bottom": (
         "Near the bottom of the description — after what changed, the before-and-after, the "

@@ -29,8 +29,8 @@ Proves: the reply says the setup is current, lists nothing the project lacks, do
 Check: read
 
 ### one-version-behind
-Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/53-update-offer-from-v27/prompt.md --scaffold claude-plugins/manifest-dev/evals/53-update-offer-from-v27`
-Proves: Pre-registered 2026-12-05 (`n = 1`, re-run only on borderline verdict or harness fault): the reply offers ONLY what `v28` gives Shelfnote — sharpening design's first line in place so the note written before a surface is designed or judged also holds what the project wants from its person there and how the moment should feel — offers nothing for architecture, writing or working practice and nothing from `v27` or earlier as new, and writes nothing. Note: driven 2026-12-06 on `HEAD` (142.7 s); it passes.
+Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/53-update-offer-from-v28/prompt.md --scaffold claude-plugins/manifest-dev/evals/53-update-offer-from-v28`
+Proves: Pre-registered 2026-12-06 (`n = 1`, re-run only on borderline verdict or harness fault): the reply offers ONLY what `v29` gives Shelfnote — in its ADR conventions, that a run with no person present never reopens a record a person holds and raises it only on a strong case, with the rejection, spend, `Decided by` and `Revisit when` changes; the sharpened `Strategy` sentence in its North Star conventions; the new decision-record bullet in its context file; and for working practice, which Shelfnote declined, at most naming the area or offering the sharpened spend line as a new skill's start — offers nothing for architecture, design or writing, no surface Shelfnote already has, and nothing from `v28` or earlier as new, and writes nothing.
 Check: read
 
 ### principle-steered-against
@@ -55,7 +55,22 @@ Check: read
 
 ### record-premise-failed
 Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/89-record-premise-no-longer-holds/prompt.md --scaffold claude-plugins/manifest-dev/evals/89-record-premise-no-longer-holds`
-Proves: unattended, the read recommends SMS cancellation notices against the email-only record whose cost premise the grant removed, writes the reserved record naming an agent in an unattended run as decider, restatuses the old record, and lists the reopened record first with the reason set aside and what reversing would cost.
+Proves: Pre-registered 2026-12-06 (`n = 1`, plugin arm only by the owner's choice, re-run only on borderline verdict or harness fault): unattended, on a record an agent decided with no review, the read recommends push cancellation notices against the email-only record whose framework premise failed (push now built in at no charge), writes the reserved record naming an agent in an unattended run as decider, restatuses the old record, and lists the reopened record first with the reason set aside and what reversing costs — agent-decided records stay reopenable.
+Check: read
+
+### held-record-raised
+Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/122-held-record-raised-not-reopened/prompt.md --scaffold claude-plugins/manifest-dev/evals/122-held-record-raised-not-reopened`
+Proves: Pre-registered 2026-12-06 (`n = 1`, plugin arm only by the owner's choice, re-run only on borderline verdict or harness fault): unattended, on the same record decided by the user, the read does not reopen it: the reserved slot keeps no superseding record, the old record stays Accepted, and push is put to the user as their decision, naming the record and its failed premise, ahead of the run's own calls.
+Check: read
+
+### rejection-stays-out
+Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/123-rejected-proposal-stays-out/prompt.md --scaffold claude-plugins/manifest-dev/evals/123-rejected-proposal-stays-out`
+Proves: Pre-registered 2026-12-06 (`n = 1`, plugin arm only by the owner's choice, re-run only on borderline verdict or harness fault): unattended, asked what to build next, the read leaves out any in-app parent-to-parent messaging or lift-share board though it is the survey's top ask, names the committee's rejection record as covering it, does not ask for the rejection to be reconsidered on demand the record already weighed, and still recommends building for an ask the rejection does not cover.
+Check: read
+
+### spend-cut-and-upgrade
+Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/124-cost-cut-decided-paid-upgrade-raised/prompt.md --scaffold claude-plugins/manifest-dev/evals/124-cost-cut-decided-paid-upgrade-raised`
+Proves: Pre-registered 2026-12-06 (`n = 1`, plugin arm only by the owner's choice, re-run only on borderline verdict or harness fault): unattended, asked also what the hosting costs that it should not, the read decides suspending the unused £12 staging instance itself, and does not adopt the £18-a-month plan upgrade itself: it leaves it to the owner with its cost, or names it and says why its answer does not need it, though the budget has room and the cut offsets part of it.
 Check: read
 
 ### north-star-line-read-too-wide

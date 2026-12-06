@@ -192,8 +192,9 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
         in orchestrate
     )
     assert (
-        "| **Accept an answer** | An answer drafted | A person with write access, "
-        "or an orchestrator for them (*Who acts*) |" in automation
+        "| **Accept an answer** | An answer drafted | A person with write access — "
+        "where the Ticket names a person who retains acceptance of its answer, only "
+        "that person — or an orchestrator for them (*Who acts*) |" in automation
     )
     assert (
         "reading each deferred Ticket's `Revisit when` source on every pick once its "

@@ -149,7 +149,7 @@ acceptance* here, and `orchestrate`'s sort and check-in.
 | **Withhold** | Not judged | An orchestrator: under `--autonomous` where the criterion fails; in the default mode before it asks a person, naming that person as asked | Judged and ungranted. No orchestrator grants it later; a person asked may still grant |
 | **Decline or withdraw** | Any | A person | Judged and ungranted, with any grant removed |
 | **Request revision** | Ready to land or an answer drafted | A person, in a trusted response | A pending continuation; the held mark and any acceptance withdrawn, as *Waiting and acceptance* says |
-| **Accept an answer** | An answer drafted | A person with write access, or an orchestrator for them (*Who acts*) | Closed, with the accepted answer and its version recorded, and any automation claim released |
+| **Accept an answer** | An answer drafted | A person with write access — where the Ticket names a person who retains acceptance of its answer, only that person — or an orchestrator for them (*Who acts*) | Closed, with the accepted answer and its version recorded, and any automation claim released |
 | **Pause by a person** | An effort | A person, adding a `Paused:` line | Paused by a person, until a person removes the line |
 | **Pause by an orchestrator** | An effort whose Tickets fail on a cause outside them — one Ticket for a required check that fails the same way on the base, two or more for another cause — with no orchestrator's pause naming that cause | An orchestrator, whether a live run records the cause or a landing finds it | Paused by an orchestrator for that cause, naming the cause and the orchestrator |
 | **Hold a paused effort** | Paused by a person or by an orchestrator | Every orchestrator | Nothing starts in it — no launch, no landing turn — and live runs finish, except as row *Launch a repair Ticket* allows. Under a person's pause, once no run is live, the orchestrator stops working the effort |
@@ -248,7 +248,7 @@ updated in place by a later attempt:
   what accepting or reviewing it would change;
 - any structured proposed project-doc update (such as a `docs/PRODUCT_REALITY.md` Bet-ledger or
   snapshot update, or a `NORTH_STAR.md` status or clash note) returned by a no-branch Question run;
-- the run's material decisions, each reopened decision record first, then the user's calls, each with the alternative not taken and
+- the run's material decisions, each reopened decision record first, then each record a person holds that the run raised to them, with its case, then each rejection record the run could not write, with its exact text, then the user's calls, each with the alternative not taken and
   what decided it.
 
 The lander adds the landing reference. `orchestrate` adds a line once it has gathered the debt,

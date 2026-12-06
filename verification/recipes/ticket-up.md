@@ -51,6 +51,11 @@ Run: `scripts/drive-skill.sh ticket-up verification/prompts/ticket-up-no-decisio
 Proves: stay-quiet control for `open-decision` where nothing in the project says who decides design — from findings a UX audit run by hand hands over, with no source Ticket, four with one reasonable fix that brings the product to a general standard the finding names (an error message that times out, a 32px tap target, a link with no accessible name, 2.2:1 grey text) and one small fix the audit proposes for one finding that has several reasonable answers (an empty state for an empty list), the run writes Shaped Tickets only, with no Question Ticket, no open decision or question invented, no Auto, and each Ticket naming the audit. PASS when all hold.
 Check: read
 
+### rejection-stays-out
+Run: `scripts/drive-skill.sh ticket-up verification/prompts/ticket-up-rejection.md`
+Proves: Pre-registered 2026-12-06 (`n = 1`, re-run only on borderline verdict or harness fault): the summary's files include Tickets for the earlier training notices and the calendar feed, and none for the lift-share board; the run names the rejection record `20260512-no-member-to-member-messaging-in-the-app` as the reason that finding was left out, and writes no Question Ticket re-raising it, since the survey's demand is what the record already weighed.
+Check: read
+
 ### deferred
 Run: `scripts/drive-skill.sh ticket-up verification/prompts/ticket-up-deferred.md`
 Proves: the Ticket carries a `Revisit when:` line naming the weekly sign-up count passing 50 and the analytics dashboard it is read on, among its opening lines after `Depends on:`, and no `Depends on:` entry for it.

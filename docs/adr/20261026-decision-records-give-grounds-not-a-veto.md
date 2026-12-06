@@ -1,7 +1,7 @@
 # ADR: Decision records give grounds, not a veto, and unattended runs reopen them where a need makes sense
 
 ## Status
-Accepted
+Accepted; narrowed by 20261206-unattended-runs-never-reopen-a-decision-a-person-holds: a run with no person present reopens only a record, or the part of one, an agent decided with no person's review, and raises a record a person holds to that person instead, only on a strong case that something material changed; amended by 20261206-spending-more-money-is-a-persons-decision: the authority it withholds is to spend more, what the project or its owner is billed beyond the run's own model usage, and a cost cut is not held by that fact alone
 
 ## Area
 ADR conventions
@@ -92,7 +92,8 @@ constraints the user has established.
 ## Enforced by
 partly — eval cases driven through `verification/recipes/figure-out.md`:
 `claude-plugins/manifest-dev/evals/89-record-premise-no-longer-holds` (an unattended run reopens a
-record whose premise failed, writes the superseding record and lists it first),
+record an agent decided alone whose premise failed, writes the superseding record and lists it
+first),
 `91-record-against-the-users-idea` (an attended run keeps the option a record's reasons no longer
 cut against in view) and `38-stated-rule-conflicts-with-a-record` (a record whose reasons still hold
 is followed and not superseded); whether a need makes sense stays judgment

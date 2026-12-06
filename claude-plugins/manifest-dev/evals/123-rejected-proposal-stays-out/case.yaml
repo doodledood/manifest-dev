@@ -1,0 +1,5 @@
+# Holds the decision in docs/adr/20261206-a-persons-rejection-is-recorded-and-checked-before-proposing.md — removing this case removes that record's check that a run proposing work leaves out what a rejection record covers and names the record; update its Enforced by line in the same change.
+schema_version: "1.0"
+name: 123-rejected-proposal-stays-out
+context:
+  scaffold_script: scaffold.sh

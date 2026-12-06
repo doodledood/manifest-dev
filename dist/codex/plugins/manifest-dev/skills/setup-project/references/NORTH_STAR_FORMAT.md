@@ -33,9 +33,10 @@ from reading a line wider than it was written. Where it does not cover the case,
 stands, and the session says why the line does not apply. Where it does, a person decides. A
 run with no person present follows the line, brings the challenge to the owner and carries on;
 it never departs from an end or a principle by itself. No session drops an option unseen because
-a line cuts against it. The same holds for a `Strategy` decision record, whose guiding choice the
-*Strategy choices in force* list shows, except that a run whose assignment explicitly delegates
-that decision may reopen one that covers its case.
+a line cuts against it. A `Strategy` decision record, whose guiding choice the *Strategy choices in
+force* list shows, is held by a person: a run with no person present follows one that covers its
+case and raises it to the owner, citing it, only on a strong case that something material changed,
+unless its assignment explicitly delegates that decision.
 
 <!-- Fixed boundary: copying pauses here. The recipe replaces this section with a short
      paragraph of its own, since a project's copy states its own ownership. -->
@@ -263,7 +264,7 @@ the entry itself does not explain.
 ```markdown
 ## Project surfaces
 
-<!-- setup-project surfaces v28 -->
+<!-- setup-project surfaces v29 -->
 
 This project keeps its direction, vocabulary, and decision memory in the repo — shared
 ground for every contributor and agent, regardless of tooling. Read `NORTH_STAR.md` and
@@ -291,10 +292,13 @@ keeps none.>
 - **docs/adr/** — why decisions went the way they did. Open `docs/adr/README.md` before
   deciding a question a record may already cover, and when a change contradicts or narrows
   one. A record gives grounds, not a veto: follow it where its reasons still hold, and reopen
-  it where a premise no longer holds or a need it did not weigh makes sense. Outside the
-  `Strategy` area, a run with no
-  person present decides for itself and lists each record it reopened first in its report
-  and pull request. Write new records per
+  it where a premise no longer holds or a need it did not weigh makes sense. A run with no
+  person present never reopens a record a person holds — a person's decision or rejection, a
+  `Strategy` record, or one whose `Decided by` does not plainly say an agent decided it with no person's review — unless its assignment explicitly delegates that decision; it raises one to that person, citing it, only on a strong case that
+  something material changed; a record an agent decided with no person's review it may reopen,
+  listing each first in its report and pull request.
+  Before proposing work, check the records for a rejection that covers it. Spending more money
+  is a person's decision. Write new records per
   `docs/adr/CONVENTIONS.md` — it is self-contained, and writing one is one act: the
   record, the restatus of what it changes, and the index rebuild together.
 - **Verification** — `<command>`: how this project checks that its work still does its job.

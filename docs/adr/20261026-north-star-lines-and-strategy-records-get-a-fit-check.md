@@ -1,7 +1,7 @@
 # ADR: North Star lines and Strategy records get a fit check, and an unattended run follows one that applies and raises the challenge
 
 ## Status
-Accepted
+Accepted; amended by 20261206-unattended-runs-never-reopen-a-decision-a-person-holds: a `Strategy` record is one of the records a person holds, raised to its owner only on a strong case that something material changed, with the same explicit-delegation exception
 
 ## Area
 North Star
@@ -69,7 +69,9 @@ partly — eval cases driven through `verification/recipes/figure-out.md`:
 `claude-plugins/manifest-dev/evals/24-ruled-position-holds` pins that an unattended run keeps a line
 that covers the case and looks for a design that keeps it, and
 `90-north-star-line-read-too-wide` pins that a line read wider than its words and reason does not
-cut the option and that the line's text is left unchanged; the fit judgment stays judgment
+cut the option and that the line's text is left unchanged; `tests/test_held_decisions.py` fails if
+a surface stating the record rule drops `Strategy` from the records a person holds; the fit
+judgment stays judgment
 
 ## Source
 - Session: a figure-out session on records and North Star lines treated as blockers, 2026-10-26.

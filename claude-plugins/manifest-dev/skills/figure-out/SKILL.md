@@ -53,7 +53,9 @@ Follow an entry only where it clearly bears: it speaks to this kind of call, and
 following it would change the choice. A general lean that would tilt almost any
 call, such as less effort or lower cost, does not bear on its own. Otherwise
 decide on the evidence. Wherever decisions are reported, list first each decision record the run
-reopened, with the reason set aside and what reversing would cost, then the
+reopened, with the reason set aside and what reversing would cost, then each
+record a person holds that the run raised to them, with its case, then each
+rejection record the run could not write, with its exact text, then the
 user's calls, each with the alternative not taken and what decided it — the entry
 followed, or that no entry applied.
 
@@ -97,8 +99,11 @@ short messages do not require permission to do the next piece of research.
   in disguise) — and one the user has established needs no re-litigating. A
   decision record or North Star line is grounds, not an established constraint:
   weigh its reasons against the case, keeping the option it cuts against in view;
-  one whose words and reason, read as written, do not cover the case,
-  or a record whose premise no longer holds, counts nothing against it.
+  one whose words and reason, read as written, do not cover the case counts
+  nothing against it, and neither does a record whose premise no longer holds —
+  except that a run with no person present follows a held record whose premise
+  failed and raises it to the person who holds it, as
+  `../ticket-up/references/AUTHORITY.md` → *A decision a person holds* says.
 - Keep the desired result distinct from the measurements and methods proposed to reach it.
   Carry deliberately stated requirements and their source as hard, even without a reason;
   before designing any version of one that much of the build rests on and whose reason

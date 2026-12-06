@@ -56,8 +56,10 @@ explicit project proof requirements keep their source authority in the encoded c
 
 Done when the pull request's description shows the change working:
 - Its top reads in about a minute: what changed and why, how the change was shown working, and
-  the decisions made with any reopened decision record first and the user's calls next. Long
-  lists fold into collapsed sections below it.
+  the decisions made with any reopened decision record first, any record a person holds that the
+  run raised to them next, then any rejection record the run could not write, and the user's calls
+  after. Long lists fold into collapsed sections
+  below it.
 - Right under that top, one short before-and-after gives a reader a quick feel for what the change
   means to the person who uses it, so they can tell whether the after is what they want: one line
   naming a task, then a sentence or two for each side saying, from that person's side, what they
