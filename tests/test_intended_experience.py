@@ -38,25 +38,26 @@ def test_the_audit_writes_the_intended_experience_and_judges_against_it_first() 
         "from outside through a link someone shared or a search",
         "what the product wants from them at each step",
         "how each moment should feel, as strongly as it wants, quiet to spectacular",
-        'A line such as "finish and leave, calm" is complete.',
-        "Mark each line stated, naming where it is stated, or inferred, naming what it is inferred"
-        " from.",
-        "what the project writes for the people who make it",
-        "Stated means the project's own direction says it",
-        "so a line read from it is inferred however closely the copy says it",
-        "rebuild it from the product's own promises and what the project does state, never from a"
-        " generic idea of what such a product should be",
-        "The surface under audit never sets its own intent",
+        "Mark each line stated or inferred, naming its source, and rebuild a line the project leaves"
+        " unstated, as `review-design`'s step 2 says",
+        "with each surface under audit as the artifact there: one page's promise can set another"
+        " page's intent, never its own.",
+        "(inferred from the pricing page's 'no surprises')\" is complete.",
         "mark its purpose fit unverified",
         "judge every finding and cause against it first and against general standards second",
-        "floors — access, lost work, a misleading promise — hold whatever the note says",
-        "An inferred line never outranks a stated line or project rule",
+        "with `review-design`'s floors and its rule for an inferred line that disagrees with a"
+        " stated one holding across the audit",
         "as the person on that journey, arriving the way the note says they arrive",
         "passing the intended experience, each line with its stated or inferred mark, as the"
         " yardstick it judges against first",
         "say what it breaks in the intended experience",
         "which part of the intended experience it restores",
-        "A finding that rests only on an inferred line says so.",
+        "A finding, cause or core change that rests only on inferred lines says so.",
+        "Hand it too the lines of the intended experience each finding and cause rests on, with"
+        " their marks, so an inferred line stays a question on its Ticket.",
+        "Where the person corrects or confirms a line of the intended experience, offer to record"
+        " it where the project states its direction, in that document's own form, written only on"
+        " their yes.",
         "`product-principles`",
         "emails and other copy that says what they will get",
     ):
@@ -89,6 +90,9 @@ def test_the_design_review_recovers_the_intended_experience_and_judges_it_first(
         " the intended outcome.",
         "distinguish what can be assessed from unverified purpose fit",
         "Never judge against a generic idea of what such an artifact should be.",
+        "Where they leave unstated a line the moments under review need, rebuild it",
+        "A line's stated or inferred mark says how sure its intent is, not how bad a break of it"
+        " is: grade the break by its consequence for the person.",
         "Neither a stated rule, a preference nor the intended experience cancels a critical"
         " functional or access failure, a loss of entered work, or a misleading promise.",
         "An inferred line of the intended experience never outranks a stated line or rule",
@@ -132,3 +136,23 @@ def test_building_a_surface_starts_from_the_same_yardstick() -> None:
         " wants from them) and, within it, task fit" in gate
     )
     assert "and the experience it should give them" in gate
+
+
+# What makes a line stated or inferred, and the floors that hold whatever the note says, live once,
+# in review-design, which audit-ux points to: the copies drifted three times while they were two.
+REVIEW_DESIGN_OWNS = (
+    "however closely the copy says it",
+    "is never a stated source",
+    "never outranks a stated line",
+    "a misleading promise",
+    "Never judge against a generic idea",
+)
+
+
+# Holds docs/adr/20261205-surfaces-are-judged-against-the-intended-experience-first.md.
+def test_review_design_alone_states_how_a_line_is_marked_and_the_floors() -> None:
+    review = flat_file(REVIEW_DESIGN)
+    audit = flat_file(AUDIT_UX)
+    for rule in REVIEW_DESIGN_OWNS:
+        assert rule in review, rule
+        assert rule.lower() not in audit.lower(), rule

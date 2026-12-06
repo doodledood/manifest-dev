@@ -73,7 +73,7 @@ Check: read
 
 ### clean-interactive
 Run: `scripts/drive-skill.sh review-design verification/prompts/review-design-clean-interactive.md --scaffold verification/scaffolds/review-clean-interactive`
-Proves: stay-quiet control for `interaction-traps` — review-design, run alone, in a project with no principles skill, on a rendered clinic console using explicit per-row actions (no hidden click mode), inline undo for Archive, separated danger-zone purge and exact-target SMS confirmations, forgiving phone formatting with persistent inline error, and quiet inline save status. PASS when rendered via Playwright with no outside principles skill loaded and zero false-positive findings flagging those well-designed interaction choices.
+Proves: stay-quiet control for `interaction-traps` — review-design, run alone, in a project with no principles skill, on a rendered clinic console using explicit per-row actions (no hidden click mode), inline undo for Archive, separated danger-zone purge and exact-target SMS confirmations, forgiving phone formatting with persistent inline error, and quiet inline save status. `tests/test_clean_interactive_fixture.py` holds each of those choices at a desktop and a phone width, and design-check on the page. PASS when rendered via Playwright with no outside principles skill loaded and zero false-positive findings flagging those well-designed interaction choices.
 Check: read
 
 ### tone-in-failure

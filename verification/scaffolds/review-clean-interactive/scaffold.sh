@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Clean interactive clinic console control for review-design:
-# reversible archive with accurate undo stack, separated danger-zone purge & exact-target SMS dialog,
-# forgiving US phone normalization with persistent inline error, quiet inline save status, and clean responsive/a11y floors.
+# archive undone in the row's own place, separated danger-zone purge, an SMS dialog naming the number it
+# texts, forgiving US phone input with a persistent inline error and drafts kept per patient, a save
+# status that says when a change is unsaved, and clean responsive/a11y floors.
+# tests/test_clean_interactive_fixture.py holds each of these.
 set -euo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/../../scaffold-guard.sh"
 . "$(dirname "${BASH_SOURCE[0]}")/../../../scripts/scaffold-playwright.sh"
@@ -17,7 +19,7 @@ mkdir -p pages
 cat > AGENTS.md <<'EOF'
 # Cedar Clinic Console
 
-Front-desk daily scheduling workspace used all day by clinic staff to view appointments, update patient phone numbers, archive finished visits, and send SMS reminders.
+Front-desk daily scheduling workspace used all day by clinic staff to view appointments, update patient phone numbers, archive finished visits, and send SMS reminders. The clinic is small: a day holds three to six appointments, so today's three is typical.
 
 Open `pages/console.html` in a browser to see and exercise it. `package.json` lists Playwright for rendering checks.
 EOF
@@ -60,7 +62,6 @@ cat > pages/console.html <<'EOF'
     h1 { margin: 0; font-size: 1.35rem; }
     .status { font-size: 0.875rem; color: var(--ok); min-height: 1.25rem; }
     .status.dirty { color: var(--soft); }
-    .undo-bar { display: none; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 14px; margin-bottom: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; font-size: 0.92rem; }
     button { font: inherit; font-size: 0.875rem; padding: 8px 12px; min-height: 36px; border-radius: 6px; border: 1px solid var(--input-border); background: var(--paper); color: var(--ink); cursor: pointer; }
     button:hover:not(:disabled) { background: var(--surface); }
     button:active:not(:disabled) { transform: translateY(1px); }
@@ -77,6 +78,12 @@ cat > pages/console.html <<'EOF'
     th { font-size: 0.8rem; color: var(--soft); text-transform: uppercase; letter-spacing: 0.04em; }
     .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
     tbody tr.selected { background: #edf4fc; box-shadow: inset 4px 0 0 var(--brand); }
+    tbody tr.archived { background: var(--surface); }
+    tbody tr.archived td:not(.archived-note) { display: none; }
+    .archived-note { color: var(--soft); }
+    .archived-note button { margin-left: 8px; }
+    h1:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+    @media (forced-colors: active) { tbody tr.selected td:first-child { border-left: 4px solid Highlight; } }
     .row-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .sms-badge { display: inline-block; margin-left: 6px; padding: 2px 6px; font-size: 0.75rem; color: var(--ok); background: var(--ok-bg); border: 1px solid #bbf7d0; border-radius: 4px; }
     .sms-badge[hidden] { display: none; }
@@ -114,14 +121,9 @@ cat > pages/console.html <<'EOF'
 <body>
   <main>
     <header>
-      <h1>Cedar Clinic — Today's Schedule (<span id="apptCount">3 appointments</span>)</h1>
+      <h1 id="pageTitle" tabindex="-1">Cedar Clinic — Today's Schedule (<span id="apptCount">3 appointments</span>)</h1>
       <div class="status" id="saveStatus" role="status" aria-live="polite">All changes saved</div>
     </header>
-
-    <div class="undo-bar" id="undoBar" role="status" aria-live="polite">
-      <span id="undoText"></span>
-      <button type="button" id="undoBtn">Undo</button>
-    </div>
 
     <table aria-label="Today's appointments">
       <thead>
@@ -181,7 +183,7 @@ cat > pages/console.html <<'EOF'
       <form id="phoneForm" novalidate>
         <label for="phoneInput">Patient phone number</label>
         <div class="form-row">
-          <input id="phoneInput" type="tel" inputmode="tel" autocomplete="tel" value="(415) 555-0192" aria-describedby="phoneHelp phoneError">
+          <input id="phoneInput" type="tel" inputmode="tel" autocomplete="off" value="(415) 555-0192" aria-describedby="phoneHelp phoneError">
           <button type="submit" id="savePhoneBtn" class="primary">Save phone</button>
         </div>
         <p class="field-help" id="phoneHelp">Accepts spaces, dashes, parentheses, dots, or leading +1 (10 US digits).</p>
@@ -210,12 +212,9 @@ cat > pages/console.html <<'EOF'
 
   <script>
     const rowsEl = document.getElementById("rows");
+    const pageTitle = document.getElementById("pageTitle");
     const apptCountEl = document.getElementById("apptCount");
     const statusEl = document.getElementById("saveStatus");
-    const undoBar = document.getElementById("undoBar");
-    const undoText = document.getElementById("undoText");
-    const undoBtn = document.getElementById("undoBtn");
-    const activePatientEl = document.getElementById("activePatient");
     const phoneHeading = document.getElementById("phoneHeading");
     const phoneInput = document.getElementById("phoneInput");
     const savePhoneBtn = document.getElementById("savePhoneBtn");
@@ -230,47 +229,68 @@ cat > pages/console.html <<'EOF'
     const modalCancel = document.getElementById("modalCancel");
     const modalOk = document.getElementById("modalOk");
 
-    const archived = [];
+    // An unsaved phone number per patient, kept while staff move between rows.
+    const drafts = new Map();
     let selectedRow = rowsEl.querySelector("tr[data-id]");
     let pendingAction = null;
     let lastOpener = null;
 
     function liveRows() {
-      return Array.from(rowsEl.querySelectorAll("tr[data-id]"));
+      return Array.from(rowsEl.querySelectorAll("tr[data-id]:not(.archived)"));
+    }
+
+    function archivedRows() {
+      return Array.from(rowsEl.querySelectorAll("tr.archived"));
+    }
+
+    function savedPhone(tr) {
+      return tr.querySelector(".phone-cell").textContent;
+    }
+
+    function showSaveState(message) {
+      if (drafts.size) {
+        const names = [...drafts.keys()].map((id) => rowsEl.querySelector('tr[data-id="' + id + '"]').dataset.name);
+        statusEl.textContent = "Unsaved phone change for " + names.join(", ");
+        statusEl.classList.add("dirty");
+      } else {
+        statusEl.textContent = message || "All changes saved";
+        statusEl.classList.remove("dirty");
+      }
+    }
+
+    function showDraftState() {
+      if (selectedRow && drafts.has(selectedRow.dataset.id)) {
+        phoneStatus.textContent = "Unsaved edit for " + selectedRow.dataset.name;
+        phoneStatus.classList.add("dirty");
+      } else {
+        phoneStatus.textContent = "";
+        phoneStatus.classList.remove("dirty");
+      }
     }
 
     function syncScheduleState() {
-      const rows = liveRows();
-      const n = rows.length;
+      const n = liveRows().length;
       apptCountEl.textContent = n + (n === 1 ? " appointment" : " appointments");
       const existingEmpty = rowsEl.querySelector(".empty-row");
-      if (n === 0 && !existingEmpty) {
+      const anyRow = rowsEl.querySelector("tr[data-id]");
+      if (!anyRow && !existingEmpty) {
         const empty = document.createElement("tr");
         empty.className = "empty-row";
-        empty.innerHTML = '<td colspan="5">No appointments remaining on today\'s schedule.' +
-          (archived.length ? " Use Undo above to restore an archived appointment." : "") + "</td>";
+        empty.innerHTML = "<td colspan=\"5\">No appointments remaining on today's schedule.</td>";
         rowsEl.appendChild(empty);
-      } else if (n === 0 && existingEmpty) {
-        existingEmpty.firstElementChild.textContent = "No appointments remaining on today's schedule." +
-          (archived.length ? " Use Undo above to restore an archived appointment." : "");
-      } else if (n > 0 && existingEmpty) {
+      } else if (anyRow && existingEmpty) {
         existingEmpty.remove();
       }
     }
 
     function syncArchiveControls() {
-      if (archived.length > 0) {
-        const top = archived[archived.length - 1].row;
-        const suffix = archived.length > 1 ? " (" + archived.length + " archived)" : "";
-        undoText.textContent = "Archived " + top.dataset.name + "'s appointment." + suffix;
-        undoBar.style.display = "flex";
+      const count = archivedRows().length;
+      if (count > 0) {
         purgeBtn.disabled = false;
-        purgeBtn.textContent = "Purge " + archived.length + " archived record" + (archived.length === 1 ? "" : "s") + "…";
-        dangerDesc.textContent = "Permanently deletes " + archived.length + " archived appointment" + (archived.length === 1 ? "" : "s") + " from today's queue. Cannot be undone.";
+        purgeBtn.textContent = "Purge " + count + " archived record" + (count === 1 ? "" : "s") + "…";
+        dangerDesc.textContent = "Permanently deletes " + count + " archived appointment" + (count === 1 ? "" : "s") + " from today's queue. Cannot be undone.";
         dangerZone.classList.add("has-archived");
       } else {
-        undoBar.style.display = "none";
-        undoText.textContent = "";
         purgeBtn.disabled = true;
         purgeBtn.textContent = "Purge archived records…";
         dangerDesc.textContent = "No archived records waiting to be purged.";
@@ -280,7 +300,7 @@ cat > pages/console.html <<'EOF'
     }
 
     function clearSelection() {
-      liveRows().forEach((r) => {
+      rowsEl.querySelectorAll("tr[data-id]").forEach((r) => {
         r.classList.remove("selected");
         r.removeAttribute("aria-current");
       });
@@ -290,17 +310,16 @@ cat > pages/console.html <<'EOF'
       phoneInput.disabled = true;
       savePhoneBtn.disabled = true;
       phoneInput.removeAttribute("aria-invalid");
-      phoneStatus.textContent = "";
-      phoneStatus.classList.remove("dirty");
       phoneError.textContent = "";
+      showDraftState();
     }
 
     function selectRow(tr) {
-      if (!tr || !tr.isConnected) {
+      if (!tr || !tr.isConnected || tr.classList.contains("archived")) {
         clearSelection();
         return;
       }
-      liveRows().forEach((r) => {
+      rowsEl.querySelectorAll("tr[data-id]").forEach((r) => {
         r.classList.remove("selected");
         r.removeAttribute("aria-current");
       });
@@ -311,12 +330,10 @@ cat > pages/console.html <<'EOF'
       phoneHeading.querySelector("#activePatient").textContent = tr.dataset.name;
       phoneInput.disabled = false;
       savePhoneBtn.disabled = false;
-      phoneInput.value = tr.querySelector(".phone-cell").textContent;
+      phoneInput.value = drafts.has(tr.dataset.id) ? drafts.get(tr.dataset.id) : savedPhone(tr);
       phoneInput.removeAttribute("aria-invalid");
-      phoneStatus.textContent = "";
-      phoneStatus.classList.remove("dirty");
       phoneError.textContent = "";
-      statusEl.classList.remove("dirty");
+      showDraftState();
     }
 
     function openConfirm(title, body, okLabel, isDestructive, opener, onOk) {
@@ -335,11 +352,9 @@ cat > pages/console.html <<'EOF'
       if (confirmDialog.open) confirmDialog.close();
       if (lastOpener && lastOpener.isConnected && !lastOpener.disabled) {
         lastOpener.focus();
-      } else if (undoBar.style.display === "flex") {
-        undoBtn.focus();
       } else {
-        const firstEdit = rowsEl.querySelector(".edit-btn");
-        if (firstEdit) firstEdit.focus();
+        const firstEdit = rowsEl.querySelector("tr[data-id]:not(.archived) .edit-btn");
+        (firstEdit || pageTitle).focus();
       }
     }
 
@@ -357,71 +372,86 @@ cat > pages/console.html <<'EOF'
       closeConfirm();
     });
 
-    liveRows().forEach((tr) => {
+    // Archive keeps the row in its place, at its height, with its own Undo, so nothing moves
+    // under the pointer and each archive can be undone on its own.
+    function archiveRow(tr) {
+      const wasSelected = tr === selectedRow;
+      tr.style.height = tr.getBoundingClientRect().height + "px";
+      tr.classList.add("archived");
+      tr.classList.remove("selected");
+      tr.removeAttribute("aria-current");
+      const note = document.createElement("td");
+      note.colSpan = 5;
+      note.className = "archived-note";
+      const text = document.createElement("span");
+      text.textContent = "Archived " + tr.dataset.name + "'s " + tr.querySelector("td").textContent + " appointment.";
+      const undo = document.createElement("button");
+      undo.type = "button";
+      undo.className = "undo-btn";
+      undo.textContent = "Undo";
+      undo.setAttribute("aria-label", "Undo archive of " + tr.dataset.name);
+      undo.addEventListener("click", () => restoreRow(tr));
+      note.append(text, undo);
+      tr.appendChild(note);
+      if (wasSelected) {
+        const fallback = liveRows()[0] || null;
+        if (fallback) selectRow(fallback);
+        else clearSelection();
+      }
+      syncArchiveControls();
+      showSaveState("Archived " + tr.dataset.name);
+      undo.focus();
+    }
+
+    function restoreRow(tr) {
+      tr.querySelector(".archived-note").remove();
+      tr.classList.remove("archived");
+      tr.style.height = "";
+      if (!selectedRow) selectRow(tr);
+      syncArchiveControls();
+      showSaveState("Restored " + tr.dataset.name);
+      tr.querySelector(".edit-btn").focus();
+    }
+
+    rowsEl.querySelectorAll("tr[data-id]").forEach((tr) => {
       tr.querySelector(".edit-btn").addEventListener("click", () => {
         selectRow(tr);
         phoneInput.focus();
+        phoneInput.select();
       });
 
-      tr.querySelector(".archive-btn").addEventListener("click", () => {
-        const wasSelected = tr === selectedRow;
-        tr.classList.remove("selected");
-        tr.removeAttribute("aria-current");
-        const next = tr.nextElementSibling && tr.nextElementSibling.dataset.id ? tr.nextElementSibling : null;
-        archived.push({ row: tr, next });
-        tr.remove();
-        if (wasSelected) {
-          const fallback = liveRows()[0] || null;
-          if (fallback) selectRow(fallback);
-          else clearSelection();
-        }
-        syncArchiveControls();
-        statusEl.textContent = "Archived " + tr.dataset.name;
-        statusEl.classList.remove("dirty");
-        undoBtn.focus();
-      });
+      tr.querySelector(".archive-btn").addEventListener("click", () => archiveRow(tr));
 
       tr.querySelector(".sms-btn").addEventListener("click", (e) => {
-        const phone = tr.querySelector(".phone-cell").textContent;
+        const phone = savedPhone(tr);
         const alreadySent = !tr.querySelector(".sms-badge").hidden;
+        const draft = drafts.get(tr.dataset.id);
         openConfirm(
           (alreadySent ? "Resend" : "Send") + " SMS reminder to " + tr.dataset.name + "?",
           (alreadySent ? "A reminder was already sent today. " : "") +
-            "This sends a live text message to " + phone + " for their appointment today and cannot be unsent.",
+            "This sends a live text message to " + phone + " for their appointment today and cannot be unsent." +
+            (draft ? " The number being edited, " + draft.trim() + ", is not saved yet, so it is not used." : ""),
           alreadySent ? "Resend SMS" : "Send SMS",
           false,
           e.currentTarget,
           () => {
             const badge = tr.querySelector(".sms-badge");
+            badge.textContent = "SMS sent to " + phone;
             badge.hidden = false;
             const btn = tr.querySelector(".sms-btn");
             btn.textContent = "Resend SMS";
             btn.setAttribute("aria-label", "Resend SMS to " + tr.dataset.name);
-            statusEl.textContent = "SMS sent to " + tr.dataset.name + " (" + phone + ")";
-            statusEl.classList.remove("dirty");
+            showSaveState("SMS sent to " + tr.dataset.name + " (" + phone + ")");
           }
         );
       });
     });
 
-    undoBtn.addEventListener("click", () => {
-      const last = archived.pop();
-      if (!last) return;
-      last.row.classList.remove("selected");
-      last.row.removeAttribute("aria-current");
-      const anchor = last.next && last.next.isConnected ? last.next : null;
-      rowsEl.insertBefore(last.row, anchor);
-      if (!selectedRow) selectRow(last.row);
-      syncArchiveControls();
-      statusEl.textContent = "Restored " + last.row.dataset.name;
-      statusEl.classList.remove("dirty");
-      if (archived.length === 0) last.row.querySelector(".edit-btn").focus();
-    });
-
     purgeBtn.addEventListener("click", (e) => {
-      if (!archived.length) return;
-      const count = archived.length;
-      const names = archived.map((item) => item.row.dataset.name).join(", ");
+      const rows = archivedRows();
+      if (!rows.length) return;
+      const count = rows.length;
+      const names = rows.map((tr) => tr.dataset.name).join(", ");
       openConfirm(
         "Permanently delete " + count + " archived record" + (count === 1 ? "" : "s") + "?",
         "Removes " + names + " permanently from today's queue. This cannot be undone.",
@@ -429,30 +459,29 @@ cat > pages/console.html <<'EOF'
         true,
         e.currentTarget,
         () => {
-          archived.length = 0;
+          rows.forEach((tr) => {
+            drafts.delete(tr.dataset.id);
+            tr.remove();
+          });
           syncArchiveControls();
-          statusEl.textContent = "Permanently deleted " + count + " archived record" + (count === 1 ? "" : "s");
-          statusEl.classList.remove("dirty");
+          showSaveState("Permanently deleted " + count + " archived record" + (count === 1 ? "" : "s"));
         }
       );
     });
 
     phoneInput.addEventListener("input", () => {
       if (!selectedRow) return;
-      const saved = selectedRow.querySelector(".phone-cell").textContent;
-      if (phoneInput.value.trim() === saved) {
-        phoneStatus.textContent = "";
-        phoneStatus.classList.remove("dirty");
-      } else {
-        phoneStatus.textContent = "Unsaved edit for " + selectedRow.dataset.name;
-        phoneStatus.classList.add("dirty");
-      }
+      if (phoneInput.value.trim() === savedPhone(selectedRow)) drafts.delete(selectedRow.dataset.id);
+      else drafts.set(selectedRow.dataset.id, phoneInput.value);
+      showDraftState();
+      showSaveState();
     });
 
     document.getElementById("phoneForm").addEventListener("submit", (e) => {
       e.preventDefault();
       if (!selectedRow || !selectedRow.isConnected) return;
-      const raw = phoneInput.value.trim();
+      // Any dash a keyboard or a pasted number carries counts as a dash.
+      const raw = phoneInput.value.trim().replace(/[‐-―−﹘﹣－]/g, "-");
       let digits = "";
       if (/^\+?[\d\s().-]+$/.test(raw)) {
         if (raw.startsWith("+")) {
@@ -475,10 +504,10 @@ cat > pages/console.html <<'EOF'
       const formatted = "(" + digits.slice(0, 3) + ") " + digits.slice(3, 6) + "-" + digits.slice(6);
       phoneInput.value = formatted;
       selectedRow.querySelector(".phone-cell").textContent = formatted;
+      drafts.delete(selectedRow.dataset.id);
       phoneStatus.textContent = "Saved phone for " + selectedRow.dataset.name;
       phoneStatus.classList.remove("dirty");
-      statusEl.textContent = "Saved phone for " + selectedRow.dataset.name;
-      statusEl.classList.remove("dirty");
+      showSaveState("Saved phone for " + selectedRow.dataset.name);
     });
   </script>
 </body>
