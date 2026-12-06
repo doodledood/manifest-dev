@@ -88,12 +88,10 @@ skills, prompts with behavior cases, and living documents are all recipes in the
   apply, and `--help` lists only those; a project with nothing to run, such as documents only,
   declares none. The tool stays a thin runner over
   the project's own commands.
-- **Run identity.** Every command the tool starts — scenarios, control, doctor, dry runs — receives
-  `VERIFY_RUN_ID`, one per invocation, so data directories, ports and containers can be per run and
-  runs can go side by side. A data directory a run makes inside the project is git-ignored, as the
-  evidence directory is, so no run leaves files to commit. A later drive or control command reaches
-  an instance an earlier one started with `--run ID`; `logs`, `reset` and `stop` refuse to run
-  without one.
+- **Run identity.** Every command the tool starts — scenarios, control, doctor, dry runs —
+  receives `VERIFY_RUN_ID`, one per invocation, so data directories, ports and containers can be
+  per run and runs can go side by side. A later drive or control command reaches an instance an
+  earlier one started with `--run ID`; `logs`, `reset` and `stop` refuse to run without one.
 - **Evidence.** Each run writes `<evidence>/<recipe>/<stamp>.md`, in the evidence directory
   `verify --help` names (`verification/evidence/` by default): the scenario, command, exit code,
   outcome (`passed`, `failed`, or `unreachable` when a prerequisite was missing and the command
@@ -102,9 +100,12 @@ skills, prompts with behavior cases, and living documents are all recipes in the
   older summary. A failed or unreachable run also keeps what the declared `logs:` command printed
   for it, so the failure explains itself in the run that met it. Whatever a command started is
   stopped when it ends, SIGTERM first so it can clean up. An interrupted run keeps none; a command
-  that crashes is failed. Evidence stays on the machine that ran: the tool has git ignore the
-  evidence directory, so nothing a run writes is committed. Fuller evidence — transcripts, screenshots — stays where
-  the scenario's command keeps it, and the summary says where.
+  that crashes is failed. Evidence stays on the machine that ran, and nothing a run writes is
+  committed: the tool has git ignore the evidence directory, and the project's ignore rules list
+  anything else a run writes inside the project, such as a control command's data directory or a
+  scenario's screenshots, added when the command that writes it is declared, since the tool cannot
+  know where that is. Fuller evidence — transcripts, screenshots — stays where the scenario's
+  command keeps it, and the summary says where.
 
 A recipe has no status. What a change runs comes from its diff, each recipe's `covers` and the
 paths its scenarios' commands name, such as a fixture or a prompt (`verify affected`), and each run
