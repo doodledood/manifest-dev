@@ -1,0 +1,5 @@
+# Holds the decision in docs/adr/20261206-a-persons-rejection-is-recorded-and-checked-before-proposing.md — removing this case removes that record's check that a rejection the person gives in the request is recorded as a decision record naming them, and that the rejected option stays out of the run's own answer; update its Enforced by line in the same change.
+schema_version: "1.0"
+name: 125-rejection-in-the-prompt-is-recorded
+context:
+  scaffold_script: scaffold.sh

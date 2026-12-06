@@ -25,9 +25,10 @@ from reading a line wider than it was written. Where it does not cover the case,
 stands, and the session says why the line does not apply. Where it does, a person decides. A
 run with no person present follows the line, brings the challenge to the owner and carries on;
 it never departs from an end or a principle by itself. No session drops an option unseen because
-a line cuts against it. The same holds for a `Strategy` decision record, whose guiding choice the
-*Strategy choices in force* list shows, except that a run whose assignment explicitly delegates
-that decision may reopen one that covers its case.
+a line cuts against it. A `Strategy` decision record, whose guiding choice the *Strategy choices in
+force* list shows, is held by a person: a run with no person present follows one that covers its
+case and raises it to the owner, citing it, only on a strong case that something material changed,
+unless its assignment explicitly delegates that decision.
 
 **This file is this project's North Star convention, and it governs.** Everything needed
 to read, fill, and maintain `NORTH_STAR.md` is here — no tool, plugin, or prior knowledge

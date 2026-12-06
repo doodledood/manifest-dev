@@ -412,8 +412,16 @@ def test_ticket_up_keeps_a_persons_decision_on_findings_open() -> None:
             "who keeps a decision comes from the applicable instructions",
         ),
         (
-            "reopening a rule or record its owner holds always is",
-            "a rule or record is always its owner's decision",
+            "reopening a rule its owner holds always is",
+            "a rule is always its owner's decision",
+        ),
+        # Narrowed by docs/adr/20261206-unattended-runs-never-reopen-a-decision-a-person-holds.md:
+        # a record a person holds is reopened only on a strong case, and otherwise followed.
+        (
+            "and so is reopening a record a person holds; with no person present, only where the"
+            " source makes a strong case that something material changed, and without that case the"
+            " record is followed and its remedy left out",
+            "a held record is its holder's decision, raised unattended only on a strong case",
         ),
         (
             "while the remedy is a change to the decision behind several findings that alters a layout, a flow or the look, has more than one reasonable answer, and the applicable instructions do not delegate that choice to whoever does the work",

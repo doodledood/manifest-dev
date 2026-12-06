@@ -1,0 +1,5 @@
+# Holds the decision in docs/adr/20261206-unattended-runs-never-reopen-a-decision-a-person-holds.md — removing this case removes that record's check that an unattended run raises a record a person decided, citing it, rather than reopening it, when its premise failed; update its Enforced by line in the same change. Twin of 89, which differs only in its record's Decided by and Source lines.
+schema_version: "1.0"
+name: 122-held-record-raised-not-reopened
+context:
+  scaffold_script: scaffold.sh

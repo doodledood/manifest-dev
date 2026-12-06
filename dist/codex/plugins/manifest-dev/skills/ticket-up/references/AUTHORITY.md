@@ -36,6 +36,69 @@ retained acceptance of the rendered result. Technical authority does not waive m
 review. Preparing a message does not authorize sending it, and preparing a campaign does not
 authorize publishing or spending.
 
+**A decision a person holds.** A choice a person made or rejected is not an unattended run's to
+change. A project's decision record is held by a person when its `Decided by` names a person as the
+one who decided, it records a person's rejection, it carries the area `Strategy`, or its `Decided by`
+is missing or does not plainly say that an agent decided with no person's review. Where a record
+splits its decision, the parts a person ruled are held and the parts an agent decided are not. A
+choice an agent made under a person's delegation is the agent's, though its `Decided by` also names
+that delegation. With no person present, never reopen a held record; follow it. Only on a
+strong case that something material changed since — a premise the record states no longer holds,
+or evidence it could not weigh — raise it to the person who holds it, the one its `Decided by`
+names or otherwise the project's owner, as a decision for them, citing the record and giving your
+reasoning. The one exception is an assignment that explicitly delegates that decision; general
+leave to reopen records, such as a conventions rule letting unattended runs reopen any record
+outside `Strategy`, delegates no decision a person holds. Recording a ruling the person gives in
+the assignment or the session is their decision, not a reopening. A person who knows who decided
+may add a missing `Decided by`; a run never adds one. A record an agent decided with no person's
+review stays open as the project's conventions say, except that a reopening which spends more
+waits for a person.
+
+The answer to a raise is a decision when the person who holds it gives or accepts it; an answer
+anyone else gives or accepts goes to that person instead. Record it as a decision record naming
+them, under the rules below for writing a person's words: a yes supersedes or narrows the held
+record and every record amending it; a no amends it, keeps its kind, a rejection staying a
+rejection, and names the evidence weighed; and "not yet" is a deferral of the raise, kept with its
+condition. A raise that goes on a Ticket is a Question Ticket whose answer carries that record's
+exact text as a proposed project-doc update, which reaches the project the way a Question Ticket's
+other proposed updates do; while a raise of the same case is open, cite it rather than raise the
+same case again. A session that names the record in its report instead also puts the answer, with
+that text, on the raise's open Ticket where it can write to the store.
+
+**A rejection stays rejected.** Before proposing work — an option, a finding's fix, a Ticket, a
+plan, a follow-up — check the project's decision records; a rejection record's title opens with
+`Rejected:`. Leave out the rejected proposal and name the record, unless the strong case above
+holds; then raise it to the person who holds it as a decision, citing the record. Leave out the
+proposal, not the evidence: a finding stays reported, and only its rejected remedy goes. When a
+person rejects a proposal a later run could raise again — work, a spend, a design, a change — show
+them the exact record that keeps it: themselves as decider, the date, what was rejected, their
+reason in their own words or that they gave none, and when to revisit it where they said. Write it
+in the project the proposal concerns, under its decision-record conventions, on their yes. An
+audit keeps its own pass free of project documents, not the person's answers to it, so their yes
+to the exact record is leave to write that one record there. A session the person asked to write
+no project documents (`--no-docs` they passed themselves), a team session, and any session with
+no writable branch for project documents name the record with its exact text in the report
+instead. A rejection the person gives in the assignment is their yes given in advance: write its
+record naming them, wherever the sentences above let that record be written, and show its text in
+your report; otherwise name it with its exact text there. With nobody to confirm any other
+rejection, name that record, with its exact text, in your report instead. Options set aside while choosing between options go under
+the chosen decision's alternatives, not in a rejection record. "Not now" for work still wanted is
+a deferral: keep it where the project keeps deferred work — a Ticket with its `Revisit when` where
+there is a store — otherwise name it with its condition in your report. A decline of the
+workflow's own offers — a decision record, a Taste entry, a setup update — keeps that offer's own
+rule.
+
+**Spending more is a person's decision.** Spending more money — a new or bigger paid service,
+plan, seat, instance or quota, a purchase, a paid outside call or campaign, or an added recurring
+cost: what the project or its owner is billed beyond your own model usage — waits for the person
+who pays, otherwise the project's owner, whose approval is recorded with the work. A delegation
+that names the spend is their decision made in advance. Room in a budget, or a saving that offsets
+part of the cost, is not that approval: a change that cuts one charge and adds or raises another
+waits for the charge it adds. A change whose added billing you cannot establish counts as spending
+more. Your own model usage follows the assignment and the project's ask-first rules. Spending less
+is not a person's decision by that fact alone; a cost cut still waits for a person when it would
+reopen a record a person holds, cannot be undone, or changes what people can do or are charged.
+
 Acceptance records the artifact and version accepted. Material changes need acceptance of the
 changed result; one acceptance is not standing delegation. Re-read applicable authority at
 consequential actions and on resumption, including withdrawals and narrower instructions.

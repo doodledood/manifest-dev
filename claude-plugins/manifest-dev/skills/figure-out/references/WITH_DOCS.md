@@ -103,6 +103,8 @@ Cadence is this file's alone. A project may set what deserves a record and how i
 
 On accept: write it as the loaded conventions specify — including their whole act, which is the new record plus restatusing whatever it supersedes plus refreshing the index, not the new file alone. Capture alternatives from the conversation you just had — if the user picked B over A, that's exactly what goes in the Alternatives Considered section. If alternatives weren't articulated, ask before writing: *"What did we consider and reject? I want to capture that in Alternatives."*
 
+**A rejection is offered the moment it lands.** When the user rejects a proposal a later run could raise again — work, a spend, a design, a change — offer its rejection record in the same turn, as `../../ticket-up/references/AUTHORITY.md` → *A rejection stays rejected* says: show the exact record, with their words for what and why, or that they gave no reason, and write it on their yes. Offer it whatever the loaded bar says of a decision's impact: a rejection is worth recording whatever its kind. That reference also says what is not a rejection.
+
 ### Pass 2 — session-end sweep (recall guarantee)
 
 **Before naming the read** (or handing off to `/define`), review the session for candidates that didn't trigger Pass 1. Apply the same loaded bar. Present any survivors as a **batched offer**:

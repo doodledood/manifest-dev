@@ -68,7 +68,7 @@ Read before building plugins:
 
 ## Project Surfaces
 
-<!-- setup-project surfaces v26 -->
+<!-- setup-project surfaces v27 -->
 
 This project keeps its direction, vocabulary, and decision memory in the repo — shared ground for every contributor and agent, regardless of tooling.
 
@@ -76,7 +76,7 @@ This project keeps its direction, vocabulary, and decision memory in the repo �
 
 **The glossary is not optional reading.** `CONTEXT.md` is imported above, so it is already in context. Where a harness does not support imports, read it at the start of every session before doing anything else. It exists to stop silent misreading, and nobody looks up a term they already believe they understand — which is why it is resident rather than referenced. Read it before naming things; add a term when the project settles one.
 
-**Read `docs/adr/` before re-deciding something.** Open the index at `docs/adr/README.md` when you are about to decide a question a record may already cover, and when a change you are making contradicts or narrows one. Those two moments are the whole reason the corpus exists; outside them, leave it closed. A record gives grounds, not a veto: follow it where its reasons still hold, and reopen it where a premise no longer holds or a need it did not weigh makes sense. Outside the `Strategy` area, a run with no person present decides for itself and lists each record it reopened first in its report and pull request.
+**Read `docs/adr/` before re-deciding something.** Open the index at `docs/adr/README.md` when you are about to decide a question a record may already cover, and when a change you are making contradicts or narrows one. Those two moments are the whole reason the corpus exists; outside them, leave it closed. A record gives grounds, not a veto: follow it where its reasons still hold, and reopen it where a premise no longer holds or a need it did not weigh makes sense. A run with no person present never reopens a record a person holds — a person's decision or rejection, a `Strategy` record, or one whose `Decided by` does not plainly say an agent decided it with no person's review — and raises one to that person, citing it, only on a strong case that something material changed; a record an agent decided with no person's review it may reopen, listing each first in its report and pull request. Before proposing work, check the records for a rejection that covers it. Spending more money is a person's decision.
 
 **Writing a decision record is one act, not three** — the record, the restatus, and the index, in one change. Step two is the one that gets dropped, and dropping any of them leaves the corpus asserting something untrue. Open `docs/adr/CONVENTIONS.md` before you start: it carries the bar, the template, and what each step actually requires.
 

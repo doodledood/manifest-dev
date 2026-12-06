@@ -15,7 +15,9 @@ Follow an entry only where it clearly bears: it speaks to this kind of call, and
 following it would change the choice. A general lean that would tilt almost any
 call, such as less effort or lower cost, does not bear on its own. Otherwise
 decide on the evidence. Wherever decisions are reported, list first each decision record the run
-reopened, with the reason set aside and what reversing would cost, then the
+reopened, with the reason set aside and what reversing would cost, then each
+record a person holds that the run raised to them, with its case, then each
+rejection record the run could not write, with its exact text, then the
 user's calls, each with the alternative not taken and what decided it — the entry
 followed, or that no entry applied.
 
@@ -23,7 +25,7 @@ Emit a completion summary in plain prose, in this order.
 
 Open with one line: what was built, and that the Outcome and every gate holds.
 
-Then what is the person's to decide or accept. List each decision record the run reopened and each user's call with its alternative, as *The user's call* above says. Where the Manifest's `ASM-*` entries record a request set aside for a project principle, name what was asked, the principle, what was built instead and the one change that restores what was asked. Name each offer flagged for a person rather than accepted, such as a setup-project update or a ticket-up handoff, whether the run flagged it or the Manifest's `ASM-*` entries carry it. Name each decision record written with an agent as its decider. For each offer and record, say what accepting or reviewing it would change. Carry any drafted Taste entry `/do` supplies verbatim, with its question for the user's yes.
+Then what is the person's to decide or accept. List each decision record the run reopened, each record a person holds that the run raised to them, each rejection record the run could not write, and each user's call with its alternative, as *The user's call* above says. Where the Manifest's `ASM-*` entries record a request set aside for a project principle, name what was asked, the principle, what was built instead and the one change that restores what was asked. Name each offer flagged for a person rather than accepted, such as a setup-project update or a ticket-up handoff, whether the run flagged it or the Manifest's `ASM-*` entries carry it. Name each decision record written with an agent as its decider. For each offer and record, say what accepting or reviewing it would change. Carry any drafted Taste entry `/do` supplies verbatim, with its question for the user's yes.
 
 Then the rest. Give the key changes (files, behavioral effect — not just paths), any Process Guidance departed from and any deviation from the Initial Approach or the Deliverable order with why, anything notable about how the work landed. Include material autonomous decisions and their rationale, including any material working-claim or evidence revision and its basis, and any Appetite revision and why its benefit justified the added complexity and maintenance. State the basis for the Outcome and each gate exactly as `/do` supplied it. Name the debt `/do` hands over, which is only what the run could not fix, item by item as supplied, offering `ticket-up` for any the user wants worked, and link the exercise evidence the surface kept. Never list a finding below a gate's bar or a pre-existing issue the run fixed on the way as handed over. Name the issues fixed on the way, and any test removed as useless or tautological with why. Name the execution log's path when `/do` kept one.
 

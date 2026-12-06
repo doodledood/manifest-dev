@@ -248,7 +248,7 @@ updated in place by a later attempt:
   what accepting or reviewing it would change;
 - any structured proposed project-doc update (such as a `docs/PRODUCT_REALITY.md` Bet-ledger or
   snapshot update, or a `NORTH_STAR.md` status or clash note) returned by a no-branch Question run;
-- the run's material decisions, each reopened decision record first, then the user's calls, each with the alternative not taken and
+- the run's material decisions, each reopened decision record first, then each record a person holds that the run raised to them, then each rejection record the run could not write, with its exact text, then the user's calls, each with the alternative not taken and
   what decided it.
 
 The lander adds the landing reference. `orchestrate` adds a line once it has gathered the debt,
