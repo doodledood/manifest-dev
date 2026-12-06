@@ -19,6 +19,11 @@ yes, after sharpening an existing line is ruled out.
 - A decision that depends on shared state takes effect in one atomic step, or checked again after every pause — other writers act during each pause, so what was true before it may be false after. Yields when acting on a stale decision is shown to cost nothing.
 - A record's status moves only through the single place that owns its lifecycle — a status set from several places reaches states no one designed. Holds without a yield.
 
+When someone asks for what a line here rules out — its reason reaches the case and its yield does
+not apply — ask them first whether the principle has moved or this is an exception, showing the
+line as it would read if it moved, unless they already said which, and change it only on their
+yes. With nobody to ask, keep to the line and report the conflict first.
+
 Before calling architecture work done, check it against these principles from a fresh start — a new
 session, or a reviewer who did not do the work. Fix what departs unless the person chose the
 departure, and check only each fix and what it touches rather than re-sweeping the whole change.

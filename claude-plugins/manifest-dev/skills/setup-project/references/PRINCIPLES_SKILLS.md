@@ -48,6 +48,11 @@ yes, after sharpening an existing line is ruled out.
 
 - <principle> — <why>. Yields when <condition>.
 
+When someone asks for what a line here rules out — its reason reaches the case and its yield does
+not apply — ask them first whether the principle has moved or this is an exception, showing the
+line as it would read if it moved, unless they already said which, and change it only on their
+yes. With nobody to ask, keep to the line and report the conflict first.
+
 Before calling <area> work done, check it against these principles from a fresh start — a new
 session, or a reviewer who did not do the work. Fix what departs unless the person chose the
 departure, and check only each fix and what it touches rather than re-sweeping the whole change.

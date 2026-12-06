@@ -31,6 +31,11 @@ yes, after sharpening an existing line is ruled out.
 - Every control can be reached and worked from the keyboard, carries a name a screen reader announces, and has text contrast and a target size people can read and hit, with what no automatic checker covers checked by hand and that check shown with the change — a surface some people cannot operate fails them entirely. Yields for a throwaway draft made only to get a reaction.
 - A surface is designed and checked against the worst real content it will hold — long, empty, numerous, translated, missing — rather than a tidy sample, and that check is shown with the change — real content is what breaks a layout. Yields where the content is fixed and known in full.
 
+When someone asks for what a line here rules out — its reason reaches the case and its yield does
+not apply — ask them first whether the principle has moved or this is an exception, showing the
+line as it would read if it moved, unless they already said which, and change it only on their
+yes. With nobody to ask, keep to the line and report the conflict first.
+
 Before calling design work done, check it against these principles from a fresh start — a new
 session, or a reviewer who did not do the work. Fix what departs unless the person chose the
 departure, and check only each fix and what it touches rather than re-sweeping the whole change.

@@ -14,6 +14,11 @@ yes, after sharpening an existing line is ruled out.
 - A how-to lets a reader new to the task complete it from the page alone, shown by such a reader having done so — the writer cannot see the step they kept in their head. Yields where the page links to the single home of a fact rather than copying it, or for small factual corrections where the procedure itself did not change.
 - Voice stays human and consistent across touchpoints — naming what it stays short of when a distinct tone is chosen — while tapering to the person's moment: plain, swift facts, accountability, and next steps first when something breaks or stakes are high, quieter inside repeated daily work, and absent from outputs the person presents as their own — jokes or corporate deflection during failure spend trust, and marketing voice inside daily tools or a person's own work gets in the way. Yields for creative or editorial writing whose reader chose that voice.
 
+When someone asks for what a line here rules out — its reason reaches the case and its yield does
+not apply — ask them first whether the principle has moved or this is an exception, showing the
+line as it would read if it moved, unless they already said which, and change it only on their
+yes. With nobody to ask, keep to the line and report the conflict first.
+
 Before calling writing work done, check it against these principles from a fresh start — a new
 session, or a reviewer who did not do the work. Fix what departs unless the person chose the
 departure, and check only each fix and what it touches rather than re-sweeping the whole change.

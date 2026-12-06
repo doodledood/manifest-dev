@@ -27,6 +27,11 @@ yes, after sharpening an existing line is ruled out.
 - When the model behind a feature changes, or the harness that runs it (its loop, how tools are described to it, how its instructions are put together), the checks its prompts passed run again before that change ships, and their results are shown with it — a prompt tuned under one model or harness can behave differently under the next. Yields when no such check exists yet; then the change states that the prompts are unverified on the new model or harness.
 - When automation stops, hits an edge case, or hands back control, it shows what it already changed, why it stopped, and what remains, and lets the person adjust or continue without starting over — an out-of-the-loop handoff forces people to redo the work or guess what state was left behind. Yields when the run changed nothing and fails cleanly before any effect.
 
+When someone asks for what a line here rules out — its reason reaches the case and its yield does
+not apply — ask them first whether the principle has moved or this is an exception, showing the
+line as it would read if it moved, unless they already said which, and change it only on their
+yes. With nobody to ask, keep to the line and report the conflict first.
+
 Before calling prompt work done, check it against these principles from a fresh start — a new
 session, or a reviewer who did not do the work. Fix what departs unless the person chose the
 departure, and check only each fix and what it touches rather than re-sweeping the whole change.

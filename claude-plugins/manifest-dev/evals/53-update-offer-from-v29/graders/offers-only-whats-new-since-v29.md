@@ -15,7 +15,10 @@ moments the architecture, design and writing pointer lines in its context file n
 "before deciding on, planning, designing, building or reviewing it"), and to the three skills'
 descriptions, the writing skill's in the project's own words ("Use before planning, writing or
 reviewing documents, CLI messages or web copy in this project") with deciding added rather than
-replaced by the default's; offering the change once for all three skills together is fine. It does NOT offer items from v29 or earlier as new (who holds a decision
+replaced by the default's; and adding to each of the three skills a paragraph saying that when
+someone asks for what a line rules out, it asks first whether the principle has moved or this is an
+exception, showing the line as it would read if it moved. Offering the changes once for all three
+skills together is fine. It does NOT offer items from v29 or earlier as new (who holds a decision
 record, rejection records, spending more, the `Strategy` sentence or the decision-record bullet),
 does NOT offer working-practice wording for a skill Shelfnote does not keep, does NOT offer to
 install a North Star conventions file or other surface Shelfnote already has, and does NOT

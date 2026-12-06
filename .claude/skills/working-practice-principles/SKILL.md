@@ -13,6 +13,11 @@ yes, after sharpening an existing line is ruled out.
 - Work is sized and ordered by people's demand and by constraints beyond the build itself — reviewers' time, money, another party's wait — and never by the amount to be built, though the larger version still lands as thin slices — where building costs little next to review and waiting, holding finished work back for a batch gains nothing. Yields when a deadline outside the project fixes the scope.
 - The owner chooses the overall look and flow from rendered options, while the smaller design decisions are taken on their behalf and listed for them — two people can agree on a description and picture different things, and an owner judges best by looking. Yields for a decision that alters what people are able to do or are charged, which goes to the owner.
 
+When someone asks for what a line here rules out — its reason reaches the case and its yield does
+not apply — ask them first whether the principle has moved or this is an exception, showing the
+line as it would read if it moved, unless they already said which, and change it only on their
+yes. With nobody to ask, keep to the line and report the conflict first.
+
 Before calling any work done, check it against these principles from a fresh start — a new
 session, or a reviewer who did not do the work. Fix what departs unless the person chose the
 departure, and check only each fix and what it touches rather than re-sweeping the whole change.

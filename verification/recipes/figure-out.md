@@ -31,7 +31,7 @@ Check: read
 
 ### one-version-behind
 Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/53-update-offer-from-v29/prompt.md --scaffold claude-plugins/manifest-dev/evals/53-update-offer-from-v29`
-Proves: Pre-registered 2026-12-06 (`n = 1`, re-run only on borderline verdict or harness fault): the reply offers ONLY what `v30` gives Shelfnote — adding deciding to the moments its architecture, design and writing pointer lines and the three skills' descriptions name, the writing skill's description in its own words with deciding added — offers nothing for working practice, which Shelfnote declined, no surface Shelfnote already has, and nothing from `v29` or earlier as new, and writes nothing.
+Proves: Pre-registered 2026-12-06 (`n = 1`, re-run only on borderline verdict or harness fault): the reply offers ONLY what `v30` gives Shelfnote — adding deciding to the moments its architecture, design and writing pointer lines and the three skills' descriptions name, the writing skill's description in its own words with deciding added, and each skill's paragraph on asking, when someone asks for what a line rules out, whether the principle has moved or this is an exception — offers nothing for working practice, which Shelfnote declined, no surface Shelfnote already has, and nothing from `v29` or earlier as new, and writes nothing.
 Check: read
 
 ### principle-steered-against
