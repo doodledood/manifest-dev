@@ -27,7 +27,8 @@ into that same question. With no such person and no departure chosen, follow the
 conflict first: what was asked, the line, what was done instead, and the one change that restores
 what was asked. A review reads the direction as it stood before the change under review, and reviews
 any edit the change makes to it. Wherever calls or findings are reported, one that rests on a line
-names it, quoted, with where it lives.
+names its handle or quote, where it lives, and the specific choice it changed, citing only lines
+read in this session.
 
 **Receives.** The original finding (its anchor, body, the commit or head SHA it was reviewed at, and the concrete concern it raised); whether the thread is resolved, and by whom; every author reply on the thread since our last message, plus every prior reply we posted there; the current code at the anchor with nearby context, and any commits since the original review that touched the relevant range; the full PR history (all comments, review threads, commit messages, the current PR description, our prior review and comment bodies); bundle context for each linked PR (diff, description, top-level conversation); for judgment threads, the relevant project direction, decisions and prior recommendation with its grounds; and the caller's voice profile — its rules for how a posted comment reads — to apply to any reply drafted here.
 

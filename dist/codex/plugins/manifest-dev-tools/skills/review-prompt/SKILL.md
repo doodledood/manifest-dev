@@ -27,7 +27,8 @@ into that same question. With no such person and no departure chosen, follow the
 conflict first: what was asked, the line, what was done instead, and the one change that restores
 what was asked. A review reads the direction as it stood before the change under review, and reviews
 any edit the change makes to it. Wherever calls or findings are reported, one that rests on a line
-names it, quoted, with where it lives.
+names its handle or quote, where it lives, and the specific choice it changed, citing only lines
+read in this session.
 
 The provenance question leads: for each line, where did it come from — a user ruling, knowledge outside what the run will read, or a default it counteracts? Identify material the author merely derived from what the run also receives, and show the consequence of retaining it. Judge a prompt by what its lines do for its actual goal, inputs and consumer, never by sections it lacks: a short prompt with nothing spare is the target, not a deficient one.
 

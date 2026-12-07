@@ -1,7 +1,7 @@
 # ADR: Starter principles ship as sets of general lines that a project takes into its own principles skills
 
 ## Status
-Accepted — amended by [20261119-a-starter-line-is-held-only-where-one-line-states-all-of-it](20261119-a-starter-line-is-held-only-where-one-line-states-all-of-it.md): a fitted skill holds a starter line only where one line states all of it, and a changed fit is offered again once; amended by 20261203-starter-principles-fit-pass-and-concern-ownership: every starter line holds one distinct concern with one clean yield (no partial yields), locked by `tests/test_starter_principles.py`, in surfaces v26
+Accepted — amended by [20261119-a-starter-line-is-held-only-where-one-line-states-all-of-it](20261119-a-starter-line-is-held-only-where-one-line-states-all-of-it.md): a fitted skill holds a starter line only where one line states all of it, and a changed fit is offered again once; amended by 20261203-starter-principles-fit-pass-and-concern-ownership: every starter line holds one distinct concern with one clean yield (no partial yields), locked by `tests/test_starter_principles.py`, in surfaces v26; amended by 20261207-starter-principles-pstack-fit-pass-handles-and-concrete-citation-surfaces-v32: every starter line and Choice branch opens with a plain descriptive bold handle (`**<Name>.** `) locked by `tests/test_starter_principles.py` (while existing untitled lines in installed projects stay valid), in surfaces v32
 
 ## Area
 Project context

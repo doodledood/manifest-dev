@@ -26,7 +26,8 @@ into that same question. With no such person and no departure chosen, follow the
 conflict first: what was asked, the line, what was done instead, and the one change that restores
 what was asked. A review reads the direction as it stood before the change under review, and reviews
 any edit the change makes to it. Wherever calls or findings are reported, one that rests on a line
-names it, quoted, with where it lives.
+names its handle or quote, where it lives, and the specific choice it changed, citing only lines
+read in this session.
 
 **Inputs.** Accept a PR URL, `--manifest <path>`, both, or neither, plus `--ci`, and `--no-log` to disable the default journal. No PR URL means infer the current branch's upstream/open PR; halt with an actionable error when no single PR can be inferred. `--manifest <path>` supplies the strongest PR grounding and skips fresh synthesis. Without `--manifest`, resume the Manifest an earlier tend of this PR recorded in its journal (*Logging*), as if it had been passed with `--manifest`, so amendments made since stay in force; only when no recorded Manifest file still exists, invoke `define` with `--babysit <pr-url> --autonomous`, read its `Manifest complete:` path, then continue.
 

@@ -8,7 +8,7 @@ Command-line tool, read-only overdue web page, and model-backed book-metadata ex
 
 ## Project surfaces
 
-<!-- setup-project surfaces v30 -->
+<!-- setup-project surfaces v31 -->
 
 This project keeps its direction, vocabulary, and decision memory in the repo. Read
 `NORTH_STAR.md` and `CONTEXT.md` at the start of every session.
@@ -158,15 +158,16 @@ yes, after sharpening an existing line is ruled out.
 - A measure is first shown to flag an example already known to be worse, or made worse on purpose, and that run is shown with the result — a measure no one has seen fail may be incapable of failing. Yields when no worse example exists or can be made; then the result is reported as a proxy, and no keep-or-discard decision rests on it alone.
 - A claim about what one change did rests on arms that differ in that change alone — when two things change at once, nobody can tell which one moved the number. Yields when only the combination will ship; then the combination is judged and nothing is claimed for its parts.
 - A comparison runs on inputs, load and configuration resembling what the thing will meet in use, and a baseline is built only from runs made under matching conditions — otherwise the gap reflects the data rather than the change. Yields when nothing comparable exists yet; then the result is named a proxy.
-- A difference is read against the spread the measure shows when nothing changed, and a difference within that spread is reported as inconclusive — an unchanged thing scores differently from run to run, and people make decisions on these verdicts. Holds without a yield.
+- A difference is read against both the spread the measure shows when nothing changed and whether the sample can detect a change large enough to matter, and a difference inside that spread or an underpowered flat read is reported as inconclusive — an unchanged thing scores differently from run to run, and a flat read on too small a sample shows neither success nor failure. Holds without a yield.
 - A score counts only what the candidate itself produced: the run's actual behavior, rather than its label or configuration, shows that the new path executed with nothing standing in for it, and failures of the harness are tallied separately from failures of the candidate, with both reported — a score a fallback helped produce says nothing about the candidate, and a harness crash charged to it blames it for nothing it did. Yields for parts that match on every arm and are too few to sway the decision.
+- Keep the scoring code, tests and grading cases outside the candidate run's write access so the candidate cannot pass by altering its measure — an optimizer handed write access to its own test or scorer can move the number without improving the work. Yields when the run's explicit job is changing the evaluation itself, which is then checked by an independent review or frozen baseline.
 - Before anyone acts on a number that moved, the items behind the movement are read and sorted by cause, and that sorting is shown with the decision — an improvement may be incidental, and a drop may be exactly what a deliberate change intended. Yields when no reading of the items could change the decision.
 - Pair every measure of a target gain with a check on the opposite failure mode — false positives, stay-quiet cases, regressions elsewhere, or added cost — optimizing a one-sided metric drives changes that win by over-triggering or breaking neighbors. Yields when the change is purely mechanical and cannot affect other cases.
 - What a change is for sets its bar: a bet on quality has to show an improvement, a simplification only has to avoid getting worse, and a narrow fix has to reach its targets without losing elsewhere — a bar sized for improvements turns down every change whose value lies somewhere else. Yields to a safety floor, which holds whatever a change is for.
 - Quality, cost and time are counted over everything one task sets off, not over one call or step — the people waiting and the budget paying feel the total. Yields when the work is diagnosing a single step.
 - Nothing is tuned on the data that scores it: a set held back from tuning, named in the result, judges it — a score on data that shaped the change measures recall, not improvement. Yields when no data can be held back yet; then the score is reported as in-sample.
 - Each run keeps its raw outputs and its exact settings, so its result can be scored again under a new rule — a result that cannot be scored again cannot be checked or reused. Yields where outputs hold personal data the project may not keep, or where high-volume online scale makes full storage prohibitive; then store what policy allows, or a representative sample at high volume.
-- A result names the exact version of what it measured, and a change to that thing marks the result stale until it runs again — a number quoted for a version that no longer exists misleads whoever relies on it. Holds without a yield.
+- A result names the exact version of both what it measured and the evaluator, model or harness that scored it, and a change to either marks the result stale until it runs again — a number quoted after the subject or its judge moved misleads whoever relies on it. Holds without a yield.
 
 When someone asks for what a line here rules out — its reason reaches the case and its yield does
 not apply — ask them first whether the principle has moved or this is an exception, showing the
@@ -198,10 +199,11 @@ yes, after sharpening an existing line is ruled out.
 - An instruction turns only on facts and tools the run actually has — a distinction the model's input cannot show cannot be acted on. Holds without a yield.
 - Every example a prompt gives obeys every instruction around it — models imitate examples, so one example that bends a rule trains the model to bend it. Holds without a yield.
 - A prompt states what it means when an input is empty or absent, and puts early any fact whose absence the model would take as a safe no — a model reads silence as information, and then makes something up or declines. Yields when the data cannot back such a statement every time; then say less rather than claim more.
+- Give the run an explicit, valid path to stop and report an impossible, contradictory or unverified task rather than requiring a passing result — when no legitimate exit exists, a model pressed to pass fabricates results or works around the check. Yields when the task is open-ended generation with no pass-or-fail bar.
 - A change to a model's instructions, inputs or permitted actions is tried on one case the change has to catch and one where it has to stay quiet, reading what the model was given, what it chose and what it returned, and both runs are shown with the change — reading the words cannot show what a run will do with them. Yields when the change leaves what the model receives and returns untouched.
 - Leave judging meaning to the model under its instructions, and leave exact rules — counts, arithmetic, schema validation, and hard invariants — to code — phrase matching misreads meaning, while models drift on exact mechanical rules. Yields when the case needs an auditable or fast code check without a model call, for a cheap code pre-filter tuned to over-trigger ahead of the model, or when no deterministic check can express the rule.
 - What a model is shown is chosen one field at a time, keeping out whatever it neither needs nor may repeat — a model passes on what it reads. Yields where the model has to know something it must never pass on; then an instruction and a code check both guard that fact.
-- When the model behind a feature changes, or the harness that runs it (its loop, how tools are described to it, how its instructions are put together), the checks its prompts passed run again before that change ships, and their results are shown with it — a prompt tuned under one model or harness can behave differently under the next. Yields when no such check exists yet; then the change states that the prompts are unverified on the new model or harness.
+- When the model behind a feature, workflow or judge changes, or the harness that runs it (its loop, how tools are described to it, how its instructions are put together), the checks and representative task samples its prompts passed run again before relying on the switch, and their results are shown with it — a new model or harness inherits the files, not the prior trust record, and can behave differently on the same prompts. Yields when no such check exists yet; then the change states that the prompts are unverified on the new model or harness.
 
 When someone asks for what a line here rules out — its reason reaches the case and its yield does
 not apply — ask them first whether the principle has moved or this is an exception, showing the
@@ -778,7 +780,7 @@ d=.runs/$VERIFY_RUN_ID; test -f "$d/pid" || { echo "no instance for run $VERIFY_
 kill "$(cat "$d/pid")" && rm -f "$d/pid"
 EOF
 chmod +x scripts/serve.sh scripts/stop.sh
-cat > scripts/verify <<'VERIFY_TOOL_V30_EOF'
+cat > scripts/verify <<'VERIFY_TOOL_V31_EOF'
 #!/bin/sh
 # Starts this project's verification tool, verify.mts beside this file: TypeScript that Node
 # 22.18 or newer (23.6 or newer on Node 23) runs directly. `verify --help` says everything else.
@@ -791,9 +793,9 @@ if [ "$major" -lt 22 ] || { [ "$major" -eq 22 ] && [ "$minor" -lt 18 ]; } || { [
   exit 3
 fi
 exec node "$(dirname "$0")/verify.mts" "$@"
-VERIFY_TOOL_V30_EOF
+VERIFY_TOOL_V31_EOF
 chmod +x scripts/verify
-cat > scripts/verify.mts <<'VERIFY_TOOL_V30_EOF'
+cat > scripts/verify.mts <<'VERIFY_TOOL_V31_EOF'
 // verify — this project's one verification harness.
 //
 // Run `verify --help` for everything: what can be checked, how, which checks a change touches,
@@ -1957,7 +1959,7 @@ main(process.argv.slice(2)).then(
     process.exitCode = 1;
   },
 );
-VERIFY_TOOL_V30_EOF
+VERIFY_TOOL_V31_EOF
 cat > verification/harness.md <<'EOF'
 ---
 ask-first: ask

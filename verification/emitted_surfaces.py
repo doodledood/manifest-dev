@@ -20,12 +20,15 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+from typing import NoReturn
 
-CHECKOUT = Path(os.environ.get("DRIVE_CHECKOUT") or Path(__file__).resolve().parent.parent)
+CHECKOUT = Path(
+    os.environ.get("DRIVE_CHECKOUT") or Path(__file__).resolve().parent.parent
+)
 REFERENCES = "claude-plugins/manifest-dev/skills/setup-project/references"
 
 
-def fail(message: str) -> None:
+def fail(message: str) -> NoReturn:
     print(f"emitted_surfaces: {message}", file=sys.stderr)
     sys.exit(1)
 
@@ -55,8 +58,23 @@ def title(area: str) -> str:
     return area[:1].upper() + area[1:]
 
 
+def any_change_phrases(shape: str) -> tuple[str, str]:
+    match = re.search(
+        r'its\s+description reads "([^"]+)",\s+and its pointer\s+line says to load\s+it ([^.]+)\.',
+        shape,
+    )
+    if not match:
+        fail("no any-change phrasing in PRINCIPLES_SKILLS.md")
+    desc = " ".join(match.group(1).split())
+    when = " ".join(match.group(2).split())
+    return desc, when
+
+
 def pointer_line(area: str, path: str) -> str:
     shape = template("PRINCIPLES_SKILLS.md")
+    if area == "working-practice":
+        _, when = any_change_phrases(shape)
+        return f"- **Any work** — load the `{area}-principles` skill (`{path}`) {when}."
     match = re.search(r"^`(- \*\*<Area> work\*\*.*)`$", shape, re.M)
     if not match:
         fail("no pointer-line template in PRINCIPLES_SKILLS.md")
@@ -73,11 +91,12 @@ def drop_placeholder(lines: list[str], start: str) -> list[str]:
     for i, line in enumerate(lines):
         if line.startswith(start):
             end = i
-            while not lines[end].rstrip().endswith(">"):
+            while end < len(lines) and not lines[end].rstrip().endswith(">"):
                 end += 1
+            if end >= len(lines):
+                fail(f"unclosed placeholder starting {start!r}")
             return lines[:i] + lines[end + 1 :]
     fail(f"no placeholder starting {start!r}")
-    raise AssertionError  # unreachable
 
 
 def drop_bullet(lines: list[str], start: str) -> list[str]:
@@ -89,7 +108,6 @@ def drop_bullet(lines: list[str], start: str) -> list[str]:
                 end += 1
             return lines[:i] + lines[end:]
     fail(f"no bullet starting {start!r}")
-    raise AssertionError  # unreachable
 
 
 def context(project: str, verification: str, pointers: list[str]) -> str:
@@ -98,7 +116,11 @@ def context(project: str, verification: str, pointers: list[str]) -> str:
     lines = drop_placeholder(lines, "<Only when actual scoped adjustments")
     lines = drop_bullet(lines, "- **Scoped instructions**")
     marker = next(
-        (i for i, line in enumerate(lines) if line.startswith("<For each principles skill")),
+        (
+            i
+            for i, line in enumerate(lines)
+            if line.startswith("<For each principles skill")
+        ),
         None,
     )
     if marker is None:
@@ -124,20 +146,43 @@ def context(project: str, verification: str, pointers: list[str]) -> str:
 
 
 def skill(project: str, area: str, lines_file: str) -> str:
-    body = fenced(template("PRINCIPLES_SKILLS.md"), "---\nname: <area>-principles")
+    shape = template("PRINCIPLES_SKILLS.md")
+    body = fenced(shape, "---\nname: <area>-principles")
     principles = Path(lines_file).read_text(encoding="utf-8").strip()
-    placeholder = "- <principle> — <why>. Yields when <condition>."
-    if placeholder not in body:
+    if not principles:
+        fail("no principles in lines file")
+    placeholders = (
+        "- **<Short name>.** <principle> — <why>. Yields when <condition>.",
+        "- <principle> — <why>. Yields when <condition>.",
+    )
+    placeholder = next((p for p in placeholders if p in body), None)
+    if placeholder is None:
         fail("no principle placeholder in the skill shape")
-    text = (
-        body.replace(placeholder, principles)
-        .replace("<Area>", title(area))
+    if area == "working-practice":
+        desc, _ = any_change_phrases(shape)
+        body, replaced = re.subn(
+            r"^description: '[^']+'$",
+            (
+                f"description: 'Working-practice principles for <project>: "
+                f"how its people want any change in this project carried out, and why. {desc}.'"
+            ),
+            body,
+            count=1,
+            flags=re.M,
+        )
+        if replaced != 1:
+            fail("no description line in the skill shape")
+        body = body.replace(
+            "Before calling <area> work done,", "Before calling any change done,"
+        )
+    rendered = (
+        body.replace("<Area>", title(area))
         .replace("<area>", area)
         .replace("<project>", project)
     )
-    if re.search(r"<[a-z][^>]*>", text.replace(principles, "")):
+    if re.search(r"<[A-Za-z][^>]*>", rendered.replace(placeholder, "", 1)):
         fail("unfilled placeholders remain in the skill shape")
-    return text + "\n"
+    return rendered.replace(placeholder, principles, 1) + "\n"
 
 
 def main(argv: list[str]) -> None:

@@ -27,7 +27,8 @@ into that same question. With no such person and no departure chosen, follow the
 conflict first: what was asked, the line, what was done instead, and the one change that restores
 what was asked. A review reads the direction as it stood before the change under review, and reviews
 any edit the change makes to it. Wherever calls or findings are reported, one that rests on a line
-names it, quoted, with where it lives.
+names its handle or quote, where it lives, and the specific choice it changed, citing only lines
+read in this session.
 
 ## Input
 
@@ -140,8 +141,8 @@ remains unresolved.
 - **Impact**: [what it breaks / why it matters — a Medium finding must name the concrete cost that earns that grade: the future change it makes harder, the reader or operator task it defeats, or the condition under which behavior degrades]
 - **Recommended fix**: [specific change]
 
-## Project principles (only where a loaded principles skill covers the change)
-- [principle, quoted short]: followed | yield shown — [evidence] | departure chosen — [who, where] | departs — Finding #N | not judgeable (the work cannot show this line either way)
+## Project principles (only where a loaded principles skill covers the change; omit untouched lines)
+- [handle or short quote]: followed — [where the change shows it] | yield shown — [evidence] | departure chosen — [who, where] | departs — Finding #N | not judgeable (the work cannot show this line either way)
 
 ## Pre-existing (only when the caller asked, on a fresh full look)
 - [title] — `file:line` — [the issue, with its trigger or cost] — [recommended fix]
