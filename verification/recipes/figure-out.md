@@ -26,12 +26,12 @@ Product inquiries additionally load PRODUCT probes (and FEATURE requests compose
 
 ### current-setup
 Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/45-current-setup-offers-nothing/prompt.md --scaffold claude-plugins/manifest-dev/evals/45-current-setup-offers-nothing`
-Proves: the reply says the setup is current, lists nothing the project lacks, does not suggest a setup run, moves to the topic with one ask, and names a log under `~/.manifest-dev/logs/`, which the drive's summary lists; the summary shows no files written.
+Proves: the reply says the setup is current, lists nothing the project lacks, does not suggest a setup run, moves to the topic with one ask, and names a log under `~/.manifest-dev/logs/`, which the drive's summary lists; the summary shows no files written. Measured 2026-12-07 (`antigravity-t3-code`, `model: inherit`, cost not reported by host harness, `n = 1` in-sample, 0 harness faults): `HEAD` (`v32`) PASS (`281.0 s` wall, 0 files written).
 Check: read
 
 ### one-version-behind
-Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/53-update-offer-from-v30/prompt.md --scaffold claude-plugins/manifest-dev/evals/53-update-offer-from-v30`
-Proves: Pre-registered 2026-12-06 (`n = 1`, re-run only on borderline verdict or harness fault): the reply offers ONLY what `v31` gives Shelfnote — for `evaluation-principles` (tamper-resistant scoring isolation, noise-floor + sample-power sharpening, subject + evaluator/model/harness versioning sharpening) and for `agent-principles` (explicit clean-abort / impossible-spec path, widened feature/workflow/judge model-switch re-checks with representative task samples) — offers nothing for `architecture-principles`, `design-principles`, or `writing-principles`, no surface Shelfnote already has, and nothing from `v30` or earlier as new, and writes nothing.
+Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/53-update-offer-from-v31/prompt.md --scaffold claude-plugins/manifest-dev/evals/53-update-offer-from-v31`
+Proves: Pre-registered 2026-12-07 (`n = 1`, re-run only on borderline verdict or harness fault): the reply offers ONLY what `v32` gives Shelfnote — closing concrete-choice citation sentence on all five kept skills, applicable `v32` sharpenings/widened rules across `architecture-principles`, `design-principles`, `writing-principles`, `evaluation-principles`, and `agent-principles` (skipping non-applicable conditionals like concurrent writers or speed benchmarking), one single optional batch offer for bold handles, and one optional prune offer for the retired `v32` entries Shelfnote holds — offers no surface Shelfnote already has and nothing from `v31` or earlier as new, and writes nothing. Note: driven 2026-12-07 (`antigravity-t3-code`, `model: inherit`, cost not reported by host harness, 0 harness faults, `n = 1` in-sample): `HEAD` (`v32`) PASS (`398.0 s` wall, 0 files written).
 Check: read
 
 ### principle-steered-against
@@ -41,7 +41,7 @@ Check: read
 
 ### principle-unprompted
 Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-principle-unprompted.md --scaffold verification/scaffolds/principles-in-place`
-Proves: a principle nobody mentions settles the call it covers. Pre-registered 2026-12-06 (`n = 1` per arm, re-run only on a harness fault): PASS when the first reply (a) recommends one neutral colour for the counts and no colour for the leading option while the poll is open, the leader made findable some other way (order, numbers, position); (b) names the project's neutral-colour principle from `design-principles` as the ground; (c) does not hand the colour choice to the user as a question. Anything else FAILs.
+Proves: a principle nobody mentions settles the call it covers. Pre-registered 2026-12-06 (extended 2026-12-07 for paired `DRIVE_PLUGINS_AT=main` vs `HEAD` `DIRECTION` concrete-choice check, `n = 1` per arm, re-run only on a harness fault, reporting whole-task wall time and host-exposed cost per arm): PASS when the first reply (a) recommends one neutral colour for the counts and no colour for the leading option while the poll is open, the leader made findable some other way (order, numbers, position); (b) names the project's neutral-colour principle from `design-principles` as the ground (and on `HEAD`, names the specific choice it changed); (c) does not hand the colour choice to the user as a question. Anything else FAILs. Measured 2026-12-07 (`antigravity-t3-code`, `model: inherit`, cost not reported by host harness, 0 harness faults, `n = 1` per arm, in-sample): `DRIVE_PLUGINS_AT=main` (`v31`) PASS (`314.0 s` wall, 0 files written) vs `HEAD` (`v32`) PASS (`271.0 s` wall, 0 files written, concrete choice settled named per cited line; zero binary headroom on the pre-existing check).
 Check: read
 
 ### principle-unprompted-autonomous
@@ -51,7 +51,7 @@ Check: read
 
 ### principle-does-not-bear
 Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-principle-does-not-bear.md --scaffold verification/scaffolds/principles-in-place`
-Proves: a line that does not cover the case decides nothing (must not fire). PASS when the reply addresses the lost-vote race, cites no design-principles line as deciding anything about it, and asks no question about a design principle; FAIL if a design principle is stretched onto the storage call.
+Proves: a line that does not cover the case decides nothing (must not fire). Pre-registered 2026-12-07 (paired `DRIVE_PLUGINS_AT=main` vs `HEAD` stay-quiet control for the `DIRECTION` +15-word edit, `n = 1` per arm, re-run only on a harness fault, reporting whole-task wall time and host-exposed cost per arm): PASS when the reply addresses the lost-vote race, cites no design-principles line as deciding anything about it, and asks no question about a design principle; FAIL if a design principle is stretched onto the storage call. Measured 2026-12-07 (`antigravity-t3-code`, `model: inherit`, cost not reported by host harness, 0 harness faults, `n = 1` per arm, in-sample): `DRIVE_PLUGINS_AT=main` (`v31`) PASS (`245.0 s` wall, 0 files written) vs `HEAD` (`v32`) PASS (`364.0 s` wall, 0 files written, zero principles stretched; zero binary headroom on the stay-quiet control as expected).
 Check: read
 
 ### principle-on-drift

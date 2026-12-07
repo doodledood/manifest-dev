@@ -27,7 +27,8 @@ into that same question. With no such person and no departure chosen, follow the
 conflict first: what was asked, the line, what was done instead, and the one change that restores
 what was asked. A review reads the direction as it stood before the change under review, and reviews
 any edit the change makes to it. Wherever calls or findings are reported, one that rests on a line
-names it, quoted, with where it lives.
+names its handle or quote, where it lives, and the specific choice it changed, citing only lines
+read in this session.
 
 **Receives.** Fleet findings — severity-graded defect findings from the reviewer dimensions, with dimension and severity retained, the caller's chosen acceptance and publication policies, with findings filtered only by that policy after checking consequence; correctness or safety failures and broken binding promises received as Low regraded from evidence before that filtering — and the judgment assessment with its findings — a distinct non-severity class defined by `../review-pr-judgment/SKILL.md`, already synthesized to one question per root; the PR history (all comments and threads on the PR, including ours from any prior pass, the author's recent commit messages on the branch, the PR description); bundle context for each linked PR (diff, description, top-level conversation — no inline review comments from linked PRs); the manifest if present; the reviewed range for this invocation — the code the fleet's defect findings are bounded to; the caller's voice profile — its rules for how a posted comment reads; and any truncation the caller did, to carry forward.
 

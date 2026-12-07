@@ -20,18 +20,26 @@ REFERENCES = REPO_ROOT / "claude-plugins/manifest-dev/skills/setup-project/refer
 SKILL_PATH = ".claude/skills/design-principles/SKILL.md"
 
 
-def render(*args: str, at: str | None = None) -> str:
-    env = {**os.environ, "DRIVE_CHECKOUT": str(REPO_ROOT)}
+def run_render(
+    *args: str, at: str | None = None, checkout: Path = REPO_ROOT
+) -> subprocess.CompletedProcess[str]:
+    env = {**os.environ, "DRIVE_CHECKOUT": str(checkout)}
     env.pop("SURFACES_AT", None)
     if at:
         env["SURFACES_AT"] = at
     return subprocess.run(
         [sys.executable, str(RENDER), *args],
         env=env,
-        check=True,
+        check=False,
         capture_output=True,
         text=True,
-    ).stdout
+    )
+
+
+def render(*args: str, at: str | None = None, checkout: Path = REPO_ROOT) -> str:
+    res = run_render(*args, at=at, checkout=checkout)
+    assert res.returncode == 0, res.stderr
+    return res.stdout
 
 
 def flat(text: str) -> str:
@@ -51,36 +59,108 @@ def test_the_context_section_is_the_templates_own_text() -> None:
     assert not re.search(r"^<[A-Z]|<command>|Scoped instructions", out, re.M)
 
 
+# Holds in part docs/adr/20261207-starter-principles-pstack-fit-pass-handles-and-concrete-citation-surfaces-v32.md.
 def test_the_pointer_line_and_skill_follow_the_shape(tmp_path: Path) -> None:
     lines = tmp_path / "lines.md"
     lines.write_text(
-        "- A principle — a reason. Yields when it does.\n", encoding="utf-8"
+        "- **Keep `<project>` config flat.** Avoid `List<T>` wrappers for `<area>` settings — flat data is easier to read. Yields when it does.\n",
+        encoding="utf-8",
     )
-    shape = (REFERENCES / "PRINCIPLES_SKILLS.md").read_text(encoding="utf-8")
-    pointer = re.search(r"^`(- \*\*<Area> work\*\*.*)`$", shape, re.M)
-    assert pointer
-    expected = (
-        pointer.group(1)
-        .replace("\\`", "`")
-        .replace("<Area>", "Design")
-        .replace("<area>", "design")
-        .replace("<path to its SKILL.md>", SKILL_PATH)
+    expected_design = (
+        f"- **Design work** — load the `design-principles` skill (`{SKILL_PATH}`) "
+        "before deciding on, planning, designing, building or reviewing it."
     )
-    assert expected in render(
-        "context", "Pollbox", "`make test`", f"design:{SKILL_PATH}"
+    wp_path = ".claude/skills/working-practice-principles/SKILL.md"
+    expected_wp = (
+        f"- **Any work** — load the `working-practice-principles` skill (`{wp_path}`) "
+        "before deciding on or changing anything in the project."
     )
+    ctx = render(
+        "context",
+        "Pollbox",
+        "`make test`",
+        f"design:{SKILL_PATH}",
+        f"working-practice:{wp_path}",
+    )
+    assert expected_design in ctx
+    assert expected_wp in ctx
     skill = render("skill", "Pollbox", "design", str(lines))
     assert skill.startswith(
         "---\nname: design-principles\ndescription: 'Design principles for Pollbox:"
     )
-    assert "- A principle — a reason. Yields when it does." in skill
-    assert "<" not in skill
+    assert (
+        "- **Keep `<project>` config flat.** Avoid `List<T>` wrappers for `<area>` settings — flat data is easier to read. Yields when it does."
+        in skill
+    )
+    assert (
+        "Whenever you cite a principle from this skill, name the specific choice it changed, "
+        "and cite only skills you read in this session." in flat(skill)
+    )
+    wp_skill = render("skill", "Pollbox", "working-practice", str(lines))
+    assert "Use before deciding on or making any change in this project.'" in wp_skill
+    assert (
+        "Before calling any change done, check it against these principles" in wp_skill
+    )
 
 
+# Holds in part docs/adr/20261207-starter-principles-pstack-fit-pass-handles-and-concrete-citation-surfaces-v32.md.
 @pytest.mark.parametrize("revision", ["e62d7e39"])
-def test_an_earlier_revision_renders_its_own_surfaces(revision: str) -> None:
+def test_an_earlier_revision_renders_its_own_surfaces(
+    revision: str, tmp_path: Path
+) -> None:
+    wp_path = ".claude/skills/working-practice-principles/SKILL.md"
     out = render(
-        "context", "Pollbox", "`make test`", f"design:{SKILL_PATH}", at=revision
+        "context",
+        "Pollbox",
+        "`make test`",
+        f"design:{SKILL_PATH}",
+        f"working-practice:{wp_path}",
+        at=revision,
     )
     assert "<!-- setup-project surfaces v29 -->" in out
     assert "before planning, designing, building or reviewing it." in out
+    assert "before changing anything in the project." in out
+    lines = tmp_path / "lines.md"
+    lines.write_text(
+        "- A principle — a reason. Yields when it does.\n", encoding="utf-8"
+    )
+    skill = render("skill", "Pollbox", "design", str(lines), at=revision)
+    assert "- A principle — a reason. Yields when it does." in skill
+    assert "Whenever you cite a principle from this skill" not in skill
+    assert "<" not in skill
+
+
+def test_skill_fails_loudly_on_broken_templates(tmp_path: Path) -> None:
+    lines = tmp_path / "lines.md"
+    lines.write_text(
+        "- **Short handle.** A rule — a reason. Yields when it does.\n",
+        encoding="utf-8",
+    )
+    refs_rel = Path("claude-plugins/manifest-dev/skills/setup-project/references")
+    shape_src = (REFERENCES / "PRINCIPLES_SKILLS.md").read_text(encoding="utf-8")
+
+    missing = tmp_path / "missing-placeholder"
+    (missing / refs_rel).mkdir(parents=True)
+    (missing / refs_rel / "PRINCIPLES_SKILLS.md").write_text(
+        shape_src.replace(
+            "- **<Short name>.** <principle> — <why>. Yields when <condition>.",
+            "- changed placeholder.",
+        ),
+        encoding="utf-8",
+    )
+    res_missing = run_render("skill", "Pollbox", "design", str(lines), checkout=missing)
+    assert res_missing.returncode != 0
+    assert "no principle placeholder in the skill shape" in res_missing.stderr
+
+    extra = tmp_path / "extra-placeholder"
+    (extra / refs_rel).mkdir(parents=True)
+    (extra / refs_rel / "PRINCIPLES_SKILLS.md").write_text(
+        shape_src.replace(
+            "Before calling <area> work done,",
+            "Before calling <area> <extra> work done,",
+        ),
+        encoding="utf-8",
+    )
+    res_extra = run_render("skill", "Pollbox", "design", str(lines), checkout=extra)
+    assert res_extra.returncode != 0
+    assert "unfilled placeholders remain in the skill shape" in res_extra.stderr

@@ -159,6 +159,7 @@ def test_every_version_says_what_projects_gain() -> None:
 # Holds in part docs/adr/20261203-architecture-starter-broadens-to-composing-existing-mechanisms.md.
 # Holds in part docs/adr/20261203-starter-principles-fit-pass-and-concern-ownership.md.
 # Holds in part docs/adr/20261206-evaluation-and-agent-starter-principles-widen-surfaces-v31.md.
+# Holds in part docs/adr/20261207-starter-principles-pstack-fit-pass-handles-and-concrete-citation-surfaces-v32.md.
 def test_latest_version_matches_what_setup_project_emits() -> None:
     latest_number, _, latest_digest = versions()[-1]
     current = emitted_digest()
@@ -287,7 +288,11 @@ def test_a_scaffold_said_to_be_at_the_newest_version_records_it(tmp_path: Path) 
     assert (
         claiming
     ), "no verification scaffold says it records the newest surfaces version"
-    env = {k: v for k, v in os.environ.items() if k != "DRIVE_PLUGINS_AT"}
+    env = {
+        k: v
+        for k, v in os.environ.items()
+        if k not in ("DRIVE_PLUGINS_AT", "SURFACES_AT", "STARTER_SETS_AT")
+    }
     for script in claiming:
         name = script.parent.name
         work = tmp_path / name

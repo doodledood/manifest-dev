@@ -2,6 +2,6 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "manifest-dev-tools",
   "displayName": "Manifest Dev Tools",
-  "version": "8.13.0",
+  "version": "8.14.0",
   "description": "Review pull requests and prompts, hand off work, and learn a codebase."
 }

@@ -214,6 +214,7 @@ def test_review_code_carries_the_review_rule_word_for_word() -> None:
 
     Holds docs/adr/20261117-a-review-holds-work-to-the-projects-principles-unless-a-person-chose-the-departure.md.
     Holds in part docs/adr/20261203-starter-principles-fit-pass-and-concern-ownership.md.
+    Holds in part docs/adr/20261207-starter-principles-pstack-fit-pass-handles-and-concrete-citation-surfaces-v32.md.
     """
     method = review_rule(METHOD)
     for marker in (
@@ -231,6 +232,9 @@ def test_review_code_carries_the_review_rule_word_for_word() -> None:
         "a condition the evidence leaves open or arguable is not shown",
         "A reason aimed at a different alternative, or a hypothetical scenario the work or reviewer invents, does not show that a yield holds.",
         "for a line the work under review cannot show either way",
+        "beside its handle, where it carries one",
+        "omitting untouched lines",
+        "followed, naming where the change shows it",
     ):
         assert marker in method, f"the review rule lost {marker!r}"
     assert (

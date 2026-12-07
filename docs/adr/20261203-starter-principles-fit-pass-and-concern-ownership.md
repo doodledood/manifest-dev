@@ -1,7 +1,7 @@
 # ADR: Starter principles fit pass (surfaces v26) — single-concern lines, concern ownership (#475), and shared yield-evidence rules
 
 ## Status
-Accepted
+Accepted; amended by 20261207-starter-principles-pstack-fit-pass-handles-and-concrete-citation-surfaces-v32: removes the manifest-dev-specific single-concern/partial-yields line from the general `starter-principles/agent.md` set while keeping it in this repository's local `prompt-principles` skill, retires four of its eight split `design.md` lines while keeping them in `design` and `review-design`, and widens `architecture.md`'s standing-mechanisms trigger to include real current product requirements in surfaces v32
 
 ## Area
 Project context

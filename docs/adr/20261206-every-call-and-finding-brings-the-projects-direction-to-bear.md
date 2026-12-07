@@ -1,7 +1,7 @@
 # ADR: Every skill that decides or judges brings the project's direction to bear, and a line that covers a call settles it
 
 ## Status
-Accepted
+Accepted; amended by 20261207-starter-principles-pstack-fit-pass-handles-and-concrete-citation-surfaces-v32: tightens the shared `*The project's direction*` citation sentence so reported calls or findings resting on a line name its handle or quote, where it lives, and the specific choice it changed, citing only lines read in the session
 
 ## Area
 Project context

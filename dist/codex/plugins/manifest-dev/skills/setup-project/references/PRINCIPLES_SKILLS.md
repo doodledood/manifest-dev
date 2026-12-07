@@ -15,9 +15,11 @@ follows it from here.
 Every line passes this test, or it does not enter:
 
 - **It is a principle** — a limit or a trade-off the area's people hold, worded so it carries to
-  calls nobody has discussed yet, with the reason it holds and when it yields:
-  `- <the principle> — <why>. Yields when <condition>.` Where no principle form fits, as with a
-  hard limit that has no trade-off, write it in another form and say so in the line.
+  calls nobody has discussed yet, with a plain bold handle (optional on existing untitled lines),
+  the reason it holds and when it yields:
+  `- **<Short name>.** <the principle> — <why>. Yields when <condition>.` Where no principle form
+  fits, as with a hard limit that has no trade-off, write it in another form and say so in the
+  line.
 - **Its source is one of three:** a person's statement of how they want the work done or why they
   turned a proposal down; a failure seen in this area's work, with what was wrong; or a default a
   model or a shipped skill would otherwise follow, which a person chose to depart from or to hold.
@@ -46,7 +48,7 @@ Edit rule: each line is a principle with its reason and when it yields. Decision
 decision records, rules a check can hold go to the check, and a line is added only on a person's
 yes, after sharpening an existing line is ruled out.
 
-- <principle> — <why>. Yields when <condition>.
+- **<Short name>.** <principle> — <why>. Yields when <condition>.
 
 When someone asks for what a line here rules out — its reason reaches the case and its yield does
 not apply — ask them first whether the principle has moved or this is an exception, showing the
@@ -56,10 +58,12 @@ yes. With nobody to ask, keep to the line and report the conflict first.
 Before calling <area> work done, check it against these principles from a fresh start — a new
 session, or a reviewer who did not do the work. Fix what departs unless the person chose the
 departure, and check only each fix and what it touches rather than re-sweeping the whole change.
-Name each departure kept, with the principle and why.
+Name each departure kept, with the principle and why. Whenever you cite a principle from this
+skill, name the specific choice it changed, and cite only skills you read in this session.
 ```
 
-Keep the description on one physical line. The file lives where the detected host loads project
+Keep the description on one physical line. Plain descriptive bold handles aid scanning and
+citation; existing untitled lines remain valid. The file lives where the detected host loads project
 skills — `.claude/skills/<area>-principles/SKILL.md` on Claude Code, `.agents/skills/` on Codex
 and OpenCode — and where a project serves several hosts, one copy with a link from each other
 folder, never two copies. Use no term of this workflow that the skill does not explain.
@@ -248,11 +252,12 @@ its source says so; where the evidence leaves open who chose it or whether they 
 it is not chosen. A record or design document the change itself adds is its case, not a person's
 choice, and so is anything the run that produced the change wrote, such as the pull request
 description, a commit message or a reply on the person's account. An unchosen departure is a broken
-project obligation: report it with the principle quoted and the departing text named, never grade it
+project obligation: report it with the principle quoted (beside its handle, where it carries one)
+and the departing text named, never grade it
 Low because it concerns naming, structure or style, and count it against acceptance under the
-caller's policy. After the findings, list each principle the work touches that bears on the calls
-this review judges, and where it stands — followed; yield shown, with the evidence; departure
-chosen, by whom and where; departs, with the finding; or not judgeable, for a line the work under
-review cannot show either way, such as how its author works — and leave the list out where no loaded
-principles skill covers the work. A critical failure is still reported, naming the principle that
-produced it.
+caller's policy. After the findings, list only each principle the work touches that bears on the
+calls this review judges (omitting untouched lines), and where it stands — followed, naming where
+the change shows it; yield shown, with the evidence; departure chosen, by whom and where; departs,
+with the finding; or not judgeable, for a line the work under review cannot show either way, such
+as how its author works — and leave the list out where no loaded principles skill covers the work.
+A critical failure is still reported, naming the principle that produced it.

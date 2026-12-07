@@ -46,17 +46,24 @@ PARTIAL_YIELD = re.compile(
     r"\bonly\b[^.]*\byields\b|\bwhile\b[^.]*\b(?:still\s+)?holds?\b",
     re.IGNORECASE,
 )
+HANDLE = re.compile(r"^\*\*[A-Z][^*\n—]+\.\*\* ")
 
 
 def principle_errors(text: str) -> list[str]:
-    """What a written principle lacks: its reason after a dash, and its single clean yield."""
+    """What a written principle lacks: a bold handle, its reason after a dash, and its single clean yield."""
     errors = []
-    if " — " not in text:
+    handle = HANDLE.match(text)
+    if not handle:
+        errors.append("no plain bold handle '**<Name>.** '")
+    body = text[handle.end() :] if handle else text
+    if handle and body.startswith(("Only where", "Choice —", "Choice:")):
+        errors.append("bold handle placed before prefix")
+    if " — " not in body:
         errors.append("no reason after ' — '")
-    match = YIELD_HEAD.search(text)
+    match = YIELD_HEAD.search(body)
     if not match:
         errors.append("no 'Yields ...' or 'Holds without a yield'")
-    elif PARTIAL_YIELD.search(text[match.end() :]):
+    elif PARTIAL_YIELD.search(body[match.end() :]):
         errors.append(
             "partial yield — split into separate principles instead of yielding only one clause"
         )
@@ -134,6 +141,7 @@ def method_table() -> dict[str, str]:
 # Holds in part docs/adr/20261203-architecture-starter-broadens-to-composing-existing-mechanisms.md.
 # Holds in part docs/adr/20261203-starter-principles-fit-pass-and-concern-ownership.md.
 # Holds in part docs/adr/20261206-evaluation-and-agent-starter-principles-widen-surfaces-v31.md.
+# Holds in part docs/adr/20261207-starter-principles-pstack-fit-pass-handles-and-concrete-citation-surfaces-v32.md.
 def test_every_starter_set_keeps_the_shape_setup_reads() -> None:
     failures = {p.name: set_errors(p) for p in sorted(SETS.glob("*.md"))}
     failures = {name: errs for name, errs in failures.items() if errs}
@@ -167,33 +175,116 @@ def test_each_set_names_a_skill_of_its_own() -> None:
 def test_set_errors_catches_each_broken_shape() -> None:
     good = (
         "# Starter principles: X\n\n- Skill: `x-principles`\n- Offered when: always.\n\n## Lines\n\n"
-        "- A rule — a reason. Yields when a case.\n"
+        "- **Short handle.** A rule — a reason. Yields when a case.\n"
     )
     assert not set_errors_text(good)
     assert not set_errors_text(
         good.replace("Yields when a case.", "Yields while a contract holds.")
     )
-    broken = {
-        "no reason": good.replace(" — a reason", ""),
-        "no yield": good.replace(" Yields when a case.", ""),
-        "condition": good.replace("- A rule", "- Only where a thing holds A rule"),
-        "choice rule": good
-        + "- Choice — a call.\n  - Default side: a — b. Yields when c.\n"
-        "  - Other side: d — e. Yields when f.\n",
-        "choice side": good
+    assert not set_errors_text(
+        good
+        + "- Only where a thing holds: **Conditional handle.** A rule — a reason. Yields when a case.\n"
         + "- Choice — a call. Default side, unless s; then the other side.\n"
-        "  - Default side: a — b. Yields when c.\n",
-        "partial yield (only)": good.replace(
-            "Yields when a case.",
-            "Yields when a case — only the first part yields.",
+        + "  - Default side: **Side A.** a — b. Yields when c.\n"
+        + "  - Other side: **Side B.** d — e. Yields when f.\n"
+    )
+    broken = {
+        "no handle": (
+            good.replace("**Short handle.** ", ""),
+            "no plain bold handle",
         ),
-        "partial yield (while holds)": good.replace(
-            "Yields when a case.",
-            "Yields when a case, while safety still holds.",
+        "handle before Only where": (
+            good.replace(
+                "- **Short handle.** A rule",
+                "- **Short handle.** Only where a thing holds: A rule",
+            ),
+            "bold handle placed before prefix",
+        ),
+        "bolded rule and reason": (
+            good.replace(
+                "- **Short handle.** A rule — a reason. Yields when a case.",
+                "- **A rule — a reason.** Yields when a case.",
+            ),
+            "no plain bold handle",
+        ),
+        "missing period inside bold": (
+            good.replace("**Short handle.** ", "**Short handle** "),
+            "no plain bold handle",
+        ),
+        "period outside bold": (
+            good.replace("**Short handle.** ", "**Short handle**. "),
+            "no plain bold handle",
+        ),
+        "missing space after bold": (
+            good.replace("**Short handle.** ", "**Short handle.**"),
+            "no plain bold handle",
+        ),
+        "conditional line missing handle": (
+            good.replace(
+                "- **Short handle.** A rule",
+                "- Only where a thing holds: A rule",
+            ),
+            "no plain bold handle",
+        ),
+        "no reason": (good.replace(" — a reason", ""), "no reason after ' — '"),
+        "no yield": (
+            good.replace(" Yields when a case.", ""),
+            "no 'Yields ...' or 'Holds without a yield'",
+        ),
+        "condition": (
+            good.replace(
+                "- **Short handle.** A rule",
+                "- Only where a thing holds **Short handle.** A rule",
+            ),
+            "conditional line without 'Only where <condition>: '",
+        ),
+        "choice rule": (
+            good
+            + "- Choice — a call.\n"
+            + "  - Default side: **Side A.** a — b. Yields when c.\n"
+            + "  - Other side: **Side B.** d — e. Yields when f.\n",
+            "choice without its default rule",
+        ),
+        "choice side": (
+            good
+            + "- Choice — a call. Default side, unless s; then the other side.\n"
+            + "  - Default side: **Side A.** a — b. Yields when c.\n",
+            "choice sides are",
+        ),
+        "choice side no handle": (
+            good
+            + "- Choice — a call. Default side, unless s; then the other side.\n"
+            + "  - Default side: a — b. Yields when c.\n"
+            + "  - Other side: **Side B.** d — e. Yields when f.\n",
+            "Default side: no plain bold handle",
+        ),
+        "handle before Default side": (
+            good
+            + "- Choice — a call. Default side, unless s; then the other side.\n"
+            + "  - **Side A.** Default side: a — b. Yields when c.\n"
+            + "  - Other side: **Side B.** d — e. Yields when f.\n",
+            "choice side not named",
+        ),
+        "partial yield (only)": (
+            good.replace(
+                "Yields when a case.",
+                "Yields when a case — only the first part yields.",
+            ),
+            "partial yield",
+        ),
+        "partial yield (while holds)": (
+            good.replace(
+                "Yields when a case.",
+                "Yields when a case, while safety still holds.",
+            ),
+            "partial yield",
         ),
     }
-    for what, text in broken.items():
-        assert set_errors_text(text), f"a set with a broken {what} passed"
+    for what, (text, expected) in broken.items():
+        errs = set_errors_text(text)
+        assert any(
+            expected in e for e in errs
+        ), f"a set with a broken {what} did not report {expected!r}: {errs}"
 
 
 def set_errors_text(text: str) -> list[str]:

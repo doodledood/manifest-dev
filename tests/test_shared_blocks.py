@@ -60,7 +60,8 @@ into that same question. With no such person and no departure chosen, follow the
 conflict first: what was asked, the line, what was done instead, and the one change that restores
 what was asked. A review reads the direction as it stood before the change under review, and reviews
 any edit the change makes to it. Wherever calls or findings are reported, one that rests on a line
-names it, quoted, with where it lives.
+names its handle or quote, where it lives, and the specific choice it changed, citing only lines
+read in this session.
 """
 
 TOOLS = "claude-plugins/manifest-dev-tools/skills"
@@ -134,6 +135,7 @@ def _shipped() -> dict[str, str]:
 # Holds the decision in docs/adr/20261012-taste-is-checked-per-call-and-captured-from-explained-reversals.md.
 # Holds the decision in docs/adr/20261012-unattended-runs-flag-the-users-calls-by-disagreement-not-confidence.md.
 # Holds the decision in docs/adr/20261206-every-call-and-finding-brings-the-projects-direction-to-bear.md.
+# Holds in part docs/adr/20261207-starter-principles-pstack-fit-pass-handles-and-concrete-citation-surfaces-v32.md.
 @pytest.mark.parametrize("name", sorted(BLOCKS))
 def test_block_is_verbatim_in_each_file(name: str) -> None:
     text, _, files = BLOCKS[name]
@@ -145,6 +147,7 @@ def test_block_is_verbatim_in_each_file(name: str) -> None:
 # Holds the decision in docs/adr/20261012-taste-is-checked-per-call-and-captured-from-explained-reversals.md.
 # Holds the decision in docs/adr/20261012-unattended-runs-flag-the-users-calls-by-disagreement-not-confidence.md.
 # Holds the decision in docs/adr/20261206-every-call-and-finding-brings-the-projects-direction-to-bear.md.
+# Holds in part docs/adr/20261207-starter-principles-pstack-fit-pass-handles-and-concrete-citation-surfaces-v32.md.
 @pytest.mark.parametrize("name", sorted(BLOCKS))
 def test_block_lives_only_in_declared_files(name: str) -> None:
     _, marker, files = BLOCKS[name]
@@ -153,6 +156,7 @@ def test_block_lives_only_in_declared_files(name: str) -> None:
 
 
 # Holds the decision in docs/adr/20261206-every-call-and-finding-brings-the-projects-direction-to-bear.md.
+# Holds in part docs/adr/20261207-starter-principles-pstack-fit-pass-handles-and-concrete-citation-surfaces-v32.md.
 def test_every_skill_carries_the_direction_or_says_why_not() -> None:
     gone = sorted(NO_DIRECTION_BLOCK.keys() - SHIPPED_SKILLS)
     assert not gone, f"NO_DIRECTION_BLOCK lists skills that no longer ship: {gone}"

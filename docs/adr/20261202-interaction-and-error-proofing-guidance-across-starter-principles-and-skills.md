@@ -1,7 +1,7 @@
 # ADR: Interaction and error-proofing guidance widens starter principles (surfaces v22), design, review-design references, and figure-out task probes
 
 ## Status
-Accepted; amended by 20261203-starter-principles-fit-pass-and-concern-ownership: splits `design.md`'s three multi-clause partial-yield lines into six single-concern lines, omits the niche extreme-value check from starter text (keeping it in `design`/`review-design`), and adds a sensitive-credential clearing yield on entered-work preservation in surfaces v26
+Accepted; amended by 20261203-starter-principles-fit-pass-and-concern-ownership: splits `design.md`'s three multi-clause partial-yield lines into six single-concern lines, omits the niche extreme-value check from starter text (keeping it in `design`/`review-design`), and adds a sensitive-credential clearing yield on entered-work preservation in surfaces v26; amended by 20261207-starter-principles-pstack-fit-pass-handles-and-concrete-citation-surfaces-v32: retires four niche `design.md` starter lines (spatial mapping, coupled controls/manual override, forgiving input formats, entered work survives errors — keeping them in `design`/`review-design`) and re-gates `design.md`'s modal-surfaces line to surfaces with modes in surfaces v32
 
 ## Area
 Project context
