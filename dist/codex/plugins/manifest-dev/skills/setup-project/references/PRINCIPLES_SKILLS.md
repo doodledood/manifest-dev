@@ -184,10 +184,10 @@ offers. With no person present, write nothing and report the candidates with the
   sources — the project's docs, its decision records' reasoning, review and pull request threads,
   commit bodies, the project context file and its Taste entries, and past session records only
   once the person agrees to have them read. Put each candidate through the test above, show the
-  draft lines verbatim with the source of each, write what the person accepts, and add the pointer
+  draft lines verbatim with the source of each (quoting the person's exact words where stated), write what the person accepts, and add the pointer
   line.
 - **Grow:** when a person states why they want work in one area done differently, offer a line for
-  that area's skill — creating the skill and its pointer line on a yes when none exists — rather
+  that area's skill — quoting the person's exact words beside the generalized line, and creating the skill and its pointer line on a yes when none exists — rather
   than a project-wide Taste entry.
 - **Sharpen before adding:** when an existing line covers or nearly covers a candidate, offer to
   sharpen or replace it instead of adding a sibling; when a new line makes an old one redundant,
@@ -198,8 +198,9 @@ offers. With no person present, write nothing and report the candidates with the
   principle it departs from.
 - **Gather what the session showed:** before a session ends, look again at the corrections with a
   stated reason that it did not offer or that the person put off. Where one area's corrections in
-  this session meet the high-signal bar above, offer that area's lines in one batch, with the count
-  and sources. One stray correction is still not signal.
+  this session meet the high-signal bar above, offer that area's lines in one batch, quoting the
+  person's exact words (where stated) beside each drafted generalized line with the count and
+  sources. One stray correction is still not signal.
 - **Prune on contact:** a run that keeps or grows principles skills — not a review of a change —
   and loads one holding a line that fails the test above offers, once, to move it to its home or
   remove it.

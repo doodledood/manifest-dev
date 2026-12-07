@@ -127,7 +127,7 @@ short messages do not require permission to do the next piece of research.
   except that a run with no person present follows a held record whose premise
   failed and raises it to the person who holds it, as
   `../ticket-up/references/AUTHORITY.md` → *A decision a person holds* says.
-- Keep the desired result distinct from the measurements and methods proposed to reach it.
+- Keep the desired result distinct from the measurements, qualitative stand-ins (such as resemblance rules), and methods proposed to reach it.
   Carry deliberately stated requirements and their source as hard, even without a reason;
   before designing any version of one that much of the build rests on and whose reason
   is unstated, press its need: what rests on it, the result without it, your recommendation. Carry agent interpretations,

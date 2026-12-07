@@ -161,6 +161,7 @@ def test_a_climb_pushes_only_when_asked_and_its_numbers_are_defaults() -> None:
 # Holds docs/adr/20261106-an-ai-judge-decides-between-two-versions-and-each-climb-proves-its-own.md
 # and docs/adr/20261107-climb-guidance-states-outcomes-and-rulings-not-steps.md: the judge's proof
 # is an outcome in the task file, and no judge reference ships.
+# Holds in part docs/adr/20261206-climb-staging-proxy-checks-and-audit-precision-fold-into-conditional-owners.md.
 def test_the_judge_is_proven_sees_no_examples_and_ships_no_reference() -> None:
     measure = _gate_row("Measure shown good")
     assert "an AI judge comparing two versions" in measure

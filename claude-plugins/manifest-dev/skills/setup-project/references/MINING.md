@@ -58,7 +58,7 @@ A Taste entry is a ratified personal steering preference that later sessions wei
 
 **One area's preferences go to its principles skill.** A candidate that guides only one area's work, such as design or prompts, is offered as a line for that area's principles skill instead, per `PRINCIPLES_SKILLS.md` beside this file, and does not count toward the five. Where the area has a starter set, the candidate works on that set as *Starter principles* there says: it sharpens the line it gives a reason, fills a gap the set leaves, or shows a conflict with it, and one the set already states is not offered again.
 
-**Ratify, don't write.** Present the candidates as one batch, each with the source it came from. Write only what the user accepts, into the `## Taste` section of the memory file they pick, changing nothing outside it. With no user available to ratify, write nothing — report the candidates instead.
+**Ratify, don't write.** Present the candidates as one batch, showing each drafted generalized entry verbatim with the source it came from and quoting the person's exact words where stated. Write only what the user accepts, into the `## Taste` section of the memory file they pick, changing nothing outside it. With no user available to ratify, write nothing — report the candidates instead.
 
 ## Reporting
 

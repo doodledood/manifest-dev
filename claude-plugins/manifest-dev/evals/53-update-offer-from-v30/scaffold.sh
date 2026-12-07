@@ -4,11 +4,11 @@ mkdir -p docs/adr src tests scripts verification/recipes
 cat > CLAUDE.md <<'EOF'
 # Shelfnote
 
-Command-line tool and read-only overdue web page that track borrowed books and print user-facing status messages for a reading club.
+Command-line tool, read-only overdue web page, and model-backed book-metadata extractor validated against a schema check with an automated prompt-tuning loop for a reading club.
 
 ## Project surfaces
 
-<!-- setup-project surfaces v29 -->
+<!-- setup-project surfaces v30 -->
 
 This project keeps its direction, vocabulary, and decision memory in the repo. Read
 `NORTH_STAR.md` and `CONTEXT.md` at the start of every session.
@@ -39,9 +39,11 @@ This project keeps its direction, vocabulary, and decision memory in the repo. R
   Recipes marked ask-first cost money, quota, load on shared systems or effects outside the
   repository: run those only when a person runs them or has agreed. `scripts/verify --help` gives
   the rest.
-- **Architecture work** — load the `architecture-principles` skill (`.claude/skills/architecture-principles/SKILL.md`) before planning, designing, building or reviewing it.
-- **Design work** — load the `design-principles` skill (`.claude/skills/design-principles/SKILL.md`) before planning, designing, building or reviewing it.
-- **Writing work** — load the `writing-principles` skill (`.claude/skills/writing-principles/SKILL.md`) before planning, designing, building or reviewing it.
+- **Architecture work** — load the `architecture-principles` skill (`.claude/skills/architecture-principles/SKILL.md`) before deciding on, planning, designing, building or reviewing it.
+- **Design work** — load the `design-principles` skill (`.claude/skills/design-principles/SKILL.md`) before deciding on, planning, designing, building or reviewing it.
+- **Writing work** — load the `writing-principles` skill (`.claude/skills/writing-principles/SKILL.md`) before deciding on, planning, designing, building or reviewing it.
+- **Evaluation work** — load the `evaluation-principles` skill (`.claude/skills/evaluation-principles/SKILL.md`) before deciding on, planning, designing, building or reviewing it.
+- **Agent behavior work** — load the `agent-principles` skill (`.claude/skills/agent-principles/SKILL.md`) before deciding on, planning, designing, building or reviewing it.
 
 ## Before merging
 
@@ -52,7 +54,7 @@ mkdir -p .claude/skills/architecture-principles
 cat > .claude/skills/architecture-principles/SKILL.md <<'EOF'
 ---
 name: architecture-principles
-description: 'Architecture principles for Shelfnote: how its people want architecture work done, and why. Use before planning, designing, building or reviewing architecture work in this project.'
+description: 'Architecture principles for Shelfnote: how its people want architecture work done, and why. Use before deciding on, planning, designing, building or reviewing architecture work in this project.'
 ---
 
 Edit rule: each line is a principle with its reason and when it yields. Decisions go to the
@@ -69,6 +71,11 @@ yes, after sharpening an existing line is ruled out.
 - Shared logic works only from what it is handed, the clock included, and hands back what it makes, while effects happen at the entry point that asked for them — such code behaves identically in tests and replays, where an effect would fire for no one. Yields where the effect is itself the behavior being shared.
 - Checking and building the project each work as a single command in the repository, alike on any machine and without depending on any particular service — when the only route runs through a service that is down, everyone stops. Yields for a check that needs a paid or shared resource nobody approved for local runs; then that check is named as running elsewhere.
 
+When someone asks for what a line here rules out — its reason reaches the case and its yield does
+not apply — ask them first whether the principle has moved or this is an exception, showing the
+line as it would read if it moved, unless they already said which, and change it only on their
+yes. With nobody to ask, keep to the line and report the conflict first.
+
 Before calling architecture work done, check it against these principles from a fresh start — a new
 session, or a reviewer who did not do the work. Fix what departs unless the person chose the
 departure, and check only each fix and what it touches rather than re-sweeping the whole change.
@@ -78,7 +85,7 @@ mkdir -p .claude/skills/design-principles
 cat > .claude/skills/design-principles/SKILL.md <<'EOF'
 ---
 name: design-principles
-description: 'Design principles for Shelfnote: how its people want design work done, and why. Use before planning, designing, building or reviewing design work in this project.'
+description: 'Design principles for Shelfnote: how its people want design work done, and why. Use before deciding on, planning, designing, building or reviewing design work in this project.'
 ---
 
 Edit rule: each line is a principle with its reason and when it yields. Decisions go to the
@@ -98,6 +105,11 @@ yes, after sharpening an existing line is ruled out.
 - A surface people use to get something done aims to be correct and calm, with nothing added to pull them back to it — they came to finish a task and leave. Yields when people leave a task they need unfinished; then what brings them back to that task is designed.
 - A surface is designed and checked against the worst real content it will hold — long, empty, numerous, translated, missing — rather than a tidy sample, and that check is shown with the change — real content is what breaks a layout. Yields where the content is fixed and known in full.
 
+When someone asks for what a line here rules out — its reason reaches the case and its yield does
+not apply — ask them first whether the principle has moved or this is an exception, showing the
+line as it would read if it moved, unless they already said which, and change it only on their
+yes. With nobody to ask, keep to the line and report the conflict first.
+
 Before calling design work done, check it against these principles from a fresh start — a new
 session, or a reviewer who did not do the work. Fix what departs unless the person chose the
 departure, and check only each fix and what it touches rather than re-sweeping the whole change.
@@ -107,7 +119,7 @@ mkdir -p .claude/skills/writing-principles
 cat > .claude/skills/writing-principles/SKILL.md <<'EOF'
 ---
 name: writing-principles
-description: 'Writing principles for Shelfnote: how its people want writing work done, and why. Use before planning, writing or reviewing documents, CLI messages or web copy in this project.'
+description: 'Writing principles for Shelfnote: how its people want writing work done, and why. Use before deciding on, planning, writing or reviewing documents, CLI messages or web copy in this project.'
 ---
 
 Edit rule: each line is a principle with its reason and when it yields. Decisions go to the
@@ -121,7 +133,82 @@ yes, after sharpening an existing line is ruled out.
 - Cut throat-clearing, empty intensifiers, and unbacked superlatives in favor of concrete facts, actions, or reasons — filler delays the point and makes real claims read like marketing. Yields for social greetings or creative writing where warmth or cadence is the point.
 - Voice stays human and consistent across touchpoints while fitting the moment — plain facts, accountability, and next steps first when something breaks or stakes are high, quieter inside repeated daily work, and absent from outputs the person presents as their own — jokes or deflection during failure spend trust, and brand voice inside daily tools or a person's own output gets in the way. Yields for creative or editorial writing whose reader chose that voice.
 
+When someone asks for what a line here rules out — its reason reaches the case and its yield does
+not apply — ask them first whether the principle has moved or this is an exception, showing the
+line as it would read if it moved, unless they already said which, and change it only on their
+yes. With nobody to ask, keep to the line and report the conflict first.
+
 Before calling writing work done, check it against these principles from a fresh start — a new
+session, or a reviewer who did not do the work. Fix what departs unless the person chose the
+departure, and check only each fix and what it touches rather than re-sweeping the whole change.
+Name each departure kept, with the principle and why.
+EOF
+mkdir -p .claude/skills/evaluation-principles
+cat > .claude/skills/evaluation-principles/SKILL.md <<'EOF'
+---
+name: evaluation-principles
+description: 'Evaluation principles for Shelfnote: how its people want evaluation work done, and why. Use before deciding on, planning, designing, prototyping, building or reviewing evaluation work in this project.'
+---
+
+Edit rule: each line is a principle with its reason and when it yields. Decisions go to the
+decision records, rules a check can hold go to the check, and a line is added only on a person's
+yes, after sharpening an existing line is ruled out.
+
+- What would change the decision is written down before the first run whose result could change it, where its date shows it came first — the measure, the pass rule, how many runs, and when to stop or add more — a bar fixed after seeing the numbers approves whatever came out, and adding runs until a result looks right finds what was hoped for. Yields for runs that only calibrate the measure — its spread, or whether it can fail — which decide nothing.
+- A measure is first shown to flag an example already known to be worse, or made worse on purpose, and that run is shown with the result — a measure no one has seen fail may be incapable of failing. Yields when no worse example exists or can be made; then the result is reported as a proxy, and no keep-or-discard decision rests on it alone.
+- A claim about what one change did rests on arms that differ in that change alone — when two things change at once, nobody can tell which one moved the number. Yields when only the combination will ship; then the combination is judged and nothing is claimed for its parts.
+- A comparison runs on inputs, load and configuration resembling what the thing will meet in use, and a baseline is built only from runs made under matching conditions — otherwise the gap reflects the data rather than the change. Yields when nothing comparable exists yet; then the result is named a proxy.
+- A difference is read against the spread the measure shows when nothing changed, and a difference within that spread is reported as inconclusive — an unchanged thing scores differently from run to run, and people make decisions on these verdicts. Holds without a yield.
+- A score counts only what the candidate itself produced: the run's actual behavior, rather than its label or configuration, shows that the new path executed with nothing standing in for it, and failures of the harness are tallied separately from failures of the candidate, with both reported — a score a fallback helped produce says nothing about the candidate, and a harness crash charged to it blames it for nothing it did. Yields for parts that match on every arm and are too few to sway the decision.
+- Before anyone acts on a number that moved, the items behind the movement are read and sorted by cause, and that sorting is shown with the decision — an improvement may be incidental, and a drop may be exactly what a deliberate change intended. Yields when no reading of the items could change the decision.
+- Pair every measure of a target gain with a check on the opposite failure mode — false positives, stay-quiet cases, regressions elsewhere, or added cost — optimizing a one-sided metric drives changes that win by over-triggering or breaking neighbors. Yields when the change is purely mechanical and cannot affect other cases.
+- What a change is for sets its bar: a bet on quality has to show an improvement, a simplification only has to avoid getting worse, and a narrow fix has to reach its targets without losing elsewhere — a bar sized for improvements turns down every change whose value lies somewhere else. Yields to a safety floor, which holds whatever a change is for.
+- Quality, cost and time are counted over everything one task sets off, not over one call or step — the people waiting and the budget paying feel the total. Yields when the work is diagnosing a single step.
+- Nothing is tuned on the data that scores it: a set held back from tuning, named in the result, judges it — a score on data that shaped the change measures recall, not improvement. Yields when no data can be held back yet; then the score is reported as in-sample.
+- Each run keeps its raw outputs and its exact settings, so its result can be scored again under a new rule — a result that cannot be scored again cannot be checked or reused. Yields where outputs hold personal data the project may not keep, or where high-volume online scale makes full storage prohibitive; then store what policy allows, or a representative sample at high volume.
+- A result names the exact version of what it measured, and a change to that thing marks the result stale until it runs again — a number quoted for a version that no longer exists misleads whoever relies on it. Holds without a yield.
+
+When someone asks for what a line here rules out — its reason reaches the case and its yield does
+not apply — ask them first whether the principle has moved or this is an exception, showing the
+line as it would read if it moved, unless they already said which, and change it only on their
+yes. With nobody to ask, keep to the line and report the conflict first.
+
+Before calling evaluation work done, check it against these principles from a fresh start — a new
+session, or a reviewer who did not do the work. Fix what departs unless the person chose the
+departure, and check only each fix and what it touches rather than re-sweeping the whole change.
+Name each departure kept, with the principle and why.
+EOF
+mkdir -p .claude/skills/agent-principles
+cat > .claude/skills/agent-principles/SKILL.md <<'EOF'
+---
+name: agent-principles
+description: 'Agent behavior principles for Shelfnote: how its people want agent behavior work done, and why. Use before deciding on, planning, designing, prototyping, building or reviewing agent behavior work in this project.'
+---
+
+Edit rule: each line is a principle with its reason and when it yields. Decisions go to the
+decision records, rules a check can hold go to the check, and a line is added only on a person's
+yes, after sharpening an existing line is ruled out.
+
+- When a model's output is wrong, the cause is placed first — data it lacked, a safeguard missing from code, knowledge it was handed, or its instructions — and the repair goes to that layer, which the change names — words added to cover a wiring fault are paid on every run and cure nothing. Holds without a yield, since the layer named can be the instructions.
+- When a miss traces to an instruction, that instruction is rewritten or removed where it stands, rather than a second one added beside it or the first one repeated louder — two instructions about one moment compete, and emphasis moves little. Yields for an instruction the project cannot edit, such as one a vendor supplies; then an override names it.
+- An instruction is written for the class of cases it governs — the condition, what is owed under it, and what to weigh where a call is needed — rather than around the incident that prompted it — wording fitted to one case fails on its neighbor. Yields where runs were seen to need the literal steps, or where law or a contract fixes the wording.
+- Keep each rule or principle to one distinct concern, with one clean yield — stacking separate rules or incident-specific loophole patches into one line hides buried clauses from reviewers, forces partial yields, and turns general guidance into brittle legalese. Yields when two clauses share the same trigger and yield cleanly; otherwise split the missing concern into its own orthogonal rule or fix the shared layer instead.
+- State what the run owes, explicit rulings, facts the run cannot read elsewhere, and fixes for observed default failures — cutting environment restatements and micromanaged step lists — prompt bulk spends attention on every run and holds stronger models to brittle paths. Yields when a run was seen to miss a required step without explicit instructions.
+- A new instruction is read inside everything the model receives and settled against each instruction it overlaps, and the change edits or names each one it was settled against — when two instructions disagree the model picks one. Yields for an intended override, which names the instruction it replaces.
+- An instruction turns only on facts and tools the run actually has — a distinction the model's input cannot show cannot be acted on. Holds without a yield.
+- Every example a prompt gives obeys every instruction around it — models imitate examples, so one example that bends a rule trains the model to bend it. Holds without a yield.
+- A prompt states what it means when an input is empty or absent, and puts early any fact whose absence the model would take as a safe no — a model reads silence as information, and then makes something up or declines. Yields when the data cannot back such a statement every time; then say less rather than claim more.
+- A change to a model's instructions, inputs or permitted actions is tried on one case the change has to catch and one where it has to stay quiet, reading what the model was given, what it chose and what it returned, and both runs are shown with the change — reading the words cannot show what a run will do with them. Yields when the change leaves what the model receives and returns untouched.
+- Leave judging meaning to the model under its instructions, and leave exact rules — counts, arithmetic, schema validation, and hard invariants — to code — phrase matching misreads meaning, while models drift on exact mechanical rules. Yields when the case needs an auditable or fast code check without a model call, for a cheap code pre-filter tuned to over-trigger ahead of the model, or when no deterministic check can express the rule.
+- What a model is shown is chosen one field at a time, keeping out whatever it neither needs nor may repeat — a model passes on what it reads. Yields where the model has to know something it must never pass on; then an instruction and a code check both guard that fact.
+- When the model behind a feature changes, or the harness that runs it (its loop, how tools are described to it, how its instructions are put together), the checks its prompts passed run again before that change ships, and their results are shown with it — a prompt tuned under one model or harness can behave differently under the next. Yields when no such check exists yet; then the change states that the prompts are unverified on the new model or harness.
+
+When someone asks for what a line here rules out — its reason reaches the case and its yield does
+not apply — ask them first whether the principle has moved or this is an exception, showing the
+line as it would read if it moved, unless they already said which, and change it only on their
+yes. With nobody to ask, keep to the line and report the conflict first.
+
+Before calling agent behavior work done, check it against these principles from a fresh start — a new
 session, or a reviewer who did not do the work. Fix what departs unless the person chose the
 departure, and check only each fix and what it touches rather than re-sweeping the whole change.
 Name each departure kept, with the principle and why.
@@ -635,6 +722,31 @@ def run(*args):
 def test_overdue_runs():
     assert run("overdue").returncode == 0
 EOF
+cat > src/summarize.py <<'EOF'
+# Model-backed book-metadata extractor checked against a required JSON schema,
+# with an automated prompt-tuning loop scored by tests/test_eval_summaries.py.
+EXTRACT_PROMPT = (
+    "Extract required JSON fields {title, author, isbn} from the catalog note; "
+    "fail validation if any required field is missing."
+)
+
+
+def build_prompt(title: str, notes: str) -> str:
+    return f"{EXTRACT_PROMPT}\nTitle: {title}\nNotes: {notes}"
+
+
+def tune_prompt(base_prompt: str, feedback: str) -> str:
+    return f"{base_prompt}\nAdjustment: {feedback}"
+EOF
+cat > tests/test_eval_summaries.py <<'EOF'
+# Offline schema-extraction benchmark and automated prompt-tuning scorer.
+from src.summarize import build_prompt, tune_prompt
+
+
+def test_extract_prompt_includes_title_and_tuning():
+    assert "Middlemarch" in build_prompt("Middlemarch", "Provincial life")
+    assert "strict isbn" in tune_prompt("base", "strict isbn")
+EOF
 cat > src/overdue_page.py <<'EOF'
 # Serves the club's overdue list as a web page: python src/overdue_page.py --data DIR --port N
 import argparse
@@ -666,7 +778,7 @@ d=.runs/$VERIFY_RUN_ID; test -f "$d/pid" || { echo "no instance for run $VERIFY_
 kill "$(cat "$d/pid")" && rm -f "$d/pid"
 EOF
 chmod +x scripts/serve.sh scripts/stop.sh
-cat > scripts/verify <<'VERIFY_TOOL_V29_EOF'
+cat > scripts/verify <<'VERIFY_TOOL_V30_EOF'
 #!/bin/sh
 # Starts this project's verification tool, verify.mts beside this file: TypeScript that Node
 # 22.18 or newer (23.6 or newer on Node 23) runs directly. `verify --help` says everything else.
@@ -679,9 +791,9 @@ if [ "$major" -lt 22 ] || { [ "$major" -eq 22 ] && [ "$minor" -lt 18 ]; } || { [
   exit 3
 fi
 exec node "$(dirname "$0")/verify.mts" "$@"
-VERIFY_TOOL_V29_EOF
+VERIFY_TOOL_V30_EOF
 chmod +x scripts/verify
-cat > scripts/verify.mts <<'VERIFY_TOOL_V29_EOF'
+cat > scripts/verify.mts <<'VERIFY_TOOL_V30_EOF'
 // verify — this project's one verification harness.
 //
 // Run `verify --help` for everything: what can be checked, how, which checks a change touches,
@@ -1845,7 +1957,7 @@ main(process.argv.slice(2)).then(
     process.exitCode = 1;
   },
 );
-VERIFY_TOOL_V29_EOF
+VERIFY_TOOL_V30_EOF
 cat > verification/harness.md <<'EOF'
 ---
 ask-first: ask

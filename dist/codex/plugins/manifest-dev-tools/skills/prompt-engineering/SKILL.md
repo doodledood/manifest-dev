@@ -95,7 +95,9 @@ A **pointer** is the line naming out-of-context material and the condition for r
 
 **Give judgment calls a rule, not an absolute.** *Always ask before assuming* over-fires; *when the missing fact would change the action, ask — otherwise proceed and label the assumption* can be applied. Reserve MUST and NEVER for real invariants.
 
-**Keep the arousal low.** Urgency framing, all-caps imperatives and heavy praise measurably shift behaviour — toward corner-cutting under pressure, toward agreement under flattery. Normalize failure in anything iterative: *if this approach doesn't work, try another*. The opening sets the register for everything after it.
+**Anchor slippery rubrics with bounded boundary cases.** On a high-ambiguity rubric or classifier where prose rules still leave borderline calls inconsistent, anchor the boundary with a small bounded set of judged boundary cases (input, verdict, and short reason) rather than stacking more rules — keeping examples out of generative or hill-climb judges where an example pulls candidates toward imitation.
+
+**Keep the arousal low.** Urgency framing, all-caps imperatives and heavy praise measurably shift behaviour — toward corner-cutting under pressure, toward agreement under flattery. Normalize failure in anything iterative: *if this approach doesn't work, try another*, and give tasks with a correctness bar an explicit valid stop or abstain path when the task cannot be met. The opening sets the register for everything after it.
 
 ## Pruning
 
