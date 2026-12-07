@@ -68,7 +68,7 @@ Read before building plugins:
 
 ## Project Surfaces
 
-<!-- setup-project surfaces v27 -->
+<!-- setup-project surfaces v32 -->
 
 This project keeps its direction, vocabulary, and decision memory in the repo — shared ground for every contributor and agent, regardless of tooling.
 
