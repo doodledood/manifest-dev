@@ -44,7 +44,7 @@ Write into a marked `## Taste` section of the target file, creating the section 
 
 ## The offer
 
-Name the observed pattern, show the drafted entry verbatim, name the scope. For an entry drawn from one reversal, also ask whether it is a standing preference or this case only; "this case only" is a no. Only the user's explicit yes writes; silence, deflection, or a topic change is a no. Don't re-offer a declined candidate in the same session.
+Name the observed pattern, quote the user's exact words (when stated) beside the drafted generalized entry shown verbatim, and name the scope. For an entry drawn from one reversal, also ask whether it is a standing preference or this case only; "this case only" is a no. Only the user's explicit yes writes; silence, deflection, or a topic change is a no. Don't re-offer a declined candidate in the same session.
 
 ## Curation — the section is a prompt
 

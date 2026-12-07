@@ -133,6 +133,7 @@ def method_table() -> dict[str, str]:
 # Holds in part docs/adr/20261202-visual-hierarchy-de-emphasis-destructive-restraint-and-ui-craft-defaults.md.
 # Holds in part docs/adr/20261203-architecture-starter-broadens-to-composing-existing-mechanisms.md.
 # Holds in part docs/adr/20261203-starter-principles-fit-pass-and-concern-ownership.md.
+# Holds in part docs/adr/20261206-evaluation-and-agent-starter-principles-widen-surfaces-v31.md.
 def test_every_starter_set_keeps_the_shape_setup_reads() -> None:
     failures = {p.name: set_errors(p) for p in sorted(SETS.glob("*.md"))}
     failures = {name: errs for name, errs in failures.items() if errs}

@@ -929,6 +929,7 @@ def test_operational_guidance_has_no_stale_per_gate_topology() -> None:
 
 
 # Holds the decision in docs/adr/20261024-pr-review-chooses-its-internal-contexts.md.
+# Holds in part docs/adr/20261206-independent-first-looks-pool-without-a-second-adjudicator.md.
 def test_review_pr_required_inspections_keep_context_choice() -> None:
     for root in (
         ROOT / "claude-plugins/manifest-dev-tools/skills",

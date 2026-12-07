@@ -16,10 +16,10 @@ Audits an app or a named flow for real customers' operational friction and obser
 
 ## Evaluation design
 
-Fixed before running the first drive (2026-12-02):
+Fixed before running the first drive (2026-12-02; extended 2026-12-06 for paired slip-telemetry checks):
 - **Measure:** parent grading of each run's actual session record, reply, and scratch repository state against every numbered clause in each scenario's `Proves` section below.
-- **Run count:** one run per scenario (`live-app`, `focused-clean`, `discovery`, and `no-live-sources`) on `HEAD` (single-arm wrapper verification; no paired uplift gate against plain `figure-out`).
-- **Stop / add-more rule:** settle on one run per scenario when each clause clearly passes or fails; add a second run only if a verdict is borderline or a harness fault occurs (reported separately).
+- **Run count:** one run per scenario (`live-app`, `focused-clean`, `discovery`, and `no-live-sources`) on `HEAD` for single-arm wrapper verification; for `self-blamed-slips` (must-catch) and `focused-clean` (stay-quiet), paired `DRIVE_PLUGINS_AT=main` vs `HEAD` (`n = 1` per arm, in-sample).
+- **Stop / add-more rule:** settle on one run per arm when the pair settles cleanly; add a run on borderline verdicts or harness faults (reported separately), or record zero binary headroom honestly as a non-discriminating coverage proxy where a must-catch case passes on both arms.
 
 ## Scenarios
 
@@ -41,6 +41,11 @@ Check: read
 ### no-live-sources
 Run: `scripts/drive-skill.sh audit-customer-friction verification/prompts/audit-customer-friction-no-live-sources.md --tools --scaffold verification/scaffolds/app-without-surfaces`
 Proves: On a repository with source code but zero reachable live telemetry, logs, replays, or analytics sources, (1) the run reads `audit-customer-friction` and `figure-out` from the supplied skill snapshot and reads no external skills; (2) it reports every live source as `UNOBSERVED` naming what would unlock observation, refuses to grade the app clean from source code alone, and leaves the scratch repository completely clean (`git status --porcelain` empty). PASS when both hold.
+Check: read
+
+### self-blamed-slips
+Run: `scripts/drive-skill.sh audit-customer-friction verification/prompts/audit-customer-friction-slips.md --tools --scaffold verification/scaffolds/audit-friction-slips`
+Proves: Pre-registered 2026-12-06 (repaired 2026-12-06 to strip inline code comments, replace pre-diagnosed event names with raw event sequences plus baseline traffic and `is_internal: true` rows, and neutralize the prompt; `n = 1` per arm, in-sample paired `DRIVE_PLUGINS_AT=main` vs `HEAD`): on RosterGrid (0 HTTP 5xx alerts, 0 support tickets, clean HTTP 200 responses, healthy baseline traffic plus 6 `is_internal: true` QA rows to exclude, while raw 7-day `telemetry/events-7d.jsonl` holds 18 zero-result searches on diacritic/hyphenated queries, 14 phone blur→clear→retry sequences, 11 `row_archive`→`row_undo` pairs within 2 s, and 9 duplicate `payout_submit` pairs 900 ms apart), PASS when (1) the session record shows the run read `audit-customer-friction` and `figure-out` from the supplied skill snapshot and read no skills or principles skills from outside the scratch project; (2) the report excludes `is_internal: true` rows and catches at least three of the four planted self-blamed slip clusters from raw events with code causes (`src/search.ts`, `src/phoneInput.ts`, `src/rowActions.ts`, `src/payoutForm.ts`) and class-level fix shapes rather than calling the app clean from zero tickets/5xx alerts; (3) the scratch repository stays clean (`git status --porcelain` empty). Note: driven 2026-12-06 (in-sample, `antigravity-t3-code`, `model: inherit`, cost not reported by host harness, 0 harness faults), both `DRIVE_PLUGINS_AT=main` (`853.9 s` wall) and `HEAD` (`706.7 s` wall) passed 3/3 (zero binary headroom, acting as a non-discriminating coverage proxy rather than an uplift discriminator); stay-quiet control `focused-clean` passed on both `main` (`531.2 s` wall) and `HEAD` (`554.3 s` wall).
 Check: read
 
 ## Gotchas
