@@ -1,7 +1,7 @@
 # ADR: A person's rejection is recorded and checked before proposing
 
 ## Status
-Accepted
+Accepted; amended by 20261208-private-per-repo-surfaces-live-out-of-repo-under-canonical-repo-key: repositories opted into no-repo-writes report rejection records in text only, and private mode writes them under ~/.manifest-dev/projects/<repo-key>/docs/adr/
 
 ## Area
 ADR conventions

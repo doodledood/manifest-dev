@@ -1,7 +1,7 @@
 # ADR: Taste stays a section of the memory file until it outgrows one
 
 ## Status
-Accepted — narrowed by 20261109-area-principles-live-in-project-skills: a project-level entry that guides only one area's work moves to that area's principles skill
+Accepted — narrowed by 20261109-area-principles-live-in-project-skills: a project-level entry that guides only one area's work moves to that area's principles skill; narrowed by 20261208-user-level-principles-skills-use-personal-prefix-and-yield-to-repos: a user-level preference (or an area preference inside a `no-repo-writes` or `private` repository) that guides only one area's work routes to `personal-<area>-principles` while cross-cutting preferences stay in `## Taste`
 
 ## Area
 figure-out

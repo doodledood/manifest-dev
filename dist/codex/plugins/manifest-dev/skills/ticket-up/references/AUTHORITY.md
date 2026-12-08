@@ -77,9 +77,11 @@ reason in their own words or that they gave none, and when to revisit it where t
 in the project the proposal concerns, under its decision-record conventions, on their yes. An
 audit keeps its own pass free of project documents, not the person's answers to it, so their yes
 to the exact record is leave to write that one record there. A session the person asked to write
-no project documents (`--no-docs` they passed themselves), a team session, and any session with
+no project documents (`--no-docs` they passed themselves), a team session, a repository whose
+`~/.manifest-dev/projects/<repo-key>/mode.md` (resolved per `../../setup-project/references/PRIVATE_SURFACES.md`) is `no-repo-writes`, and any session with
 no writable branch for project documents name the record with its exact text in the report
-instead. A rejection the person gives in the assignment is their yes given in advance: write its
+instead (never editing repository files); in `private` mode, write accepted rejection records
+under `~/.manifest-dev/projects/<repo-key>/docs/adr/` rather than inside the repository. A rejection the person gives in the assignment is their yes given in advance: write its
 record naming them, wherever the sentences above let that record be written, and show its text in
 your report; otherwise name it with its exact text there. With nobody to confirm any other
 rejection, name that record, with its exact text, in your report instead. Options set aside while choosing between options go under

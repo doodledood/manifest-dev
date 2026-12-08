@@ -171,48 +171,46 @@ does not give an incomplete result to the next phase.
 A User's Call is a decision where careful people with the same evidence could disagree in a way that matters to you. Confidence does not decide who has authority. The run honors Retained Decisions and applicable Delegation, then follows the line of the project's rules, Principles Skills or Decision Records that applies. Then it weighs relevant Taste entries. It reports each material choice with its alternative and with what decided it: the line or the entry that it followed, or that none applied. Thus a project rule that gives the answer decides the choice, and you do not get the question.
 
 ### Taste
-<!-- context: 8142b93b6630 -->
+<!-- context: 47ed0b3ecae0 -->
 A Taste entry is a personal preference that you approved, kept in a memory file of your host. It has
 three parts: the preference, the reason, and when it does not apply.
 
 A skill offers an entry when you state a preference that you want to keep. It also offers one when
 you give the same correction again, or reverse one of its decisions and give a reason. It writes the
 entry only when you say yes to that text. It exists so that a skill can apply your preference when
-you are not present, but only a preference that you approved. A project preference for one area of
-work, such as design, goes to that area's Principles Skill.
+you are not present, but only a preference that you approved. A preference for one area goes to
+that area's Principles Skill: `<area>-principles` for a project, or `personal-<area>-principles` for
+personal scope.
 
 ### Principles Skill
-<!-- context: a1c217b32af0 -->
-A Principles Skill is a project skill with the name `<area>-principles`. It holds how the people of a
-project want one area of work done, for example design or prompts. Each line is a principle, with its
-reason and when it does not apply. Lines come from what those people said, from a failure in that
-work, or from a default that a person chose to change or keep. A line is written only when a person
-says yes to it.
+<!-- context: dc191b9b754a -->
+A Principles Skill is a project skill named `<area>-principles`, or a personal user skill named
+`personal-<area>-principles`. It holds how the team or you want one area of work done. Each line is
+a principle, with its reason and when it does not apply. Lines come from what people said, past
+failures, or chosen defaults. A line is written only when a person says yes.
 
-A line in the Project Context File tells each agent when to load the skill. This is true also for
-an agent that does not use manifest-dev. The manifest-dev skills that make decisions or examine work
-load it for each area that the work touches, also when that line names other times. The skill exists so that work in an area such as design
-starts from what the team wants, and the Project Context File stays short. A decision goes to a
-Decision Record, not to the skill.
+A pointer line in the Project Context File or your user context file tells each agent when to load
+the skill. This works also for agents without manifest-dev. A project skill for an area replaces
+your personal skill for that area. Personal lines yield silently to repository rules and apply only
+to local work. Pull requests and shared outputs never cite personal skills or local paths.
 
-A review also holds the work to these principles. A departure from a principle counts against the
-work. It does not count when evidence shows that the line's exception applies, or when a person with
-authority over the principle chose the departure. Writing the change does not give that authority. A
-record that the change itself adds is not that choice, and it does not show the exception. This is
-so that a team writes a principle once and does not have to check each change by hand.
-
+A review holds work to the principles that apply. A departure counts against the work unless
+evidence shows its exception or an authorized person chose it. Writing the change does not give that
+authority. A record the change adds is not that choice and does not show the exception. Local
+reviews hold uncovered areas to personal skills, labeled personal. Pull request reviews enforce only
+repository rules.
 
 ### Starter Principles
-<!-- context: b5628ff1eb04 -->
-Starter Principles are general lines that manifest-dev supplies for one area of work, for example
-code, design or how changes are made. There is one set for each area. Setup, or a request for one
-area, shows a set word for word as the start of a Principles Skill. Some lines are a choice between
-two sides; the offer recommends one side and tells why it fits the project. The history of the
-project can make a line more exact, add a line, or show that the project keeps a different rule.
-A line is written only when a person says yes to it, and then the project owns it.
+<!-- context: 4bb6de2d80c3 -->
+Starter Principles are general lines that manifest-dev supplies for one area of work, such as code
+or design. There is one set for each area. `/setup-project`, `/setup-project --user`, and
+`/create-principles-skill` show a set word for word to start a Principles Skill. Some lines are a
+choice between two sides with one recommended side. Project history can sharpen, add, or replace
+lines in shared projects. A line is written only on a yes, and then belongs to the project or user.
 
-They exist because a new project has no history to learn principles from. Without them, its
-agents start each area with no stated principles, or with principles that only a plugin knows.
+They exist because a new project or personal setup starts with no history. Without them, agents
+start each area with no stated principles, or with principles that only a plugin knows.
+
 ### Skill
 <!-- context: f891c4003d65 -->
 A skill is a set of instructions that adds a capability to an agent. The manifest-dev skills use the
@@ -296,13 +294,17 @@ The skills find it by detection, not by a fixed name. It connects each session t
 Surfaces.
 
 ### Project Surfaces
-<!-- context: 36d9a6c174be -->
-The Project Surfaces are the files that a project keeps for each session and each contributor. They
-are its North Star, its Glossary and its Decision Records with their ADR Conventions. A project can
-also select a Verification Harness and keep Principles Skills. A section of the Project Context File
-points each session to them and records the Surfaces Version. `/setup-project` installs them, and normal runs keep them current. They exist
-so that the direction, the words and the decisions of the project live in the repository, not in the
-memory of one person.
+<!-- context: 41edd917c771 -->
+The Project Surfaces are the files a project keeps for each session and contributor. They are its
+North Star, Glossary, Decision Records, ADR Conventions, optional Verification Harness, and
+Principles Skills. The Project Context File points each session to them and records the Surfaces
+Version. `/setup-project` installs them, and normal runs keep them current. They keep project
+direction, words, and decisions in the repository.
+
+When a team repository rejects shared commits, `/setup-project --private` saves a mode under
+`~/.manifest-dev/projects/<repo-key>/`, using a stable repository key. In `no-repo-writes` mode,
+skills write no surfaces anywhere. In `private` mode, optional private surfaces fill gaps while
+committed repository rules always win. The team repository stays completely untouched.
 
 ### North Star
 <!-- context: dea968b8ee61 -->

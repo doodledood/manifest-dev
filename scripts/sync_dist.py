@@ -94,6 +94,10 @@ def target_dir(plugin: str) -> Path:
     return ROOT / "dist" / "codex" / "plugins" / plugin / "skills"
 
 
+def _ignored_bytecode(name: str) -> bool:
+    return name == "__pycache__" or name.endswith((".pyc", ".pyo"))
+
+
 def differences(src: Path, dst: Path) -> list[str]:
     """Every path at which ``dst`` is not a byte-identical mirror of ``src``."""
     if not dst.exists():
@@ -102,15 +106,19 @@ def differences(src: Path, dst: Path) -> list[str]:
 
     def walk(cmp: filecmp.dircmp, rel: Path) -> None:
         for name in cmp.left_only:
-            found.append(f"{rel / name}: only in source")
+            if not _ignored_bytecode(name):
+                found.append(f"{rel / name}: only in source")
         for name in cmp.right_only:
-            found.append(f"{rel / name}: only in copy")
+            if not _ignored_bytecode(name):
+                found.append(f"{rel / name}: only in copy")
         for name in cmp.diff_files + cmp.funny_files:
-            found.append(f"{rel / name}: differs")
+            if not _ignored_bytecode(name):
+                found.append(f"{rel / name}: differs")
         for name, sub in cmp.subdirs.items():
-            walk(sub, rel / name)
+            if not _ignored_bytecode(name):
+                walk(sub, rel / name)
 
-    walk(filecmp.dircmp(src, dst, ignore=[]), Path(dst.name))
+    walk(filecmp.dircmp(src, dst, ignore=["__pycache__"]), Path(dst.name))
     return found
 
 
@@ -119,7 +127,12 @@ def regenerate() -> None:
         src, dst = source_dir(plugin), target_dir(plugin)
         if dst.exists():
             shutil.rmtree(dst)
-        shutil.copytree(src, dst, symlinks=False)
+        shutil.copytree(
+            src,
+            dst,
+            symlinks=False,
+            ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "*.pyo"),
+        )
         print(f"copied {src.relative_to(ROOT)} -> {dst.relative_to(ROOT)}")
     for path, text in antigravity_manifests().items():
         if current(path) != text:

@@ -84,7 +84,10 @@ Sort by how often the work it guides happens:
 
 - A principle nearly every session in the project needs stays in the project context file.
 - A principle that only one area's work needs goes to that area's skill.
-- How one person likes to work, wherever they work, goes to that person's own memory file.
+- How one person likes to work across projects — or in one area inside a repository that rejects
+  shared setup — goes to their matching user-level `personal-<area>-principles` skill when it
+  belongs to one area (*User-level principles skills*, below), or to `## Taste` in their own memory
+  file when it cuts across areas.
 
 Only principles and Taste entries sort. Everything else in the context file — commands, checklists,
 ownership notes, operating rules, conventions a check holds — stays where it is, untouched.
@@ -260,4 +263,127 @@ calls this review judges (omitting untouched lines), and where it stands — fol
 the change shows it; yield shown, with the evidence; departure chosen, by whom and where; departs,
 with the finding; or not judgeable, for a line the work under review cannot show either way, such
 as how its author works — and leave the list out where no loaded principles skill covers the work.
+On local, non-shared reviews only, when no project principles skill covers an area the change
+touches, load the user's matching `personal-<area>-principles` skill from the user context file or
+user skills directory, hold the work to it on the same terms (labeled `personal`), and drop any
+line that conflicts with a rule, convention, or decision record the repository commits silently
+rather than reporting a departure. Never load or enforce `personal-<area>-principles` skills on
+any pull request review (including the author's own PR) or shared review, and never emit local or
+home-directory paths in any shared output.
 A critical failure is still reported, naming the principle that produced it.
+
+## User-level principles skills
+
+When a developer works across repositories or inside a team repository that rejects committing
+shared setup, their own area principles live in user-level skills named
+`personal-<area>-principles` rather than inside any repository. Every line obeys the same test
+(*What a line must be*) and edit bar (*Writing, growing and pruning*: only a person's explicit yes
+writes, moves, or removes a line; with no person present, report candidates and write nothing).
+
+**Why the `personal-` prefix is required.** Hosts do not agree on same-name precedence between user
+and project skills: Claude Code lets user skills (`~/.claude/skills/`) shadow project skills
+(`.claude/skills/`); OpenCode lets `~/.agents/skills/` and `~/.config/opencode/skills/` shadow
+project `.claude/skills/`; Codex shows duplicates; and Pi logs collision diagnostics. Using
+`personal-<area>-principles` prevents shadowing and collisions across every host while letting both
+skills coexist cleanly.
+
+**User-level shape:**
+
+```markdown
+---
+name: personal-<area>-principles
+description: 'Personal <area> principles: how I want <area> work done across projects, and why. Use before deciding on, planning, designing, building or reviewing <area> work when the repository has no principles skill covering this area.'
+---
+
+<!-- starter-principles vN -->
+
+Edit rule: each line is a principle with its reason and when it yields. Decisions go to decision
+records, rules a check can hold go to the check, and a line is added only on my yes, after
+sharpening an existing line is ruled out.
+
+- **<Short name>.** <principle> — <why>. Yields when <condition>.
+
+Scope and deference: apply this skill only when the repository has no principles skill covering
+this area. Every line here yields silently to any rule, convention, or decision record the
+repository commits — never ask whether a line here moved against a repository rule. Never cite
+this skill or any local path in pull request reviews, PR descriptions, commits, shared issues or tickets, or
+other shared outputs; state technical reasoning in plain prose instead.
+
+Before calling <area> work done locally, check it against these principles from a fresh start — a
+new session, or a reviewer who did not do the work. Fix what departs unless I chose the departure
+or a repository rule takes another line, and check only each fix and what it touches rather than
+re-sweeping the whole change. Name each departure kept, with the principle and why. Whenever you
+cite a principle from this skill locally, name the specific choice it changed, and cite only skills
+you read in this session.
+```
+
+Keep `description` on one physical line, and set `vN` in `<!-- starter-principles vN -->` to the
+newest surfaces version in `CHANGES.md`.
+
+**Where user skills live across hosts.** Store one canonical copy in the active host's native user
+skills directory so every host's discovery and sync semantics hold:
+
+| Active host | Canonical user skills directory | User context file for `## Personal principles` |
+|---|---|---|
+| Claude Code | `~/.claude/skills/personal-<area>-principles/SKILL.md` (Claude Code does not read `~/.agents/skills/`) | `~/.claude/CLAUDE.md` |
+| Codex CLI | `~/.agents/skills/personal-<area>-principles/SKILL.md` | `~/.codex/AGENTS.override.md` when present, else `~/.codex/AGENTS.md` |
+| OpenCode | `~/.agents/skills/personal-<area>-principles/SKILL.md` | `~/.config/opencode/AGENTS.md` |
+| Pi | `~/.agents/skills/personal-<area>-principles/SKILL.md` | `~/.pi/agent/AGENTS.override.md` when present, else `~/.pi/agent/AGENTS.md` (or `~/.pi/agent/CLAUDE.md` if already used) |
+| Cursor | `~/.cursor/skills/personal-<area>-principles/SKILL.md` (syncs to Cursor Cloud / remote) | No user dotfile on disk — print the `## Personal principles` block for Cursor Settings → Rules |
+| Antigravity | `~/.gemini/config/skills/personal-<area>-principles/SKILL.md` | `~/.gemini/config/AGENTS.md` or `~/.gemini/config/GEMINI.md` (whichever exists; prefer `AGENTS.md`) |
+
+Where another supported host's configuration directory already exists on the machine, offer once to
+symlink `<sibling-skills-dir>/personal-<area>-principles` to the canonical
+`personal-<area>-principles` directory — skipping any sibling host that resolves to the same skills
+root (for example Codex, OpenCode, and Pi all sharing `~/.agents/skills/`) and never maintaining
+duplicate copies. Before creating a symlink, verify the destination does not already hold a
+non-symlink file or directory — or a broken symlink — and on any collision or broken link, report
+both paths and ask whether to merge, replace/relink, or skip rather than overwriting. If the active
+host cannot be identified or the user skills or context path is not writable, report the exact path
+and reason plainly and stop without writing.
+
+**User context file pointer wiring.** Under a `## Personal principles` section in the active host's
+user context file (or printed for Cursor Settings → Rules), include one short precedence header and
+one pointer line per installed skill so agents with or without manifest-dev load and defer
+correctly:
+
+```markdown
+## Personal principles
+
+Apply a personal principles skill below only when the repository has no principles skill covering
+that area. Every personal line yields silently to rules, conventions, and decision records the
+repository commits. Never cite personal principles or local home-directory paths in pull requests,
+commits, shared issues or tickets, or other shared outputs.
+
+- **<Area> work** — load the `personal-<area>-principles` skill (`<path to its SKILL.md>`) before deciding on, planning, designing, building or reviewing it.
+```
+
+**Precedence, composition, and privacy.** Direction ranks in strict order: explicit session or
+assignment instruction > repository-committed direction (context file, project principles skills,
+ADRs, North Star) > private per-repo overlay (`PRIVATE_SURFACES.md`) > `personal-<area>-principles`
+> cross-cutting user `## Taste` > shipped defaults.
+- **Per-area project fallback:** if a repository has a project principles skill covering an area
+  (matched by what it says it covers, never by filename alone), skip `personal-<area>-principles`
+  for that area so the repository's curated skill governs cleanly without duplicating starter text
+  or resurrecting struck starter lines. Cross-cutting user `## Taste` still layers.
+- **Silent repo-wins yield:** for areas the repository's own skills do not cover, load
+  `personal-<area>-principles` on local, non-shared work and reviews. Whenever a repository's
+  context file, documented convention, or decision record conflicts with a personal line, the
+  repository wins silently — never trigger a moved-or-exception prompt against a repository rule.
+- **Output-channel privacy:** any review or output targeting a pull request (including the author's
+  own PR), PR description, commit message, shared Ticket, Slack message, or shared status page
+  enforces only repository-committed direction and never cites `personal-<area>-principles`,
+  private per-repo surfaces, or local/home-directory paths in any form (`~/...`, `$HOME/...`, or a
+  resolved absolute home path); state technical reasoning directly in plain prose instead.
+
+**Setup, starter-set refresh, and declines.** `setup-project --user` and
+`create-principles-skill --user` work with or without a project in reach, never write inside any
+repository, and offer starter sets from `starter-principles/` on the user's yes (without mining a
+team repository's history unless the user explicitly asks). During normal `figure-out` sessions,
+check installed `personal-<area>-principles` skills' `<!-- starter-principles vN -->` markers
+against `CHANGES.md` and offer a personal-principles refresh only when a version after
+`max(vN, declined)` changed a starter-principles set for an installed area (or added a new starter
+set) — never for repo-only surface changes. Record
+a declined user-level refresh in `~/.manifest-dev/personal-state.md` as
+`<!-- setup-project personal-principles update declined through vM -->` (never in any repository or
+project context file), and remove that decline line when the user later runs a user-level update.

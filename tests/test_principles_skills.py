@@ -317,3 +317,34 @@ def test_principles_skills_bound_post_fix_rechecks_without_fresh_sweep_loop() ->
         assert "check only each fix and what it touches" in text, where
         assert "until a check finds none" not in text, where
         assert "repeat until nothing does" not in text, where
+
+
+def test_user_level_principles_shape_and_rules_are_pinned() -> None:
+    """User-level principles skills stay outside shared-project surfaces v32 hashing, so this test
+    pins their naming, multi-host storage, context-file wiring, fallback, privacy, and upkeep rules.
+
+    Holds docs/adr/20261208-user-level-principles-skills-use-personal-prefix-and-yield-to-repos.md.
+    """
+    raw = METHOD.read_text(encoding="utf-8")
+    assert "## User-level principles skills" in raw
+    section = flat(raw.split("## User-level principles skills", 1)[1])
+    for marker in (
+        "personal-<area>-principles",
+        "<!-- starter-principles vN -->",
+        "~/.claude/skills/personal-<area>-principles/SKILL.md",
+        "~/.agents/skills/personal-<area>-principles/SKILL.md",
+        "~/.cursor/skills/personal-<area>-principles/SKILL.md",
+        "~/.gemini/config/skills/personal-<area>-principles/SKILL.md",
+        "~/.codex/AGENTS.override.md",
+        "~/.pi/agent/AGENTS.override.md",
+        "Cursor Settings",
+        "## Personal principles",
+        "symlink",
+        "non-symlink",
+        "Per-area project fallback",
+        "Silent repo-wins yield",
+        "Output-channel privacy",
+        "~/.manifest-dev/personal-state.md",
+        "<!-- setup-project personal-principles update declined through vM -->",
+    ):
+        assert marker in section, f"User-level principles section lost {marker!r}"

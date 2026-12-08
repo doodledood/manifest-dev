@@ -26,3 +26,19 @@ With a recorded surfaces version, a difference can be attributed. Offer only con
 Without a recorded surfaces version, a project holds no record of what the reference said when its copy was written, so a difference cannot be attributed: the reference may have gained something, or the project may have removed it deliberately. Present each difference as what the current default says, each accepted or declined on its own, for the user to take or leave — never as a defect, a staleness, or a non-conformance, and never as a single take-it-all offer, since one accepted batch can quietly overwrite a rule the project ruled for itself. Write only what the user accepts. A project is entitled to keep its own wording permanently, and its copy governs whether or not it matches.
 
 Porting a conventions file is rarely a one-file edit: it governs the documents written under it, so when an accepted difference changes what something is called or how it is written, say which of those documents now read as out of step.
+
+## User-level principles update
+
+Under `--user`, run the update against the user's installed `personal-<area>-principles` skills instead of any repository surface (leaving every repository untouched):
+
+- Read each installed `personal-<area>-principles/SKILL.md`'s `<!-- starter-principles vN -->` comment (treating a missing comment as unversioned) and compare against `CHANGES.md` and `changes/vM.md` for versions after `vN` that changed a starter-principles set.
+- Offer only starter lines those skills lack (fitting by stated area and full-line coverage per `PRINCIPLES_SKILLS.md` → *Starter principles*), new starter areas the user wants, pruning of lines that fail the method's test, missing `## Personal principles` context-file pointers, and missing sibling-host symlinks.
+- Write only what the user explicitly accepts; once every offered item for an audited skill has an answer (including declines), update that skill's `<!-- starter-principles vN -->` to the newest surfaces version in `CHANGES.md` so answered offers are not repeated; and clear any `<!-- setup-project personal-principles update declined through vM -->` line in `~/.manifest-dev/personal-state.md`. With no person present, write nothing and report candidates only.
+
+## Private per-repo update
+
+Under `--private` (or when an existing `~/.manifest-dev/projects/<repo-key>/mode.md` stays private/no-repo-writes), audit only `~/.manifest-dev/projects/<repo-key>/` per `PRIVATE_SURFACES.md` and leave every repository file untouched:
+
+- Verify `mode.md` is valid (`no-repo-writes` or `private`), surface any `legacy_store_dir` reported by `scripts/repo-key.py --json` for migration, and let the user switch between `no-repo-writes` and `private` or add optional lazy private surfaces (`CONTEXT.md`, `NORTH_STAR.md`, `docs/adr/`, `VERIFICATION.md`). When switching from `private` to `no-repo-writes`, leave any existing private files intact on disk unread unless the user asks to remove them.
+- In `private` mode, keep private ADR index rebuilds (`docs/adr/README.md`) and optional `VERIFICATION.md` notes current under the private store without writing a shared surfaces version into the repository.
+- Offer a user-level principles refresh (*User-level principles update*, above) alongside when installed `personal-<area>-principles` skills lag behind starter-set changes in `CHANGES.md`. With no person present, write nothing and report candidates only.

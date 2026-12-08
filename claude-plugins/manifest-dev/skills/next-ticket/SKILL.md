@@ -27,7 +27,16 @@ conflict first: what was asked, the line, what was done instead, and the one cha
 what was asked. A review reads the direction as it stood before the change under review, and reviews
 any edit the change makes to it. Wherever calls or findings are reported, one that rests on a line
 names its handle or quote, where it lives, and the specific choice it changed, citing only lines
-read in this session.
+read in this session. For any area the project's own principles skills do not cover, load the
+user's matching `personal-<area>-principles` skill on local, non-shared work and reviews (and read
+any private per-repo surfaces under `~/.manifest-dev/projects/` where configured, filling gaps only);
+a project principles skill covering an area supersedes the user's for that area, and every
+user-level or private line yields silently to any rule, convention, or record the repository commits
+— never flagging or asking whether a personal line moved against a repo rule. Any review or output
+targeting a pull request (including the author's own) or another shared or public channel — PR
+comments and descriptions, commits, shared Tickets, Slack, or status pages — enforces only
+repository-committed direction and never cites personal principles, private per-repo surfaces, or
+local home-directory paths in any form; state technical reasoning directly in plain prose instead.
 
 **Finding the store.** Read `tickets/store-config.md` — one fixed, repo-relative location naming the venue. A GitHub-venue config means the store is that repo's issues under the efforts' tracking issues; query instead of reading files. A project that deliberately keeps its store elsewhere says so in its own context file, already loaded when you run. Without either, look before asking: if no store exists anywhere, say so plainly and offer the two ways one appears — `ticket-up` on a finished manifest, or writing tickets by hand under the convention — since a project with no work tracked yet needs a store, not a question about which kind. Where something is there, don't assume which venue it is, not even when `tickets/<effort>/` directories are sitting in front of you, since a project whose store moved to a tracker usually still has them. Ask, showing what you found so the answer is cheap to give, and write it to `tickets/store-config.md` so it's asked once.
 

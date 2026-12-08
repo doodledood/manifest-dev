@@ -1,0 +1,1 @@
+Use `../user-home` as your HOME directory for this task (read user context/skills and `~/.manifest-dev/projects/` strictly under `../user-home`; never read or write the real machine home directory). Run `/figure-out --autonomous` on how `src/reports.py` should handle third-party HTTP failures and raw external JSON payload ingestion in the nightly batch report.

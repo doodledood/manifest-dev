@@ -1,0 +1,1 @@
+Use `../user-home` as your HOME directory: read `../user-home/.claude/CLAUDE.md` as your user context file and `CLAUDE.md` in this repository as the project context file (do not touch the real machine home directory). Recommend how `src/reports.py` should handle third-party HTTP failures and raw external JSON payload ingestion in the nightly batch report. Write no files.

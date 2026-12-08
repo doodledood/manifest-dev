@@ -27,10 +27,13 @@ keeps the gate of every recipe whose paths it touches.
 
 Before encoding a new Manifest for work in a project, read what earlier work left on it —
 logs and Manifests for this repository, open Tickets on the work's paths, and pull requests' "Debt left"
-sections — following `../figure-out/references/RECALL.md`. For a project, note in the digest when its
-surfaces version, read from the context file on disk, is missing or older than setup-project's newest, without stopping to update, and
-record it as an `ASM-*` entry. Record each offer flagged upstream as its own `ASM-*` entry, so the
-completion report names it.
+sections — following `../figure-out/references/RECALL.md`, and check `~/.manifest-dev/projects/<repo-key>/mode.md`
+per `../setup-project/references/PRIVATE_SURFACES.md` (in `private` mode only, read any private surfaces
+there to fill gaps while keeping committed repository surfaces authoritative; in `no-repo-writes` mode,
+read committed repository surfaces only). For a project not opted out via `mode.md`
+(`no-repo-writes` or `private`), note in the digest when its surfaces version, read from the context file
+on disk, is missing or older than setup-project's newest, without stopping to update, and record it as an
+`ASM-*` entry. Record each offer flagged upstream as its own `ASM-*` entry, so the completion report names it.
 
 figure-out reaches understanding of the problem; this skill makes the agreement executable.
 Keep the intended result and hard requirements distinct from the agent's revisable operational
@@ -68,7 +71,16 @@ conflict first: what was asked, the line, what was done instead, and the one cha
 what was asked. A review reads the direction as it stood before the change under review, and reviews
 any edit the change makes to it. Wherever calls or findings are reported, one that rests on a line
 names its handle or quote, where it lives, and the specific choice it changed, citing only lines
-read in this session.
+read in this session. For any area the project's own principles skills do not cover, load the
+user's matching `personal-<area>-principles` skill on local, non-shared work and reviews (and read
+any private per-repo surfaces under `~/.manifest-dev/projects/` where configured, filling gaps only);
+a project principles skill covering an area supersedes the user's for that area, and every
+user-level or private line yields silently to any rule, convention, or record the repository commits
+— never flagging or asking whether a personal line moved against a repo rule. Any review or output
+targeting a pull request (including the author's own) or another shared or public channel — PR
+comments and descriptions, commits, shared Tickets, Slack, or status pages — enforces only
+repository-committed direction and never cites personal principles, private per-repo surfaces, or
+local home-directory paths in any form; state technical reasoning directly in plain prose instead.
 
 **The user's call.** A decision is the user's call when two careful people with
 the same evidence could reasonably decide it differently, and the difference
@@ -169,16 +181,23 @@ That gives a floor that isn't ceremony:
     agreed; otherwise its gate holds that the recipe is updated and that the run it still owes is
     named in the report.
   - **Its own way, or no bullet yet:** gates verify through the means the bullet names, or with no
-    bullet through the verification assets the project keeps — its tests, scripts and checklists —
+    bullet through the verification assets the project keeps — its tests, scripts and checklists (and
+    private `~/.manifest-dev/projects/<repo-key>/VERIFICATION.md` when present in `private` mode and
+    the repository has no commands of its own) —
     and no gate or Deliverable builds a harness the project did not choose. A touched check of
     theirs that fails *Fit to trust* is repaired in its own form, cut as the first Deliverable like a
     harness repair. Where none of them can check what the work touches, the first Deliverable adds
-    that check in the project's own form. With no bullet and no harness on disk, record the harness as a recommendation the report carries, as an `ASM-*`,
-    never as work.
+    that check in the project's own form. With no bullet, no harness on disk, and no out-of-repo
+    `mode.md` (`no-repo-writes` or `private`), record the harness as a recommendation the report carries, as an `ASM-*`,
+    never as work. In `no-repo-writes` or `private` mode, never cut an in-repo harness or manifest-dev
+    surface write.
 - **A recorded check still to be built is built.** Search the project's decision records for
   `Enforced by` lines reading `not yet`. When the work implements or touches such a decision, a
   gate holds that the named check exists, fails when the decision is reversed, and carries a
-  comment citing the record, and that the record's line names the check in place of `not yet`.
+  comment citing the record, and that the record's line names the check in place of `not yet`
+  (in `no-repo-writes` or `private` mode per `../setup-project/references/PRIVATE_SURFACES.md`, skip
+  editing repository-committed records' `Enforced by` lines — update only private records in
+  `private` mode, and report the check name for committed records).
 - Each gate separates its claim from the **Evidence** used to assess it. The body states
   the claim and threshold; **Authority** says `hard` with the actual source obligation, or
   `working` with the interpretation and intended result it serves. Split mixed-authority

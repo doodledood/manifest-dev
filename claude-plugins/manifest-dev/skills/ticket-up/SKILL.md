@@ -29,7 +29,16 @@ conflict first: what was asked, the line, what was done instead, and the one cha
 what was asked. A review reads the direction as it stood before the change under review, and reviews
 any edit the change makes to it. Wherever calls or findings are reported, one that rests on a line
 names its handle or quote, where it lives, and the specific choice it changed, citing only lines
-read in this session.
+read in this session. For any area the project's own principles skills do not cover, load the
+user's matching `personal-<area>-principles` skill on local, non-shared work and reviews (and read
+any private per-repo surfaces under `~/.manifest-dev/projects/` where configured, filling gaps only);
+a project principles skill covering an area supersedes the user's for that area, and every
+user-level or private line yields silently to any rule, convention, or record the repository commits
+— never flagging or asking whether a personal line moved against a repo rule. Any review or output
+targeting a pull request (including the author's own) or another shared or public channel — PR
+comments and descriptions, commits, shared Tickets, Slack, or status pages — enforces only
+repository-committed direction and never cites personal principles, private per-repo surfaces, or
+local home-directory paths in any form; state technical reasoning directly in plain prose instead.
 
 ## Resolve the input and Ticket units
 

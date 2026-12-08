@@ -1,0 +1,250 @@
+"""Property checks for user-level principles skills, output-channel privacy, and private per-repo surfaces.
+
+Holds docs/adr/20261208-user-level-principles-skills-use-personal-prefix-and-yield-to-repos.md
+and docs/adr/20261208-private-per-repo-surfaces-live-out-of-repo-under-canonical-repo-key.md.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+from tests.prose import flat
+from tests.test_shared_blocks import DIRECTION
+
+ROOT = Path(__file__).resolve().parent.parent
+CORE = ROOT / "claude-plugins" / "manifest-dev" / "skills"
+TOOLS = ROOT / "claude-plugins" / "manifest-dev-tools" / "skills"
+
+
+def _read(path: Path) -> str:
+    return flat(path.read_text(encoding="utf-8"))
+
+
+def test_direction_block_carries_personal_fallback_silent_yield_and_privacy_boundary() -> (
+    None
+):
+    block = flat(DIRECTION)
+    for clause in (
+        "personal-<area>-principles",
+        "on local, non-shared work and reviews",
+        "supersedes the user's for that area",
+        "yields silently to any rule, convention, or record the repository commits",
+        "never flagging or asking whether a personal line moved against a repo rule",
+        "targeting a pull request (including the author's own)",
+        "enforces only repository-committed direction",
+        "never cites personal principles, private per-repo surfaces, or local home-directory paths in any form",
+    ):
+        assert clause in block, f"DIRECTION lost {clause!r}"
+
+
+def test_context_file_adherence_splits_repo_from_personal_and_excludes_personal_on_prs() -> (
+    None
+):
+    text = _read(CORE / "review-code" / "references" / "context-file-adherence.md")
+    repo_idx = text.index("Repository-committed project context files")
+    personal_idx = text.index("Personal and local context files")
+    assert repo_idx < personal_idx
+    repo_part = text[repo_idx:personal_idx]
+    personal_part = text[personal_idx:]
+
+    # User home-directory context files must NOT sit in the repo-committed section.
+    for home_ref in (
+        "~/.claude/CLAUDE.md",
+        "~/.codex/AGENTS",
+        "~/.config/opencode/AGENTS.md",
+        "~/.pi/agent/AGENTS",
+        "CLAUDE.local.md",
+    ):
+        assert home_ref not in repo_part, f"{home_ref} leaked into repo section"
+        assert home_ref in personal_part, f"{home_ref} missing from personal section"
+
+    for clause in (
+        "ONLY on local, non-shared reviews",
+        "NEVER when reviewing any pull request, including the author's own PR",
+        "yields silently to any conflicting rule, convention, or record the repository commits",
+        "personal-<area>-principles",
+        "Cursor",
+        "Antigravity",
+    ):
+        assert clause in personal_part, f"context-file-adherence.md lost {clause!r}"
+
+
+def test_shared_output_skills_enforce_privacy_boundary() -> None:
+    review_pr = _read(TOOLS / "review-pr" / "SKILL.md")
+    assert "only repository-committed project direction" in review_pr
+    assert "even when reviewing the author's own PR" in review_pr
+
+    holistic = _read(TOOLS / "review-pr-holistic" / "SKILL.md")
+    assert "grounded only in user-level personal principles" in holistic
+    assert (
+        "stripping any citation to personal principles, private per-repo records"
+        in holistic
+    )
+
+    manifest_mode = _read(TOOLS / "review-pr" / "references" / "MANIFEST_MODE.md")
+    assert "Output-channel privacy still holds in manifest mode" in manifest_mode
+    assert "withhold any finding grounded solely in user-level" in manifest_mode
+    assert "local home-directory paths in any form" in manifest_mode
+
+    pr_lifecycle = _read(CORE / "define" / "tasks" / "PR_LIFECYCLE.md")
+    assert "user-level personal principles, private per-repo surfaces" in pr_lifecycle
+    assert "local home-directory paths in any form" in pr_lifecycle
+
+    harvest = _read(CORE / "do" / "references" / "HARVEST.md")
+    assert "Never cite personal principles, private per-repo surfaces" in harvest
+    assert "yielded silently to a repository-committed rule" in harvest
+
+    team = _read(CORE / "figure-out" / "references" / "team.md")
+    assert "user-level personal principles, private per-repo surfaces" in team
+    assert "never post or cite them in Slack" in team
+
+
+def test_private_surfaces_spec_forbids_illegal_mode_state_and_repo_writes() -> None:
+    spec_path = CORE / "setup-project" / "references" / "PRIVATE_SURFACES.md"
+    assert spec_path.is_file()
+    raw = spec_path.read_text(encoding="utf-8")
+    text = flat(raw)
+
+    # Single-field mode record: no redundant second boolean field.
+    assert "surfaces-mode: no-repo-writes" in raw
+    assert "private-surfaces:" not in raw
+
+    for clause in (
+        "scripts/repo-key.py",
+        "legacy_store_dir",
+        "honor `legacy_store_dir/mode.md` as active",
+        "unreadable or carries an unrecognized",
+        "Zero writes inside the repository tree",
+        "CLAUDE.local.md",
+        ".gitignore",
+        "committed repository rules, terms, records, and commands are authoritative",
+        "In `no-repo-writes` mode, read only repository-committed surfaces",
+        "Output-channel privacy",
+    ):
+        assert clause in text, f"PRIVATE_SURFACES.md lost {clause!r}"
+
+
+def test_entry_points_support_user_and_private_modes_and_respect_existing_mode() -> (
+    None
+):
+    setup = _read(CORE / "setup-project" / "SKILL.md")
+    for clause in (
+        "`--user`",
+        "`--private`",
+        "references/PRIVATE_SURFACES.md",
+        "Private per-repo update",
+        "pending `legacy_store_dir/mode.md`",
+        "Unversioned existing repository with a person present",
+        "scripts/repo-key.py",
+    ):
+        assert clause in setup, f"setup-project/SKILL.md lost {clause!r}"
+
+    update = _read(CORE / "setup-project" / "references" / "UPDATE.md")
+    assert "User-level principles update" in update
+    assert "Private per-repo update" in update
+    assert (
+        "every offered item for an audited skill has an answer (including declines)"
+        in update
+    )
+
+    principles = _read(CORE / "setup-project" / "references" / "PRINCIPLES_SKILLS.md")
+    assert "shared issues or tickets" in principles
+
+    create = _read(CORE / "create-principles-skill" / "SKILL.md")
+    assert "--user" in create
+    assert "no-repo-writes" in create
+    assert "personal-<area>-principles" in create
+
+
+def test_no_repo_writes_and_private_mode_guarded_across_all_writers() -> None:
+    with_docs = _read(CORE / "figure-out" / "references" / "WITH_DOCS.md")
+    for clause in (
+        "Check out-of-repo mode first",
+        "`surfaces-mode: no-repo-writes`",
+        "`surfaces-mode: private`",
+        "When the project records no surfaces version",
+        "NEVER edit or create the repository's context file",
+        "immediately apply that mode for this session — skip the repo-root `CONTEXT.md` scaffold",
+        "honoring `legacy_store_dir/mode.md` as active zero-repo-writes",
+        "In `no-repo-writes` or `private` mode, never edit repository recipes",
+        "`no-repo-writes`, and `private` modes suppress repository writes",
+        "never restatus or supersede a committed repository ADR",
+        "for a repository-committed `NORTH_STAR.md` in `private` mode, never edit the repository file",
+        "User-level starter update",
+        "~/.manifest-dev/personal-state.md",
+    ):
+        assert clause in with_docs, f"WITH_DOCS.md lost {clause!r}"
+
+    for rel, needle in (
+        (
+            "figure-out/references/RECALL.md",
+            "PRIVATE_SURFACES.md`) is `no-repo-writes`",
+        ),
+        (
+            "figure-out/references/autonomous.md",
+            "PRIVATE_SURFACES.md`) is `no-repo-writes`",
+        ),
+        ("figure-out/references/TASTE.md", "no-repo-writes` or `private` mode"),
+        ("define/references/TASTE_ON_REVERSAL.md", "no-repo-writes` or `private` mode"),
+        (
+            "ticket-up/references/AUTHORITY.md",
+            "PRIVATE_SURFACES.md`) is `no-repo-writes`",
+        ),
+        ("define/SKILL.md", "For a project not opted out via `mode.md`"),
+        (
+            "define/SKILL.md",
+            "skip editing repository-committed records' `Enforced by` lines",
+        ),
+        (
+            "do/SKILL.md",
+            "in `no-repo-writes` or `private` mode, never write manifest-dev surfaces",
+        ),
+        (
+            "do/references/HARVEST.md",
+            "never edit a repository-committed decision record's `Enforced by` line",
+        ),
+        (
+            "do/references/VERIFICATION.md",
+            "never write a `Drift` marker or manifest-dev surface inside the repository",
+        ),
+        (
+            "audit-state-machines/SKILL.md",
+            "write an accepted rejection record under `~/.manifest-dev/projects/<repo-key>/docs/adr/` rather than inside the repository",
+        ),
+    ):
+        text = _read(CORE / rel)
+        assert needle in text, f"{rel} lost {needle!r}"
+
+    for audit_skill in (
+        "audit-ux/SKILL.md",
+        "audit-customer-friction/SKILL.md",
+        "audit-customer-anxiety/SKILL.md",
+    ):
+        text = _read(TOOLS / audit_skill)
+        assert (
+            "out-of-repo `no-repo-writes` mode" in text
+            and "write an accepted rejection record under `~/.manifest-dev/projects/<repo-key>/docs/adr/` rather than inside the repository"
+            in text
+        ), f"{audit_skill} lost out-of-repo rejection-record guard"
+
+
+def test_every_skill_referencing_repo_key_or_mode_points_to_private_surfaces_spec() -> (
+    None
+):
+    exempt = {
+        CORE / "setup-project" / "references" / "PRIVATE_SURFACES.md",
+        CORE / "manifest-dev-help" / "references" / "GLOSSARY.md",
+    }
+    missing: list[str] = []
+    for base in (CORE, TOOLS):
+        for path in sorted(base.rglob("*.md")):
+            if path in exempt or "evals" in path.parts:
+                continue
+            text = path.read_text(encoding="utf-8")
+            if ("mode.md" in text or "<repo-key>" in text) and (
+                "PRIVATE_SURFACES.md" not in text
+            ):
+                missing.append(path.relative_to(ROOT).as_posix())
+    assert (
+        not missing
+    ), f"files referencing mode.md/<repo-key> without PRIVATE_SURFACES.md: {missing}"

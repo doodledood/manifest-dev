@@ -82,7 +82,7 @@ A session with no project behind its topic — a chat with no workspace, a home 
 _Avoid_: No repo (a project need not be a git repository).
 
 **Project Surfaces**:
-The files a project keeps for every session and contributor — its North Star, Glossary, Decision Records under its ADR Conventions, and, where it chose them, a Verification Harness and Principles Skills — plus the project-surfaces section of the Project Context File that points sessions at them and records the Surfaces Version. `/setup-project` installs them; normal runs keep them current where their work touches them.
+The files a project keeps for every session and contributor — its North Star, Glossary, Decision Records under its ADR Conventions, and, where it chose them, a Verification Harness and Principles Skills — plus the project-surfaces section of the Project Context File that points sessions at them and records the Surfaces Version. `/setup-project` installs them; normal runs keep them current where their work touches them. When a team repository rejects shared commits, `/setup-project --private` records `no-repo-writes` or `private` mode (and optional lazy private surfaces) strictly outside the repository under `~/.manifest-dev/projects/<repo-key>/`, keeping repository-committed direction authoritative and leaving the repository untouched.
 _Avoid_: Setup files, scaffolding.
 
 **Glossary**:
@@ -253,15 +253,15 @@ The adoption choices manifest-dev supports, each useful on its own and inside te
 _Avoid_: Maturity model, adoption funnel, tiers (those are the North Star, Ticket and Manifest).
 
 **Taste**:
-A durable personal steering preference persisted only by offer-and-ratify — captured as preference, rationale, and flip condition in a harness memory file; a project-level one that guides only one area's work becomes a line in that area's Principles Skill instead.
+A durable personal steering preference persisted only by offer-and-ratify — captured as preference, rationale, and flip condition in a harness memory file; a preference that guides only one area's work becomes a line in that area's Principles Skill (`<area>-principles` for a shared project, or `personal-<area>-principles` when user-level or inside a `no-repo-writes`/`private` repository) instead.
 _Avoid_: Preference, style, judgment.
 
 **Principles Skill**:
-A project skill named `<area>-principles` holding how a project's people want one area of its work done — design, product, prompts, architecture or another — each line a principle with its reason and when it yields, drawn from what those people said, failures seen in that area's work, or defaults they chose to depart from or keep, and written only on a person's yes. Any agent loads it through its pointer line in the Project Context File, and a review holds the work it reviews to its principles unless a person with authority over the principle chose the departure.
+A project skill named `<area>-principles` — or a portable user-level skill named `personal-<area>-principles` across projects or inside repositories that reject shared setup — holding how a project's people or the user want one area of work done, each line a principle with its reason and when it yields, drawn from what they said, failures seen in that area's work, or defaults they chose to depart from or keep, and written only on a person's yes. Any agent loads it through its pointer line in the Project Context File (or user context file for `personal-<area>-principles`). A project skill covering an area supersedes the user's for that area; user-level lines yield silently to repository rules, apply only to local non-shared work and reviews, and never appear on pull requests or shared outputs. A review holds the work it reviews to applicable principles unless a person with authority over the principle chose the departure.
 _Avoid_: Area skill, style guide, playbook.
 
 **Starter Principles**:
-The general lines manifest-dev ships for one area of work — one set per area, such as code, design or working practice — that setup and the on-demand principles skill offer as the start of a project's Principles Skill: shown word for word, with a recommended side for each Choice it holds, honed by the project's history, fitted to the skills it already has, and written only on a person's yes; once written, a line is the project's own.
+The general lines manifest-dev ships for one area of work — one set per area, such as code, design or working practice — that setup (`setup-project` or `setup-project --user`) and `create-principles-skill` offer as the start of a project or user-level Principles Skill: shown word for word, with a recommended side for each Choice it holds, honed by the project's history where shared, fitted to the skills already in place, and written only on a person's yes; once written, a line belongs to the project or user.
 _Avoid_: Default principles, principles pack, seed (that is reconstructed history).
 
 **User's Call**:

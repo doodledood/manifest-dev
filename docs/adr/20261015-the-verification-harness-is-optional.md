@@ -1,7 +1,7 @@
 # ADR: The verification harness is optional — a project may verify its own way
 
 ## Status
-Accepted; amended by 20261028-every-pull-request-fixes-what-its-work-meets-and-verification-converges: a check the work meets that fails a job is repaired in its own form, and reported as debt only when the repair is gigantic
+Accepted; amended by 20261028-every-pull-request-fixes-what-its-work-meets-and-verification-converges: a check the work meets that fails a job is repaired in its own form, and reported as debt only when the repair is gigantic; narrowed by 20261208-private-per-repo-surfaces-live-out-of-repo-under-canonical-repo-key: repositories opted into no-repo-writes or private mode omit in-repo harness recommendations and consult optional private VERIFICATION.md when the repository has no checks of its own
 
 ## Area
 define / do

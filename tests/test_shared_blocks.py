@@ -61,7 +61,16 @@ conflict first: what was asked, the line, what was done instead, and the one cha
 what was asked. A review reads the direction as it stood before the change under review, and reviews
 any edit the change makes to it. Wherever calls or findings are reported, one that rests on a line
 names its handle or quote, where it lives, and the specific choice it changed, citing only lines
-read in this session.
+read in this session. For any area the project's own principles skills do not cover, load the
+user's matching `personal-<area>-principles` skill on local, non-shared work and reviews (and read
+any private per-repo surfaces under `~/.manifest-dev/projects/` where configured, filling gaps only);
+a project principles skill covering an area supersedes the user's for that area, and every
+user-level or private line yields silently to any rule, convention, or record the repository commits
+— never flagging or asking whether a personal line moved against a repo rule. Any review or output
+targeting a pull request (including the author's own) or another shared or public channel — PR
+comments and descriptions, commits, shared Tickets, Slack, or status pages — enforces only
+repository-committed direction and never cites personal principles, private per-repo surfaces, or
+local home-directory paths in any form; state technical reasoning directly in plain prose instead.
 """
 
 TOOLS = "claude-plugins/manifest-dev-tools/skills"
@@ -136,6 +145,7 @@ def _shipped() -> dict[str, str]:
 # Holds the decision in docs/adr/20261012-unattended-runs-flag-the-users-calls-by-disagreement-not-confidence.md.
 # Holds the decision in docs/adr/20261206-every-call-and-finding-brings-the-projects-direction-to-bear.md.
 # Holds in part docs/adr/20261207-starter-principles-pstack-fit-pass-handles-and-concrete-citation-surfaces-v32.md.
+# Holds in part docs/adr/20261208-user-level-principles-skills-use-personal-prefix-and-yield-to-repos.md.
 @pytest.mark.parametrize("name", sorted(BLOCKS))
 def test_block_is_verbatim_in_each_file(name: str) -> None:
     text, _, files = BLOCKS[name]
