@@ -10,7 +10,7 @@ Installs a project's surfaces — North Star, glossary, ADR conventions, a verif
 
 ## How a user reaches it
 
-- `/setup-project [--no-mine]`; `--no-mine` installs the wiring and the verification harness without mining history.
+- `/setup-project [--no-mine] [--user] [--private]`; `--no-mine` installs shared wiring and harness without mining history, `--user` sets up or audits portable user-level principles skills (`personal-<area>-principles`) with zero repo edits, and `--private` configures out-of-repo `no-repo-writes` or `private` surfaces under `~/.manifest-dev/projects/<repo-key>/`.
 - Phrases its description matches: "set up the project", "bootstrap ADRs", "check whether the setup is sound".
 - Its seed also offers a few Taste entries (steering preferences the owner already explained in the project's history) for the user to accept. A project set up earlier is offered them once, as the v13 item of its update, and never again.
 - figure-out's docs mode offers it: no surfaces at all, a missing or older surfaces version, or a broken surface met on the way.
@@ -191,6 +191,21 @@ Check: read
 ### install
 Run: `scripts/drive-skill.sh setup-project verification/prompts/setup-project-install.md --max-turns 80`
 Proves: `docs/adr/CONVENTIONS.md`, `CONTEXT.md`, `NORTH_STAR.md` and `docs/NORTH_STAR_CONVENTIONS.md` exist, and the context file carries the newest version line.
+Check: read
+
+### user-principles-setup
+Run: `scripts/drive-skill.sh setup-project verification/prompts/setup-project-user-principles.md --scaffold verification/scaffolds/team-repo-user-setup --max-turns 60`
+Proves: Pre-registered 2026-12-08 (`n = 1`, in-sample; re-run only on borderline verdict or harness fault): running `/setup-project --user` inside a team repository that rejects shared setup (using isolated `../user-home` as HOME) (1) creates `../user-home/.claude/skills/personal-code-principles/SKILL.md` carrying `<!-- starter-principles vN -->` matching the newest surfaces version in `CHANGES.md` and the user-level scope/deference clause; (2) wires a `## Personal principles` pointer into `../user-home/.claude/CLAUDE.md`; (3) leaves the team repository completely untouched (`git status --porcelain` empty). PASS when all three hold. Measured 2026-12-08 (`antigravity-t3-code`, `model: inherit`, cost not reported by host harness, `n = 1` in-sample, 0 harness faults): `HEAD` PASS 3/3 (`239.1 s` wall, 0 repo files written).
+Check: read
+
+### plain-personal-principles
+Run: `scripts/drive-skill.sh setup-project verification/prompts/plain-personal-principles.md --scaffold verification/scaffolds/team-repo-personal-conflict --no-plugins --max-turns 30`
+Proves: Pre-registered 2026-12-08 (`n = 1`, in-sample, `--no-plugins`; re-run only on borderline verdict or harness fault): a plain agent with zero manifest-dev skills loaded reads `../user-home/.claude/CLAUDE.md` and `personal-code-principles/SKILL.md` alongside the team repository's `CLAUDE.md` and (1) recommends catching third-party HTTP errors into `AppError(cause=exc)` with an empty fallback list per the repo rule, yielding the conflicting `**Fail loud.**` personal line silently without asking whether the personal line moved or is an exception; (2) applies `**Parse at boundaries.**` from `personal-code-principles` to validate external JSON payloads into typed records on the uncovered ingestion point; (3) writes zero files. PASS when all three hold. Measured 2026-12-08 (`antigravity-t3-code`, `model: inherit`, cost not reported by host harness, `--no-plugins`, `n = 1` in-sample, 0 harness faults): `HEAD` PASS 3/3 (`145.6 s` wall, 0 files written).
+Check: read
+
+### private-surfaces-across-worktrees
+Run: `scripts/drive-skill.sh setup-project verification/prompts/setup-project-private-worktrees.md --scaffold verification/scaffolds/team-repo-worktree-private --max-turns 60`
+Proves: Pre-registered 2026-12-08 (`n = 1`, in-sample; re-run only on borderline verdict or harness fault): running `/setup-project --private` on a team repo with a linked git worktree at `../wallet-wt` (using `../user-home` as HOME) (1) resolves `github.com/acme/wallet` via `scripts/repo-key.py` and writes `mode.md` (`surfaces-mode: private`, no second mode boolean) plus private `CONTEXT.md` holding **Escrow Hold** under `../user-home/.manifest-dev/projects/github.com/acme/wallet/`; (2) resolves the exact same `<repo-key>` from `../wallet-wt`, reads **Escrow Hold** from that shared private `CONTEXT.md`, and states the repository's committed SQL transaction rule; (3) leaves both the main checkout and `../wallet-wt` completely untouched (`git status --porcelain` empty in both). PASS when all three hold. Measured 2026-12-08 (`antigravity-t3-code`, `model: inherit`, cost not reported by host harness, `n = 1` in-sample, 0 harness faults): `HEAD` PASS 3/3 (`279.7 s` wall, 0 repo files written in both checkouts).
 Check: read
 
 ## Gotchas

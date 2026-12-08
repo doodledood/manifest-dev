@@ -333,12 +333,14 @@ skills directory so every host's discovery and sync semantics hold:
 | Antigravity | `~/.gemini/config/skills/personal-<area>-principles/SKILL.md` | `~/.gemini/config/AGENTS.md` or `~/.gemini/config/GEMINI.md` (whichever exists; prefer `AGENTS.md`) |
 
 Where another supported host's configuration directory already exists on the machine, offer once to
-symlink each sibling host's user skills directory to the canonical `personal-<area>-principles`
-directory — never maintain duplicate copies. Before creating a symlink, verify the destination does
-not already hold a non-symlink file or directory; on any collision, report both paths and ask
-whether to merge, replace, or skip rather than overwriting. If the active host cannot be identified
-or the user skills or context path is not writable, report the exact path and reason plainly and
-stop without writing.
+symlink `<sibling-skills-dir>/personal-<area>-principles` to the canonical
+`personal-<area>-principles` directory — skipping any sibling host that resolves to the same skills
+root (for example Codex, OpenCode, and Pi all sharing `~/.agents/skills/`) and never maintaining
+duplicate copies. Before creating a symlink, verify the destination does not already hold a
+non-symlink file or directory — or a broken symlink — and on any collision or broken link, report
+both paths and ask whether to merge, replace/relink, or skip rather than overwriting. If the active
+host cannot be identified or the user skills or context path is not writable, report the exact path
+and reason plainly and stop without writing.
 
 **User context file pointer wiring.** Under a `## Personal principles` section in the active host's
 user context file (or printed for Cursor Settings → Rules), include one short precedence header and

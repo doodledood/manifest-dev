@@ -21,9 +21,12 @@ python3 <setup-project-skill-dir>/scripts/repo-key.py [path] --json
 - **Local filesystem remote, local-only git repo, or non-git directory**:
   `_local/<slug>-<sha256[:12]>` keyed on the resolved remote path, `realpath(git rev-parse --git-common-dir)`
   (shared across linked git worktrees), or `realpath(directory)`.
-- **Legacy local store migration**: if `legacy_store_dir` is non-null (a remote was added after an
-  earlier local-only store existed), tell the user both paths and offer to move or merge the old
-  store into `store_dir` rather than silently orphaning earlier notes.
+- **Legacy local store migration**: if `legacy_store_dir` is non-null (for example, a remote was
+  added after a local-only store existed, or a non-git folder ran `git init`), tell the user both
+  paths and offer to move or merge the old store into `store_dir` rather than silently orphaning
+  earlier notes. While migration is pending or declined (i.e., `store_dir/mode.md` is absent while
+  `legacy_store_dir/mode.md` exists), honor `legacy_store_dir/mode.md` as active (zero repo writes)
+  rather than falling through to shared in-repo setup.
 - **Recovery when helper or input fails**: if `python3` is unavailable, report that clearly and
   derive a standard network remote key manually as lowercase `<host>/<path>` (stripped of
   credentials, default port, and `.git`) without writing inside the repository. If `repo-key.py`
@@ -80,9 +83,13 @@ or a surfaces-update offer on a repository that records no surfaces version:
   existing in-repo update-decline behavior.)
 - **Committed repo surfaces always win:** when a repository already has committed docs (such as
   `CLAUDE.md`/`AGENTS.md`, `CONTEXT.md`, `docs/adr/`, `NORTH_STAR.md`, or its own verification
-  commands/harness), read both the committed files and any existing files in
-  `~/.manifest-dev/projects/<repo-key>/`. Committed repository rules, terms, records, and commands
-  are authoritative on every conflict; private files fill gaps only and yield silently.
+  commands/harness), committed repository rules, terms, records, and commands are authoritative on
+  every conflict. In `private` mode, read both committed files and existing files in
+  `~/.manifest-dev/projects/<repo-key>/`, with private files filling gaps only and yielding silently.
+  In `no-repo-writes` mode, read only repository-committed surfaces — do not read leftover private
+  files under `~/.manifest-dev/projects/<repo-key>/` (when switching from `private` to
+  `no-repo-writes`, leave any existing private files intact on disk unread unless the user asks to
+  remove them).
 - **Suppression of shared-setup nags:** `define` and `do` read `mode.md` and do not warn about a
   missing surfaces version or cut in-repo verification-harness installs as Deliverable 1 when the
   repository is in `no-repo-writes` or `private` mode (consulting private `VERIFICATION.md` when

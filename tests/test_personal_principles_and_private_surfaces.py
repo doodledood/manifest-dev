@@ -81,6 +81,11 @@ def test_shared_output_skills_enforce_privacy_boundary() -> None:
         in holistic
     )
 
+    manifest_mode = _read(TOOLS / "review-pr" / "references" / "MANIFEST_MODE.md")
+    assert "Output-channel privacy still holds in manifest mode" in manifest_mode
+    assert "withhold any finding grounded solely in user-level" in manifest_mode
+    assert "local home-directory paths in any form" in manifest_mode
+
     pr_lifecycle = _read(CORE / "define" / "tasks" / "PR_LIFECYCLE.md")
     assert "user-level personal principles, private per-repo surfaces" in pr_lifecycle
     assert "local home-directory paths in any form" in pr_lifecycle
@@ -107,11 +112,13 @@ def test_private_surfaces_spec_forbids_illegal_mode_state_and_repo_writes() -> N
     for clause in (
         "scripts/repo-key.py",
         "legacy_store_dir",
+        "honor `legacy_store_dir/mode.md` as active",
         "unreadable or carries an unrecognized",
         "Zero writes inside the repository tree",
         "CLAUDE.local.md",
         ".gitignore",
-        "Committed repository rules, terms, records, and commands are authoritative",
+        "committed repository rules, terms, records, and commands are authoritative",
+        "In `no-repo-writes` mode, read only repository-committed surfaces",
         "Output-channel privacy",
     ):
         assert clause in text, f"PRIVATE_SURFACES.md lost {clause!r}"
@@ -125,7 +132,8 @@ def test_entry_points_support_user_and_private_modes_and_respect_existing_mode()
         "`--user`",
         "`--private`",
         "references/PRIVATE_SURFACES.md",
-        "Out-of-repo `~/.manifest-dev/projects/<repo-key>/mode.md` exists",
+        "pending `legacy_store_dir/mode.md`",
+        "Unversioned existing repository with a person present",
         "scripts/repo-key.py",
     ):
         assert clause in setup, f"setup-project/SKILL.md lost {clause!r}"
@@ -148,6 +156,8 @@ def test_no_repo_writes_and_private_mode_guarded_across_all_writers() -> None:
         "`surfaces-mode: private`",
         "When the project records no surfaces version",
         "NEVER edit or create the repository's context file",
+        "immediately apply that mode for this session — skip the repo-root `CONTEXT.md` scaffold",
+        "honoring `legacy_store_dir/mode.md` as active zero-repo-writes",
         "In `no-repo-writes` or `private` mode, never edit repository recipes",
         "`no-repo-writes`, and `private` modes suppress repository writes",
         "User-level starter update",

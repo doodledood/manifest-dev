@@ -39,6 +39,6 @@ Under `--user`, run the update against the user's installed `personal-<area>-pri
 
 Under `--private` (or when an existing `~/.manifest-dev/projects/<repo-key>/mode.md` stays private/no-repo-writes), audit only `~/.manifest-dev/projects/<repo-key>/` per `PRIVATE_SURFACES.md` and leave every repository file untouched:
 
-- Verify `mode.md` is valid (`no-repo-writes` or `private`), surface any `legacy_store_dir` reported by `scripts/repo-key.py --json` for migration, and let the user switch between `no-repo-writes` and `private` or add optional lazy private surfaces (`CONTEXT.md`, `NORTH_STAR.md`, `docs/adr/`, `VERIFICATION.md`).
+- Verify `mode.md` is valid (`no-repo-writes` or `private`), surface any `legacy_store_dir` reported by `scripts/repo-key.py --json` for migration, and let the user switch between `no-repo-writes` and `private` or add optional lazy private surfaces (`CONTEXT.md`, `NORTH_STAR.md`, `docs/adr/`, `VERIFICATION.md`). When switching from `private` to `no-repo-writes`, leave any existing private files intact on disk unread unless the user asks to remove them.
 - In `private` mode, keep private ADR index rebuilds (`docs/adr/README.md`) and optional `VERIFICATION.md` notes current under the private store without writing a shared surfaces version into the repository.
 - Offer a user-level principles refresh (*User-level principles update*, above) alongside when installed `personal-<area>-principles` skills lag behind starter-set changes in `CHANGES.md`. With no person present, write nothing and report candidates only.

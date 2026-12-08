@@ -94,6 +94,21 @@ def _run_cli(
             "git.internal_8080/team/app",
         ),
         ("https://github.com/acme/.github.git", "github.com/acme/.github"),
+        (
+            "https://dev.azure.com/myorg/My%20Project/_git/my-repo",
+            "dev.azure.com/myorg/my%20project/_git/my-repo",
+        ),
+        ("https://git.sr.ht/~alice/my-repo", "git.sr.ht/~alice/my-repo"),
+        ("git@git.sr.ht:~alice/my-repo", "git.sr.ht/~alice/my-repo"),
+        ("https://gitlab.com/org/c++/engine.git", "gitlab.com/org/c++/engine"),
+        (
+            "ssh://git@[2001:db8::1]:2222/acme/payments.git",
+            "ipv6_2001_db8__1_2222/acme/payments",
+        ),
+        (
+            "git@github.com:acme/payments.git?ref=main#head",
+            "github.com/acme/payments",
+        ),
     ],
 )
 def test_normalize_remote_url_unifies_equivalent_forms(
@@ -293,3 +308,34 @@ def test_cli_outputs_plain_and_json_and_errors_cleanly(tmp_path: Path) -> None:
     not_dir = _run_cli(str(file_arg), "--store-root", str(store))
     assert not_dir.returncode != 0
     assert "not a directory" in not_dir.stderr
+
+
+def test_dangling_remote_without_url_falls_back_to_local_git(tmp_path: Path) -> None:
+    store = tmp_path / "store"
+    repo = tmp_path / "dangling"
+    repo.mkdir()
+    _git(repo, "init", "-b", "main")
+    _git(repo, "config", "remote.origin.fetch", "+refs/heads/*:refs/remotes/origin/*")
+
+    res = MOD.resolve_repo_key(repo, store_root=store)
+    assert res.source == "local-git"
+    assert res.remote_name is None
+    assert res.repo_key.startswith("_local/dangling-")
+
+
+def test_non_git_folder_migrating_to_git_init_reports_legacy_store(
+    tmp_path: Path,
+) -> None:
+    store = tmp_path / "store"
+    folder = tmp_path / "graduating-app"
+    folder.mkdir()
+
+    before = MOD.resolve_repo_key(folder, store_root=store)
+    assert before.source == "local-dir"
+    Path(before.store_dir).mkdir(parents=True)
+    Path(before.mode_file).write_text("surfaces-mode: private\n", encoding="utf-8")
+
+    _git(folder, "init", "-b", "main")
+    after = MOD.resolve_repo_key(folder, store_root=store)
+    assert after.source == "local-git"
+    assert after.legacy_store_dir == before.store_dir

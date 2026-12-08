@@ -28,8 +28,9 @@ keeps the gate of every recipe whose paths it touches.
 Before encoding a new Manifest for work in a project, read what earlier work left on it —
 logs and Manifests for this repository, open Tickets on the work's paths, and pull requests' "Debt left"
 sections — following `../figure-out/references/RECALL.md`, and check `~/.manifest-dev/projects/<repo-key>/mode.md`
-per `../setup-project/references/PRIVATE_SURFACES.md` (reading any private surfaces there to fill gaps
-while keeping committed repository surfaces authoritative). For a project not opted out via `mode.md`
+per `../setup-project/references/PRIVATE_SURFACES.md` (in `private` mode only, read any private surfaces
+there to fill gaps while keeping committed repository surfaces authoritative; in `no-repo-writes` mode,
+read committed repository surfaces only). For a project not opted out via `mode.md`
 (`no-repo-writes` or `private`), note in the digest when its surfaces version, read from the context file
 on disk, is missing or older than setup-project's newest, without stopping to update, and record it as an
 `ASM-*` entry. Record each offer flagged upstream as its own `ASM-*` entry, so the completion report names it.

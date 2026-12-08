@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import ipaddress
 import json
 import re
 import subprocess
@@ -42,8 +43,10 @@ DEFAULT_PORTS: dict[str, int] = {
 SUPPORTED_SCHEMES = frozenset(DEFAULT_PORTS)
 CONTROL_CHARS = re.compile(r"[\x00-\x1f\x7f]")
 HOST_RE = re.compile(r"^[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?$")
-SEGMENT_RE = re.compile(r"^[a-z0-9._-]+$")
-SCP_RE = re.compile(r"^(?:(?P<user>[^@/\s]+)@)?(?P<host>[^:/\s]+):(?P<path>.+)$")
+SEGMENT_RE = re.compile(r"^[a-z0-9._~+%-]+$")
+SCP_RE = re.compile(
+    r"^(?:(?P<user>[^@/\s]+)@)?(?P<host>\[[^\]]+\]|[^:/\s]+):(?P<path>.+)$"
+)
 WINDOWS_DRIVE_RE = re.compile(r"^[A-Za-z]:[\\/]")
 
 
@@ -76,20 +79,33 @@ def make_local_key(canonical_path: Path, label: str | None = None) -> str:
 
 
 def _validate_host(host: str, port: int | None, scheme: str) -> str:
-    cleaned = host.strip().lower().rstrip(".")
-    if not cleaned or cleaned == "_local":
+    cleaned = host.strip().lower()
+    if cleaned.startswith("[") and cleaned.endswith("]"):
+        cleaned = cleaned[1:-1]
+    cleaned = cleaned.rstrip(".")
+    if not cleaned or cleaned == "_local" or CONTROL_CHARS.search(cleaned):
         raise ValueError(f"invalid remote host: {host!r}")
-    if CONTROL_CHARS.search(cleaned) or ".." in cleaned or not HOST_RE.match(cleaned):
-        raise ValueError(f"unsafe remote host: {host!r}")
+    host_token: str
+    if ":" in cleaned:
+        try:
+            addr = ipaddress.ip_address(cleaned)
+        except ValueError as exc:
+            raise ValueError(f"unsafe remote host: {host!r}") from exc
+        host_token = "ipv6_" + addr.compressed.replace(":", "_")
+    else:
+        if ".." in cleaned or not HOST_RE.match(cleaned):
+            raise ValueError(f"unsafe remote host: {host!r}")
+        host_token = cleaned
     if port is not None and port != DEFAULT_PORTS.get(scheme):
         if port <= 0 or port > 65535:
             raise ValueError(f"invalid remote port: {port!r}")
-        return f"{cleaned}_{port}"
-    return cleaned
+        return f"{host_token}_{port}"
+    return host_token
 
 
 def _validate_path_segments(raw_path: str) -> list[str]:
-    decoded = unquote(raw_path)
+    stripped_query = re.split(r"[?#]", raw_path, maxsplit=1)[0]
+    decoded = unquote(stripped_query)
     if CONTROL_CHARS.search(decoded) or "\\" in decoded:
         raise ValueError(f"unsafe characters in remote path: {raw_path!r}")
     trimmed = decoded.strip("/")
@@ -99,8 +115,12 @@ def _validate_path_segments(raw_path: str) -> list[str]:
         raise ValueError(f"empty remote repository path: {raw_path!r}")
     segments: list[str] = []
     for part in trimmed.split("/"):
-        seg = part.lower()
-        if not seg or seg in (".", "..") or not SEGMENT_RE.match(seg):
+        if not part or part in (".", ".."):
+            raise ValueError(f"unsafe remote path segment {part!r} in {raw_path!r}")
+        # Encode literal spaces (e.g., Azure DevOps projects like "My%20Project") after
+        # checking unquoted traversal segments so paths remain shell-safe and distinct from `-`.
+        seg = part.lower().replace(" ", "%20")
+        if not SEGMENT_RE.match(seg):
             raise ValueError(f"unsafe remote path segment {part!r} in {raw_path!r}")
         segments.append(seg)
     return segments
@@ -217,15 +237,34 @@ def resolve_repo_key(target: Path, store_root: Path | None = None) -> RepoKeyRes
 
     local_git_key = make_local_key(common_path)
     local_git_store = _ensure_within_store(root, local_git_key)
+    pre_git_store: Path | None = None
+    if common_path.name == ".git":
+        pre_git_key = make_local_key(common_path.parent)
+        pre_git_store = _ensure_within_store(root, pre_git_key)
 
     remotes_proc = _run_git(resolved_target, "remote")
-    remotes = (
+    raw_remotes = (
         [line.strip() for line in remotes_proc.stdout.splitlines() if line.strip()]
         if remotes_proc.returncode == 0
         else []
     )
+    # Ignore dangling remotes configured with fetch/push specs but no `remote.<name>.url`
+    # (git remote get-url otherwise echoes the literal remote name).
+    remotes = [
+        name
+        for name in raw_remotes
+        if _run_git(resolved_target, "config", "--get", f"remote.{name}.url").returncode
+        == 0
+    ]
 
     if not remotes:
+        legacy = (
+            str(pre_git_store)
+            if pre_git_store is not None
+            and pre_git_store.exists()
+            and pre_git_store != local_git_store
+            else None
+        )
         return RepoKeyResult(
             repo_key=local_git_key,
             source="local-git",
@@ -233,7 +272,7 @@ def resolve_repo_key(target: Path, store_root: Path | None = None) -> RepoKeyRes
             identity=common_path.as_posix(),
             store_dir=str(local_git_store),
             mode_file=str(local_git_store / "mode.md"),
-            legacy_store_dir=None,
+            legacy_store_dir=legacy,
         )
 
     chosen_remote = "origin" if "origin" in remotes else sorted(remotes)[0]
@@ -244,14 +283,19 @@ def resolve_repo_key(target: Path, store_root: Path | None = None) -> RepoKeyRes
         )
     raw_url = url_proc.stdout.strip()
 
+    def _find_legacy(target_store: Path) -> str | None:
+        for candidate in (local_git_store, pre_git_store):
+            if (
+                candidate is not None
+                and candidate.exists()
+                and candidate != target_store
+            ):
+                return str(candidate)
+        return None
+
     normalized = normalize_remote_url(raw_url)
     if normalized is not None:
         store_dir = _ensure_within_store(root, normalized)
-        legacy = (
-            str(local_git_store)
-            if local_git_store.exists() and local_git_store != store_dir
-            else None
-        )
         return RepoKeyResult(
             repo_key=normalized,
             source="remote",
@@ -259,7 +303,7 @@ def resolve_repo_key(target: Path, store_root: Path | None = None) -> RepoKeyRes
             identity=normalized,
             store_dir=str(store_dir),
             mode_file=str(store_dir / "mode.md"),
-            legacy_store_dir=legacy,
+            legacy_store_dir=_find_legacy(store_dir),
         )
 
     local_remote = is_local_remote(raw_url)
@@ -276,11 +320,6 @@ def resolve_repo_key(target: Path, store_root: Path | None = None) -> RepoKeyRes
         local_remote = local_remote.resolve()
     remote_local_key = make_local_key(local_remote)
     store_dir = _ensure_within_store(root, remote_local_key)
-    legacy = (
-        str(local_git_store)
-        if local_git_store.exists() and local_git_store != store_dir
-        else None
-    )
     return RepoKeyResult(
         repo_key=remote_local_key,
         source="local-remote",
@@ -288,7 +327,7 @@ def resolve_repo_key(target: Path, store_root: Path | None = None) -> RepoKeyRes
         identity=local_remote.as_posix(),
         store_dir=str(store_dir),
         mode_file=str(store_dir / "mode.md"),
-        legacy_store_dir=legacy,
+        legacy_store_dir=_find_legacy(store_dir),
     )
 
 
