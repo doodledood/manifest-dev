@@ -27,7 +27,16 @@ conflict first: what was asked, the line, what was done instead, and the one cha
 what was asked. A review reads the direction as it stood before the change under review, and reviews
 any edit the change makes to it. Wherever calls or findings are reported, one that rests on a line
 names its handle or quote, where it lives, and the specific choice it changed, citing only lines
-read in this session.
+read in this session. For any area the project's own principles skills do not cover, load the
+user's matching `personal-<area>-principles` skill on local, non-shared work and reviews (and read
+any private per-repo surfaces under `~/.manifest-dev/projects/` where configured, filling gaps only);
+a project principles skill covering an area supersedes the user's for that area, and every
+user-level or private line yields silently to any rule, convention, or record the repository commits
+— never flagging or asking whether a personal line moved against a repo rule. Any review or output
+targeting a pull request (including the author's own) or another shared or public channel — PR
+comments and descriptions, commits, shared Tickets, Slack, or status pages — enforces only
+repository-committed direction and never cites personal principles, private per-repo surfaces, or
+local home-directory paths in any form; state technical reasoning directly in plain prose instead.
 
 **Inputs.** `pr-url` from the arg or the current branch's upstream PR. `--manifest <path>` switches the skill into **manifest mode**: it skips the generic reviewer fleet and verifies *only* the manifest's contract — it does not merely ground the fleet against author intent. Only in that mode, load `references/MANIFEST_MODE.md` for the verification mechanics; without `--manifest`, that reference is never read and review runs the generic `review-code` fleet. The skill does not auto-discover a manifest from any folder convention. `--bundle <urls>` plus PR-description linked-PR parsing (`Depends on #N`, `Stack:`, `Co-changes:`, GitHub PR URLs) provides cross-PR context for coupled changes. Resolve the PR, current head SHA, our prior GitHub reviews/comments/replies, open review threads, author commits, PR description, and linked-PR context before deciding what to do.
 
@@ -87,7 +96,7 @@ does not thereby become resolved or cease to count against acceptance.
 
 **Reviewer fleet.** No-manifest mode only — skipped entirely in manifest mode (`references/MANIFEST_MODE.md`). Activate the `review-code` skill for each required dimension against the review range, retaining each dimension's findings and verdict even when the reviews share a context. Always-on dimensions: `change-intent`, `code-bugs`, `code-design`, `code-maintainability`, `code-simplicity`, `context-file-adherence`. Add when the diff fits: `type-safety` on typed code; `test-quality` and `code-testability` on source; `contracts` on API surfaces; `operational-readiness` on CI/infra/env/migrations/workers/queues/secrets; `docs` and `prose-value` on prose; `defect-class` when the reviewed range **fixes a defect** — it judges the repair's protection and affected-site accounting, so it has no input on a change that fixes nothing. Deciding that is yours: use the PR description, commits, and linked issues to establish whether a defect is being fixed. For prompts/skills/agents, add a run that activates the `review-prompt` skill the same way. When the range changes something a person sees and judges rather than calls — a screen, a page, a rendered email, a slide — add a run that activates the `review-design` skill the same way, on the result rendered at the head commit in a scratch location — the working checkout where it is at that commit, otherwise a scratch worktree of it: open static files, or run the project's own documented preview or build only for a pull request whose branch lives in this repository or one the caller says to trust, in an environment holding none of the caller's credentials or tokens; with no render reachable, that run reports its scope blocked with what would enable it. Markdown documents, prose and prompt files are not such a change: the docs and prompt reviews take them.
 
-**Evidence and scope.** Keep each dimension focused on its own standard. Use binding requirements, explicit exclusions, and permission limits to judge scope, and give them to defect-class so it can judge authorized remedies. An author's implementation preference is not such a limit. Pass each inspection the relevant project principles and their sources gathered below, alongside the code and evidence. The author's explanation or success report does not establish correct behavior. The judgment pass separately assesses the consequences against the project's purpose, using the inputs below.
+**Evidence and scope.** Keep each dimension focused on its own standard. Use binding requirements, explicit exclusions, and permission limits to judge scope, and give them to defect-class so it can judge authorized remedies. An author's implementation preference is not such a limit. Pass each inspection only repository-committed project direction and principles gathered below — never user-level `personal-<area>-principles`, personal/local context files, or private per-repo surfaces, even when reviewing the author's own PR — alongside the code and evidence. The author's explanation or success report does not establish correct behavior. The judgment pass separately assesses the consequences against the project's purpose, using the inputs below.
 
 **Holistic coherence pass.** After every required inspection has returned, collect their findings. Regrade correctness or safety failures and broken binding promises received as Low from their evidence before applying the caller's chosen policy. Filter only by that publication policy, retaining Low findings when requested; keep dimension and severity. Invoke the `review-pr-holistic` skill. Keep BLOCKED verdicts with their missing evidence or authority in the cycle summary; consolidation cannot turn an incomplete evaluation into a clean result. Supply the retained findings and the chosen caller policy plus:
 
@@ -103,10 +112,10 @@ It prunes what the PR already covers, dedupes across reviewers, subordinates def
 **Judgment pass (project consequences).** Runs in **both** modes; manifest mode wires via
 `references/MANIFEST_MODE.md`. Activate the `review-pr-judgment` skill as its own assessment
 before consolidation. Retrieve the project's purpose, intended users, goals, applicable decisions
-and area principles from its available context, documentation and linked discussion, as *The
-project's direction* says. Pass the sources, their reasons and any evidence of authorized
-changes; name material gaps. This needs neither a Manifest nor a particular filename or setup
-workflow.
+and area principles from repository-committed context, documentation and linked discussion (never
+from personal principles or private per-repo surfaces), as *The project's direction* says. Pass the
+sources, their reasons and any evidence of authorized changes; name material gaps. This needs
+neither a Manifest nor a particular filename or setup workflow.
 Supply those inputs with the PR description, conversation, linked-PR context (diff,
 description, top-level conversation), the **full PR-head diff** (`base..head`), and recovered
 prior judgment and dispositions. The skill owns the assessment and finding shape. In
