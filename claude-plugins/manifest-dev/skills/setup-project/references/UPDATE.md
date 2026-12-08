@@ -34,3 +34,11 @@ Under `--user`, run the update against the user's installed `personal-<area>-pri
 - Read each installed `personal-<area>-principles/SKILL.md`'s `<!-- starter-principles vN -->` comment (treating a missing comment as unversioned) and compare against `CHANGES.md` and `changes/vM.md` for versions after `vN` that changed a starter-principles set.
 - Offer only starter lines those skills lack (fitting by stated area and full-line coverage per `PRINCIPLES_SKILLS.md` → *Starter principles*), new starter areas the user wants, pruning of lines that fail the method's test, missing `## Personal principles` context-file pointers, and missing sibling-host symlinks.
 - Write only what the user explicitly accepts; update each touched skill's `<!-- starter-principles vN -->` to the newest surfaces version in `CHANGES.md` once answered; and clear any `<!-- setup-project personal-principles update declined through vM -->` line in `~/.manifest-dev/personal-state.md`. With no person present, write nothing and report candidates only.
+
+## Private per-repo update
+
+Under `--private` (or when an existing `~/.manifest-dev/projects/<repo-key>/mode.md` stays private/no-repo-writes), audit only `~/.manifest-dev/projects/<repo-key>/` per `PRIVATE_SURFACES.md` and leave every repository file untouched:
+
+- Verify `mode.md` is valid (`no-repo-writes` or `private`), surface any `legacy_store_dir` reported by `scripts/repo-key.py --json` for migration, and let the user switch between `no-repo-writes` and `private` or add optional lazy private surfaces (`CONTEXT.md`, `NORTH_STAR.md`, `docs/adr/`, `VERIFICATION.md`).
+- In `private` mode, keep private ADR index rebuilds (`docs/adr/README.md`) and optional `VERIFICATION.md` notes current under the private store without writing a shared surfaces version into the repository.
+- Offer a user-level principles refresh (*User-level principles update*, above) alongside when installed `personal-<area>-principles` skills lag behind starter-set changes in `CHANGES.md`. With no person present, write nothing and report candidates only.

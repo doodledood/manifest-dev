@@ -27,10 +27,12 @@ keeps the gate of every recipe whose paths it touches.
 
 Before encoding a new Manifest for work in a project, read what earlier work left on it —
 logs and Manifests for this repository, open Tickets on the work's paths, and pull requests' "Debt left"
-sections — following `../figure-out/references/RECALL.md`. For a project, note in the digest when its
-surfaces version, read from the context file on disk, is missing or older than setup-project's newest, without stopping to update, and
-record it as an `ASM-*` entry. Record each offer flagged upstream as its own `ASM-*` entry, so the
-completion report names it.
+sections — following `../figure-out/references/RECALL.md`, and check `~/.manifest-dev/projects/<repo-key>/mode.md`
+per `../setup-project/references/PRIVATE_SURFACES.md` (reading any private surfaces there to fill gaps
+while keeping committed repository surfaces authoritative). For a project not opted out via `mode.md`
+(`no-repo-writes` or `private`), note in the digest when its surfaces version, read from the context file
+on disk, is missing or older than setup-project's newest, without stopping to update, and record it as an
+`ASM-*` entry. Record each offer flagged upstream as its own `ASM-*` entry, so the completion report names it.
 
 figure-out reaches understanding of the problem; this skill makes the agreement executable.
 Keep the intended result and hard requirements distinct from the agent's revisable operational
@@ -178,12 +180,16 @@ That gives a floor that isn't ceremony:
     agreed; otherwise its gate holds that the recipe is updated and that the run it still owes is
     named in the report.
   - **Its own way, or no bullet yet:** gates verify through the means the bullet names, or with no
-    bullet through the verification assets the project keeps — its tests, scripts and checklists —
+    bullet through the verification assets the project keeps — its tests, scripts and checklists (and
+    private `~/.manifest-dev/projects/<repo-key>/VERIFICATION.md` when present in `private` mode and
+    the repository has no commands of its own) —
     and no gate or Deliverable builds a harness the project did not choose. A touched check of
     theirs that fails *Fit to trust* is repaired in its own form, cut as the first Deliverable like a
     harness repair. Where none of them can check what the work touches, the first Deliverable adds
-    that check in the project's own form. With no bullet and no harness on disk, record the harness as a recommendation the report carries, as an `ASM-*`,
-    never as work.
+    that check in the project's own form. With no bullet, no harness on disk, and no out-of-repo
+    `mode.md` (`no-repo-writes` or `private`), record the harness as a recommendation the report carries, as an `ASM-*`,
+    never as work. In `no-repo-writes` or `private` mode, never cut an in-repo harness or manifest-dev
+    surface write.
 - **A recorded check still to be built is built.** Search the project's decision records for
   `Enforced by` lines reading `not yet`. When the work implements or touches such a decision, a
   gate holds that the named check exists, fails when the decision is reversed, and carries a

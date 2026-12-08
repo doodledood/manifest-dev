@@ -159,8 +159,12 @@ counts as chosen — and the work needs a part it lacks or touches a path no rec
 `references/VERIFICATION.md`. Wherever a harness is on disk with no bullet, the report suggests recording it.
 The harness is the project's choice: where that section names the project's own way of verifying,
 verify through the means it names, and recommend no harness. Where the section records no choice and
-no harness is on disk, verify through what the project keeps, and recommend a harness in the report.
-Either way add any check the change needs in the project's own form and build no harness. In every project, harness or
+no harness is on disk, verify through what the project keeps (consulting
+`~/.manifest-dev/projects/<repo-key>/VERIFICATION.md` per `../setup-project/references/PRIVATE_SURFACES.md`
+when present in `private` mode and the repository names no verification commands), and recommend a
+harness in the report only when the repository is not opted out via `mode.md` (`no-repo-writes` or
+`private`). Either way add any check the change needs in the project's own form and build no harness;
+in `no-repo-writes` or `private` mode, never write manifest-dev surfaces or edit repo context files. In every project, harness or
 not, repair a check the work meets that is broken or not fit to trust, in its own form, as *What holds
 for every gate* says. A harness belongs to a project:
 a repository or working folder
