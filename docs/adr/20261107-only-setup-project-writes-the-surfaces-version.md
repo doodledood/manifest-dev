@@ -1,7 +1,7 @@
 # ADR: Only setup-project writes the surfaces version; figure-out records a declined offer apart
 
 ## Status
-Accepted
+Accepted — amended by 20261208-user-level-principles-skills-use-personal-prefix-and-yield-to-repos: user-level starter-principles refresh declines are stored in `~/.manifest-dev/personal-state.md` rather than inside any repository; amended by 20261208-private-per-repo-surfaces-live-out-of-repo-under-canonical-repo-key: declining setup or an update offer on a repository recording no surfaces version saves `mode.md` under `~/.manifest-dev/projects/<repo-key>/` rather than editing the repository's context file (while repositories that already opted into shared setup with a recorded surfaces version keep the in-repo decline line)
 
 ## Area
 Project context

@@ -25,7 +25,9 @@ its own `--help`.
   gigantic, or the project's own rules keep fixes unrelated to the change out (`../SKILL.md` →
   *What holds for every gate*), does it get a dated
   `Drift (YYYY-MM-DD): <what differs>` line, reported as debt — while no gate and no whole-tree
-  check rests on it; otherwise it is a blocker.
+  check rests on it; otherwise it is a blocker. In `no-repo-writes` or `private` mode
+  (`../../setup-project/references/PRIVATE_SURFACES.md`), never write a `Drift` marker or
+  manifest-dev surface inside the repository — report the observed drift instead.
 - **Unfit harness:** when the harness is not fit to trust for what the work touches
   (`../../setup-project/references/VERIFICATION_HARNESS.md` → *Fit to trust*), repair it. A
   passing exit code cannot establish a claim the check does not actually test. If unfitness

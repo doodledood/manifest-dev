@@ -71,7 +71,7 @@ Once `mode.md` exists (with `no-repo-writes` or `private`), OR when a user decli
 or a surfaces-update offer on a repository that records no surfaces version:
 
 - **Zero writes inside the repository tree:** no shipped skill creates or modifies `CONTEXT.md`,
-  `NORTH_STAR.md`, `docs/adr/` (including `Rejected:` records), `docs/PRODUCT_REALITY.md`,
+  `NORTH_STAR.md`, `docs/adr/` (including `Rejected:` records), opt-in product-reality files,
   `## Taste` or decline comments in repo `CLAUDE.md`/`AGENTS.md`, verification recipe `Drift`
   markers, a verification harness, `.gitignore`, or `CLAUDE.local.md`. Any decline on a repository
   with no recorded surfaces version is saved by writing `mode.md` (`no-repo-writes` or `private`)

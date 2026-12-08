@@ -32,12 +32,15 @@ mistake fails for every later contributor, with or without this workflow.
   the gap as debt. A slow check is sped up, or, where that is gigantic, named in the report with
   where its time goes; it is never debt.
 - **Principles skills:** a correction that is a principle no check can hold, guiding only one
-  area's work, is drafted as a line for that area's principles skill, as `../SKILL.md` → *Taste on
-  reversal* says. A steering message against a principle this run loaded is that method's *A
-  principle steered against*: follow the steer, and carry in the report the question whether the
-  principle moved, with the revised line shown. A principles skill this run loaded that holds a
-  line failing the test in `../../setup-project/references/PRINCIPLES_SKILLS.md` gets one offer in
-  the report to move or remove it. None of these is written without the person's yes.
+  area's work, is drafted as a line for that area's principles skill (the user's
+  `personal-<area>-principles` when the repository is opted out of shared repo writes), as
+  `../SKILL.md` → *Taste on reversal* says. A steering message against a principle this run loaded
+  is that method's *A principle steered against*: follow the steer, and carry in the report the
+  question whether the principle moved, with the revised line shown — except when a personal
+  principle yielded silently to a repository-committed rule, where no moved-or-exception prompt is
+  raised. A principles skill this run loaded that holds a line failing the test in
+  `../../setup-project/references/PRINCIPLES_SKILLS.md` gets one offer in the report to move or
+  remove it. None of these is written without the person's yes.
 - **Suppressions:** a new suppression of a lock carries its reason on the suppressing line and is
   reported as debt. It needs no approval to land.
 
@@ -119,6 +122,8 @@ findings, are fixed, applied or dismissed with a reason, never debt.
   changed, the before-and-after, the proof, and the decisions — sits a "Debt left" section
   listing the same items, one line each — what, where, why it was left — whether anyone is
   watching or not. It is the record any runner can read later; the execution log stays on this
-  machine. Any run friction or blockers encountered, the issues fixed on the way (each its own
+  machine. Never cite personal principles, private per-repo surfaces, or local home-directory paths
+  anywhere in the pull request description or Debt list; state technical grounds in plain prose
+  instead. Any run friction or blockers encountered, the issues fixed on the way (each its own
   commit), and any test removed as useless or tautological (with why) go near the bottom beside
   it, never ahead of what changed and its proof.

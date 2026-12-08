@@ -1,7 +1,7 @@
 # ADR: Project surfaces follow the context, so the workflow runs without a project
 
 ## Status
-Accepted
+Accepted — narrowed by 20261208-user-level-principles-skills-use-personal-prefix-and-yield-to-repos: `setup-project --user` and `create-principles-skill --user` run with or without a project to configure portable user-level `personal-<area>-principles` skills without touching any repository
 
 ## Area
 Project context

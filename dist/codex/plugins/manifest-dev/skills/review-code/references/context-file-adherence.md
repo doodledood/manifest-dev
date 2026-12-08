@@ -6,7 +6,7 @@ Audit the change for violations of project-specific instructions defined in cont
 
 ## Discover and load the context files at review time
 
-Context files provide project-specific instructions to AI coding agents. They are named differently per CLI: **CLAUDE.md** (Claude Code) or **AGENTS.md** (Codex, OpenCode). You MUST discover and read the applicable context file(s) for the current CLI before auditing — the rules to enforce live there, not in this reference.
+Context files provide instructions to AI coding agents. They are named differently per CLI: **CLAUDE.md** (Claude Code), **AGENTS.md** (Codex, OpenCode, Pi, Antigravity), or host-specific rule files (Cursor). You MUST discover and read the applicable context file(s) for the current CLI before auditing — the rules to enforce live there, not in this reference.
 
 These files may already be loaded into your context by the parent framework. Check your context before reading files redundantly.
 
@@ -16,11 +16,27 @@ Use the active host's identity, loaded instructions, and configuration to establ
 
 ### Where to look (priority order per detected CLI)
 
-- **Claude Code**: CLAUDE.md at project root → .claude/CLAUDE.md → .claude/rules/*.md → CLAUDE.local.md → ~/.claude/CLAUDE.md → directory-level CLAUDE.md files → @imports
-- **Codex CLI**: ~/.codex/AGENTS.override.md → ~/.codex/AGENTS.md → AGENTS.override.md/AGENTS.md at each level from git root to CWD → configured fallbacks
-- **OpenCode**: AGENTS.md traversing upward from CWD to git root → ~/.config/opencode/AGENTS.md → opencode.json instructions field
+Split **repository-committed project context files** from **personal and local context files**:
 
-**Principles skills the context file points to** are audited here for every principle, whichever dimension owns its call, so a departure no other dimension reports is still caught. Find, load and apply them as `PROJECT_PRINCIPLES.md` says. A finding on a principle quotes it with the path of its skill, names the departing text, and says why its yield is not shown and that no choice of the departure by a person with authority over it was found; a finding that states both meets this dimension's bar, though a principle calls for judgment. A line in such a skill that is not a principle — a decision, a fact, a history note — is not a rule to audit; you offer no edit to the skill (`../../setup-project/references/PRINCIPLES_SKILLS.md` → *Using one*).
+**Repository-committed project context files** (always audited; the ONLY context files enforced when reviewing any pull request — including the author's own PR — or any other shared or public target):
+
+- **Claude Code**: `CLAUDE.md` at project root → `.claude/CLAUDE.md` → `.claude/rules/*.md` → directory-level `CLAUDE.md` files → in-repo `@` imports
+- **Codex CLI**: `AGENTS.override.md` / `AGENTS.md` at each level from git root to CWD → configured repo fallbacks
+- **OpenCode**: `AGENTS.md` traversing upward from CWD to git root → repo `opencode.json` instructions field
+- **Pi**: `AGENTS.override.md` / `AGENTS.md` / `CLAUDE.md` from git root to CWD
+- **Cursor**: `.cursor/rules/*`, `AGENTS.md` / `CLAUDE.md` at project root
+- **Antigravity**: `AGENTS.md` and repository workspace rules
+
+**Personal and local context files** (audited ONLY on local, non-shared reviews of the user's own working tree or branch — NEVER when reviewing any pull request, including the author's own PR, or producing any shared/public output; every personal or local rule yields silently to any conflicting rule, convention, or record the repository commits):
+
+- **Claude Code**: `CLAUDE.local.md`, `~/.claude/CLAUDE.md`
+- **Codex CLI**: `~/.codex/AGENTS.override.md` (when present, else `~/.codex/AGENTS.md`)
+- **OpenCode**: `~/.config/opencode/AGENTS.md` (falling back to `~/.claude/CLAUDE.md`)
+- **Pi**: `~/.pi/agent/AGENTS.override.md` (when present, else `~/.pi/agent/AGENTS.md`, else `~/.pi/agent/CLAUDE.md`)
+- **Cursor**: User Rules in IDE Settings UI (no fixed user dotfile on disk)
+- **Antigravity**: `~/.gemini/config/GEMINI.md` / `~/.gemini/config/AGENTS.md`
+
+**Principles skills the context file points to** are audited here for every principle, whichever dimension owns its call, so a departure no other dimension reports is still caught. Find, load and apply them as `PROJECT_PRINCIPLES.md` says. On local, non-shared reviews only, when no project principles skill covers an area the change touches, also load any matching user-level `personal-<area>-principles` skill pointed to from the user's context file (or native user skills directory), label any finding from it `personal`, and drop it silently wherever a repository-committed rule, convention, or decision record takes another line. Never audit `personal-<area>-principles` skills or personal/local context files on any pull request review (including the author's own PR) or shared review, and never emit local or home-directory paths in any shared output. A finding on a principle quotes it with the path of its skill, names the departing text, and says why its yield is not shown and that no choice of the departure by a person with authority over it was found; a finding that states both meets this dimension's bar, though a principle calls for judgment. A line in such a skill that is not a principle — a decision, a fact, a history note — is not a rule to audit; you offer no edit to the skill (`../../setup-project/references/PRINCIPLES_SKILLS.md` → *Using one*).
 
 **Only audit against the context file for the CURRENT CLI.** Ignore stale context files from other CLIs (e.g., an unmaintained CLAUDE.md in a project that now uses Codex/AGENTS.md).
 

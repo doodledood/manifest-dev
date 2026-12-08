@@ -1,7 +1,7 @@
 # ADR: Every skill that decides or judges brings the project's direction to bear, and a line that covers a call settles it
 
 ## Status
-Accepted; amended by 20261207-starter-principles-pstack-fit-pass-handles-and-concrete-citation-surfaces-v32: tightens the shared `*The project's direction*` citation sentence so reported calls or findings resting on a line name its handle or quote, where it lives, and the specific choice it changed, citing only lines read in the session
+Accepted; amended by 20261207-starter-principles-pstack-fit-pass-handles-and-concrete-citation-surfaces-v32: tightens the shared `*The project's direction*` citation sentence so reported calls or findings resting on a line name its handle or quote, where it lives, and the specific choice it changed, citing only lines read in the session; amended by 20261208-user-level-principles-skills-use-personal-prefix-and-yield-to-repos: extends the shared block with per-area fallback to `personal-<area>-principles` (and optional private per-repo surfaces) on local non-shared work and reviews, silent yield to repository-committed direction, and strict exclusion of personal principles, private surfaces, and local home-directory paths from pull requests (including the author's own) and shared outputs
 
 ## Area
 Project context
