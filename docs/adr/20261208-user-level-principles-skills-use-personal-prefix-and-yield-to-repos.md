@@ -10,7 +10,7 @@ Project context
 An agent in an unattended run, with no review, under the owner's explicit delegation on 2026-12-08 to solve and merge issues #487 and #488
 
 ## Context
-Developers working inside team repositories that reject committing shared manifest-dev files (`CONTEXT.md`, `docs/adr/`, `.claude/skills/<area>-principles`) previously had no way to carry per-area principles across repositories or use them on their own local work without dirtying the team repository. At the same time, `review-code/references/context-file-adherence.md` audited user-global context files (`~/.claude/CLAUDE.md`, `~/.codex/AGENTS*.md`, `~/.config/opencode/AGENTS.md`) alongside repository-committed context files, creating a risk of enforcing personal rules on teammates' PRs or leaking home-directory paths into shared outputs.
+Developers working inside team repositories that reject committing shared manifest-dev files (`CONTEXT.md`, `docs/adr/`, `.claude/skills/<area>-principles`) previously had no way to carry per-area principles across repositories or use them on their own local work without dirtying the team repository. At the same time, `review-code/references/context-file-adherence.md` audited user-global context files (`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.config/opencode/AGENTS.md`) alongside repository-committed context files, creating a risk of enforcing personal rules on teammates' PRs or leaking home-directory paths into shared outputs.
 
 Primary multi-host verification across Claude Code, Codex CLI, OpenCode, Pi, Cursor, and Antigravity established four structural constraints:
 1. Claude Code does not read `~/.agents/skills/` and ranks personal skills (`~/.claude/skills/`) **above** project skills (`.claude/skills/`) on name collision.
@@ -29,7 +29,7 @@ This decision sits directly inside `NORTH_STAR.md`'s *Purpose* (helping develope
 
 ## Alternatives Considered
 - **Reuse `<area>-principles` in user scope**: Rejected because Claude Code and OpenCode silently let user skills shadow project skills, breaking repo-wins precedence, while Codex duplicates entries and Pi logs collision warnings.
-- **Line-level layering of personal skills under project skills**: Not chosen — layering two starter-derived skills for one area doubles context load and risks resurrecting starter lines a curated repository deliberately struck. Revisit if teams routinely keep tiny 1–2 line project skills that leave large uncovered gaps.
+- **Line-level layering of personal skills under project skills**: Not chosen — layering two starter-derived skills for one area doubles context load and risks resurrecting starter lines a curated repository deliberately struck. Revisit if teams routinely keep tiny 1-2 line project skills that leave large uncovered gaps.
 - **Force `~/.agents/skills/` as canonical root on every host**: Not chosen — Claude Code does not read `~/.agents/skills/`, and Cursor Cloud syncs `~/.cursor/skills/` rather than `~/.agents/skills/`.
 - **Add a standalone `setup-personal` skill**: Not chosen — extends existing concern owners (`setup-project --user`, `create-principles-skill --user`) instead of adding another top-level entry point.
 - **Bump shared-project surfaces to `v33`**: Not chosen — zero bytes change in files emitted into shared projects, so bumping `v33` would nag every set-up repository with a no-op update.
@@ -50,7 +50,7 @@ This decision sits directly inside `NORTH_STAR.md`'s *Purpose* (helping develope
 partly — `tests/test_principles_skills.py::test_user_level_principles_shape_and_rules_are_pinned`, `tests/test_shared_blocks.py::test_block_is_verbatim_in_each_file`, `tests/test_personal_principles_and_private_surfaces.py` (direction block fallback/privacy, `context-file-adherence.md` repo-vs-personal split, shared-output guards, entry-point flags), and `tests/test_setup_project_versions.py` (`v32` digest preserved); live adherence across hosts is verified by behavior drives in `verification/recipes/`.
 
 ## Revisit when
-Claude Code and OpenCode change user-vs-project skill precedence, or real use shows users frequently working in repositories with sparse project principles skills who need line-level fallback beneath them.
+Claude Code and OpenCode change user-vs-project skill precedence, or real use shows users frequently working in repositories with sparse project principles skills who need line-level fallback beneath them. Read in Claude Code and OpenCode official skills documentation and in `doodledood/manifest-dev` GitHub Issues.
 
 ## Source
 - Session: GitHub issues #487 and #488

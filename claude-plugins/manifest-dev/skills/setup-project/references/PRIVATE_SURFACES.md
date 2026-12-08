@@ -24,12 +24,13 @@ python3 <setup-project-skill-dir>/scripts/repo-key.py [path] --json
 - **Legacy local store migration**: if `legacy_store_dir` is non-null (for example, a remote was
   added after a local-only store existed, or a non-git folder ran `git init`), tell the user both
   paths and offer to move or merge the old store into `store_dir` rather than silently orphaning
-  earlier notes. While migration is pending or declined (i.e., `store_dir/mode.md` is absent while
-  `legacy_store_dir/mode.md` exists), honor `legacy_store_dir/mode.md` as active (zero repo writes)
+  earlier notes. While migration is pending or declined — that is, when `store_dir/mode.md` is absent while
+  `legacy_store_dir/mode.md` exists — honor `legacy_store_dir/mode.md` as active (zero repo writes)
   rather than falling through to shared in-repo setup.
 - **Recovery when helper or input fails**: if `python3` is unavailable, report that clearly and
   derive a standard network remote key manually as lowercase `<host>/<path>` (stripped of
-  credentials, default port, and `.git`) without writing inside the repository. If `repo-key.py`
+  credentials, query strings, default ports, trailing `/`, and `.git`, encoding non-default ports as
+  `<host>_<port>`) without writing inside the repository. If `repo-key.py`
   exits non-zero (invalid path or unsafe/malformed remote URL), surface its stderr error and stop
   without writing.
 
@@ -55,7 +56,7 @@ repo-identity: github.com/acme/payments
 ```
 
 Valid values for `surfaces-mode`:
-- **`no-repo-writes`** — zero manifest-dev surface writes inside the repository AND zero private
+- **`no-repo-writes`** — zero manifest-dev surface writes inside the repository and zero private
   surfaces written under `~/.manifest-dev/projects/<repo-key>/` (beyond `mode.md` itself).
   Proposals stay in the Read or run report; single-area personal preferences route to user-level
   `personal-<area>-principles` (`PRINCIPLES_SKILLS.md` → *User-level principles skills*) and
@@ -70,7 +71,7 @@ error plainly, and ask the user whether to repair it to `no-repo-writes` or `pri
 
 ## Zero repo writes and mixed-repo precedence
 
-Once `mode.md` exists (with `no-repo-writes` or `private`), OR when a user declines initial setup
+Once `mode.md` exists (with `no-repo-writes` or `private`), or when a user declines initial setup
 or a surfaces-update offer on a repository that records no surfaces version:
 
 - **Zero writes inside the repository tree:** no shipped skill creates or modifies `CONTEXT.md`,
@@ -106,9 +107,7 @@ or a surfaces-update offer on a repository that records no surfaces version:
 - Never create `CLAUDE.local.md` or edit `.gitignore` inside a team repository — local repo files
   break across git worktrees and risk accidental staging. If the user wants plain non-manifest-dev
   agents to notice a `private` store, offer one optional line under `## Private project notes` in
-  their active user context file (`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.override.md` else
-  `AGENTS.md`, `~/.config/opencode/AGENTS.md`, `~/.pi/agent/AGENTS.override.md` else `AGENTS.md`,
-  `~/.gemini/config/AGENTS.md` / `GEMINI.md`, or printed for Cursor Settings → Rules).
+  their active user context file (per `PRINCIPLES_SKILLS.md` → *User-level principles skills*).
 - **Output-channel privacy:** private per-repo surfaces, `mode.md`, and local home-directory paths
   in any form (`~/...`, `$HOME/...`, or resolved absolute paths) are strictly local and never
   appear in commits, pull request descriptions, pull request reviews (including the author's own

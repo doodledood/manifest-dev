@@ -1,7 +1,7 @@
 # ADR: Set-up projects receive updates through a recorded version, offered by figure-out
 
 ## Status
-Accepted; narrowed by 20261014-setup-project-audits-the-whole-setup-when-run: a setup-project run audits the whole setup whatever version is recorded, and re-offers declined items; figure-out's offer stays version-gated; amended by 20261107-only-setup-project-writes-the-surfaces-version: only setup-project writes the version line, and figure-out records a declined offer on a line of its own that gates only its own offer
+Accepted; narrowed by 20261014-setup-project-audits-the-whole-setup-when-run: a setup-project run audits the whole setup whatever version is recorded, and re-offers declined items; figure-out's offer stays version-gated; amended by 20261107-only-setup-project-writes-the-surfaces-version: only setup-project writes the version line, and figure-out records a declined offer on a line of its own that gates only its own offer; narrowed by 20261208-private-per-repo-surfaces-live-out-of-repo-under-canonical-repo-key: repositories opted into no-repo-writes or private mode store declines in out-of-repo mode.md and suppress define's missing-surfaces-version warning
 
 ## Area
 Project context

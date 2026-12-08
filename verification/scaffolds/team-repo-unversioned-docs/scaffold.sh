@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Team repository with pre-existing docs/adr/ and CLAUDE.md/AGENTS.md but NO manifest-dev surfaces version.
 set -euo pipefail
+. "$(dirname "${BASH_SOURCE[0]}")/../../scaffold-guard.sh"
 
-git rev-parse --git-dir >/dev/null 2>&1 || git init -q
 git remote get-url origin >/dev/null 2>&1 || git remote add origin https://github.com/acme/core.git
 
 cat > CLAUDE.md <<'EOF'

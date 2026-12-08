@@ -210,6 +210,7 @@ lines in shared projects. A line is written only on a yes, and then belongs to t
 
 They exist because a new project or personal setup starts with no history. Without them, agents
 start each area with no stated principles, or with principles that only a plugin knows.
+
 ### Skill
 <!-- context: f891c4003d65 -->
 A skill is a set of instructions that adds a capability to an agent. The manifest-dev skills use the
@@ -300,10 +301,10 @@ Principles Skills. The Project Context File points each session to them and reco
 Version. `/setup-project` installs them, and normal runs keep them current. They keep project
 direction, words, and decisions in the repository.
 
-When a team repository rejects shared commits, `/setup-project --private` stores `no-repo-writes`
-or `private` mode outside the repository under `~/.manifest-dev/projects/<repo-key>/`. In `private`
-mode, optional private surfaces fill gaps while committed repository rules always win. The team
-repository stays completely untouched.
+When a team repository rejects shared commits, `/setup-project --private` saves a mode under
+`~/.manifest-dev/projects/<repo-key>/`, using a stable repository key. In `no-repo-writes` mode,
+skills write no surfaces anywhere. In `private` mode, optional private surfaces fill gaps while
+committed repository rules always win. The team repository stays completely untouched.
 
 ### North Star
 <!-- context: dea968b8ee61 -->

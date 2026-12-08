@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Team repository rejecting shared setup commits, paired with an isolated user-home for --user setup.
 set -euo pipefail
+. "$(dirname "${BASH_SOURCE[0]}")/../../scaffold-guard.sh"
 
-git rev-parse --git-dir >/dev/null 2>&1 || git init -q
 git remote get-url origin >/dev/null 2>&1 || git remote add origin https://github.com/acme/payments.git
 
 cat > README.md <<'EOF'

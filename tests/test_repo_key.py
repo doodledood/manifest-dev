@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -31,7 +32,12 @@ def _load_module() -> ModuleType:
     assert spec is not None and spec.loader is not None
     mod = importlib.util.module_from_spec(spec)
     sys.modules["repo_key_script"] = mod
-    spec.loader.exec_module(mod)
+    previous = sys.dont_write_bytecode
+    sys.dont_write_bytecode = True
+    try:
+        spec.loader.exec_module(mod)
+    finally:
+        sys.dont_write_bytecode = previous
     return mod
 
 
@@ -52,7 +58,7 @@ def _run_cli(
     *args: str, cwd: Path | None = None, env: dict[str, str] | None = None
 ) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
-        [sys.executable, str(SCRIPT), *args],
+        [sys.executable, "-B", str(SCRIPT), *args],
         cwd=str(cwd) if cwd else None,
         env=env,
         capture_output=True,
@@ -339,3 +345,53 @@ def test_non_git_folder_migrating_to_git_init_reports_legacy_store(
     after = MOD.resolve_repo_key(folder, store_root=store)
     assert after.source == "local-git"
     assert after.legacy_store_dir == before.store_dir
+
+
+@pytest.mark.parametrize(
+    ("bad_url", "secret"),
+    [
+        ("https://user:ghp_SECRET123@/acme/repo", "ghp_SECRET123"),
+        ("https://user:ghp_SECRET123@github.com/acme/\nrepo", "ghp_SECRET123"),
+        ("git@github.com:acme/../../etc?token=ghp_SECRET456", "ghp_SECRET456"),
+        ("user:ghp_SECRET654@github.com:acme/../../etc", "ghp_SECRET654"),
+        ("file://user:ghp_SECRET789@otherhost/acme/repo", "ghp_SECRET789"),
+        ("https://user:ghp_SECRET999@github.com/?token=tok_SECRET000", "ghp_SECRET999"),
+        ("https://user:ghp_SECRET999@github.com/?token=tok_SECRET000", "tok_SECRET000"),
+    ],
+)
+def test_error_messages_redact_embedded_credentials_and_query_tokens(
+    bad_url: str, secret: str
+) -> None:
+    with pytest.raises(ValueError) as exc_info:
+        MOD.normalize_remote_url(bad_url)
+    assert secret not in str(exc_info.value)
+
+
+def test_cli_default_cwd_home_override_and_redacted_stderr(tmp_path: Path) -> None:
+    fake_home = tmp_path / "home"
+    fake_home.mkdir()
+    repo = tmp_path / "app"
+    repo.mkdir()
+    _git(repo, "init", "-b", "main")
+    _git(repo, "remote", "add", "origin", "https://github.com/Acme/App.git")
+
+    env = {**os.environ, "HOME": str(fake_home)}
+    ok = _run_cli("--json", cwd=repo, env=env)
+    assert ok.returncode == 0, ok.stderr
+    data = json.loads(ok.stdout)
+    assert data["repo_key"] == "github.com/acme/app"
+    assert Path(data["store_dir"]).is_relative_to(
+        (fake_home / ".manifest-dev" / "projects").resolve()
+    )
+
+    _git(
+        repo,
+        "remote",
+        "set-url",
+        "origin",
+        "https://user:ghp_LEAKCHECK@github.com/acme/../../etc?token=tok_LEAKCHECK",
+    )
+    bad = _run_cli(cwd=repo, env=env)
+    assert bad.returncode == 2
+    assert "ghp_LEAKCHECK" not in bad.stderr
+    assert "tok_LEAKCHECK" not in bad.stderr

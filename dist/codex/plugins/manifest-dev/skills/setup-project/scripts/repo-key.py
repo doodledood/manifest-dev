@@ -103,25 +103,47 @@ def _validate_host(host: str, port: int | None, scheme: str) -> str:
     return host_token
 
 
+def _redact_url(raw: str) -> str:
+    """Strip embedded userinfo credentials and query/fragment tokens before logging errors."""
+    no_query = re.split(r"[?#]", raw, maxsplit=1)[0]
+    if "://" in no_query:
+        scheme, rest = no_query.split("://", 1)
+        authority, sep, path = rest.partition("/")
+        if "@" in authority:
+            _, host_part = authority.rsplit("@", 1)
+            authority = f"<redacted>@{host_part}"
+        return f"{scheme}://{authority}{sep}{path}"
+    if "@" in no_query and ":" in no_query:
+        head, colon, tail = no_query.partition(":")
+        if "@" in head:
+            _, host_part = head.rsplit("@", 1)
+            return f"<redacted>@{host_part}{colon}{tail}"
+    return no_query
+
+
 def _validate_path_segments(raw_path: str) -> list[str]:
     stripped_query = re.split(r"[?#]", raw_path, maxsplit=1)[0]
     decoded = unquote(stripped_query)
     if CONTROL_CHARS.search(decoded) or "\\" in decoded:
-        raise ValueError(f"unsafe characters in remote path: {raw_path!r}")
+        raise ValueError(f"unsafe characters in remote path: {stripped_query!r}")
     trimmed = decoded.strip("/")
     if trimmed.lower().endswith(".git"):
         trimmed = trimmed[:-4].rstrip("/")
     if not trimmed:
-        raise ValueError(f"empty remote repository path: {raw_path!r}")
+        raise ValueError(f"empty remote repository path: {stripped_query!r}")
     segments: list[str] = []
     for part in trimmed.split("/"):
         if not part or part in (".", ".."):
-            raise ValueError(f"unsafe remote path segment {part!r} in {raw_path!r}")
+            raise ValueError(
+                f"unsafe remote path segment {part!r} in {stripped_query!r}"
+            )
         # Encode literal spaces (e.g., Azure DevOps projects like "My%20Project") after
         # checking unquoted traversal segments so paths remain shell-safe and distinct from `-`.
         seg = part.lower().replace(" ", "%20")
         if not SEGMENT_RE.match(seg):
-            raise ValueError(f"unsafe remote path segment {part!r} in {raw_path!r}")
+            raise ValueError(
+                f"unsafe remote path segment {part!r} in {stripped_query!r}"
+            )
         segments.append(seg)
     return segments
 
@@ -130,11 +152,13 @@ def is_local_remote(raw_url: str) -> Path | None:
     """Return a Path when `raw_url` names a local filesystem remote, else None."""
     url = raw_url.strip()
     if CONTROL_CHARS.search(url):
-        raise ValueError(f"control characters in remote URL: {raw_url!r}")
+        raise ValueError(f"control characters in remote URL: {_redact_url(raw_url)!r}")
     if url.lower().startswith("file://"):
         parsed = urlsplit(url)
         if parsed.netloc and parsed.netloc.lower() != "localhost":
-            raise ValueError(f"unsupported remote file host in {raw_url!r}")
+            raise ValueError(
+                f"unsupported remote file host in {_redact_url(raw_url)!r}"
+            )
         return Path(unquote(parsed.path))
     if WINDOWS_DRIVE_RE.match(url):
         return Path(url)
@@ -152,7 +176,7 @@ def normalize_remote_url(raw_url: str) -> str | None:
     if not url:
         raise ValueError("empty remote URL")
     if CONTROL_CHARS.search(url):
-        raise ValueError(f"control characters in remote URL: {raw_url!r}")
+        raise ValueError(f"control characters in remote URL: {_redact_url(raw_url)!r}")
     if is_local_remote(url) is not None:
         return None
 
@@ -162,7 +186,7 @@ def normalize_remote_url(raw_url: str) -> str | None:
         if scheme not in SUPPORTED_SCHEMES:
             raise ValueError(f"unsupported remote URL scheme: {scheme!r}")
         if not parsed.hostname:
-            raise ValueError(f"missing host in remote URL: {raw_url!r}")
+            raise ValueError(f"missing host in remote URL: {_redact_url(raw_url)!r}")
         host_seg = _validate_host(parsed.hostname, parsed.port, scheme)
         segments = _validate_path_segments(parsed.path)
         return f"{host_seg}/{'/'.join(segments)}"
@@ -173,7 +197,7 @@ def normalize_remote_url(raw_url: str) -> str | None:
         segments = _validate_path_segments(scp.group("path"))
         return f"{host_seg}/{'/'.join(segments)}"
 
-    raise ValueError(f"unrecognized remote URL: {raw_url!r}")
+    raise ValueError(f"unrecognized remote URL: {_redact_url(raw_url)!r}")
 
 
 def _run_git(target: Path, *args: str) -> subprocess.CompletedProcess[str]:
@@ -276,7 +300,7 @@ def resolve_repo_key(target: Path, store_root: Path | None = None) -> RepoKeyRes
         )
 
     chosen_remote = "origin" if "origin" in remotes else sorted(remotes)[0]
-    url_proc = _run_git(resolved_target, "remote", "get-url", chosen_remote)
+    url_proc = _run_git(resolved_target, "remote", "get-url", "--", chosen_remote)
     if url_proc.returncode != 0 or not url_proc.stdout.strip():
         raise RuntimeError(
             f"failed to read URL for git remote {chosen_remote!r}: {url_proc.stderr.strip()}"

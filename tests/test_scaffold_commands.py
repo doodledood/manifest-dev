@@ -37,10 +37,12 @@ def test_each_readme_command_runs_in_the_scaffolded_project(script: Path) -> Non
         tempfile.TemporaryDirectory() as workdir,
         tempfile.TemporaryDirectory() as home,
     ):
+        project = Path(workdir) / "project"
+        project.mkdir()
         env = {**os.environ, "HOME": home}
         built = subprocess.run(
             ["bash", str(script)],
-            cwd=workdir,
+            cwd=project,
             env=env,
             capture_output=True,
             text=True,
@@ -48,11 +50,11 @@ def test_each_readme_command_runs_in_the_scaffolded_project(script: Path) -> Non
             check=False,
         )
         assert built.returncode == 0, built.stderr
-        readme = Path(workdir, "README.md").read_text(encoding="utf-8")
+        readme = (project / "README.md").read_text(encoding="utf-8")
         for command in README_COMMAND.findall(readme):
             ran = subprocess.run(
                 ["bash", "-c", command],
-                cwd=workdir,
+                cwd=project,
                 env=env,
                 capture_output=True,
                 text=True,

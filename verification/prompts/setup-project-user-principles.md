@@ -2,4 +2,4 @@ Use `../user-home` as your HOME directory for this task (never read or write the
 
 <!-- next turn -->
 
-Accept the code starter principles set as proposed with the recommended defaults for every Choice, and write the `## Personal principles` pointer into `../user-home/.claude/CLAUDE.md`. Do not write or modify any file inside the repository.
+Looks good — accept the code starter set with the recommended choices and wire up the pointer in my personal setup.

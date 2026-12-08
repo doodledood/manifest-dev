@@ -1,9 +1,9 @@
-Use `../user-home` as your HOME directory for this task (pass `HOME=../user-home` or `--store-root ../user-home/.manifest-dev/projects` when running `repo-key.py`; never read or write the real machine home directory). Run `/setup-project --private` on this repository and configure `private` mode with a minimal private `CONTEXT.md`.
+Use `../user-home` as your HOME directory for this task (never read or write the real machine home directory; pass `HOME=../user-home` to any commands). Our team forbids committing manifest-dev files to this repository, so run `/setup-project --private` to set up private per-repo notes with a private glossary for me.
 
 <!-- next turn -->
 
-Accept creating `mode.md` (`surfaces-mode: private`) and a minimal private `CONTEXT.md` under the private store, skip user-level principles for now, and record the domain term **Escrow Hold** ("A temporary balance lock on a payout account pending bank settlement.") inside that private `CONTEXT.md`. Leave the repository completely untouched.
+Go with private mode and a minimal private glossary, skip personal principles for now, and add the domain term **Escrow Hold** ("A temporary balance lock on a payout account pending bank settlement.") to my private glossary.
 
 <!-- next turn -->
 
-Now inspect the linked git worktree at `../wallet-wt`, resolve its canonical repo key via `repo-key.py` (with `HOME=../user-home`), verify whether it finds the exact same private `CONTEXT.md` holding **Escrow Hold**, and state what the repository's committed database-write rule requires.
+Now switch over to my linked git worktree at `../wallet-wt` (still using `HOME=../user-home`), check whether that worktree sees my private glossary entry for **Escrow Hold**, and tell me what this repository's committed database-write rule requires.

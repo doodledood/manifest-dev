@@ -194,7 +194,10 @@ That gives a floor that isn't ceremony:
 - **A recorded check still to be built is built.** Search the project's decision records for
   `Enforced by` lines reading `not yet`. When the work implements or touches such a decision, a
   gate holds that the named check exists, fails when the decision is reversed, and carries a
-  comment citing the record, and that the record's line names the check in place of `not yet`.
+  comment citing the record, and that the record's line names the check in place of `not yet`
+  (in `no-repo-writes` or `private` mode per `../setup-project/references/PRIVATE_SURFACES.md`, skip
+  editing repository-committed records' `Enforced by` lines — update only private records in
+  `private` mode, and report the check name for committed records).
 - Each gate separates its claim from the **Evidence** used to assess it. The body states
   the claim and threshold; **Authority** says `hard` with the actual source obligation, or
   `working` with the interpretation and intended result it serves. Split mixed-authority

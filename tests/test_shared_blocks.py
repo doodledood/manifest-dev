@@ -145,6 +145,7 @@ def _shipped() -> dict[str, str]:
 # Holds the decision in docs/adr/20261012-unattended-runs-flag-the-users-calls-by-disagreement-not-confidence.md.
 # Holds the decision in docs/adr/20261206-every-call-and-finding-brings-the-projects-direction-to-bear.md.
 # Holds in part docs/adr/20261207-starter-principles-pstack-fit-pass-handles-and-concrete-citation-surfaces-v32.md.
+# Holds in part docs/adr/20261208-user-level-principles-skills-use-personal-prefix-and-yield-to-repos.md.
 @pytest.mark.parametrize("name", sorted(BLOCKS))
 def test_block_is_verbatim_in_each_file(name: str) -> None:
     text, _, files = BLOCKS[name]

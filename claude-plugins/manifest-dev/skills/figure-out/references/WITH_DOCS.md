@@ -64,7 +64,8 @@ A principles skill is a project skill named `<area>-principles` — or a portabl
   method's test: offer, once, to move it to its home or remove it.
 - **User-level starter update** — when installed `personal-<area>-principles` skills carry
   `<!-- starter-principles vN -->` older than a version in `CHANGES.md` whose `changes/vM.md`
-  changed a starter-principles set (and newer than any decline in `~/.manifest-dev/personal-state.md`),
+  changed a starter-principles set for an installed area or added a new starter set (and newer than
+  any decline in `~/.manifest-dev/personal-state.md`),
   offer `setup-project --user` once; on decline, record `<!-- setup-project personal-principles update declined through vM -->`
   in `~/.manifest-dev/personal-state.md`, never in any repository or project context file.
 - **Session end** — `TASTE.md`'s session-end sweep gathers this session's area candidates too;
@@ -113,7 +114,7 @@ Cadence is this file's alone. A project may set what deserves a record and how i
 
 > *"This looks worth recording — [name the category and the Decision Test result]. Want me to write it up?"*
 
-On accept: write it as the loaded conventions specify — including their whole act, which is the new record plus restatusing whatever it supersedes plus refreshing the index, not the new file alone. Capture alternatives from the conversation you just had — if the user picked B over A, that's exactly what goes in the Alternatives Considered section. If alternatives weren't articulated, ask before writing: *"What did we consider and reject? I want to capture that in Alternatives."*
+On accept: write it as the loaded conventions specify — including their whole act, which is the new record plus restatusing whatever it supersedes plus refreshing the index, not the new file alone. In `no-repo-writes` mode, offer no file write and carry the proposed record in the Read; in `private` mode, write and rebuild the index strictly under `~/.manifest-dev/projects/<repo-key>/docs/adr/` and never restatus or supersede a committed repository ADR (name that recommendation in the Read instead). Capture alternatives from the conversation you just had — if the user picked B over A, that's exactly what goes in the Alternatives Considered section. If alternatives weren't articulated, ask before writing: *"What did we consider and reject? I want to capture that in Alternatives."*
 
 **A rejection is offered the moment it lands.** When the user rejects a proposal a later run could raise again — work, a spend, a design, a change — offer its rejection record in the same turn, as `../../ticket-up/references/AUTHORITY.md` → *A rejection stays rejected* says: show the exact record, with their words for what and why, or that they gave no reason, and write it on their yes. Offer it whatever the loaded bar says of a decision's impact: a rejection is worth recording whatever its kind. That reference also says what is not a rejection.
 
@@ -162,7 +163,9 @@ bet, and the branches below apply to it:
   any delegation. A position change always clears the record's bar.
 - **A finding weakens a position without settling it** → lower the state inline, no offer
   needed (evidence → hypothesis), appending one line naming what would settle it. Never
-  touch the position's words.
+  touch the position's words. In `no-repo-writes` mode, or for a repository-committed
+  `NORTH_STAR.md` in `private` mode, never edit the repository file; return the proposed
+  status change or clash in the Read instead.
 - **A finding resolves an `empty` or `hypothesis` position** → present the grounds and the
   filled line. An authorized ruling writes it with the state its grounding earns — `evidence`
   with its date when something happened in the world, `ruled` for a choice with its actual decider

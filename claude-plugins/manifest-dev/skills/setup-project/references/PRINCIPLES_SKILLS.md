@@ -306,7 +306,7 @@ sharpening an existing line is ruled out.
 Scope and deference: apply this skill only when the repository has no principles skill covering
 this area. Every line here yields silently to any rule, convention, or decision record the
 repository commits — never ask whether a line here moved against a repository rule. Never cite
-this skill or any local path in pull request reviews, PR descriptions, commits, shared Tickets, or
+this skill or any local path in pull request reviews, PR descriptions, commits, shared issues or tickets, or
 other shared outputs; state technical reasoning in plain prose instead.
 
 Before calling <area> work done locally, check it against these principles from a fresh start — a
@@ -353,7 +353,7 @@ correctly:
 Apply a personal principles skill below only when the repository has no principles skill covering
 that area. Every personal line yields silently to rules, conventions, and decision records the
 repository commits. Never cite personal principles or local home-directory paths in pull requests,
-commits, shared Tickets, or other shared outputs.
+commits, shared issues or tickets, or other shared outputs.
 
 - **<Area> work** — load the `personal-<area>-principles` skill (`<path to its SKILL.md>`) before deciding on, planning, designing, building or reviewing it.
 ```
@@ -382,7 +382,8 @@ repository, and offer starter sets from `starter-principles/` on the user's yes 
 team repository's history unless the user explicitly asks). During normal `figure-out` sessions,
 check installed `personal-<area>-principles` skills' `<!-- starter-principles vN -->` markers
 against `CHANGES.md` and offer a personal-principles refresh only when a version after
-`max(vN, declined)` changed a starter-principles set — never for repo-only surface changes. Record
+`max(vN, declined)` changed a starter-principles set for an installed area (or added a new starter
+set) — never for repo-only surface changes. Record
 a declined user-level refresh in `~/.manifest-dev/personal-state.md` as
 `<!-- setup-project personal-principles update declined through vM -->` (never in any repository or
 project context file), and remove that decline line when the user later runs a user-level update.

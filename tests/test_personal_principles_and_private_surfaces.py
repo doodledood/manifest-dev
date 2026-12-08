@@ -132,6 +132,7 @@ def test_entry_points_support_user_and_private_modes_and_respect_existing_mode()
         "`--user`",
         "`--private`",
         "references/PRIVATE_SURFACES.md",
+        "Private per-repo update",
         "pending `legacy_store_dir/mode.md`",
         "Unversioned existing repository with a person present",
         "scripts/repo-key.py",
@@ -141,6 +142,13 @@ def test_entry_points_support_user_and_private_modes_and_respect_existing_mode()
     update = _read(CORE / "setup-project" / "references" / "UPDATE.md")
     assert "User-level principles update" in update
     assert "Private per-repo update" in update
+    assert (
+        "every offered item for an audited skill has an answer (including declines)"
+        in update
+    )
+
+    principles = _read(CORE / "setup-project" / "references" / "PRINCIPLES_SKILLS.md")
+    assert "shared issues or tickets" in principles
 
     create = _read(CORE / "create-principles-skill" / "SKILL.md")
     assert "--user" in create
@@ -160,26 +168,83 @@ def test_no_repo_writes_and_private_mode_guarded_across_all_writers() -> None:
         "honoring `legacy_store_dir/mode.md` as active zero-repo-writes",
         "In `no-repo-writes` or `private` mode, never edit repository recipes",
         "`no-repo-writes`, and `private` modes suppress repository writes",
+        "never restatus or supersede a committed repository ADR",
+        "for a repository-committed `NORTH_STAR.md` in `private` mode, never edit the repository file",
         "User-level starter update",
         "~/.manifest-dev/personal-state.md",
     ):
         assert clause in with_docs, f"WITH_DOCS.md lost {clause!r}"
 
     for rel, needle in (
-        ("figure-out/references/RECALL.md", "mode.md` is `no-repo-writes`"),
-        ("figure-out/references/autonomous.md", "mode.md` is `no-repo-writes`"),
+        (
+            "figure-out/references/RECALL.md",
+            "PRIVATE_SURFACES.md`) is `no-repo-writes`",
+        ),
+        (
+            "figure-out/references/autonomous.md",
+            "PRIVATE_SURFACES.md`) is `no-repo-writes`",
+        ),
         ("figure-out/references/TASTE.md", "no-repo-writes` or `private` mode"),
         ("define/references/TASTE_ON_REVERSAL.md", "no-repo-writes` or `private` mode"),
-        ("ticket-up/references/AUTHORITY.md", "mode.md` is `no-repo-writes`"),
+        (
+            "ticket-up/references/AUTHORITY.md",
+            "PRIVATE_SURFACES.md`) is `no-repo-writes`",
+        ),
         ("define/SKILL.md", "For a project not opted out via `mode.md`"),
+        (
+            "define/SKILL.md",
+            "skip editing repository-committed records' `Enforced by` lines",
+        ),
         (
             "do/SKILL.md",
             "in `no-repo-writes` or `private` mode, never write manifest-dev surfaces",
         ),
         (
+            "do/references/HARVEST.md",
+            "never edit a repository-committed decision record's `Enforced by` line",
+        ),
+        (
             "do/references/VERIFICATION.md",
             "never write a `Drift` marker or manifest-dev surface inside the repository",
+        ),
+        (
+            "audit-state-machines/SKILL.md",
+            "write an accepted rejection record under `~/.manifest-dev/projects/<repo-key>/docs/adr/` rather than inside the repository",
         ),
     ):
         text = _read(CORE / rel)
         assert needle in text, f"{rel} lost {needle!r}"
+
+    for audit_skill in (
+        "audit-ux/SKILL.md",
+        "audit-customer-friction/SKILL.md",
+        "audit-customer-anxiety/SKILL.md",
+    ):
+        text = _read(TOOLS / audit_skill)
+        assert (
+            "out-of-repo `no-repo-writes` mode" in text
+            and "write an accepted rejection record under `~/.manifest-dev/projects/<repo-key>/docs/adr/` rather than inside the repository"
+            in text
+        ), f"{audit_skill} lost out-of-repo rejection-record guard"
+
+
+def test_every_skill_referencing_repo_key_or_mode_points_to_private_surfaces_spec() -> (
+    None
+):
+    exempt = {
+        CORE / "setup-project" / "references" / "PRIVATE_SURFACES.md",
+        CORE / "manifest-dev-help" / "references" / "GLOSSARY.md",
+    }
+    missing: list[str] = []
+    for base in (CORE, TOOLS):
+        for path in sorted(base.rglob("*.md")):
+            if path in exempt or "evals" in path.parts:
+                continue
+            text = path.read_text(encoding="utf-8")
+            if ("mode.md" in text or "<repo-key>" in text) and (
+                "PRIVATE_SURFACES.md" not in text
+            ):
+                missing.append(path.relative_to(ROOT).as_posix())
+    assert (
+        not missing
+    ), f"files referencing mode.md/<repo-key> without PRIVATE_SURFACES.md: {missing}"

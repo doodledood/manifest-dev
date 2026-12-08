@@ -83,7 +83,7 @@ on your team do not have to use any level. Stop at the level that fits your proj
 |---|---|---|---|
 | 1. One skill | Use one skill alone, for example `/figure-out` on a question. | A better answer or review, with no setup. | Nothing in the project. |
 | 2. One piece of work | Use `/figure-out`, `/define` and `/do`, or `/auto`. | A result with evidence for each gate. | More tokens and time at the start. The Manifest and its log stay outside the repository. |
-| 3. Project Surfaces | Use `/setup-project` one time. | Each session starts from the direction, words, decisions, and checks of the project. | Files in the repository that your team can see. |
+| 3. Project Surfaces | Use `/setup-project` once (or `--user` / `--private` when teams reject shared files). | Each session starts from shared direction, words, decisions, and checks, or from personal rules. | Shared files in the repository, or private files outside it. |
 | 4. A shared queue | Write work with `/ticket-up` and take it with `/next-ticket`. | The next work is in a store, not in the head of one person. | A Ticket Store: GitHub Issues, files or your own tracker. |
 | 5. Coordination | Start `/orchestrate` with a queue or a stated outcome. Approve its plan, or use `--autonomous` within your chosen limits. | Separate inquiry and delivery jobs run as Tickets. Results guide the next move. Retained decisions and missing evidence stay visible. | Authority and evidence sources that fit the assignment. An existing host wake only when you want automatic continuation. |
 
@@ -105,7 +105,7 @@ For example, delegate visual direction but retain acceptance of the rendered res
 
 | Skill | Use it to |
 |---|---|
-| `/setup-project` | Give a project its North Star, glossary and decision-record conventions, and add a verification harness unless you opt out. Run it again to find gaps. |
+| `/setup-project` | Give a project its North Star, glossary, decision-record conventions, and optional verification harness. Run it again to find gaps. Use `--user` for personal principles or `--private` for out-of-repo mode. |
 | `/ticket-up` | Write work into your Ticket Store as Tickets. |
 | `/next-ticket` | Select the next Ticket, claim it, and see why it is first. |
 | `/run-ticket` | Investigate a Question or deliver Shaped work, keeping its result and progress on the same Ticket. |
@@ -113,7 +113,7 @@ For example, delegate visual direction but retain acceptance of the rendered res
 | `/figure-out-team` | Do the work of `/figure-out` with a team in a Slack channel or thread. |
 | `/review-code` | Review a change for one quality dimension. Manifest gates use it. |
 | `/audit-state-machines` | Find each state machine in a codebase, check each one with a model, and get the bugs it finds. It does not change code. |
-| `/create-principles-skill` | Make or refresh a project skill that holds how your team wants one area of work done, such as design. It uses what the team already said. |
+| `/create-principles-skill` | Make or refresh a project skill that holds how your team wants one area of work done, such as design. Use `--user` for a personal skill across repositories. |
 | `/review-writing` | Review text against its style standards. |
 | `/design` | Get design direction for a page, app, document or other visual work. |
 | `/review-design` | Review a design in the medium that it is for. |

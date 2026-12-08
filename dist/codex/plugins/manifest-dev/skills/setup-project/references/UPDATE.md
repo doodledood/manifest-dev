@@ -33,7 +33,7 @@ Under `--user`, run the update against the user's installed `personal-<area>-pri
 
 - Read each installed `personal-<area>-principles/SKILL.md`'s `<!-- starter-principles vN -->` comment (treating a missing comment as unversioned) and compare against `CHANGES.md` and `changes/vM.md` for versions after `vN` that changed a starter-principles set.
 - Offer only starter lines those skills lack (fitting by stated area and full-line coverage per `PRINCIPLES_SKILLS.md` → *Starter principles*), new starter areas the user wants, pruning of lines that fail the method's test, missing `## Personal principles` context-file pointers, and missing sibling-host symlinks.
-- Write only what the user explicitly accepts; update each touched skill's `<!-- starter-principles vN -->` to the newest surfaces version in `CHANGES.md` once answered; and clear any `<!-- setup-project personal-principles update declined through vM -->` line in `~/.manifest-dev/personal-state.md`. With no person present, write nothing and report candidates only.
+- Write only what the user explicitly accepts; once every offered item for an audited skill has an answer (including declines), update that skill's `<!-- starter-principles vN -->` to the newest surfaces version in `CHANGES.md` so answered offers are not repeated; and clear any `<!-- setup-project personal-principles update declined through vM -->` line in `~/.manifest-dev/personal-state.md`. With no person present, write nothing and report candidates only.
 
 ## Private per-repo update
 
