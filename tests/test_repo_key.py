@@ -357,6 +357,10 @@ def test_non_git_folder_migrating_to_git_init_reports_legacy_store(
         ("file://user:ghp_SECRET789@otherhost/acme/repo", "ghp_SECRET789"),
         ("https://user:ghp_SECRET999@github.com/?token=tok_SECRET000", "ghp_SECRET999"),
         ("https://user:ghp_SECRET999@github.com/?token=tok_SECRET000", "tok_SECRET000"),
+        ("user:ghp_SECRET2@github.com:acme/repo\x00", "ghp_SECRET2"),
+        ("user:ghp_SECRET3@github.com/acme/repo.git", "ghp_SECRET3"),
+        ("user:ghp_SECRET4@bad host:acme/repo.git", "ghp_SECRET4"),
+        ("https://user:ghp_SECRET6/acme/repo.git", "ghp_SECRET6"),
     ],
 )
 def test_error_messages_redact_embedded_credentials_and_query_tokens(
@@ -365,6 +369,85 @@ def test_error_messages_redact_embedded_credentials_and_query_tokens(
     with pytest.raises(ValueError) as exc_info:
         MOD.normalize_remote_url(bad_url)
     assert secret not in str(exc_info.value)
+
+
+@pytest.mark.parametrize(
+    "bad_url",
+    [
+        "git@[fe80::1%eth0]:acme/repo.git",
+        "git@[fe80::1%$(id)]:acme/repo.git",
+        "git@[fe80::1%a\\b]:acme/repo.git",
+        "https://[fe80::1%25$(id)]/acme/repo.git",
+        "file://",
+        "file://localhost",
+        "file:///tmp/repo%0asurfaces-mode:%20private",
+        "file:///tmp/repo%00evil",
+    ],
+)
+def test_rejects_ipv6_scope_ids_and_unsafe_or_empty_file_urls(bad_url: str) -> None:
+    with pytest.raises(ValueError):
+        MOD.normalize_remote_url(bad_url)
+
+
+def test_empty_legacy_dir_is_ignored_and_does_not_shadow_populated_pre_git_store(
+    tmp_path: Path,
+) -> None:
+    store = tmp_path / "store"
+    folder = tmp_path / "ledger"
+    folder.mkdir()
+
+    pre_git = MOD.resolve_repo_key(folder, store_root=store)
+    Path(pre_git.store_dir).mkdir(parents=True)
+    Path(pre_git.mode_file).write_text(
+        "surfaces-mode: no-repo-writes\n", encoding="utf-8"
+    )
+
+    _git(folder, "init", "-b", "main")
+    local_git = MOD.resolve_repo_key(folder, store_root=store)
+    # Create an empty local_git_store directory (e.g. from an interrupted migration).
+    Path(local_git.store_dir).mkdir(parents=True)
+
+    _git(folder, "remote", "add", "origin", "https://github.com/acme/ledger.git")
+    with_remote = MOD.resolve_repo_key(folder, store_root=store)
+    assert with_remote.legacy_store_dir == pre_git.store_dir
+
+    # Once pre_git_store is emptied too, neither empty directory is reported as legacy.
+    Path(pre_git.mode_file).unlink()
+    after_cleanup = MOD.resolve_repo_key(folder, store_root=store)
+    assert after_cleanup.legacy_store_dir is None
+
+
+def test_broken_git_marker_and_missing_git_fail_loud_instead_of_falling_back_to_local_dir(
+    tmp_path: Path,
+) -> None:
+    store = tmp_path / "store"
+    broken_wt = tmp_path / "broken-worktree"
+    broken_wt.mkdir()
+    (broken_wt / ".git").write_text(
+        "gitdir: /nonexistent/worktree/gitdir\n", encoding="utf-8"
+    )
+
+    with pytest.raises(RuntimeError):
+        MOD.resolve_repo_key(broken_wt, store_root=store)
+
+    cli = _run_cli(str(broken_wt), "--store-root", str(store))
+    assert cli.returncode == 2
+    assert "repo-key.py: error:" in cli.stderr
+
+    # Missing git executable in PATH must fail loud rather than silently returning local-dir.
+    no_git_env = {"HOME": str(tmp_path), "PATH": ""}
+    no_git = _run_cli(str(tmp_path), "--store-root", str(store), env=no_git_env)
+    assert no_git.returncode == 2
+    assert "repo-key.py: error:" in no_git.stderr
+
+
+def test_cli_handles_os_errors_cleanly_without_traceback(tmp_path: Path) -> None:
+    store = tmp_path / "store"
+    too_long = "a" * 5000
+    res = _run_cli(too_long, "--store-root", str(store))
+    assert res.returncode == 2
+    assert "repo-key.py: error:" in res.stderr
+    assert "Traceback" not in res.stderr
 
 
 def test_cli_default_cwd_home_override_and_redacted_stderr(tmp_path: Path) -> None:

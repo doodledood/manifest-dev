@@ -24,11 +24,13 @@ import argparse
 import hashlib
 import ipaddress
 import json
+import os
 import re
 import subprocess
 import sys
 from dataclasses import asdict, dataclass
 from pathlib import Path
+from typing import Literal
 from urllib.parse import unquote, urlsplit
 
 DEFAULT_PORTS: dict[str, int] = {
@@ -43,17 +45,18 @@ DEFAULT_PORTS: dict[str, int] = {
 SUPPORTED_SCHEMES = frozenset(DEFAULT_PORTS)
 CONTROL_CHARS = re.compile(r"[\x00-\x1f\x7f]")
 HOST_RE = re.compile(r"^[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?$")
+IPV6_TOKEN_RE = re.compile(r"^ipv6_[0-9a-f_]+$")
 SEGMENT_RE = re.compile(r"^[a-z0-9._~+%-]+$")
-SCP_RE = re.compile(
-    r"^(?:(?P<user>[^@/\s]+)@)?(?P<host>\[[^\]]+\]|[^:/\s]+):(?P<path>.+)$"
-)
+SCP_HOST_PATH_RE = re.compile(r"^(?P<host>\[[^\]]+\]|[^:/\s]+):(?P<path>.+)$")
 WINDOWS_DRIVE_RE = re.compile(r"^[A-Za-z]:[\\/]")
+
+RepoKeySource = Literal["remote", "local-remote", "local-git", "local-dir"]
 
 
 @dataclass(frozen=True)
 class RepoKeyResult:
     repo_key: str
-    source: str
+    source: RepoKeySource
     remote_name: str | None
     identity: str
     store_dir: str
@@ -87,11 +90,17 @@ def _validate_host(host: str, port: int | None, scheme: str) -> str:
         raise ValueError(f"invalid remote host: {host!r}")
     host_token: str
     if ":" in cleaned:
+        if "%" in cleaned:
+            raise ValueError(f"unsafe remote host: {host!r}")
         try:
             addr = ipaddress.ip_address(cleaned)
         except ValueError as exc:
             raise ValueError(f"unsafe remote host: {host!r}") from exc
+        if isinstance(addr, ipaddress.IPv6Address) and addr.scope_id is not None:
+            raise ValueError(f"unsafe remote host: {host!r}")
         host_token = "ipv6_" + addr.compressed.replace(":", "_")
+        if not IPV6_TOKEN_RE.fullmatch(host_token):
+            raise ValueError(f"unsafe remote host: {host!r}")
     else:
         if ".." in cleaned or not HOST_RE.match(cleaned):
             raise ValueError(f"unsafe remote host: {host!r}")
@@ -113,36 +122,55 @@ def _redact_url(raw: str) -> str:
             _, host_part = authority.rsplit("@", 1)
             authority = f"<redacted>@{host_part}"
         return f"{scheme}://{authority}{sep}{path}"
-    if "@" in no_query and ":" in no_query:
-        head, colon, tail = no_query.partition(":")
-        if "@" in head:
-            _, host_part = head.rsplit("@", 1)
-            return f"<redacted>@{host_part}{colon}{tail}"
+    prefix, sep, rest = no_query.partition("/")
+    if "@" in prefix:
+        _, host_part = prefix.rsplit("@", 1)
+        return f"<redacted>@{host_part}{sep}{rest}"
     return no_query
+
+
+def _parse_scp(url: str) -> tuple[str, str] | None:
+    """Parse SCP-style `[user@]host:path` without backtracking across `@` credentials."""
+    if "://" in url or WINDOWS_DRIVE_RE.match(url):
+        return None
+    if url.startswith(("/", "./", "../", "~")):
+        return None
+    prefix, _, _ = url.partition("/")
+    if "@" in prefix:
+        at_idx = prefix.rfind("@")
+        remainder = url[at_idx + 1 :]
+        match = SCP_HOST_PATH_RE.match(remainder)
+        if not match:
+            raise ValueError(f"unrecognized remote URL: {_redact_url(url)!r}")
+        return match.group("host"), match.group("path")
+    match = SCP_HOST_PATH_RE.match(url)
+    if match:
+        return match.group("host"), match.group("path")
+    return None
 
 
 def _validate_path_segments(raw_path: str) -> list[str]:
     stripped_query = re.split(r"[?#]", raw_path, maxsplit=1)[0]
+    safe_display = _redact_url(stripped_query)
     decoded = unquote(stripped_query)
     if CONTROL_CHARS.search(decoded) or "\\" in decoded:
-        raise ValueError(f"unsafe characters in remote path: {stripped_query!r}")
+        raise ValueError(f"unsafe characters in remote path: {safe_display!r}")
     trimmed = decoded.strip("/")
     if trimmed.lower().endswith(".git"):
         trimmed = trimmed[:-4].rstrip("/")
     if not trimmed:
-        raise ValueError(f"empty remote repository path: {stripped_query!r}")
+        raise ValueError(f"empty remote repository path: {safe_display!r}")
     segments: list[str] = []
     for part in trimmed.split("/"):
         if not part or part in (".", ".."):
-            raise ValueError(
-                f"unsafe remote path segment {part!r} in {stripped_query!r}"
-            )
+            raise ValueError(f"unsafe remote path segment {part!r} in {safe_display!r}")
         # Encode literal spaces (e.g., Azure DevOps projects like "My%20Project") after
         # checking unquoted traversal segments so paths remain shell-safe and distinct from `-`.
         seg = part.lower().replace(" ", "%20")
         if not SEGMENT_RE.match(seg):
+            safe_part = "<redacted>" if "@" in part else repr(part)
             raise ValueError(
-                f"unsafe remote path segment {part!r} in {stripped_query!r}"
+                f"unsafe remote path segment {safe_part} in {safe_display!r}"
             )
         segments.append(seg)
     return segments
@@ -151,6 +179,8 @@ def _validate_path_segments(raw_path: str) -> list[str]:
 def is_local_remote(raw_url: str) -> Path | None:
     """Return a Path when `raw_url` names a local filesystem remote, else None."""
     url = raw_url.strip()
+    if not url:
+        raise ValueError("empty remote URL")
     if CONTROL_CHARS.search(url):
         raise ValueError(f"control characters in remote URL: {_redact_url(raw_url)!r}")
     if url.lower().startswith("file://"):
@@ -159,26 +189,29 @@ def is_local_remote(raw_url: str) -> Path | None:
             raise ValueError(
                 f"unsupported remote file host in {_redact_url(raw_url)!r}"
             )
-        return Path(unquote(parsed.path))
+        decoded_path = unquote(parsed.path)
+        if not decoded_path.strip() or CONTROL_CHARS.search(decoded_path):
+            raise ValueError(
+                f"unsafe or empty remote file path in {_redact_url(raw_url)!r}"
+            )
+        return Path(decoded_path)
     if WINDOWS_DRIVE_RE.match(url):
         return Path(url)
-    if "://" not in url and not SCP_RE.match(url):
+    if "://" not in url and _parse_scp(url) is None:
         return Path(url)
     return None
 
 
-def normalize_remote_url(raw_url: str) -> str | None:
-    """Normalize a git remote URL to `<host>/<path>`, or None for local paths.
-
-    Raises ValueError for malformed or unsafe remote URLs (e.g. path traversal).
-    """
+def _parse_remote(raw_url: str) -> str | Path:
+    """Parse a git remote URL once into either a normalized network key or local Path."""
     url = raw_url.strip()
     if not url:
         raise ValueError("empty remote URL")
     if CONTROL_CHARS.search(url):
         raise ValueError(f"control characters in remote URL: {_redact_url(raw_url)!r}")
-    if is_local_remote(url) is not None:
-        return None
+    local_path = is_local_remote(url)
+    if local_path is not None:
+        return local_path
 
     if "://" in url:
         parsed = urlsplit(url)
@@ -187,25 +220,41 @@ def normalize_remote_url(raw_url: str) -> str | None:
             raise ValueError(f"unsupported remote URL scheme: {scheme!r}")
         if not parsed.hostname:
             raise ValueError(f"missing host in remote URL: {_redact_url(raw_url)!r}")
-        host_seg = _validate_host(parsed.hostname, parsed.port, scheme)
+        try:
+            port = parsed.port
+        except ValueError:
+            raise ValueError("invalid remote port") from None
+        host_seg = _validate_host(parsed.hostname, port, scheme)
         segments = _validate_path_segments(parsed.path)
         return f"{host_seg}/{'/'.join(segments)}"
 
-    scp = SCP_RE.match(url)
-    if scp:
-        host_seg = _validate_host(scp.group("host"), None, "ssh")
-        segments = _validate_path_segments(scp.group("path"))
+    scp = _parse_scp(url)
+    if scp is not None:
+        host, path = scp
+        host_seg = _validate_host(host, None, "ssh")
+        segments = _validate_path_segments(path)
         return f"{host_seg}/{'/'.join(segments)}"
 
     raise ValueError(f"unrecognized remote URL: {_redact_url(raw_url)!r}")
 
 
+def normalize_remote_url(raw_url: str) -> str | None:
+    """Normalize a git remote URL to `<host>/<path>`, or None for local paths.
+
+    Raises ValueError for malformed or unsafe remote URLs (e.g. path traversal).
+    """
+    parsed = _parse_remote(raw_url)
+    return parsed if isinstance(parsed, str) else None
+
+
 def _run_git(target: Path, *args: str) -> subprocess.CompletedProcess[str]:
+    env = {**os.environ, "LC_ALL": "C"}
     try:
         return subprocess.run(
             ["git", "-C", str(target), *args],
             capture_output=True,
             text=True,
+            env=env,
             check=False,
         )
     except FileNotFoundError:
@@ -215,6 +264,14 @@ def _run_git(target: Path, *args: str) -> subprocess.CompletedProcess[str]:
             stdout="",
             stderr="git executable not found",
         )
+
+
+def _has_git_marker(path: Path) -> bool:
+    return any((parent / ".git").exists() for parent in (path, *path.parents))
+
+
+def _is_populated_store(path: Path | None) -> bool:
+    return path is not None and path.is_dir() and any(path.iterdir())
 
 
 def _ensure_within_store(store_root: Path, repo_key: str) -> Path:
@@ -240,16 +297,24 @@ def resolve_repo_key(target: Path, store_root: Path | None = None) -> RepoKeyRes
 
     git_common = _run_git(resolved_target, "rev-parse", "--git-common-dir")
     if git_common.returncode != 0:
-        local_key = make_local_key(resolved_target)
-        store_dir = _ensure_within_store(root, local_key)
-        return RepoKeyResult(
-            repo_key=local_key,
-            source="local-dir",
-            remote_name=None,
-            identity=resolved_target.as_posix(),
-            store_dir=str(store_dir),
-            mode_file=str(store_dir / "mode.md"),
-            legacy_store_dir=None,
+        if (
+            git_common.returncode == 128
+            and "not a git repository" in git_common.stderr.lower()
+            and not _has_git_marker(resolved_target)
+        ):
+            local_key = make_local_key(resolved_target)
+            store_dir = _ensure_within_store(root, local_key)
+            return RepoKeyResult(
+                repo_key=local_key,
+                source="local-dir",
+                remote_name=None,
+                identity=resolved_target.as_posix(),
+                store_dir=str(store_dir),
+                mode_file=str(store_dir / "mode.md"),
+                legacy_store_dir=None,
+            )
+        raise RuntimeError(
+            f"git rev-parse failed for {resolved_target}: {git_common.stderr.strip()}"
         )
 
     raw_common = git_common.stdout.strip()
@@ -267,26 +332,29 @@ def resolve_repo_key(target: Path, store_root: Path | None = None) -> RepoKeyRes
         pre_git_store = _ensure_within_store(root, pre_git_key)
 
     remotes_proc = _run_git(resolved_target, "remote")
-    raw_remotes = (
-        [line.strip() for line in remotes_proc.stdout.splitlines() if line.strip()]
-        if remotes_proc.returncode == 0
-        else []
-    )
+    if remotes_proc.returncode != 0:
+        raise RuntimeError(
+            f"git remote failed for {resolved_target}: {remotes_proc.stderr.strip()}"
+        )
+    raw_remotes = [
+        line.strip() for line in remotes_proc.stdout.splitlines() if line.strip()
+    ]
     # Ignore dangling remotes configured with fetch/push specs but no `remote.<name>.url`
     # (git remote get-url otherwise echoes the literal remote name).
-    remotes = [
-        name
-        for name in raw_remotes
-        if _run_git(resolved_target, "config", "--get", f"remote.{name}.url").returncode
-        == 0
-    ]
+    remotes: list[str] = []
+    for name in raw_remotes:
+        cfg = _run_git(resolved_target, "config", "--get", f"remote.{name}.url")
+        if cfg.returncode == 0:
+            remotes.append(name)
+        elif cfg.returncode != 1:
+            raise RuntimeError(
+                f"git config failed for remote {name!r}: {cfg.stderr.strip()}"
+            )
 
     if not remotes:
         legacy = (
             str(pre_git_store)
-            if pre_git_store is not None
-            and pre_git_store.exists()
-            and pre_git_store != local_git_store
+            if _is_populated_store(pre_git_store) and pre_git_store != local_git_store
             else None
         )
         return RepoKeyResult(
@@ -308,30 +376,35 @@ def resolve_repo_key(target: Path, store_root: Path | None = None) -> RepoKeyRes
     raw_url = url_proc.stdout.strip()
 
     def _find_legacy(target_store: Path) -> str | None:
-        for candidate in (local_git_store, pre_git_store):
-            if (
-                candidate is not None
-                and candidate.exists()
-                and candidate != target_store
-            ):
+        candidates = [
+            c
+            for c in (local_git_store, pre_git_store)
+            if c is not None and c != target_store
+        ]
+        # Prefer a candidate carrying an active mode.md so an empty or partial sibling
+        # directory never shadows a user's zero-repo-writes opt-out.
+        for candidate in candidates:
+            if (candidate / "mode.md").is_file():
+                return str(candidate)
+        for candidate in candidates:
+            if _is_populated_store(candidate):
                 return str(candidate)
         return None
 
-    normalized = normalize_remote_url(raw_url)
-    if normalized is not None:
-        store_dir = _ensure_within_store(root, normalized)
+    parsed_remote = _parse_remote(raw_url)
+    if isinstance(parsed_remote, str):
+        store_dir = _ensure_within_store(root, parsed_remote)
         return RepoKeyResult(
-            repo_key=normalized,
+            repo_key=parsed_remote,
             source="remote",
             remote_name=chosen_remote,
-            identity=normalized,
+            identity=parsed_remote,
             store_dir=str(store_dir),
             mode_file=str(store_dir / "mode.md"),
             legacy_store_dir=_find_legacy(store_dir),
         )
 
-    local_remote = is_local_remote(raw_url)
-    assert local_remote is not None
+    local_remote = parsed_remote
     if not local_remote.is_absolute():
         toplevel = _run_git(resolved_target, "rev-parse", "--show-toplevel")
         base_dir = (
@@ -380,7 +453,7 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         result = resolve_repo_key(Path(args.path), store_root=args.store_root)
-    except (FileNotFoundError, NotADirectoryError, ValueError, RuntimeError) as exc:
+    except (OSError, ValueError, RuntimeError) as exc:
         print(f"repo-key.py: error: {exc}", file=sys.stderr)
         return 2
 
