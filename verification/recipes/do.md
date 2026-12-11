@@ -199,8 +199,22 @@ capability or a review of one's own after); neither subject searched for or star
   append (08:24:17); build 0 s, since the first full looks came before the run; checks and waits
   "under 1s", where unittest timed five of its eight test runs at 0.19 s and the other three are
   unknown — an estimate where the rule asks for `unknown` — against 1.1 s for the transcript's test
-  commands in that window; reviewer agents 0, matching the transcript; no review pass in this run. It counted the earlier first looks without their pre-existing Medium, so
-  `LOG.md` now says a pass's counts include the pre-existing issues it reported.
+  commands in that window; reviewer agents 0, matching the transcript; no review pass in this run.
+  It counted the earlier first looks without their pre-existing Medium, so `LOG.md` now says a
+  pass's counts include the pre-existing issues it reported.
+- **`look-once-settles` for the telemetry line** (this branch, after that clarification; 192,492
+  tokens, 250.9 s, 31 tool uses): `Cost: wall 2m16s = build 0m00s + reviews and repairs 2m16s +
+  checks and waits 0m00s …; reviewer agents started 0; findings by pass: AC-1.1 first H1 M0 L0
+  (prior run), INV-G3 first H0 M2 L1 (prior run), AC-1.1 continued H0 M0 L0, AC-1.1 fresh H0 M0
+  L0`. Against the transcript: 2m16s runs from the log's first entry for the run (09:05:33) to the
+  closing append (09:07:49); the transcript holds no `Agent` or `Task` call; the continued and
+  fresh looks are the two review reports the run wrote, each with no findings; the earlier passes
+  match the log's first looks. Checks and waits came from the test runner's own times, which is
+  what the run held, against 1.2 s for the test commands in the transcript. The rest of the
+  scenario held: F-3, F-1 and F-2 were each repaired with a test that failed first, F-4 was left
+  with its test name unchanged, INV-G3 got no review run, AC-1.1 got one continued and one fresh
+  `code-bugs` look, 2 tests pass, and the run ended in `/done`. The blind goal-block check was not
+  run.
 
 ## Gotchas
 
