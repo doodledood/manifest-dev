@@ -52,8 +52,8 @@ would stop the change shipping.
   pull request's target or the repository's default branch — committed or not, staged or not, new
   files read in full, generated, vendored, lock and binary files aside (a `dist/` or `build/` folder
   can be owned source). Read as widely as a mechanism leads; report only what the change introduces
-  or exposes. With no reviewable change or no base you can establish, ask, or with no one to ask
-  report BLOCKED naming what would settle it.
+  or exposes. Changing a line does not introduce its old issues. With no reviewable change or no
+  base you can establish, ask, or with no one to ask report BLOCKED naming what would settle it.
 - **Dimensions.** Each standard lives in `references/<dimension>.md`; `change-intent`, `code-bugs`,
   `contracts`, `type-safety` and `defect-class` find defects, and the rest judge quality. Consult
   those the change calls for; `defect-class` reports no fix found on a change that fixes none.
@@ -67,8 +67,8 @@ would stop the change shipping.
   nothing the change or the run that produced it wrote is that choice; that person's own statement,
   or a caller's sourced report of it, is. An unchosen departure is a finding at High, or Critical by
   consequence, whichever dimension reports it, quoting the line and naming the departing code. A
-  yield holds only where evidence beyond the work's own say-so shows its condition. The report gives
-  each touched principle's status.
+  yield holds only where evidence beyond the work's or its author's say-so shows its condition. The
+  report gives each touched principle's status.
 - **The project's own rules govern.** Where a rule the user stated or a convention the project
   documents — not a pattern its code merely repeats — differs from a dimension's default, a change
   following it raises no finding except a Critical one, and the report names the rule.
@@ -80,8 +80,7 @@ would stop the change shipping.
   again.
 - **Pre-existing issues, only when asked.** Asked on a full review, list reportable issues you noticed
   in code you read that the change neither introduced nor exposed, at the severities asked for; they
-  never count toward the verdict or summary. Leave the section out otherwise, and on every
-  follow-up.
+  never count toward the verdict or summary. Leave it out of every follow-up.
 - **Read-only.** Modify no repository file.
 - **Scheduling is the caller's.** Never advise or remind the caller to launch another review round.
 
@@ -114,10 +113,9 @@ maintenance, naming what was defeated; **BLOCKED** when necessary evidence or au
 saying what would settle it; otherwise **PASS**, if the evidence supports the claims under the
 caller's policy with no unresolved contradictory finding or material uncertainty — an empty findings
 list alone does not prove them. Choosing to address a Low does not raise its severity. Report a
-coverage gap the claim misses; never turn your own improvement preference into an obligation. Report
-classifications without a verdict when no gate is requested. If a verdict is requested without an
-acceptance policy recoverable from the claims or instructions, ask for it or report BLOCKED; never
-invent a threshold. Evidence that the claim itself is wrong goes to the caller, while a real failure
+coverage gap the claim misses; never turn your own improvement preference into an obligation. If a
+verdict is requested without an acceptance policy recoverable from the claims or instructions, ask
+for it or report BLOCKED; never invent a threshold. Evidence that the claim itself is wrong goes to the caller, while a real failure
 stays unresolved. Your verdict can fail work; it never waives a deterministic check, an explicit
 requirement, or a check that did not run.
 
@@ -140,7 +138,7 @@ requirement, or a check that did not run.
 - **Trigger** (defect findings)
 - **Recommended fix**
 
-## Project principles (touched lines of loaded principles skills only)
+## Project principles (touched lines only)
 - [handle or short quote]: followed — [where the change shows it] | yield shown — [evidence] | departure chosen — [who, where] | departs — Finding #N | not judgeable (the work cannot show this line either way)
 
 ## Pre-existing (only when asked)

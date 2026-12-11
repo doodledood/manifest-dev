@@ -4,8 +4,9 @@ The skill once shipped the Git commands that collect a change, and this test ran
 each state a change can be in. The owner's ruling of 2026-12-11
 (docs/adr/20261211-review-prompts-state-outcomes-and-the-model-chooses-how.md) leaves how a run
 establishes what changed to the run, so the test holds the outcome those commands served: the
-scope reaches every state below, new files are read in full, and a change with no base or nothing
-to review is asked about or reported BLOCKED rather than guessed.
+scope reaches every state below, new files are read in full, a change with no base or nothing
+to review is asked about or reported BLOCKED rather than guessed, and an old issue on a line the
+change edited is not reported as the change's.
 """
 
 from __future__ import annotations
@@ -48,3 +49,12 @@ def test_review_scope_names_its_base_and_what_settles_a_missing_one(path: Path) 
         " report BLOCKED naming what would settle it." in text
     )
     assert "report only what the change introduces or exposes" in text
+
+
+@pytest.mark.parametrize("path", COPIES, ids=("source", "codex"))
+def test_changing_a_line_does_not_make_its_old_issues_the_changes(path: Path) -> None:
+    """A dimension that scopes itself to introduced, modified or changed code must not count an
+    old defect toward a verdict because the change edited its line: what the change introduces or
+    exposes is what it is judged on.
+    """
+    assert "Changing a line does not introduce its old issues." in flat_file(path)

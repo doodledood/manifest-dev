@@ -52,10 +52,11 @@ What a review owes, stated as outcomes:
   context that did not write it or, where the host offers none, by the run saying so, leaves nothing
   open at the gate's bar: each finding fixed with the fix checked against that finding (a test that
   fails without it where the finding names a behavior, otherwise a read), or rejected with a reason.
-  Then it stops: a fix's check reopens nothing settled, and a reviewer's call for another round
-  decides nothing unless a hard claim requires it. Work no look covered gets a look of its own, and
-  changed criteria start a new full look. The goal block `/do` arms carries this condition, so a
-  completion check that reads only the goal and the Manifest reads it too.
+  Then it stops: a fix's check reopens nothing settled, and a reviewer's call for another round, or
+  a working Evidence method naming one, decides nothing unless a hard claim requires it. Work no
+  look covered gets a look of its own, and changed criteria start a new full look. The goal block
+  `/do` arms, and the PR goal block `babysit-pr` arms in its place, carry this condition word for
+  word, so a completion check that reads only the goal and the Manifest reads it too.
 - **The cycle has an exit.** Repairs that keep raising new failures test the premise before another
   repair (`20261105-repairs-track-the-accepted-promise`, and the cascade step-back and scratch
   modeling of `20261201-look-again-convergence-uses-bounded-endings-scratch-modeling-and-cascade-step-backs`,
@@ -82,7 +83,7 @@ outranks a dimension's default in both directions; a departure is chosen only by
 authority over the line — authoring the change gives none, nothing the change or its run wrote is
 that choice, and that person's own statement or a caller's sourced report of it is; an unchosen
 departure is a finding at High, or Critical by consequence, whichever dimension reports it;
-a yield holds only on evidence beyond the work's own say-so; and the report gives each touched
+a yield holds only on evidence beyond the work's or its author's say-so; and the report gives each touched
 principle's status. `references/PROJECT_PRINCIPLES.md` is retired, and the method,
 `setup-project/references/PRINCIPLES_SKILLS.md` → *Using one*, stays the one full statement.
 `context-file-adherence` names the personal and local files a review reads as the user-level
@@ -114,8 +115,9 @@ file the host loads; the per-host table setup uses stays in `PRINCIPLES_SKILLS.m
 - Sibling reviewers are no longer told to stay independent until pooled, so a run that shares one
   reviewer's findings with another before it finishes can anchor it. Consolidation and the stopping
   condition stay; the first look's independence from the author stays.
-- Manifests written before this change carry look-once and look-again Evidence; `/do` reads that
-  Evidence as a working method, and only a hard claim binds a further pass.
+- Manifests written before this change carry look-once and look-again Evidence. `/do` reads it as
+  a working Evidence method, and one naming another round decides nothing unless a hard claim
+  requires it, so only a hard claim binds a further pass.
 
 ## Enforced by
 partly — `tests/test_review_fan_out.py` fails when a shipped prompt fixes a number of reviewers or
@@ -123,7 +125,9 @@ review contexts, requires one review call per dimension, or prescribes how to si
 review judges, and holds every such sentence `main` shipped before this change, with paraphrases, as
 cases it must catch; `tests/test_review_convergence.py::test_a_review_states_what_it_owes_and_when_it_is_done`
 and `test_review_code_states_what_a_review_owes_and_leaves_the_method` pin the outcomes in source and
-Codex copies; `tests/test_review_scope.py` holds `review-code`'s scope;
+Codex copies; `tests/test_goal_contract_blocks.py::test_every_manifest_goal_says_when_a_review_is_done_in_one_wording`
+holds the review-done paragraph in both Manifest goals, word for word; `tests/test_review_scope.py`
+holds `review-code`'s scope, an old issue on a changed line staying out of it;
 `tests/test_principles_skills.py::test_principles_skills_bound_post_fix_rechecks_without_fresh_sweep_loop`
 keeps the carried-forward principles closing check, and
 `test_review_code_states_the_principles_outcome_in_its_own_body` holds `review-code`'s statement of

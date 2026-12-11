@@ -55,6 +55,8 @@ Drive the pull request at <pr-url> until it is mergeable, a person merges it, or
 ```pr-goal-block
 Work until the Outcome and every current Acceptance Criterion and Global Invariant in the Manifest hold, each with fresh evidence, the workflow's bounded mandatory build work is settled, and completion has been reported.
 
+A judgment gate's review is done once a look at the finished change, by a context that did not write it or, where the host offers none, by the run saying so, leaves nothing open at the gate's bar, each finding fixed with the fix checked or rejected with a reason. Re-reviewing settled work is not owed.
+
 The Manifest changes only through the skill that wrote it, never by direct edit. Working claims and evidence methods may be revised on evidence while preserving the Outcome and hard requirements; those need their source's authorization to change. Overall plan approval does not harden agent choices. A changed claim or evidence method returns affected results unverified.
 
 Record compact checkpoint notes as work proceeds: what changed, what was verified, what remains, blockers.

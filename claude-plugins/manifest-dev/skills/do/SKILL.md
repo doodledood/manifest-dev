@@ -204,13 +204,13 @@ it or, where the host offers none, by the run saying so, leaves nothing open at 
 finding fixed, with the fix checked against that finding — a test that fails without it where the
 finding names a behavior, otherwise a read — or rejected with a reason. That look and those checks
 are the gate's fresh evidence; then stop. Re-reviewing settled work finds taste, not defects: a
-fix's check reopens nothing settled, and a reviewer's call for another round decides nothing unless
-a hard claim requires it. Work no look covered, such as work added afterward, gets a look of its
-own. When a judgment gate's criteria change, its next evaluation is a new full look. A later look is
-given the prior findings, dispositions, verified repairs and failed attempts, and judges what is
-outstanding and what changed since. How many reviewers, which dimensions together and in what order
-are yours. A deterministic gate re-runs in full. An evaluator cannot lower a bar; a justified
-working-claim change follows *Amendments*.
+fix's check reopens nothing settled, and a reviewer's call for another round, or a working Evidence
+method naming one, decides nothing unless a hard claim requires it. Work no look covered, such as
+work added afterward, gets a look of its own. When a judgment gate's criteria change, its next
+evaluation is a new full look. A later look is given the prior findings, dispositions, verified
+repairs and failed attempts, and judges what is outstanding and what changed since. How many
+reviewers, which dimensions together and in what order are yours. A deterministic gate re-runs in
+full. An evaluator cannot lower a bar; a justified working-claim change follows *Amendments*.
 
 A summary claim is not evidence. Check each finding against the artifact, its source obligation and
 concrete impact, and record it with your disposition and its support. Reject a false, inapplicable,

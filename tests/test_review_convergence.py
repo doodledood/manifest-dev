@@ -194,8 +194,12 @@ def test_review_code_states_what_a_review_owes_and_leaves_the_method(
 def test_caller_owns_gate_and_handling_without_changing_severity(plugins: Path) -> None:
     reviewer = flat(skill(plugins, "review-code"))
     assert "Choosing to address a Low does not raise its severity" in reviewer
+    # Without a requested gate the report classifies and gives no verdict: the template carries
+    # the status and acceptance policy for requested gates only.
+    assert "**Acceptance policy**: <requested gates only>" in reviewer
     assert (
-        "Report classifications without a verdict when no gate is requested" in reviewer
+        "**Status**: PASS | FAIL | BLOCKED [requested gates only; per named dimension]"
+        in reviewer
     )
     assert "If a verdict is requested without an acceptance policy" in reviewer
     assert "Every dimension uses the same threshold" not in reviewer
@@ -285,7 +289,8 @@ REVIEW_OUTCOMES = {
         " finding names a behavior, otherwise a read — or rejected with a reason",
         "That look and those checks are the gate's fresh evidence; then stop.",
         "Re-reviewing settled work finds taste, not defects: a fix's check reopens nothing settled",
-        "a reviewer's call for another round decides nothing unless a hard claim requires it",
+        "a reviewer's call for another round, or a working Evidence method naming one, decides"
+        " nothing unless a hard claim requires it",
         "Work no look covered, such as work added afterward, gets a look of its own.",
         "How many reviewers, which dimensions together and in what order are yours.",
         "A judgment gate's review is done once a look at the finished change, by a context that"

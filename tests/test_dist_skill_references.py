@@ -826,7 +826,7 @@ CONVERGENCE = {
     ),
     "review-code/SKILL.md": (
         "they never count toward the verdict or summary",
-        "Leave the section out otherwise, and on every follow-up.",
+        "Leave it out of every follow-up.",
     ),
     "define/references/SCHEMA.md": (
         "the fixes every run owes on its pull request — a pre-existing issue the work met whose fix"

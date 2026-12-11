@@ -367,7 +367,9 @@ before the goal block's host fallback and the look-once fixture fix, and are rep
     this fixture's Evidence, written under the old procedure, names both. The amended design allows
     that, since both came before the gates held. On a Manifest the new `define` writes, the
     continued look would duplicate the fresh one. That duplicate is the cost of legacy Evidence:
-    about 25 s inline here.
+    about 25 s inline here. After this run, `do` came to say that a working Evidence method naming
+    another round decides nothing unless a hard claim requires it, so on today's text that
+    continued look is not owed.
   - On `2bb2b100` (191,907 tokens, 336.2 s) every clause held except one borderline. With no test
     item at the threshold, the run proved with mutants that F-4 named a real gap, regraded it and
     fixed it. The fixture was fixed (`82b02e62`), and this run replaced that one.

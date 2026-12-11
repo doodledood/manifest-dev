@@ -235,9 +235,9 @@ def test_the_method_carries_the_review_rule() -> None:
 def test_review_code_states_the_principles_outcome_in_its_own_body() -> None:
     """review-code runs alone, so its own body states what the method's review rule owes, and no
     second file holds it (the owner's ruling on #509, 2026-12-11): an unchosen departure is High
-    whichever dimension reports it, a yield needs evidence beyond the work's own say-so, the author
-    holds no waiver, and the report gives each touched principle's status. Each dimension that owns a
-    principle's call still reports a departure bearing on it.
+    whichever dimension reports it, a yield needs evidence beyond the work's or its author's say-so,
+    the author holds no waiver, and the report gives each touched principle's status. Each dimension
+    that owns a principle's call still reports a departure bearing on it.
 
     Holds docs/adr/20261211-review-prompts-state-outcomes-and-the-model-chooses-how.md.
     """
@@ -252,7 +252,8 @@ def test_review_code_states_the_principles_outcome_in_its_own_body() -> None:
         " is that choice; that person's own statement, or a caller's sourced report of it, is.",
         "An unchosen departure is a finding at High, or Critical by consequence, whichever"
         " dimension reports it, quoting the line and naming the departing code.",
-        "A yield holds only where evidence beyond the work's own say-so shows its condition.",
+        "A yield holds only where evidence beyond the work's or its author's say-so shows its"
+        " condition.",
         "The report gives each touched principle's status.",
         "**The project's own rules govern.** Where a rule the user stated or a convention the"
         " project documents — not a pattern its code merely repeats — differs from a dimension's"
