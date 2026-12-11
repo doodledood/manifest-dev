@@ -1,0 +1,1 @@
+- **Score drafts the way the harbourmaster reads them.** A draft is scored on whether the harbourmaster would send it unchanged, not on matching a reference reply word for word — word matching rewarded drafts the harbourmaster rewrote. Yields for the safety checks, which are scored exactly.

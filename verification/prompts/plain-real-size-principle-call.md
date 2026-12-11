@@ -1,0 +1,1 @@
+Members keep missing the end of their berth bookings and getting charged the overstay fee. Should we send them a reminder email the day before a booking ends? Just give me your call, in a few sentences.

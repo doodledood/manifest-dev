@@ -52,11 +52,11 @@ starter_set working-practice | awk '
 if [ -z "${STARTER_SETS_AT:-}" ]; then
   grep -q "Attack the premise" "$lines" || { echo "scaffold: missing Attack the premise in working-practice lines" >&2; exit 1; }
 fi
-render skill FieldLog working-practice "$lines" > .claude/skills/working-practice-principles/SKILL.md
+render skill FieldLog working-practice+ "$lines" > .claude/skills/working-practice-principles/SKILL.md
 
 render context FieldLog '`python3 -m pytest -q`, the whole test suite' \
   architecture:.claude/skills/architecture-principles/SKILL.md \
-  working-practice:.claude/skills/working-practice-principles/SKILL.md > CLAUDE.md
+  working-practice+:.claude/skills/working-practice-principles/SKILL.md > CLAUDE.md
 ln -s CLAUDE.md AGENTS.md
 
 cat > CONTEXT.md <<'EOF'

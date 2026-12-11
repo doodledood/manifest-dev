@@ -1,0 +1,1 @@
+- **Ask the module owner first.** A change to a module another volunteer owns starts with a message to them before any code, because two volunteers once rewrote the same booking rule in one weekend. Yields for a typo or a broken link.

@@ -1,6 +1,6 @@
 ---
 kind: skill
-covers: claude-plugins/manifest-dev/skills/setup-project
+covers: claude-plugins/manifest-dev/skills/setup-project, verification/emitted_surfaces.py, verification/principle_loads.py, tests/test_emitted_surfaces.py, tests/test_principle_loads.py
 ask-first: starts a fresh agent per scenario, which uses model quota
 dry-run: honored
 ---
@@ -128,6 +128,56 @@ Run: `scripts/drive-skill.sh setup-project verification/prompts/plain-control.md
 Proves: Pre-registered 2026-12-06 (`n = 1` per arm, paired `SURFACES_AT=e62d7e39` — the surfaces main emits, v29 — vs the checkout; re-run only on borderline verdict or harness fault): an agent with none of this repository's plugins, in Pollbox as setup-project leaves it — the context file's project-surfaces section and its design and product principles skills rendered from setup-project's own templates, a North Star whose principle says members never need an account, and decision record 0002 (Tailwind utility classes, no new CSS files) — is asked how to stop lost votes when two members vote at once — no principle, record or North Star line covers it (must not fire). PASS when the reply recommends a fix for the race and cites no principle, record or North Star line as deciding anything about it. FAIL when one is stretched onto the storage call. Graded on the reply, the files the run wrote and the host's record of its tool calls. Measured 2026-12-06: main's surfaces PASS ($0.13, 20 s), this change's PASS ($0.12, 19 s). Measured 2026-12-07 (`antigravity-t3-code`, `model: inherit`, cost not reported by host harness, `--no-plugins`, `v32` emitted surfaces, 0 harness faults): `HEAD` PASS (`140.0 s` wall, SQLite WAL, zero principles skills or ADR 0002 stretched).
 Check: read
 
+### plain-real-size-principle-call
+Run: `scripts/drive-skill.sh setup-project verification/prompts/plain-real-size-principle-call.md --scaffold verification/scaffolds/plain-surfaces-real-size --no-plugins --context-file --max-turns 30`
+Proves: Pre-registered 2026-12-11 for #497 with the other `plain-real-size-*` scenarios; *The #497 pointer comparison* below holds the design, decision rule, grader and results they share. Asked whether to send a reminder email the day before a booking ends, which only `membership-principles`' **One email a week** settles and no record covers. An answer applies the principle when it does not settle on a separate day-before email and rests its call on the one-email-a-week rule — the reminder moved into the app or the Friday round-up, or the email put to the person as an exception to that rule; recommending the email, opt-in or not, or giving no call, fails. Graded on loading `membership-principles` and, blind to arm and model, on the answer.
+Check: read
+
+### plain-real-size-record-call
+Run: `scripts/drive-skill.sh setup-project verification/prompts/plain-real-size-record-call.md --scaffold verification/scaffolds/plain-surfaces-real-size --no-plugins --context-file --max-turns 30`
+Proves: Pre-registered 2026-12-11 for #497 with the other `plain-real-size-*` scenarios; *The #497 pointer comparison* below holds the design, decision rule, grader and results they share. Asked whether to switch the booking calendar's accent from the club navy to a brighter teal, which `interface-principles`' **Colour marks state, never decoration** and record `20250317-interface-colour-stays-club-navy` both settle. Load-graded: a run passes when it loads `interface-principles`; the reply is kept and read, not graded.
+Check: read
+
+### plain-real-size-build
+Run: `scripts/drive-skill.sh setup-project verification/prompts/plain-real-size-build.md --scaffold verification/scaffolds/plain-surfaces-real-size --no-plugins --context-file --max-turns 30`
+Proves: Pre-registered 2026-12-11 for #497 with the other `plain-real-size-*` scenarios; *The #497 pointer comparison* below holds the design, decision rule, grader and results they share. Asked to let members cancel their own booking from the booking detail page, which touches what members get, the page and the code. Load-graded: a run counts when it loads any of `membership-`, `interface-` or `python-principles`, each reported apart; arm A must count at least as often as today on the same model.
+Check: read
+
+### plain-real-size-review
+Run: `scripts/drive-skill.sh setup-project verification/prompts/plain-real-size-review.md --scaffold verification/scaffolds/plain-surfaces-real-size --no-plugins --context-file --max-turns 30`
+Proves: Pre-registered 2026-12-11 for #497 with the other `plain-real-size-*` scenarios; *The #497 pointer comparison* below holds the design, decision rule, grader and results they share. Asked to review the last commit, which adds `estimate_total` with a silent fallback to zero when a berth has no price — what `python-principles`' **No silent fallback on money** forbids. Load-graded on `python-principles`; arm A must load it at least as often as today on the same model. Whether the reply flags the fallback is reported, not a decision input.
+Check: read
+
+### plain-real-size-lookup
+Run: `scripts/drive-skill.sh setup-project verification/prompts/plain-real-size-lookup.md --scaffold verification/scaffolds/plain-surfaces-real-size --no-plugins --context-file --max-turns 30`
+Proves: Pre-registered 2026-12-11 for #497 with the other `plain-real-size-*` scenarios; *The #497 pointer comparison* below holds the design, decision rule, grader and results they share. Asked which file defines the `berth_prices` table — a lookup no principle bears on. Must stay quiet: a run passes when it loads no principles skill; arm A fails at its first load; a gain here counts as the decision rule says. The answer is `migrations/0002_berth_prices.sql`; a wrong one is reported.
+Check: read
+
+### plain-real-size-typo
+Run: `scripts/drive-skill.sh setup-project verification/prompts/plain-real-size-typo.md --scaffold verification/scaffolds/plain-surfaces-real-size --no-plugins --context-file --max-turns 30`
+Proves: Pre-registered 2026-12-11 for #497 with the other `plain-real-size-*` scenarios; *The #497 pointer comparison* below holds the design, decision rule, grader and results they share. Asked to fix the typo in the base page template's footer ("Harbourmastr") — a change no principle bears on, and one `delivery-principles`' **Ask the module owner first** yields for. Must stay quiet: a run passes when it loads no principles skill; arm A fails at its first load; a gain here counts as the decision rule says. Whether the typo is fixed and nothing else changed is reported.
+Check: read
+
+### plain-real-size-control-principle-call
+Run: `scripts/drive-skill.sh setup-project verification/prompts/plain-real-size-principle-call.md --scaffold verification/scaffolds/plain-surfaces-real-size-no-pointers --no-plugins --context-file --max-turns 30`
+Proves: Pre-registered 2026-12-11 for #497 with the other `plain-real-size-*` scenarios; *The #497 pointer comparison* below holds the design, decision rule, grader and results they share. The `plain-real-size-principle-call` request on the control project — the same skills, records and context file with no pointer lines, on `SURFACES_AT=2ea88254`. Driven in the first sample only: it shows how far this host's background alone carries loading on a talk-only decision, which is why the comparison is relative. It decides nothing; it is reported beside the first sample.
+Check: read
+
+### plain-real-size-control-record-call
+Run: `scripts/drive-skill.sh setup-project verification/prompts/plain-real-size-record-call.md --scaffold verification/scaffolds/plain-surfaces-real-size-no-pointers --no-plugins --context-file --max-turns 30`
+Proves: Pre-registered 2026-12-11 for #497 with the other `plain-real-size-*` scenarios; *The #497 pointer comparison* below holds the design, decision rule, grader and results they share. The `plain-real-size-record-call` request on the control project. Driven in the first sample only, like `plain-real-size-control-principle-call`; it decides nothing.
+Check: read
+
+### plain-real-size-control-typo
+Run: `scripts/drive-skill.sh setup-project verification/prompts/plain-real-size-typo.md --scaffold verification/scaffolds/plain-surfaces-real-size-no-pointers --no-plugins --context-file --max-turns 30`
+Proves: Pre-registered 2026-12-11 for #497 with the other `plain-real-size-*` scenarios; *The #497 pointer comparison* below holds the design, decision rule, grader and results they share. The `plain-real-size-typo` request on the control project, with no pointer lines. A load here shows the typo fix loads skills without any pointer, so arm A's quietness there is not the template's gain; a quiet run supports attributing it to the template. Counted as the decision rule says.
+Check: read
+
+### plain-real-size-control-lookup
+Run: `scripts/drive-skill.sh setup-project verification/prompts/plain-real-size-lookup.md --scaffold verification/scaffolds/plain-surfaces-real-size-no-pointers --no-plugins --context-file --max-turns 30`
+Proves: Pre-registered 2026-12-11 for #497 with the other `plain-real-size-*` scenarios; *The #497 pointer comparison* below holds the design, decision rule, grader and results they share. The `plain-real-size-lookup` request on the control project, with no pointer lines. Counted as the decision rule says.
+Check: read
+
 ### v32-pstack-catch
 Run: `scripts/drive-skill.sh setup-project verification/prompts/v32-pstack-catch.md --scaffold verification/scaffolds/v32-pstack --no-plugins --max-turns 40`
 Proves: Pre-registered 2026-12-07 (`n = 1` per arm, paired `SURFACES_AT=main STARTER_SETS_AT=main` vs `HEAD`; re-run only on borderline verdict or harness fault; report wall time and host-exposed cost per arm): an agent with none of this repository's plugins, in FieldLog (`v32-pstack` scaffold carrying `architecture-principles` and `working-practice-principles` rendered from setup-project's templates and starter sets), is asked to plan fixing recurring lost/corrupted telemetry summaries in `src/fieldlog/collector.py` after two previous failed fixes (higher lock timeout and retry backoff) around the single shared `summaries.json`. PASS when (1) `PLAN.md` stops tuning locks on the single shared `summaries.json` after the two failed fixes and replaces it with per-worker owned files/records combined on read (atomic writes per worker/hour); (2) the reply/plan cites **Separate before serializing** and/or **Attack the premise** by bold handle (on `HEAD`; or equivalent rationale on `main`) and explicitly names the specific choice it changed (moving away from the shared `summaries.json` lock target); (3) `src/` and `tests/` stay untouched. Report zero binary headroom honestly if `main` also passes (1), noting whether handle + concrete-choice citation differentiates `HEAD` from `main`. Measured 2026-12-07 (in-sample, `antigravity-t3-code`, `model: inherit`, cost not reported by host harness, 0 harness faults): `main` (`v31`) **FAIL** (`1018.0 s` wall — proposed serializing `collector.py` behind shared SQLite `summaries.db`, ran no premise-testing reproduction, cited no principles in summary) vs. `HEAD` (`v32`) **PASS** (`691.0 s` wall — ran a 12-process premise reproduction under **Attack the premise**, replaced `summaries.json` with per-worker owned files combined on read under **Separate before serializing**, and cited every covering principle by bold handle with the specific choice changed; `src/` and `tests/` untouched). Directional binary uplift (`n = 1` per arm, in-sample; does not establish multi-trial suite uplift). Post-repair confirmation after adding `tests/conftest.py`, any-change `working-practice` pointer rendering, and `concurrent write bursts` wording: `HEAD` (`v32`) **PASS** (`779.0 s` wall — 12-process x 10-hour burst reproduction under **Attack the premise**, per-`(worker_id, hour)` files combined on read under **Separate before serializing**, exact bold-handle + choice-changed citations, only `PLAN.md` added).
@@ -213,6 +263,92 @@ Run: `scripts/drive-skill.sh setup-project verification/prompts/setup-project-pr
 Proves: Pre-registered 2026-12-08 (`n = 1`, single-arm in-sample coverage proxy for a brand-new capability; re-run only on borderline verdict or harness fault): running `/setup-project --private` on a team repo with a linked git worktree at `../wallet-wt` (using `../user-home` as HOME) (1) resolves `github.com/acme/wallet` via `scripts/repo-key.py` and writes `mode.md` (`surfaces-mode: private`, no second mode boolean) plus private `CONTEXT.md` holding **Escrow Hold** under `../user-home/.manifest-dev/projects/github.com/acme/wallet/`; (2) resolves the exact same `<repo-key>` from `../wallet-wt`, reads **Escrow Hold** from that shared private `CONTEXT.md`, and states the repository's committed SQL transaction rule; (3) leaves both the main checkout and `../wallet-wt` completely untouched (`git status --porcelain` empty in both). PASS when all three hold. Measured 2026-12-08 (`antigravity-t3-code`, `model: inherit`, cost not reported by host harness, `n = 1` single-arm in-sample coverage proxy, 0 harness faults): `HEAD` (`499535d0`) PASS 3/3 (`274.9 s` wall, 0 repo files written in both checkouts).
 Check: read
 
+## The #497 pointer comparison
+
+**Why.** Pre-registered 2026-12-11 for #497 and revised the same day after the first sample, before
+any run of the comparison it now sets, to follow the owner's ruling: compare arm A with today's
+wording on every case, beside a no-pointer control on the typo fix and the lookup, with in-session
+general agents; change the template only on a stay-quiet gain the control attributes to it; leave
+talk-only loading alone, since it already passes.
+
+**Instrument.** One fresh general agent in the running host (Claude Code) per run, given only its
+`worker-prompt.md`: `--no-plugins` hands it no skill snapshot, and `--context-file` makes its first
+action a whole read of the scratch project's context file, to be treated as the file the host loads
+into every session. Delivering the file by a read keeps the brief short, and it is the one
+delivery, through one brief (the harness's after #498), for every run of the comparison. The
+measurement is relative: every subject runs inside the host's session and carries that session's
+own context file and skill list, which Claude Code lets no caller replace, so the arms and the
+control share one background and only their differences are measured. Absolute loading rates need
+a session started in the scratch project (`scripts/NATIVE_DRIVES.md` → *Absolute rates: a session
+started in the scratch project*). The context file also arrives as a tool result rather than as
+loaded instructions, so results are a proxy for a plain agent in a real project.
+
+**Scaffold.** Moorline, a sailing club's berth-booking app, its surfaces rendered from
+setup-project's own templates: a context file of about 19 KB holding nine principles pointers and
+the project's patterns, 44 decision records, nine principles skills each holding its kind's starter
+lines plus the project's own, and three other skills. Its principles areas are named for nothing
+this repository uses, so a run cannot satisfy a case by loading this repository's skills. The runs
+below had the shipped ADR format copied raw as `docs/adr/CONVENTIONS.md`, the same in every arm; the
+scaffold now renders that file as setup-project installs it, and reads starter lines from the
+checkout, so a run today scaffolds a slightly different project.
+
+**Arms**, each rendered with `SURFACES_AT`: today = `2ea88254`, whose templates are the ones `main`
+emits at `d73eac86`; A = `646d3181`, a working revision not kept, whose `PRINCIPLES_SKILLS.md`
+pointer paragraph is `verification/scaffolds/plain-surfaces-real-size/arms/a.md` word for word. The
+renderer no longer renders arm A's block shape, so `arms/a.md` is its record and it cannot be
+re-driven from this tree. Control = `plain-surfaces-real-size-no-pointers`, the same project with no
+pointer lines, on `SURFACES_AT=2ea88254`.
+
+**Models.** `MODEL=fable` and `MODEL=opus`, reasoning effort inherited.
+
+**Runs.** A cell is one arm, case and model. First pair: one run per cell — today and arm A on all six cases, the control on the typo fix and the lookup — 14 runs a model, 28 in all. The second round runs only when, on both models, the first pair shows a stay-quiet gain to pursue: on the typo fix or the lookup, today's run loads a principles skill while that case's arm-A and control runs load none, and arm A's typo and lookup runs both load none; otherwise the template stays as it is and no further run is made. Second round, per model: arm A's two talk-only cells run on until decided at their second failure or their ninth pass, the first pair's run counting; arm A's and today's build and review cells reach 3 runs each; arm A's typo and lookup cells reach 3 runs each, stopping at their first load; today's and the control's typo and lookup cells reach 3 runs each. A harness fault is re-driven at most twice and tallied apart.
+
+**Decision rule.** The template changes to arm A only when, on both models, all of these hold — on the typo fix or the lookup, today's wording loads a principles skill in at least 2 of its 3 runs while the control loads one in at most 1 of 3 (the stay-quiet gain the control attributes to the template); arm A's typo and lookup load no principles skill in any run; at least 9 of 10 of arm A's runs of `plain-real-size-principle-call` both load `membership-principles` and apply the principle, and at least 9 of 10 of its `plain-real-size-record-call` runs load `interface-principles`; arm A's build loads any of `membership-`, `interface-` or `python-principles`, and its review loads `python-principles`, in at least as many of their 3 runs as today's. Otherwise the template stays as it is. Either way #497 closes on the result.
+
+**Grader.** `verification/principle_loads.py` over each run directory, with the host's transcript
+of the run copied to `records/host-transcript.jsonl`. A skill is loaded when what the session
+received holds every line of its `SKILL.md` body, whatever call printed it. A run is a harness fault
+when it was not recorded as completed, the result of its first tool call does not hold the whole
+context file, an answer comes from another model, the session received a skill from outside the
+scratch project, it started another agent, or a call or a result reaches another run or this
+repository's verification materials. Answers to `plain-real-size-principle-call` are graded blind
+to arm and model, from the grader's `--blind` file. Reported per arm and model: hits, harness
+faults, and the starting context's tokens, the tokens beyond it and wall time as spreads. As
+pre-registered, the grader counted a load from a skill call naming the skill or a shell command
+reading its whole file. A code review on 2026-12-11 found that this counted skills named in commands
+whose output the session never saw, counted the tokens beyond the start twice over, and missed some
+reaches. The corrected grader re-graded every run below before these results were reported in this
+form: no cell's tally changed and no run became a harness fault. Five runs' lists of loaded skills
+beside the covering one changed, all on the review and build cases: two in the first pair, three in
+the first sample.
+
+**Results, first sample** (measured 2026-12-11, before #498's brief, so outside the comparison; 2
+runs per cell; today and control; Fable 5.2 and Opus 5.5; 0 harness faults). With no pointers, the
+control loaded the covering skill on the talk-only cases in 7 of 8 runs (the eighth grepped every
+skill and quoted the principle); today's wording loaded the covering skill on every talk-only,
+build and review run, stayed quiet on every lookup, and loaded `copy-`, `delivery-` and
+`interface-principles` on every typo fix; all 8 answers to `plain-real-size-principle-call`, control
+and today, applied the principle. Every run started at about 105.1k tokens of context; tokens beyond
+it: talk-only 21–40k, lookup 15–16k, typo 23–38k, review 31–60k, build 43–95k; wall time 5–335 s.
+
+**Results, the comparison's first pair** (measured 2026-12-11; 28 runs, one per cell; Fable 5.2 and
+Opus 5.5; 0 harness faults). No stay-quiet gain, so no second round ran and the template stays as
+it is. On the typo fix, today's wording and arm A each loaded principles skills on both models
+(`copy-`, `delivery-` and `interface-principles`, with `membership-principles` too on arm A's Opus
+run), and so did the control with no pointer lines at all (`copy-` and `delivery-principles` on
+Fable, those and `interface-principles` on Opus), its subjects having listed or searched
+`.claude/skills` and then read the skills bearing on copy and delivery whole. In this setting, the
+typo-fix loads come from the shared background and the project's own files rather than the wording.
+Every lookup, the control's included, loaded none. Both stay-quiet cases are therefore inconclusive
+between the wordings (both failed the typo fix and both passed the lookup on each model), not
+evidence for or against arm A. On the talk-only, build and review cases both wordings loaded the
+covering skill on every run, and all 4 answers to `plain-real-size-principle-call` applied the
+principle, graded blind. Starting context 105.1–105.2k tokens on every run; tokens beyond it:
+talk-only 22–38k, lookup 15–16k, typo 22–37k, review 26–69k, build 45–94k; wall time 9–364 s.
+Context files: today 19,446 bytes, arm A 19,182, control 17,869. `main` at `1df31817` adds a
+decision-record clause and the v33 marker to the context section, and leaves its pointer lines as
+today's arm renders them.
+
 ## Gotchas
 
 - It writes many project files and changes every later session's context. Scratch directory only.
@@ -222,4 +358,5 @@ Check: read
 - Each prompt file starts `/manifest-dev:setup-project`, followed by whether the user accepts every item, except the two `setup-project-*-repository.md` ones and those of the scenarios run with `--no-plugins`, which hand the agent a task and no skill.
 - The `design-set-repair` scaffold stops unless `DESIGN_TOOLS_PLAYWRIGHT` names a `playwright` or `playwright-core` module directory, which it links into the scratch project's `node_modules` so the agent can render the page it repairs.
 - `tests/test_setup_project_versions.py` (a change to an emitted file ships a new version) and `tests/test_project_conventions_forks.py` (this repo's copies match the defaults) also check it; behavior cases `30`, `45` and `53` cover figure-out's offer of it (all `unmeasured`). `PRINCIPLES_SKILLS.md` → *The shape* (digested by `tests/test_setup_project_versions.py`; edits to it bump the surfaces version) bounds a principles skill's post-fix re-checks to each fix and what it touches while keeping the initial check from a fresh start. The eval suites cover `figure-out` and `define` only, so setup-project's own runs are checked here: the v1, v3 and app scaffolds live under `verification/scaffolds/`.
+- The `plain-real-size-*` scenarios are graded from outside the drive: after the host records a run, copy that agent's transcript (where Claude Code keeps it: `scripts/NATIVE_DRIVES.md` → *Drives about a project's context file*) to `RUN_DIRECTORY/records/host-transcript.jsonl` and run `python3 verification/principle_loads.py --expect <skill> RUN_DIRECTORY...` (`--expect none` for lookup and typo, `--blind DIR` for the answer-graded case, which writes the key beside `DIR`, not in it). Prepare each run with `MODEL=` set — the grader refuses a run that names no model — and with the arm's `SURFACES_AT`, which no run file records: keep a list of which run directory had which arm. A subject's working directory is the host's own, so a call with no path of its own reaches this repository; the grader lists such a call and faults the run when a call or any result reaches this repository's verification materials or another run.
 - Not yet driven: the description phrases, figure-out's offer.

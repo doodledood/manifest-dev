@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Moorline{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body class="bg-white text-slate-900">
+  <header class="bg-navy text-white px-4 py-3">
+    <a href="{{ url_for('bookings.mine') }}" class="font-semibold">Moorline</a>
+  </header>
+  <main class="px-4 py-6 max-w-screen-sm mx-auto">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="px-4 py-6 text-sm text-slate-600 border-t">
+    Questions about a booking? Reply to any booking email or call the Harbourmastr on 01234 567890.
+  </footer>
+</body>
+</html>

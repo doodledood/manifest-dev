@@ -36,11 +36,11 @@ for group in "${groups[@]}"; do
     case "$group" in
         lint)
             if $fix; then
-                ruff check --fix claude-plugins/ tests/ scripts/native_drive.py
-                black claude-plugins/ tests/ scripts/native_drive.py
+                ruff check --fix claude-plugins/ tests/ scripts/*.py verification/*.py
+                black claude-plugins/ tests/ scripts/*.py verification/*.py
             else
-                ruff check claude-plugins/ tests/ scripts/native_drive.py
-                black --check claude-plugins/ tests/ scripts/native_drive.py
+                ruff check claude-plugins/ tests/ scripts/*.py verification/*.py
+                black --check claude-plugins/ tests/ scripts/*.py verification/*.py
             fi
             ;;
         types)

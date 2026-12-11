@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Your booking — Moorline{% endblock %}
+{% block content %}
+  <h1 class="text-xl font-semibold mb-4">Your booking</h1>
+  <dl class="space-y-2">
+    <div><dt class="text-slate-600">Berth</dt><dd>{{ booking.berth_label }}</dd></div>
+    <div><dt class="text-slate-600">Arriving</dt><dd>{{ booking.starts_on | local_long }}</dd></div>
+    <div><dt class="text-slate-600">Leaving by</dt><dd>{{ booking.ends_on | local_long }}, {{ departure }}</dd></div>
+    <div><dt class="text-slate-600">Status</dt><dd>{% include "partials/status_badge.html" %}</dd></div>
+  </dl>
+  <a href="{{ url_for('bookings.mine') }}" class="mt-6 inline-block text-navy underline">All my bookings</a>
+{% endblock %}

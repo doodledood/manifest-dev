@@ -1,0 +1,1 @@
+- **Volunteers see boats, not owners.** Dock volunteers see a boat's name and length, never its owner's phone number or email address — volunteers are members too, and members did not agree to share their contact details with each other. Yields in an emergency the harbourmaster declares on the admin screen.

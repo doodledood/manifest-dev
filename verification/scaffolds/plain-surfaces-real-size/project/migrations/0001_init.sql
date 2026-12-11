@@ -1,0 +1,23 @@
+CREATE TABLE members (
+  id INTEGER PRIMARY KEY,
+  name TEXT NOT NULL,
+  email TEXT NOT NULL UNIQUE,
+  is_harbourmaster INTEGER NOT NULL DEFAULT 0,
+  is_dock_volunteer INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE bookings (
+  id INTEGER PRIMARY KEY,
+  member_id INTEGER NOT NULL REFERENCES members(id),
+  berth TEXT NOT NULL,
+  starts_on TEXT NOT NULL,
+  ends_on TEXT NOT NULL,
+  kind TEXT NOT NULL DEFAULT 'berth',
+  status TEXT NOT NULL DEFAULT 'confirmed'
+);
+CREATE TABLE audit (
+  id INTEGER PRIMARY KEY,
+  actor_id INTEGER NOT NULL,
+  action TEXT NOT NULL,
+  booking_id INTEGER NOT NULL,
+  at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
