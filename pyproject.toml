@@ -59,5 +59,8 @@ line-length = 88
 target-version = ["py310"]
 
 [tool.pytest.ini_options]
+# The suite lives in tests/; fixture and scaffold projects elsewhere carry test files of their own
+# that a bare `pytest` must not collect.
+testpaths = ["tests"]
 # Every test is independent of the others, so the suite runs on every CPU (pytest-xdist).
 addopts = "-n auto"

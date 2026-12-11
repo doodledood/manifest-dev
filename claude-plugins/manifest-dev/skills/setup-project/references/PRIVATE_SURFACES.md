@@ -6,12 +6,14 @@ strictly outside the repository under `~/.manifest-dev/projects/<repo-key>/`.
 
 ## Personal and private direction
 
-For any area the project's own principles skills do not cover, load
-the user's matching `personal-<area>-principles` skill on local, non-shared work and reviews (and,
-in `private` mode, read the private per-repo surfaces *Zero repo writes and mixed-repo precedence*
-names, filling gaps only); a project principles skill covering an area supersedes the user's for
-that area, and every user-level or private line yields silently to any rule, convention, or record
-the repository commits — never flagging or asking whether a personal line moved against a repo rule.
+For any area the project's own principles skills do not cover, load the user's matching
+`personal-<area>-principles` skill on local, non-shared work and reviews; a project principles
+skill covering an area supersedes the user's for that area. On the same local, non-shared work,
+when the repository is in `private` mode — its `mode.md` says so (*Canonical repository key* and
+*Store layout and `mode.md`* say where it is) — also read the private surfaces *Zero repo writes and
+mixed-repo precedence* names, filling gaps only. Every user-level or private line yields silently
+to any rule, convention, or record the repository commits — never flagging or asking whether a
+personal line moved against a repo rule.
 
 ## Canonical repository key (`<repo-key>`)
 

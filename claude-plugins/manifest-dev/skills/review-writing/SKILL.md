@@ -35,9 +35,10 @@ conflict first: what was asked, the line, what was done instead, and the one cha
 what was asked. A review reads the direction as it stood before the change under review, and reviews
 any edit the change makes to it. Wherever calls or findings are reported, one that rests on a line
 names its handle or quote, where it lives, and the specific choice it changed, citing only lines
-read in this session. Where a `personal-<area>-principles` skill is available or this repository
-keeps private surfaces under `~/.manifest-dev/projects/`, read *Personal and private direction* in
-`setup-project`'s `PRIVATE_SURFACES.md` before using either. Any review or output
+read in this session. Where a `personal-<area>-principles` skill is available, or this run has
+found this repository's private surfaces — its recorded mode under `~/.manifest-dev/projects/` is
+`private`, or a line in the user's context file names them — read *Personal and private direction*
+in `setup-project`'s `PRIVATE_SURFACES.md` before using either. Any review or output
 targeting a pull request (including the author's own) or another shared or public channel — PR
 comments and descriptions, commits, shared Tickets, Slack, or status pages — enforces only
 repository-committed direction and never cites personal principles, private per-repo surfaces, or

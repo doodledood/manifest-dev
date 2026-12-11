@@ -6,9 +6,10 @@ and docs/adr/20261208-private-per-repo-surfaces-live-out-of-repo-under-canonical
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
-from tests.prose import flat
+from tests.prose import flat, section
 from tests.test_shared_blocks import DIRECTION
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -24,14 +25,15 @@ def test_direction_block_triggers_the_personal_rules_and_keeps_the_privacy_bound
     None
 ):
     # Holds docs/adr/20261211-personal-and-private-direction-loads-only-where-that-setup-exists.md:
-    # the load-and-yield rules load only where a personal skill or private store exists, while the
-    # output-channel prohibition stays in every carrier because every run may write to a shared
-    # channel.
+    # the load-and-yield rules load only on facts a run already has — a personal skill in its skill
+    # list, or private surfaces it has found — while the output-channel sentence stays in every
+    # carrier because every run may write to a shared channel.
     block = flat(DIRECTION)
     for clause in (
-        "Where a `personal-<area>-principles` skill is available or this repository keeps private "
-        "surfaces under `~/.manifest-dev/projects/`, read *Personal and private direction* in "
-        "`setup-project`'s `PRIVATE_SURFACES.md` before using either.",
+        "Where a `personal-<area>-principles` skill is available, or this run has found this "
+        "repository's private surfaces — its recorded mode under `~/.manifest-dev/projects/` is "
+        "`private`, or a line in the user's context file names them — read *Personal and private "
+        "direction* in `setup-project`'s `PRIVATE_SURFACES.md` before using either.",
         "targeting a pull request (including the author's own)",
         "enforces only repository-committed direction",
         "never cites personal principles, private per-repo surfaces, or local home-directory paths in any form",
@@ -44,23 +46,34 @@ def test_direction_block_triggers_the_personal_rules_and_keeps_the_privacy_bound
         assert moved not in block, f"DIRECTION still carries the moved rule {moved!r}"
 
 
+# Holds in part docs/adr/20261211-personal-and-private-direction-loads-only-where-that-setup-exists.md.
 def test_private_surfaces_carries_the_personal_fallback_and_silent_yield() -> None:
-    text = _read(CORE / "setup-project" / "references" / "PRIVATE_SURFACES.md")
-    # The carriers name this section in prose the section-pointer check cannot see, so its
-    # heading is held here.
-    start = text.index("## Personal and private direction")
-    section = text[start : text.index(" ## ", start + 3)]
+    raw = (CORE / "setup-project" / "references" / "PRIVATE_SURFACES.md").read_text(
+        encoding="utf-8"
+    )
+    # The carriers name the section in prose the section-pointer check cannot see, so its title is
+    # read from the trigger itself: renaming the heading without the trigger fails here.
+    title = re.search(
+        r"read \*([^*]+)\* in `setup-project`'s `PRIVATE_SURFACES\.md`", flat(DIRECTION)
+    )
+    assert title, "DIRECTION no longer points to a section of PRIVATE_SURFACES.md"
+    body = flat(section(raw, title[1]))
     for clause in (
-        "load the user's matching `personal-<area>-principles` skill",
-        "on local, non-shared work and reviews",
-        "in `private` mode, read the private per-repo surfaces *Zero repo writes and mixed-repo "
-        "precedence* names, filling gaps only",
+        "For any area the project's own principles skills do not cover, load the user's matching "
+        "`personal-<area>-principles` skill on local, non-shared work and reviews",
+        "when the repository is in `private` mode — its `mode.md` says so (*Canonical repository "
+        "key* and *Store layout and `mode.md`* say where it is) — also read the private surfaces "
+        "*Zero repo writes and mixed-repo precedence* names, filling gaps only",
         "supersedes the user's for that area",
         "yields silently to any rule, convention, or record the repository commits",
         "never flagging or asking whether a personal line moved against a repo rule",
     ):
-        assert clause in section, f"*Personal and private direction* lost {clause!r}"
-    assert "## Zero repo writes and mixed-repo precedence" in text
+        assert clause in body, f"*{title[1]}* lost {clause!r}"
+    # Every section the moved rule names exists under that name.
+    for named in re.findall(r"\*([^*]+)\*", body):
+        assert re.search(
+            rf"^## {re.escape(named)}(?=[ \t(]|$)", raw, re.MULTILINE
+        ), f"*{title[1]}* names *{named}*, which PRIVATE_SURFACES.md lacks"
 
 
 def test_context_file_adherence_splits_repo_from_personal_and_excludes_personal_on_prs() -> (

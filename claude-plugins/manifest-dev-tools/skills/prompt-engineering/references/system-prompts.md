@@ -28,18 +28,19 @@ Add a section only where its gap is real. A simple prompt with one goal and no e
 
 Adapt these; do not paste them. Each closes a gap that appears in deployment loops.
 
-Which model runs the prompt decides some of them. The more capable Claude models, starting with the Opus 5 release, check their own work, fix their own mistakes and report their progress without being told to. On those models a re-check pass, a "double-check your answer" line, per-call narration, or emphasis asking for extra care adds lookups and tokens with no gain in results, and Anthropic's guidance is to remove such lines rather than rewrite them [1][2][3]. For those models, state completion criteria in the prompt, have the harness check the finished work against them, and send specific failures back [3]. The blocks marked *earlier models only* are for a model that calls work done without checking it. For another provider's model, read its current prompting guide, and add such a block only where a test shows the model needs it.
+Which model runs the prompt decides some of them, and the vendor's guide for that model, at the effort it will run, is the source. Claude Opus 5 checks its own work and fixes its own mistakes without being told to, and its guide says to remove verification and re-check instructions rather than rewrite them, since they cause over-verification [1][2]; Anthropic reports the same from the Opus 5 release on, where a re-check line raised Claude Opus 5.5's cost about 23% with no gain [3]. Not every current model is like that: Claude Sonnet 5.5 can report a coding change done without running a check at `low` effort, and its guide adds a check paragraph for that case [6]. The blocks marked *where the model needs it* are for a model whose guide, or a test of it at the effort it will run, shows it calls work done unchecked or acts without saying so; leave them out where the guide says to remove them. For another provider's model, a Claude model whose guide does not say, or a prompt whose model is not yet chosen, read that model's current guide and add such a block only where a test on that model shows it needs it; when the request names no model, ask which where the answer changes the blocks, and otherwise say which model the prompt assumes. Where a block is left out, state completion criteria in the prompt, have the harness check the finished work against them, and send specific failures back [3].
 
-**A confirmation before an irreversible step** — on every model, for a prompt driving commits, deletes, deploys, payments, or messages that cannot be recalled:
+**A confirmation before a risky or irreversible step** — on every model, for a prompt whose agent can take actions that are risky or cannot be undone, such as a deploy to production, a deletion, a payment, or a message that cannot be recalled. Name those actions in the prompt rather than a whole category: on simulated tasks with nobody there to approve, a rule naming "sending messages to people outside this conversation" made a model hold back about half of its routine requests to colleagues [4].
 
 ```
-If the next action has external consequences that cannot be undone, state the
-action and its parameters and wait for confirmation.
+Before [the named actions], state the action and its parameters and wait for
+confirmation. If no one can confirm during this run, leave the action undone and
+report it with its parameters.
 ```
 
-Hold the same confirmation in the harness too, as a check in code or a person's approval before the call runs: an instruction steers a model and does not guarantee what it does, and a model asked to check in less often still needs your confirmation step for risky actions [4].
+Hold the same confirmation in the harness too, as a check in code or a person's approval before the call runs: an instruction steers a model and does not guarantee what it does, and a model asked to check in less often still needs your confirmation step for risky or irreversible actions [4][5].
 
-**A self-check before the final answer** — *earlier models only*, where a requirement miss would do real damage:
+**A self-check before the final answer** — *where the model needs it*, and where a requirement miss would do real damage:
 
 ```
 Before any final answer or irreversible step, check: does the output cover what
@@ -49,16 +50,16 @@ than memory? Does the format match what was requested?
 If a check fails, revise before continuing.
 ```
 
-On a model that checks its own work, state the same things once as a success criterion (covers what was asked), a constraint (claims grounded in tool output or supplied context), and an output contract, and let the harness check the finished output.
+Where the model needs no such block, state the same things once as a success criterion (covers what was asked), a constraint (claims grounded in tool output or supplied context), and an output contract, and let the harness check the finished output.
 
-**Narrate, execute, confirm** — *earlier models only*, for an agent mutating external state with each call, where un-narrated actions cannot be recovered:
+**Narrate, execute, confirm** — *where the model needs it*, for an agent mutating external state with each call, where un-narrated actions cannot be recovered:
 
 ```
 Treat every state-changing call as narrate → execute → confirm. Narrate what you
 are about to do and with what inputs; confirm the outcome and what you checked.
 ```
 
-Those models announce what they are about to do and report what they found between tool calls without this block, so it only adds narration. To change those updates, describe the cadence and shape you want, with an example [1][5].
+Claude Opus 5 and Claude Opus 5.5 say what they are about to do and report what they found between tool calls without this block, so on them it only adds narration; to change those updates, describe the cadence and shape you want, with an example [1][5]. Claude Fable 5.2 can make its first tool call without saying what it is about to do; where a person follows the run, its guide adds a line asking for a statement of intent before the first call, brief updates and a closing recap [4]. On Claude Opus 5.5 and Claude Fable 5.2 those updates arrive as progress-update thinking blocks, whose text is empty unless the client asks for them with `display: "updates"` [4][5].
 
 **A tool-call budget** — for search and retrieval loops that over-tool or under-tool depending on phrasing:
 
@@ -82,12 +83,13 @@ When facts may have changed and no tool can check, answer in general terms and s
 so. Invent no figures, dates, or sources.
 ```
 
-**A high-risk claims constraint** — for legal, financial, medical, compliance or safety contexts, where an overstated claim causes real harm. Ground every number in the provided context, state assumptions the reader may not share, avoid absolute language, and replace an ungrounded claim with what would need to be checked. State it as a constraint on every model; on an earlier model, also have it scan the draft for those faults before it answers.
+**A high-risk claims constraint** — for legal, financial, medical, compliance or safety contexts, where an overstated claim causes real harm. Ground every number in the provided context, state assumptions the reader may not share, avoid absolute language, and replace an ungrounded claim with what would need to be checked. State it as a constraint on every model; where the model needs a self-check, also have it scan the draft for those faults before it answers.
 
 ## Sources
 
 1. Anthropic, *Prompting Claude Opus 5* — *Task scope and over-verification*, *Self-correction* and *User-facing progress updates*: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5
 2. Anthropic, *Prompting best practices* — on self-checks, with Claude Opus 5 as the exception: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
 3. Lance Martin, *Unhobbling agent harnesses*, claude.dev, 8 December 2026 — verification rituals, per-call reviewers and boosters raising cost on a support-desk benchmark, and the guidance to check finished work against completion criteria: https://claude.dev/blog/unhobbling-agent-harnesses/
-4. Anthropic, *Prompting Claude Fable 5.2* — *Finish the whole task* and *Keep caution from piling up*: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2
-5. Anthropic, *Prompting Claude Opus 5.5* — *User-facing progress updates*: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5
+4. Anthropic, *Prompting Claude Fable 5.2* — *Finish the whole task*, *Approvals*, *Keep users informed during long turns* and *Keep caution from piling up*: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2
+5. Anthropic, *Prompting Claude Opus 5.5* — *Unattended agentic runs* and *User-facing progress updates*: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5
+6. Anthropic, *Prompting Claude Sonnet 5.5* — *Verification on coding tasks*: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5

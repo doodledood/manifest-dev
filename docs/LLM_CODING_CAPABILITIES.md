@@ -37,28 +37,41 @@ and permission boundaries. We take this as support for choosing boundaries aroun
 and information needed, rather than assigning one agent to every named role.
 [Source: When to fold subagents into your main agent loop, October 2026](https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop)
 
-**Verification rituals now mostly add cost.** Earlier Claude models called work done without
-checking it, so harnesses told them to double-check. From the Opus 5 release on, the more capable
-Claude models check their own work unprompted, and Anthropic's prompting guidance says to remove
-explicit verification and re-check instructions rather than rewrite them, since they cause
-over-verification. On a toy support-desk benchmark run with Claude Opus 5.5, an instruction to look
-the order up again after every refund or escalation raised cost about 23% with no gain; a reviewer
-checking every tool call raised it about 89% without improving accuracy; requiring delegation to a
-specialist, about 55%; and "be extra careful on every ticket", about 11%. A 6,000-token budget shown
-to the model left 41% of late-shift tickets resolved, against 100% at 40,000. The same post keeps a
-check, moved to the end: run checks on finished work against clear completion criteria, and send
-specific failures back. It also reports that Claude Code removed over 80% of its system prompt for
-Claude Opus 5 and Claude Fable 5 with no measurable loss on coding evaluations.
+**Verification rituals add cost on models that check their own work.** A verification ritual here is
+a prompt line telling the model to double-check, re-verify, or look something up again before it
+finishes or before a step. Earlier Claude models called work done without checking it, so harnesses
+added such rituals. Anthropic's guide for Claude Opus 5 says it verifies and corrects its own work
+unprompted, and says to remove verification and re-check instructions rather than rewrite them,
+since on that model they cause over-verification; its general best practices still suggest a
+self-check, naming Claude Opus 5 as the exception, and its guide for Claude Sonnet 5.5 adds a check
+paragraph at `low` effort, where that model can report a change done without running a check. An
+Anthropic post says that more advanced models, starting with the Opus 5 release, check their own
+work without being asked, and measures the cost on a toy support-desk benchmark:
+
+- An instruction telling Claude Opus 5.5 to look the order up again after any refund or escalation
+  raised cost about 23%, with no gain in performance.
+- On the same benchmark, where the post names no model, a reviewer checking every tool call raised
+  cost about 89% without improving accuracy, and requiring delegation to a specialist raised it
+  about 55%.
+- A booster, the line "be extra careful on every ticket", raised cost about 11%.
+- A 6,000-token budget shown to the model resolved 41% of the last five tickets in each 12-ticket
+  shift (37 of 90), against all 90 with a 40,000-token budget.
+
+The same post keeps a check, moved to the end: run checks on finished work against clear
+completion criteria, and send specific failures back. It also reports that Claude Code removed over
+80% of its system prompt for Claude Opus 5 and Claude Fable 5 with no measurable loss on coding
+evaluations.
 [Source: Unhobbling agent harnesses, December 2026](https://claude.dev/blog/unhobbling-agent-harnesses/);
 [Prompting Claude Opus 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5);
-[Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+[Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices);
+[Prompting Claude Sonnet 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5)
 
 **Current models differ in how literally they take a prompt and how far they carry a task.** The
 vendors describe these temperaments; none is measured here:
 
-- Claude Opus 5 can widen a task beyond what was asked, narrates readily, and follows "only report
-  high-severity issues" literally in a review, reporting less; Anthropic suggests asking for every
-  finding and filtering in a separate pass.
+- Claude Opus 5 can widen a task beyond what was asked, narrates readily, and may follow "only
+  report high-severity issues" literally in a review, reporting less; Anthropic suggests asking for
+  every finding and filtering in a separate pass.
   [Source](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5)
 - Claude Opus 5.5 generates output more than 30% faster than Opus 5 and tends to finish the same
   task with fewer tokens; at its default `medium` effort it matched or beat Opus 5 at `high` on
@@ -74,19 +87,19 @@ vendors describe these temperaments; none is measured here:
   sessions.
   [Source](https://aistudio.google.com/docs/whats-new-gemini-4-neon)
 
-This project's own runs saw the same split: Claude Opus 5.5 followed review fan-out and polish
-requirements literally and spent extra turns fixing minor nits, while Gemini 4 Neon converged
-faster. That is one observation, not a measurement.
+In this project's own runs, Claude Opus 5.5 followed review fan-out and polish requirements
+literally and spent extra turns fixing minor nits, while Gemini 4 Neon converged faster. That is
+one observation, not a measurement.
 [Source: issue #492](https://github.com/doodledood/manifest-dev/issues/492)
 
-**A toy benchmark bounds, but does not settle, real work.** The support-desk benchmark has known
-answers, so any check beyond the model's own can only add cost there, and the post calls its own
+**A toy benchmark bounds, but does not settle, real work.** The post calls its support-desk
+benchmark a toy, reports that its audits raised accuracy only about 0.8 points, and calls its own
 audit results illustrative. Our inference, not a measured result: real software and product work
 often has incomplete or unclear completion criteria, so a check of finished work by a context that
 did not write it can still catch a misreading the writer's own check repeats. The harness-design
-report above made the same split for an earlier model: it dropped context resets and kept separate
-evaluation. The findings support removing per-step rituals, boosters and mandated delegation, and keeping one check
-of the finished work against stated criteria, sized to what rides on it.
+report above drew the same line for an earlier model: it dropped context resets and kept separate
+evaluation. The findings support removing verification rituals, boosters, and mandated delegation,
+and keeping one check of the finished work against stated criteria, sized to what rides on it.
 
 ## How this project uses those findings
 
@@ -105,9 +118,10 @@ These are project design choices, not claims that the sources prove manifest-dev
   missing evidence and blocked work visible.
 - Let agents act within delegated authority while preserving the choices the owner retains.
   A capability limitation does not determine who has authority to decide.
-- Check finished work against the agreed criteria rather than adding re-check, narration or
-  extra-care instructions to each step; keep a person's or the harness's confirmation in front of
-  irreversible actions.
+- Check finished work against the agreed criteria rather than adding verification rituals,
+  narration, or boosters to each step on a model whose guide says to remove them; keep a person's or
+  the harness's confirmation in front of risky or irreversible actions, as the vendor guides for
+  Claude Opus 5.5 and Claude Fable 5.2 advise.
 - Revise guidance when actual use shows that a restriction no longer helps, or that a
   simpler workflow loses something important.
 

@@ -9,26 +9,34 @@ from urllib.parse import unquote, urlsplit
 
 import pytest
 
+from tests.prose import flat
+from tests.test_shared_blocks import DIRECTION
+
 ROOT = Path(__file__).parent.parent
 SKILL_DIRS = (
     ROOT / "claude-plugins/manifest-dev/skills/design",
     ROOT / "dist/codex/plugins/manifest-dev/skills/design",
 )
 
-# A pointer that names its file by the skill holding it — `setup-project`'s `PRIVATE_SURFACES.md`,
-# the trigger the shared *The project's direction* block carries — leaves the skill on purpose
-# (docs/adr/20261211-personal-and-private-direction-loads-only-where-that-setup-exists.md). It is
-# checked against that skill, beside this one in the same install, rather than inside the copy.
-CROSS_SKILL = re.compile(r"`([a-z][a-z0-9-]*)`'s `([^`\n]+\.md)`")
+# Holds in part docs/adr/20261211-personal-and-private-direction-loads-only-where-that-setup-exists.md.
+# The pointers the shared *The project's direction* block carries name their file by the skill
+# holding it — `setup-project`'s `PRIVATE_SURFACES.md` — and leave the skill on purpose. Only those
+# are exempt: each is checked against that skill, beside this one in the same install, rather than
+# inside the copy, and any other pointer into another skill still fails the isolated install.
+CROSS_SKILL = re.compile(r"`([a-z][a-z0-9-]*)`'s\s+`([^`\n]+\.md)`")
+DIRECTION_POINTERS = frozenset(CROSS_SKILL.findall(flat(DIRECTION)))
 
 
 def _local_text(text: str, skills: Path) -> str:
-    """`text` without its cross-skill pointers, each checked to resolve in the skill it names."""
-    for skill, name in CROSS_SKILL.findall(text):
+    """`text` without the direction block's cross-skill pointers, each checked to resolve in the
+    skill it names."""
+    for skill, name in set(CROSS_SKILL.findall(text)) & DIRECTION_POINTERS:
         assert list(
             (skills / skill).rglob(name)
         ), f"`{skill}`'s `{name}` does not exist"
-    return CROSS_SKILL.sub("", text)
+    return CROSS_SKILL.sub(
+        lambda m: "" if (m[1], m[2]) in DIRECTION_POINTERS else m[0], text
+    )
 
 
 @pytest.mark.parametrize("skill_dir", SKILL_DIRS, ids=("source", "codex"))

@@ -48,9 +48,10 @@ conflict first: what was asked, the line, what was done instead, and the one cha
 what was asked. A review reads the direction as it stood before the change under review, and reviews
 any edit the change makes to it. Wherever calls or findings are reported, one that rests on a line
 names its handle or quote, where it lives, and the specific choice it changed, citing only lines
-read in this session. Where a `personal-<area>-principles` skill is available or this repository
-keeps private surfaces under `~/.manifest-dev/projects/`, read *Personal and private direction* in
-`setup-project`'s `PRIVATE_SURFACES.md` before using either. Any review or output
+read in this session. Where a `personal-<area>-principles` skill is available, or this run has
+found this repository's private surfaces — its recorded mode under `~/.manifest-dev/projects/` is
+`private`, or a line in the user's context file names them — read *Personal and private direction*
+in `setup-project`'s `PRIVATE_SURFACES.md` before using either. Any review or output
 targeting a pull request (including the author's own) or another shared or public channel — PR
 comments and descriptions, commits, shared Tickets, Slack, or status pages — enforces only
 repository-committed direction and never cites personal principles, private per-repo surfaces, or
@@ -72,9 +73,9 @@ rejection record the run could not write, with its exact text, then the
 user's calls, each with the alternative not taken and what decided it — the line or
 entry followed, or that none applied.
 
-**Taste on reversal.** When a steering message reverses a call the run made and states why, read `references/TASTE_ON_REVERSAL.md` before the run reports: it says whether that reason becomes a drafted Taste entry or principles-skill line, and how. Make no other Taste offer; the principles-skill offers a report carries are the ones `references/HARVEST.md` names.
+**Taste on reversal.** When a steering message reverses a call this run or an earlier run on this Manifest made and states why, read `references/TASTE_ON_REVERSAL.md` when that message arrives: it says whether that reason becomes a drafted Taste entry or principles-skill line, and how. Make no other Taste offer; the principles-skill offers a report carries are the ones `references/HARVEST.md` names.
 
-Choose solutions that make the outcome durable and the next change easier to get right; the initial plan is yours to change. A disposable draft is the exception: a throwaway rendering, such as one page with fake data, made only so a person can react to what they cannot yet put into words, which a Deliverable may ask for; read `references/DISPOSABLE_DRAFT.md` before making one. Appetite — the size of change the problem is worth — may be revised by amendment (*Amendments*), never to excuse excess already produced. The Outcome, hard exclusions, hard requirements and permissions stay fixed without authorization from their source, and absence from an exclusion list authorizes nothing unrelated beyond the fixes *What holds for every gate* asks of every run.
+Choose solutions that make the outcome durable and the next change easier to get right; the initial plan is yours to change. A disposable draft is the exception: a throwaway rendering, such as one page with fake data, made only so a person can react to what they cannot yet put into words, which a Deliverable may ask for; read `references/DISPOSABLE_DRAFT.md` before making one or doing work that depends on the choice one poses. Appetite — the size of change the problem is worth — may be revised by amendment (*Amendments*), never to excuse excess already produced. The Outcome, hard exclusions, hard requirements and permissions stay fixed without authorization from their source, and absence from an exclusion list authorizes nothing unrelated beyond the fixes *What holds for every gate* asks of every run.
 
 An obligation is blocked only when no authorized path remains after investigating credible alternatives: it needs knowledge, access or authority the run lacks, or a change to the Outcome or a hard requirement. A failed approach is yours to redesign rather than repeat; track related repairs by the underlying promise they try to satisfy, across finding IDs and commits. Keep that promise, its source in the accepted contract, attempted repairs and their outcomes in the execution log or checkpoint notes. When two repairs on that promise have failed — or when two consecutive repair batches on the same
 area introduce new defects in what those repairs added or materially expand the solution beyond the

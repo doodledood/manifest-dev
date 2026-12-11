@@ -1,9 +1,9 @@
 # Taste on reversal
 
-Read when a steering message reverses a call the run made and states why (`../SKILL.md` → *Taste on reversal*), or when `HARVEST.md` sends a correction or a reaction to a draft here.
+Whether the reason a person gives for a steer, a correction or a reaction to a draft becomes a drafted Taste entry or principles-skill line, and how one is drafted and reported.
 
 When the reason is a preference another user could want the opposite of — not a behavior every session owes — draft a Taste entry in three parts: the preference, stated as a principle that carries to calls never discussed and naming the kind of call it covers; the rationale, built on the reason the user stated, never one you inferred; and when it should yield. Carry it verbatim in the terminal report — quoting the user's exact words beside the drafted generalized line — with the memory file it would go in and the question whether it is standing or for this case only; "this case only" is a no. Write nothing: only the user's explicit yes to that text writes it, inside that file's `## Taste` section. When an existing entry decided the reversed call, report the clash instead, with any proposed revision or removal shown verbatim for the user's yes.
 
 In a project, a preference that guides only one area's work, such as design or prompts, is drafted instead as a line for that area's principles skill — the project's `<area>-principles` when shared repo writes are enabled, or the user's `personal-<area>-principles` when user-level or when the repository is opted out of shared repo writes (`no-repo-writes` or `private` mode) — in the form and on the terms `../../setup-project/references/PRINCIPLES_SKILLS.md` gives, reported the same way and written only on the same yes (never offering an edit to a repo context file when opted out of shared repo writes).
 
-A reaction to a disposable draft drafts an entry exactly when `HARVEST.md` → *A reaction to a draft* says, whether or not it reverses a call this run made.
+A reaction to a disposable draft drafts an entry exactly when `HARVEST.md` → *A reaction to a draft* says, whether or not it reverses an earlier call.
