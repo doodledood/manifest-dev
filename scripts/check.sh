@@ -32,19 +32,25 @@ for arg in "$@"; do
 done
 [ ${#groups[@]} -gt 0 ] || groups=(lint types tests)
 
+# The Python the lint, format and type checks cover, one list for all three tools. A folder is
+# taken whole, so a script added anywhere under it is checked from its first commit. Under
+# verification/ only the top level is this repository's tooling: the folders below it hold the
+# projects and hidden checks the drives run against, some with planted faults.
+python_paths=(claude-plugins/ tests/ scripts/ verification/*.py)
+
 for group in "${groups[@]}"; do
     case "$group" in
         lint)
             if $fix; then
-                ruff check --fix claude-plugins/ tests/ scripts/*.py verification/*.py
-                black claude-plugins/ tests/ scripts/*.py verification/*.py
+                ruff check --fix "${python_paths[@]}"
+                black "${python_paths[@]}"
             else
-                ruff check claude-plugins/ tests/ scripts/*.py verification/*.py
-                black --check claude-plugins/ tests/ scripts/*.py verification/*.py
+                ruff check "${python_paths[@]}"
+                black --check "${python_paths[@]}"
             fi
             ;;
         types)
-            mypy
+            mypy "${python_paths[@]}"
             npm --prefix scripts run --silent typecheck
             ;;
         tests)
