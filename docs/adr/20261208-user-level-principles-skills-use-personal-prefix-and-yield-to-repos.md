@@ -1,7 +1,7 @@
 # ADR: User-level principles skills use a `personal-` prefix, fall back per area, yield silently to repositories, and stay out of shared outputs
 
 ## Status
-Accepted
+Accepted; amended by 20261211-personal-and-private-direction-loads-only-where-that-setup-exists: the per-area fallback and silent yield of decision 3 live in `setup-project`'s `PRIVATE_SURFACES.md` → *Personal and private direction*, loaded by a trigger in the shared block, rather than in the block itself; decision 4's output-channel boundary stays in the block
 
 ## Area
 Project context
@@ -47,7 +47,7 @@ This decision sits directly inside `NORTH_STAR.md`'s *Purpose* (helping develope
 - A repository with a sparse project skill for an area suppresses the user's `personal-<area>-principles` skill for that entire area until layered fallback is explicitly desired.
 
 ## Enforced by
-partly — `tests/test_principles_skills.py::test_user_level_principles_shape_and_rules_are_pinned`, `tests/test_shared_blocks.py::test_block_is_verbatim_in_each_file`, `tests/test_personal_principles_and_private_surfaces.py` (direction block fallback/privacy, `context-file-adherence.md` repo-vs-personal split, shared-output guards, entry-point flags), and `tests/test_setup_project_versions.py` (`v32` digest preserved); live adherence across hosts is verified by behavior drives in `verification/recipes/`.
+partly — `tests/test_principles_skills.py::test_user_level_principles_shape_and_rules_are_pinned`, `tests/test_shared_blocks.py::test_block_is_verbatim_in_each_file`, `tests/test_personal_principles_and_private_surfaces.py` (direction block trigger and privacy boundary, *Personal and private direction* fallback and silent yield, `context-file-adherence.md` repo-vs-personal split, shared-output guards, entry-point flags), and `tests/test_setup_project_versions.py` (`v32` digest preserved); live adherence across hosts is verified by behavior drives in `verification/recipes/`.
 
 ## Revisit when
 Claude Code and OpenCode change user-vs-project skill precedence, or real use shows users frequently working in repositories with sparse project principles skills who need line-level fallback beneath them. Read in Claude Code and OpenCode official skills documentation and in `doodledood/manifest-dev` GitHub Issues.
