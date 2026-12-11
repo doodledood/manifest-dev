@@ -1,7 +1,7 @@
 # ADR: Unattended runs never reopen a decision a person holds
 
 ## Status
-Accepted
+Accepted; narrowed by 20261211-a-held-record-binds-its-reason-not-the-specifics-it-names-as-means: a held record binds its reason and the trade-off it settled, not a concrete specific it names only as one way of meeting that reason, unless a person plainly chose it
 
 ## Area
 ADR conventions

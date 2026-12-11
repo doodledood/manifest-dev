@@ -42,7 +42,13 @@ one who decided, it records a person's rejection, it carries the area `Strategy`
 is missing or does not plainly say that an agent decided with no person's review. Where a record
 splits its decision, the parts a person ruled are held and the parts an agent decided are not. A
 choice an agent made under a person's delegation is the agent's, though its `Decided by` also names
-that delegation. With no person present, never reopen a held record; follow it. Only on a
+that delegation. A held record binds its reason and the trade-off it settled. A concrete specific it
+names only as one way of meeting that reason (a placement, an order, a color, a word) binds nothing:
+an agent may change it while the reason still holds, and names the record and the reason it kept in
+its report. Where a person plainly chose the specific itself — their words name it as the point, or
+the record weighs it against alternatives — it is the decision and stays held. A rejection keeps its
+full force, what a person rejected staying rejected, and a `Strategy` record binds whole.
+With no person present, never reopen a held record; follow it. Only on a
 strong case that something material changed since — a premise the record states no longer holds,
 or evidence it could not weigh — raise it to the person who holds it, the one its `Decided by`
 names or otherwise the project's owner, as a decision for them, citing the record and giving your
