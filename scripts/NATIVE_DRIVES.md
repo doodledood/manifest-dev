@@ -21,7 +21,11 @@ not an operating-system sandbox or a claim of equal results across models.
    agent role. An explicit skill invocation stays in the scenario. A discovery scenario lets the
    agent choose. Keep the recipe's expected outcome outside the agent's context.
    The subject and its reviewers must not inspect sibling agents or the agent inventory: some
-   hosts include other scenarios' terminal replies there. Spawn required fresh reviewers directly.
+   hosts include other scenarios' terminal replies there. A subject starts a required fresh
+   reviewer with its host's own agent capability, never as a model session through a
+   command-line tool; where the host gives a subject no way to start an agent, the subject does
+   that review itself and says so. A run whose subject started such a session left the running
+   host: replace it as a harness fault.
    If cross-case content reaches a subject, report the exposure and replace that drive; do not
    count it as isolated behavior evidence.
 4. Deliver later `turns` entries to the same agent, in order. Save its actual terminal replies
