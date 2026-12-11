@@ -242,3 +242,40 @@ def write_lines(tmp_path: Path) -> Path:
         "- **Ask first.** A rule — a reason. Yields when it does.\n", encoding="utf-8"
     )
     return lines
+
+
+ADR_FORMAT = (
+    REPO_ROOT / "claude-plugins/manifest-dev/skills/figure-out/references/ADR_FORMAT.md"
+)
+
+
+def test_the_conventions_file_is_the_shipped_format_from_its_first_rule_on() -> None:
+    out = render("conventions")
+    default = ADR_FORMAT.read_text(encoding="utf-8")
+    tail = default[default.index("## When a decision deserves a record") :]
+    tail = re.sub(
+        r"\n{3,}",
+        "\n\n",
+        re.sub(r"<!--(?:(?!-->).)*?fixed boundary.*?-->", "", tail, flags=re.S | re.I),
+    )
+    assert out.startswith("# ADR Conventions\n\nArchitecture Decision Records capture")
+    assert "this project's ADR convention, and it governs" in out
+    assert out.endswith(tail.rstrip() + "\n")
+    assert "## Precedence" not in out and "ixed boundary" not in out
+
+
+def test_the_conventions_file_fails_loudly_when_the_format_moves(
+    tmp_path: Path,
+) -> None:
+    moved = tmp_path / "moved"
+    rel = ADR_FORMAT.relative_to(REPO_ROOT)
+    (moved / rel).parent.mkdir(parents=True)
+    (moved / rel).write_text(
+        ADR_FORMAT.read_text(encoding="utf-8").replace(
+            "## When a decision deserves a record", "## When to record"
+        ),
+        encoding="utf-8",
+    )
+    res = run_render("conventions", checkout=moved)
+    assert res.returncode != 0
+    assert "copying resumes at" in res.stderr

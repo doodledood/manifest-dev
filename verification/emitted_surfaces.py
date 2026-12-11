@@ -7,15 +7,17 @@ emitted surfaces alone.
 
     python3 emitted_surfaces.py context <project> <verification step> <area>:<path> ...
     python3 emitted_surfaces.py skill <project> <area> <lines file>
+    python3 emitted_surfaces.py conventions
 
 `context` prints the project-surfaces section with the principles pointers for each area and the
 own-way verification entry; `skill` prints an area's principles skill holding the lines in <lines
-file>. An area is `working-practice`, or any name ending in `+`, when its skill is about how any
-change is made, which the templates word differently. A pointer may add `:<what the area covers>`
-after its path, which the pointer shape uses where it names an area's coverage. Each revision's
-pointer shape renders as that revision wrote it: one line per area with its own trigger, or one
-block whose lead line states the moment once over one line per area. A template whose shape no
-longer matches fails loudly rather than rendering a partial surface.
+file>; `conventions` prints `docs/adr/CONVENTIONS.md` as setup-project installs it from the shipped
+ADR format. An area is `working-practice`, or any name ending in `+`, when its skill is about how
+any change is made, which the templates word differently. A pointer may add `:<what the area
+covers>` after its path, which the pointer shape uses where it names an area's coverage. Each
+revision's pointer shape renders as that revision wrote it: one line per area with its own trigger,
+or one block whose lead line states the moment once over one line per area. A template whose shape
+no longer matches fails loudly rather than rendering a partial surface.
 """
 
 from __future__ import annotations
@@ -31,6 +33,19 @@ CHECKOUT = Path(
     os.environ.get("DRIVE_CHECKOUT") or Path(__file__).resolve().parent.parent
 )
 REFERENCES = "claude-plugins/manifest-dev/skills/setup-project/references"
+ADR_FORMAT = "claude-plugins/manifest-dev/skills/figure-out/references/ADR_FORMAT.md"
+BOUNDARY_COMMENT = re.compile(r"<!--(?:(?!-->).)*?fixed boundary.*?-->", re.S | re.I)
+# The paragraph setup-project's step 2 writes in place of the self-contained note and the
+# Precedence section; its wording is the installer's, so it is fixed here.
+CONVENTIONS_GOVERN = (
+    "**This file is this project's ADR convention, and it governs.** Everything needed to decide "
+    "whether a decision deserves a record and to write one correctly is here — no tool, plugin, "
+    "or prior knowledge required. Any tooling that carries its own ADR defaults defers to this "
+    "file; edit it when the project's practice should change, and the tooling follows. That "
+    "deference makes this copy a fork no sync will update — keeping it current is this "
+    "project's job; re-running the setup that installed this file is one way to see what a "
+    "current default carries."
+)
 
 
 def fail(message: str) -> NoReturn:
@@ -39,7 +54,11 @@ def fail(message: str) -> NoReturn:
 
 
 def template(name: str) -> str:
-    path = f"{REFERENCES}/{name}"
+    return source(f"{REFERENCES}/{name}")
+
+
+def source(path: str) -> str:
+    """A file of the checkout, or of SURFACES_AT's revision where that is set."""
     revision = os.environ.get("SURFACES_AT")
     if revision:
         return subprocess.run(
@@ -254,11 +273,26 @@ def skill(project: str, area: str, lines_file: str) -> str:
     return rendered.replace(placeholder, principles, 1) + "\n"
 
 
+def conventions() -> str:
+    """`docs/adr/CONVENTIONS.md` as setup-project's step 2 copies it from the ADR format."""
+    default = source(ADR_FORMAT)
+    opening = re.search(r"^Architecture Decision Records capture.*$", default, re.M)
+    start = default.find("\n## When a decision deserves a record\n")
+    if not opening or start < 0:
+        fail(
+            "the ADR format no longer has the opening sentence or the section copying resumes at"
+        )
+    body = re.sub(r"\n{3,}", "\n\n", BOUNDARY_COMMENT.sub("", default[start + 1 :]))
+    return f"# ADR Conventions\n\n{opening.group(0)}\n\n{CONVENTIONS_GOVERN}\n\n{body.rstrip()}\n"
+
+
 def main(argv: list[str]) -> None:
     if len(argv) >= 3 and argv[0] == "context":
         print(context(argv[1], argv[2], argv[3:]), end="")
     elif len(argv) == 4 and argv[0] == "skill":
         print(skill(argv[1], argv[2], argv[3]), end="")
+    elif argv == ["conventions"]:
+        print(conventions(), end="")
     else:
         fail(__doc__.split("\n\n")[2])
 

@@ -59,6 +59,15 @@ SHORT = (
     "strong case that something material changed",
     "unless its assignment explicitly delegates that decision",
 )
+# A held record binds its reason, not a specific it names only as a means: the full statement,
+# word for word where the rule is read in full, and one same clause wherever it is stated in short
+# (docs/adr/20261211-a-held-record-binds-its-reason-not-the-specifics-it-names-as-means.md).
+MEANS_FULL = (
+    "A held record binds its reason and the trade-off it settled. A concrete specific it names only as one way of meeting that reason (a placement, an order, a color, a word) binds nothing: an agent may change it while the reason still holds, and names the record and the reason it kept in its report. Where a person plainly chose the specific itself — their words name it as the point, or the record weighs it against alternatives — it is the decision and stays held. A rejection keeps its full force, what a person rejected staying rejected, and a `Strategy` record binds whole.",
+)
+MEANS_SHORT = (
+    "A held record binds its reason and the trade-off it settled, not a specific it names only as one way to meet them: a run may change that specific while the reason holds, naming the record and the reason it kept, unless a person plainly chose it; a rejection or a `Strategy` record binds whole.",
+)
 SPEND_LINE = (
     "spends more money waits for a named person",
     "one that spends less is not held for that reason alone",
@@ -68,6 +77,7 @@ SPEND_LINE = (
 GROUPS: dict[str, tuple[tuple[str, ...], ...]] = {
     AUTHORITY: (
         (*HELD, "parts a person ruled are held", "a reopening which spends more waits"),
+        MEANS_FULL,
         (
             "A rejection stays rejected",
             "check the project's decision records",
@@ -109,6 +119,15 @@ GROUPS: dict[str, tuple[tuple[str, ...], ...]] = {
         CONVENTIONS,
         (
             HELD,
+            MEANS_FULL,
+            # A surface's concrete layout, order or copy is not worth a record
+            # (docs/adr/20261211-a-surfaces-concrete-layout-order-or-copy-is-not-worth-a-record.md).
+            (
+                "**A surface's concrete layout, order or copy**",
+                "the principle it serves goes in the project's design document or its interface checks",
+                "stays recordable as a trade-off resolution",
+                "a rejection, are still recorded",
+            ),
             (
                 "the part of a record an agent decided",
                 "unless the reopening spends more money",
@@ -142,6 +161,7 @@ GROUPS: dict[str, tuple[tuple[str, ...], ...]] = {
             "`Strategy`",
             "strong case that something material changed",
             SEAM,
+            *MEANS_SHORT,
         ),
         ("unless adopting it spends more money",),
     ),
@@ -158,6 +178,13 @@ GROUPS: dict[str, tuple[tuple[str, ...], ...]] = {
         (
             "does not reopen a record that belongs to a person",
             "gives the run that decision by name",
+        ),
+        (
+            "binds its reason and the trade-off that it settled",
+            "That detail does not bind a run",
+            "names the record and the reason that it kept in its report",
+            "when the person chose the detail itself, the detail stays with the person",
+            "A rejection and a Strategy record bind completely",
         ),
     ),
     f"{SKILLS}/figure-out/references/WITH_DOCS.md": (
@@ -180,6 +207,7 @@ GROUPS: dict[str, tuple[tuple[str, ...], ...]] = {
     f"{SKILLS}/setup-project/references/NORTH_STAR_FORMAT.md": (
         (
             *SHORT,
+            *MEANS_SHORT,
             "check the records for a rejection",
             "Spending more money is a person's decision",
         ),
@@ -189,11 +217,12 @@ GROUPS: dict[str, tuple[tuple[str, ...], ...]] = {
     "CLAUDE.md": (
         (
             *SHORT,
+            *MEANS_SHORT,
             "check the records for a rejection",
             "Spending more money is a person's decision",
         ),
     ),
-    "CONTEXT.md": ((*SHORT, "checked before proposing"),),
+    "CONTEXT.md": ((*SHORT, *MEANS_SHORT, "checked before proposing"),),
     f"{SKILLS}/setup-project/references/starter-principles/working-practice.md": (
         SPEND_LINE,
     ),
