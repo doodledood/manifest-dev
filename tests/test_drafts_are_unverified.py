@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from tests.prose import flat, section
 from tests.prose import flat_file as _flat
 
 SKILLS = (
@@ -31,6 +32,8 @@ DRAFT = SKILLS / "figure-out" / "references" / "DRAFT.md"
 DEFINE = SKILLS / "define" / "SKILL.md"
 TASTE = SKILLS / "figure-out" / "references" / "TASTE.md"
 DO = SKILLS / "do" / "SKILL.md"
+DO_DRAFT = SKILLS / "do" / "references" / "DISPOSABLE_DRAFT.md"
+DO_TASTE = SKILLS / "do" / "references" / "TASTE_ON_REVERSAL.md"
 HARVEST = SKILLS / "do" / "references" / "HARVEST.md"
 
 
@@ -126,31 +129,33 @@ def test_define_loads_no_task_file_for_a_draft() -> None:
     assert "keep the draft's Deliverable outside their gates" in text
 
 
-def _section(text: str, heading: str) -> str:
-    """The `## heading` section of a flattened file, up to the next `## ` heading."""
-    start = text.index(f"## {heading}")
-    end = text.find(" ## ", start + 3)
-    return text[start:] if end == -1 else text[start:end]
-
-
 def test_do_keeps_the_draft_throwaway_and_makes_the_decision_durable() -> None:
     text = _flat(DO)
     assert "A disposable draft is the exception: a throwaway rendering" in text
     assert (
         "made only so a person can react to what they cannot yet put into words" in text
     )
+    # The making rules load only on a run that makes a draft or works on what its choice decides,
+    # and that run reads them before it starts, so a relaunched run waiting on a reaction holds the
+    # dependent work too.
+    assert (
+        "read `references/DISPOSABLE_DRAFT.md` before making one or doing work that depends on "
+        "the choice one poses." in text
+    )
+    assert "never perfected or verified" not in text
+    making = _flat(DO_DRAFT)
     assert (
         "never perfected or verified beyond reaching that person with the question it poses"
-        in text
+        in making
     )
     assert (
         "What the run makes durable is the decision and the criteria their reaction draws out, "
-        "never the draft." in text
+        "never the draft." in making
     )
     # The draft exists to pose a choice; an unattended run does not guess it.
     assert (
         "The choice it poses waits for that person's reaction, and work that depends on the "
-        "choice is blocked on that reaction until it arrives." in text
+        "choice is blocked on that reaction until it arrives." in making
     )
 
 
@@ -161,18 +166,36 @@ def test_do_reads_the_draft_rule_when_a_reaction_arrives() -> None:
         "a reaction to a draft steers the work's direction and locks only what reaches past it"
         in text
     )
-    # Taste on reversal points to the rule rather than restating it, and its own trigger (a call
-    # this run made) does not refuse what the rule routes there.
+    # The Taste rule loads only when a steer reverses a call with a reason; the trigger stays in
+    # SKILL.md, where a run reads it before the load it gates. It covers a call an earlier run on
+    # the same Manifest made, which a relaunched run continues, and loads when the message arrives,
+    # while the person's exact words are still in context to quote.
     assert (
-        "A reaction to a disposable draft (defined below) drafts an entry exactly when "
-        "`references/HARVEST.md` → *A reaction to a draft* says, whether or not it reverses a "
-        "call this run made." in text
+        "When a steering message reverses a call this run or an earlier run on this Manifest made "
+        "and states why, read `references/TASTE_ON_REVERSAL.md` when that message arrives"
+        in text
+    )
+    assert "draft a Taste entry in three parts" not in text
+    taste = _flat(DO_TASTE)
+    assert "draft a Taste entry in three parts" in taste
+    assert '"this case only" is a no' in taste
+    assert "Write nothing: only the user's explicit yes to that text writes it" in taste
+    # Taste on reversal points to the rule rather than restating it, and does not refuse what the
+    # rule routes there.
+    assert (
+        "A reaction to a disposable draft drafts an entry exactly when "
+        "`HARVEST.md` → *A reaction to a draft* says, whether or not it reverses an "
+        "earlier call." in taste
     )
 
 
 def test_harvest_takes_a_reaction_to_a_draft_as_direction_and_captures_it() -> None:
-    rule = _section(_flat(HARVEST), "A reaction to a draft")
+    rule = flat(section(HARVEST.read_text(encoding="utf-8"), "A reaction to a draft"))
     assert "A reaction to it is not a correction" in rule
+    # The routes out of the harvest name the references that load, not SKILL.md sections whose
+    # bodies moved there.
+    assert "(`DISPOSABLE_DRAFT.md` says how one is made)" in rule
+    assert "the way `TASTE_ON_REVERSAL.md` describes — read it then" in rule
     assert (
         "By default the reaction steers the direction the draft was made to settle, and the "
         "design behind it, and installs no lock and drafts no Taste entry." in rule
@@ -196,7 +219,7 @@ def test_harvest_takes_a_reaction_to_a_draft_as_direction_and_captures_it() -> N
 
 
 def test_harvest_gives_an_example_of_each_case() -> None:
-    rule = _section(_flat(HARVEST), "A reaction to a draft")
+    rule = flat(section(HARVEST.read_text(encoding="utf-8"), "A reaction to a draft"))
     assert '"Go with B, but less dense." Direction only' in rule
     assert "A requirement on the real work" in rule
     assert "A personal lean with a reason, reaching past this draft" in rule

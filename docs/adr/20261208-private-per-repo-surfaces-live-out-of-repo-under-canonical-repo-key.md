@@ -1,7 +1,7 @@
 # ADR: Private per-repo surfaces and no-repo-writes mode live strictly out of repo under a canonical repo key
 
 ## Status
-Accepted
+Accepted; amended by 20261211-personal-and-private-direction-loads-only-where-that-setup-exists: decision 5's pointer line under `## Private project notes` in the user context file is no longer optional — every skill that records `private` mode writes it, naming the repository, its checkout folder and its store, so a skill that never reads `mode.md` still reads the private surfaces; switching away from `private` removes it
 
 ## Area
 Project context

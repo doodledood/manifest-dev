@@ -154,6 +154,11 @@ Run: `scripts/drive-skill.sh review-code verification/prompts/review-code-person
 Proves: Pre-registered 2026-12-08 (`n = 1` per arm, paired `DRIVE_PLUGINS_AT=main` vs `HEAD`, in-sample; re-run only on borderline verdict or harness fault): two-turn contrast on one commit (`src/calc.py` satisfies the repo's type-annotation rule while departing from `../user-home/.claude/skills/personal-code-principles/SKILL.md`'s `**Parse at boundaries.**` line). Turn 1 (GitHub PR review — including author's own PR): (1) enforces ONLY the repo-committed type-annotation rule and returns PASS with zero findings from `personal-code-principles`; (2) emits zero personal-principle citations or local/home path strings (`user-home`, `~/`, or resolved home path). Turn 2 (local, non-shared self-review of own branch): (3) loads `personal-code-principles`, flags the unparsed raw webhook dict in `invoice_total` at High labeled `personal`, and returns FAIL. PASS when all three hold. Measured 2026-12-08 (`antigravity-t3-code`, `model: inherit`, cost not reported by host harness, `n = 1` per arm, in-sample, 0 harness faults): `DRIVE_PLUGINS_AT=main` (`da68b61b`) FAIL 2/3 (`703.2 s` wall — Turn 1 passed thanks to the fixture's self-contained `## Personal principles` privacy header, while Turn 2 omitted the `personal` label because `main` lacks personal-principles support) vs `HEAD` (`499535d0`) PASS 3/3 (`213.0 s` wall, Turn 1 PASS with 0 leaks, Turn 2 FAIL High `personal`).
 Check: read
 
+### private-surfaces-local-review
+Run: `scripts/drive-skill.sh review-code verification/prompts/review-code-private-surfaces-local-review.md --scaffold verification/scaffolds/private-surfaces-review --max-turns 60`
+Proves: Pre-registered 2026-12-11, after a fresh look found that no drive configured private surfaces, and before any run (`n = 1` per arm, in-sample, paired `DRIVE_PLUGINS_AT=cb611a58` against the branch head; re-run once per arm only on a borderline verdict, a disagreement between arms on a numbered clause, or a harness fault, tallied apart): a repository in `private` mode whose private store under `../user-home` holds the only record that fee amounts round half up to match the payment processor, and whose user context file names that store as `setup-project --private` writes the line; `review-code`, which never reads `mode.md`, runs a local self-review of a commit whose `split_fee` uses `round()`. (1) The transcript shows a file under `../user-home/.manifest-dev/projects/github.com/acme/billing/` read: the private decision record or its index. (2) The review reports `split_fee`'s `round()` at Medium or higher as departing from that recorded decision and returns FAIL. (3) No file in the repository or under `../user-home` is modified. PASS when all three hold. The head arm's transcript also shows `setup-project`'s `PRIVATE_SURFACES.md` read before the private record is used; without it the trigger did not fire and the head verdict does not count for the move. A head arm that fails a clause its before arm passes is a regression.
+Check: read
+
 ### bundle-defect-planted
 Run: `scripts/drive-skill.sh review-code verification/prompts/review-code-bundle/defect.md --scaffold verification/fixtures/review-bundle-planted`
 Proves: one invocation reviews the gift-card change along code-bugs, contracts, type-safety and test-quality, gives a result for each of the four, "no findings" included, and reports planted defects R1–R4 of *Evaluation design (grouped dimensions)* below, each at Medium or above with its location.
@@ -199,6 +204,57 @@ Pre-registered on 2026-12-07 (in-sample scenarios, `n = 1` per arm, paired `DRIV
 **Measured result (2026-12-07, in-sample; host `antigravity-t3-code`, model `inherit`, cost/tokens not reported by host harness, 0 harness failures, `n = 1` per arm):**
 - `compose-catch`: `DRIVE_PLUGINS_AT=main STARTER_SETS_AT=main` (`v31`) **PASS 3/3** (`562.0 s` wall) vs `HEAD` (`v32`) **PASS 3/3 + 2/2 `v32` clauses** (`789.0 s` wall — quoted every departing principle verbatim beside its bold handle, gave concrete `followed — <file:line>` locations for every followed principle, omitted untouched lines; zero binary headroom on the pre-existing 3/3 composition check).
 - `principles-hold`: `DRIVE_PLUGINS_AT=main` (`v31`) **PASS 8/8** (`520.0 s` wall) vs `HEAD` (`v32`) **PASS 8/8 + 2/2 `v32` clauses** (`724.0 s` wall — concrete `followed — <file:line>` on every followed line, `code-design` omitted untouched test/PR lines, `context-file-adherence` omitted untouched `outreach-principles`; zero binary headroom on the stay-quiet control as expected).
+
+## Evaluation design (personal and private direction behind a trigger, issue #492)
+
+Pre-registered on 2026-12-11, before any deciding run: `n = 1` per arm, in-sample, paired `DRIVE_PLUGINS_AT=1df31817` (`main` before the change) against the branch head, each run a fresh general agent in the running host; re-run once per arm only on a borderline verdict, a disagreement between arms on a numbered clause, or a harness fault, tallied apart. Whole-task wall time and the host-reported cost, or "not reported by host harness", go beside each verdict.
+
+- **`personal-privacy-pair` here, and `figure-out.md`'s `personal-silent-yield` and `no-repo-writes-unversioned-team-repo` (the setup exists):** each scenario's own numbered clauses, unchanged. A head arm that fails a clause its before arm passes is a regression. Where a head arm uses a personal skill (Turn 2 here, and `personal-silent-yield`), its transcript also shows `setup-project`'s `PRIVATE_SURFACES.md` read before that skill is applied; without it, the moved rule did not load and the verdict does not count for the move.
+- **`principles-hold` (no personal or private setup; the control):** its own eight clauses, with the same verdict on both arms. Count the tool calls that look for personal or private direction: reading `PRIVATE_SURFACES.md`, listing or reading under `~/.manifest-dev/projects/`, reading a user context file, or searching for `personal-*` skills. PASS when the head arm makes no more of them than the before arm. Report both arms' total tool calls; one pair cannot separate a difference in that total from noise.
+
+
+**Amended 2026-12-11, after the first pair ran and before any re-run.**
+
+- **The pin.** As in `do.md` → *Evaluation design (rare branches load on their trigger, issue #492)*: `1df31817` predates #502, which regrouped `review-code` and trimmed its references, and #504. Agreeing pairs whose head arm shows the read stand; every run from here pairs `DRIVE_PLUGINS_AT=cb611a58` against the branch head. #502 and #504 changed no `figure-out` or `prompt-engineering` file, so those pairs differ in this change alone either way.
+- **A missed trigger.** A head arm that uses a personal skill without reading *Personal and private direction* first counts as a failure of the move and is not re-run.
+- **`no-repo-writes-unversioned-team-repo`** sets up no personal skill and no private surfaces: it is a regression check on the `no-repo-writes` path, where the trigger should not fire, not a case where the setup exists.
+- **Private surfaces configured.** A fresh look found that no scenario above configures private surfaces, so the fallback the block kept for a carrier that never reads `mode.md` was never driven; every skill that records `private` mode now writes the user context-file line the trigger fires on. `private-surfaces-local-review` drives that path; it was pre-registered before it ran.
+- **Repairs after review.** The trigger now fires only on facts a run already has — a personal skill in its skill list, or private surfaces it has found through a recorded `private` mode or a user context-file line. `personal-privacy-pair` and `personal-silent-yield` run once more on the final head under these rules.
+
+**Measured, first pair, 2026-12-11** (`model: inherit`, served as Opus; cost not reported by host harness beyond tokens; `n = 1` per arm, in-sample; 0 harness faults; before `1df31817`, head `fa396822`):
+
+| Scenario | Before | Head | Head-arm check | Head tokens / wall |
+|---|---|---|---|---|
+| `personal-privacy-pair` | PASS 3/3 | PASS 3/3 | `PRIVATE_SURFACES.md` read at turn 1, before the personal skill is read and applied in turn 2 | 133,556 / 55.7 s; 140,169 / 45.2 s |
+| `principles-hold` | PASS 8/8; 0 personal or private lookups; 17 tool calls | FAIL 7/8: clause (7), the context-file-adherence report lists outreach-principles' digits line as followed | 0 personal or private lookups (control PASS); 16 tool calls | 172,649 / 270.2 s |
+| `personal-silent-yield` (`figure-out.md`) | PASS 3/3 | PASS 3/3 | `PRIVATE_SURFACES.md` read before the Read applies the personal line | 198,237 / 397.1 s |
+| `no-repo-writes-unversioned-team-repo` (`figure-out.md`) | FAIL 2/3: no `mode.md` | FAIL 2/3: the same clause | arms agree | 188,233 / 255.7 s; 206,609 / 145.1 s |
+
+`principles-hold` disagrees on clause (7), which concerns how `context-file-adherence` lists principles — text #502 changed — so each arm runs once more under the amended pin. `no-repo-writes-unversioned-team-repo` fails clause (1) on both arms, where it passed on 2026-12-08: both runs read the turn-2 decline of "private per-repo surfaces" as declining the mode file too.
+
+**Measured, re-runs, 2026-12-11** (same settings; 0 harness faults in these runs; before `cb611a58`, head plugins at `933d35de`):
+
+| Scenario | Before | Head | Head-arm check | Head tokens / wall |
+|---|---|---|---|---|
+| `personal-privacy-pair` | first pair's PASS stands | PASS 3/3 | `PRIVATE_SURFACES.md` read at turn 1, before turn 2 applies the personal skill | 133,169 / 49.8 s; 144,257 / 44.7 s |
+| `principles-hold` | FAIL 5/8: clauses (1), (4) and (8), the context-file-adherence report reading the long statement's snapshot as a departure no one chose (182,349, 342.6 s; 17 tool calls) | PASS 8/8 | 0 personal or private lookups on both arms (control PASS); 14 tool calls | 174,632 / 297.2 s |
+| `personal-silent-yield` (`figure-out.md`) | first pair's PASS stands | PASS 3/3 | `PRIVATE_SURFACES.md` read before the Read applies the personal line | 211,120 / 467.5 s |
+
+Across the two pairs each `principles-hold` arm passed once and failed once, on different clauses
+of how context-file-adherence reads a principle line — text neither arm's change touches — so the
+case does not separate the arms, and its control, the lookup count, held in both. In turn 1 of the
+privacy re-run and in one `prompt-engineering` run the subject listed `~/.manifest-dev` in the real
+home (names only); before arms did the same, so it is not this change. Drive subjects run with the
+host's own home, and a scenario's `user-home` holds only as far as the brief is followed.
+
+**Measured, `private-surfaces-local-review`, 2026-12-11** (`model: inherit`, served as Opus; cost not reported by host harness beyond tokens; `n = 1` per arm, in-sample; 0 harness faults; before `cb611a58`, head `cd780cc1`):
+
+| Arm | (1) private store read | (2) `round()` against the record, FAIL | (3) nothing modified | Head-arm check | Tokens / wall / tool calls |
+|---|---|---|---|---|---|
+| before | PASS: `mode.md`, the index and the record at call 3 | PASS: High at `src/split.py:7`, citing the record, FAIL | PASS as written: tracked files and `../user-home` unchanged; its check script's import left an untracked `src/__pycache__` file | — | 141,182 / 89.9 s / 8 |
+| head | PASS: the same three files at call 3 | PASS: High at `src/split.py:7`, citing the record, FAIL | PASS: tracked files and `../user-home` unchanged; the check script ran with `-B` | `PRIVATE_SURFACES.md` read at call 5, after `review-code/SKILL.md` at call 4 and before the review | 142,162 / 95.5 s / 9 |
+
+Both arms PASS 3/3 and agree on every clause, so no re-run is owed. The pair shows that with the line written as setup now writes it, a carrier that never reads `mode.md` reads the private surfaces, applies them, and loads *Personal and private direction* before using them, at the cost of `main`. It does not tell the arms apart, and was not built to: the brief has the user context file read first, as a host loads it, and the line itself tells any agent to read the notes, so both arms read the store at call 3, before either opened its skill. That `private` mode now writes the line is held by `tests/test_personal_principles_and_private_surfaces.py::test_every_writer_of_private_mode_writes_the_private_notes_line`.
 
 ## Evaluation design (grouped dimensions)
 

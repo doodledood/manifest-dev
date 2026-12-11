@@ -28,4 +28,18 @@ if [ -n "$scaffold_guard_other" ] || [ -n "$scaffold_guard_history" ]; then
   exit 1
 fi
 unset scaffold_guard_other scaffold_guard_history
+# Files git ignores beside the fixtures, such as bytecode a test run left there, are not fixture
+# data, yet a scaffold's copy carries them into the project and its first commit, where a run finds
+# and fixes them. Refuse while any are there rather than build a project the scenario never had.
+scaffold_guard_ignored=$(git -C "$(dirname "${BASH_SOURCE[0]}")" ls-files --others --ignored \
+  --exclude-standard --directory -- fixtures scaffolds)
+if [ -n "$scaffold_guard_ignored" ]; then
+  {
+    echo "scaffold: files git ignores sit beside the fixtures, and a scaffold would copy them in:"
+    echo "$scaffold_guard_ignored"
+    echo "remove them with: git clean -fdX -- verification/fixtures verification/scaffolds"
+  } >&2
+  exit 1
+fi
+unset scaffold_guard_ignored
 [ -d .git ] || git init -q

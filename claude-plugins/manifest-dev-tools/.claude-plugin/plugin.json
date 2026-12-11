@@ -1,6 +1,6 @@
 {
   "name": "manifest-dev-tools",
-  "version": "8.16.0",
+  "version": "8.17.0",
   "description": "Tools for prompts, PRs, and audits alongside the manifest workflow. Includes collaborative PR walkthroughs, autonomous PR review that re-verifies a manifest gate by gate, author-side PR babysitting that drives the lifecycle toward green and mergeable, hill-climbing an existing artifact toward a goal through figure-out, define and do, methodical UI/UX auditing across an app or subsystem through figure-out and review-design, live customer operational friction and visibility-gap auditing through figure-out, live customer Jobs-to-be-Done trust and conversion anxiety auditing through figure-out, gap-calibrated prompt engineering, standalone goals written from a Manifest, a figure-out read or any other source, cross-boundary context handoff, incremental teaching, and an eli5 explainer that renders any topic as big pictures and few words.",
   "keywords": [
     "post-processing",

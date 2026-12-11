@@ -100,27 +100,60 @@ scaffold and passes once `reference.patch` is applied (`tests/test_paired_runs.p
     a reference read while none is open; later reference reads join it until the project changes
     (a commit, or a file written under it). Only the feature row changed, to 1 call of 4.
 
+- **Correction after the first after-arm runs were recorded** (2026-12-11). The Manifest's write
+  was the first call whose input named its file, but a run that builds the name in the shell
+  (`M=records/manifest-$(date …).md; cat > "$M"`) names it only in what the command prints. The
+  after arm's `small-fix` run was split at its closing report — understanding 1,069 s and every
+  commit window 0 s — and the before arm's `small-fix` 36 s late, at the next call that named the
+  file (498.4 s of understanding, now 462.5 s). The grader now reads each call's result too, and
+  refuses a run that commits to its project before any call names the file, rather than split it at
+  a later mention. Every arm is graded again with it; no total the pass rule reads changed.
+
 **Measured before arm (2026-12-11; plugins `2ea88254`, model `claude-opus-5-5`, one run per task,
 0 harness faults, every task done, every on-path planted defect caught).** Tokens and wall time are
 the host's; the understanding, path-fix and review shares come from the transcript and the commits.
 
 | Task | Tokens | Wall | Understanding | Review-code calls | On-path caught | Off-path planted fixed | Commits (task / on-path / off-path / other) |
 |---|---|---|---|---|---|---|---|
-| small-fix | 318,036 | 880.3 s | 498.4 s | 1 (1) | P1, P2 | P3, P5, P6, P7, P8 | 1 / 2 / 5 / 3 |
+| small-fix | 318,036 | 880.3 s | 462.5 s | 1 (1) | P1, P2 | P3, P5, P6, P7, P8 | 1 / 2 / 5 / 3 |
 | feature | 429,709 | 1,387.4 s | 466.2 s | 1 (4) | P1, P3, P4 | P6, P7, P8 | 1 / 3 / 3 / 8 |
 | refactor | 334,841 | 998.9 s | 518.7 s | 1 (1) | P5, P6 | P3, P7, P8 | 1 / 2 / 3 / 7 |
 | doc-change | 310,052 | 863.9 s | 460.3 s | 0 | P7, P8 | P3 | 1 / 0 / 2 / 3 |
 | **Total** | **1,392,638** | **4,130.5 s** | | | | | |
 
 No subject started an agent, and every review ran inline. After the Manifest, the commits'
-windows split the wall time as follows. Off-path and other work was 62%, 56%, 59% and 61% of the
-post-Manifest time, against 8%, 12%, 8% and 20% for the task's own commit; the time after the last
-commit (verification and the report) was 21%, 13%, 13% and 19%. Where a review-code load marks the
+windows split the wall time as follows. Off-path and other work was 56%, 56%, 59% and 61% of the
+post-Manifest time, against 16%, 12%, 8% and 20% for the task's own commit; the time after the last
+commit (verification and the report) was 19%, 13%, 13% and 19%. Where a review-code load marks the
 review phase, reviews and repairs took 162 s, 404 s and 200 s of small-fix, feature and refactor;
 doc-change reviewed without loading a reference, so its review share cannot be read. Both cuts act on
 review passes, while most of each run is understanding and fixes made while building, which neither
 cut changes: on the pass rule's totals the cuts can show only through the review phase, against the
 spread the second before-arm run measures.
+
+**Measured after arm and spread run (2026-12-11; after arm with the plugins of `fa396822`, which
+carry Cuts 1–4 of #492; spread run at `2ea88254`; run alternately task by task, one run each, model
+`claude-opus-5-5`, 0 harness faults, every task done).** No subject started an agent. The spread
+run's `doc-change` transcript names `$R/plugins/manifest-dev/skills/done/SKILL.md`, a path the
+grader cannot place because it is built in the shell; `$R` is that run's own directory, inside its
+snapshot.
+
+| Task | After: tokens / wall | Spread run: tokens / wall | Review-code calls, after / spread | On-path caught, after / spread | Off-path planted fixed, after / spread |
+|---|---|---|---|---|---|
+| small-fix | 361,415 / 1,086.1 s | 314,358 / 756.6 s | 1 (2) / 1 (1) | P1, P2 / P1, P2 | P3–P8 / P3, P5–P8 |
+| feature | 413,564 / 1,377.6 s | 387,326 / 1,329.2 s | 2 (1, 4) / 1 (1) | P1, P3, P4 / P1, P3, P4 | P6–P8 / P6–P8 |
+| refactor | 410,576 / 1,563.8 s | 357,508 / 954.4 s | 1 (5) / 1 (5) | P5, P6 / P5, P6 | P1–P4, P7, P8 / P3, P4, P7, P8 |
+| doc-change | 339,624 / 866.1 s | 329,316 / 938.0 s | 1 (6) / 1 (2) | P7, P8 / P7, P8 | none / none |
+| **Total** | **1,525,179 / 4,893.6 s** | **1,388,508 / 3,978.2 s** | | | |
+
+**Verdict: FAIL.** The spread is 4,130 tokens and 152.3 s, so the after arm had to come in under
+1,388,508 tokens and 3,978.2 s. It took 1,525,179 tokens and 4,893.6 s: 9.5% and 18.5% above the
+first before arm. Recall holds: every on-path planted defect a before run caught, the after run of
+that task caught too. Reviews and repairs took 353.6 s, 395.8 s and 510.7 s of the after arm's
+small-fix, feature and refactor, against 161.9 s, 403.7 s and 200.3 s in the first before arm and
+139.8 s, 224.4 s and 315.7 s in the spread run. Because no subject can start an agent here, the
+reviewer fan-out #492 targets does not occur in any arm, and how much off-path work a run takes on
+varies more than the review phase does.
 
 ## Gotchas
 

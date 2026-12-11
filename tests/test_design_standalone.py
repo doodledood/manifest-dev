@@ -9,11 +9,34 @@ from urllib.parse import unquote, urlsplit
 
 import pytest
 
+from tests.prose import flat
+from tests.test_shared_blocks import DIRECTION
+
 ROOT = Path(__file__).parent.parent
 SKILL_DIRS = (
     ROOT / "claude-plugins/manifest-dev/skills/design",
     ROOT / "dist/codex/plugins/manifest-dev/skills/design",
 )
+
+# Holds in part docs/adr/20261211-personal-and-private-direction-loads-only-where-that-setup-exists.md.
+# The pointers the shared *The project's direction* block carries name their file by the skill
+# holding it — `setup-project`'s `PRIVATE_SURFACES.md` — and leave the skill on purpose. Only those
+# are exempt: each is checked against that skill, beside this one in the same install, rather than
+# inside the copy, and any other pointer into another skill still fails the isolated install.
+CROSS_SKILL = re.compile(r"`([a-z][a-z0-9-]*)`'s\s+`([^`\n]+\.md)`")
+DIRECTION_POINTERS = frozenset(CROSS_SKILL.findall(flat(DIRECTION)))
+
+
+def _local_text(text: str, skills: Path) -> str:
+    """`text` without the direction block's cross-skill pointers, each checked to resolve in the
+    skill it names."""
+    for skill, name in set(CROSS_SKILL.findall(text)) & DIRECTION_POINTERS:
+        assert list(
+            (skills / skill).rglob(name)
+        ), f"`{skill}`'s `{name}` does not exist"
+    return CROSS_SKILL.sub(
+        lambda m: "" if (m[1], m[2]) in DIRECTION_POINTERS else m[0], text
+    )
 
 
 @pytest.mark.parametrize("skill_dir", SKILL_DIRS, ids=("source", "codex"))
@@ -25,7 +48,7 @@ def test_references_resolve_in_an_isolated_install(
     assert (isolated / "SKILL.md").is_file()
     for document in isolated.rglob("*.md"):
         assert document.resolve().is_relative_to(isolated)
-        text = document.read_text(encoding="utf-8")
+        text = _local_text(document.read_text(encoding="utf-8"), skill_dir.parent)
         targets = re.findall(r"\]\(([^)]+)\)", text)
         targets += re.findall(r"`([^`\n]+\.(?:md|py|mjs|js))`", text)
         for target in targets:
@@ -70,7 +93,7 @@ def test_entrypoint_stays_design_guidance(skill_dir: Path) -> None:
 def test_review_support_paths_resolve(skill_dir: Path) -> None:
     review_dir = skill_dir.with_name("review-design")
     for document in review_dir.rglob("*.md"):
-        text = document.read_text(encoding="utf-8")
+        text = _local_text(document.read_text(encoding="utf-8"), skill_dir.parent)
         targets = re.findall(r"`(?:node )?([^`\s]+\.(?:md|mjs))(?: [^`]*)?`", text)
         for target in targets:
             local = (document.parent / target).resolve()

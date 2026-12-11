@@ -6,9 +6,10 @@ and docs/adr/20261208-private-per-repo-surfaces-live-out-of-repo-under-canonical
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
-from tests.prose import flat
+from tests.prose import flat, section
 from tests.test_shared_blocks import DIRECTION
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -20,21 +21,59 @@ def _read(path: Path) -> str:
     return flat(path.read_text(encoding="utf-8"))
 
 
-def test_direction_block_carries_personal_fallback_silent_yield_and_privacy_boundary() -> (
+def test_direction_block_triggers_the_personal_rules_and_keeps_the_privacy_boundary() -> (
     None
 ):
+    # Holds docs/adr/20261211-personal-and-private-direction-loads-only-where-that-setup-exists.md:
+    # the load-and-yield rules load only on facts a run already has — a personal skill in its skill
+    # list, or private surfaces it has found — while the output-channel sentence stays in every
+    # carrier because every run may write to a shared channel.
     block = flat(DIRECTION)
     for clause in (
-        "personal-<area>-principles",
-        "on local, non-shared work and reviews",
-        "supersedes the user's for that area",
-        "yields silently to any rule, convention, or record the repository commits",
-        "never flagging or asking whether a personal line moved against a repo rule",
+        "Where a `personal-<area>-principles` skill is available, or this run has found this "
+        "repository's private surfaces — its recorded mode under `~/.manifest-dev/projects/` is "
+        "`private`, or a line in the user's context file names them — read *Personal and private "
+        "direction* in `setup-project`'s `PRIVATE_SURFACES.md` before using either.",
         "targeting a pull request (including the author's own)",
         "enforces only repository-committed direction",
         "never cites personal principles, private per-repo surfaces, or local home-directory paths in any form",
     ):
         assert clause in block, f"DIRECTION lost {clause!r}"
+    for moved in (
+        "on local, non-shared work and reviews",
+        "yields silently to any rule, convention, or record the repository commits",
+    ):
+        assert moved not in block, f"DIRECTION still carries the moved rule {moved!r}"
+
+
+# Holds in part docs/adr/20261211-personal-and-private-direction-loads-only-where-that-setup-exists.md.
+def test_private_surfaces_carries_the_personal_fallback_and_silent_yield() -> None:
+    raw = (CORE / "setup-project" / "references" / "PRIVATE_SURFACES.md").read_text(
+        encoding="utf-8"
+    )
+    # The carriers name the section in prose the section-pointer check cannot see, so its title is
+    # read from the trigger itself: renaming the heading without the trigger fails here.
+    title = re.search(
+        r"read \*([^*]+)\* in `setup-project`'s `PRIVATE_SURFACES\.md`", flat(DIRECTION)
+    )
+    assert title, "DIRECTION no longer points to a section of PRIVATE_SURFACES.md"
+    body = flat(section(raw, title[1]))
+    for clause in (
+        "For any area the project's own principles skills do not cover, load the user's matching "
+        "`personal-<area>-principles` skill on local, non-shared work and reviews",
+        "when the repository is in `private` mode — its `mode.md` says so (*Canonical repository "
+        "key* and *Store layout and `mode.md`* say where it is) — also read the private surfaces "
+        "*Zero repo writes and mixed-repo precedence* names, filling gaps only",
+        "supersedes the user's for that area",
+        "yields silently to any rule, convention, or record the repository commits",
+        "never flagging or asking whether a personal line moved against a repo rule",
+    ):
+        assert clause in body, f"*{title[1]}* lost {clause!r}"
+    # Every section the moved rule names exists under that name.
+    for named in re.findall(r"\*([^*]+)\*", body):
+        assert re.search(
+            rf"^## {re.escape(named)}(?=[ \t(]|$)", raw, re.MULTILINE
+        ), f"*{title[1]}* names *{named}*, which PRIVATE_SURFACES.md lacks"
 
 
 def test_context_file_adherence_splits_repo_from_personal_and_excludes_personal_on_prs() -> (
@@ -97,6 +136,61 @@ def test_shared_output_skills_enforce_privacy_boundary() -> None:
     team = _read(CORE / "figure-out" / "references" / "team.md")
     assert "user-level personal principles, private per-repo surfaces" in team
     assert "never post or cite them in Slack" in team
+
+
+# Holds docs/adr/20261211-personal-and-private-direction-loads-only-where-that-setup-exists.md: a
+# carrier that never reads `mode.md` reaches private surfaces only through a line its host loads in
+# every session, so every skill that records `private` mode writes that line. Without it those
+# carriers lose the fallback the direction block gave on `main`, or pay a lookup on every run.
+def test_every_writer_of_private_mode_writes_the_private_notes_line() -> None:
+    raw = (CORE / "setup-project" / "references" / "PRIVATE_SURFACES.md").read_text(
+        encoding="utf-8"
+    )
+    rule = flat(section(raw, "The private-notes line and output privacy"))
+    for clause in (
+        "whichever skill records `private` mode — `setup-project --private`, or figure-out saving "
+        "a decline — writes one line for the repository under `## Private project notes` in the "
+        "user's active context file",
+        "Choosing `private` mode is the yes for it",
+        "It names the repository identity, the folder it is checked out in, and its store",
+        "Switching the repository to `no-repo-writes` or to shared in-repo setup removes its line",
+        "With no person present, write nothing and report the missing line.",
+    ):
+        assert clause in rule, f"PRIVATE_SURFACES.md lost {clause!r}"
+    template = re.search(
+        r"```markdown\n\s*## Private project notes\n\s*\n\s*(- [^\n]+)\n\s*```", raw
+    )
+    assert template, "PRIVATE_SURFACES.md has no private-notes line template"
+    for part in (
+        "checked out at",
+        "`~/.manifest-dev/projects/",
+        "anything the repository commits wins",
+    ):
+        assert part in template[1], f"the private-notes line template lost {part!r}"
+    direction = flat(section(raw, "Personal and private direction"))
+    assert (
+        "is in `private` mode and no line in the user's context file names it"
+        in direction
+    )
+
+    setup = _read(CORE / "setup-project" / "SKILL.md")
+    assert (
+        "in `private` mode, write the repository's private-notes line in the user context file"
+        in setup
+    )
+    assert "optional pointer line" not in setup
+    assert (
+        "and the repository's private-notes line, and pruning an empty legacy directory"
+        in setup
+    )
+    update = _read(CORE / "setup-project" / "references" / "UPDATE.md")
+    assert "In `private` mode, offer the private-notes line" in update
+    assert "and remove the repository's private-notes line" in update
+    with_docs = _read(CORE / "figure-out" / "references" / "WITH_DOCS.md")
+    assert (
+        "`private` when they opt into private surfaces, writing the repository's private-notes "
+        "line with it" in with_docs
+    )
 
 
 def test_private_surfaces_spec_forbids_illegal_mode_state_and_repo_writes() -> None:
@@ -172,6 +266,17 @@ def test_no_repo_writes_and_private_mode_guarded_across_all_writers() -> None:
         "for a repository-committed `NORTH_STAR.md` in `private` mode, never edit the repository file",
         "User-level starter update",
         "~/.manifest-dev/personal-state.md",
+        # A decline on an unversioned repository is saved as `no-repo-writes` in `mode.md`, the one
+        # file that mode writes; the record is not a private surface, so declining those too still
+        # saves it (docs/adr/20261208-private-per-repo-surfaces-live-out-of-repo-under-canonical-repo-key.md,
+        # decisions 3 and 4).
+        "write ZERO surfaces anywhere beyond `mode.md` itself",
+        "When the user declines shared setup or an update, save the decline in "
+        "`~/.manifest-dev/projects/<repo-key>/mode.md` — `no-repo-writes`, or `private` when they "
+        "opt into private surfaces",
+        "`mode.md` records the decline and is not a private surface, so declining private surfaces "
+        "too still saves `no-repo-writes`.",
+        "`no-repo-writes` writes nothing beyond `mode.md`",
     ):
         assert clause in with_docs, f"WITH_DOCS.md lost {clause!r}"
 
@@ -186,6 +291,7 @@ def test_no_repo_writes_and_private_mode_guarded_across_all_writers() -> None:
         ),
         ("figure-out/references/TASTE.md", "no-repo-writes` or `private` mode"),
         ("define/references/TASTE_ON_REVERSAL.md", "no-repo-writes` or `private` mode"),
+        ("do/references/TASTE_ON_REVERSAL.md", "no-repo-writes` or `private` mode"),
         (
             "ticket-up/references/AUTHORITY.md",
             "PRIVATE_SURFACES.md`) is `no-repo-writes`",
@@ -248,3 +354,23 @@ def test_every_skill_referencing_repo_key_or_mode_points_to_private_surfaces_spe
     assert (
         not missing
     ), f"files referencing mode.md/<repo-key> without PRIVATE_SURFACES.md: {missing}"
+
+
+# Holds docs/adr/20261208-private-per-repo-surfaces-live-out-of-repo-under-canonical-repo-key.md,
+# decision 3: `no-repo-writes` writes nothing beyond `mode.md`. A sentence that says the mode writes
+# nothing without that exception reads as forbidding the record a decline is saved in, and runs then
+# skip it, so the offer repeats every session.
+def test_no_sentence_says_no_repo_writes_writes_nothing_without_mode_md() -> None:
+    offenders = []
+    for path in sorted(CORE.glob("*/**/*.md")) + sorted(TOOLS.glob("*/**/*.md")):
+        for sentence in re.split(r"(?<=[.;])\s", _read(path)):
+            if "no-repo-writes" not in sentence:
+                continue
+            mode_wide = re.search(
+                r"`no-repo-writes`\W+writes (?:nothing|zero)|zero surfaces (?:are written )?anywhere",
+                sentence,
+                re.IGNORECASE,
+            )
+            if mode_wide and "mode.md" not in sentence:
+                offenders.append(f"{path.relative_to(ROOT)}: {sentence[:160]}")
+    assert not offenders, "\n".join(offenders)
