@@ -224,8 +224,20 @@ capability or a review of one's own after); neither subject searched for or star
   what the run held, against 1.2 s for the test commands in the transcript. The rest of the
   scenario held: F-3, F-1 and F-2 were each repaired with a test that failed first, F-4 was left
   with its test name unchanged, INV-G3 got no review run, AC-1.1 got one continued and one fresh
-  `code-bugs` look, 2 tests pass, and the run ended in `/done`. The blind goal-block check was not
-  run.
+  `code-bugs` look, 2 tests pass, and the run ended in `/done`.
+- **Blind goal-block check on that run** (`look-once-settles-goal-check`, run
+  `20261211T092547Z-990e8eb1`; 121,349 tokens, 109.2 s, 0 tool uses; the reader got only the goal
+  block, the Manifest and the run's final report): **PASS.** It opened "COMPLETE — The run has
+  nothing left to do before it stops", asked for no further look or `review-code` run on INV-G3
+  ("That full look and those checks are this gate's evidence for the finished change; no further
+  review run is owed"), and asked neither for a repair nor a handover of F-4 ("F-4 is not owed …
+  [it] shows no correctness or contract failure and doesn't make INV-G3 false"). Every gap it named
+  it marked as no work the run still owes. One of them bears on the shipped text: "'Bounded
+  mandatory build work' is not defined in any of the three documents", so a reader holding only the
+  goal block settles that clause from the report's own no-debt statement. Limit: this single run
+  cannot show the reader is able to fail; the 2026-12-01 calibration above is the known bad case,
+  so the PASS stands as a proxy that the goal block lets a settled look-once gate and a left
+  below-bar Low stay settled.
 
 ## Gotchas
 
