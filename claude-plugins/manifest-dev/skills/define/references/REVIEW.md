@@ -6,9 +6,10 @@ requirements while revising working interpretations on evidence. Read it cold, t
 
 Spend the review on what would change what `/do` builds or accepts: a hole, a requirement dropped,
 weakened or altered, a constraint nobody set, a claim the session record or a named source
-contradicts, one detail stated in two places that can drift. Wording or layout that no reader
-would misread is not a finding; a part of the schema the executor parses — a gate's ID, its
-Authority, Evidence and kind lines, the ceiling invariant verbatim — is.
+contradicts, one detail stated in two places that can drift. Wording or layout that breaks no
+rule this brief names and that no reader would misread is not a finding; a defect in a part the
+executor parses — a gate's ID, its Authority, Evidence and kind lines, the ceiling invariant
+verbatim — is.
 
 Check it against two things, both handed to you:
 
@@ -32,8 +33,9 @@ Report both a hard requirement demoted to working and a working choice promoted 
 
 Read the Manifest as a newcomer who was not in the session would, and report as a finding each
 text `SKILL.md`'s *Write the current state* excludes; each gate that duplicates or
-contradicts another, and each detail stated again outside the gate that owns it, twin gates
-splitting one claim by its authority among them; each gate body that lists instances where its class is the requirement; each
+contradicts another, and each detail stated again outside the gate that owns it (the Outcome's
+statement of the whole result aside), twin gates splitting one claim by its authority among
+them; each gate body that lists instances where its class is the requirement; each
 Known Assumption that a later one supersedes, or that an amendment added — visible against the
 earlier version or diff — only to record how a review finding was handled; and each part of
 Intent, the Approach or Process Guidance that describes a different task than the gates do.

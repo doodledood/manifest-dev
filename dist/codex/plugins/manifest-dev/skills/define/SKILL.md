@@ -128,12 +128,13 @@ That gives a floor that isn't ceremony:
   an `(auto)` mark points to a choice made without asking. What changed, when and
   why belongs in the figure-out log and `/do`'s Execution Log, never in the Manifest.
 - **One home per detail.** State each requirement, threshold, list and method once, in the
-  gate that owns it. Intent, the Initial Approach, Process Guidance and Known Assumptions say
-  only what no gate says, naming a gate by its ID where they refer to it. A detail stated twice
-  is two texts that drift apart, and an amendment that changes one leaves the other standing.
-  That agent effort is free governs the quality of the solution, never the length of the
-  Manifest or how many agents its Evidence starts: carry every requirement with its source and
-  evidence, size process to what is at stake, and say each thing once.
+  gate that owns it. Beyond the Outcome, which states the whole result in its own terms, Intent,
+  the Initial Approach, Process Guidance and Known Assumptions say only what no gate says,
+  naming a gate by its ID where they refer to it. A detail stated twice is two texts that drift
+  apart, and an amendment that changes one leaves the other standing. The principle that agent
+  effort is free governs the quality of the solution, never the length of the Manifest or how
+  many agents its Evidence starts: carry every requirement with its source and evidence, and say
+  each thing once.
 - Open Intent with the **Outcome**: the requested result, for whom and in what circumstances.
   Keep operational interpretations in working gates, so an invented detail cannot become hard
   merely by being placed here. State how the whole result will be assessed, using the person's
