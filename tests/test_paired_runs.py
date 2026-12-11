@@ -38,11 +38,14 @@ def _assistant(second: int, block: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def _result(second: int, tool_id: str) -> dict[str, Any]:
+def _result(second: int, tool_id: str, output: str = "") -> dict[str, Any]:
+    block: dict[str, Any] = {"type": "tool_result", "tool_use_id": tool_id}
+    if output:
+        block["content"] = [{"type": "text", "text": output}]
     return {
         "type": "user",
         "timestamp": f"2026-12-11T10:{second // 60:02d}:{second % 60:02d}.000Z",
-        "message": {"content": [{"type": "tool_result", "tool_use_id": tool_id}]},
+        "message": {"content": [block]},
     }
 
 
@@ -233,6 +236,57 @@ def test_a_run_with_no_review_load_after_its_manifest_leaves_the_split_unknown(
     assert graded["build_seconds"] is None
     assert graded["reviews_and_repairs_seconds"] is None
     assert graded["build_tokens"] is None
+
+
+def _write_manifest_unnamed(run: Path, output: str) -> None:
+    """Write the Manifest through a name the shell builds, as runs do, and name it at the end.
+
+    Its write at 55 s names the file only in `output`; the closing report at 180 s names it, and
+    the run's commits at 65 s and 130 s come between.
+    """
+    manifest = run / "records" / "manifests" / "manifest-1.md"
+    transcript = run / "records" / "host-transcript.jsonl"
+    events = []
+    for line in transcript.read_text(encoding="utf-8").splitlines():
+        event = json.loads(line)
+        block = (event.get("message", {}).get("content") or [{}])[0]
+        if block.get("id") == "m":
+            event = _tool(
+                55,
+                "m",
+                "Bash",
+                command='M=records/manifests/manifest-$(date +%s).md; cat > "$M"; echo "$M"',
+            )
+        elif block.get("tool_use_id") == "m":
+            event = _result(56, "m", output)
+        elif block.get("id") == "g":
+            event = _tool(180, "g", "SubagentHandback", message=f"Manifest: {manifest}")
+        events.append(event)
+    transcript.write_text(
+        "\n".join(json.dumps(e) for e in events) + "\n", encoding="utf-8"
+    )
+
+
+def test_finds_a_manifest_whose_write_names_it_only_in_what_it_prints(
+    tmp_path: Path,
+) -> None:
+    run = _run(tmp_path, fixed=True)
+    _write_manifest_unnamed(run, str(run / "records" / "manifests" / "manifest-1.md"))
+    graded = _grade(run)
+    assert graded["understanding_seconds"] == 25.0  # 55 s to the write, less 30 s
+    assert graded["build_seconds"] == 5.0
+
+
+def test_refuses_a_run_whose_manifest_write_cannot_be_seen(tmp_path: Path) -> None:
+    run = _run(tmp_path, fixed=True)
+    _write_manifest_unnamed(run, "")
+    out = subprocess.run(
+        [sys.executable, str(GRADER), "grade", str(run)],
+        capture_output=True,
+        text=True,
+    )
+    assert out.returncode != 0
+    assert "committed before any tool call named the Manifest's file" in out.stderr
 
 
 def test_reads_the_closing_line_beside_the_agents_the_transcript_started(

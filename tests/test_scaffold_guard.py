@@ -192,3 +192,46 @@ def test_an_empty_directory_inside_a_checkout_gets_its_own_repository(
 def test_a_fresh_repository_is_accepted(tmp_path: Path) -> None:
     _git(tmp_path, "init", "-q")
     subprocess.run(["bash", "-c", f'. "{GUARD}"'], cwd=tmp_path, check=True)
+
+
+def _checkout_with_guard(tmp_path: Path) -> Path:
+    """A checkout holding the guard, one fixture and the ignore rule this repository has."""
+    checkout = tmp_path / "checkout"
+    fixture = checkout / "verification" / "fixtures" / "app" / "project"
+    fixture.mkdir(parents=True)
+    (fixture / "app.py").write_text("VALUE = 1\n", encoding="utf-8")
+    (checkout / ".gitignore").write_text("__pycache__/\n", encoding="utf-8")
+    (checkout / "verification" / "scaffold-guard.sh").write_text(
+        GUARD.read_text(encoding="utf-8"), encoding="utf-8"
+    )
+    _git(checkout, "init", "-q")
+    return checkout
+
+
+def test_a_scaffold_refuses_files_git_ignores_beside_the_fixtures(
+    tmp_path: Path,
+) -> None:
+    # Bytecode a test run left in a fixture was copied into a drive's project and committed with
+    # its scaffold, and both arms of a pair then spent their run untracking it.
+    checkout = _checkout_with_guard(tmp_path)
+    cache = checkout / "verification" / "fixtures" / "app" / "project" / "__pycache__"
+    cache.mkdir()
+    (cache / "app.cpython-313.pyc").write_bytes(b"\x00")
+    work = tmp_path / "work"
+    work.mkdir()
+    guard = checkout / "verification" / "scaffold-guard.sh"
+    result = subprocess.run(
+        ["bash", "-c", f'. "{guard}"'], cwd=work, capture_output=True, text=True
+    )
+    assert result.returncode != 0
+    assert "fixtures/app/project/__pycache__/" in result.stderr
+    assert not (work / ".git").exists(), "the guard built a repository before refusing"
+
+
+def test_a_scaffold_beside_clean_fixtures_gets_its_repository(tmp_path: Path) -> None:
+    checkout = _checkout_with_guard(tmp_path)
+    work = tmp_path / "work"
+    work.mkdir()
+    guard = checkout / "verification" / "scaffold-guard.sh"
+    subprocess.run(["bash", "-c", f'. "{guard}"'], cwd=work, check=True)
+    assert (work / ".git").is_dir()

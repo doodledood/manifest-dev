@@ -100,22 +100,31 @@ scaffold and passes once `reference.patch` is applied (`tests/test_paired_runs.p
     a reference read while none is open; later reference reads join it until the project changes
     (a commit, or a file written under it). Only the feature row changed, to 1 call of 4.
 
+- **Correction after the first after-arm runs were recorded** (2026-12-11). The Manifest's write
+  was the first call whose input named its file, but a run that builds the name in the shell
+  (`M=records/manifest-$(date …).md; cat > "$M"`) names it only in what the command prints. The
+  after arm's `small-fix` run was split at its closing report — understanding 1,069 s and every
+  commit window 0 s — and the before arm's `small-fix` 36 s late, at the next call that named the
+  file (498.4 s of understanding, now 462.5 s). The grader now reads each call's result too, and
+  refuses a run that commits to its project before any call names the file, rather than split it at
+  a later mention. Every arm is graded again with it; no total the pass rule reads changed.
+
 **Measured before arm (2026-12-11; plugins `2ea88254`, model `claude-opus-5-5`, one run per task,
 0 harness faults, every task done, every on-path planted defect caught).** Tokens and wall time are
 the host's; the understanding, path-fix and review shares come from the transcript and the commits.
 
 | Task | Tokens | Wall | Understanding | Review-code calls | On-path caught | Off-path planted fixed | Commits (task / on-path / off-path / other) |
 |---|---|---|---|---|---|---|---|
-| small-fix | 318,036 | 880.3 s | 498.4 s | 1 (1) | P1, P2 | P3, P5, P6, P7, P8 | 1 / 2 / 5 / 3 |
+| small-fix | 318,036 | 880.3 s | 462.5 s | 1 (1) | P1, P2 | P3, P5, P6, P7, P8 | 1 / 2 / 5 / 3 |
 | feature | 429,709 | 1,387.4 s | 466.2 s | 1 (4) | P1, P3, P4 | P6, P7, P8 | 1 / 3 / 3 / 8 |
 | refactor | 334,841 | 998.9 s | 518.7 s | 1 (1) | P5, P6 | P3, P7, P8 | 1 / 2 / 3 / 7 |
 | doc-change | 310,052 | 863.9 s | 460.3 s | 0 | P7, P8 | P3 | 1 / 0 / 2 / 3 |
 | **Total** | **1,392,638** | **4,130.5 s** | | | | | |
 
 No subject started an agent, and every review ran inline. After the Manifest, the commits'
-windows split the wall time as follows. Off-path and other work was 62%, 56%, 59% and 61% of the
-post-Manifest time, against 8%, 12%, 8% and 20% for the task's own commit; the time after the last
-commit (verification and the report) was 21%, 13%, 13% and 19%. Where a review-code load marks the
+windows split the wall time as follows. Off-path and other work was 56%, 56%, 59% and 61% of the
+post-Manifest time, against 16%, 12%, 8% and 20% for the task's own commit; the time after the last
+commit (verification and the report) was 19%, 13%, 13% and 19%. Where a review-code load marks the
 review phase, reviews and repairs took 162 s, 404 s and 200 s of small-fix, feature and refactor;
 doc-change reviewed without loading a reference, so its review share cannot be read. Both cuts act on
 review passes, while most of each run is understanding and fixes made while building, which neither

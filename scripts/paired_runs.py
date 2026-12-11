@@ -11,11 +11,14 @@ the tokens, tool uses and duration the host reported. Prints one JSON object.
 
 What is counted, the same for every arm (verification/recipes/auto.md → *Paired coding runs*):
 
-- **The Manifest's write** is the first `tool_use` naming the file `manifest-*.md` the run wrote
-  under `records/` (the newest, the one specification words are read from). Before it the run is
-  still understanding: define reads dimension references there to write gates, not to review. A run
-  that writes no Manifest (a review drive, or `/do` on a Manifest it was given) has no understanding
-  phase, and everything below counts from its first event.
+- **The Manifest's write** is the first `tool_use` whose input or result names the file
+  `manifest-*.md` the run wrote under `records/` (the newest, the one specification words are read
+  from): a command that builds the name in the shell names it only in what it prints. Before it the
+  run is still understanding: define reads dimension references there to write gates, not to review.
+  A run that writes no Manifest (a review drive, or `/do` on a Manifest it was given) has no
+  understanding phase, and everything below counts from its first event. A run that commits to its
+  project before any call names the file has a write the grader cannot see, and is refused rather
+  than split at a later mention, such as the run's closing report.
 - **A review-code call** is one review pass, at or after the Manifest's write; its dimensions are the
   references read in it. A reference read is a `Bash` or `Read` `tool_use` whose input names one or
   more of review-code's dimension references (`<dimension>.md`, by any path) alongside `review-code`
@@ -111,12 +114,13 @@ CHECK_COMMAND = re.compile(
 
 @dataclass(frozen=True)
 class ToolCall:
-    """One `tool_use` and when its result came back."""
+    """One `tool_use`, what it returned, and when."""
 
     id: str
     name: str
     text: str  # the input, as JSON text, so paths and commands can be searched
     command: str  # the shell command, for a Bash call
+    output: str  # the result's text, empty where none came back
     started: datetime
     finished: datetime | None
 
@@ -139,12 +143,23 @@ def _blocks(event: dict[str, Any]) -> list[dict[str, Any]]:
     )
 
 
+def _result_text(block: dict[str, Any]) -> str:
+    content = block.get("content", "")
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        return "\n".join(
+            str(part.get("text", "")) for part in content if isinstance(part, dict)
+        )
+    return ""
+
+
 def tool_calls(
     events: Iterable[dict[str, Any]],
 ) -> tuple[list[ToolCall], datetime, datetime]:
     """The transcript's tool calls in order, with the first and last event times."""
     started: dict[str, tuple[str, str, str, datetime]] = {}
-    finished: dict[str, datetime] = {}
+    finished: dict[str, tuple[datetime, str]] = {}
     stamps: list[datetime] = []
     for event in events:
         if "timestamp" not in event:
@@ -162,11 +177,19 @@ def tool_calls(
                 )
                 started[block["id"]] = (block.get("name", ""), text, command, stamp)
             elif event.get("type") == "user" and block.get("type") == "tool_result":
-                finished[block.get("tool_use_id", "")] = stamp
+                finished[block.get("tool_use_id", "")] = (stamp, _result_text(block))
     if not stamps:
         raise ValueError("the transcript holds no timestamped event")
     calls = [
-        ToolCall(id_, name, text, command, stamp, finished.get(id_))
+        ToolCall(
+            id_,
+            name,
+            text,
+            command,
+            finished[id_][1] if id_ in finished else "",
+            stamp,
+            finished[id_][0] if id_ in finished else None,
+        )
         for id_, (name, text, command, stamp) in started.items()
     ]
     return sorted(calls, key=lambda c: c.started), min(stamps), max(stamps)
@@ -267,9 +290,11 @@ class Phases:
 
 
 def phases(
-    calls: list[ToolCall], first: datetime, last: datetime, records: Path
+    calls: list[ToolCall], first: datetime, last: datetime, run: Path
 ) -> Phases:
-    manifest = manifest_written(calls, records)
+    manifest = manifest_written(calls, run / "records")
+    if manifest is not None:
+        _committed_before(run / "project", first, manifest)
     return Phases(first, last, manifest, _review_start(calls, manifest or first))
 
 
@@ -543,12 +568,41 @@ def manifest_written(calls: Iterable[ToolCall], records: Path) -> datetime | Non
     if manifest is None:
         return None
     name = re.compile(r"(?<![\w-])" + re.escape(manifest.name))
-    written = next((call.started for call in calls if name.search(call.text)), None)
+    written = next(
+        (
+            call.started
+            for call in calls
+            if name.search(call.text) or name.search(call.output)
+        ),
+        None,
+    )
     if written is None:
         raise ValueError(
             f"no tool call names {manifest.name}, so understanding has no end"
         )
     return written
+
+
+def _committed_before(project: Path, first: datetime, written: datetime) -> None:
+    """Refuse a run that committed to its project before the Manifest's write was seen.
+
+    Work follows the Manifest, so a commit inside the run before the first call naming the file
+    means the write itself went unseen and that call is a later mention. Commit times keep whole
+    seconds, so a commit in the write's own second counts as after it.
+    """
+    early = next(
+        (
+            c
+            for c in commits(project)
+            if first.replace(microsecond=0) <= c.time < written.replace(microsecond=0)
+        ),
+        None,
+    )
+    if early is not None:
+        raise ValueError(
+            f"{early.sha[:7]} was committed before any tool call named the Manifest's "
+            "file, so its write cannot be seen"
+        )
 
 
 def spec_words(records: Path) -> int | None:
@@ -587,7 +641,7 @@ def grade(run: Path, task: str | None) -> dict[str, Any]:
         raise ValueError(f"{transcript} is missing: the host has not recorded this run")
     events = list(_events(transcript))
     calls, first, last = tool_calls(events)
-    at = phases(calls, first, last, records)
+    at = phases(calls, first, last, run)
     model = _model_calls(events)
     usage_path = records / "host-usage.json"
     usage = (
