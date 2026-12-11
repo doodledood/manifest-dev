@@ -289,9 +289,7 @@ class Phases:
         return self.manifest or self.first
 
 
-def phases(
-    calls: list[ToolCall], first: datetime, last: datetime, run: Path
-) -> Phases:
+def phases(calls: list[ToolCall], first: datetime, last: datetime, run: Path) -> Phases:
     manifest = manifest_written(calls, run / "records")
     if manifest is not None:
         _committed_before(run / "project", first, manifest)
