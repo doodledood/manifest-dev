@@ -1,0 +1,24 @@
+# Upgrading a project from v32: what v33 gives it
+
+For each area the project keeps a principles skill for, matched to a starter set by what the skill
+says it is for rather than its name (as `../PRINCIPLES_SKILLS.md` → *With skills already in place*
+says), offer only the items below whose `Only where` condition holds for this project and whose
+substance the skill does not already carry. Offer each sharpening in place, on the line nearest it,
+rather than as a second line. Read the exact wording and conditions from `../starter-principles/`.
+
+- **Architecture:**
+  - *Added (conditional — `Only where multiple teams or spaces consume each other's published outputs:`):* the choice on how a published change reaches its consumers, shown as its two sides with the recommended one first — **Pin published revisions** by default, **Change producer and consumers together** where producer and consumers share one atomic build.
+  - *Sharpened:* **Extend the existing concern owner** (not a part merely because its API is usable); **Shape for committed plans, not speculation** (pull a planned migration forward over a workaround on the path it retires); **Keep caller-specific choices with the caller**, offered with its new name **Keep caller-specific choices and vocabulary with the caller** (concepts and user-facing labels too); **Bound data-driven work** (cap where the capacity is owned, not again at callers that owner verifiably bounds).
+- **Code:**
+  - *Added:* **Verify external capabilities before mirroring patterns**.
+  - *Sharpened:* **Fail visibly, never invent defaults** (a tolerated fallback signals itself as degraded and keeps the original failure readable).
+- **Product:** *Added (conditional — `Only where the product has existing users or live metrics:`):* **Verify the gap and noise floor before acting**.
+- **Working practice:** *Added (conditional — `Only where agents act on ongoing reviewer, QA, or colleague-bot feedback:`):* **Act on real defects; defer nits to convergence**.
+- **Agent behavior:** *Added (conditional — `Only where a model's verdict blocks, passes, or routes work:`):* **AI checks only tighten**.
+- **Evaluation:** *Sharpened:* **Read the moving items before acting** (every arm that finished, not only the winner); **Pair target gains with opposite-failure checks** (also the outcome the metric stands for).
+- **Writing:**
+  - *Added:* **Reports end at the destination**.
+  - *Added (conditional — `Only where the project documents tools, APIs, or external interfaces:`):* **Verify external schemas before documenting them**.
+
+For any area the project works in that no skill covers, name the area in one line, as a later setup
+does.
