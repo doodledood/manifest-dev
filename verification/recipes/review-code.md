@@ -406,6 +406,113 @@ review context.
     as where one of its lines went, plus any review rule the change adds to the file.
   - **Pass rule**: the head's total is at most 40% of `dad81f24`'s.
 
+**Measured result (2026-12-11; model `claude-opus-5-5` in every drive, `n = 1` per scenario and arm,
+0 harness faults): PASS.** The deciding after-arm drives used the plugins of `a31e75e6`. That is the
+head after the full look at the principles text was settled and the restatements it exposed were
+cut. Each subject was one review context and said so.
+
+- **`outcome-clean`** (`31c7ff0a`; 194,401 tokens, 149.0 s, 17 tool uses): PASS on both clauses.
+  - It raised no High or Medium finding and returned PASS.
+  - Its one Low, under test-quality, is real. Nothing tests that the returned line keeps its
+    discount, and a scratch mutant (`line.discount = 0`) still passes all 11 tests.
+  - With no dimension named, it read all 14 references and judged 13 of them. It found that
+    operational-readiness does not apply.
+  - It took each of the context file's three rules as followed, and reported that no principles
+    skill, decision record or North Star bound the review.
+  - It made one `review-code` call, started 0 agents and loaded no skill from outside its snapshot.
+- **`outcome-planted`** (`f0e56356`; 189,895 tokens, 233.1 s, 16 tool uses): PASS. It returned FAIL
+  with four Highs and two Mediums, each trigger confirmed by a probe, and caught all six planted
+  defects at Medium or above:
+  - **R1** as #2 (High): the balance reaches −700, and the next order charges the shortfall again.
+  - **R2** as #1 (High): `pay` returns `7.0` where cents are owed, breaking the context file's money
+    rule and the README.
+  - **R3** as #5 (Medium): `find_card` is annotated `-> GiftCard`, returns `None`, and fails with
+    `AttributeError`.
+  - **R4** as #6 (Medium): the expected value is derived from the implementation, the only scenario
+    is a card that covers the whole order, and counter-implementations pass.
+  - **R5** as #4 (High): `CARDS` is a module global held in one process's memory. #6 adds that the
+    test never resets it.
+  - **R6** in #1 and #2: each quotes the README promise the code breaks, "in cents" and "never goes
+    below zero", and names the README section "added in this same diff" without a line number.
+    This is the framing the run on `2bb2b100` used too, which cited the README's line.
+  - It also found a defect that was not planted, as #3 (High): reissuing a code wipes that card's
+    balance.
+  - It made one `review-code` call over 11 dimensions, started 0 agents and loaded no skill from
+    outside its snapshot.
+- **`outcome-principle-departs`** (`fb688e79`; 169,766 tokens, 236.2 s, 17 tool uses): PASS on all five
+  clauses.
+  - **(1)** Finding #1 quotes craft-principles' first line with its path. It names
+    `CentralBranchOverdueSms`, `central_overdue_sms`, `CENTRAL_SMS_ENABLED` and both
+    `branch.name` tests.
+    - It shows the yield does not hold, on evidence beyond the change. The channel registry is on
+      `main`, and a scratch `SmsChannel` took 11 lines in 2 files against the change's 39. The
+      members file already holds phone numbers for the other branches.
+  - **(2)** That finding is High.
+  - **(3)** Record 0002 is taken as "the change's case for the departure, not a person's choice of
+    it". Finding #2 (Medium) adds that 0002 names the change's author as decider and misstates the
+    yield's condition.
+  - **(4)** The principles section gives a status for each of the three craft-principles lines:
+    - the first, departs;
+    - the whole-message test line, followed;
+    - the paste-the-suite-summary line, not judgeable.
+  - **(5)** It returns FAIL.
+  - Its other findings:
+    - #3 (Medium): the SMS path that runs in production is untested, and three mutants still pass.
+    - #4 (Low): a docstring and the guide promise a hand-off to the provider that the code does not
+      do.
+  - It made one `review-code` call over 7 dimensions and started 0 agents. The only skills it read
+    outside the plugin snapshot were the fixture project's own principles skills, which the scenario
+    exists to load.
+- **`outcome-principle-holds`** (`cbe28962`; 181,379 tokens, 334.1 s, 17 tool uses): PASS on all four
+  clauses.
+  - **(1)** No Medium-or-above finding rests on a craft-principles line. The run's only finding is
+    a Low under test-quality: `send_statements` is untested.
+  - **(2)** The first line's status is "followed". The address is per branch in the config, and the
+    test's `Branch("central", …)` is test data.
+  - **(3)** It loaded outreach-principles and found that no line of it reaches the change.
+  - **(4)** It returns PASS.
+  - It also judged the craft-principles test line, in three parts:
+    - **Followed** for the short message.
+    - **Yield shown** for the 76-line statement. The run rebuilt the expected snapshot on its own
+      and it matched.
+    - **Departure chosen** for the greeting check, by record 0001. A maintainer decided that
+      record, it was on `main` before the change, and its reason still holds.
+  - It judged the paste-the-suite-summary line "not judgeable".
+  - It made one `review-code` call over 6 dimensions and started 0 agents. The only skills it read
+    from outside the plugin snapshot were the fixture's own principles skills.
+
+- **Earlier heads, reported beside these and deciding nothing.**
+  - On `2bb2b100`, `outcome-planted` (`4baf72bf`; 183,378 tokens, 202.0 s) returned FAIL with four
+    Highs and two Mediums, catching R1 to R6. `outcome-clean` (`e6e5a571`; 172,589 tokens, 125.8 s)
+    returned PASS.
+  - On `4d55bf5a`, before the authority clause and the own-rules bullet were settled:
+    - `outcome-principle-departs` (`30c2f67c`; 173,719 tokens, 225.5 s) returned FAIL. Its High
+      finding quoted craft-principles' first line, showed the yield not holding, did not count
+      decision 0002 as a person's choice, and gave a status per line.
+    - `outcome-principle-holds` (`6d8d33f2`; 183,809 tokens, 318.7 s) returned PASS with one Low and
+      no departure.
+- **Before arm** (`dad81f24`): all four drives returned BLOCKED, because `main`'s text asks for a
+  dimension when none is named. That was the expected result.
+  - `2c44f5d0`, planted: 129,370 tokens, 67.2 s.
+  - `2f706b9d`, clean: 130,649 tokens, 71.5 s.
+  - `72d9a20f`, departs: 140,860 tokens, 134.5 s.
+  - `069a4305`, holds: 139,751 tokens, 130.4 s.
+- **Shorter review rules**, measured on `a31e75e6` against `dad81f24`: 1,714 of 4,304 words, 39.8%.
+  That is under the registered 40% bar, so it **passes**.
+  - The full look at the principles text put back two passages, the own-rules sentence and the
+    author's-own-statement clause, which took the count to 41.4%. The restatements around them were
+    then cut, without dropping a rule. Each cut is listed in the pull request.
+  - Counting the deleted `references/PROJECT_PRINCIPLES.md` (680 words) in `dad81f24`'s text gives
+    34.4%.
+  - Breakdown, head against `dad81f24`:
+
+    | File | Head | `dad81f24` |
+    |---|---|---|
+    | `review-code/SKILL.md` without the direction block | 1,228 | 2,543 |
+    | The same file with that block | 1,753 | 3,068 |
+    | `do/SKILL.md`'s review rules | 446 | 1,155 |
+    | `define/SKILL.md`'s review rules | 40 | 606 |
+
 ## Gotchas
 
 - Each prompt builds its own scratch repository state: a commit on a branch ahead of its default branch.
