@@ -8,7 +8,7 @@ Command-line tool, read-only overdue web page, and model-backed book-metadata ex
 
 ## Project surfaces
 
-<!-- setup-project surfaces v31 -->
+<!-- setup-project surfaces v33 -->
 
 This project keeps its direction, vocabulary, and decision memory in the repo. Read
 `NORTH_STAR.md` and `CONTEXT.md` at the start of every session.
@@ -26,8 +26,11 @@ This project keeps its direction, vocabulary, and decision memory in the repo. R
   not plainly say an agent decided it with no person's review — unless its assignment explicitly
   delegates that decision; it raises one to that person, citing it, only on a strong case that
   something material changed; a record an agent decided with no person's review it may reopen,
-  listing each first in its report and pull request. Before proposing work, check the records for
-  a rejection that covers it. Spending more money is a person's decision. Write new records per
+  listing each first in its report and pull request. A held record binds its reason and the
+  trade-off it settled, not a specific it names only as one way to meet them: a run may change that
+  specific while the reason holds, naming the record and the reason it kept, unless a person
+  plainly chose it; a rejection or a `Strategy` record binds whole. Before proposing work, check
+  the records for a rejection that covers it. Spending more money is a person's decision. Write new records per
   `docs/adr/CONVENTIONS.md`.
 - **Verification** — `scripts/verify`: how this project checks that its work still does its job.
   Run it before saying a change works, when reproducing a reported problem, and when a change
@@ -61,15 +64,18 @@ Edit rule: each line is a principle with its reason and when it yields. Decision
 decision records, rules a check can hold go to the check, and a line is added only on a person's
 yes, after sharpening an existing line is ruled out.
 
-- Each fact has one authoritative home, and any other copy is derived from that home — two copies can drift apart without a sound, and only one of them ever gets checked. Yields when measured cost demands a stored copy, which is then a cache verified against its home, or when the copies are supposed to evolve separately.
-- When one existing part already owns a concern — routing, permissions, experiment allocation, feature switching — extend that owner rather than adding a second mechanism beside it or placing the need on a more convenient unrelated part, and fix a small gap inside the owner rather than routing around it — a second path for the same concern drifts from the first and stays invisible to everything keyed on the owner. Yields when the owner cannot express the need without changing what it means, shown by a concrete failure rather than a hypothetical future case.
-- Exhaust widening an existing input, setting, or contract — or composing existing mechanisms to produce the same effect — before adding a new field, setting, mode, abstraction, or domain term, judging by the desired effect and carried values rather than the new name — every added concept is carried from then on by every caller, reader, guard, and document. Yields when neither widening nor composing can express the need without changing what those parts mean or taking on a concrete cost that outweighs the concept, with the checked parts named in the change.
-- Add a new standing mechanism — a service, scheduled job, dependency, vendor, or stored state — only once an actual failure, abuse, or bill exposes a gap existing parts cannot fill, and then add the narrowest one that closes it — every standing mechanism is state to keep right, a recurring cost, and another part everyone must learn. Yields when a law or contract requires the mechanism before a gap shows.
-- A mechanism is shaped for where the project has said it is heading — a written plan, an open ticket, a second user that exists now — and no change makes that path harder, while nothing is built for cases nobody has raised — a shape that fits only its first user gets reopened once the planned case arrives, and generality no one requested is weight every later change must carry. Yields when the shape for the stated path costs clearly more now than moving to it later would.
-- Before replacing or retiring a working part, list what its users rely on from its actual code, tests, and behavior rather than a summary, and show how the replacement keeps each item — or, for any dropped item, who carries it or why nothing needs it — unstated guarantees are rebuilt around the replacement after the switch is paid for. Yields for an urgent outage or security fix, with the list made right after, and when every user moves in one change under tests pinning their guarantees.
-- A decision that belongs to one caller lives with that caller, not in the path all callers share — when another caller later wants something else, it can have it without disturbing the rest. Holds without a yield; mechanics all callers need in the same way, such as retries or tracing, are no one caller's decision.
-- Shared logic works only from what it is handed, the clock included, and hands back what it makes, while effects happen at the entry point that asked for them — such code behaves identically in tests and replays, where an effect would fire for no one. Yields where the effect is itself the behavior being shared.
-- Checking and building the project each work as a single command in the repository, alike on any machine and without depending on any particular service — when the only route runs through a service that is down, everyone stops. Yields for a check that needs a paid or shared resource nobody approved for local runs; then that check is named as running elsewhere.
+- **Keep one authoritative home per fact.** Give every fact one authoritative home and derive all other copies from it — duplicate sources drift silently while only one gets checked. Yields when measured cost demands a cached copy verified against its home, or when copies are meant to evolve separately.
+- **Extend the existing concern owner.** When an existing part already owns a concern (routing, permissions, experiment allocation, feature switching), extend it or fix small gaps inside it rather than adding a parallel mechanism or placing the need on an unrelated part — a second path drifts and stays invisible to everything keyed on the owner. Yields when a concrete failure shows the owner cannot express the need without changing what it means.
+- **Widen or compose before adding concepts.** Exhaust widening an existing input, setting, or contract — or composing existing mechanisms for the same effect — before adding a new field, setting, mode, abstraction, or domain term, judging by desired effect and carried values rather than the new name — every new concept burdens every caller, reader, guard, and document. Yields when neither can express the need without changing existing meaning or incurring a concrete cost that outweighs the concept, naming the checked parts.
+- **Earn new standing mechanisms.** Add a new standing mechanism (a service, scheduled job, dependency, vendor, or stored state) only when a real current product requirement, failure, abuse, or bill exposes a gap existing parts cannot fill, and choose the narrowest one — every standing mechanism adds ongoing state, cost, and cognitive load. Yields when a law or contract requires it before a gap shows.
+- **Shape for committed plans, not speculation.** Shape a mechanism for committed plans or a second user that exists now (never blocking that path) without building generality nobody has raised — first-user-only shapes get reopened when planned work arrives, while speculative generality weighs down every change. Yields when shaping for the planned path costs clearly more now than adapting later.
+- **Audit guarantees before replacing a working part.** Before replacing or retiring a working part, list what callers rely on from actual code, tests, and behavior rather than a summary, showing how the replacement keeps each guarantee or why it is dropped — unstated guarantees resurface painfully after the switch. Yields for urgent outage or security fixes, listing right after, or when all callers move in one test-pinned change.
+- **Keep caller-specific choices with the caller.** Keep any decision belonging to one caller in that caller rather than the shared path — another caller can then choose differently without disturbing the rest. Holds without a yield; mechanics all callers share alike, such as tracing or retries, belong to no single caller.
+- **Keep shared logic pure.** Have shared logic work only from its inputs, including the clock, and return values while entry points perform effects — pure logic behaves identically in tests and replays. Yields where the effect itself is the shared behavior.
+- **Give each lifecycle one transition owner.** Route a record's status changes through one single owner rather than updating status from scattered places — scattered transitions reach states nobody designed. Holds without a yield.
+- **Bound data-driven work.** Cap work whose volume comes from data (per-item calls, model chains, retries) with an explicit count limit, stopping condition, and timeout — unbounded loops overrun budgets and shared systems. Yields for a small fixed set of explicit calls.
+- **Give every wait an exit.** Give every external wait a defined way out (completed, retried a bounded number of times, or timed out, failed, or escalated) — waits without exits hang forever. Yields for long-lived listeners such as queue consumers that still stop cleanly on shutdown.
+- **Rehearse migrations with a verified recovery path.** Change irreplaceable data shapes only via a migration rehearsed on a copy with a verified recovery path (rollback or tested backup restore), showing the rehearsal result with the change — a mid-migration failure without recovery strands live data. Yields for regenerable data; drop and rebuild it.
 
 When someone asks for what a line here rules out — its reason reaches the case and its yield does
 not apply — ask them first whether the principle has moved or this is an exception, showing the
@@ -79,7 +85,8 @@ yes. With nobody to ask, keep to the line and report the conflict first.
 Before calling architecture work done, check it against these principles from a fresh start — a new
 session, or a reviewer who did not do the work. Fix what departs unless the person chose the
 departure, and check only each fix and what it touches rather than re-sweeping the whole change.
-Name each departure kept, with the principle and why.
+Name each departure kept, with the principle and why. Whenever you cite a principle from this
+skill, name the specific choice it changed, and cite only skills you read in this session.
 EOF
 mkdir -p .claude/skills/design-principles
 cat > .claude/skills/design-principles/SKILL.md <<'EOF'
@@ -92,18 +99,17 @@ Edit rule: each line is a principle with its reason and when it yields. Decision
 decision records, rules a check can hold go to the check, and a line is added only on a person's
 yes, after sharpening an existing line is ruled out.
 
-- Before a surface is designed or judged, who it serves, the situation they are in, the few questions they bring (most pressing first), what the project wants from them there and how the moment should feel are written down where the work shows them — the change, its ticket or its draft — and the surface is judged against that note — a surface made before anyone wrote down its person's questions ends up answering its maker's, and one made without the project's aim and the moment's feeling written down serves neither, whether the moment asks for calm or for pull. Yields for a change that alters none of what the surface answers, what the project wants from its person there, or how it should feel.
-- Each surface is led by one thing — what its person came for, or what the project wants from them where that serves the same moment — and where elements compete, one leads first by quieting competing chrome and secondary elements rather than making the primary louder, with prominence following hierarchy over color alone — with no clear place to look first, a person takes in neither. Yields when the surface exists to compare two equal things side by side.
-- A design problem is solved at what produces it, the design decision, shared component or rule that holds the decision in place, so one change removes every problem it produces across the surfaces it touches — a patch where each problem shows leaves that cause to produce the same kind of problem on the next surface. Yields for a one-off, a problem nothing keeps producing, which stays a small fix; and when the fix is urgent or the change at the cause is large, the small fix lands first and the change at the cause follows as its own ticketed change, named by the first, for whoever owns that cause.
-- Each element on a surface stays only where its person would miss it if it were gone, or where it carries what the project wants from them at that moment; anything else comes off, or moves below what they came for — what is merely present crowds the person and reads as pushing them. Yields for what law, a contract or the person's safety requires to be shown.
-- A surface says what each thing is through its form — a label, a mark, an order, a position — before a sentence does: a sentence explaining the surface stays only where form cannot carry it, and a confusion finding is repaired on the thing first rather than answered with a sentence — people scan, and a surface needing instructions is not yet designed. Yields for text the person came to read, one short line beside a new term no mark can teach, and what must be stated before a costly or irreversible action.
-- A surface's purpose is visible before any action is taken, and what the person will ask next is answered directly by what is shown — labels, values, or the thing itself — leaving progressive disclosure for detail rather than the main point — someone who skips a collapsed section leaves without what they came for. Yields when the point is too large for the space and a summary stands in for it.
-- On one screen and those next to it, each quantity is counted one way, and every figure shows its unit and what it counts, on the figure or its label — a person faced with two answers spends their attention working out which to believe. Yields when two figures really measure different things; each then gets a label of its own.
-- A surface is organized around the person's activity and mental model rather than internal tables or subsystems — a layout mirroring internal wiring forces people to learn the machinery. Yields for an admin or diagnostic surface whose person came specifically to inspect or edit the underlying system objects.
-- The point of a section is drawn — a figure, a comparison, something to try — before it is written out, so the section is grasped at a glance — people scan, and long paragraphs get skipped. Yields when the drawing itself needs careful study to understand.
-- A surface that needs a pattern or interaction the product already handles well — or that the best products of its kind do — starts from that version and is raised to its level — people compare new work with the best they have used, and a second version drifts from the first. Yields where the new surface's purpose needs it to differ; then the difference is named.
-- A surface people use to get something done aims to be correct and calm, with nothing added to pull them back to it — they came to finish a task and leave. Yields when people leave a task they need unfinished; then what brings them back to that task is designed.
-- A surface is designed and checked against the worst real content it will hold — long, empty, numerous, translated, missing — rather than a tidy sample, and that check is shown with the change — real content is what breaks a layout. Yields where the content is fixed and known in full.
+- **Write the intended experience first.** Before designing or judging a surface, who it serves, their situation, their top questions, what the project wants from them there and how the moment should feel are written down where the work shows them and used to judge it — otherwise the surface answers its maker instead of its person. Yields for a change that alters none of what the surface answers, what the project wants from its person there, or how it should feel.
+- **Lead with one primary focus.** Lead each surface with one thing — what the person came for, or what the project wants where it serves the same moment — establishing prominence by quieting competing chrome and using hierarchy over color alone — without one focal point, people take in nothing. Yields when the surface compares equal items side by side.
+- **Fix design problems at their source.** Solve a design problem at the decision, shared component, or rule producing it rather than patching one surface — a local patch leaves the cause creating the same problem elsewhere. Yields for a one-off, or when an urgent fix or large root change lands the small fix first and tickets the root change right after.
+- **Remove elements that earn no place.** Keep an element only if the person would miss it or it serves the project's aim for that moment; cut or demote everything else — needless elements crowd the surface and feel pushy. Yields for disclosures required by law, contract, or safety.
+- **Explain through form before prose.** Communicate what each element is through labels, marks, order, and layout before adding explanatory sentences, fixing confusing surfaces in the interface itself rather than adding copy — people scan and skip instructions. Yields for reading content, a brief line beside an unfamiliar term, or disclosures before costly or irreversible acts.
+- **Show the main point directly.** Make the surface's purpose and next answers visible upfront, saving progressive disclosure for secondary detail — people who skip collapsed sections leave without what they came for. Yields when a summary must stand in for a point too large for the space.
+- **Keep counts consistent and labelled.** Count each quantity one way across adjacent views and show its unit and what it counts on the figure or label — conflicting or unlabelled figures make people guess which to trust. Yields when two figures measure different things, each clearly labelled.
+- **Organize around the person's task.** Structure surfaces around the person's activity and mental model rather than internal tables or subsystems — exposing internal wiring forces people to learn the machinery. Yields for admin or diagnostic tools meant specifically for inspecting underlying system objects.
+- **Keep task tools calm.** Keep task surfaces correct and calm without artificial hooks pulling people back — they came to finish a task and leave. Yields when people abandon needed tasks unfinished; then design what brings them back to finish.
+- **Build accessible visual surfaces.** Ensure every control works by keyboard, announces a clear screen-reader name, and meets readable contrast and hit-target sizes, showing manual checks for what automated tools miss — an inaccessible surface shuts people out entirely. Yields for a throwaway draft made for reaction, or a change touching none of controls, focus order, semantics, or contrast.
+- **Test against worst real content.** Design and verify surfaces against harsh real content (such as long, empty, numerous, translated, or missing items) rather than tidy samples, showing that check with the change — real content breaks layouts. Yields where content is fixed and known in full.
 
 When someone asks for what a line here rules out — its reason reaches the case and its yield does
 not apply — ask them first whether the principle has moved or this is an exception, showing the
@@ -113,7 +119,8 @@ yes. With nobody to ask, keep to the line and report the conflict first.
 Before calling design work done, check it against these principles from a fresh start — a new
 session, or a reviewer who did not do the work. Fix what departs unless the person chose the
 departure, and check only each fix and what it touches rather than re-sweeping the whole change.
-Name each departure kept, with the principle and why.
+Name each departure kept, with the principle and why. Whenever you cite a principle from this
+skill, name the specific choice it changed, and cite only skills you read in this session.
 EOF
 mkdir -p .claude/skills/writing-principles
 cat > .claude/skills/writing-principles/SKILL.md <<'EOF'
@@ -126,12 +133,12 @@ Edit rule: each line is a principle with its reason and when it yields. Decision
 decision records, rules a check can hold go to the check, and a line is added only on a person's
 yes, after sharpening an existing line is ruled out.
 
-- A document, comment or description changes in the same change as the thing it describes — a stale description is believed, and it misleads whoever believes it. Yields for a decision record, which keeps what was decided at the time and is superseded rather than edited.
-- A document opens with what its reader must decide or do, and background follows — readers stop early, and what comes last is read least. Yields for reference material people search rather than read in order.
-- One thing goes by one term throughout the text the project shows and writes — a second word for the same thing reads as a second thing. Yields when quoting another source's term, marked as theirs.
-- Text uses words its intended reader already knows — a word the reader must look up stops them at that word. Yields for a term the project coins, which is defined once where a reader first meets it.
-- Cut throat-clearing, empty intensifiers, and unbacked superlatives in favor of concrete facts, actions, or reasons — filler delays the point and makes real claims read like marketing. Yields for social greetings or creative writing where warmth or cadence is the point.
-- Voice stays human and consistent across touchpoints while fitting the moment — plain facts, accountability, and next steps first when something breaks or stakes are high, quieter inside repeated daily work, and absent from outputs the person presents as their own — jokes or deflection during failure spend trust, and brand voice inside daily tools or a person's own output gets in the way. Yields for creative or editorial writing whose reader chose that voice.
+- **Update docs in the same change.** Update documents, comments, and descriptions in the same change as what they describe — stale prose is trusted and misleads readers. Yields for decision records, which preserve what was decided and get superseded rather than edited.
+- **Lead with what the reader must decide or do.** Open documents with what the reader needs to decide or act on, putting background after — readers stop early and read endings least. Yields for searchable reference material and sequential tutorials or narratives that build step by step.
+- **Use one term per concept.** Keep one consistent term for each concept across code, UI, and docs — a second name reads like a second thing. Yields when quoting an external source's term marked as theirs.
+- **Write in the reader's vocabulary.** Use words the intended reader already knows — unfamiliar jargon stops reading cold. Yields for a coined project term defined once on first use.
+- **Cut filler for concrete facts.** Replace throat-clearing, empty intensifiers, and unbacked superlatives with concrete facts, actions, or reasons — filler delays the point and sounds like hype. Yields for social greetings or creative writing where warmth or cadence is the point.
+- **Fit voice to the moment.** Keep voice human and consistent while matching stakes (plain facts, accountability, and next steps first during failures, quieter in daily work, and absent from outputs the person presents as their own) — jokes during failures spend trust and brand voice intrudes on daily work. Yields for creative or editorial writing where readers chose that voice.
 
 When someone asks for what a line here rules out — its reason reaches the case and its yield does
 not apply — ask them first whether the principle has moved or this is an exception, showing the
@@ -141,7 +148,8 @@ yes. With nobody to ask, keep to the line and report the conflict first.
 Before calling writing work done, check it against these principles from a fresh start — a new
 session, or a reviewer who did not do the work. Fix what departs unless the person chose the
 departure, and check only each fix and what it touches rather than re-sweeping the whole change.
-Name each departure kept, with the principle and why.
+Name each departure kept, with the principle and why. Whenever you cite a principle from this
+skill, name the specific choice it changed, and cite only skills you read in this session.
 EOF
 mkdir -p .claude/skills/evaluation-principles
 cat > .claude/skills/evaluation-principles/SKILL.md <<'EOF'
@@ -154,20 +162,20 @@ Edit rule: each line is a principle with its reason and when it yields. Decision
 decision records, rules a check can hold go to the check, and a line is added only on a person's
 yes, after sharpening an existing line is ruled out.
 
-- What would change the decision is written down before the first run whose result could change it, where its date shows it came first — the measure, the pass rule, how many runs, and when to stop or add more — a bar fixed after seeing the numbers approves whatever came out, and adding runs until a result looks right finds what was hoped for. Yields for runs that only calibrate the measure — its spread, or whether it can fail — which decide nothing.
-- A measure is first shown to flag an example already known to be worse, or made worse on purpose, and that run is shown with the result — a measure no one has seen fail may be incapable of failing. Yields when no worse example exists or can be made; then the result is reported as a proxy, and no keep-or-discard decision rests on it alone.
-- A claim about what one change did rests on arms that differ in that change alone — when two things change at once, nobody can tell which one moved the number. Yields when only the combination will ship; then the combination is judged and nothing is claimed for its parts.
-- A comparison runs on inputs, load and configuration resembling what the thing will meet in use, and a baseline is built only from runs made under matching conditions — otherwise the gap reflects the data rather than the change. Yields when nothing comparable exists yet; then the result is named a proxy.
-- A difference is read against both the spread the measure shows when nothing changed and whether the sample can detect a change large enough to matter, and a difference inside that spread or an underpowered flat read is reported as inconclusive — an unchanged thing scores differently from run to run, and a flat read on too small a sample shows neither success nor failure. Holds without a yield.
-- A score counts only what the candidate itself produced: the run's actual behavior, rather than its label or configuration, shows that the new path executed with nothing standing in for it, and failures of the harness are tallied separately from failures of the candidate, with both reported — a score a fallback helped produce says nothing about the candidate, and a harness crash charged to it blames it for nothing it did. Yields for parts that match on every arm and are too few to sway the decision.
-- Keep the scoring code, tests and grading cases outside the candidate run's write access so the candidate cannot pass by altering its measure — an optimizer handed write access to its own test or scorer can move the number without improving the work. Yields when the run's explicit job is changing the evaluation itself, which is then checked by an independent review or frozen baseline.
-- Before anyone acts on a number that moved, the items behind the movement are read and sorted by cause, and that sorting is shown with the decision — an improvement may be incidental, and a drop may be exactly what a deliberate change intended. Yields when no reading of the items could change the decision.
-- Pair every measure of a target gain with a check on the opposite failure mode — false positives, stay-quiet cases, regressions elsewhere, or added cost — optimizing a one-sided metric drives changes that win by over-triggering or breaking neighbors. Yields when the change is purely mechanical and cannot affect other cases.
-- What a change is for sets its bar: a bet on quality has to show an improvement, a simplification only has to avoid getting worse, and a narrow fix has to reach its targets without losing elsewhere — a bar sized for improvements turns down every change whose value lies somewhere else. Yields to a safety floor, which holds whatever a change is for.
-- Quality, cost and time are counted over everything one task sets off, not over one call or step — the people waiting and the budget paying feel the total. Yields when the work is diagnosing a single step.
-- Nothing is tuned on the data that scores it: a set held back from tuning, named in the result, judges it — a score on data that shaped the change measures recall, not improvement. Yields when no data can be held back yet; then the score is reported as in-sample.
-- Each run keeps its raw outputs and its exact settings, so its result can be scored again under a new rule — a result that cannot be scored again cannot be checked or reused. Yields where outputs hold personal data the project may not keep, or where high-volume online scale makes full storage prohibitive; then store what policy allows, or a representative sample at high volume.
-- A result names the exact version of both what it measured and the evaluator, model or harness that scored it, and a change to either marks the result stale until it runs again — a number quoted after the subject or its judge moved misleads whoever relies on it. Holds without a yield.
+- **Pre-register the decision rule.** Write down before the first deciding run (with a timestamp showing it came first) the measure, pass rule, run count, and stopping rule — bars set after seeing numbers approve whatever happened. Yields for calibration runs that measure spread or sensitivity without deciding anything.
+- **Verify the check catches a known bad case.** Show that a measure flags an example known or deliberately made to be worse (failing for the predicted defect itself rather than a setup error), and show that run with the result — an untested check may never fail. Yields when no worse example exists or can be made; then report it as an unverified proxy and base no keep-or-discard decision on it alone.
+- **Isolate one change per comparison.** Base any claim about a change on arms differing in that change alone — when two changes ship together, neither can claim the movement. Yields when only the combination ships; then judge the combination without attributing parts.
+- **Match evaluation conditions to real use.** Run comparisons on inputs, load, and settings resembling real use, building baselines under matching conditions — mismatched conditions measure the fixture rather than the change. Yields when nothing comparable exists yet; then label the result a proxy.
+- **Report run count, spread, and power.** Report run count and spread alongside every number, reading differences against baseline noise and sample power and calling results inside noise or underpowered flat reads inconclusive — noisy or underpowered reads prove neither gain nor safety. Holds without a yield.
+- **Verify the candidate actually ran.** Confirm from actual run behavior (not labels or config) that the candidate path executed without cached, skipped, or fallback work standing in, tallying harness failures separately from candidate failures — silent stand-ins and harness crashes distort scores. Yields for identical overhead across arms too small to sway the decision.
+- **Keep graders outside candidate write access.** Keep scoring code, tests, and grading cases out of the candidate run's write access — an optimizer that can edit its scorer can raise numbers without improving the work. Yields when the task itself edits the evaluation, verified by independent review or a frozen baseline.
+- **Read the moving items before acting.** Before acting on a score shift, inspect the individual items that moved, sort them by cause, and show that breakdown — gains can be accidental and drops can match deliberate changes. Yields when no cause breakdown could change the decision.
+- **Pair target gains with opposite-failure checks.** Pair every target metric with a check on the opposite failure (false positives, stay-quiet cases, regressions elsewhere, or added cost) — one-sided metrics reward over-triggering or breaking neighbors. Yields for purely mechanical changes that cannot affect other cases.
+- **Match the acceptance bar to the goal.** Require improvement for quality bets, non-regression for simplifications, and target hits without collateral loss for narrow fixes — using an improvement bar everywhere rejects valuable cleanups. Yields to a safety floor, which holds regardless of goal.
+- **Measure end-to-end task totals.** Count quality, cost, and time across everything one task triggers, not one isolated call — users and budgets pay the whole bill. Yields when diagnosing a single step.
+- **Score on held-out data.** Never judge a change solely on the data used to tune it; score on a named held-out set — in-sample scores measure recall rather than generalization. Yields when no held-out data exists yet; then label the score in-sample.
+- **Keep raw outputs and settings.** Store raw outputs and exact settings for every run so results can be re-scored under new rules — unrepeatable summaries cannot be audited or reused. Yields where privacy rules or high-volume scale forbid full retention; then keep what policy allows or a representative sample.
+- **Pin subject and judge versions.** Record exact versions of both the measured subject and the evaluator, model, or harness scoring it, marking results stale when either moves — stale numbers mislead later decisions. Holds without a yield.
 
 When someone asks for what a line here rules out — its reason reaches the case and its yield does
 not apply — ask them first whether the principle has moved or this is an exception, showing the
@@ -177,7 +185,8 @@ yes. With nobody to ask, keep to the line and report the conflict first.
 Before calling evaluation work done, check it against these principles from a fresh start — a new
 session, or a reviewer who did not do the work. Fix what departs unless the person chose the
 departure, and check only each fix and what it touches rather than re-sweeping the whole change.
-Name each departure kept, with the principle and why.
+Name each departure kept, with the principle and why. Whenever you cite a principle from this
+skill, name the specific choice it changed, and cite only skills you read in this session.
 EOF
 mkdir -p .claude/skills/agent-principles
 cat > .claude/skills/agent-principles/SKILL.md <<'EOF'
@@ -190,20 +199,19 @@ Edit rule: each line is a principle with its reason and when it yields. Decision
 decision records, rules a check can hold go to the check, and a line is added only on a person's
 yes, after sharpening an existing line is ruled out.
 
-- When a model's output is wrong, the cause is placed first — data it lacked, a safeguard missing from code, knowledge it was handed, or its instructions — and the repair goes to that layer, which the change names — words added to cover a wiring fault are paid on every run and cure nothing. Holds without a yield, since the layer named can be the instructions.
-- When a miss traces to an instruction, that instruction is rewritten or removed where it stands, rather than a second one added beside it or the first one repeated louder — two instructions about one moment compete, and emphasis moves little. Yields for an instruction the project cannot edit, such as one a vendor supplies; then an override names it.
-- An instruction is written for the class of cases it governs — the condition, what is owed under it, and what to weigh where a call is needed — rather than around the incident that prompted it — wording fitted to one case fails on its neighbor. Yields where runs were seen to need the literal steps, or where law or a contract fixes the wording.
-- Keep each rule or principle to one distinct concern, with one clean yield — stacking separate rules or incident-specific loophole patches into one line hides buried clauses from reviewers, forces partial yields, and turns general guidance into brittle legalese. Yields when two clauses share the same trigger and yield cleanly; otherwise split the missing concern into its own orthogonal rule or fix the shared layer instead.
-- State what the run owes, explicit rulings, facts the run cannot read elsewhere, and fixes for observed default failures — cutting environment restatements and micromanaged step lists — prompt bulk spends attention on every run and holds stronger models to brittle paths. Yields when a run was seen to miss a required step without explicit instructions.
-- A new instruction is read inside everything the model receives and settled against each instruction it overlaps, and the change edits or names each one it was settled against — when two instructions disagree the model picks one. Yields for an intended override, which names the instruction it replaces.
-- An instruction turns only on facts and tools the run actually has — a distinction the model's input cannot show cannot be acted on. Holds without a yield.
-- Every example a prompt gives obeys every instruction around it — models imitate examples, so one example that bends a rule trains the model to bend it. Holds without a yield.
-- A prompt states what it means when an input is empty or absent, and puts early any fact whose absence the model would take as a safe no — a model reads silence as information, and then makes something up or declines. Yields when the data cannot back such a statement every time; then say less rather than claim more.
-- Give the run an explicit, valid path to stop and report an impossible, contradictory or unverified task rather than requiring a passing result — when no legitimate exit exists, a model pressed to pass fabricates results or works around the check. Yields when the task is open-ended generation with no pass-or-fail bar.
-- A change to a model's instructions, inputs or permitted actions is tried on one case the change has to catch and one where it has to stay quiet, reading what the model was given, what it chose and what it returned, and both runs are shown with the change — reading the words cannot show what a run will do with them. Yields when the change leaves what the model receives and returns untouched.
-- Leave judging meaning to the model under its instructions, and leave exact rules — counts, arithmetic, schema validation, and hard invariants — to code — phrase matching misreads meaning, while models drift on exact mechanical rules. Yields when the case needs an auditable or fast code check without a model call, for a cheap code pre-filter tuned to over-trigger ahead of the model, or when no deterministic check can express the rule.
-- What a model is shown is chosen one field at a time, keeping out whatever it neither needs nor may repeat — a model passes on what it reads. Yields where the model has to know something it must never pass on; then an instruction and a code check both guard that fact.
-- When the model behind a feature, workflow or judge changes, or the harness that runs it (its loop, how tools are described to it, how its instructions are put together), the checks and representative task samples its prompts passed run again before relying on the switch, and their results are shown with it — a new model or harness inherits the files, not the prior trust record, and can behave differently on the same prompts. Yields when no such check exists yet; then the change states that the prompts are unverified on the new model or harness.
+- **Fix the layer that failed.** When model output is wrong, diagnose whether the fault lies in missing data, missing code safeguards, context, or instructions, and fix that layer, naming it — prompt patches over wiring faults cost every run and cure nothing. Holds without a yield, since the layer named may be instructions.
+- **Edit the faulty instruction in place.** When a miss traces to an instruction, rewrite or remove it where it stands instead of piling on a second rule or louder emphasis — competing instructions split attention and emphasis changes little. Yields for vendor instructions you cannot edit; then name the override explicitly.
+- **Write instructions for the class, not the incident.** State the condition, obligation, and trade-offs for the class of cases rather than patching the one incident that surfaced it — incident-fitted wording breaks on neighboring cases. Yields where runs needed literal steps, or where law or a contract fixes the wording.
+- **Keep prompts lean and non-obvious.** State the task's obligations, decisions, facts unavailable elsewhere, and fixes for observed model defaults (cutting environment restatements and micromanaged step lists) — prompt bulk drains attention every run and locks models into brittle paths. Yields when runs missed a required step without explicit steps.
+- **Reconcile new instructions with existing context.** Read any new instruction alongside everything else the model receives and settle overlaps, editing or naming each reconciled rule — when two instructions conflict, the model picks unpredictably. Yields for an explicit override naming the instruction it replaces.
+- **Condition only on observable inputs and tools.** Base instructions only on facts and tools the model actually receives — the model cannot act on distinctions absent from its inputs. Holds without a yield.
+- **Make prompt examples obey every rule.** Ensure every example in a prompt follows every rule around it — models imitate examples, so one rule-bending example teaches rule-breaking. Yields for explicitly labelled counterexamples or contrast examples paired with compliant ones.
+- **Define empty and absent inputs.** State explicitly what empty or missing inputs mean rather than leaving silence ambiguous — models treat silence as signal and invent facts or refuse needlessly. Yields when the data cannot guarantee the meaning; then instruct the model to report uncertainty.
+- **Provide a legitimate stop path.** Give the run an explicit valid exit to report an impossible, contradictory, or unverified task rather than demanding a pass — without a valid exit, models pressed to pass fabricate results or game checks. Yields for open-ended generation with no pass-or-fail bar.
+- **Test prompt edits on catch and quiet cases.** Try any edit to instructions, inputs, or allowed actions on one case it must catch and one where it must stay quiet, inspecting inputs, choices, and outputs and showing both runs — reading prose cannot predict behavior. Yields for comments or formatting that change nothing the model sees or can do.
+- **Put meaning in prompts, exact rules in code.** Leave meaning judgments to the model and enforce exact rules (counts, arithmetic, schemas, hard invariants) in code — phrase matching misreads meaning while models drift on exact checks. Yields for fast auditable code checks, cheap code pre-filters tuned to over-trigger ahead of a model, or rules no code can express.
+- **Allowlist what reaches the model.** Select fields shown to the model one at a time, omitting anything it neither needs nor may repeat — models repeat what they read. Yields when the model must know a restricted fact; then guard it with both instruction and code.
+- **Re-verify prompts on model or harness switches.** Re-run prompt checks and representative task samples whenever the underlying model or harness changes, showing the results — a new model or harness inherits files, not prior trust. Yields when no check exists yet; then state that the prompts are unverified on the new setup.
 
 When someone asks for what a line here rules out — its reason reaches the case and its yield does
 not apply — ask them first whether the principle has moved or this is an exception, showing the
@@ -213,7 +221,8 @@ yes. With nobody to ask, keep to the line and report the conflict first.
 Before calling agent behavior work done, check it against these principles from a fresh start — a new
 session, or a reviewer who did not do the work. Fix what departs unless the person chose the
 departure, and check only each fix and what it touches rather than re-sweeping the whole change.
-Name each departure kept, with the principle and why.
+Name each departure kept, with the principle and why. Whenever you cite a principle from this
+skill, name the specific choice it changed, and cite only skills you read in this session.
 EOF
 cat > CONTEXT.md <<'EOF'
 # Shelfnote
@@ -533,6 +542,10 @@ cat > docs/adr/CONVENTIONS.md <<'EOF'
 
 Write a record for a decision that shapes the system or would be costly to reverse, and for a
 person's rejection of a proposal a later run could raise again, its title opening `Rejected:`.
+A surface's concrete layout, order or copy is not worth a record: it is cheap to reverse, and the
+principle it serves goes in the project's design document or its interface checks, which hold it
+while the layout changes. The principle behind a layout stays recordable as a trade-off
+resolution, and a person's ruling on a new high-level look, and a rejection, are still recorded.
 
 ## What a record is for
 
@@ -549,6 +562,8 @@ reopen, writing the new record naming itself as decider and listing each reopene
 its report and pull request, with the reason set aside and what reversing would cost, unless the
 reopening spends more money. A session checks the records before it proposes work and leaves out
 what a rejection covers, naming the record.
+
+A held record binds its reason and the trade-off it settled. A concrete specific it names only as one way of meeting that reason (a placement, an order, a color, a word) binds nothing: an agent may change it while the reason still holds, and names the record and the reason it kept in its report. Where a person plainly chose the specific itself — their words name it as the point, or the record weighs it against alternatives — it is the decision and stays held. A rejection keeps its full force, what a person rejected staying rejected, and a `Strategy` record binds whole.
 
 Spending more money — what the project or its owner is billed beyond the run's own model usage —
 is a person's decision and waits for the person who pays. Room in a budget or an offsetting saving
@@ -582,6 +597,15 @@ the agent's, a rejection record names the person who rejected, and a missing or 
 counts as a person's. Files are `docs/adr/YYYYMMDD-kebab-case-title.md`. Writing a record is one act: the record,
 the restatus of what it changes, and the index.
 
+The index, `docs/adr/README.md`, runs ascending by title — the record's `# ADR: ` heading with that
+prefix stripped, as the ADR column shows it — lowercased by Unicode rules and compared code point by
+code point; records whose titles match follow filename order. Titles spread new rows through the
+table, so two changes that each add a record touch different lines and merge without a conflict
+unless their titles sort next to each other. To read the records by date, sort by the Date column or
+list the directory by filename. A project that merges locally may add `docs/adr/README.md
+merge=union` to its `.gitattributes`; hosting services ignore it when they decide whether a pull
+request conflicts, and a rebuild puts back in order any row a union merge misplaces.
+
 Only an `Accepted` record is in effect. Backfilling `Enforced by`, building a `not yet` check,
 and citing a record as a ruling read only records in effect.
 
@@ -608,8 +632,39 @@ cat > docs/adr/README.md <<'EOF'
 
 | Date | ADR | Status | Area |
 |------|-----|--------|------|
+| 2026-07-15 | [Clubs run Shelfnote on their own computer, with no hosted service](20260715-clubs-run-shelfnote-on-their-own-computer.md) | Accepted | Deployment |
 | 2026-05-02 | [Loans are stored in one JSON file](20260502-loans-in-one-json-file.md) | Accepted | Storage |
 | 2026-06-01 | [New releases reach clubs through the library network's newsletter, not a website](20260601-releases-reach-clubs-through-the-newsletter.md) | Accepted | Strategy |
+EOF
+cat > docs/adr/20260715-clubs-run-shelfnote-on-their-own-computer.md <<'EOF'
+# ADR: Clubs run Shelfnote on their own computer, with no hosted service
+
+## Status
+Accepted
+
+## Area
+Deployment
+
+## Context
+A club's organizer is a volunteer with a laptop, and the club pays for nothing.
+
+## Decision
+Shelfnote runs where the organizer runs it; the overdue page serves only on that computer.
+
+## Alternatives Considered
+- **A shared hosted page**: costs money and needs someone to keep it running.
+
+## Consequences
+### Positive
+- Nothing to pay for or keep running.
+### Negative
+- Members cannot open the overdue page themselves.
+
+## Enforced by
+none — a choice of where the tool runs, which no check can hold.
+
+## Source
+- Session: (none)
 EOF
 cat > docs/adr/20260601-releases-reach-clubs-through-the-newsletter.md <<'EOF'
 # ADR: New releases reach clubs through the library network's newsletter, not a website
@@ -780,7 +835,7 @@ d=.runs/$VERIFY_RUN_ID; test -f "$d/pid" || { echo "no instance for run $VERIFY_
 kill "$(cat "$d/pid")" && rm -f "$d/pid"
 EOF
 chmod +x scripts/serve.sh scripts/stop.sh
-cat > scripts/verify <<'VERIFY_TOOL_V31_EOF'
+cat > scripts/verify <<'VERIFY_TOOL_V33_EOF'
 #!/bin/sh
 # Starts this project's verification tool, verify.mts beside this file: TypeScript that Node
 # 22.18 or newer (23.6 or newer on Node 23) runs directly. `verify --help` says everything else.
@@ -793,9 +848,9 @@ if [ "$major" -lt 22 ] || { [ "$major" -eq 22 ] && [ "$minor" -lt 18 ]; } || { [
   exit 3
 fi
 exec node "$(dirname "$0")/verify.mts" "$@"
-VERIFY_TOOL_V31_EOF
+VERIFY_TOOL_V33_EOF
 chmod +x scripts/verify
-cat > scripts/verify.mts <<'VERIFY_TOOL_V31_EOF'
+cat > scripts/verify.mts <<'VERIFY_TOOL_V33_EOF'
 // verify — this project's one verification harness.
 //
 // Run `verify --help` for everything: what can be checked, how, which checks a change touches,
@@ -1959,7 +2014,7 @@ main(process.argv.slice(2)).then(
     process.exitCode = 1;
   },
 );
-VERIFY_TOOL_V31_EOF
+VERIFY_TOOL_V33_EOF
 cat > verification/harness.md <<'EOF'
 ---
 ask-first: ask

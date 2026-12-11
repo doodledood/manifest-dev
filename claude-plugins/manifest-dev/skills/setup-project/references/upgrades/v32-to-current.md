@@ -1,34 +1,35 @@
 # Upgrading a project from v32: what v33 gives it
 
-For each area the project keeps a principles skill for, matched to a starter set by what the skill
-says it is for rather than its name (as `../PRINCIPLES_SKILLS.md` → *With skills already in place*
-says), offer only the items below whose `Only where` condition holds for this project and whose
-substance the skill does not already carry. Offer each sharpening in place, on the line nearest it,
-rather than as a second line. Read the exact wording and conditions from `../starter-principles/`.
+Offer these three updates, each on its own, as changes the person may decline. A project whose own
+conventions file already states the same rule, in whatever words, has nothing to take for that item;
+say so and offer nothing for it. Each item names the shipped wording in `../../figure-out/references/ADR_FORMAT.md`
+and `../NORTH_STAR_FORMAT.md`; read it there.
 
-- **Architecture:**
-  - *Added (conditional — `Only where multiple teams or spaces consume each other's published outputs:`):* the choice on how a published change reaches its consumers, shown as its two sides with the recommended one first — **Pin published revisions** by default, **Change producer and consumers together** where producer and consumers share one atomic build.
-  - *Sharpened:* **Extend the existing concern owner** (not a part merely because its API is usable); **Shape for committed plans, not speculation** (pull a planned migration forward over a workaround on the path it retires); **Keep caller-specific choices with the caller**, offered with its new name **Keep caller-specific choices and vocabulary with the caller** (concepts and user-facing labels too); **Bound data-driven work** (each limit set once where it is owned, with no second cap at a caller that a verified queue, semaphore or autoscaler already holds).
-- **Code:**
-  - *Added:* **Verify external capabilities before mirroring patterns**.
-  - *Sharpened:* **Fail visibly, never invent defaults** (a tolerated fallback signals itself as degraded and keeps the original failure readable).
-- **Product:**
-  - *Added:* **Unpack umbrella labels against live reality**.
-  - *Added (conditional — `Only where the product has existing users or live metrics:`):* **Verify the gap and noise floor before acting**.
-  - *Sharpened:* **Build for a real need** (question each stated requirement first).
-- **Working practice:**
-  - *Added:* **Price ownership cost, not build effort**.
-  - *Added (conditional — `Only where agents act on ongoing reviewer, QA, stakeholder, or colleague-agent feedback:`):* **Fix real defects now; defer additions and nits**.
-- **Agent behavior:** *Added (conditional — `Only where a model's verdict blocks, passes, or routes work:`):* **AI checks only tighten**.
-- **Evaluation:**
-  - *Added (conditional — `Only where the project builds or evaluates model-backed features:`):* **Match evaluation machinery to stakes**.
-  - *Sharpened:* **Read the moving items before acting** (every arm that finished, not only the winner); **Pair target gains with opposite-failure checks** (also the outcome the metric stands for).
-- **Writing:**
-  - *Added:* **Reports end at the destination**.
-  - *Added (conditional — `Only where the project documents tools, APIs, or external interfaces:`):* **Verify external schemas before documenting them**.
-  - *Added (conditional — `Only where the project writes architecture docs, guides, or explanatory narratives:`):* **Explain systems as a problem-driven progression**.
-  - *Sharpened:* **Write in the reader's vocabulary**, offered with its new name **Match the reader's vocabulary and detail level** (internal plumbing such as commit hashes, internal IDs and file paths stays out of non-technical text).
-- **Design:** *Sharpened:* **Test against worst real content**, offered with its new name **Inspect real renders against worst real content** (checked in actual renders across target viewports, not judged from code).
+1. **Order the ADR index by title.** Where the project's conventions file orders the index by
+   filename or date, or states no order while its index runs by date, offer the shipped
+   *The index* → *Order* bullet in place of that rule or beside its index rules
+   (ascending by title, lowercased by Unicode rules and compared code point by code point, the
+   filename breaking a tie, with how to read the records by date) and the note on an optional
+   `docs/adr/README.md merge=union` line that follows the rebuild rules. On a yes, rebuild the index
+   once under the new order; a second rebuild then changes nothing. Where the project keeps a check
+   that rebuilds or compares the index, change its sort key in the same change, so the check holds
+   the new order. Add no `.gitattributes` line unless the person asks for it.
 
-For any area the project works in that no skill covers, name the area in one line, as a later setup
-does.
+2. **A surface's concrete layout, order or copy is not worth a record.** Offer to add the shipped
+   row to the project's *Not worth recording* table, or, where its conventions keep no such table,
+   one sentence beside its bar saying the same: cheap to reverse, the principle it serves kept in the
+   project's design document or its interface checks, the principle behind a layout still
+   recordable as a trade-off resolution, and a person's ruling on a new high-level look, and a
+   rejection, still recorded.
+
+3. **A held record binds its reason, not the specifics it names only as a means.** Offer to add the
+   shipped full statement ("A held record binds its reason and the trade-off it settled. …") to the
+   project's conventions where they say which records a person holds, and the shipped short clause
+   ("A held record binds its reason and the trade-off it settled, not a specific it names only as one
+   way to meet them: …") to the decision-record bullet of the project's context file, each word for
+   word.
+
+Leave the records themselves untouched: no record's decision, `Decided by` or Status changes because
+of these items.
+
+Record the newest surfaces version only after each applicable offer has an answer.

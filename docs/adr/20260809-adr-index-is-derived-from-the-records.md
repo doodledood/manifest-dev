@@ -1,7 +1,7 @@
 # ADR: The ADR index is derived from the records, not authored alongside them
 
 ## Status
-Accepted
+Accepted; narrowed by 20261211-the-adr-index-is-ordered-by-title: rows are ordered by title, lowercased, with the filename breaking a tie, instead of by filename
 
 ## Area
 ADR conventions
