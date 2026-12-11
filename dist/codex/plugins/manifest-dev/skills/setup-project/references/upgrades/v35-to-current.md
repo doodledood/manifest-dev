@@ -9,7 +9,7 @@ from `../starter-principles/`.
 - **Architecture:**
   - *Sharpened reason:* **Widen or compose before adding concepts** (later agents copy a new concept into compounding sprawl). What the line asks and when it yields are unchanged, so offer it wherever the skill's line lacks that reason.
   - *Sharpened:* **Keep caller-specific choices and vocabulary with the caller** (internal test, QA and staging setups count as callers, so their modes, flags and invariant bypasses stay in their harness, fixtures or environment).
-- **Working practice:** *Sharpened:* **Attack the premise** (it also fires on successive fixes that each add a guard, refusal or exception around one concept, even when no fix has failed, and yields for any failure or guard with a cause of its own, a distinct invariant the concept itself carries among them).
+- **Working practice:** *Sharpened:* **Attack the premise** (it also fires on successive fixes that each add a guard, refusal or exception around one concept, even when no fix has failed, and yields, besides an unrelated typo or environment fault as before, when each guard has a cause of its own, such as a distinct invariant the concept itself carries).
 
 For any area the project works in that no skill covers, name the area in one line, as a later setup
 does.
