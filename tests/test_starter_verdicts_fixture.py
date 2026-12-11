@@ -104,6 +104,11 @@ def test_the_project_records_v32_and_states_what_the_conditions_turn_on(
     assert "<!-- setup-project surfaces v32 -->" in context
     for area in AREAS:
         assert f"`.claude/skills/{area}-principles/SKILL.md`" in context, area
+    # setup-project words the working-practice skill and its pointer for any change, not one area.
+    assert "- **Any work** — load the `working-practice-principles` skill" in context
+    assert "how its people want any change in this project carried out" in skill(
+        project, "working-practice"
+    )
     assert (
         "import it into their own services, which they build and release from"
         in context

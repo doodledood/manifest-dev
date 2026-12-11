@@ -20,8 +20,9 @@ git config user.email 'ines@relaykit.example'
 git config commit.gpgsign false
 git config core.hooksPath /dev/null
 
-areas="architecture code product working-practice agent evaluation writing"
-for area in $areas; do mkdir -p ".claude/skills/$area-principles"; done
+# A trailing + marks the area whose skill is about how any change is made (emitted_surfaces.py).
+areas="architecture code product working-practice+ agent evaluation writing"
+for area in $areas; do mkdir -p ".claude/skills/${area%+}-principles"; done
 mkdir -p docs/adr docs/client src/relaykit tests
 
 render() { SURFACES_AT="$pinned" DRIVE_CHECKOUT="$checkout" python3 "$here/../../emitted_surfaces.py" "$@"; }
@@ -64,12 +65,12 @@ accepted() {
   esac
 }
 for area in $areas; do
-  accepted "$area" > "$lines"
-  render skill Relaykit "$area" "$lines" > ".claude/skills/$area-principles/SKILL.md"
+  accepted "${area%+}" > "$lines"
+  render skill Relaykit "$area" "$lines" > ".claude/skills/${area%+}-principles/SKILL.md"
 done
 
 pointers=()
-for area in $areas; do pointers+=("$area:.claude/skills/$area-principles/SKILL.md"); done
+for area in $areas; do pointers+=("$area:.claude/skills/${area%+}-principles/SKILL.md"); done
 render context Relaykit '`python3 -m pytest -q`, the whole test suite, and `mypy --strict src`' "${pointers[@]}" > "$lines"
 head -n 1 "$lines" | grep -qx '# Relaykit' || { echo "scaffold: context does not open with its title" >&2; exit 1; }
 {

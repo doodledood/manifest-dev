@@ -54,6 +54,12 @@ def parse() -> argparse.Namespace:
     # An agent with none of this repository's plugins, for a scenario about what a project's own
     # files make any agent do.
     parser.add_argument("--no-plugins", action="store_true")
+    # A drive about the scratch project's context file. By default the agent's first action is
+    # a read of it, standing in for the host loading it into every session started in that
+    # project: a read, not the file inlined, since a brief passes through the dispatching
+    # agent's own output and has to stay small. With CONTEXT_DELIVERY=session, a session
+    # started in the scratch project loads it itself, and the brief is the user's words alone.
+    parser.add_argument("--context-file", action="store_true")
     parser.add_argument("--max-turns", type=int, default=40)
     parser.add_argument("--dry-run", action="store_true")
     return parser.parse_args()
@@ -101,6 +107,37 @@ def inputs(args: argparse.Namespace) -> tuple[str, str]:
     if prompt.startswith("---\n"):
         prompt = prompt.split("---\n", 2)[2]
     return args.subject, prompt
+
+
+def context_delivery(args: argparse.Namespace) -> str | None:
+    """How the scratch project's context file reaches the session, for a --context-file drive."""
+    delivery = os.environ.get("CONTEXT_DELIVERY")
+    if not args.context_file:
+        if delivery:
+            fail("CONTEXT_DELIVERY is set, but this drive does not pass --context-file")
+        return None
+    if delivery in (None, ""):
+        return "read"
+    if delivery not in ("read", "session"):
+        fail(f"CONTEXT_DELIVERY must be read or session, not {delivery!r}")
+    if delivery == "session" and not args.no_plugins:
+        fail(
+            "CONTEXT_DELIVERY=session sends the user's words alone, so it needs --no-plugins"
+        )
+    return delivery
+
+
+def settings(args: argparse.Namespace) -> dict[str, object]:
+    """The options a run is prepared with, which its resume must name again."""
+    return {
+        "scaffold": (
+            str(args.scaffold.resolve().relative_to(ROOT)) if args.scaffold else None
+        ),
+        "tools": args.tools,
+        "no_plugins": args.no_plugins,
+        "context_file": context_delivery(args),
+        "max_turns": args.max_turns,
+    }
 
 
 def snapshot(out: Path, names: list[str], revision: str) -> dict[str, dict[str, str]]:
@@ -232,7 +269,7 @@ def prepare(args: argparse.Namespace, feature: str, prompt: str) -> Path:
     scratch.mkdir()
     user_turns = turns(prompt) if args.mode == "skill" else [prompt]
     request = {
-        "schema": 2,
+        "schema": 3,
         "request_id": uuid.uuid4().hex,
         "execution": "general-agent",
         "feature": feature,
@@ -245,6 +282,7 @@ def prepare(args: argparse.Namespace, feature: str, prompt: str) -> Path:
         "model": os.environ.get("MODEL", "inherit"),
         "reasoning_effort": os.environ.get("MODEL_REASONING_EFFORT", "inherit"),
         "requested_max_turns": args.max_turns,
+        "settings": settings(args),
         "host_enforced_turn_limit": False,
         "prompt_sha256": digest(prompt.encode()),
         "turns": user_turns,
@@ -258,10 +296,38 @@ def prepare(args: argparse.Namespace, feature: str, prompt: str) -> Path:
     write_json(out / "skill-catalog.json", catalog)
     skills = (
         "No skill snapshots are supplied: work with the project's own files and your general tools."
-        if getattr(args, "no_plugins", False)
+        if args.no_plugins
         else f"""Available skill snapshots and references: {out / 'skill-catalog.json'}
 Use these copies for any skill the task calls for; scripts inside them are available."""
     )
+    context = ""
+    delivery = context_delivery(args)
+    if delivery:
+        found = [
+            project / name
+            for name in ("CLAUDE.md", "AGENTS.md")
+            if (project / name).is_file()
+        ]
+        if not found:
+            fail(
+                "--context-file needs a CLAUDE.md or AGENTS.md at the scratch project's root"
+            )
+        if len(found) == 2 and found[0].resolve() != found[1].resolve():
+            fail(
+                "--context-file found both CLAUDE.md and AGENTS.md, two different files; "
+                "a host reads the one its kind names, so the scaffold must keep one"
+            )
+        request["context_file"] = {
+            "path": found[0].name,
+            "sha256": digest(found[0].read_bytes()),
+            "delivery": delivery,
+        }
+        context = (
+            "This host loads the project's context file into every session started in it. Here\n"
+            f"it arrives by a read: your first action is to read {found[0]} in full, in\n"
+            "one read, and to treat its contents as that loaded file — the project's instructions,\n"
+            "checked into the codebase.\n\n"
+        )
     worker = f"""Working directory: {project}
 {skills}
 Keep workflow records under {records}. Put scripts, screenshots and other scratch files
@@ -277,8 +343,11 @@ For a document-reader task, after reading this brief answer from its included
 documents without further tools. Return your actual response and artifacts to
 the caller; the caller records completion and judges the behavior separately.
 
-{user_turns[0]}
+{context}{user_turns[0]}
 """
+    if delivery == "session":
+        # A person's own session in the project: what they would type, and nothing of the drive.
+        worker = f"{user_turns[0]}\n"
     (out / "worker-prompt.md").write_text(worker)
     request["worker_prompt_sha256"] = digest(worker.encode())
     request["catalog_sha256"] = digest((out / "skill-catalog.json").read_bytes())
@@ -337,9 +406,18 @@ def unavailable() -> None:
 def finish(out: Path, args: argparse.Namespace, feature: str, prompt: str) -> None:
     request_path = out / "native-request.json"
     request = json.loads(request_path.read_text())
+    if request.get("schema") != 3:
+        fail(
+            "the run was prepared by an earlier drive helper, which recorded no options to "
+            "check a resume against; prepare it again"
+        )
+    if request.get("settings") != settings(args):
+        fail(
+            f"the run was prepared with {request.get('settings')}, but this resume names "
+            f"{settings(args)}; resume it with the options and environment it was prepared with"
+        )
     if (
-        request.get("schema") != 2
-        or request.get("execution") != "general-agent"
+        request.get("execution") != "general-agent"
         or request.get("feature") != feature
         or request.get("mode") != args.mode
         or request.get("prompt_sha256") != digest(prompt.encode())

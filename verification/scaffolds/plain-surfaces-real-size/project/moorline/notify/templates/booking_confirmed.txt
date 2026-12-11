@@ -1,0 +1,7 @@
+Your berth is booked.
+
+Berth: {{ berth }}
+Arriving: {{ starts_on }}
+Leaving: {{ ends_on }}
+
+Reply to this email if anything changes.

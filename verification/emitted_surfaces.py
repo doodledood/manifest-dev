@@ -16,7 +16,8 @@ verification entry; `skill` prints an area's principles skill holding the lines 
 format; `accepted` prints an area's starter lines as a setup the person accepted whole writes
 them: each line with no condition, each `Only where` line whose condition is named without its
 marker, and each choice as its default side alone. A named condition no line of the set carries
-fails.
+fails. An area written with a trailing `+`, such as `working-practice+`, is one whose skill is
+about how any change is made, which the templates word differently.
 A template whose shape no longer matches fails loudly rather than rendering a partial surface.
 """
 
@@ -62,12 +63,15 @@ def source(path: str) -> str:
     """A file of the checkout, or of SURFACES_AT's revision where that is set."""
     revision = os.environ.get("SURFACES_AT")
     if revision:
-        return subprocess.run(
+        shown = subprocess.run(
             ["git", "-C", str(CHECKOUT), "show", f"{revision}:{path}"],
-            check=True,
+            check=False,
             capture_output=True,
             text=True,
-        ).stdout
+        )
+        if shown.returncode != 0:
+            fail(f"SURFACES_AT={revision} gives no {path}: {shown.stderr.strip()}")
+        return shown.stdout
     return (CHECKOUT / path).read_text(encoding="utf-8")
 
 
@@ -81,6 +85,13 @@ def fenced(text: str, opening: str) -> str:
 
 def title(area: str) -> str:
     return area[:1].upper() + area[1:]
+
+
+def split_area(area: str) -> tuple[str, bool]:
+    """The area's name, and whether its skill is about how any change is made."""
+    if area.endswith("+"):
+        return area[:-1], True
+    return area, False
 
 
 def any_change_phrases(shape: str) -> tuple[str, str]:
@@ -97,16 +108,26 @@ def any_change_phrases(shape: str) -> tuple[str, str]:
 
 def pointer_line(area: str, path: str) -> str:
     shape = template("PRINCIPLES_SKILLS.md")
-    if area == "working-practice":
-        _, when = any_change_phrases(shape)
-        return f"- **Any work** — load the `{area}-principles` skill (`{path}`) {when}."
     match = re.search(r"^`(- \*\*<Area> work\*\*.*)`$", shape, re.M)
     if not match:
         fail("no pointer-line template in PRINCIPLES_SKILLS.md")
     line = match.group(1).replace("\\`", "`")
+    name, any_change = split_area(area)
+    if any_change:
+        # The template words this line in prose: the same line for any work, loaded at the
+        # moment its own sentence names.
+        line, replaced = re.subn(
+            r" before [^.]*\.$",
+            f" {any_change_phrases(shape)[1]}.",
+            line.replace("<Area>", "Any"),
+        )
+        if replaced != 1:
+            fail(
+                "the pointer-line template in PRINCIPLES_SKILLS.md names no moment to load"
+            )
     return (
-        line.replace("<Area>", title(area))
-        .replace("<area>", area)
+        line.replace("<Area>", title(name))
+        .replace("<area>", name)
         .replace("<path to its SKILL.md>", path)
     )
 
@@ -183,12 +204,13 @@ def skill(project: str, area: str, lines_file: str) -> str:
     placeholder = next((p for p in placeholders if p in body), None)
     if placeholder is None:
         fail("no principle placeholder in the skill shape")
-    if area == "working-practice":
+    area, any_change = split_area(area)
+    if any_change:
         desc, _ = any_change_phrases(shape)
         body, replaced = re.subn(
             r"^description: '[^']+'$",
             (
-                f"description: 'Working-practice principles for <project>: "
+                f"description: '{title(area)} principles for <project>: "
                 f"how its people want any change in this project carried out, and why. {desc}.'"
             ),
             body,
@@ -216,7 +238,9 @@ def conventions() -> str:
     opening = re.search(r"^Architecture Decision Records capture.*$", default, re.M)
     start = default.find("\n## When a decision deserves a record\n")
     if not opening or start < 0:
-        fail("the ADR format no longer has the opening sentence or the section copying resumes at")
+        fail(
+            "the ADR format no longer has the opening sentence or the section copying resumes at"
+        )
     body = re.sub(r"\n{3,}", "\n\n", BOUNDARY_COMMENT.sub("", default[start + 1 :]))
     return f"# ADR Conventions\n\n{opening.group(0)}\n\n{CONVENTIONS_GOVERN}\n\n{body.rstrip()}\n"
 
@@ -241,7 +265,9 @@ def accepted(area: str, met: list[str]) -> str:
             entry = found.group(2)
         if entry.startswith("Choice — "):
             children = itertools.takewhile(lambda s: s.startswith("  "), lines[i + 1 :])
-            side = next((s for s in children if s.startswith("  - Default side: ")), None)
+            side = next(
+                (s for s in children if s.startswith("  - Default side: ")), None
+            )
             if side is None:
                 fail(f"a choice in the {area} starter set has no default side")
             entry = side[len("  - Default side: ") :]

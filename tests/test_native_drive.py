@@ -162,6 +162,154 @@ def test_no_plugins_hands_in_no_skill(tmp_path: Path) -> None:
     assert refused.returncode != 0 and "cannot take --tools" in refused.stderr
 
 
+def test_context_file_is_read_first_rather_than_inlined(tmp_path: Path) -> None:
+    """A host started in a project loads its context file; the brief has the agent read it first."""
+    with tempfile.TemporaryDirectory(dir=ROOT / "verification/fixtures") as directory:
+        fixture = Path(directory)
+        (fixture / "scaffold.sh").write_text(
+            "printf '# Shipyard\\n\\n- Load the hull skill before deciding.\\n' > CLAUDE.md\n"
+        )
+        result = call(
+            native_env(tmp_path),
+            "--no-plugins",
+            "--context-file",
+            "--scaffold",
+            str(fixture),
+        )
+        assert result.returncode == 3, result.stdout + result.stderr
+        out = next((tmp_path / "runs/review-code").iterdir())
+        request = json.loads((out / "native-request.json").read_text())
+        worker = (out / "worker-prompt.md").read_text()
+        context = "# Shipyard\n\n- Load the hull skill before deciding.\n"
+        assert request["context_file"] == {
+            "path": "CLAUDE.md",
+            "sha256": hashlib.sha256(context.encode()).hexdigest(),
+            "delivery": "read",
+        }
+        instruction = (
+            f"your first action is to read {out / 'project/CLAUDE.md'} in full"
+        )
+        assert instruction in " ".join(worker.split())
+        assert worker.index("first action") < worker.index(request["turns"][0])
+        # The file is read, not carried: the brief stays small enough to dispatch.
+        assert "Load the hull skill" not in worker
+
+        (fixture / "scaffold.sh").write_text("true\n")
+        missing = call(
+            native_env(tmp_path / "bare"),
+            "--no-plugins",
+            "--context-file",
+            "--scaffold",
+            str(fixture),
+        )
+        assert (
+            missing.returncode != 0
+            and "needs a CLAUDE.md or AGENTS.md" in missing.stderr
+        )
+
+        # Two different files leave which one a host loads to the host's kind: refused.
+        (fixture / "scaffold.sh").write_text(
+            "printf 'claude rules\\n' > CLAUDE.md\nprintf 'agents rules\\n' > AGENTS.md\n"
+        )
+        both = call(
+            native_env(tmp_path / "both"),
+            "--no-plugins",
+            "--context-file",
+            "--scaffold",
+            str(fixture),
+        )
+        assert both.returncode != 0 and "both CLAUDE.md and AGENTS.md" in both.stderr
+        # One file under both names is one context file.
+        (fixture / "scaffold.sh").write_text(
+            "printf 'rules\\n' > CLAUDE.md\nln -s CLAUDE.md AGENTS.md\n"
+        )
+        linked = call(
+            native_env(tmp_path / "linked"),
+            "--no-plugins",
+            "--context-file",
+            "--scaffold",
+            str(fixture),
+        )
+        assert "HOST_AGENT_REQUEST:" in linked.stdout, linked.stderr
+
+
+def test_a_session_started_in_the_project_gets_the_users_words_alone(
+    tmp_path: Path,
+) -> None:
+    """CONTEXT_DELIVERY=session: the host loads the file itself, so nothing of the drive is sent."""
+    with tempfile.TemporaryDirectory(dir=ROOT / "verification/fixtures") as directory:
+        fixture = Path(directory)
+        (fixture / "scaffold.sh").write_text("printf '# Shipyard\\n' > CLAUDE.md\n")
+        env = {**native_env(tmp_path), "CONTEXT_DELIVERY": "session"}
+        options = ["--no-plugins", "--context-file", "--scaffold", str(fixture)]
+        result = call(env, *options)
+        assert result.returncode == 3, result.stdout + result.stderr
+        out = next((tmp_path / "runs/review-code").iterdir())
+        request = json.loads((out / "native-request.json").read_text())
+        assert request["context_file"]["delivery"] == "session"
+        assert request["settings"]["context_file"] == "session"
+        assert (out / "worker-prompt.md").read_text() == request["turns"][0] + "\n"
+
+        # The resume must name the delivery the run was prepared with.
+        (out / "native-result.json").write_text(json.dumps(receipt(out, request)))
+        resumed = {**native_env(tmp_path), "MANIFEST_DEV_DRIVE_RUN": str(out)}
+        wrong = call(resumed, *options)
+        assert wrong.returncode == 3 and "was prepared with" in wrong.stderr
+        right = call({**resumed, "CONTEXT_DELIVERY": "session"}, *options)
+        assert right.returncode == 0, right.stdout + right.stderr
+
+        with_plugins = call(env, "--context-file", "--scaffold", str(fixture))
+        assert "needs --no-plugins" in with_plugins.stderr
+    stray = call({**native_env(tmp_path), "CONTEXT_DELIVERY": "session"})
+    assert "does not pass --context-file" in stray.stderr
+
+
+@pytest.mark.parametrize(
+    "changed",
+    [["--no-plugins"], ["--max-turns", "7"], ["--scaffold", "verification/fixtures"]],
+)
+def test_a_resume_naming_other_options_than_its_preparation_fails(
+    tmp_path: Path, changed: list[str]
+) -> None:
+    env, out, request = prepare(tmp_path)
+    assert request["settings"] == {
+        "scaffold": None,
+        "tools": False,
+        "no_plugins": False,
+        "context_file": None,
+        "max_turns": 40,
+    }
+    (out / "native-result.json").write_text(json.dumps(receipt(out, request)))
+    resumed = {**env, "MANIFEST_DEV_DRIVE_RUN": str(out)}
+    assert call(resumed).returncode == 0
+    (out / "summary.json").unlink()
+    finished = call(resumed, *changed)
+    assert finished.returncode == 3 and "was prepared with" in finished.stderr
+    assert not (out / "summary.json").exists()
+
+
+def test_a_run_from_an_earlier_helper_asks_to_be_prepared_again(tmp_path: Path) -> None:
+    env, out, request = prepare(tmp_path)
+    request["schema"] = 2
+    del request["settings"]
+    (out / "native-request.json").write_text(json.dumps(request))
+    finished = call({**env, "MANIFEST_DEV_DRIVE_RUN": str(out)})
+    assert finished.returncode == 3 and "prepare it again" in finished.stderr
+
+
+def test_without_the_option_the_brief_carries_no_context_file(tmp_path: Path) -> None:
+    with tempfile.TemporaryDirectory(dir=ROOT / "verification/fixtures") as directory:
+        fixture = Path(directory)
+        (fixture / "scaffold.sh").write_text("printf 'house rules\\n' > CLAUDE.md\n")
+        result = call(native_env(tmp_path), "--no-plugins", "--scaffold", str(fixture))
+        assert result.returncode == 3, result.stdout + result.stderr
+        out = next((tmp_path / "runs/review-code").iterdir())
+        assert "house rules" not in (out / "worker-prompt.md").read_text()
+        assert "context_file" not in json.loads(
+            (out / "native-request.json").read_text()
+        )
+
+
 @pytest.mark.parametrize("seeds_records", [False, True])
 def test_scaffold_cache_is_distinct_from_private_records(
     tmp_path: Path, seeds_records: bool

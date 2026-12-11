@@ -44,7 +44,7 @@ not an operating-system sandbox or a claim of equal results across models.
 `RUN_DIRECTORY` is under `MANIFEST_DEV_FEATURES_EVIDENCE` or the local evidence store outside this
 checkout. Workflow records go in its `records` directory, and the agent's scripts, screenshots and
 other scratch files in its `scratch` directory, so runs side by side never share one. The host
-retains its detailed session record; local evidence keeps terminal replies, settings, snapshots and
+retains the session's transcript; local evidence keeps terminal replies, settings, snapshots and
 artifacts. Recording is the parent's trust boundary: hashes catch input/result mismatches, not an
 invented caller claim about having run an agent. Native plugin registration remains a separate
 instrument; reading a copied skill alone does not prove that a host installed or registered the
@@ -59,6 +59,81 @@ no such block, or more than one, stops the walk.
 A drive whose `Run` passes `--no-plugins` hands in no skill snapshot: its agent works from the
 project's own files and its general tools, which is how a scenario shows what an agent with none of
 this repository's plugins does in a project the workflow set up.
+
+## Drives about a project's context file
+
+`--context-file` is for a drive about what the scratch project's context file makes an agent do.
+The helper records that file (`CLAUDE.md`, else `AGENTS.md`; a scaffold holding two different
+files is refused) and how it reaches the session, set by `CONTEXT_DELIVERY`:
+
+- `read`, the default: the brief's first action is a whole read of the file, to be treated as
+  the file a host loads into every session started in that project. The brief stays short
+  because it passes through the dispatching session's own output; the file arrives as a tool
+  result rather than as loaded instructions.
+- `session`: a session started in the scratch project loads the file itself, and
+  `worker-prompt.md` holds the user's words alone. Such a session is the person's to start; see
+  *Absolute rates* below.
+
+A general agent started from a session carries that session's own context: its project's context
+file, its skill list, and the user's instructions. Claude Code, the host this was checked on, gives
+a caller no way to hand the agent a different context file instead. So a drive run this way
+measures the difference between arms on a shared background, not an absolute rate. Give every arm
+the same brief and delivery, add a control with the thing under test removed, and report the
+comparison as relative.
+
+On Claude Code, an agent's transcript is
+`~/.claude/projects/<folder>/<session id>/subagents/agent-<agent id>.jsonl`, where `<folder>` is
+the session's working folder with its separators written as `-` and the agent id is the one the
+host returned when the agent finished. `verification/principle_loads.py` grades these drives from
+that transcript, copied to `RUN_DIRECTORY/records/host-transcript.jsonl`: what the session
+received decides which skills it loaded, never how a call was written; the file's opening comment
+lists the harness faults it reports.
+
+### Absolute rates: a session started in the scratch project
+
+Use this method when the question is what an agent does with a project's context file in a
+session of its own, such as how often a pointer line makes it load a skill, and a comparison on a
+shared background does not answer it. A host reads the context file of the folder a session
+starts in (Claude Code its `CLAUDE.md`, Codex its `AGENTS.md`), so a session started there has the
+scratch project's file as its project context file and no context file from this repository. The
+rate still holds only for the user setup the session runs under, and these steps have not yet
+been run end to end.
+
+1. Prepare the run through the harness, with the scenario's environment and the session
+   delivery: `CONTEXT_DELIVERY=session MODEL=MODEL scripts/verify drive RECIPE SCENARIO --yes`,
+   adding any variable the scenario's line names, such as `SURFACES_AT`. The scenario is
+   ask-first, so `--yes` records that a person agreed. It prints
+   `HOST_AGENT_REQUEST: RUN_DIRECTORY/native-request.json` and exits 3; each run gets a fresh
+   `RUN_DIRECTORY` under the evidence store, one per session.
+2. Check that no folder above `RUN_DIRECTORY/project` holds a project context file the host would
+   also read. If one does, set `MANIFEST_DEV_FEATURES_EVIDENCE` to a store with none above it and
+   prepare again. The grader faults a run whose host shows such a file loaded.
+3. Start a new session of the host in `RUN_DIRECTORY/project`, under a user profile whose
+   instructions, skills and plugins are the setup you mean to measure: for a `--no-plugins`
+   scenario, one without this repository's plugins (on Claude Code, `~/.claude/CLAUDE.md`,
+   `~/.claude/skills/` and the installed plugins are the user's). A separate operating-system
+   user, or a home folder of its own signed in to the host, gives a clean one. Launch a
+   command-line host from that folder, or open it as the project in a desktop app; a host that
+   cannot open a local folder cannot run this. Starting it is a person's step, or a platform's
+   that opens sessions in a folder. A general agent started from another session does not count,
+   and an agent launching a command-line host through its shell is the script fallback, which
+   needs the grant in *Missing general agents and approved fallback*. Set the model `MODEL` names
+   and, if set, `MODEL_REASONING_EFFORT`.
+4. Send `worker-prompt.md` as the first message, then each later entry of `native-request.json`'s
+   `turns`, in order. Save each reply to its own file outside the project, such as
+   `RUN_DIRECTORY/reply-1.md`, and note the session id. Copy the session's transcript to
+   `RUN_DIRECTORY/records/host-transcript.jsonl`: on Claude Code, `<session id>.jsonl` in the
+   folder `~/.claude/projects/` keeps for that working folder.
+5. Record each reply as in step 5 of *Prepare, dispatch and judge*, with `--harness` naming the
+   host (such as `claude-code`), `--model` the model the session ran, and `--reasoning-effort`
+   the one `MODEL_REASONING_EFFORT` set, or what the host shows where it set none. Resume through
+   the harness with the same environment and `MANIFEST_DEV_DRIVE_RUN=RUN_DIRECTORY`; the helper
+   refuses a resume whose options or delivery differ from the run's.
+6. Grade with `python3 verification/principle_loads.py --expect SKILL RUN_DIRECTORY`
+   (`--expect none` for a case that must stay quiet). It reads loads the same way as for a read
+   delivery, and checks the context file arrived from the host's own record: on Claude Code, the
+   transcript's `instructions` record lists the project's `CLAUDE.md` with its contents. It also
+   lists any user-level instructions loaded, so the report can name the setup the rate comes from.
 
 ## Missing general agents and approved fallback
 

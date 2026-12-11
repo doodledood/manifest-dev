@@ -1,0 +1,2 @@
+- **Colour marks state, never decoration.** Beyond club navy and greys, colour on a member screen marks a booking's state — confirmed, waiting, overdue — because members read any other colour as a warning about their booking. Yields for photographs and the club burgee.
+- **One-handed on the pontoon.** Every action a member takes on the pontoon — arriving, leaving, paying — sits within a thumb's reach at the bottom of a 360 px screen, because members hold a mooring line with the other hand. Yields for screens only the harbourmaster uses at the desk.

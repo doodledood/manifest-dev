@@ -80,7 +80,7 @@ def test_the_pointer_line_and_skill_follow_the_shape(tmp_path: Path) -> None:
         "Pollbox",
         "`make test`",
         f"design:{SKILL_PATH}",
-        f"working-practice:{wp_path}",
+        f"working-practice+:{wp_path}",
     )
     assert expected_design in ctx
     assert expected_wp in ctx
@@ -96,7 +96,7 @@ def test_the_pointer_line_and_skill_follow_the_shape(tmp_path: Path) -> None:
         "Whenever you cite a principle from this skill, name the specific choice it changed, "
         "and cite only skills you read in this session." in flat(skill)
     )
-    wp_skill = render("skill", "Pollbox", "working-practice", str(lines))
+    wp_skill = render("skill", "Pollbox", "working-practice+", str(lines))
     assert "Use before deciding on or making any change in this project.'" in wp_skill
     assert (
         "Before calling any change done, check it against these principles" in wp_skill
@@ -114,7 +114,7 @@ def test_an_earlier_revision_renders_its_own_surfaces(
         "Pollbox",
         "`make test`",
         f"design:{SKILL_PATH}",
-        f"working-practice:{wp_path}",
+        f"working-practice+:{wp_path}",
         at=revision,
     )
     assert "<!-- setup-project surfaces v29 -->" in out
@@ -164,6 +164,61 @@ def test_skill_fails_loudly_on_broken_templates(tmp_path: Path) -> None:
     res_extra = run_render("skill", "Pollbox", "design", str(lines), checkout=extra)
     assert res_extra.returncode != 0
     assert "unfilled placeholders remain in the skill shape" in res_extra.stderr
+
+
+def test_a_plus_marks_the_any_change_area_on_any_name(tmp_path: Path) -> None:
+    """The real-size scaffold names its any-change area `delivery+`, not `working-practice`."""
+    out = render(
+        "context",
+        "Moorline",
+        "`make test`",
+        "assistant-evals:.claude/skills/assistant-evals-principles/SKILL.md",
+        "delivery+:.claude/skills/delivery-principles/SKILL.md",
+        "working-practice:.claude/skills/working-practice-principles/SKILL.md",
+    )
+    lines = out.split("\n")
+    first = lines.index(
+        "- **Assistant-evals work** — load the `assistant-evals-principles` skill "
+        "(`.claude/skills/assistant-evals-principles/SKILL.md`) before deciding on, planning, "
+        "designing, building or reviewing it."
+    )
+    assert lines[first + 1 : first + 3] == [
+        "- **Any work** — load the `delivery-principles` skill "
+        "(`.claude/skills/delivery-principles/SKILL.md`) before deciding on or changing "
+        "anything in the project.",
+        # Without the mark, a working-practice area is an area like any other.
+        "- **Working-practice work** — load the `working-practice-principles` skill "
+        "(`.claude/skills/working-practice-principles/SKILL.md`) before deciding on, planning, "
+        "designing, building or reviewing it.",
+    ]
+    skill = render("skill", "Moorline", "delivery+", str(write_lines(tmp_path)))
+    assert skill.startswith(
+        "---\nname: delivery-principles\ndescription: 'Delivery principles for Moorline: "
+        "how its people want any change in this project carried out, and why. "
+        "Use before deciding on or making any change in this project.'"
+    )
+    assert "Before calling any change done," in skill
+
+
+def test_a_project_with_no_principles_skill_gets_no_pointer_at_all() -> None:
+    out = render("context", "Moorline", "`make test`")
+    assert "-principles" not in out
+    assert "<" not in out.replace("<!--", "")
+
+
+def test_an_unknown_revision_fails_naming_it() -> None:
+    res = run_render("conventions", at="no-such-revision")
+    assert res.returncode != 0
+    assert "SURFACES_AT=no-such-revision gives no" in res.stderr
+    assert "Traceback" not in res.stderr
+
+
+def write_lines(tmp_path: Path) -> Path:
+    lines = tmp_path / "lines.md"
+    lines.write_text(
+        "- **Ask first.** A rule — a reason. Yields when it does.\n", encoding="utf-8"
+    )
+    return lines
 
 
 ADR_FORMAT = (
