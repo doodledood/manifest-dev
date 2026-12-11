@@ -8,6 +8,7 @@ class LowStockTest(unittest.TestCase):
         items = [
             {"name": "tea", "qty": 1},
             {"name": "jam", "qty": 9},
+            {"name": "rice", "qty": 3},
             {"name": "bread", "qty": 2},
         ]
         self.assertEqual(set(low_stock(items, 3)), {"tea", "bread"})
