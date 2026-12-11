@@ -265,7 +265,9 @@ def accepted(area: str, met: list[str]) -> str:
             entry = found.group(2)
         if entry.startswith("Choice — "):
             children = itertools.takewhile(lambda s: s.startswith("  "), lines[i + 1 :])
-            side = next((s for s in children if s.startswith("  - Default side: ")), None)
+            side = next(
+                (s for s in children if s.startswith("  - Default side: ")), None
+            )
             if side is None:
                 fail(f"a choice in the {area} starter set has no default side")
             entry = side[len("  - Default side: ") :]
