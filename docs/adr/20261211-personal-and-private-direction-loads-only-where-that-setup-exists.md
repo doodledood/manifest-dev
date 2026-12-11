@@ -75,6 +75,9 @@ every carrier unchanged.
   yield rule.
 - A run where a personal skill exists reads the whole `PRIVATE_SURFACES.md`, about 1,000 words, even
   for work that skill does not cover.
+- `design` and `review-design` no longer resolve every file they name inside their own directory:
+  `tests/test_design_standalone.py` now checks a pointer that names its file by another skill against
+  that skill, which ships beside them in the same plugin, instead of inside an isolated copy.
 
 ## Enforced by
 partly — `tests/test_shared_blocks.py::test_block_is_verbatim_in_each_file` holds the trigger and the
@@ -82,7 +85,8 @@ output-channel sentence word for word in every carrier;
 `tests/test_personal_principles_and_private_surfaces.py::test_direction_block_triggers_the_personal_rules_and_keeps_the_privacy_boundary`
 pins the trigger and that the moved clauses left the block, and
 `::test_private_surfaces_carries_the_personal_fallback_and_silent_yield` pins the section's heading
-and every moved clause. Whether a run fires the trigger exactly when that setup exists is judged by
+and every moved clause; `tests/test_design_standalone.py` fails when the named file is gone from
+`setup-project`. Whether a run fires the trigger exactly when that setup exists is judged by
 the behavior drives in `verification/recipes/review-code.md` and `verification/recipes/figure-out.md`.
 
 ## Revisit when

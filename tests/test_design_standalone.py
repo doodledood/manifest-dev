@@ -15,6 +15,21 @@ SKILL_DIRS = (
     ROOT / "dist/codex/plugins/manifest-dev/skills/design",
 )
 
+# A pointer that names its file by the skill holding it — `setup-project`'s `PRIVATE_SURFACES.md`,
+# the trigger the shared *The project's direction* block carries — leaves the skill on purpose
+# (docs/adr/20261211-personal-and-private-direction-loads-only-where-that-setup-exists.md). It is
+# checked against that skill, beside this one in the same install, rather than inside the copy.
+CROSS_SKILL = re.compile(r"`([a-z][a-z0-9-]*)`'s `([^`\n]+\.md)`")
+
+
+def _local_text(text: str, skills: Path) -> str:
+    """`text` without its cross-skill pointers, each checked to resolve in the skill it names."""
+    for skill, name in CROSS_SKILL.findall(text):
+        assert list(
+            (skills / skill).rglob(name)
+        ), f"`{skill}`'s `{name}` does not exist"
+    return CROSS_SKILL.sub("", text)
+
 
 @pytest.mark.parametrize("skill_dir", SKILL_DIRS, ids=("source", "codex"))
 def test_references_resolve_in_an_isolated_install(
@@ -25,7 +40,7 @@ def test_references_resolve_in_an_isolated_install(
     assert (isolated / "SKILL.md").is_file()
     for document in isolated.rglob("*.md"):
         assert document.resolve().is_relative_to(isolated)
-        text = document.read_text(encoding="utf-8")
+        text = _local_text(document.read_text(encoding="utf-8"), skill_dir.parent)
         targets = re.findall(r"\]\(([^)]+)\)", text)
         targets += re.findall(r"`([^`\n]+\.(?:md|py|mjs|js))`", text)
         for target in targets:
@@ -70,7 +85,7 @@ def test_entrypoint_stays_design_guidance(skill_dir: Path) -> None:
 def test_review_support_paths_resolve(skill_dir: Path) -> None:
     review_dir = skill_dir.with_name("review-design")
     for document in review_dir.rglob("*.md"):
-        text = document.read_text(encoding="utf-8")
+        text = _local_text(document.read_text(encoding="utf-8"), skill_dir.parent)
         targets = re.findall(r"`(?:node )?([^`\s]+\.(?:md|mjs))(?: [^`]*)?`", text)
         for target in targets:
             local = (document.parent / target).resolve()

@@ -45,9 +45,7 @@ def test_direction_block_triggers_the_personal_rules_and_keeps_the_privacy_bound
 
 
 def test_private_surfaces_carries_the_personal_fallback_and_silent_yield() -> None:
-    text = _read(
-        CORE / "setup-project" / "references" / "PRIVATE_SURFACES.md"
-    )
+    text = _read(CORE / "setup-project" / "references" / "PRIVATE_SURFACES.md")
     # The carriers name this section in prose the section-pointer check cannot see, so its
     # heading is held here.
     start = text.index("## Personal and private direction")
