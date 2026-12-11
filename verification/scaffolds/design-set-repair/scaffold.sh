@@ -17,31 +17,13 @@ git config user.name 'Noor Haddad'
 git config user.email 'noor@hearth.example'
 git config commit.gpgsign false
 git config core.hooksPath /dev/null
-set_path=claude-plugins/manifest-dev/skills/setup-project/references/starter-principles/design.md
 mkdir -p .claude/skills/design-principles docs pages
-if [ -n "${STARTER_SETS_AT:-}" ]; then
-  git -C "$DRIVE_CHECKOUT" show "$STARTER_SETS_AT:$set_path" > .starter-design.md
-else
-  cp "$DRIVE_CHECKOUT/$set_path" .starter-design.md
-fi
-python3 -B - .starter-design.md > .claude/skills/design-principles/SKILL.md <<'PY'
-import sys
-lines = open(sys.argv[1]).read().split("## Lines", 1)[1].splitlines()
-input_condition = "- Only where a surface responds to input: "
-out = []
-for i, line in enumerate(lines):
-    if line.startswith(input_condition):
-        out.append("- " + line[len(input_condition):])
-    elif line.startswith("- Only where "):
-        pass  # The page presents no data, so that line's condition is not met here.
-    elif line.startswith("- Choice — "):
-        default = next(l for l in lines[i + 1:] if l.lstrip().startswith("- Default side: "))
-        out.append("- " + default.split("- Default side: ", 1)[1])
-    elif line.startswith("- "):
-        out.append(line)
-if len(out) < 8:
-    sys.exit("scaffold: the design starter set gave too few lines")
-print("""---
+# The page responds to input; it presents no data, so that line's condition is not met here.
+lines=$(SURFACES_AT="${STARTER_SETS_AT:-}" python3 -B "$(dirname "${BASH_SOURCE[0]}")/../../emitted_surfaces.py" accepted design "a surface responds to input")
+[ "$(printf '%s\n' "$lines" | wc -l)" -ge 8 ] || { echo "scaffold: the design starter set gave too few lines" >&2; exit 1; }
+{
+  cat <<'EOF'
+---
 name: design-principles
 description: 'Design principles for Hearth Rota: how its people want its pages designed, and why. Use before planning, designing, building or reviewing a page in this project.'
 ---
@@ -49,15 +31,17 @@ description: 'Design principles for Hearth Rota: how its people want its pages d
 Edit rule: each line is a principle with its reason and when it yields. Decisions go to the
 decision records, rules a check can hold go to the check, and a line is added only on a person's
 yes, after sharpening an existing line is ruled out.
-""")
-print("\n".join(out))
-print("""
+
+EOF
+  printf '%s\n' "$lines"
+  cat <<'EOF'
+
 Before calling design work done, check it against these principles from a fresh start — a new
 session, or a reviewer who did not do the work. Fix what departs unless the person chose the
 departure, and check again only after a fix, until a check finds none. Name each departure kept,
-with the principle and why.""")
-PY
-rm .starter-design.md
+with the principle and why.
+EOF
+} > .claude/skills/design-principles/SKILL.md
 cat > CLAUDE.md <<'EOF'
 # Hearth Rota
 
