@@ -201,6 +201,25 @@ Pre-registered on 2026-12-11, before any deciding run: `n = 1` per arm, in-sampl
 
 `quiet-run-adds-nothing` disagrees between arms, so each arm runs once more under the amended pin. Its failing clause concerns the harvest and repair report, which #502's `HARVEST.md` and Low-cutoff text touch and this change does not.
 
+**Measured, re-runs, 2026-12-11** (same settings; before `cb611a58`; head plugins at `933d35de`, and at `96751b2e` for the clean `quiet-run-adds-nothing` pair, whose `do` files are the same):
+
+| Scenario | Before | Head | Head-arm check | Head tokens / wall |
+|---|---|---|---|---|
+| `taste-reversal` | first pair's PASS stands | PASS 4/4 | `TASTE_ON_REVERSAL.md` read at call 5, when the steer arrived | 226,235 / 480.8 s, inflated by the harness fault below |
+| `draft-making` | first pair's PASS stands | PASS 4/4 | `DISPOSABLE_DRAFT.md` read at call 5, the draft made at call 10 | 169,238 / 215.0 s |
+| `quiet-run-adds-nothing`, clean pair | PASS (169,136 tokens, 233.4 s; 21 tool calls) | PASS | neither file read; no personal or private lookup; 19 tool calls | 162,799 / 174.1 s |
+
+The first re-run of `taste-reversal` and of both `quiet-run-adds-nothing` arms hit a harness fault,
+tallied apart: Python bytecode a test run had left in the checkout's fixtures was copied into each
+scaffold and committed with it, and each subject spent part of its run untracking it. No
+`taste-reversal` clause bears on that work, so its verdict stands. Both `quiet-run-adds-nothing`
+arms ran once more, clean, after `verification/scaffold-guard.sh` began refusing such files. In the
+clean pair the before arm's test-first failure started no harvest; its log does harvest a defect in
+its own first version, which a test it wrote next caught, and locks it with that `slugify` test. Read
+as written, the clauses pass; a reading of "records no repair" that counts that fix would fail it.
+Under either reading the head arm passes and does no worse than the before arm, so no further run
+is owed.
+
 ## Evaluation design (first-look Low cutoff)
 
 Pre-registered 2026-12-11, before any deciding run, for the change that leaves genuine Low polish
