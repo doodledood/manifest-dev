@@ -7,7 +7,7 @@ substance the skill does not already carry. Offer each sharpening in place, on t
 rather than as a second line. Read the exact wording and conditions from `../starter-principles/`.
 
 - **Architecture:**
-  - *Added (conditional — `Only where multiple teams or spaces consume each other's published outputs:`):* the choice on how a published change reaches its consumers, shown as its two sides with the recommended one first — **Pin published revisions** by default, **Change producer and consumers together** where producer and consumers share one atomic build.
+  - *Added (conditional — `Only where separate teams, or separately released codebases, consume each other's published outputs:`):* the choice on how a published change reaches its consumers, shown as its two sides with the recommended one first — **Pin published revisions** by default, **Change producer and consumers together** where producer and consumers share one atomic build.
   - *Sharpened:* **Extend the existing concern owner** (not a part merely because its API is usable); **Shape for committed plans, not speculation** (pull a planned migration forward over a workaround on the path it retires); **Keep caller-specific choices with the caller**, offered with its new name **Keep caller-specific choices and vocabulary with the caller** (concepts and user-facing labels too); **Bound data-driven work** (each limit set once where it is owned, with no second cap at a caller that a verified queue, semaphore or autoscaler already holds).
 - **Code:**
   - *Added:* **Verify external capabilities before mirroring patterns**.
@@ -15,7 +15,7 @@ rather than as a second line. Read the exact wording and conditions from `../sta
 - **Product:**
   - *Added:* **Unpack umbrella labels against live reality**.
   - *Added (conditional — `Only where the product has existing users or live metrics:`):* **Verify the gap and noise floor before acting**.
-  - *Sharpened:* **Build for a real need** (question each stated requirement first).
+  - *Sharpened:* **Build for a real need** (question a stated requirement much of the work rests on when its reason is unstated).
 - **Working practice:**
   - *Added:* **Price ownership cost, not build effort**.
   - *Added (conditional — `Only where agents act on ongoing reviewer, QA, stakeholder, or colleague-agent feedback:`):* **Fix real defects now; defer additions and nits**.
