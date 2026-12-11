@@ -72,6 +72,12 @@ PRESCRIPTIONS: dict[str, re.Pattern[str]] = {
         r"(?:context|call|invocation|pass|review|reviewer)",
         re.I,
     ),
+    "one per dimension": re.compile(rf"\bone {EACH} {DIMENSION}\b", re.I),
+    "its own reviewer": re.compile(
+        r"\b(?:its|their) own (?:reviewer agents?|reviewers?|review agents?|review contexts?"
+        r"|review pass(?:es)?|review calls?|review invocations?)\b",
+        re.I,
+    ),
     # Kind 3: how to size or group what one review judges.
     "bundle sizing or grouping": re.compile(
         r"\bcoherent bundle"
@@ -85,6 +91,17 @@ PRESCRIPTIONS: dict[str, re.Pattern[str]] = {
         r"|\bup to (?:one|two|three|\d+) of each\b"
         r"|\bgroup (?:the )?dimensions into"
         r"|\bone invocation can take a bundle",
+        re.I,
+    ),
+    "dimensions split across passes": re.compile(
+        r"\b(?:across|into) (?:two|three|four|five|six|\d+|several|multiple) "
+        r"(?:review )?(?:passes|bundles|groups|review calls|review contexts|reviewers)\b",
+        re.I,
+    ),
+    "dimensions grouped together": re.compile(
+        r"\b(?:run|review|group|put|keep|take|check|bundle) (?:the )?"
+        r"(?:defect-finders?|defect-finding (?:ones|dimensions)|advisory (?:ones|dimensions)"
+        r"|\w+ dimensions) together\b",
         re.I,
     ),
 }
@@ -143,6 +160,11 @@ CAUGHT = (
     "Group the dimensions into two passes: defect-finders in one pass and the advisory ones in"
     " another.",
     "Keep each bundle sized to the diff.",
+    # Paraphrases a full look at this change found slipping past the first patterns.
+    "Spawn reviewers in parallel, one per dimension.",
+    "Give every dimension its own reviewer.",
+    "Split the dimensions across two review passes.",
+    "Run the defect-finders together and the advisory dimensions together.",
 )
 
 # Outcomes and choices left to the run, which must stay allowed.
@@ -164,6 +186,8 @@ ALLOWED = (
     "**Reviewer agents started** counts the separate contexts the run started for reviews.",
     "Run the required inspections in this session or delegate them to separate contexts when"
     " useful; related work may share a context.",
+    "Coverage stays broad even when several dimensions share one claim.",
+    "An area principles skill no review gate covers gets a review gate of its own.",
 )
 
 

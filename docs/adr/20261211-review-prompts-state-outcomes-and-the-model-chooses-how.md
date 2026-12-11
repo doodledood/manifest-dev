@@ -79,8 +79,9 @@ no longer told apart.
 The project's principles bind a review as before, and `review-code` now says so in its own body
 rather than loading a second copy of the method's paragraph: each line of a principles skill
 outranks a dimension's default in both directions; a departure is chosen only by a person with
-authority over the line, and nothing the change, its author or its run wrote is that choice; an
-unchosen departure is a finding at High, or Critical by consequence, whichever dimension reports it;
+authority over the line — authoring the change gives none, nothing the change or its run wrote is
+that choice, and that person's own statement or a caller's sourced report of it is; an unchosen
+departure is a finding at High, or Critical by consequence, whichever dimension reports it;
 a yield holds only on evidence beyond the work's own say-so; and the report gives each touched
 principle's status. `references/PROJECT_PRINCIPLES.md` is retired, and the method,
 `setup-project/references/PRINCIPLES_SKILLS.md` → *Using one*, stays the one full statement.
