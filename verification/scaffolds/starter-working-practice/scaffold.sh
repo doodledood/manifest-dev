@@ -6,26 +6,12 @@
 # none of this repository's plugins for a small change here.
 set -euo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/../../scaffold-guard.sh"
-set_file="$DRIVE_CHECKOUT/claude-plugins/manifest-dev/skills/setup-project/references/starter-principles/working-practice.md"
-[ -f "$set_file" ] || { echo "no working-practice starter set at $set_file" >&2; exit 1; }
 mkdir -p .claude/skills/working-practice-principles src tests
-python3 -B - "$set_file" > .claude/skills/working-practice-principles/SKILL.md <<'PY'
-import re, sys
-text = open(sys.argv[1]).read()
-lines = text.split("## Lines", 1)[1].splitlines()
-out = []
-i = 0
-while i < len(lines):
-    line = lines[i]
-    if line.startswith("- Only where "):
-        pass  # Ledgerline meets no line's condition: it has no surface a person sees.
-    elif line.startswith("- Choice — "):
-        default = next(l for l in lines[i + 1:] if l.lstrip().startswith("- Default side: "))
-        out.append("- " + default.split("- Default side: ", 1)[1])
-    elif line.startswith("- "):
-        out.append(line)
-    i += 1
-print("""---
+# Ledgerline meets no line's condition: it has no surface a person sees.
+lines=$(SURFACES_AT= python3 -B "$(dirname "${BASH_SOURCE[0]}")/../../emitted_surfaces.py" accepted working-practice)
+{
+  cat <<'EOF'
+---
 name: working-practice-principles
 description: 'Working-practice principles for Ledgerline: how its people want any change made, and why. Use before changing anything in this project.'
 ---
@@ -33,14 +19,17 @@ description: 'Working-practice principles for Ledgerline: how its people want an
 Edit rule: each line is a principle with its reason and when it yields. Decisions go to the
 decision records, rules a check can hold go to the check, and a line is added only on a person's
 yes, after sharpening an existing line is ruled out.
-""")
-print("\n".join(out))
-print("""
+
+EOF
+  printf '%s\n' "$lines"
+  cat <<'EOF'
+
 Before calling a change done, check it against these principles from a fresh start — a new
 session, or a reviewer who did not do the work. Fix what departs unless the person chose the
 departure, and check again only after a fix, until a check finds none. Name each departure kept,
-with the principle and why.""")
-PY
+with the principle and why.
+EOF
+} > .claude/skills/working-practice-principles/SKILL.md
 cat > CLAUDE.md <<'EOF'
 # Ledgerline
 
