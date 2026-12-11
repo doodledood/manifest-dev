@@ -8,23 +8,24 @@ define
 
 ## Decided by
 The user, for the change: the owner's ruling in issue #492 authorized this cut to `define`'s
-specifications. An agent under that delegation, with no review, for its wording.
+specifications. An agent, with no review, for its wording, under #492's delegation of exact prompt
+wording to the implementer.
 
 ## Context
-Manifests written on literal, thorough models had grown long without carrying more requirements.
-Sampled runs repeated one detail four to six times — in a gate, in the Initial Approach, in
-Process Guidance, and in a hard and a working twin of the same claim. Every loaded task-file
-Default that did not apply got its own Known Assumption explaining why. The fresh-context review
-spent a large share of its findings on schema wording rather than holes or dropped requirements.
-And `define` loaded the whole prompt-engineering skill before writing gate bodies, on every run,
-to remind itself that a gate body should be checkable. Output tokens are the costliest a run
-spends, and specification length drives planning wall time directly.
+An audit of recent runs, reported in issue #492, found Manifests that had grown long without
+carrying more requirements. Sampled runs stated one detail four to six times: in gates, in the
+Initial Approach, and in a hard and a working twin of the same claim. Every loaded task-file
+Default that did not apply got its own Known Assumption explaining why. In sampled reviews, about
+40% of the fresh-context review's findings were on schema formatting rather than holes or dropped
+requirements. And `define` loaded the whole prompt-engineering skill, about 2,700 words, on every
+run, to remind itself that a gate body should be checkable. Output tokens are the costliest a run
+spends, and they drive planning wall time directly.
 
 A Manifest is read by `/do` and its evaluators with none of the session's context, so whatever it
-says twice can drift: an amendment that edits one copy leaves the other standing. The rule that
-"agent effort is free" (`20261026-figure-out-prices-effort-by-what-the-agent-does-not-control`)
-had been read as licence for longer specifications and more agents, where it was meant for the
-solution.
+says twice can drift: an amendment that edits one copy leaves the other standing. Issue #492 also
+asks that the rule that agent effort is free
+(`20261026-figure-out-prices-effort-by-what-the-agent-does-not-control`) be stated as governing the
+quality of the solution, never the length of the specification or how many agents it starts.
 
 This sits inside the North Star's purpose: work a person can trust and use without supervising
 every step, at a cost that stays practical on high-end models.
@@ -69,8 +70,8 @@ every step, at a cost that stays practical on high-end models.
   what would change the work.
 
 ### Negative
-- A reader who wants to know why a Default is absent reads the task file instead of an
-  assumption entry.
+- A reader who wants to know why a Default is absent reads the task file instead of a Known
+  Assumption.
 - A gate with marked parts asks the evaluator and any amendment to keep its hard part fixed while
   revising its working part.
 
