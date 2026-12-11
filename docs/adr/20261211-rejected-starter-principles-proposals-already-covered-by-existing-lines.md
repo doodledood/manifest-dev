@@ -44,4 +44,4 @@ Real project use shows a covering line missing the case its rejected proposal na
 
 ## Source
 - Session: the assignment that ruled on issue #494 and its follow-up comment, 2026-12-11.
-- Related: 20261211-starter-principles-take-the-owners-verdicts-on-issue-494
+- Related: 20261211-starter-principles-take-the-owners-verdicts-on-issue-494, 20261211-rejected-standalone-starter-lines-for-test-modes-and-stacked-guards

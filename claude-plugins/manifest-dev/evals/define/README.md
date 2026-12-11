@@ -1,5 +1,7 @@
 # define eval suite
 
+**Three sharpened starter lines from issue #508 (surfaces v36), 2026-12-11: every measurement remains stale.** Three starter lines sharpen in place as surfaces `v36`; no `define` prompt changed, and `d23-unfit-recipe-repaired-first/scaffold.sh` tracks surfaces `v36`. No full `define` eval suite ran for this change.
+
 **The verification tool keeps a wrapped `Proves:` whole (surfaces v35), 2026-12-11: every measurement remains stale.** The harness tool setup-project ships reads a scenario's `Proves:` text whole; no `define` prompt changed, and `d23-unfit-recipe-repaired-first/scaffold.sh` tracks surfaces `v35` and seeds the new tool. No full `define` eval suite ran for this change.
 
 **Personal and private direction behind a trigger (#492 Cut 4), 2026-12-11: every measurement remains stale.** `define/SKILL.md`'s shared *The project's direction* block no longer states when a user's `personal-<area>-principles` skill and a repository's private surfaces load and how they yield; it points runs to that rule in `setup-project`'s `PRIVATE_SURFACES.md` → *Personal and private direction* where either exists, and keeps the output-channel sentence, which keeps personal or private material out of shared outputs. No case sets up either, so the rule should load in none of them. No full `define` eval suite ran for this change.

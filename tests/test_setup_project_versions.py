@@ -160,6 +160,7 @@ def test_every_version_says_what_projects_gain() -> None:
 # Holds in part docs/adr/20261203-starter-principles-fit-pass-and-concern-ownership.md.
 # Holds in part docs/adr/20261206-evaluation-and-agent-starter-principles-widen-surfaces-v31.md.
 # Holds in part docs/adr/20261207-starter-principles-pstack-fit-pass-handles-and-concrete-citation-surfaces-v32.md.
+# Holds in part docs/adr/20261211-rejected-standalone-starter-lines-for-test-modes-and-stacked-guards.md.
 def test_latest_version_matches_what_setup_project_emits() -> None:
     latest_number, _, latest_digest = versions()[-1]
     current = emitted_digest()
