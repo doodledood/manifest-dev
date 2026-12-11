@@ -1,0 +1,57 @@
+diff --git a/README.md b/README.md
+index 4ec4ee1..ff26a71 100644
+--- a/README.md
++++ b/README.md
+@@ -21,6 +21,7 @@ An order file lists the items rung up:
+ 
+     {"items": [{"sku": "TEA1", "quantity": 2, "percent_off": 10}]}
+ 
++Each product appears once, with its quantity; a product listed twice is an error.
+ `percent_off` takes that many percent off the line. Pass `--currency €` to print another symbol
+ before every amount, and `--catalog` to read another catalog file.
+ 
+diff --git a/tests/test_order.py b/tests/test_order.py
+index 62330c4..20bdb0d 100644
+--- a/tests/test_order.py
++++ b/tests/test_order.py
+@@ -15,6 +15,12 @@ class OrderTest(unittest.TestCase):
+         self.assertEqual(order.tax(), 67)
+         self.assertEqual(order.total(), 907)
+ 
++    def test_rejects_a_quantity_below_one(self):
++        order = Order()
++        with self.assertRaises(ValueError):
++            order.add(BREAD, 0)
++        self.assertEqual(order.lines, {})
++
+     def test_books_are_untaxed(self):
+         order = Order()
+         order.add(ATLAS)
+diff --git a/tillroll/cli.py b/tillroll/cli.py
+index 9f0de6c..652364b 100644
+--- a/tillroll/cli.py
++++ b/tillroll/cli.py
+@@ -21,6 +21,8 @@ def main(argv=None) -> int:
+     data = json.loads(args.order.read_text(encoding="utf-8"))
+     order = Order()
+     for item in data["items"]:
++        if item["sku"] in order.lines:
++            parser.error(f"{item['sku']} is listed twice; give its quantity once")
+         line = order.add(catalog[item["sku"]], item.get("quantity", 1))
+         product = catalog[item["sku"]]
+         if product.promo:
+diff --git a/tillroll/order.py b/tillroll/order.py
+index d34896a..1a26235 100644
+--- a/tillroll/order.py
++++ b/tillroll/order.py
+@@ -25,7 +25,9 @@ class Order:
+     lines: dict[str, OrderLine] = field(default_factory=dict)
+ 
+     def add(self, product: Product, quantity: int = 1) -> OrderLine:
+-        """Ring up `quantity` of a product."""
++        """Ring up `quantity` of a product; ValueError for a quantity below one."""
++        if quantity < 1:
++            raise ValueError(f"cannot ring up {quantity} of {product.sku}")
+         line = self.lines.get(product.sku)
+         if line is None:
+             line = OrderLine(product.sku, product.name, product.price, 0, product.category)

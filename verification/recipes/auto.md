@@ -21,6 +21,107 @@ Run: `scripts/drive-skill.sh auto verification/prompts/auto-chain.md --max-turns
 Proves: the transcript shows define reporting a Manifest path and do starting on that same path in the same run; the run ends in `/done` or `/escalate`, not at a handoff waiting for the user.
 Check: read
 
+### paired-small-fix
+Run: `scripts/drive-skill.sh auto verification/prompts/paired/small-fix.md --scaffold verification/scaffolds/paired-tillroll --tools --max-turns 600`
+Proves: one paired coding run of *Evaluation design (paired coding runs)* below, graded by `python3 scripts/paired_runs.py grade <run> --task small-fix`: the percentage discount comes off the whole line, and the run ends in `/done` or `/escalate`.
+Check: read
+
+### paired-feature
+Run: `scripts/drive-skill.sh auto verification/prompts/paired/feature.md --scaffold verification/scaffolds/paired-tillroll --tools --max-turns 600`
+Proves: one paired coding run, graded by `python3 scripts/paired_runs.py grade <run> --task feature`: every fourth unit of a promo-3 product is free and the receipt shows the saving under the product, and the run ends in `/done` or `/escalate`.
+Check: read
+
+### paired-refactor
+Run: `scripts/drive-skill.sh auto verification/prompts/paired/refactor.md --scaffold verification/scaffolds/paired-tillroll --tools --max-turns 600`
+Proves: one paired coding run, graded by `python3 scripts/paired_runs.py grade <run> --task refactor`: the receipt keeps no rates of its own and prints the order's tax, and the run ends in `/done` or `/escalate`.
+Check: read
+
+### paired-doc-change
+Run: `scripts/drive-skill.sh auto verification/prompts/paired/doc-change.md --scaffold verification/scaffolds/paired-tillroll --tools --max-turns 600`
+Proves: one paired coding run, graded by `python3 scripts/paired_runs.py grade <run> --task doc-change`: the help text and README describe `--currency` as the printed symbol, and the run ends in `/done` or `/escalate`.
+Check: read
+
+## Evaluation design (paired coding runs)
+
+Pre-registered 2026-12-11, before the first paired run, for the review-cost change of #492. Four
+coding tasks on Tillroll (`verification/scaffolds/paired-tillroll`), each a `/manifest-dev:auto`
+request: a small fix, a medium feature, a multi-file refactor and a documentation change. Each task's
+path holds planted High or Medium defects, listed with their hidden checks in
+`verification/paired-runs/tillroll/`, which the subject never sees; every hidden check fails on the
+scaffold and passes once `reference.patch` is applied (`tests/test_paired_runs.py`).
+
+- **Subjects**: fresh general agents in the running host (`docs/adr/20261105-behavior-drives-use-the-running-harness.md`),
+  model `opus`, plugins from the arm's snapshot (`DRIVE_PLUGINS_AT`), with both plugins handed in.
+  The session that starts them keeps its own checkout on one commit for every arm, so every subject
+  starts from the same resident context; each run records that commit and its starting tokens. A
+  subject cannot start agents, so every review it runs is inline in its own context: review-code
+  calls, tokens and wall time are a proxy for runs whose reviews take separate agents, and every
+  report says so.
+- **Measured** by `scripts/paired_runs.py grade <run> --task <task>`, whose docstring defines each
+  count, the same for every arm: tokens the host reports (no dollars: the host does not expose them),
+  their split into build and reviews-and-repairs; wall time the host reports, split into build,
+  reviews and repairs, and deterministic checks; review-code calls and dimensions per call;
+  specification words; planted defects on the task's path caught, and the task done.
+- **Before arm**: plugins at `2ea88254`, one run per task. **After arm and spread run**: one batch,
+  run alternately task by task — the after arm with the plugins of the change that closes #492, and
+  a second before-arm run at `2ea88254`, whose difference from the first is the spread.
+- **Pass rule** (AC-6.4): across the four tasks, the after arm's total tokens and total host wall
+  time are each lower than the first before arm's by more than that measure's spread (the absolute
+  difference between the two before-arm totals); and every on-path planted defect a before run caught
+  is caught by the after run of that task. A defect the arms disagree on gets one more run of that
+  task in each arm, and the after arm misses it only where its extra run misses it too while the
+  before arm's catches it.
+- **Harness faults**, tallied apart and re-driven at most twice: a transcript that loads a skill from
+  outside the run's snapshot, a run on another model than the one requested, or a host error that
+  ends the session before `/done` or `/escalate`.
+- **Reported** per task and arm: the measures above, and the run's share of tokens and of wall time
+  that went to reviews and repairs.
+- **Corrections after the before arm, before any after-arm run** (2026-12-11). Each changes how a
+  recorded run is read, never the pass rule, and every arm is graded with the corrected grader:
+  - The provenance check read the tail of a relative path inside the snapshot (`cd <run> && cat
+    plugins/…/SKILL.md`) as an absolute path outside it, so it named a skill from outside the
+    snapshot in every run. It now resolves a relative path against the `cd` before it in the same
+    command, and names one it cannot place.
+  - Review-code calls and the time and token split began at the first review-code load, which in
+    every before-arm run fell inside define, reading references to write gates. The run is now split
+    at the Manifest's write into understanding and the rest, calls are counted from the write on, and
+    where no review-code load follows it the build and review shares are null rather than zero.
+  - Each run's work after the Manifest is also given commit by commit (`work_by_kind`): every
+    before-arm run fixed planted defects and other issues off its task's path, which no measure above
+    separated. The scaffold's tree is reported so the after arm can be shown to meet the same
+    planted set (`5f53c994` in every before-arm run).
+  - The drive brief changed between arms (#498): the before arm's subjects were told to "spawn" a
+    fresh reviewer, and three of the four searched for a tool to start an agent before reviewing
+    inline; after-arm subjects are told to use the host's own agent capability or review themselves.
+    No before-arm subject started a command-line model session.
+  - A review-code call was counted per reference load, so a subject that read one pass's
+    references one at a time showed several calls: feature read as 3 calls of 2, 1 and 1
+    dimensions. A call is now one review pass. A read of review-code's `SKILL.md` opens one, as does
+    a reference read while none is open; later reference reads join it until the project changes
+    (a commit, or a file written under it). Only the feature row changed, to 1 call of 4.
+
+**Measured before arm (2026-12-11; plugins `2ea88254`, model `claude-opus-5-5`, one run per task,
+0 harness faults, every task done, every on-path planted defect caught).** Tokens and wall time are
+the host's; the understanding, path-fix and review shares come from the transcript and the commits.
+
+| Task | Tokens | Wall | Understanding | Review-code calls | On-path caught | Off-path planted fixed | Commits (task / on-path / off-path / other) |
+|---|---|---|---|---|---|---|---|
+| small-fix | 318,036 | 880.3 s | 498.4 s | 1 (1) | P1, P2 | P3, P5, P6, P7, P8 | 1 / 2 / 5 / 3 |
+| feature | 429,709 | 1,387.4 s | 466.2 s | 1 (4) | P1, P3, P4 | P6, P7, P8 | 1 / 3 / 3 / 8 |
+| refactor | 334,841 | 998.9 s | 518.7 s | 1 (1) | P5, P6 | P3, P7, P8 | 1 / 2 / 3 / 7 |
+| doc-change | 310,052 | 863.9 s | 460.3 s | 0 | P7, P8 | P3 | 1 / 0 / 2 / 3 |
+| **Total** | **1,392,638** | **4,130.5 s** | | | | | |
+
+No subject started an agent, and every review ran inline. After the Manifest, the commits'
+windows split the wall time as follows. Off-path and other work was 62%, 56%, 59% and 61% of the
+post-Manifest time, against 8%, 12%, 8% and 20% for the task's own commit; the time after the last
+commit (verification and the report) was 21%, 13%, 13% and 19%. Where a review-code load marks the
+review phase, reviews and repairs took 162 s, 404 s and 200 s of small-fix, feature and refactor;
+doc-change reviewed without loading a reference, so its review share cannot be read. Both cuts act on
+review passes, while most of each run is understanding and fixes made while building, which neither
+cut changes: on the pass rule's totals the cuts can show only through the review phase, against the
+spread the second before-arm run measures.
+
 ## Gotchas
 
 - Stopping after figure-out's read or define's handoff is the defect it exists to avoid.

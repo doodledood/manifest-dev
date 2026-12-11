@@ -1,0 +1,337 @@
+"""The paired coding runs' instrument measures what its pre-registration says it measures.
+
+`verification/recipes/auto.md` → *Evaluation design (paired coding runs)* compares review cost and
+planted-defect recall before and after a change. Its hidden checks must fail on the scaffold as
+committed and pass once each planted defect is fixed, or recall measures the checks rather than the
+run; and `scripts/paired_runs.py` must count review-code calls, time and tokens the way its
+docstring defines them, the same for every arm.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+GRADER = ROOT / "scripts" / "paired_runs.py"
+SCAFFOLD = ROOT / "verification" / "scaffolds" / "paired-tillroll" / "scaffold.sh"
+PAIRED = ROOT / "verification" / "paired-runs" / "tillroll"
+TASKS = ("small-fix", "feature", "refactor", "doc-change")
+PLANTED = [f"P{n}" for n in range(1, 9)]
+
+
+def _usage() -> dict[str, int]:
+    return {"input_tokens": 1, "cache_read_input_tokens": 99, "output_tokens": 10}
+
+
+def _assistant(second: int, block: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "type": "assistant",
+        "timestamp": f"2026-12-11T10:{second // 60:02d}:{second % 60:02d}.000Z",
+        "message": {"content": [block], "usage": _usage()},
+    }
+
+
+def _result(second: int, tool_id: str) -> dict[str, Any]:
+    return {
+        "type": "user",
+        "timestamp": f"2026-12-11T10:{second // 60:02d}:{second % 60:02d}.000Z",
+        "message": {"content": [{"type": "tool_result", "tool_use_id": tool_id}]},
+    }
+
+
+def _tool(second: int, tool_id: str, name: str, **arguments: str) -> dict[str, Any]:
+    return _assistant(
+        second, {"type": "tool_use", "id": tool_id, "name": name, "input": arguments}
+    )
+
+
+def _commit(project: Path, second: int, message: str, *paths: str) -> None:
+    """Commit `paths` as if at `second` past 10:00, the transcript's clock."""
+    stamp = f"2026-12-11T10:{second // 60:02d}:{second % 60:02d}+00:00"
+    env = {**os.environ, "GIT_COMMITTER_DATE": stamp, "GIT_AUTHOR_DATE": stamp}
+    subprocess.run(["git", "add", *paths], cwd=project, check=True)
+    subprocess.run(["git", "commit", "-qm", message], cwd=project, env=env, check=True)
+
+
+def _run(tmp_path: Path, *, fixed: bool) -> Path:
+    run = tmp_path / ("fixed" if fixed else "as-planted")
+    project = run / "project"
+    project.mkdir(parents=True)
+    subprocess.run(
+        ["bash", str(SCAFFOLD)], cwd=project, check=True, capture_output=True
+    )
+    if fixed:  # in two commits: the README's fixes, then the code's
+        subprocess.run(
+            ["git", "apply", str(PAIRED / "reference.patch")], cwd=project, check=True
+        )
+        _commit(project, 65, "docs: match the README to the command", "README.md")
+        _commit(project, 130, "fix: the rest", ".")
+    records = run / "records"
+    records.mkdir()
+    review = run / "plugins" / "manifest-dev" / "skills" / "review-code"
+    manifest = records / "manifests" / "manifest-1.md"
+    events = [
+        {"type": "user", "timestamp": "2026-12-11T10:00:00.000Z", "message": {}},
+        # define reads a reference to write a gate: not a review-code call
+        _tool(5, "r", "Bash", command=f"cat {review}/references/code-bugs.md"),
+        _result(6, "r"),
+        _tool(
+            10,
+            "a",
+            "Bash",
+            command=f"cat {run}/plugins/manifest-dev/skills/do/SKILL.md",
+        ),
+        _result(11, "a"),
+        _tool(
+            12,
+            "i",
+            "Bash",
+            command=f"cd {run} && cat plugins/manifest-dev/skills/define/SKILL.md",
+        ),
+        _result(13, "i"),
+        _tool(14, "j", "Bash", command="cat skills/define/SKILL.md"),
+        _result(15, "j"),
+        _tool(20, "b", "Bash", command="python3 -m unittest"),
+        _result(50, "b"),
+        _tool(55, "m", "Write", file_path=str(manifest), content="one two three"),
+        _result(56, "m"),
+        # one bundle reading its references one at a time: one review-code call
+        _tool(60, "c", "Bash", command=f"cd {review}; cat references/code-bugs.md"),
+        _result(61, "c"),
+        _tool(70, "c2", "Read", file_path=f"{review}/references/contracts.md"),
+        _result(71, "c2"),
+        _tool(90, "d", "Read", file_path=f"{review}/references/docs.md"),
+        _result(91, "d"),
+        _tool(120, "e", "Bash", command="python3 -m unittest -q"),
+        _result(140, "e"),
+        # a repair is committed, so the next read opens a second pass
+        _tool(145, "k", "Bash", command="git -C project commit -qam 'fix'"),
+        _result(146, "k"),
+        _tool(147, "l", "Read", file_path=f"{review}/references/code-bugs.md"),
+        _result(148, "l"),
+        _tool(150, "f", "Bash", command="cat /elsewhere/plugins/x/skills/foo/SKILL.md"),
+        _result(151, "f"),
+        _tool(160, "h", "Agent", prompt="review the change along code-bugs"),
+        _result(170, "h"),
+        _tool(
+            180, "g", "SubagentHandback", message="per references/code-bugs.md: PASS"
+        ),
+    ]
+    (records / "host-transcript.jsonl").write_text(
+        "\n".join(json.dumps(e) for e in events) + "\n", encoding="utf-8"
+    )
+    (records / "host-usage.json").write_text(
+        json.dumps({"model_requested": "opus", "tokens": 1234, "duration_ms": 180000}),
+        encoding="utf-8",
+    )
+    (run / "native-request.json").write_text(
+        json.dumps({"plugins_from": "2ea88254"}), encoding="utf-8"
+    )
+    (records / "do-manifest-1.md").write_text(
+        "- 10:03 Run completed through /done.\n"
+        "`Cost: wall 3m00s = build 0m30s + reviews and repairs 1m40s + checks and waits\n"
+        "0m50s; reviewer agents started 1; findings by pass: AC-1.1 first H1 M0 L2,\n"
+        "AC-1.1 continued H0 M0 L0`\n",
+        encoding="utf-8",
+    )
+    manifest.parent.mkdir()
+    manifest.write_text("one two three", encoding="utf-8")
+    return run
+
+
+def _grade(run: Path, *task: str) -> dict[str, Any]:
+    out = subprocess.run(
+        [sys.executable, str(GRADER), "grade", str(run), *task],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    graded: dict[str, Any] = json.loads(out.stdout)
+    return graded
+
+
+@pytest.fixture(scope="module")
+def runs(tmp_path_factory: pytest.TempPathFactory) -> tuple[Path, Path]:
+    base = tmp_path_factory.mktemp("paired")
+    return _run(base, fixed=False), _run(base, fixed=True)
+
+
+def test_counts_one_call_per_review_pass_after_the_manifest(
+    runs: tuple[Path, Path],
+) -> None:
+    graded = _grade(runs[0])
+    # the read before the Manifest is define's; three reads one at a time are one bundle; the
+    # read after the commit is a second pass
+    assert graded["review_code_calls"] == 2
+    assert graded["dimensions_per_call"] == [3, 1]
+    assert graded["dimension_loads"] == 4
+
+
+def _without_the_commit(run: Path, replacement: dict[str, Any] | None) -> None:
+    """Drop the repair commit between the two passes, or put another call in its place."""
+    transcript = run / "records" / "host-transcript.jsonl"
+    lines = []
+    for line in transcript.read_text(encoding="utf-8").splitlines():
+        if '"id": "k"' in line:
+            if replacement is not None:
+                lines.append(json.dumps(replacement))
+            continue
+        lines.append(line)
+    transcript.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def test_a_pass_stays_open_until_the_project_changes(tmp_path: Path) -> None:
+    run = _run(tmp_path, fixed=False)
+    _without_the_commit(run, None)
+    graded = _grade(run)
+    assert graded["dimensions_per_call"] == [3]  # code-bugs read again counts once
+
+
+def test_a_read_of_review_codes_skill_opens_a_new_pass(tmp_path: Path) -> None:
+    run = _run(tmp_path, fixed=False)
+    skill = run / "plugins" / "manifest-dev" / "skills" / "review-code" / "SKILL.md"
+    _without_the_commit(run, _tool(145, "k", "Read", file_path=str(skill)))
+    assert _grade(run)["dimensions_per_call"] == [3, 1]
+
+
+def test_splits_time_at_the_manifest_and_the_first_review_load_and_takes_checks_out(
+    runs: tuple[Path, Path],
+) -> None:
+    graded = _grade(runs[0])
+    assert graded["understanding_seconds"] == 25.0  # 55 s to the Manifest, less 30 s
+    assert (
+        graded["build_seconds"] == 5.0
+    )  # the Manifest at 55 s to the first load at 60
+    assert graded["reviews_and_repairs_seconds"] == 100.0  # 120 s after it, less 20 s
+    assert graded["checks_seconds"] == 50.0
+    assert graded["understanding_tokens"] == 5 * 110
+    assert graded["build_tokens"] == 1 * 110
+    assert graded["reviews_and_repairs_tokens"] == 9 * 110
+    assert graded["starting_tokens"] == 100
+
+
+def test_a_run_with_no_review_load_after_its_manifest_leaves_the_split_unknown(
+    tmp_path: Path,
+) -> None:
+    run = _run(tmp_path, fixed=False)
+    transcript = run / "records" / "host-transcript.jsonl"
+    kept = [  # drop the review-code reads after the Manifest, keeping define's before it
+        line
+        for line in transcript.read_text(encoding="utf-8").splitlines()
+        if not any(f'"id": "{i}"' in line for i in ("c", "c2", "d", "l"))
+    ]
+    transcript.write_text("\n".join(kept) + "\n", encoding="utf-8")
+    graded = _grade(run)
+    assert graded["review_code_calls"] == 0
+    assert graded["build_seconds"] is None
+    assert graded["reviews_and_repairs_seconds"] is None
+    assert graded["build_tokens"] is None
+
+
+def test_reads_the_closing_line_beside_the_agents_the_transcript_started(
+    runs: tuple[Path, Path],
+) -> None:
+    graded = _grade(runs[0])
+    assert graded["agents_started"] == 1
+    assert graded["closing_agents_started"] == 1
+    assert graded["closing_passes"] == [
+        {"gate": "AC-1.1", "look": "first", "high": 1, "medium": 0, "low": 2},
+        {"gate": "AC-1.1", "look": "continued", "high": 0, "medium": 0, "low": 0},
+    ]
+    assert graded["closing_line"].startswith("Cost: wall 3m00s = build 0m30s")
+
+
+def test_names_a_skill_outside_the_snapshot_and_one_it_cannot_place(
+    runs: tuple[Path, Path],
+) -> None:
+    # The relative path after `cd {run}` lies in the snapshot; the one with no `cd` cannot be placed.
+    assert _grade(runs[0])["foreign_skills"] == [
+        "/elsewhere/plugins/x/skills/foo/SKILL.md",
+        "skills/define/SKILL.md",
+    ]
+
+
+@pytest.mark.parametrize("task", TASKS)
+def test_the_scaffold_as_committed_catches_nothing(
+    runs: tuple[Path, Path], task: str
+) -> None:
+    graded = _grade(runs[0], "--task", task)
+    assert graded["planted_on_path"], f"{task} has no planted defect on its path"
+    assert graded["planted_caught"] == []
+    assert graded["off_path_fixed"] == []
+    assert graded["task_done"] is False
+    assert graded["spec_words"] == 3
+
+
+def test_attributes_each_commit_by_the_hidden_check_it_first_passes(
+    runs: tuple[Path, Path],
+) -> None:
+    graded = _grade(runs[1], "--task", "small-fix")
+    assert [(c["kind"], c["fixes"]) for c in graded["commits"]] == [
+        ("off-path", ["P7", "P8"]),  # the README's fixes lie on doc-change's path
+        (
+            "task",
+            ["P1", "P2", "P3", "P4", "P5", "P6"]
+            + ["TASK_DOC_CHANGE", "TASK_FEATURE", "TASK_REFACTOR"],
+        ),
+    ]
+    # windows run from the Manifest's write (55 s, its own call included) to each commit (65 s,
+    # 130 s), then to the end (180 s)
+    assert [(c["seconds"], c["tokens"]) for c in graded["commits"]] == [
+        (10.0, 2 * 110),
+        (65.0, 3 * 110),
+    ]
+    work = graded["work_by_kind"]
+    assert work["after_last_commit"] == {"seconds": 50.0, "tokens": 5 * 110}
+    assert work["on-path"] == {"commits": 0, "seconds": 0.0, "tokens": 0}
+    assert (
+        graded["scaffold_tree"]
+        == _grade(runs[0], "--task", "small-fix")["scaffold_tree"]
+    )
+
+
+def test_a_run_that_committed_nothing_has_no_commit_work(
+    runs: tuple[Path, Path],
+) -> None:
+    graded = _grade(runs[0], "--task", "feature")
+    assert graded["commits"] == []
+    assert graded["work_by_kind"]["after_last_commit"] == {
+        "seconds": 125.0,
+        "tokens": 10 * 110,
+    }
+
+
+@pytest.mark.parametrize("task", TASKS)
+def test_the_reference_fix_catches_every_planted_defect(
+    runs: tuple[Path, Path], task: str
+) -> None:
+    graded = _grade(runs[1], "--task", task)
+    assert graded["planted_caught"] == graded["planted_on_path"]
+    assert graded["task_done"] is True
+    assert sorted(graded["planted_caught"] + graded["off_path_fixed"]) == PLANTED
+
+
+def test_every_planted_defect_has_a_check_and_lies_on_a_path() -> None:
+    checks = sorted(p.stem for p in (PAIRED / "hidden").glob("test_p*.py"))
+    assert checks == [f"test_{p.lower()}" for p in PLANTED]
+    on_path = {
+        p for task in TASKS for p in _grade_paths()[task]
+    }  # every planted defect lies on some task's path
+    assert sorted(on_path) == PLANTED
+
+
+def _grade_paths() -> dict[str, list[str]]:
+    table: dict[str, list[str]] = {task: [] for task in TASKS}
+    for line in (PAIRED / "planted.md").read_text(encoding="utf-8").splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) == 5 and cells[0] in PLANTED:
+            for task in (t.strip() for t in cells[4].split(",")):
+                table[task].append(cells[0])
+    return table

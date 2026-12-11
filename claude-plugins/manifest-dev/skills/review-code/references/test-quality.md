@@ -90,19 +90,7 @@ Before reporting any finding, it must pass ALL criteria. **If it fails ANY crite
 
 This dimension owns whether tests EXIST and ACTUALLY VALIDATE the changed code's behavior. Source-design problems that make code hard to test belong to the testability dimension; report the symptom here (test difficulty showing up as tautology) but defer source-redesign recommendations to the code-testability dimension. The boundary: **test-quality = the tests; testability = the design under test.**
 
-Do NOT report on:
-
-- **Intent-behavior divergence** (does the change achieve its goal?) → belongs to the change-intent dimension
-- **Mechanical code defects** (race conditions, resource leaks) → belongs to the code-bugs dimension
-- **API contract correctness** (wrong params, consumer breakage) → belongs to the contracts dimension
-- **Code organization** (DRY, coupling, consistency) → belongs to the code-maintainability dimension
-- **Over-engineering / complexity** → belongs to the code-simplicity dimension
-- **Type safety** → belongs to the type-safety dimension
-- **Design fitness** (wrong approach, under-engineering) → belongs to the code-design dimension
-- **Documentation** → belongs to the docs dimension
-- **Comment value / prose AI-tells** → belongs to the prose-value dimension
-- **Context file compliance** → belongs to the context-file-adherence dimension. Where `PROJECT_PRINCIPLES.md` is loaded, a departure from one of its principles that bears on this dimension's own calls is reported here as well.
-- **Testability design** (functional core / imperative shell, business logic entangled with IO) → belongs to the code-testability dimension
+Where `PROJECT_PRINCIPLES.md` is loaded, a departure from one of its principles that bears on this dimension's own calls is reported here as well.
 
 ## Severity calibration
 

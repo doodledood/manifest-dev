@@ -27,17 +27,7 @@ Before reporting a documentation issue, check it against these criteria. **A fin
 
 ## Out of scope (belongs to a sibling dimension)
 
-Do NOT report on:
-
-- **Intent-behavior divergence** (does the change achieve its goal?) → belongs to the change-intent dimension
-- **Mechanical code defects** (race conditions, resource leaks, null handling) → belongs to the code-bugs dimension
-- **API contract correctness** (wrong params, consumer breakage) → belongs to the contracts dimension
-- **Code organization** (DRY, coupling, consistency) → belongs to the code-maintainability dimension
-- **Over-engineering / complexity** (premature abstraction, cognitive complexity) → belongs to the code-simplicity dimension
-- **Type safety** → belongs to the type-safety dimension
-- **Test coverage gaps** → belongs to the test-quality dimension
-- **Prose value / AI-tells in comments and doc files** → belongs to the prose-value dimension
-- **Context file compliance** (except doc-related rules) → belongs to the context-file-adherence dimension. Where `PROJECT_PRINCIPLES.md` is loaded, a departure from one of its principles that bears on this dimension's own calls is reported here as well.
+Where `PROJECT_PRINCIPLES.md` is loaded, a departure from one of its principles that bears on this dimension's own calls is reported here as well.
 
 **Boundary with prose-value:** this dimension owns *accuracy* — whether comments and doc files match what the code actually does (drift, stale content, wrong signatures). The prose-value dimension owns whether the prose *earns its place* (value, AI-tells). Accuracy here; worth-keeping there.
 

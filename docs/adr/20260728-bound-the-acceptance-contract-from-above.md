@@ -1,7 +1,7 @@
 # ADR: Bound the acceptance contract from above, not only from below
 
 ## Status
-Accepted; amended by 20261028-every-pull-request-fixes-what-its-work-meets-and-verification-converges: the ceiling also counts as required the fixes every run owes on its pull request, a pre-existing issue the work met that is not gigantic and a below-bar finding a first full look brought that improves the work, so below-bar findings are no longer handed over; amended by 20261105-review-severity-follows-consequence: consequence classification is separate from caller-chosen acceptance and handling; the caller may choose the usual Medium+ gate, while substantive failures received as Low are regraded from evidence
+Accepted; amended by 20261028-every-pull-request-fixes-what-its-work-meets-and-verification-converges: the ceiling also counts as required the fixes every run owes on its pull request, a pre-existing issue the work met that is not gigantic and a below-bar finding a first full look brought that improves the work, so below-bar findings are no longer handed over; amended by 20261105-review-severity-follows-consequence: consequence classification is separate from caller-chosen acceptance and handling; the caller may choose the usual Medium+ gate, while substantive failures received as Low are regraded from evidence; narrowed by 20261211-first-full-looks-leave-genuine-low-polish: the ceiling counts a below-bar finding of a first full look as required work only at Medium or above
 
 ## Area
 define / do

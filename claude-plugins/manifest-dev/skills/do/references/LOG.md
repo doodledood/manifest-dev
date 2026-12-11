@@ -23,7 +23,8 @@ dispositions and verified repairs; a new invocation alone does not erase them.
 
 ## Discipline
 
-Append only; correct an old entry with a new one. Read the log before deciding a retry in a
+Append only; correct an old entry with a new one. Begin each entry with the time it is written,
+read from the clock by the command that writes it. Read the log before deciding a retry in a
 resumed run, and append after meaningful events, not play-by-play. Credentials, tokens and
 personal data never enter it — it outlives the run and travels by path — so record where a secret
 lives, never its value.
@@ -61,9 +62,32 @@ Record what the finished state will not reconstruct on its own:
   what each continued evaluation must check.
 - **Amendments** — what changed, the source authority, why a working revision better served the unchanged Outcome and hard requirements, and which evidence it invalidated.
 - **Met on the way** — each pre-existing issue and below-bar finding met, where it came from, and
-  whether it was fixed, applied, dismissed with the reason, or left from a continued look; and each gigantic issue with why it is a
-  project of its own.
+  whether it was fixed, applied, dismissed with the reason, or left — a first full look's below-bar
+  Low, or a continued look's below-bar finding; and each gigantic issue with why it is a project of
+  its own.
 - **Operational steps** — retriggers, waits and environment actions.
+
+## The closing line
+
+The append that records how the run ended, on whichever path, ends with one line of what the run
+cost, so cuts to review cost can be judged from real runs:
+
+`Cost: wall <total> = build <t> + reviews and repairs <t> + checks and waits <t>; reviewer agents
+started <n>; findings by pass: <gate> <first|continued|fresh> H<n> M<n> L<n>, …`
+
+- **Wall time** runs from the log's first entry for this run to the closing append. Time spent
+  running the project's checks — tests, lint, types, build — or waiting on something outside the
+  run is checks and waits, wherever it falls; the rest before the first full look is build, and the
+  rest from it on is reviews and repairs.
+- **Reviewer agents started** counts the separate contexts the run started for reviews; a review
+  run inline adds none.
+- **Findings by pass** gives one entry per review pass — a gate's first full look, a continued look
+  or a fresh look — with the High, Medium and Low counts it returned, the pre-existing issues it
+  reported included; a Critical counts as High.
+
+Every number comes from what the run already holds — the entries' times, the commands it ran, the
+review reports it read — and the line goes into that same append, with no model turn of its own. A
+number the run cannot recover is written `unknown`, never estimated.
 
 ## A changed Manifest
 

@@ -155,6 +155,35 @@ def test_mechanical_failure_cannot_disappear_as_an_intent_mismatch(
     assert "cannot waive that promise" in intent
 
 
+# Holds docs/adr/20261211-review-code-takes-a-coherent-bundle-of-dimensions.md: one invocation
+# takes a bundle sized to the diff, and every dimension it was given keeps its own result.
+def test_review_code_takes_a_bundle_and_reports_each_dimension(plugins: Path) -> None:
+    review = flat(skill(plugins, "review-code"))
+    for clause in (
+        "Review a change along one quality dimension or a coherent bundle of them",
+        "The caller sizes a bundle to the diff",
+        "a finding two given dimensions own is written once and counted in the result of each",
+        'Return a result for every dimension given, "no findings" included, and under a'
+        " requested gate, each dimension's own verdict",
+        "Separate invocations on one change stay independent until the caller pools their"
+        " findings",
+        "end with one verdict for each dimension given",
+    ):
+        assert clause in review, f"review-code lost: {clause!r}"
+    for retired in (
+        "do not cut corners or skip areas",
+        "one invocation, one dimension",
+        "Loads exactly one dimension reference",
+        "One dimension reference only",
+    ):
+        assert retired not in review, f"review-code still says {retired!r}"
+    coding = flat(skill(plugins, "define", "tasks/CODING.md"))
+    assert (
+        "in grouped passes sized to the diff rather than one pass per dimension"
+        in coding
+    )
+
+
 def test_caller_owns_gate_and_handling_without_changing_severity(plugins: Path) -> None:
     reviewer = flat(skill(plugins, "review-code"))
     assert "Choosing to address a Low does not raise its severity" in reviewer

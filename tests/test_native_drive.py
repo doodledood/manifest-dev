@@ -450,6 +450,45 @@ def test_walk_document_turn_marker_is_content(tmp_path: Path) -> None:
     assert "<!-- next turn -->" in request["turns"][0]
 
 
+def walk(tmp_path: Path, *documents: str) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        [str(ROOT / "scripts/walk.sh"), "Judge the goal", *documents],
+        cwd=ROOT,
+        env=native_env(tmp_path),
+        capture_output=True,
+        text=True,
+    )
+
+
+def test_walk_document_label_hands_in_only_that_fenced_block(tmp_path: Path) -> None:
+    skill = tmp_path / "SKILL.md"
+    skill.write_text(
+        "How the run works.\n\n```goal-block\nWork until done.\n```\n\nWhen to stop.\n"
+    )
+    result = walk(tmp_path, f"{skill}#goal-block")
+    assert result.returncode == 3 and "HOST_AGENT_REQUEST:" in result.stdout
+    out = next((tmp_path / "runs/document-reader").iterdir())
+    turn = json.loads((out / "native-request.json").read_text())["turns"][0]
+    assert f"# Document: {skill}#goal-block\n\nWork until done.\n" in turn
+    assert "How the run works." not in turn and "When to stop." not in turn
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        "No block here.\n",
+        "```goal-block\none\n```\n\n```goal-block\ntwo\n```\n",
+    ],
+)
+def test_walk_document_label_needs_exactly_one_block(tmp_path: Path, body: str) -> None:
+    skill = tmp_path / "SKILL.md"
+    skill.write_text(body)
+    result = walk(tmp_path, f"{skill}#goal-block")
+    assert result.returncode == 3
+    assert "blocks fenced as goal-block" in result.stderr
+    assert not (tmp_path / "runs").exists()
+
+
 # ADR: 20261105-behavior-drives-use-the-running-harness.
 @pytest.mark.parametrize(
     "markers", [{}, {"CLAUDECODE": "1"}, {"CODEX_CI": "1"}, {"OTHER_AGENT_HOST": "1"}]

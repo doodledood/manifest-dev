@@ -13,6 +13,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -63,14 +64,29 @@ def parse() -> argparse.Namespace:
     return parser.parse_args()
 
 
+def document(name: str) -> str:
+    """A walk's document: the whole file at PATH, or with PATH#LABEL only the one block fenced
+    as LABEL in it, so a reader can be handed one block of a file without the rest of it.
+    """
+    path, _, label = name.partition("#")
+    text = (ROOT / path).read_text()
+    if not label:
+        return text
+    blocks: list[str] = re.findall(
+        rf"^```{re.escape(label)}\n(.*?)^```$", text, re.MULTILINE | re.DOTALL
+    )
+    if len(blocks) != 1:
+        fail(
+            f"{path} has {len(blocks)} blocks fenced as {label}; a walk takes exactly one"
+        )
+    return blocks[0]
+
+
 def inputs(args: argparse.Namespace) -> tuple[str, str]:
     if args.mode == "walk":
         if not args.inputs:
             fail("a walk needs documents")
-        documents = []
-        for name in args.inputs:
-            path = ROOT / name
-            documents.append(f"# Document: {name}\n\n{path.read_text()}")
+        documents = [f"# Document: {name}\n\n{document(name)}" for name in args.inputs]
         return "document-reader", (
             "Using only the supplied documents, do this reader task: "
             + args.subject
