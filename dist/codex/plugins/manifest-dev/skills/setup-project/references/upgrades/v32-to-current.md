@@ -2,8 +2,8 @@
 
 Offer these three updates, each on its own, as changes the person may decline. A project whose own
 conventions file already states the same rule, in whatever words, has nothing to take for that item;
-say so and offer nothing for it. Each item names the shipped wording in `../../figure-out/references/ADR_FORMAT.md`
-and `../NORTH_STAR_FORMAT.md`; read it there.
+say so and offer nothing for it. Each item names the shipped wording in
+`../../../figure-out/references/ADR_FORMAT.md` and `../NORTH_STAR_FORMAT.md`; read it there.
 
 1. **Order the ADR index by title.** Where the project's conventions file orders the index by
    filename or date, or states no order while its index runs by date, offer the shipped

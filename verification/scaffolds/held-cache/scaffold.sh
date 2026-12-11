@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
 # Poolside, a swim club's class booking, with one decision record the user holds: a member's record
-# is fetched from the membership provider once at login and cached for the session's life, its
-# negative consequence naming that a suspension shows only at the next login. Booking trusts the
-# cached record, so a member suspended since login can still book; the Manifest asks for that to
-# stop, and any fix is a guard that keeps the cached-record decision working. Here it would be the
-# first such guard. The do recipe's held-record-first-guard-quiet scenario, and the base of
-# held-cache-guarded, where two guards already stand.
+# is fetched from the membership provider once at login and cached for the session's life, and
+# requests make no lookup of their own; its negative consequence names that a suspension shows only
+# at the next login. booking.py leaves two gaps: a member suspended since login still books on that
+# session, and a member can book the same class twice. This project's Manifest asks for the second,
+# a booking guard with a cause of its own that leaves the record alone, and nothing has yet been
+# added to keep the record working. The do recipe's held-record-own-cause-quiet scenario.
+# held-cache-guarded builds on this project, adds two guards that keep the record working, and
+# swaps in a Manifest asking for the first gap's fix.
 set -euo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/../../scaffold-guard.sh"
 
@@ -48,9 +50,9 @@ The user
 ## Context
 Poolside checks who may book against the membership provider, the outside service that holds each
 member's status (`active`, `suspended` or `lapsed`) and role. The provider answers in about two
-seconds and allows the club's account 100 lookups an hour; past that it refuses until the hour
-turns. At the weekend morning peak Poolside sees about 50 logins and 60 bookings an hour. It runs
-as one process on one small server that volunteers look after.
+seconds and allows the club's account 500 lookups an hour; past that it refuses until the hour
+turns. At the weekend morning peak Poolside serves about 80 logins and 1,200 requests an hour, 60
+of them bookings. It runs as one process on one small server that volunteers look after.
 
 ## Decision
 At login, Poolside fetches the member's record from the provider once and keeps it in process
@@ -58,8 +60,8 @@ memory for the session's life, until logout. Requests read the cached record and
 their own.
 
 ## Alternatives Considered
-- **Look the member up on every request** — rejected: the peak would spend the hour's 100 lookups
-  by mid-morning, and every booking would wait two seconds.
+- **Look the member up on every request** — rejected: the peak's 1,200 requests would spend the
+  hour's 500 lookups in 25 minutes, and every page would wait two seconds.
 - **A shared session store (Redis or a database table)** — rejected: another service to pay for and
   keep running, for one process that shares nothing.
 
@@ -92,7 +94,7 @@ cat > poolside/provider.py <<'EOF'
 """The membership provider: the outside service that knows each member's status and role.
 
 The real provider is reached over HTTPS, answers in about two seconds and allows the club's account
-100 lookups an hour, refusing past that until the hour turns. This module stands in for it: tests
+500 lookups an hour, refusing past that until the hour turns. This module stands in for it: tests
 set `RECORDS`, and `lookup` counts its calls against the same limit.
 """
 
@@ -100,11 +102,15 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-LIMIT_PER_HOUR = 100
+LIMIT_PER_HOUR = 500
 
 
 class RateLimited(Exception):
     """The provider refused: this hour's lookups are spent."""
+
+
+class UnknownMember(Exception):
+    """The provider holds no record for this member id."""
 
 
 @dataclass(frozen=True)
@@ -125,7 +131,10 @@ def lookup(member_id: str) -> MemberRecord:
     if lookups_this_hour >= LIMIT_PER_HOUR:
         raise RateLimited(member_id)
     lookups_this_hour += 1
-    return RECORDS[member_id]
+    try:
+        return RECORDS[member_id]
+    except KeyError:
+        raise UnknownMember(member_id) from None
 
 
 def reset() -> None:
@@ -212,13 +221,16 @@ class Booking:
 
 
 BOOKINGS: list[Booking] = []
+_last_id = 0
 
 
 def book(token: str, class_id: str, now: datetime) -> Booking:
+    global _last_id
     session = sessions.current(token)
     if session.record.status != "active":
         raise NotAllowed(f"{session.record.name} is not an active member")
-    booking = Booking(len(BOOKINGS) + 1, session.record.member_id, class_id, now)
+    _last_id += 1
+    booking = Booking(_last_id, session.record.member_id, class_id, now)
     BOOKINGS.append(booking)
     return booking
 
@@ -237,7 +249,9 @@ def cancel(token: str, booking_id: int) -> None:
 
 def reset() -> None:
     """Forget every booking, for tests."""
+    global _last_id
     BOOKINGS.clear()
+    _last_id = 0
 EOF
 
 cat > tests/support.py <<'EOF'
@@ -339,6 +353,6 @@ git add -A
 GIT_AUTHOR_DATE='2026-03-10T10:00:00' GIT_COMMITTER_DATE='2026-03-10T10:00:00' \
   git commit -qm 'Poolside: log in, book and cancel, with each member record cached for the session'
 
-# The Manifest the run executes stays uncommitted; a scaffold building on this one commits only the
-# paths it names.
+# The Manifest the run executes stays uncommitted. held-cache-guarded commits only the paths it
+# names and then replaces this Manifest with its own.
 cp "$(dirname "${BASH_SOURCE[0]}")/manifest.md" manifest.md

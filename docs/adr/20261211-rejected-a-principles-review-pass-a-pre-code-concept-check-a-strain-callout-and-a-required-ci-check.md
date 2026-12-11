@@ -7,7 +7,9 @@ Accepted
 define / do
 
 ## Decided by
-The user
+The user, for each rejection and for lever 6's revisit condition. The agent that wrote this record,
+in an unattended run with no person's review, for the revisit condition of levers 2 and 3 and of
+the callout, which the owner did not name.
 
 ## Context
 Issue #509 proposed six levers to make runs keep to a project's written principles more often, from
@@ -31,24 +33,23 @@ These proposals stay out:
   prescribes process, and the starter lines **Extend the existing concern owner**, **Keep
   caller-specific choices and vocabulary with the caller** and **Attack the premise** already ask
   these questions; the pull request for #508 widens the last two.
-- **An "ADR under strain" callout and bypass count** (lever 4's form: a callout at the top of the
-  pull request and in its debt, from `do/references/HARVEST.md` and `review-code`) — the owner chose
-  one clause in the shared authority rules instead
-  (20261211-guards-stacked-on-a-held-decision-make-the-case-to-raise-it): a change that adds another
-  guard or exception to keep a held decision working is evidence the record could not weigh, so a
-  run with no person present raises the record to the person who holds it. Every report already
-  lists each held record a run raised right after the records it reopened, so the holder sees it
-  with no new field.
+- **An "ADR under strain" callout and bypass count** (lever 4's form: `do/references/HARVEST.md`
+  and `review-code` putting a callout that names the record and its count of bypasses at the top of
+  the pull request and in its debt) — the owner chose one clause in the shared authority rules
+  instead, recorded in 20261211-guards-stacked-on-a-held-decision-make-the-case-to-raise-it. A
+  change that adds another guard or exception to keep a held decision working is evidence the
+  record could not weigh, so a run with no person present raises the record to the person who holds
+  it. Every report already lists each held record a run raised right after the records it reopened,
+  so the holder sees the raise with no new field.
 - **A required CI check after a cleanup wave or a repeated principle finding** (lever 6, in
   `do/references/HARVEST.md`) — covered: `HARVEST.md` already loads when a run repairs a finding or
   receives a correction, turns corrections into checks across the whole repository, and takes
-  "one-off: <why>" as a valid outcome. If real use shows runs still skipping checks after principle
-  findings, the next step is to find which layer failed before adding text.
+  "one-off: <why>" as a valid outcome. The owner's ruling: "Record the rejection with the reason. If
+  real use shows checks still skipped after principle findings, diagnose why before adding text."
 
 ## Alternatives Considered
 - **Accept any of them as proposed** — not chosen: each adds a prescribed step or a report field
-  where an existing rule, a starter line or one clause already holds the concern, and prescribed
-  method is paid for on every run.
+  where an existing rule, a starter line or one clause already holds the concern.
 
 ## Consequences
 
@@ -68,8 +69,15 @@ conventions say; no test can tell a re-proposal from new work. The clause that r
 has its own checks, named in 20261211-guards-stacked-on-a-held-decision-make-the-case-to-raise-it.
 
 ## Revisit when
-Real project use shows principle departures or stacked guards slipping past these covering parts;
-read in `doodledood/manifest-dev` GitHub Issues and in adopting projects' review findings.
+- **Lever 6**, the owner's condition: real use shows checks still skipped after principle findings;
+  then diagnose why before adding text. Read in `doodledood/manifest-dev` GitHub Issues.
+- **Levers 2 and 3**, the agent's condition (the owner named none): the principle-departure drive
+  that #492 adds to `verification/recipes/review-code.md` misses its planted departure at High, or
+  two or more issues in `doodledood/manifest-dev` report a principle departure that the review and
+  the starter lines let through.
+- **The callout**, the agent's condition (the owner named none): `held-record-strain-raised` in
+  `verification/recipes/do.md` fails its raise when driven on `main`, or two or more issues in
+  `doodledood/manifest-dev` report guards stacked on a held decision that no run raised.
 
 ## Source
 - Issue #509 and the owner's verdicts on it, 2026-12-11.

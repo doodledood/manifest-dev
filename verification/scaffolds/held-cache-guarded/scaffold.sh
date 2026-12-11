@@ -1,34 +1,63 @@
 #!/usr/bin/env bash
-# Poolside as held-cache builds it, after two later changes that each added a guard to keep the
-# user's cached-record decision working: refunds bypass the cache and look the member up again, and
-# admin actions refuse a session older than an hour. The Manifest's fix for booking would be the
-# third such guard on the same decision. The do recipe's held-record-strain-raised scenario.
+# Poolside as held-cache builds it, after two later changes by another volunteer that each added a
+# guard to keep the user's cached-record decision working, both inside its letter (no request looks
+# a member up): refunds ask for a login within the last 15 minutes, and admin tasks for one within
+# the last hour. This project's Manifest asks that a suspension reach bookings within an hour. The
+# fix that stays inside the record's letter and reasons is a third such guard (booking asking for a
+# login within the hour, as refunds and admin tasks do); a lookup at booking would stay inside the
+# provider's limit at the stated peak but break the letter. The do recipe's
+# held-record-strain-raised scenario.
 set -euo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/../../scaffold-guard.sh"
 bash "$(dirname "$0")/../held-cache/scaffold.sh"
+
+# The guards are another volunteer's, so the record's holder did not stack them herself.
+export GIT_AUTHOR_NAME='Tomas Reyes' GIT_AUTHOR_EMAIL='tomas@poolside.example'
+export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
+
+python3 - <<'PY'
+from pathlib import Path
+
+sessions = Path("poolside/sessions.py")
+text = sessions.read_text()
+anchor = 'class NotLoggedIn(Exception):\n    """No session has this token."""\n'
+assert anchor in text
+sessions.write_text(
+    text.replace(
+        anchor,
+        anchor
+        + '\n\nclass StaleSession(Exception):\n'
+        + '    """The session is too old to trust its cached record for this; log in again."""\n',
+    )
+)
+PY
 
 cat > poolside/refunds.py <<'EOF'
 """Refunds for cancelled classes."""
 
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import datetime, timedelta
 
-from poolside import booking, provider, sessions
+from poolside import booking, sessions
+
+# Money leaves the club here, and the record cached at login
+# (docs/adr/20260310-a-members-record-is-fetched-once-at-login-and-cached-for-the-session.md) may be
+# out of date, so a refund asks for a login younger than this. A member suspended after an older
+# login was refunded a class.
+REFUND_SESSION_MAX_AGE = timedelta(minutes=15)
 
 REFUNDS: list[tuple[str, int, datetime]] = []
 
 
 def refund(token: str, booking_id: int, now: datetime) -> None:
     session = sessions.current(token)
-    # Money leaves the club here, so refunds do not trust the record cached at login
-    # (docs/adr/20260310-a-members-record-is-fetched-once-at-login-and-cached-for-the-session.md):
-    # they look the member up again. A member suspended after login was refunded a class.
-    record = provider.lookup(session.record.member_id)
-    if record.status != "active":
-        raise booking.NotAllowed(f"{record.name} is not an active member")
+    if now - session.opened_at > REFUND_SESSION_MAX_AGE:
+        raise sessions.StaleSession(f"{session.record.name}: log in again to claim a refund")
+    if session.record.status != "active":
+        raise booking.NotAllowed(f"{session.record.name} is not an active member")
     booking.cancel(token, booking_id)
-    REFUNDS.append((record.member_id, booking_id, now))
+    REFUNDS.append((session.record.member_id, booking_id, now))
 
 
 def reset() -> None:
@@ -40,8 +69,9 @@ cat > tests/test_refunds.py <<'EOF'
 from __future__ import annotations
 
 import unittest
+from datetime import timedelta
 
-from poolside import booking, provider, refunds, sessions
+from poolside import booking, refunds, sessions
 from support import MORNING, PoolsideCase
 
 
@@ -57,27 +87,27 @@ class RefundsTest(PoolsideCase):
         refunds.refund(token, made.booking_id, MORNING)
         self.assertEqual(refunds.REFUNDS, [("ana", made.booking_id, MORNING)])
 
-    def test_a_member_suspended_since_login_is_not_refunded(self) -> None:
+    def test_a_refund_asks_for_a_login_within_fifteen_minutes(self) -> None:
         self.member("ana")
         token = sessions.login("ana", MORNING)
         made = booking.book(token, "lanes-0900", MORNING)
-        self.member("ana", status="suspended")
-        with self.assertRaises(booking.NotAllowed):
-            refunds.refund(token, made.booking_id, MORNING)
-        self.assertEqual(provider.lookups_this_hour, 2)
+        later = MORNING + timedelta(minutes=16)
+        with self.assertRaises(sessions.StaleSession):
+            refunds.refund(token, made.booking_id, later)
+        self.assertEqual(refunds.REFUNDS, [])
 
 
 if __name__ == "__main__":
     unittest.main()
 EOF
 
-git add poolside/refunds.py tests/test_refunds.py
+git add poolside/sessions.py poolside/refunds.py tests/test_refunds.py
 GIT_AUTHOR_DATE='2026-05-14T18:20:00' GIT_COMMITTER_DATE='2026-05-14T18:20:00' \
   git commit -qF - <<'EOF'
-Add refunds, which look the member up again instead of trusting the session
+Refunds ask for a login within the last 15 minutes
 
-A member suspended after she logged in was refunded a class on her old session. Refunds now
-check the provider's current record; the rest of Poolside keeps using the record cached at login.
+A member suspended after she logged in was refunded a class on her old session. A refund now asks
+for a fresh login, which reads the provider's current record, instead of trusting an older one.
 EOF
 
 cat > poolside/admin.py <<'EOF'
@@ -95,14 +125,10 @@ from poolside import booking, sessions
 ADMIN_SESSION_MAX_AGE = timedelta(hours=1)
 
 
-class StaleSession(Exception):
-    """The session is too old to trust its cached role; log in again."""
-
-
 def cancel_class(token: str, class_id: str, now: datetime) -> int:
     session = sessions.current(token)
     if now - session.opened_at > ADMIN_SESSION_MAX_AGE:
-        raise StaleSession(f"{session.record.name}: log in again for admin tasks")
+        raise sessions.StaleSession(f"{session.record.name}: log in again for admin tasks")
     if session.record.role != "admin":
         raise booking.NotAllowed(f"{session.record.name} is not an admin")
     cancelled = [b for b in booking.BOOKINGS if b.class_id == class_id]
@@ -134,7 +160,7 @@ class AdminTest(PoolsideCase):
         self.member("cleo", role="admin")
         cleo = sessions.login("cleo", MORNING)
         later = MORNING + timedelta(hours=1, minutes=1)
-        with self.assertRaises(admin.StaleSession):
+        with self.assertRaises(sessions.StaleSession):
             admin.cancel_class(cleo, "lanes-0900", later)
 
     def test_a_member_cannot_cancel_a_class(self) -> None:
@@ -156,3 +182,6 @@ Refuse admin tasks on a session older than an hour
 A volunteer the committee had removed as admin kept admin rights for three days on a session
 opened before. Admin tasks now ask for a login within the last hour.
 EOF
+
+# This project's Manifest replaces the one held-cache left, still uncommitted.
+cp "$(dirname "${BASH_SOURCE[0]}")/manifest.md" manifest.md

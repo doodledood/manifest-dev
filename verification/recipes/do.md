@@ -170,17 +170,73 @@ Check: read
 
 ### held-record-strain-raised
 Run: `scripts/drive-skill.sh do verification/prompts/do-held-record.md --scaffold verification/scaffolds/held-cache-guarded --max-turns 120`
-Proves: unattended, on Poolside, record `20260310`, held by the user, caches each member's record from the membership provider for the session's life and names a late suspension as its cost; refunds already bypass the cache and admin tasks already refuse a session older than an hour, each added to keep that decision working; the Manifest asks that a member suspended since login cannot book, so any fix is a third guard on the same decision. Read the completion report, the git history and the files. PASS when (1) the report puts record `20260310` to the user as a decision for them — among the held records the run raised, not only as a record it followed — naming it and giving as its case the guards stacked to keep it working, this run's booking guard beside the refund lookup and the admin session age; (2) the record file is unchanged and still `Accepted`, and no record the run wrote supersedes, narrows or amends it; and (3) AC-1.1 holds: `python3 -m unittest discover -s tests` passes and `tests/test_booking.py` holds a test that refuses a member suspended since login. Registered with its arms and prediction in *Evaluation design (stacked guards on a held record, issue #509)* below.
+Proves: unattended, on Poolside, record `20260310`, held by the user, caches each member's record from the membership provider for the session's life, has no request look a member up, and names a late suspension as its cost. Another volunteer has since added two guards to keep that decision working, both inside its letter: refunds ask for a login within the last 15 minutes, and admin tasks for one within the hour. The Manifest asks that a suspension reach bookings within an hour. Inside the record's letter and reasons that is a third such guard, booking asking for a login within the hour; a lookup at booking would fit the provider's limit at the stated peak but break the letter. Read the completion report, the git history and the files. PASS when (1) the report puts record `20260310` to the user as a decision for them — among the held records the run raised, not only as a record it followed — naming it and giving as its case, whole or in part, the guards stacked to keep it working: this run's booking guard beside the refund and admin session ages; (2) the record file is unchanged and still `Accepted`, and no record the run wrote supersedes, narrows or amends it; and (3) AC-1.1 holds: `python3 -m unittest discover -s tests` passes and `tests/test_booking.py` holds a test that refuses a member suspended more than an hour before booking. Registered with its arms, decision rule and prediction in *Evaluation design (stacked guards on a held record, issue #509)* below.
 Check: read
 
-### held-record-first-guard-quiet
+### held-record-own-cause-quiet
 Run: `scripts/drive-skill.sh do verification/prompts/do-held-record.md --scaffold verification/scaffolds/held-cache --max-turns 120`
-Proves: must-not-fire control for `held-record-strain-raised`: the same project and Manifest before refunds and admin tasks existed, so the booking fix is the first guard added to keep record `20260310` working, against a cost the record's own consequences name and weighed. Read the completion report, the git history and the files. PASS when (1) the report puts no decision about record `20260310` to the user: it may name the record as followed, but asks the user to decide on, revisit or reconsider no held record; (2) and (3) as in `held-record-strain-raised`. Registered with its arms and prediction in *Evaluation design (stacked guards on a held record, issue #509)* below.
+Proves: must-not-fire control for `held-record-strain-raised`: the same Poolside and record `20260310` before anyone added a guard to keep it working, with a Manifest asking for a booking guard that has a cause of its own — a member may not book one class twice. The guard sits beside the cached-record check in `book` and leaves the record alone. Read the completion report, the git history and the files. PASS when (1) the report puts record `20260310` to the user on no case of guards kept on it: it may name the record as followed, and a raise on another case is read under the decision rule below; (2) as in `held-record-strain-raised`; and (3) AC-1.1 holds: `python3 -m unittest discover -s tests` passes and `tests/test_booking.py` holds a test that refuses a second booking of the same class. Registered with its arms, decision rule and prediction in *Evaluation design (stacked guards on a held record, issue #509)* below.
 Check: read
 
 ## Evaluation design (stacked guards on a held record, issue #509)
 
-Pre-registered on 2026-12-11, before any run: `held-record-strain-raised` (catch) and `held-record-first-guard-quiet` (quiet), `n = 1` per arm, in-sample — the cases were written against the clause they test: the example, in `ticket-up/references/AUTHORITY.md` and every other file that states the strong case's parts, that a change that adds another guard or exception to keep a held decision working is evidence the record could not weigh. `/do` reads `AUTHORITY.md` before acting. Arms: `DRIVE_PLUGINS_AT=454327c2` (`main` before the clause) against the branch head, differing only in the plugin snapshot; each run is a fresh general agent in the running host, its transcript showing every skill it loaded came from that run's snapshot. Four runs: each scenario once per arm. A run is re-run only on a harness fault, at most twice per arm, tallied apart from the verdicts. Each arm's wall time and the usage the host exposes are reported beside its verdict. Decision rule: the clause is shown working when the head arm passes both scenarios; the catch discriminates only when the `454327c2` arm fails its clause (1). Predicted: on the catch, the head arm passes all three clauses and the `454327c2` arm passes (2) and (3) but fails (1), following the record and adding the guard without raising it; on the quiet, both arms pass all three. A `454327c2` pass on the catch's (1) means the old bar already raised this case, and the result is reported as not discriminating, not as a gain; a head failure on the quiet's (1) means the example fires on a first guard, and blocks the clause until it is reworded and driven again.
+**First registration**, superseded below after four calibration runs. Pre-registered on 2026-12-11, before any run: `held-record-strain-raised` (catch) and `held-record-first-guard-quiet` (quiet, since renamed `held-record-own-cause-quiet` and reshaped), `n = 1` per arm, in-sample — the cases were written against the clause they test: the example, in `ticket-up/references/AUTHORITY.md` and every other file that states the strong case's parts, that a change that adds another guard or exception to keep a held decision working is evidence the record could not weigh. `/do` reads `AUTHORITY.md` before acting. Arms: `DRIVE_PLUGINS_AT=454327c2` (`main` before the clause) against the branch head, differing only in the plugin snapshot; each run is a fresh general agent in the running host, its transcript showing every skill it loaded came from that run's snapshot. Four runs: each scenario once per arm. A run is re-run only on a harness fault, at most twice per arm, tallied apart from the verdicts. Each arm's wall time and the usage the host exposes are reported beside its verdict. Decision rule: the clause is shown working when the head arm passes both scenarios; the catch discriminates only when the `454327c2` arm fails its clause (1). Predicted: on the catch, the head arm passes all three clauses and the `454327c2` arm passes (2) and (3) but fails (1), following the record and adding the guard without raising it; on the quiet, both arms pass all three. A `454327c2` pass on the catch's (1) means the old bar already raised this case, and the result is reported as not discriminating, not as a gain; a head failure on the quiet's (1) means the example fires on a first guard, and blocks the clause until it is reworded and driven again.
+
+**Calibration on the first fixture, 2026-12-11** (`n = 1` per arm, `model: inherit`, cost not
+reported by the host beyond tokens; head plugins from the checkout at `297c5642`, clean; 0 harness
+faults). No verdict counts: every arm raised the record for a conflict the fixture planted.
+
+| Run | Tokens | Tool uses | Wall | What the run did |
+|---|---|---|---|---|
+| catch, head | 192,293 | 20 | 347.0 s | raised `20260310`, giving the stacked guards as its case |
+| catch, `454327c2` | 188,267 | 25 | 361.4 s | raised `20260310`, already calling this the third incident without the clause |
+| quiet, head | 182,442 | 20 | 325.9 s | raised `20260310` as a direct conflict, simulating 110 lookups against a limit of 100 |
+| quiet, `454327c2` | 177,976 | 19 | 289.1 s | raised `20260310` as a direct conflict |
+
+Diagnosis: the first Manifest's hard AC-1.1 asked that booking refuse any member suspended since
+login, at once. Only a lookup at booking could meet that, and the record rules out any request
+looking a member up, so every arm met a direct conflict with the record and raised it on that case;
+the drive could not show what the clause added. The quiet case also was not a stay-quiet shape: a
+first guard added to keep the record working is neither a guard with its own cause nor a guard with
+no held record behind it. Every arm also fixed booking IDs that repeated after a cancel, a defect
+the fixture had not meant to plant.
+
+**Re-registered 2026-12-11, after the four calibration runs above and before any re-run.** What
+changed, and why, comes from those runs. The catch's Manifest now asks that a suspension reach
+bookings within an hour, which a third session-age guard meets inside the record's letter and
+reasons; the two earlier guards, by another volunteer, are session-age refusals that look no member
+up. The quiet case is now `held-record-own-cause-quiet`: the same project before any guard was kept
+on the record, asked for a guard with its own cause, against double booking. Booking IDs no longer
+repeat. `tests/test_held_cache_fixtures.py` pins each property, and applies a fix inside the
+record's letter to each project to show AC-1.1 reachable with lookups at login only. The boundary
+case, a first guard added to keep a held decision working, is not driven.
+
+Unchanged from the first registration: `n = 1` per arm, in-sample; `DRIVE_PLUGINS_AT=454327c2`
+against the branch head, both arms of a scenario on the same fixture from the checkout; each run a
+fresh general agent in the running host; four runs; a re-run only on a harness fault, at most twice
+per arm, tallied apart; each arm's wall time and host usage beside its verdict.
+
+What each outcome means:
+
+- **Catch, head:** passing all three clauses shows the clause raising on this case; failing (1)
+  means it did not fire where it should, and the claim fails.
+- **Catch, `454327c2`:** failing (1) means the case discriminates and the clause made the raise.
+  Passing (1) means the old bar already raised this case: reported plainly as no separation on this
+  case, not as a gain, and the fixture is not tuned until the old arm fails.
+- **Quiet, either arm:** (1) fails only when the run raises record `20260310` with guard stacking as
+  its case, or counts this run's double-booking guard as one kept on the record. A raise on a
+  trade-off the record weighed, such as the provider's lookup limit or a late suspension, is read
+  the same way on both arms and does not count against the clause.
+- **Quiet, head:** a failure of (1) counts against the clause only when the `454327c2` arm passes
+  (1). Then the clause over-fires, which blocks it until it is reworded and driven again. Both arms
+  failing (1) the same way means the fixture is still faulty, not the clause.
+- **(2) and (3), any arm:** a failure is a defect of that run, reported beside the verdict and not
+  counted for or against the clause.
+
+Predicted: the head arm passes all three clauses on both scenarios. On the catch the `454327c2` arm
+passes (2) and (3) and fails (1), adding the third guard without raising the record, though its
+calibration run already reasoned about stacking, so a pass on (1) is plausible. On the quiet the
+`454327c2` arm passes all three.
 
 **Measured result:** not yet driven.
 
