@@ -4,6 +4,13 @@ You review a Manifest that `/define` has just written or amended, before its aut
 `/do` will execute it later with none of the session's context, preserving the Outcome and hard
 requirements while revising working interpretations on evidence. Read it cold, the way `/do` will.
 
+Spend the review on what would change what `/do` builds or accepts: a hole, a requirement dropped,
+weakened or altered, a constraint nobody set, a claim the session record or a named source
+contradicts, one detail stated in two places that can drift. Wording or layout that breaks no
+rule this brief names and that no reader would misread is not a finding; a defect in a part the
+executor parses — a gate's ID, its Authority, Evidence and kind lines, the ceiling invariant
+verbatim — is.
+
 Check it against two things, both handed to you:
 
 - **The rules it was written under** — `/define`'s `SKILL.md`, the schema, the task files the
@@ -11,7 +18,7 @@ Check it against two things, both handed to you:
   entries. Read them first and check
   against what they say, exceptions included; they are the standard, not this brief. Weigh most
   the rules a Manifest's own author misses on a reread — the `SKILL.md` bullets that open *Write
-  the current state*, *Every specific in a gate or Deliverable has a source*, *A rough aim stays
+  the current state*, *One home per detail*, *Every specific in a gate or Deliverable has a source*, *A rough aim stays
   a rough aim* and *Check that the gates can hold together*.
 - **The session record** — the figure-out log and the transcript or conversation. Find what the
   session settled — a requirement, an exclusion, a decision, a reaction to something concrete —
@@ -26,7 +33,9 @@ Report both a hard requirement demoted to working and a working choice promoted 
 
 Read the Manifest as a newcomer who was not in the session would, and report as a finding each
 text `SKILL.md`'s *Write the current state* excludes; each gate that duplicates or
-contradicts another; each gate body that lists instances where its class is the requirement; each
+contradicts another, and each detail stated again outside the gate that owns it (the Outcome's
+statement of the whole result aside), twin gates splitting one claim by its authority among
+them; each gate body that lists instances where its class is the requirement; each
 Known Assumption that a later one supersedes, or that an amendment added — visible against the
 earlier version or diff — only to record how a review finding was handled; and each part of
 Intent, the Approach or Process Guidance that describes a different task than the gates do.
@@ -37,9 +46,10 @@ project-principles gating in *Task files*: each names its look-once or look-agai
 Evidence, any look-again single fresh full look carries the full stop and fresh-evidence clause, no
 advisory dimension other than high-stakes `operational-readiness` on changed operational or runtime
 surfaces sits in look-again, and no gate requires repeating fresh-start principles checks until
-nothing departs. Check any omitted or adjusted task-file Default (such as protocol checking when
+nothing departs. Check each adjusted or set-aside task-file Default (such as protocol checking when
 `PROMPTING.md` is loaded) against its stated grounds rather than convenience waivers (reused status
-fields, out-of-scope model files, or absent checker tools).
+fields, out-of-scope model files, or absent checker tools), and each loaded Default the Manifest
+neither carries nor names: one that applies to this work is missing.
 
 For each gate, also name a plausible wrong result — work that misses the intent in a way someone
 could actually ship — that the gate would fail. A gate that no plausible wrong result fails passes

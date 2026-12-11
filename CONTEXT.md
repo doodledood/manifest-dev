@@ -24,7 +24,7 @@ A property that must hold across all Deliverables in a Manifest.
 _Avoid_: Constraint, rule.
 
 **Gate**:
-An Acceptance Criterion or a Global Invariant — something `/do` must make hold, with evidence, before it reports completion. Each gate has hard or working Authority, one Gate Text and one declared kind, judgment or deterministic. Hard claims preserve deliberate requirements and applicable obligations; working claims can be amended on evidence while preserving the Outcome and hard requirements.
+An Acceptance Criterion or a Global Invariant — something `/do` must make hold, with evidence, before it reports completion. Each gate has one Gate Text, one declared kind, judgment or deterministic, and Authority that is hard or working, marked part by part where one claim carries both. Hard claims preserve deliberate requirements and applicable obligations; working claims can be amended on evidence while preserving the Outcome and hard requirements.
 _Avoid_: Check, test, requirement.
 
 **Process Guidance**:
