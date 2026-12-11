@@ -8,7 +8,7 @@ Command-line tool, read-only overdue web page, and model-backed book-metadata ex
 
 ## Project surfaces
 
-<!-- setup-project surfaces v32 -->
+<!-- setup-project surfaces v33 -->
 
 This project keeps its direction, vocabulary, and decision memory in the repo. Read
 `NORTH_STAR.md` and `CONTEXT.md` at the start of every session.
@@ -26,8 +26,11 @@ This project keeps its direction, vocabulary, and decision memory in the repo. R
   not plainly say an agent decided it with no person's review — unless its assignment explicitly
   delegates that decision; it raises one to that person, citing it, only on a strong case that
   something material changed; a record an agent decided with no person's review it may reopen,
-  listing each first in its report and pull request. Before proposing work, check the records for
-  a rejection that covers it. Spending more money is a person's decision. Write new records per
+  listing each first in its report and pull request. A held record binds its reason and the
+  trade-off it settled, not a specific it names only as one way to meet them: a run may change that
+  specific while the reason holds, naming the record and the reason it kept, unless a person
+  plainly chose it; a rejection or a `Strategy` record binds whole. Before proposing work, check
+  the records for a rejection that covers it. Spending more money is a person's decision. Write new records per
   `docs/adr/CONVENTIONS.md`.
 - **Verification** — `scripts/verify`: how this project checks that its work still does its job.
   Run it before saying a change works, when reproducing a reported problem, and when a change
@@ -539,6 +542,10 @@ cat > docs/adr/CONVENTIONS.md <<'EOF'
 
 Write a record for a decision that shapes the system or would be costly to reverse, and for a
 person's rejection of a proposal a later run could raise again, its title opening `Rejected:`.
+A surface's concrete layout, order or copy is not worth a record: it is cheap to reverse, and the
+principle it serves goes in the project's design document or its interface checks, which hold it
+while the layout changes. The principle behind a layout stays recordable as a trade-off
+resolution, and a person's ruling on a new high-level look, and a rejection, are still recorded.
 
 ## What a record is for
 
@@ -555,6 +562,8 @@ reopen, writing the new record naming itself as decider and listing each reopene
 its report and pull request, with the reason set aside and what reversing would cost, unless the
 reopening spends more money. A session checks the records before it proposes work and leaves out
 what a rejection covers, naming the record.
+
+A held record binds its reason and the trade-off it settled. A concrete specific it names only as one way of meeting that reason (a placement, an order, a color, a word) binds nothing: an agent may change it while the reason still holds, and names the record and the reason it kept in its report. Where a person plainly chose the specific itself — their words name it as the point, or the record weighs it against alternatives — it is the decision and stays held. A rejection keeps its full force, what a person rejected staying rejected, and a `Strategy` record binds whole.
 
 Spending more money — what the project or its owner is billed beyond the run's own model usage —
 is a person's decision and waits for the person who pays. Room in a budget or an offsetting saving
@@ -588,6 +597,15 @@ the agent's, a rejection record names the person who rejected, and a missing or 
 counts as a person's. Files are `docs/adr/YYYYMMDD-kebab-case-title.md`. Writing a record is one act: the record,
 the restatus of what it changes, and the index.
 
+The index, `docs/adr/README.md`, runs ascending by title — the record's `# ADR: ` heading with that
+prefix stripped, as the ADR column shows it — lowercased by Unicode rules and compared code point by
+code point; records whose titles match follow filename order. Titles spread new rows through the
+table, so two changes that each add a record touch different lines and merge without a conflict
+unless their titles sort next to each other. To read the records by date, sort by the Date column or
+list the directory by filename. A project that merges locally may add `docs/adr/README.md
+merge=union` to its `.gitattributes`; hosting services ignore it when they decide whether a pull
+request conflicts, and a rebuild puts back in order any row a union merge misplaces.
+
 Only an `Accepted` record is in effect. Backfilling `Enforced by`, building a `not yet` check,
 and citing a record as a ruling read only records in effect.
 
@@ -614,9 +632,9 @@ cat > docs/adr/README.md <<'EOF'
 
 | Date | ADR | Status | Area |
 |------|-----|--------|------|
+| 2026-07-15 | [Clubs run Shelfnote on their own computer, with no hosted service](20260715-clubs-run-shelfnote-on-their-own-computer.md) | Accepted | Deployment |
 | 2026-05-02 | [Loans are stored in one JSON file](20260502-loans-in-one-json-file.md) | Accepted | Storage |
 | 2026-06-01 | [New releases reach clubs through the library network's newsletter, not a website](20260601-releases-reach-clubs-through-the-newsletter.md) | Accepted | Strategy |
-| 2026-07-15 | [Clubs run Shelfnote on their own computer, with no hosted service](20260715-clubs-run-shelfnote-on-their-own-computer.md) | Accepted | Deployment |
 EOF
 cat > docs/adr/20260715-clubs-run-shelfnote-on-their-own-computer.md <<'EOF'
 # ADR: Clubs run Shelfnote on their own computer, with no hosted service
@@ -817,7 +835,7 @@ d=.runs/$VERIFY_RUN_ID; test -f "$d/pid" || { echo "no instance for run $VERIFY_
 kill "$(cat "$d/pid")" && rm -f "$d/pid"
 EOF
 chmod +x scripts/serve.sh scripts/stop.sh
-cat > scripts/verify <<'VERIFY_TOOL_V32_EOF'
+cat > scripts/verify <<'VERIFY_TOOL_V33_EOF'
 #!/bin/sh
 # Starts this project's verification tool, verify.mts beside this file: TypeScript that Node
 # 22.18 or newer (23.6 or newer on Node 23) runs directly. `verify --help` says everything else.
@@ -830,9 +848,9 @@ if [ "$major" -lt 22 ] || { [ "$major" -eq 22 ] && [ "$minor" -lt 18 ]; } || { [
   exit 3
 fi
 exec node "$(dirname "$0")/verify.mts" "$@"
-VERIFY_TOOL_V32_EOF
+VERIFY_TOOL_V33_EOF
 chmod +x scripts/verify
-cat > scripts/verify.mts <<'VERIFY_TOOL_V32_EOF'
+cat > scripts/verify.mts <<'VERIFY_TOOL_V33_EOF'
 // verify — this project's one verification harness.
 //
 // Run `verify --help` for everything: what can be checked, how, which checks a change touches,
@@ -1996,7 +2014,7 @@ main(process.argv.slice(2)).then(
     process.exitCode = 1;
   },
 );
-VERIFY_TOOL_V32_EOF
+VERIFY_TOOL_V33_EOF
 cat > verification/harness.md <<'EOF'
 ---
 ask-first: ask

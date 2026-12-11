@@ -8,17 +8,22 @@ emitted surfaces alone.
     python3 emitted_surfaces.py context <project> <verification step> <area>:<path> ...
     python3 emitted_surfaces.py skill <project> <area> <lines file>
     python3 emitted_surfaces.py conventions
+    python3 emitted_surfaces.py accepted <area> [<condition the project meets> ...]
 
 `context` prints the project-surfaces section with one pointer line per area and the own-way
 verification entry; `skill` prints an area's principles skill holding the lines in <lines file>;
 `conventions` prints `docs/adr/CONVENTIONS.md` as setup-project installs it from the shipped ADR
-format. An area written with a trailing `+`, such as `working-practice+`, is one whose skill is
+format; `accepted` prints an area's starter lines as a setup the person accepted whole writes
+them: each line with no condition, each `Only where` line whose condition is named without its
+marker, and each choice as its default side alone. A named condition no line of the set carries
+fails. An area written with a trailing `+`, such as `working-practice+`, is one whose skill is
 about how any change is made, which the templates word differently.
 A template whose shape no longer matches fails loudly rather than rendering a partial surface.
 """
 
 from __future__ import annotations
 
+import itertools
 import os
 import re
 import subprocess
@@ -240,6 +245,39 @@ def conventions() -> str:
     return f"# ADR Conventions\n\n{opening.group(0)}\n\n{CONVENTIONS_GOVERN}\n\n{body.rstrip()}\n"
 
 
+def accepted(area: str, met: list[str]) -> str:
+    text = template(f"starter-principles/{area}.md")
+    if "## Lines" not in text:
+        fail(f"no '## Lines' in the {area} starter set")
+    lines = text.split("## Lines", 1)[1].splitlines()
+    conditional = re.compile(r"^- Only where ([^:]+): (.*)$")
+    seen: set[str] = set()
+    out: list[str] = []
+    for i, line in enumerate(lines):
+        if not line.startswith("- "):
+            continue
+        entry = line[2:]
+        found = conditional.match(line)
+        if found:
+            seen.add(found.group(1))
+            if found.group(1) not in met:
+                continue
+            entry = found.group(2)
+        if entry.startswith("Choice — "):
+            children = itertools.takewhile(lambda s: s.startswith("  "), lines[i + 1 :])
+            side = next((s for s in children if s.startswith("  - Default side: ")), None)
+            if side is None:
+                fail(f"a choice in the {area} starter set has no default side")
+            entry = side[len("  - Default side: ") :]
+        out.append("- " + entry)
+    unknown = [c for c in met if c not in seen]
+    if unknown:
+        fail(f"no {area} starter line has the condition {unknown[0]!r}")
+    if not out:
+        fail(f"the {area} starter set gave no lines")
+    return "\n".join(out) + "\n"
+
+
 def main(argv: list[str]) -> None:
     if len(argv) >= 3 and argv[0] == "context":
         print(context(argv[1], argv[2], argv[3:]), end="")
@@ -247,6 +285,8 @@ def main(argv: list[str]) -> None:
         print(skill(argv[1], argv[2], argv[3]), end="")
     elif argv == ["conventions"]:
         print(conventions(), end="")
+    elif len(argv) >= 2 and argv[0] == "accepted":
+        print(accepted(argv[1], argv[2:]), end="")
     else:
         fail(__doc__.split("\n\n")[2])
 

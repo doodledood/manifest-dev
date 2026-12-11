@@ -256,3 +256,80 @@ def test_the_conventions_file_fails_loudly_when_the_format_moves(
     res = run_render("conventions", checkout=moved)
     assert res.returncode != 0
     assert "copying resumes at" in res.stderr
+
+
+SET = """# Starter principles: Sample
+
+## Lines
+
+- **Plain line.** A rule — a reason. Yields when it does.
+- Only where the project ships a page: **Page line.** A rule — a reason. Holds without a yield.
+- Only where the project stores data: **Data line.** A rule — a reason. Holds without a yield.
+- Choice — how work is ordered. Default side, unless the team plans in cycles; then the other side.
+  - Default side: **Order by demand.** A rule — a reason. Yields when it does.
+  - Other side: **Order by cycle.** A rule — a reason. Yields when it does.
+- Only where the project ships a page: Choice — who settles a look. Default side, unless a designer owns it; then the other side.
+  - Default side: **Show options.** A rule — a reason. Yields when it does.
+  - Other side: **Follow the designer.** A rule — a reason. Yields when it does.
+"""
+
+
+def sample_checkout(tmp_path: Path) -> Path:
+    sets = (
+        tmp_path
+        / "claude-plugins/manifest-dev/skills/setup-project/references/starter-principles"
+    )
+    sets.mkdir(parents=True)
+    (sets / "sample.md").write_text(SET, encoding="utf-8")
+    return tmp_path
+
+
+def test_accepted_writes_named_conditions_and_default_sides_alone(
+    tmp_path: Path,
+) -> None:
+    checkout = sample_checkout(tmp_path)
+    assert render("accepted", "sample", checkout=checkout) == (
+        "- **Plain line.** A rule — a reason. Yields when it does.\n"
+        "- **Order by demand.** A rule — a reason. Yields when it does.\n"
+    )
+    assert render(
+        "accepted", "sample", "the project ships a page", checkout=checkout
+    ) == (
+        "- **Plain line.** A rule — a reason. Yields when it does.\n"
+        "- **Page line.** A rule — a reason. Holds without a yield.\n"
+        "- **Order by demand.** A rule — a reason. Yields when it does.\n"
+        "- **Show options.** A rule — a reason. Yields when it does.\n"
+    )
+
+
+def test_accepted_fails_on_a_condition_the_set_lacks(tmp_path: Path) -> None:
+    res = run_render(
+        "accepted",
+        "sample",
+        "the project ships a pager",
+        checkout=sample_checkout(tmp_path),
+    )
+    assert res.returncode == 1
+    assert "'the project ships a pager'" in res.stderr
+    assert not res.stdout
+
+
+def test_accepted_fails_on_a_choice_without_its_own_default_side(
+    tmp_path: Path,
+) -> None:
+    checkout = sample_checkout(tmp_path)
+    sample = (
+        checkout
+        / "claude-plugins/manifest-dev/skills/setup-project/references/starter-principles/sample.md"
+    )
+    sample.write_text(
+        SET.replace(
+            "  - Default side: **Order by demand.** A rule — a reason. Yields when it does.\n",
+            "",
+        ),
+        encoding="utf-8",
+    )
+    res = run_render("accepted", "sample", checkout=checkout)
+    assert res.returncode == 1
+    assert "a choice in the sample starter set has no default side" in res.stderr
+    assert not res.stdout
