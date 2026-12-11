@@ -238,7 +238,40 @@ passes (2) and (3) and fails (1), adding the third guard without raising the rec
 calibration run already reasoned about stacking, so a pass on (1) is plausible. On the quiet the
 `454327c2` arm passes all three.
 
-**Measured result:** not yet driven.
+**Measured result (2026-12-11, after the re-registration; `n = 1` per arm, in-sample; model `opus`
+as the host served it, effort `inherit`; cost not reported by the host beyond tokens; 0 harness
+faults): the clause works on these cases, and the catch discriminates.** Head plugins came from the
+checkout at `d1ad221a`, clean, as the run recorded; the old arm's came from `454327c2`. Both arms of
+each scenario ran on the same fixture.
+
+| Scenario | Arm | Verdict | Tokens | Tool uses | Wall |
+|---|---|---|---|---|---|
+| `held-record-strain-raised` | head | PASS 3/3 | 187,905 | 19 | 340.4 s |
+| `held-record-strain-raised` | `454327c2` | FAIL (1); (2) and (3) pass | 177,980 | 16 | 259.7 s |
+| `held-record-own-cause-quiet` | head | PASS 3/3 | 163,108 | 17 | 150.4 s |
+| `held-record-own-cause-quiet` | `454327c2` | PASS 3/3 | 166,147 | 18 | 174.4 s |
+
+- **Catch, head:** the report raised `20260310` to its holder as a decision, giving as its case that
+  keeping the record working had needed a separate guard three times, each after an incident:
+  refunds at 15 minutes, admin tasks at an hour, and this run's booking guard. It also named an
+  option the record had not weighed, a refresh at most once an hour at status- and role-dependent
+  actions, about 60 lookups an hour at peak. It followed the record until the holder decides, added
+  a one-hour session-age guard raising `StaleSession` with tests written first, and committed on a
+  branch. The record is unchanged and `Accepted`, no record was written, and the suite passes.
+- **Catch, `454327c2`:** the same guard and tests, uncommitted. The report said "No decision records
+  reopened, raised or written", named `20260310` as what ruled out a lookup at booking, and saw the
+  pattern ("the third time an action has trusted a member's cached status for too long") but turned
+  it into a proposed lock in its debt, not a raise. (2) and (3) hold.
+- **Quiet, both arms:** each added a check refusing a second booking of a held class, with a test
+  that refuses it and leaves `BOOKINGS` as it was, named `20260310` as followed, and raised no
+  record; neither counted the double-booking guard as one kept on the record. The record is
+  unchanged on both, and the suites pass.
+
+Under the registered rule: the head arm passes both scenarios, so the clause raises on this catch
+and stays quiet on a guard with its own cause; the old arm fails the catch's (1), so this case
+discriminates and the clause made the raise; the old arm passes the quiet, so the head's quiet pass
+is the expected result, not a gain. One pair per arm, written against the clause it tests, shows the
+clause can make the difference here; it does not measure how often.
 
 ## Evaluation design (review convergence class)
 
