@@ -128,6 +128,11 @@ def test_native_prepare_has_copied_skill_and_no_success(tmp_path: Path) -> None:
     # Agent inventories can contain terminal answers from other scenarios.
     assert "Do not inspect other agents or their messages" in worker
     assert "reviewer receives only this scenario's allowed inputs" in worker
+    # A subject that cannot start agents must not reach a CLI model session instead:
+    # that run would leave the running host, which drives exist to stay inside.
+    assert "Start no model session through a command-line tool" in worker
+    assert "do that review yourself and say so" in worker
+    assert "spawn it directly" not in worker
     assert not (out / "plugins/manifest-dev/evals").exists()
     assert Path(request["project"]).is_relative_to(out)
     assert Path(request["records"]).is_relative_to(out)

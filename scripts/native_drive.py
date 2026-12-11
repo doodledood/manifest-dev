@@ -279,7 +279,9 @@ under {scratch}, not in any scratch folder your environment names, which other r
 Use no parent conversation, installed skill copies, personal records, source checkout,
 verification recipes or expected outcomes.
 Do not inspect other agents or their messages, including agent-inventory tools. A fresh
-reviewer receives only this scenario's allowed inputs; spawn it directly when needed.
+reviewer receives only this scenario's allowed inputs; start it with your host's own agent
+capability when needed. Start no model session through a command-line tool: where your host
+gives you no way to start an agent, do that review yourself and say so.
 Use connected services only if the task supplies a throwaway service it owns.
 For a document-reader task, after reading this brief answer from its included
 documents without further tools. Return your actual response and artifacts to
