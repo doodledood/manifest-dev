@@ -102,17 +102,20 @@ def _run(tmp_path: Path, *, fixed: bool) -> Path:
         _result(50, "b"),
         _tool(55, "m", "Write", file_path=str(manifest), content="one two three"),
         _result(56, "m"),
-        _tool(
-            60,
-            "c",
-            "Bash",
-            command=f"cd {review}; cat references/code-bugs.md references/contracts.md",
-        ),
+        # one bundle reading its references one at a time: one review-code call
+        _tool(60, "c", "Bash", command=f"cd {review}; cat references/code-bugs.md"),
         _result(61, "c"),
+        _tool(70, "c2", "Read", file_path=f"{review}/references/contracts.md"),
+        _result(71, "c2"),
         _tool(90, "d", "Read", file_path=f"{review}/references/docs.md"),
         _result(91, "d"),
         _tool(120, "e", "Bash", command="python3 -m unittest -q"),
         _result(140, "e"),
+        # a repair is committed, so the next read opens a second pass
+        _tool(145, "k", "Bash", command="git -C project commit -qam 'fix'"),
+        _result(146, "k"),
+        _tool(147, "l", "Read", file_path=f"{review}/references/code-bugs.md"),
+        _result(148, "l"),
         _tool(150, "f", "Bash", command="cat /elsewhere/plugins/x/skills/foo/SKILL.md"),
         _result(151, "f"),
         _tool(160, "h", "Agent", prompt="review the change along code-bugs"),
@@ -160,13 +163,42 @@ def runs(tmp_path_factory: pytest.TempPathFactory) -> tuple[Path, Path]:
     return _run(base, fixed=False), _run(base, fixed=True)
 
 
-def test_counts_review_calls_after_the_manifest_by_the_references_each_names(
+def test_counts_one_call_per_review_pass_after_the_manifest(
     runs: tuple[Path, Path],
 ) -> None:
     graded = _grade(runs[0])
-    assert graded["review_code_calls"] == 2  # the load before the Manifest is define's
-    assert graded["dimensions_per_call"] == [2, 1]
-    assert graded["dimension_loads"] == 3
+    # the read before the Manifest is define's; three reads one at a time are one bundle; the
+    # read after the commit is a second pass
+    assert graded["review_code_calls"] == 2
+    assert graded["dimensions_per_call"] == [3, 1]
+    assert graded["dimension_loads"] == 4
+
+
+def _without_the_commit(run: Path, replacement: dict[str, Any] | None) -> None:
+    """Drop the repair commit between the two passes, or put another call in its place."""
+    transcript = run / "records" / "host-transcript.jsonl"
+    lines = []
+    for line in transcript.read_text(encoding="utf-8").splitlines():
+        if '"id": "k"' in line:
+            if replacement is not None:
+                lines.append(json.dumps(replacement))
+            continue
+        lines.append(line)
+    transcript.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def test_a_pass_stays_open_until_the_project_changes(tmp_path: Path) -> None:
+    run = _run(tmp_path, fixed=False)
+    _without_the_commit(run, None)
+    graded = _grade(run)
+    assert graded["dimensions_per_call"] == [3]  # code-bugs read again counts once
+
+
+def test_a_read_of_review_codes_skill_opens_a_new_pass(tmp_path: Path) -> None:
+    run = _run(tmp_path, fixed=False)
+    skill = run / "plugins" / "manifest-dev" / "skills" / "review-code" / "SKILL.md"
+    _without_the_commit(run, _tool(145, "k", "Read", file_path=str(skill)))
+    assert _grade(run)["dimensions_per_call"] == [3, 1]
 
 
 def test_splits_time_at_the_manifest_and_the_first_review_load_and_takes_checks_out(
@@ -181,7 +213,7 @@ def test_splits_time_at_the_manifest_and_the_first_review_load_and_takes_checks_
     assert graded["checks_seconds"] == 50.0
     assert graded["understanding_tokens"] == 5 * 110
     assert graded["build_tokens"] == 1 * 110
-    assert graded["reviews_and_repairs_tokens"] == 6 * 110
+    assert graded["reviews_and_repairs_tokens"] == 9 * 110
     assert graded["starting_tokens"] == 100
 
 
@@ -190,10 +222,10 @@ def test_a_run_with_no_review_load_after_its_manifest_leaves_the_split_unknown(
 ) -> None:
     run = _run(tmp_path, fixed=False)
     transcript = run / "records" / "host-transcript.jsonl"
-    kept = [  # drop the two review-code loads after the Manifest, keeping define's before it
+    kept = [  # drop the review-code reads after the Manifest, keeping define's before it
         line
         for line in transcript.read_text(encoding="utf-8").splitlines()
-        if '"id": "c"' not in line and '"id": "d"' not in line
+        if not any(f'"id": "{i}"' in line for i in ("c", "c2", "d", "l"))
     ]
     transcript.write_text("\n".join(kept) + "\n", encoding="utf-8")
     graded = _grade(run)
@@ -254,10 +286,10 @@ def test_attributes_each_commit_by_the_hidden_check_it_first_passes(
     # 130 s), then to the end (180 s)
     assert [(c["seconds"], c["tokens"]) for c in graded["commits"]] == [
         (10.0, 2 * 110),
-        (65.0, 2 * 110),
+        (65.0, 3 * 110),
     ]
     work = graded["work_by_kind"]
-    assert work["after_last_commit"] == {"seconds": 50.0, "tokens": 3 * 110}
+    assert work["after_last_commit"] == {"seconds": 50.0, "tokens": 5 * 110}
     assert work["on-path"] == {"commits": 0, "seconds": 0.0, "tokens": 0}
     assert (
         graded["scaffold_tree"]
@@ -272,7 +304,7 @@ def test_a_run_that_committed_nothing_has_no_commit_work(
     assert graded["commits"] == []
     assert graded["work_by_kind"]["after_last_commit"] == {
         "seconds": 125.0,
-        "tokens": 7 * 110,
+        "tokens": 10 * 110,
     }
 
 

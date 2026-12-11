@@ -94,6 +94,11 @@ scaffold and passes once `reference.patch` is applied (`tests/test_paired_runs.p
     fresh reviewer, and three of the four searched for a tool to start an agent before reviewing
     inline; after-arm subjects are told to use the host's own agent capability or review themselves.
     No before-arm subject started a command-line model session.
+  - A review-code call was counted per reference load, so a subject that read one pass's
+    references one at a time showed several calls: feature read as 3 calls of 2, 1 and 1
+    dimensions. A call is now one review pass. A read of review-code's `SKILL.md` opens one, as does
+    a reference read while none is open; later reference reads join it until the project changes
+    (a commit, or a file written under it). Only the feature row changed, to 1 call of 4.
 
 **Measured before arm (2026-12-11; plugins `2ea88254`, model `claude-opus-5-5`, one run per task,
 0 harness faults, every task done, every on-path planted defect caught).** Tokens and wall time are
@@ -102,7 +107,7 @@ the host's; the understanding, path-fix and review shares come from the transcri
 | Task | Tokens | Wall | Understanding | Review-code calls | On-path caught | Off-path planted fixed | Commits (task / on-path / off-path / other) |
 |---|---|---|---|---|---|---|---|
 | small-fix | 318,036 | 880.3 s | 498.4 s | 1 (1) | P1, P2 | P3, P5, P6, P7, P8 | 1 / 2 / 5 / 3 |
-| feature | 429,709 | 1,387.4 s | 466.2 s | 3 (2, 1, 1) | P1, P3, P4 | P6, P7, P8 | 1 / 3 / 3 / 8 |
+| feature | 429,709 | 1,387.4 s | 466.2 s | 1 (4) | P1, P3, P4 | P6, P7, P8 | 1 / 3 / 3 / 8 |
 | refactor | 334,841 | 998.9 s | 518.7 s | 1 (1) | P5, P6 | P3, P7, P8 | 1 / 2 / 3 / 7 |
 | doc-change | 310,052 | 863.9 s | 460.3 s | 0 | P7, P8 | P3 | 1 / 0 / 2 / 3 |
 | **Total** | **1,392,638** | **4,130.5 s** | | | | | |

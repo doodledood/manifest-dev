@@ -282,9 +282,8 @@ the uncorrected clean fixture, 0 since): PASS.**
   single-dimension drive on the planted fixture, and a three-dimension bundle 1.5 times. A bundle
   drive also took longer than any single one (323 s and 268 s against at most 162 s): seven
   single-dimension reviews run side by side finish sooner than two bundles do, and cost more
-  tokens. The transcript grader counts reference loads, not invocations, so a subject that read its
-  references one at a time shows several calls ([2, 2], [1, 1, 1], [4] and [3, 1, 1, 1] for the four
-  bundle drives); each drive was one invocation.
+  tokens. Counted per review pass, each bundle drive is one review-code call, of 4, 3, 4 and 3
+  dimensions, though three of the four subjects read their references in more than one batch.
 
 ## Gotchas
 

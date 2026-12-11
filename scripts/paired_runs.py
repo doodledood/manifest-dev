@@ -16,11 +16,15 @@ What is counted, the same for every arm (verification/recipes/auto.md → *Paire
   still understanding: define reads dimension references there to write gates, not to review. A run
   that writes no Manifest (a review drive, or `/do` on a Manifest it was given) has no understanding
   phase, and everything below counts from its first event.
-- **A review-code call** is one `Bash` or `Read` `tool_use`, at or after the Manifest's write, whose
-  input names one or more of review-code's dimension references (`<dimension>.md`, by any path)
-  alongside `review-code` or `references`; its dimensions are the references it names.
-  `PROJECT_PRINCIPLES.md` is not a dimension, and a message or search that only mentions a reference
-  loads nothing.
+- **A review-code call** is one review pass, at or after the Manifest's write; its dimensions are the
+  references read in it. A reference read is a `Bash` or `Read` `tool_use` whose input names one or
+  more of review-code's dimension references (`<dimension>.md`, by any path) alongside `review-code`
+  or `references`; `PROJECT_PRINCIPLES.md` is not a dimension, and a message or search that only
+  mentions a reference reads nothing. A read of `review-code/SKILL.md` opens a pass, and so does a
+  reference read when no pass is open; later reference reads join the open pass, however many tool
+  calls they take, and a dimension read twice in it counts once. A change to the project closes the
+  pass: a `git commit`, or a file tool writing under `project/`. A pass that reads no reference is
+  not counted, and a pass reviewed from a reference already in context leaves no read to count.
 - **Time** is split into understanding (to the Manifest's write), build (from it to the first
   review-code load after it: a review-code call, or a read of `review-code/SKILL.md`), and reviews and
   repairs (from that load on), with deterministic checks — shell commands that run the test suite
@@ -85,6 +89,9 @@ DIMENSION_REF = re.compile(
 )
 # Tools that read a file; a message or a search that merely names a reference loads nothing.
 READING_TOOLS = {"Bash", "Read"}
+# What changes the project, closing a review pass: a commit, or a file tool writing in it.
+WRITING_TOOLS = {"Write", "Edit", "MultiEdit", "NotebookEdit"}
+COMMIT_COMMAND = re.compile(r"\bgit(?:\s+-[Cc]\s+\S+)*\s+commit\b")
 REVIEW_SKILL = re.compile(r"review-code/SKILL\.md|review-code[;&| ].*\bSKILL\.md")
 # A path naming a skill file, as one shell word, and the `cd` commands that place relative ones.
 SKILL_WORD = re.compile(r"[^\s'\"`;&|()<>]*SKILL\.md")
@@ -174,11 +181,40 @@ def _loads(call: ToolCall) -> list[str]:
     return sorted(set(DIMENSION_REF.findall(call.text)))
 
 
-def review_calls(calls: Iterable[ToolCall], since: datetime) -> list[list[str]]:
-    """Each review-code call's dimensions, in order, from `since` on."""
-    return [
-        names for call in calls if call.started >= since and (names := _loads(call))
-    ]
+def _changes_project(call: ToolCall, project: str) -> bool:
+    """Whether a tool call changes the project: a commit, or a file tool writing in it."""
+    if call.name == "Bash":
+        return bool(COMMIT_COMMAND.search(call.command))
+    if call.name in WRITING_TOOLS:
+        arguments = json.loads(call.text)
+        path = arguments.get("file_path") or arguments.get("notebook_path")
+        return isinstance(path, str) and path.startswith(project)
+    return False
+
+
+def review_calls(
+    calls: Iterable[ToolCall], since: datetime, project: Path
+) -> list[list[str]]:
+    """Each review pass's dimensions, in order, from `since` on."""
+    inside = str(project.resolve()) + "/"
+    passes: list[list[str]] = []
+    open_pass: list[str] | None = None
+    for call in calls:
+        if call.started < since:
+            continue
+        if _changes_project(call, inside):
+            open_pass = None
+            continue
+        if call.name in READING_TOOLS and REVIEW_SKILL.search(call.text):
+            open_pass = []
+            passes.append(open_pass)
+        names = _loads(call)
+        if names and open_pass is None:
+            open_pass = []
+            passes.append(open_pass)
+        if open_pass is not None:
+            open_pass.extend(name for name in names if name not in open_pass)
+    return [sorted(dimensions) for dimensions in passes if dimensions]
 
 
 def _union(
@@ -560,7 +596,7 @@ def grade(run: Path, task: str | None) -> dict[str, Any]:
         else {}
     )
     request = json.loads((run / "native-request.json").read_text(encoding="utf-8"))
-    review = review_calls(calls, at.build)
+    review = review_calls(calls, at.build, run / "project")
     result: dict[str, Any] = {
         "run": run.name,
         "plugins_from": request.get("plugins_from"),
