@@ -8,7 +8,7 @@ Command-line tool, read-only overdue web page, and model-backed book-metadata ex
 
 ## Project surfaces
 
-<!-- setup-project surfaces v33 -->
+<!-- setup-project surfaces v34 -->
 
 This project keeps its direction, vocabulary, and decision memory in the repo. Read
 `NORTH_STAR.md` and `CONTEXT.md` at the start of every session.
@@ -65,15 +65,15 @@ decision records, rules a check can hold go to the check, and a line is added on
 yes, after sharpening an existing line is ruled out.
 
 - **Keep one authoritative home per fact.** Give every fact one authoritative home and derive all other copies from it — duplicate sources drift silently while only one gets checked. Yields when measured cost demands a cached copy verified against its home, or when copies are meant to evolve separately.
-- **Extend the existing concern owner.** When an existing part already owns a concern (routing, permissions, experiment allocation, feature switching), extend it or fix small gaps inside it rather than adding a parallel mechanism or placing the need on an unrelated part — a second path drifts and stays invisible to everything keyed on the owner. Yields when a concrete failure shows the owner cannot express the need without changing what it means.
+- **Extend the existing concern owner.** When a part owns a concern by its purpose (routing, permissions, experiment allocation, feature switching), not merely by exposing a usable API, extend it or fix small gaps inside it rather than adding a parallel mechanism or placing the need on an unrelated part — a second path drifts and stays invisible to everything keyed on the owner. Yields when a concrete failure shows the owner cannot express the need without changing its meaning.
 - **Widen or compose before adding concepts.** Exhaust widening an existing input, setting, or contract — or composing existing mechanisms for the same effect — before adding a new field, setting, mode, abstraction, or domain term, judging by desired effect and carried values rather than the new name — every new concept burdens every caller, reader, guard, and document. Yields when neither can express the need without changing existing meaning or incurring a concrete cost that outweighs the concept, naming the checked parts.
 - **Earn new standing mechanisms.** Add a new standing mechanism (a service, scheduled job, dependency, vendor, or stored state) only when a real current product requirement, failure, abuse, or bill exposes a gap existing parts cannot fill, and choose the narrowest one — every standing mechanism adds ongoing state, cost, and cognitive load. Yields when a law or contract requires it before a gap shows.
-- **Shape for committed plans, not speculation.** Shape a mechanism for committed plans or a second user that exists now (never blocking that path) without building generality nobody has raised — first-user-only shapes get reopened when planned work arrives, while speculative generality weighs down every change. Yields when shaping for the planned path costs clearly more now than adapting later.
+- **Shape for committed plans, not speculation.** Shape a mechanism for committed plans or a second user that exists now (never blocking that path), pulling planned migrations forward over workarounds on the paths they retire, without generality nobody has raised — work shaped only for today gets redone when the plan lands, while speculative generality weighs down every change. Yields when the planned path does not fit or costs clearly more now than adapting later.
 - **Audit guarantees before replacing a working part.** Before replacing or retiring a working part, list what callers rely on from actual code, tests, and behavior rather than a summary, showing how the replacement keeps each guarantee or why it is dropped — unstated guarantees resurface painfully after the switch. Yields for urgent outage or security fixes, listing right after, or when all callers move in one test-pinned change.
-- **Keep caller-specific choices with the caller.** Keep any decision belonging to one caller in that caller rather than the shared path — another caller can then choose differently without disturbing the rest. Holds without a yield; mechanics all callers share alike, such as tracing or retries, belong to no single caller.
+- **Keep caller-specific choices and vocabulary with the caller.** Keep any decision, concept, or user-facing label belonging to one caller in that caller rather than the shared path — another caller can then choose differently and use the shared part without meeting another caller's words. Holds without a yield; mechanics all callers share alike, such as tracing or retries, belong to no single caller.
 - **Keep shared logic pure.** Have shared logic work only from its inputs, including the clock, and return values while entry points perform effects — pure logic behaves identically in tests and replays. Yields where the effect itself is the shared behavior.
 - **Give each lifecycle one transition owner.** Route a record's status changes through one single owner rather than updating status from scattered places — scattered transitions reach states nobody designed. Holds without a yield.
-- **Bound data-driven work.** Cap work whose volume comes from data (per-item calls, model chains, retries) with an explicit count limit, stopping condition, and timeout — unbounded loops overrun budgets and shared systems. Yields for a small fixed set of explicit calls.
+- **Bound data-driven work.** Cap work whose volume comes from data (per-item calls, model chains, retries) with an explicit count limit, stopping condition, and timeout, each set once where that limit is owned; a caller adds no second cap that a verified queue, semaphore, or autoscaler already holds — unbounded loops overrun budgets and shared systems, and a duplicate cap only adds waiting. Yields for a small fixed set of explicit calls.
 - **Give every wait an exit.** Give every external wait a defined way out (completed, retried a bounded number of times, or timed out, failed, or escalated) — waits without exits hang forever. Yields for long-lived listeners such as queue consumers that still stop cleanly on shutdown.
 - **Rehearse migrations with a verified recovery path.** Change irreplaceable data shapes only via a migration rehearsed on a copy with a verified recovery path (rollback or tested backup restore), showing the rehearsal result with the change — a mid-migration failure without recovery strands live data. Yields for regenerable data; drop and rebuild it.
 
@@ -109,7 +109,7 @@ yes, after sharpening an existing line is ruled out.
 - **Organize around the person's task.** Structure surfaces around the person's activity and mental model rather than internal tables or subsystems — exposing internal wiring forces people to learn the machinery. Yields for admin or diagnostic tools meant specifically for inspecting underlying system objects.
 - **Keep task tools calm.** Keep task surfaces correct and calm without artificial hooks pulling people back — they came to finish a task and leave. Yields when people abandon needed tasks unfinished; then design what brings them back to finish.
 - **Build accessible visual surfaces.** Ensure every control works by keyboard, announces a clear screen-reader name, and meets readable contrast and hit-target sizes, showing manual checks for what automated tools miss — an inaccessible surface shuts people out entirely. Yields for a throwaway draft made for reaction, or a change touching none of controls, focus order, semantics, or contrast.
-- **Test against worst real content.** Design and verify surfaces against harsh real content (such as long, empty, numerous, translated, or missing items) rather than tidy samples, showing that check with the change — real content breaks layouts. Yields where content is fixed and known in full.
+- **Inspect real renders against worst real content.** Verify surfaces in actual renders across their target viewports against harsh real content (such as long, empty, numerous, translated, or missing items) rather than judging from code or tidy samples, showing that check with the change — real content breaks layouts. Yields where content and viewport are fixed and known in full; then one render of that content is enough.
 
 When someone asks for what a line here rules out — its reason reaches the case and its yield does
 not apply — ask them first whether the principle has moved or this is an exception, showing the
@@ -135,8 +135,9 @@ yes, after sharpening an existing line is ruled out.
 
 - **Update docs in the same change.** Update documents, comments, and descriptions in the same change as what they describe — stale prose is trusted and misleads readers. Yields for decision records, which preserve what was decided and get superseded rather than edited.
 - **Lead with what the reader must decide or do.** Open documents with what the reader needs to decide or act on, putting background after — readers stop early and read endings least. Yields for searchable reference material and sequential tutorials or narratives that build step by step.
+- **Reports end at the destination.** Fold corrections into the final report and present the verified result, with what was worked around and what is still blocked or left undone, rather than the false starts behind it — readers act on the conclusion, not a transcript of the search. Yields for append-only logs or postmortems where chronology is the deliverable.
 - **Use one term per concept.** Keep one consistent term for each concept across code, UI, and docs — a second name reads like a second thing. Yields when quoting an external source's term marked as theirs.
-- **Write in the reader's vocabulary.** Use words the intended reader already knows — unfamiliar jargon stops reading cold. Yields for a coined project term defined once on first use.
+- **Match the reader's vocabulary and detail level.** Use words the intended reader knows at the detail level they need, keeping internal plumbing (commit hashes, internal IDs, file paths) out of non-technical text — unfamiliar jargon and plumbing stop reading cold. Yields for a coined project term defined once on first use, or when the reader asks for internal detail.
 - **Cut filler for concrete facts.** Replace throat-clearing, empty intensifiers, and unbacked superlatives with concrete facts, actions, or reasons — filler delays the point and sounds like hype. Yields for social greetings or creative writing where warmth or cadence is the point.
 - **Fit voice to the moment.** Keep voice human and consistent while matching stakes (plain facts, accountability, and next steps first during failures, quieter in daily work, and absent from outputs the person presents as their own) — jokes during failures spend trust and brand voice intrudes on daily work. Yields for creative or editorial writing where readers chose that voice.
 
@@ -169,9 +170,10 @@ yes, after sharpening an existing line is ruled out.
 - **Report run count, spread, and power.** Report run count and spread alongside every number, reading differences against baseline noise and sample power and calling results inside noise or underpowered flat reads inconclusive — noisy or underpowered reads prove neither gain nor safety. Holds without a yield.
 - **Verify the candidate actually ran.** Confirm from actual run behavior (not labels or config) that the candidate path executed without cached, skipped, or fallback work standing in, tallying harness failures separately from candidate failures — silent stand-ins and harness crashes distort scores. Yields for identical overhead across arms too small to sway the decision.
 - **Keep graders outside candidate write access.** Keep scoring code, tests, and grading cases out of the candidate run's write access — an optimizer that can edit its scorer can raise numbers without improving the work. Yields when the task itself edits the evaluation, verified by independent review or a frozen baseline.
-- **Read the moving items before acting.** Before acting on a score shift, inspect the individual items that moved, sort them by cause, and show that breakdown — gains can be accidental and drops can match deliberate changes. Yields when no cause breakdown could change the decision.
-- **Pair target gains with opposite-failure checks.** Pair every target metric with a check on the opposite failure (false positives, stay-quiet cases, regressions elsewhere, or added cost) — one-sided metrics reward over-triggering or breaking neighbors. Yields for purely mechanical changes that cannot affect other cases.
+- **Read the moving items before acting.** Before acting on a score shift, inspect the items that moved in every arm that finished, not only the winner, sort them by cause, and show that breakdown — gains can be accidental, drops can match deliberate changes, and only every arm's items show what caused what. Yields when no cause breakdown could change the decision.
+- **Pair target gains with opposite-failure checks.** Pair every target metric with a check on the opposite failure (false positives, stay-quiet cases, regressions elsewhere, or added cost) and on the outcome it stands for — one-sided metrics reward over-triggering or breaking neighbors, and a proxy can rise while its outcome falls. Yields for purely mechanical changes that cannot affect other cases.
 - **Match the acceptance bar to the goal.** Require improvement for quality bets, non-regression for simplifications, and target hits without collateral loss for narrow fixes — using an improvement bar everywhere rejects valuable cleanups. Yields to a safety floor, which holds regardless of goal.
+- **Match evaluation machinery to stakes.** Skip heavy judge stacks for low-stakes internal work, and invest in an AI judge calibrated against human judgment for high-stakes or high-autonomy systems where human review is the bottleneck — over-building slows iteration, while under-building stalls autonomy. Yields when a fast deterministic check already holds the bar.
 - **Measure end-to-end task totals.** Count quality, cost, and time across everything one task triggers, not one isolated call — users and budgets pay the whole bill. Yields when diagnosing a single step.
 - **Score on held-out data.** Never judge a change solely on the data used to tune it; score on a named held-out set — in-sample scores measure recall rather than generalization. Yields when no held-out data exists yet; then label the score in-sample.
 - **Keep raw outputs and settings.** Store raw outputs and exact settings for every run so results can be re-scored under new rules — unrepeatable summaries cannot be audited or reused. Yields where privacy rules or high-volume scale forbid full retention; then keep what policy allows or a representative sample.
@@ -835,7 +837,7 @@ d=.runs/$VERIFY_RUN_ID; test -f "$d/pid" || { echo "no instance for run $VERIFY_
 kill "$(cat "$d/pid")" && rm -f "$d/pid"
 EOF
 chmod +x scripts/serve.sh scripts/stop.sh
-cat > scripts/verify <<'VERIFY_TOOL_V33_EOF'
+cat > scripts/verify <<'VERIFY_TOOL_V34_EOF'
 #!/bin/sh
 # Starts this project's verification tool, verify.mts beside this file: TypeScript that Node
 # 22.18 or newer (23.6 or newer on Node 23) runs directly. `verify --help` says everything else.
@@ -848,9 +850,9 @@ if [ "$major" -lt 22 ] || { [ "$major" -eq 22 ] && [ "$minor" -lt 18 ]; } || { [
   exit 3
 fi
 exec node "$(dirname "$0")/verify.mts" "$@"
-VERIFY_TOOL_V33_EOF
+VERIFY_TOOL_V34_EOF
 chmod +x scripts/verify
-cat > scripts/verify.mts <<'VERIFY_TOOL_V33_EOF'
+cat > scripts/verify.mts <<'VERIFY_TOOL_V34_EOF'
 // verify — this project's one verification harness.
 //
 // Run `verify --help` for everything: what can be checked, how, which checks a change touches,
@@ -2014,7 +2016,7 @@ main(process.argv.slice(2)).then(
     process.exitCode = 1;
   },
 );
-VERIFY_TOOL_V33_EOF
+VERIFY_TOOL_V34_EOF
 cat > verification/harness.md <<'EOF'
 ---
 ask-first: ask

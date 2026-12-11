@@ -340,6 +340,34 @@ def test_a_drive_says_what_it_found_and_keeps_it_here(
     assert run_verify("list", env=env).stdout == "thing  feature\n"
 
 
+# Recipes wrap a long Proves: onto the lines below it, and whoever judges a run reads it from
+# the evidence, so the evidence holds all of it, up to the blank line, field or heading that
+# ends it.
+def test_evidence_keeps_a_wrapped_proves_whole(tmp_path: Path) -> None:
+    scenarios = (
+        "### once\nRun: `true`\nProves: the first half of what it proves\n"
+        "  and the second half.\nCheck: read\n\n"
+        "### two\nRun: `true`\nProves: one line.\n\n"
+        "A note under the scenario, not part of what it proves.\n\n"
+        "#### Aside\nNor is this.\n"
+    )
+    env = {**_harness(tmp_path, "", scenarios), "VERIFY_STAMP": "20260101T000000Z"}
+    result = run_verify("drive", "thing", env=env)
+    assert result.returncode == 0, result.stdout + result.stderr
+    folder = tmp_path / "verification" / "evidence" / "thing"
+    kept = {
+        p.read_text(encoding="utf-8").split("- **Scenario:** ")[1].split("\n")[0]: p
+        for p in folder.glob("*.md")
+    }
+    once = kept["once"].read_text(encoding="utf-8")
+    assert (
+        "- **Proves:** the first half of what it proves and the second half.\n" in once
+    ), once
+    assert "- **Outcome:** passed; its output needs reading" in once, once
+    two = kept["two"].read_text(encoding="utf-8")
+    assert "- **Proves:** one line.\n" in two, two
+
+
 def test_kept_output_carries_no_local_paths(tmp_path: Path) -> None:
     env = _harness(
         tmp_path, "", "### once\nRun: `echo /Users/someone/secret ~/x /tmp/y`\n"
