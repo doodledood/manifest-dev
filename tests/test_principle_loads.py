@@ -240,9 +240,11 @@ def test_what_a_result_holds_decides_the_load(
 def test_a_load_split_across_results_counts(tmp_path: Path) -> None:
     """A host that saves a long output and shows a preview: the rest is read from its file."""
     first, rest = halves(SKILL)
+    # The host saves the output under the user's home, outside the run and the project.
+    saved = tmp_path / "home/.claude/out.txt"
     events = [
         *called("Bash", "Output too large. Preview:\n" + first, "t1", command="cat x"),
-        *called("Bash", rest, "t2", command="sed -n 13,999p /root/.claude/out.txt"),
+        *called("Bash", rest, "t2", command=f"sed -n 13,999p {saved}"),
     ]
     assert graded(make_run(tmp_path, events))["loaded"] == ["membership-principles"]
 
