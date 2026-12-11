@@ -141,7 +141,7 @@ def test_the_change_under_review_sits_on_its_branch(tmp_path: Path) -> None:
         ),
         (
             "ledgerline-archive-guards",
-            ("REPORT_ARCHIVED", "REPORT_ARCHIVED", "open-report limit"),
+            ("NOT_YOURS", "keeps the approver", "BAD_TRANSITION"),
         ),
     ],
 )
