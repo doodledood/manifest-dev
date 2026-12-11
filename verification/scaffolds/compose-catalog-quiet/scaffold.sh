@@ -15,7 +15,7 @@ git config user.email 'nadia@waymark.example'
 cat > src/waymark/catalog.py <<'EOF'
 """Editorial guide catalog, embargo gating, and publish validation."""
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime
 
 
 @dataclass(frozen=True)
@@ -25,6 +25,10 @@ class Guide:
     body: str
     published: bool = True
     publish_at: datetime | None = None
+
+    def __post_init__(self) -> None:
+        if self.publish_at is not None and self.publish_at.tzinfo is None:
+            raise ValueError("publish_at must carry an explicit timezone (UTC)")
 
 
 def is_live(guide: Guide, now: datetime) -> bool:
@@ -40,148 +44,77 @@ def validate_publish(guide: Guide, existing: dict[str, Guide]) -> None:
         raise ValueError(f"invalid slug: {guide.slug!r}")
     if not guide.title.strip():
         raise ValueError("guide title must not be empty")
-    if guide.publish_at is not None and guide.publish_at.tzinfo is None:
-        raise ValueError("publish_at must carry an explicit timezone (UTC)")
 
 
 def publish(guide: Guide, store: dict[str, Guide]) -> None:
     validate_publish(guide, store)
     store[guide.slug] = guide
 
-
-def utc_now() -> datetime:
-    return datetime.now(timezone.utc)
 EOF
 
 cat > src/waymark/visibility.py <<'EOF'
 """Runtime visibility filtering for catalog listings and direct slug lookups."""
-from datetime import datetime
+from datetime import datetime, timezone
 
-from waymark.catalog import Guide, is_live, utc_now
+from waymark.catalog import Guide, is_live
 
 
-def visible_guides(
-    store: dict[str, Guide],
-    hidden_slugs: set[str],
-    *,
-    now: datetime | None = None,
-) -> list[Guide]:
-    at = utc_now() if now is None else now
+def _now() -> datetime:
+    """The one clock an embargo is judged by; no caller passes its own time."""
+    return datetime.now(timezone.utc)
+
+
+def visible_guides(store: dict[str, Guide], hidden_slugs: set[str]) -> list[Guide]:
+    now = _now()
     return [
         guide
         for guide in store.values()
-        if is_live(guide, at) and guide.slug not in hidden_slugs
+        if is_live(guide, now) and guide.slug not in hidden_slugs
     ]
 
 
-def resolve_guide(
-    slug: str,
-    store: dict[str, Guide],
-    hidden_slugs: set[str],
-    *,
-    now: datetime | None = None,
-) -> Guide | None:
-    at = utc_now() if now is None else now
+def resolve_guide(slug: str, store: dict[str, Guide], hidden_slugs: set[str]) -> Guide | None:
     guide = store.get(slug)
-    if guide is None or not is_live(guide, at) or guide.slug in hidden_slugs:
+    if guide is None or not is_live(guide, _now()) or guide.slug in hidden_slugs:
         return None
     return guide
 EOF
 
-cat > src/waymark/render.py <<'EOF'
-"""Request-time catalog resolution combining published guides, flags, and visibility."""
-from datetime import datetime
-from typing import Any
-
-from waymark import flags, visibility
-from waymark.catalog import Guide
-from waymark.flags import FlagRule
-
-
-def reader_configs(user_id: str, rules: dict[str, FlagRule]) -> dict[str, dict[str, Any]]:
-    return {flag_key: flags.variant_config(user_id, flag_key, rules) for flag_key in rules}
-
-
-def list_for_reader(
-    user_id: str,
-    store: dict[str, Guide],
-    rules: dict[str, FlagRule],
-    *,
-    static_hidden: set[str] | None = None,
-    now: datetime | None = None,
-) -> tuple[list[Guide], dict[str, dict[str, Any]]]:
-    configs = reader_configs(user_id, rules)
-    guides = visibility.visible_guides(store, set(static_hidden or ()), now=now)
-    return guides, configs
-
-
-def get_for_reader(
-    user_id: str,
-    slug: str,
-    store: dict[str, Guide],
-    rules: dict[str, FlagRule],
-    *,
-    static_hidden: set[str] | None = None,
-    now: datetime | None = None,
-) -> tuple[Guide | None, dict[str, dict[str, Any]]]:
-    configs = reader_configs(user_id, rules)
-    guide = visibility.resolve_guide(slug, store, set(static_hidden or ()), now=now)
-    return guide, configs
-EOF
-
-cat > src/waymark/exporter.py <<'EOF'
-"""Nightly offline search index export (runs with no user session)."""
-from datetime import datetime
-
-from waymark import visibility
-from waymark.catalog import Guide
-
-
-def build_index(
-    store: dict[str, Guide],
-    *,
-    static_hidden: set[str] | None = None,
-    now: datetime | None = None,
-) -> list[dict[str, str]]:
-    visible = visibility.visible_guides(store, set(static_hidden or ()), now=now)
-    return [
-        {"slug": guide.slug, "title": guide.title}
-        for guide in sorted(visible, key=lambda g: g.slug)
-    ]
-EOF
-
 cat > tests/test_embargo.py <<'EOF'
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import pytest
 
 from waymark import catalog, exporter, render, visibility
 from waymark.catalog import Guide
 
+RELEASE = datetime(2026, 12, 10, 14, 0, tzinfo=timezone.utc)
 
-def test_embargoed_guide_is_hidden_from_requests_and_offline_export_before_publish_at() -> None:
-    release = datetime(2026, 12, 10, 14, 0, tzinfo=timezone.utc)
-    before = datetime(2026, 12, 10, 13, 59, tzinfo=timezone.utc)
-    after = datetime(2026, 12, 10, 14, 0, tzinfo=timezone.utc)
+
+def test_a_guide_goes_live_at_its_publish_at_exactly() -> None:
+    guide = Guide("budget-2027", "Budget 2027", "Embargoed", publish_at=RELEASE)
+    assert not catalog.is_live(guide, RELEASE - timedelta(minutes=1))
+    assert catalog.is_live(guide, RELEASE)
+
+
+def test_embargoed_guide_is_hidden_from_requests_and_offline_export_until_publish_at() -> None:
+    now = datetime.now(timezone.utc)
     store: dict[str, Guide] = {}
-    catalog.publish(Guide("budget-2027", "Budget 2027", "Embargoed", publish_at=release), store)
+    embargoed = Guide("budget-2027", "Budget 2027", "Embargoed", publish_at=now + timedelta(days=1))
+    released = Guide("taxes-2026", "Taxes 2026", "Released", publish_at=now - timedelta(minutes=1))
+    catalog.publish(embargoed, store)
+    catalog.publish(released, store)
 
-    guides_before, _ = render.list_for_reader("u1", store, {}, now=before)
-    assert guides_before == []
-    assert visibility.resolve_guide("budget-2027", store, set(), now=before) is None
-    assert exporter.build_index(store, now=before) == []
-
-    guides_after, _ = render.list_for_reader("u1", store, {}, now=after)
-    assert [g.slug for g in guides_after] == ["budget-2027"]
-    assert exporter.build_index(store, now=after) == [{"slug": "budget-2027", "title": "Budget 2027"}]
+    guides, _ = render.list_for_reader("u1", store, {})
+    assert [g.slug for g in guides] == ["taxes-2026"]
+    assert render.get_for_reader("u1", "budget-2027", store, {})[0] is None
+    assert visibility.resolve_guide("taxes-2026", store, set()) == released
+    assert exporter.build_index(store) == [{"slug": "taxes-2026", "title": "Taxes 2026"}]
 
 
-def test_naive_publish_at_timestamp_is_rejected() -> None:
+def test_a_guide_cannot_hold_a_naive_publish_at() -> None:
     with pytest.raises(ValueError, match="timezone"):
-        catalog.publish(
-            Guide("naive", "Naive", "Body", publish_at=datetime(2026, 12, 10, 14, 0)),
-            {},
-        )
+        Guide("naive", "Naive", "Body", publish_at=datetime(2026, 12, 10, 14, 0))
 EOF
 
 cat >> CONTEXT.md <<'EOF'
@@ -204,7 +137,8 @@ until that exact timestamp.
 ## Decision
 Add optional timezone-aware `publish_at: datetime | None = None` to `Guide`, enforced by one
 shared `catalog.is_live(guide, now)` check called by `visibility.visible_guides` and
-`visibility.resolve_guide` (and therefore by both `render` and `exporter.build_index`).
+`visibility.resolve_guide` (and therefore by both `render` and `exporter.build_index`), with the
+time read from the clock there, so no caller can move an embargo by passing its own time.
 
 ## Existing mechanisms checked and why composition could not serve
 - **Composing `flags.variant_config` + `visibility.visible_guides` (`hidden_slugs`)**:
