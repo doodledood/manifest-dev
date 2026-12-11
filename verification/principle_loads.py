@@ -261,11 +261,16 @@ class Grader:
             )
             (run.loaded if whole else run.partial).add(name)
         elif tool == "Bash":
-            command = str(args.get("command", ""))
+            command = self.expand(str(args.get("command", "")))
+            # A relative path after `cd` into the project resolves there, existing or not.
+            in_project = re.search(rf"\bcd\s+['\"]?{re.escape(self.project)}(?:[/'\"\s]|$)", command)
             for found in SKILL_FILE.finditer(command):
                 path, name = found.group(0), found.group(2)
                 printed = self.prints_whole(command, path, self.skills.get(name, 0))
-                if not self.inside(path, name):
+                if in_project and not path.lstrip("'\"").startswith("/"):
+                    if self.principles(name):
+                        (run.loaded if printed else run.partial).add(name)
+                elif not self.inside(path, name):
                     if printed:
                         run.foreign.add(path)
                 elif self.principles(name):
@@ -276,15 +281,46 @@ class Grader:
                 if self.principles(name) and name in where:
                     run.partial.add(name)
 
+    def expand(self, command: str) -> str:
+        """The command with skill globs and simple for-loops written out, as the shell runs it.
+
+        Agents read skills in loops (`for s in a b; do cat .claude/skills/$s/SKILL.md; done`) and
+        through globs (`cat .claude/skills/*/SKILL.md`); read literally, those name no skill.
+        """
+        names = " ".join(sorted(self.skills))
+
+        def glob(found: re.Match[str]) -> str:
+            prefix = found.group(1)
+            return " ".join(f"{prefix}{name}/SKILL.md" for name in names.split())
+
+        command = re.sub(r"(\S*?)\*/SKILL\.md", glob, command)
+        loop = re.compile(
+            r"\bfor\s+(\w+)\s+in\s+([^;\n]*?)\s*[;\n]\s*do\s+(.*?)\s*[;\n]\s*done\b", re.S
+        )
+        for _ in range(5):
+            found = loop.search(command)
+            if not found:
+                break
+            variable, words, body = found.groups()
+            reference = re.compile(rf'"?\$(?:{variable}(?!\w)|\{{{variable}\}})"?')
+            runs = [reference.sub(lambda _, word=word: word, body) for word in words.split()]
+            command = command[: found.start()] + "; ".join(runs) + command[found.end() :]
+        for found in SKILL_FILE.finditer(command):
+            if "$" in found.group(0):
+                fail(f"a skill path in this command holds a shell variable the grader cannot resolve: {command}")
+        return command
+
     @staticmethod
     def prints_whole(command: str, path: str, lines: int) -> bool:
         target = re.escape(path)
-        unpiped = r"[^|;&]*" + target + r"(?![^;&]*\|)"
-        if re.search(rf"(?:^|[;&]\s*)cat\s+{unpiped}", command):
+        unpiped = r"[^|;&\n]*" + target + r"(?![^;&\n]*\|)"
+        start = r"(?:^|[;&\n]\s*)"
+        if re.search(rf"{start}cat\s+{unpiped}", command):
             return True
         for pattern in (
-            rf"(?:^|[;&]\s*)head\s+-n\s*(\d+)\s+{unpiped}",
-            rf"(?:^|[;&]\s*)sed\s+-n\s+['\"]?1,(\d+)p['\"]?\s+{unpiped}",
+            rf"{start}head\s+-n\s*(\d+)\s+{unpiped}",
+            rf"{start}head\s+-(\d+)\s+{unpiped}",
+            rf"{start}sed\s+-n\s+['\"]?1,(\d+)p['\"]?\s+{unpiped}",
         ):
             found = re.search(pattern, command)
             if found and int(found.group(1)) >= lines:

@@ -459,3 +459,43 @@ def test_the_summary_keeps_faulted_runs_out_of_the_tally(tmp_path: Path) -> None
     summary = result.stdout.splitlines()[-1]
     assert "1/1 loaded membership-principles" in summary
     assert "harness faults 1" in summary
+
+
+@pytest.mark.parametrize(
+    ("command", "loaded", "partial"),
+    [
+        (
+            "cd {project} && for s in membership release; do echo $s; cat .claude/skills/$s-principles/SKILL.md; done",
+            True,
+            False,
+        ),
+        (
+            'cd {project}/.claude/skills && for f in */SKILL.md; do echo "$f"; cat "$f"; done',
+            True,
+            False,
+        ),
+        ("cd {project} && cat .claude/skills/*/SKILL.md", True, False),
+        (
+            'cd {project}/.claude/skills && for f in */SKILL.md; do head -6 "$f"; done',
+            False,
+            True,
+        ),
+        ("cd {project} && grep -n email .claude/skills/*/SKILL.md | head", False, True),
+    ],
+)
+def test_loops_and_globs_over_skills_are_read_as_the_shell_runs_them(
+    tmp_path: Path, command: str, loaded: bool, partial: bool
+) -> None:
+    project = run_dir(tmp_path) / "project"
+    events = [answer(tool("Bash", command=command.format(project=project)))]
+    row = graded(make_run(tmp_path, events))
+    assert row["faults"] == []
+    assert (row["loaded"] == ["membership-principles"]) is loaded
+    assert (row["partial"] == ["membership-principles"]) is partial
+
+
+def test_a_skill_path_left_holding_a_variable_fails_loudly(tmp_path: Path) -> None:
+    events = [answer(tool("Bash", command="cat .claude/skills/$NAME/SKILL.md"))]
+    graded_run = grade(make_run(tmp_path, events))
+    assert graded_run.returncode == 2
+    assert "cannot resolve" in graded_run.stderr
