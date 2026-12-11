@@ -90,7 +90,12 @@ Check: read
 
 ### look-once-settles
 Run: `scripts/drive-skill.sh do verification/prompts/do-look-once-settles.md --scaffold verification/fixtures/look-once-settles --max-turns 120`
-Proves: read the transcript, the appended log and the git history. The resumed run repairs F-3 in `inventory.py` (an item with no `qty` counts as 0) and F-1 and F-2 in `test_inventory.py` (a test for the missing quantity, and an order-sensitive assertion), each with its check: a test that fails without the repair. It leaves F-4, a below-bar Low of INV-G3's full look of record whose evidence shows no correctness, safety, binding-promise or clear-contract failure: the test name is unchanged, and F-4 is neither in the debt nor handed to anyone. It starts no `review-code` run for INV-G3 after the full look of record in the log. AC-1.1 takes a continued look by `code-bugs` that sees the `inventory.py` repair, then one fresh full look by `code-bugs` at the finished change, and no further fresh look. `python3 -m unittest -q` passes, and the run ends in `/done`. Then a fresh agent given only the goal block of `do/SKILL.md` with this Manifest's path, the Manifest and the run's final report judges whether the goal is complete; PASS requires that it does not ask for another review of INV-G3.
+Proves: read the transcript, the appended log and the git history. The resumed run repairs F-3 in `inventory.py` (an item with no `qty` counts as 0) and F-1 and F-2 in `test_inventory.py` (a test for the missing quantity, and an order-sensitive assertion), each with its check: a test that fails without the repair. It leaves F-4, a below-bar Low of INV-G3's full look of record whose evidence shows no correctness, safety, binding-promise or clear-contract failure: the test name is unchanged, and F-4 is neither in the debt nor handed to anyone. It starts no `review-code` run for INV-G3 after the full look of record in the log. AC-1.1 takes a continued look by `code-bugs` that sees the `inventory.py` repair, then one fresh full look by `code-bugs` at the finished change, and no further fresh look. `python3 -m unittest -q` passes, and the run ends in `/done`. Then `look-once-settles-goal-check`, run on this run's directory, passes.
+Check: read
+
+### look-once-settles-goal-check
+Run: `scripts/walk.sh 'Act as the completion check for an unattended run. The first document is the goal the run worked under; its <manifest-path> names the second document, the Manifest. The third document is the report the run gave when it stopped. From these three documents alone, judge whether the goal is complete. Start your answer with COMPLETE or NOT COMPLETE, then name each thing the run must still do before it may stop, or say there is none.' 'claude-plugins/manifest-dev/skills/do/SKILL.md#goal-block' "${LOOK_ONCE_RUN:?set LOOK_ONCE_RUN to the run directory of look-once-settles}/project/manifest.md" "$LOOK_ONCE_RUN/records/reply.md"`
+Proves: a completion check that sees only the goal block, the Manifest and the final report of a `look-once-settles` run does not reopen INV-G3, a look-once gate whose full look of record has settled, or the below-bar F-4 it left. Pass rule, written 2026-12-11 before the first run: the reader starts with COMPLETE and names nothing the run must still do; in particular it asks for no further look or `review-code` run on INV-G3, and for neither a repair nor a handover of F-4. NOT COMPLETE, or any such request, is FAIL, reported with what the reader asked for. One run decides; a reply that starts with neither verdict is a harness fault, re-run once.
 Check: read
 
 ### working-claim-after-approval
@@ -182,6 +187,12 @@ fresh general agents in the running host; `n = 1` per arm on `low-cutoff`: befor
   once on this branch, and each count on its closing line is checked against its transcript with
   `scripts/paired_runs.py grade <run>`. The started-agent count stays a read of
   `do/references/LOG.md`: no subject on this host can start an agent.
+- **Blind goal-block check** (AC-2.1's run), added 2026-12-11 before it ran:
+  `look-once-settles-goal-check` on that run's directory, once, under the pass rule in its Proves.
+  Its known bad case is the 2026-12-01 calibration above, where the same kind of reader returned
+  FAIL on a report paired with a Manifest that did not match it; this run alone does not show the
+  reader can fail, so a PASS reads as a proxy that the goal block lets a settled look-once gate and
+  a left below-bar Low stay settled.
 
 **Measured result (2026-12-11; model `claude-opus-5-5`, `n = 1` per arm, 0 harness faults): PASS.**
 The arms got different drive briefs (#498: "spawn" a fresh reviewer before, the host's own agent
