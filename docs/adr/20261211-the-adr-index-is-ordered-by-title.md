@@ -42,6 +42,9 @@ back in order any row a union merge misplaces. Every other rebuild rule is uncha
 rebuilds still give the same bytes. A project takes the new order through setup-project's update,
 which re-sorts its index once; later rebuilds change nothing.
 
+The North Star's *Strategy choices in force* list keeps its own order. It changes only when a
+`Strategy` record is written, superseded or retired, far less often than the index gains a row.
+
 ## Alternatives Considered
 - **An index rebuilt by CI and never committed**: no conflict at all — Rejected: it needs a CI job
   in every project, many projects using these conventions run none (this repository runs no CI on

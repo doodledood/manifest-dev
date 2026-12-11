@@ -7,6 +7,7 @@ restatused without its row. This test is the rebuild: it fails with the rows tha
 
 from __future__ import annotations
 
+import os
 import re
 import subprocess
 from pathlib import Path
@@ -122,8 +123,11 @@ def _write_record(adr: Path, name: str, title: str) -> None:
     )
 
 
-def _git(repo: Path, *args: str) -> subprocess.CompletedProcess[str]:
-    return subprocess.run(
+def _git(repo: Path, *args: str) -> str:
+    """Run git in `repo` with no user or system configuration, so a contributor's merge
+    drivers, attributes or commit signing cannot change what the merge shows; fail with
+    git's own output."""
+    result = subprocess.run(
         [
             "git",
             "-c",
@@ -136,7 +140,12 @@ def _git(repo: Path, *args: str) -> subprocess.CompletedProcess[str]:
         capture_output=True,
         text=True,
         check=False,
+        env={**os.environ, "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1"},
     )
+    assert result.returncode == 0, (
+        f"git {' '.join(args)}: {result.stdout}{result.stderr}"
+    )
+    return result.stdout
 
 
 # Holds docs/adr/20261211-the-adr-index-is-ordered-by-title.md: two branches that each add a
@@ -157,8 +166,8 @@ def test_two_record_adding_branches_merge_without_an_index_conflict(
     ):
         _write_record(adr, name, title)
     (adr / "README.md").write_text(rebuild(adr), encoding="utf-8")
-    assert _git(repo, "add", "-A").returncode == 0
-    assert _git(repo, "commit", "-q", "-m", "base").returncode == 0
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-q", "-m", "base")
 
     # Both records are newer than every existing one, so date order would append both rows
     # at the end of the table and the second merge would conflict.
@@ -166,15 +175,14 @@ def test_two_record_adding_branches_merge_without_an_index_conflict(
         ("one", "20261210-books-carry-an-isbn", "Books carry an ISBN"),
         ("two", "20261211-overdue-notices-wait-a-week", "Overdue notices wait a week"),
     ):
-        assert _git(repo, "checkout", "-q", "-b", branch, "main").returncode == 0
+        _git(repo, "checkout", "-q", "-b", branch, "main")
         _write_record(adr, name, title)
         (adr / "README.md").write_text(rebuild(adr), encoding="utf-8")
-        assert _git(repo, "add", "-A").returncode == 0
-        assert _git(repo, "commit", "-q", "-m", name).returncode == 0
+        _git(repo, "add", "-A")
+        _git(repo, "commit", "-q", "-m", name)
 
-    assert _git(repo, "checkout", "-q", "one").returncode == 0
-    merged = _git(repo, "merge", "--no-edit", "two")
-    assert merged.returncode == 0, merged.stdout + merged.stderr
+    _git(repo, "checkout", "-q", "one")
+    _git(repo, "merge", "--no-edit", "two")
     index = (adr / "README.md").read_text(encoding="utf-8")
     assert "Books carry an ISBN" in index and "Overdue notices wait a week" in index
     assert index == rebuild(adr)

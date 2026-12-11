@@ -39,7 +39,8 @@ The full statement, word for word in `ticket-up/references/AUTHORITY.md`, the sh
 Every other surface that states the held rule in short — the shared *The project's direction*
 block every skill that makes calls or reports findings carries, the decision-record bullet of the
 context file setup-project emits and of this repository's context file, the glossary's *Decision
-Record* entry, and figure-out's autonomous mode — carries one same clause:
+Record* entry, and figure-out's autonomous mode — carries one same clause, and the help skill's
+glossary restates it in its own simplified English:
 
 > A held record binds its reason and the trade-off it settled, not a specific it names only as one
 > way to meet them: a run may change that specific while the reason holds, naming the record and

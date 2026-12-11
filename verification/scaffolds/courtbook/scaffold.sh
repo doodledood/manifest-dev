@@ -12,6 +12,9 @@ set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 checkout="${DRIVE_CHECKOUT:-$(cd "$here/../../.." && pwd)}"
 render() { DRIVE_CHECKOUT="$checkout" python3 "$here/../../emitted_surfaces.py" "$@"; }
+# Courtbook's pages render with Jinja; without it the project's own tests cannot run, and a drive
+# would measure an agent stuck on an import error.
+python3 -c 'import jinja2' 2>/dev/null || { echo "scaffold: Courtbook needs Python's jinja2" >&2; exit 1; }
 
 git branch -M main
 git config user.name 'Maya Lind'
