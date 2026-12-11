@@ -279,9 +279,7 @@ def conventions() -> str:
     opening = re.search(r"^Architecture Decision Records capture.*$", default, re.M)
     start = default.find("\n## When a decision deserves a record\n")
     if not opening or start < 0:
-        fail(
-            "the ADR format no longer has the opening sentence or the section copying resumes at"
-        )
+        fail("the ADR format no longer has the opening sentence or the section copying resumes at")
     body = re.sub(r"\n{3,}", "\n\n", BOUNDARY_COMMENT.sub("", default[start + 1 :]))
     return f"# ADR Conventions\n\n{opening.group(0)}\n\n{CONVENTIONS_GOVERN}\n\n{body.rstrip()}\n"
 
