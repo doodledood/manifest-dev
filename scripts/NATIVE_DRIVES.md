@@ -74,11 +74,14 @@ with the thing under test removed, and report the comparison as relative.
 
 Use this method when the question is what an agent does with a project's context file on its own,
 such as how often a pointer line makes it load a skill, and a comparison on a shared background
-does not answer it. Every host reads the context file of the folder a session starts in, so a
-session started there has the scratch project's file as its own and nothing of this repository's.
+does not answer it. A host reads the context file of the folder a session starts in (Claude Code
+its `CLAUDE.md`, Codex its `AGENTS.md`), so a session started there has the scratch project's file
+as its own and nothing of this repository's.
 
-1. Prepare the run with the scenario's command, but without `--context-file`: the session loads the
-   file itself. Use one run directory per session.
+1. Prepare the run by running the scenario's `Run` command yourself, in the environment the
+   scenario names (`SURFACES_AT`, `MODEL`), with `--context-file` left out: the session loads the
+   file itself. It stops with `HOST_AGENT_REQUEST` as in step 2 above. Use one run directory per
+   session.
 2. Check that no folder above `RUN_DIRECTORY/project`, the home folder included, holds a context
    file the host would also read; the evidence store itself writes none.
 3. Start a new session of the host with `RUN_DIRECTORY/project` as its working folder: launch a
@@ -86,11 +89,16 @@ session started there has the scratch project's file as its own and nothing of t
    web host. Starting it is the person's step, or a platform's that can open sessions; a general
    agent started from another session does not count. Set the requested model in that session.
 4. Send `worker-prompt.md` as its first message and later `turns` in order. Save the reply, the
-   session identity and, where grading reads tool calls, the session's transcript as
+   session identity and, where grading reads tool calls, the session's own transcript (on Claude
+   Code, the session's file under `~/.claude/projects/`) as
    `RUN_DIRECTORY/records/host-transcript.jsonl`.
-5. Record and resume as in steps 5 and 6 above. A grader that checks the forced first read of
-   `--context-file` does not apply; check instead that the session's own record shows the project's
-   context file loaded.
+5. Record each reply as in step 5 above. Resume by running the same command again, still without
+   `--context-file`, with `MANIFEST_DEV_DRIVE_RUN=RUN_DIRECTORY`: a resume through
+   `scripts/verify drive` adds the flag back and no longer matches the request.
+6. Check that the session's own record shows the project's context file loaded; here no forced
+   first read stands in for it. `verification/principle_loads.py` grades only `--context-file`
+   runs and refuses any other, so read such a run's loads from its transcript, or give the grader
+   a mode for these runs first.
 
 User-level instructions and skills still load in that session (on Claude Code, `~/.claude/CLAUDE.md`
 and the user's skills and plugins; other hosts have their own). The rate holds for that user's
