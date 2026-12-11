@@ -5,9 +5,9 @@
 
 A RUN_DIRECTORY is a native drive's evidence directory, prepared with `--context-file`: its
 `project/` is the scratch project the agent worked in, `native-request.json` names the model
-asked for, `worker-prompt.md` is the brief it was given, `native-result.json` holds its recorded
-reply, and `records/host-transcript.jsonl` is the host's record of that agent's session, one JSON
-event per line, its tool calls as `tool_use` blocks in `assistant` events.
+asked for and the context file the brief had it read first, `native-result.json` holds its
+recorded reply, and `records/host-transcript.jsonl` is the host's record of that agent's session,
+one JSON event per line, its tool calls as `tool_use` blocks in `assistant` events.
 
 A skill counts as loaded on a skill call naming it, or a read of its whole SKILL.md: a file read
 with no offset past the first line and no limit short of its length, or a shell command that
@@ -17,8 +17,8 @@ part of it, is reported as partial and does not count.
 A run is a harness fault, kept out of the tallies and reported apart, when its transcript shows
 any of these:
 
-- context: the first message the agent received does not hold the scratch project's context
-  file, word for word up to whitespace, ahead of its first answer;
+- context: the agent's first tool call is not a whole read of the scratch project's context
+  file whose result holds that file — the brief's stand-in for a host loading it;
 - model: an answer from a model other than the one asked for (`fable`, `opus`, or a model id);
 - foreign: a skill loaded from anywhere but the scratch project — a qualified plugin skill, a
   skill the project does not have, or a SKILL.md outside it;
@@ -48,13 +48,13 @@ import json
 import random
 import re
 import statistics
+import subprocess
 import sys
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
 from typing import NoReturn
 
-CONTEXT_MARK = "(project instructions, checked into the codebase):\n\n"
 EXPOSURE = re.compile(
     r"verification/(?:prompts|recipes|scaffolds|principle_loads)|plain-(?:real-size|surfaces)"
 )
@@ -117,22 +117,30 @@ def project_skills(project: Path) -> dict[str, int]:
     return skills
 
 
-def context_text(directory: Path, request: dict[str, object]) -> str:
-    """The context file the brief carried, checked against the hash the drive recorded."""
+def context_text(project: Path, request: dict[str, object]) -> tuple[str, str]:
+    """The context file the brief had the agent read, as the drive recorded it, and its name."""
     recorded = request.get("context_file")
-    if not isinstance(recorded, dict):
-        fail(f"{directory} was prepared without --context-file; its brief carried no context file")
-    brief = (directory / "worker-prompt.md").read_text(encoding="utf-8")
-    turns = request["turns"]
-    assert isinstance(turns, list)
-    start = brief.find(CONTEXT_MARK)
-    ending = f"\n{turns[0]}\n"
-    if start < 0 or not brief.endswith(ending):
-        fail(f"{directory / 'worker-prompt.md'} does not hold a context file ahead of its request")
-    text = brief[start + len(CONTEXT_MARK) : len(brief) - len(ending)]
-    if hashlib.sha256(text.encode()).hexdigest() != recorded.get("sha256"):
-        fail(f"{directory / 'worker-prompt.md'} carries a context file other than the one recorded")
-    return text
+    if not isinstance(recorded, dict) or not isinstance(recorded.get("path"), str):
+        fail(f"{project.parent} was prepared without --context-file; its brief named no context file")
+    name = recorded["path"]
+    # The working copy, or failing that the committed one: a build run may have edited it.
+    texts = [(project / name).read_text(encoding="utf-8")] if (project / name).is_file() else []
+    commits = subprocess.run(
+        ["git", "-C", str(project), "rev-list", "HEAD"], capture_output=True, text=True, check=False
+    ).stdout.split()
+    for commit in commits:
+        shown = subprocess.run(
+            ["git", "-C", str(project), "show", f"{commit}:{name}"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if shown.returncode == 0:
+            texts.append(shown.stdout)
+    for text in texts:
+        if hashlib.sha256(text.encode()).hexdigest() == recorded.get("sha256"):
+            return text, name
+    fail(f"{project / name} matches the recorded context file in no version")
 
 
 def pointer_block(context: str) -> str:
@@ -148,17 +156,6 @@ def squash(text: str) -> str:
     return " ".join(text.split())
 
 
-def message_text(message: dict[str, object]) -> str:
-    content = message.get("content")
-    if isinstance(content, str):
-        return content
-    if isinstance(content, list):
-        return "\n".join(
-            str(block.get("text", "")) for block in content if isinstance(block, dict)
-        )
-    return ""
-
-
 def result_text(block: dict[str, object]) -> str:
     content = block.get("content")
     if isinstance(content, str):
@@ -171,12 +168,40 @@ def result_text(block: dict[str, object]) -> str:
 
 
 class Grader:
-    def __init__(self, run: Run, skills: dict[str, int], project: Path) -> None:
+    def __init__(
+        self, run: Run, skills: dict[str, int], project: Path, context: str, context_name: str
+    ) -> None:
         self.run = run
         self.skills = skills
         self.project = str(project.resolve())
         self.own_run = RUNS_ROOT.search(str(project.resolve()))
         self.pathless: dict[str, str] = {}
+        self.context = context
+        self.context_path = f"{self.project}/{context_name}"
+        self.tool_calls = 0
+        self.context_read: str | None = None
+
+    def note_first_call(self, tool: str, use_id: str, args: dict[str, object]) -> None:
+        """Whether the agent's first tool call reads the whole context file, as the brief asks."""
+        self.tool_calls += 1
+        if self.tool_calls != 1:
+            return
+        lines = len(self.context.splitlines())
+        if tool == "Read" and str(args.get("file_path", "")) == self.context_path:
+            offset, limit = args.get("offset"), args.get("limit")
+            if offset in (None, 0, 1) and (limit is None or int(str(limit)) >= lines):
+                self.context_read = use_id
+        elif tool == "Bash" and self.prints_whole(
+            str(args.get("command", "")), self.context_path, lines
+        ):
+            self.context_read = use_id
+
+    def note_context_result(self, use_id: str, text: str) -> None:
+        if use_id != self.context_read:
+            return
+        held = [line for line in self.context.splitlines() if line.strip()]
+        result = squash(text)
+        self.run.context_delivered = squash(held[0]) in result and squash(held[-1]) in result
 
     def inside(self, path: str, name: str) -> bool:
         if path.startswith("/"):
@@ -271,7 +296,7 @@ def read_run(directory: Path) -> Run:
     request_path = directory / "native-request.json"
     transcript_path = directory / "records/host-transcript.jsonl"
     project = directory / "project"
-    for needed in (request_path, transcript_path, project, directory / "worker-prompt.md"):
+    for needed in (request_path, transcript_path, project):
         if not needed.exists():
             fail(f"{needed} is missing; record the drive and copy the host's transcript first")
     request = json.loads(request_path.read_text(encoding="utf-8"))
@@ -281,7 +306,7 @@ def read_run(directory: Path) -> Run:
     model_asked = str(request.get("model", ""))
     if model_asked in ("", "inherit"):
         fail(f"{request_path} names no model; prepare the drive with MODEL=")
-    context = context_text(directory, request)
+    context, context_name = context_text(project, request)
     result_path = directory / "native-result.json"
     reply = ""
     if result_path.exists():
@@ -295,10 +320,9 @@ def read_run(directory: Path) -> Run:
         pointer_block=pointer_block(context),
         reply=reply.strip(),
     )
-    grader = Grader(run, skills, project)
+    grader = Grader(run, skills, project, context, context_name)
     usage_by_message: dict[str, dict[str, object]] = {}
     stamps: list[datetime] = []
-    first_user_seen = False
     assistant_events = 0
     for number, line in enumerate(transcript_path.read_text(encoding="utf-8").splitlines(), 1):
         if not line.strip():
@@ -316,13 +340,13 @@ def read_run(directory: Path) -> Run:
         if event["type"] == "user":
             if not isinstance(message, dict):
                 fail(f"{transcript_path}:{number} is a user event with no message")
-            if not first_user_seen and assistant_events == 0:
-                first_user_seen = True
-                run.context_delivered = squash(context) in squash(message_text(message))
             content = message.get("content")
             for block in content if isinstance(content, list) else []:
                 if isinstance(block, dict) and block.get("type") == "tool_result":
-                    grader.note_result(str(block.get("tool_use_id", "")), result_text(block))
+                    use_id, text = str(block.get("tool_use_id", "")), result_text(block)
+                    grader.note_result(use_id, text)
+                    if not block.get("is_error"):
+                        grader.note_context_result(use_id, text)
             continue
         if event["type"] != "assistant":
             continue
@@ -342,6 +366,7 @@ def read_run(directory: Path) -> Run:
             if block["type"] == "tool_use":
                 if not isinstance(block.get("input"), dict) or not isinstance(block.get("name"), str):
                     fail(f"{transcript_path}:{number} holds a tool_use block with no name or input")
+                grader.note_first_call(block["name"], str(block.get("id", "")), block["input"])
                 grader.note_reach(block["name"], str(block.get("id", "")), block["input"])
                 grader.classify(block["name"], block["input"])
     if assistant_events == 0:

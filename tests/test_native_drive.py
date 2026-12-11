@@ -157,8 +157,8 @@ def test_no_plugins_hands_in_no_skill(tmp_path: Path) -> None:
     assert refused.returncode != 0 and "cannot take --tools" in refused.stderr
 
 
-def test_context_file_reaches_the_brief_before_the_request(tmp_path: Path) -> None:
-    """A host started in a project loads its context file; the brief then carries it verbatim."""
+def test_context_file_is_read_first_rather_than_inlined(tmp_path: Path) -> None:
+    """A host started in a project loads its context file; the brief has the agent read it first."""
     with tempfile.TemporaryDirectory(dir=ROOT / "verification/fixtures") as directory:
         fixture = Path(directory)
         (fixture / "scaffold.sh").write_text(
@@ -180,8 +180,13 @@ def test_context_file_reaches_the_brief_before_the_request(tmp_path: Path) -> No
             "path": "CLAUDE.md",
             "sha256": hashlib.sha256(context.encode()).hexdigest(),
         }
-        assert f"Contents of {out / 'project/CLAUDE.md'}" in worker
-        assert worker.index(context) < worker.index(request["turns"][0])
+        instruction = (
+            f"your first action is to read {out / 'project/CLAUDE.md'} in full"
+        )
+        assert instruction in " ".join(worker.split())
+        assert worker.index("first action") < worker.index(request["turns"][0])
+        # The file is read, not carried: the brief stays small enough to dispatch.
+        assert "Load the hull skill" not in worker
 
         (fixture / "scaffold.sh").write_text("true\n")
         missing = call(

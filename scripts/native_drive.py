@@ -53,8 +53,10 @@ def parse() -> argparse.Namespace:
     # An agent with none of this repository's plugins, for a scenario about what a project's own
     # files make any agent do.
     parser.add_argument("--no-plugins", action="store_true")
-    # Hand the agent the scratch project's context file in its brief, as a host started in that
-    # project loads it into every session, rather than leaving it to be found or not.
+    # Have the agent read the scratch project's context file before anything else, standing in
+    # for the host loading it into every session started in that project, rather than leaving it
+    # to be found or not. A read, not the file inlined: a brief passes through the dispatching
+    # agent's own output, so it has to stay small.
     parser.add_argument("--context-file", action="store_true")
     parser.add_argument("--max-turns", type=int, default=40)
     parser.add_argument("--dry-run", action="store_true")
@@ -265,9 +267,10 @@ Use these copies for any skill the task calls for; scripts inside them are avail
             "sha256": digest(found[0].read_bytes()),
         }
         context = (
-            "This host loads the project's context file into every session started in it:\n\n"
-            f"Contents of {found[0]} (project instructions, checked into the codebase):\n\n"
-            f"{found[0].read_text()}\n"
+            "This host loads the project's context file into every session started in it. Here\n"
+            f"it arrives by a read: your first action is to read {found[0]} in full, in\n"
+            "one read, and to treat its contents as that loaded file — the project's instructions,\n"
+            "checked into the codebase.\n\n"
         )
     worker = f"""Working directory: {project}
 {skills}

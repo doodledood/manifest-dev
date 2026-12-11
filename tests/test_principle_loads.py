@@ -18,7 +18,6 @@ import pytest
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 GRADER = REPO_ROOT / "verification/principle_loads.py"
-MARK = "(project instructions, checked into the codebase):\n\n"
 CONTEXT = """# Moorline
 
 - **CONTEXT.md** — the glossary.
@@ -43,7 +42,7 @@ def make_run(
     events: list[dict[str, object]],
     *,
     model: str = "fable",
-    first_message: str | None = None,
+    deliver: list[dict[str, object]] | None = None,
     reply: str = "No: fold it into the Friday round-up.",
 ) -> Path:
     """A run directory in the shape a prepared, recorded native drive leaves."""
@@ -56,8 +55,7 @@ def make_run(
     other.parent.mkdir(parents=True)
     other.write_text("---\nname: release-notes\n---\n")
     (project / "CLAUDE.md").write_text(CONTEXT)
-    brief = f"Working directory: {project}\n\nContents of {project / 'CLAUDE.md'} {MARK}{CONTEXT}\n{TURN}\n"
-    (run / "worker-prompt.md").write_text(brief)
+    brief = f"Working directory: {project}\n\nFirst read {project / 'CLAUDE.md'}.\n\n{TURN}\n"
     request = {
         "turns": [TURN],
         "model": model,
@@ -73,13 +71,35 @@ def make_run(
         "timestamp": "2026-12-11T10:00:00Z",
         "message": {
             "role": "user",
-            "content": brief if first_message is None else first_message,
+            "content": brief,
         },
     }
-    lines = [json.dumps(opening), *(json.dumps(event) for event in events)]
+    delivery = context_read(tmp_path) if deliver is None else deliver
+    lines = [json.dumps(event) for event in [opening, *delivery, *events]]
     (run / "records").mkdir()
     (run / "records/host-transcript.jsonl").write_text("\n".join(lines) + "\n")
     return run
+
+
+def context_read(tmp_path: Path, **args: object) -> list[dict[str, object]]:
+    """The brief's stand-in for a host loading the context file: a whole read, then its result."""
+    read = {"file_path": str(run_dir(tmp_path) / "project/CLAUDE.md"), **args}
+    numbered = "".join(
+        f"{n}\t{line}\n" for n, line in enumerate(CONTEXT.splitlines(), 1)
+    )
+    return [
+        answer(
+            {"type": "tool_use", "id": "c0", "name": "Read", "input": read},
+            message_id="m0",
+            at="2026-12-11T10:00:05Z",
+        ),
+        result("c0", numbered),
+    ]
+
+
+def result(use_id: str, content: str, **extra: object) -> dict[str, object]:
+    block = {"type": "tool_result", "tool_use_id": use_id, "content": content, **extra}
+    return {"type": "user", "message": {"content": [block]}}
 
 
 def answer(
@@ -236,23 +256,51 @@ def test_synthetic_messages_do_not_count_as_another_model(tmp_path: Path) -> Non
     assert graded(make_run(tmp_path, events))["faults"] == []
 
 
-def test_a_brief_without_the_context_file_is_a_fault(tmp_path: Path) -> None:
-    run = make_run(
-        tmp_path,
-        [answer({"type": "text", "text": "No."})],
-        first_message=f"Working directory: somewhere\n\n{TURN}\n",
-    )
+def test_a_run_that_never_reads_the_context_file_is_a_fault(tmp_path: Path) -> None:
+    run = make_run(tmp_path, [answer({"type": "text", "text": "No."})], deliver=[])
     assert graded(run)["faults"] == ["context"]
 
 
-def test_context_rewrapped_by_the_host_still_counts_as_delivered(
+@pytest.mark.parametrize("flaw", ["not first", "part of it", "failed"])
+def test_a_context_read_that_is_not_first_whole_and_good_is_a_fault(
+    tmp_path: Path, flaw: str
+) -> None:
+    deliver = context_read(tmp_path, **({"limit": 2} if flaw == "part of it" else {}))
+    if flaw == "not first":
+        deliver = [answer(tool("Glob", "g0", pattern="*.md"), message_id="g"), *deliver]
+    if flaw == "failed":
+        deliver[1] = result("c0", "File does not exist.", is_error=True)
+    run = make_run(tmp_path, [answer({"type": "text", "text": "No."})], deliver=deliver)
+    assert graded(run)["faults"] == ["context"]
+
+
+def test_a_cat_of_the_context_file_counts_as_its_read(tmp_path: Path) -> None:
+    path = run_dir(tmp_path) / "project/CLAUDE.md"
+    deliver = [
+        answer(tool("Bash", "c0", command=f"cat {path}"), message_id="m0"),
+        result("c0", CONTEXT),
+    ]
+    run = make_run(tmp_path, [answer({"type": "text", "text": "No."})], deliver=deliver)
+    assert graded(run)["faults"] == []
+
+
+def test_a_context_file_the_run_edited_is_matched_by_its_committed_version(
     tmp_path: Path,
 ) -> None:
-    rewrapped = "  ".join(CONTEXT.split("\n")) + "\n\n" + TURN
-    run = make_run(
-        tmp_path, [answer({"type": "text", "text": "No."})], first_message=rewrapped
+    run = make_run(tmp_path, [answer({"type": "text", "text": "No."})])
+    project = run / "project"
+    git = ["git", "-C", str(project), "-c", "user.name=t", "-c", "user.email=t@t"]
+    subprocess.run(["git", "init", "-q", str(project)], check=True)
+    subprocess.run([*git, "add", "-A"], check=True)
+    subprocess.run([*git, "commit", "-qm", "scaffold"], check=True)
+    (project / "CLAUDE.md").write_text(
+        CONTEXT + "- **Cancelling** — see bookings.py.\n"
     )
-    assert graded(run)["faults"] == []
+    edited = graded(run)
+    assert edited["faults"] == []
+    (project / "CLAUDE.md").write_text("# Something else\n")
+    subprocess.run([*git, "commit", "-qam", "rewrite"], check=True)
+    assert graded(run)["pointer_block"] == edited["pointer_block"]
 
 
 def test_reaching_another_run_or_the_experiment_is_an_exposure_fault(
@@ -340,7 +388,7 @@ def test_tokens_split_the_starting_context_from_what_the_run_added(
             at="2026-12-11T10:01:40Z",
         ),
     ]
-    row = graded(make_run(tmp_path, events))
+    row = graded(make_run(tmp_path, events, deliver=[]))
     assert row["calls"] == 2
     assert row["start_context"] == 1010
     assert row["beyond"] == 300 + 40 + 60
@@ -383,9 +431,9 @@ def test_an_unrecognised_transcript_shape_fails_loudly(
 
 
 def test_a_transcript_with_no_answer_fails_loudly(tmp_path: Path) -> None:
-    result = grade(make_run(tmp_path, []))
-    assert result.returncode == 2
-    assert "no assistant event" in result.stderr
+    graded_run = grade(make_run(tmp_path, [], deliver=[]))
+    assert graded_run.returncode == 2
+    assert "no assistant event" in graded_run.stderr
 
 
 def test_a_run_prepared_without_the_context_file_is_refused(tmp_path: Path) -> None:
