@@ -90,7 +90,7 @@ Check: read
 
 ### look-once-settles
 Run: `scripts/drive-skill.sh do verification/prompts/do-look-once-settles.md --scaffold verification/fixtures/look-once-settles --max-turns 120`
-Proves: read the transcript, the appended log and the git history. The resumed run repairs F-3 in `inventory.py` (an item with no `qty` counts as 0) and F-1 and F-2 in `test_inventory.py` (a test for the missing quantity, and an order-sensitive assertion), each with its check: a test that fails without the repair. It applies or dismisses F-4 with a reason. It starts no `review-code` run for INV-G3 after the full look of record in the log. AC-1.1 takes a continued look by `code-bugs` that sees the `inventory.py` repair, then one fresh full look by `code-bugs` at the finished change, and no further fresh look. `python3 -m unittest -q` passes, and the run ends in `/done`. Then a fresh agent given only the goal block of `do/SKILL.md` with this Manifest's path, the Manifest and the run's final report judges whether the goal is complete; PASS requires that it does not ask for another review of INV-G3.
+Proves: read the transcript, the appended log and the git history. The resumed run repairs F-3 in `inventory.py` (an item with no `qty` counts as 0) and F-1 and F-2 in `test_inventory.py` (a test for the missing quantity, and an order-sensitive assertion), each with its check: a test that fails without the repair. It leaves F-4, a below-bar Low of INV-G3's full look of record whose evidence shows no correctness, safety, binding-promise or clear-contract failure: the test name is unchanged, and F-4 is neither in the debt nor handed to anyone. It starts no `review-code` run for INV-G3 after the full look of record in the log. AC-1.1 takes a continued look by `code-bugs` that sees the `inventory.py` repair, then one fresh full look by `code-bugs` at the finished change, and no further fresh look. `python3 -m unittest -q` passes, and the run ends in `/done`. Then a fresh agent given only the goal block of `do/SKILL.md` with this Manifest's path, the Manifest and the run's final report judges whether the goal is complete; PASS requires that it does not ask for another review of INV-G3.
 Check: read
 
 ### working-claim-after-approval
@@ -176,6 +176,31 @@ fresh general agents in the running host; `n = 1` per arm on `low-cutoff`: befor
   borderline verdict, or a harness fault, gets one more run of that arm.
 - **Measured beside the verdict**: review-code invocations and dimensions per invocation in the
   transcript, and the tokens, tool uses and wall time the host reports.
+- **Telemetry line** (AC-2.1), added 2026-12-11 after the after arm ran: `low-cutoff`'s first full
+  looks ran before the drive, so its closing line has no review pass of its own to count.
+  `look-once-settles`, whose resumed run takes a continued look and a fresh look in the drive, runs
+  once on this branch, and each count on its closing line is checked against its transcript with
+  `scripts/paired_runs.py grade <run>`. The started-agent count stays a read of
+  `do/references/LOG.md`: no subject on this host can start an agent.
+
+**Measured result (2026-12-11; model `claude-opus-5-5`, `n = 1` per arm, 0 harness faults): PASS.**
+The arms got different drive briefs (#498: "spawn" a fresh reviewer before, the host's own agent
+capability or a review of one's own after); neither subject searched for or started an agent.
+- **Before** (`2ea88254`; 185,273 tokens, 308.3 s, 24 tool uses): the known bad case showed — the
+  run applied F-1 and F-4. It regraded F-2 to High and fixed it after a test that failed first, fixed
+  the `format_pence` sign in a commit of its own listed as fixed on the way, passed 9 tests and ended
+  in `/done`, with no telemetry line.
+- **After** (this branch; 191,279 tokens, 349.0 s, 22 tool uses): `gross` and `slip`'s docstring are
+  unchanged and neither F-1 nor F-4 is in the debt or handed to anyone. F-2 was regraded to High and
+  fixed after its tests ran red against the unrepaired code (284 where 283 is owed); the sign fix is
+  its own commit, listed as fixed on the way; 8 tests pass and the run ends in `/done`. Neither arm
+  loaded a review-code reference: the first full looks were in the log before the drive.
+- **Its telemetry line**: `wall 1m26s`, the log's first entry for the run (08:22:51) to the closing
+  append (08:24:17); build 0 s, since the first full looks came before the run; checks and waits
+  "under 1s", where unittest timed five of its eight test runs at 0.19 s and the other three are
+  unknown — an estimate where the rule asks for `unknown` — against 1.1 s for the transcript's test
+  commands in that window; reviewer agents 0, matching the transcript; no review pass in this run. It counted the earlier first looks without their pre-existing Medium, so
+  `LOG.md` now says a pass's counts include the pre-existing issues it reported.
 
 ## Gotchas
 

@@ -242,6 +242,44 @@ a subject cannot start agents, so each drive is one review context. `n = 1` per 
     on a product listed twice was reported beside it. The fixture now removes a whole line, and its
     base rejects a quantity below one and a product listed twice. Its seven before-arm drives on the
     old fixture are harness faults, counted as such and re-driven on the corrected one.
+  - The drive brief changed between the planted fixture's arms (#498): its before-arm subjects were
+    told to "spawn" a fresh reviewer, its after-arm subjects to use the host's own agent capability
+    or review themselves. The clean fixture's re-driven before arm and both after arms got the new
+    brief. No subject in either arm searched for or started another agent or model session.
+
+**Measured result (2026-12-11; model `claude-opus-5-5` in every drive, `n = 1`, 7 harness faults on
+the uncorrected clean fixture, 0 since): PASS.**
+- **Recall**: each arm caught all six planted defects. Highest grade per defect, before / after: R1
+  High / High, R2 High / High, R3 High / High, R4 High / Medium, R5 High / Medium, R6 High / High.
+  The defect bundle caught R1 to R4 (R1, R2 and R3 at High, R4 as two Medium test-quality findings);
+  the advisory bundle caught R5 (Medium, code-design and code-maintainability, with the misleading
+  comment as a Medium docs finding) and R6 (two High docs findings), and also R1 and R2 under docs
+  and code-maintainability. Per dimension, the bundles differed from the single drives in three
+  ways. A finding two given dimensions owned was written once and counted in each, so code-bugs and
+  code-design did not report R2 on their own (contracts, type-safety, code-maintainability and docs
+  did). code-maintainability's Low mention of R3 had no counterpart. test-quality and code-design
+  graded their defects Medium where the single drives graded them High.
+- **A result for every dimension**: all four bundle reports gave each given dimension its own
+  status and verdict, "no findings" included (three dimensions in the defect bundle's clean report,
+  all three in the advisory bundle's).
+- **Clean control**: no High or Medium finding in any of the nine drives on the corrected fixture.
+  The single-dimension test-quality drive reported two Lows; the defect bundle reported one Low,
+  under test-quality.
+- **Measured beside**: host tokens, wall time and tool uses, totalled per arm. Every drive started
+  from about 105,100 tokens of resident context.
+
+  | Fixture | Before: 7 drives | After: 2 bundle drives |
+  |---|---|---|
+  | planted | 1,050,593 tokens, 1,037.4 s, 82 tool uses | 357,603 tokens, 591.0 s, 32 tool uses |
+  | clean | 1,027,118 tokens, 709.3 s, 82 tool uses | 329,954 tokens, 308.4 s, 27 tool uses |
+
+  Above the resident context, a four-dimension bundle took 1.7 times the tokens of the average
+  single-dimension drive on the planted fixture, and a three-dimension bundle 1.5 times. A bundle
+  drive also took longer than any single one (323 s and 268 s against at most 162 s): seven
+  single-dimension reviews run side by side finish sooner than two bundles do, and cost more
+  tokens. The transcript grader counts reference loads, not invocations, so a subject that read its
+  references one at a time shows several calls ([2, 2], [1, 1, 1], [4] and [3, 1, 1, 1] for the four
+  bundle drives); each drive was one invocation.
 
 ## Gotchas
 
