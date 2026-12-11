@@ -54,7 +54,11 @@ line that covers it — its words and reason reach the case, and its yield does 
 it, or hold the work under review to it, unless a person with authority over it chose the departure:
 named the line or set it aside, or a record or delegation names it. A call a covering line settles
 is decided, not asked. A decision record holds while its reasons do, and only its holder, or a
-delegation from them, sets aside one a person holds; a North Star line that would cut an option goes
+delegation from them, sets aside one a person holds.
+A held record binds its reason and the trade-off it settled, not a specific it names only as one way
+to meet them: a run may change that specific while the reason holds, naming the record and the
+reason it kept, unless a person plainly chose it; a rejection or a `Strategy` record binds whole. A
+North Star line that would cut an option goes
 to a person where one is present and is followed, its challenge raised, where none is. A line that
 does not cover the case decides nothing. Outside a review, when a person waiting on your reply asks
 for what a covering line rules out, or for something where no way of meeting it stays inside one,
