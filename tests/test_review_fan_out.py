@@ -148,10 +148,10 @@ CAUGHT = (
 # Outcomes and choices left to the run, which must stay allowed.
 ALLOWED = (
     "A judgment gate's review is done once a look at the finished change, by a context that did"
-    " not write it, leaves nothing open at the gate's bar.",
+    " not write it or, where the host offers none, by the run saying so, leaves nothing open at"
+    " the gate's bar.",
     "The change gets at least one look by a context that did not write it.",
-    "How many reviewers, which dimensions together and in what order are yours; where the host"
-    " offers no separate context, look yourself and say so.",
+    "How many reviewers, which dimensions together and in what order are yours.",
     "How you review — passes, contexts, dimensions, order — is yours.",
     'Each dimension the caller names gets its own result, "no findings" included, and its own'
     " verdict under a requested gate.",

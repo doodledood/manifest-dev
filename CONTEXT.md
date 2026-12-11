@@ -198,7 +198,7 @@ A re-verification discipline for Judgment Gates, where the first evaluation read
 _Avoid_: Round cap, round limit.
 
 **Review Ending**:
-When a Judgment Gate's review is done: a look at the finished change, by a context that did not write it, leaves nothing open at the gate's bar — each finding fixed with the fix checked against that finding, or rejected with a reason — and settled work is not reviewed again. It is the same for every review gate and stated in `/do`'s goal; how the review runs — how many reviewers, passes or contexts, which dimensions together — is the run's choice, never written into a gate.
+When a Judgment Gate's review is done: a look at the finished change, by a context that did not write it or, where the host offers none, by the run saying so, leaves nothing open at the gate's bar — each finding fixed with the fix checked against that finding, or rejected with a reason — and settled work is not reviewed again. It is the same for every review gate and stated in `/do`'s goal; how the review runs — how many reviewers, passes or contexts, which dimensions together — is the run's choice, never written into a gate.
 _Avoid_: Look once, look again, review round, fresh look.
 
 **Skill**:

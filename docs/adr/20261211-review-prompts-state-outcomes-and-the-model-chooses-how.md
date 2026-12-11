@@ -49,13 +49,13 @@ what order, and how many looks.
 What a review owes, stated as outcomes:
 
 - **When it is done.** A judgment gate's review is done once a look at the finished change, by a
-  context that did not write it, leaves nothing open at the gate's bar: each finding fixed with the
-  fix checked against that finding (a test that fails without it where the finding names a behavior,
-  otherwise a read), or rejected with a reason. Then it stops: a fix's check reopens nothing settled,
-  and a reviewer's call for another round decides nothing unless a hard claim requires it. Work no
-  look covered gets a look of its own, and changed criteria start a new full look. The goal block
-  `/do` arms carries this condition, so a completion check that reads only the goal and the Manifest
-  reads it too.
+  context that did not write it or, where the host offers none, by the run saying so, leaves nothing
+  open at the gate's bar: each finding fixed with the fix checked against that finding (a test that
+  fails without it where the finding names a behavior, otherwise a read), or rejected with a reason.
+  Then it stops: a fix's check reopens nothing settled, and a reviewer's call for another round
+  decides nothing unless a hard claim requires it. Work no look covered gets a look of its own, and
+  changed criteria start a new full look. The goal block `/do` arms carries this condition, so a
+  completion check that reads only the goal and the Manifest reads it too.
 - **The cycle has an exit.** Repairs that keep raising new failures test the premise before another
   repair (`20261105-repairs-track-the-accepted-promise`, and the cascade step-back and scratch
   modeling of `20261201-look-again-convergence-uses-bounded-endings-scratch-modeling-and-cascade-step-backs`,

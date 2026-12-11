@@ -279,18 +279,19 @@ def test_amendment_repairs_the_fault_in_claim_or_evidence(plugins: Path) -> None
 REVIEW_OUTCOMES = {
     "do/SKILL.md": (
         "A judgment gate's review is done once a look at the finished change, by a context that"
-        " did not write it, leaves nothing open at the gate's bar",
+        " did not write it or, where the host offers none, by the run saying so, leaves nothing"
+        " open at the gate's bar",
         "with the fix checked against that finding — a test that fails without it where the"
         " finding names a behavior, otherwise a read — or rejected with a reason",
         "That look and those checks are the gate's fresh evidence; then stop.",
         "Re-reviewing settled work finds taste, not defects: a fix's check reopens nothing settled",
         "a reviewer's call for another round decides nothing unless a hard claim requires it",
         "Work no look covered, such as work added afterward, gets a look of its own.",
-        "How many reviewers, which dimensions together and in what order are yours; where the"
-        " host offers no separate context, look yourself and say so.",
-        "A judgment gate's review is done once a look at the finished change by a context that"
-        " did not write it leaves nothing open at the gate's bar, each finding fixed with the fix"
-        " checked or rejected with a reason. Re-reviewing settled work is not owed.",
+        "How many reviewers, which dimensions together and in what order are yours.",
+        "A judgment gate's review is done once a look at the finished change, by a context that"
+        " did not write it or, where the host offers none, by the run saying so, leaves nothing"
+        " open at the gate's bar, each finding fixed with the fix checked or rejected with a"
+        " reason. Re-reviewing settled work is not owed.",
     ),
     "define/SKILL.md": (
         "Evidence never prescribes how the review runs — reviewers, passes or contexts, calls per"

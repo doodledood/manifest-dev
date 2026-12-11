@@ -68,12 +68,13 @@ old pass. New external evidence can still
 show a real failure in material already reviewed.
 
 ### Review Ending
-<!-- context: 6e9fcdb01307 -->
+<!-- context: 9fcb7d63afa9 -->
 A Judgment Gate's review is done when one look at the finished change finds nothing open at the
-gate's bar. A context that did not write the change does that look. Each finding is fixed and the fix checked, or the
+gate's bar. A context that did not write the change does that look. If the host has no other
+context, the run does the look and says so. Each finding is fixed and the fix checked, or the
 finding is rejected with a reason. Then the review stops: more reviews of settled work find only
-taste, and a run that does them does not stop. The rule is the same for all review gates. The run,
-not the gate, chooses how many reviewers, passes or contexts to use and which dimensions go together.
+taste, and a run that does them does not stop. For every review gate, the run, not the gate,
+chooses how many reviewers, passes or contexts to use and which dimensions go together.
 
 ### Process Guidance
 <!-- context: abb3d0948b40 -->

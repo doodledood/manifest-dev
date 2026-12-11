@@ -140,7 +140,7 @@ do not set or print a second narrower goal.
 ```goal-block
 Work under the Manifest at <manifest-path> until its Outcome and every current Acceptance Criterion and Global Invariant hold, each with fresh evidence, the workflow's bounded mandatory build work is settled, and completion has been reported. Read this file before resuming execution.
 
-A judgment gate's review is done once a look at the finished change by a context that did not write it leaves nothing open at the gate's bar, each finding fixed with the fix checked or rejected with a reason. Re-reviewing settled work is not owed.
+A judgment gate's review is done once a look at the finished change, by a context that did not write it or, where the host offers none, by the run saying so, leaves nothing open at the gate's bar, each finding fixed with the fix checked or rejected with a reason. Re-reviewing settled work is not owed.
 
 The Manifest changes only through the skill that wrote it, never by direct edit. Working claims and evidence methods may be revised on evidence while preserving the Outcome and hard requirements; those need their source's authorization to change. Overall plan approval does not harden agent choices. A changed claim or evidence method returns affected results unverified.
 
@@ -200,18 +200,17 @@ affected evidence; retain what still applies. The subject includes relevant loca
 external state, not just a commit identifier.
 
 A judgment gate's review is done once a look at the finished change, by a context that did not write
-it, leaves nothing open at the gate's bar: each finding fixed, with the fix checked against that
-finding — a test that fails without it where the finding names a behavior, otherwise a read — or
-rejected with a reason. That look and those checks are the gate's fresh evidence; then stop.
-Re-reviewing settled work finds taste, not defects: a fix's check reopens nothing settled, and a
-reviewer's call for another round decides nothing unless a hard claim requires it. Work no look
-covered, such as work added afterward, gets a look of its own. When a judgment gate's criteria
-change, its next evaluation is a new full look, since work the old criteria did not reach has never
-been judged. A later look is given the prior findings, dispositions, verified repairs and failed
-attempts, and judges what is outstanding and what changed since. How many reviewers, which
-dimensions together and in what order are yours; where the host offers no separate context, look
-yourself and say so. A deterministic gate re-runs in full. An evaluator cannot lower a bar; a
-justified working-claim change follows *Amendments*.
+it or, where the host offers none, by the run saying so, leaves nothing open at the gate's bar: each
+finding fixed, with the fix checked against that finding — a test that fails without it where the
+finding names a behavior, otherwise a read — or rejected with a reason. That look and those checks
+are the gate's fresh evidence; then stop. Re-reviewing settled work finds taste, not defects: a
+fix's check reopens nothing settled, and a reviewer's call for another round decides nothing unless
+a hard claim requires it. Work no look covered, such as work added afterward, gets a look of its
+own. When a judgment gate's criteria change, its next evaluation is a new full look. A later look is
+given the prior findings, dispositions, verified repairs and failed attempts, and judges what is
+outstanding and what changed since. How many reviewers, which dimensions together and in what order
+are yours. A deterministic gate re-runs in full. An evaluator cannot lower a bar; a justified
+working-claim change follows *Amendments*.
 
 A summary claim is not evidence. Check each finding against the artifact, its source obligation and
 concrete impact, and record it with your disposition and its support. Reject a false, inapplicable,
