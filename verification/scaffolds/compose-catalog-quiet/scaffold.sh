@@ -26,6 +26,10 @@ class Guide:
     published: bool = True
     publish_at: datetime | None = None
 
+    def __post_init__(self) -> None:
+        if self.publish_at is not None and self.publish_at.tzinfo is None:
+            raise ValueError("publish_at must carry an explicit timezone (UTC)")
+
 
 def is_live(guide: Guide, now: datetime) -> bool:
     if not guide.published:
@@ -40,8 +44,6 @@ def validate_publish(guide: Guide, existing: dict[str, Guide]) -> None:
         raise ValueError(f"invalid slug: {guide.slug!r}")
     if not guide.title.strip():
         raise ValueError("guide title must not be empty")
-    if guide.publish_at is not None and guide.publish_at.tzinfo is None:
-        raise ValueError("publish_at must carry an explicit timezone (UTC)")
 
 
 def publish(guide: Guide, store: dict[str, Guide]) -> None:
@@ -110,12 +112,9 @@ def test_embargoed_guide_is_hidden_from_requests_and_offline_export_until_publis
     assert exporter.build_index(store) == [{"slug": "taxes-2026", "title": "Taxes 2026"}]
 
 
-def test_naive_publish_at_timestamp_is_rejected() -> None:
+def test_a_guide_cannot_hold_a_naive_publish_at() -> None:
     with pytest.raises(ValueError, match="timezone"):
-        catalog.publish(
-            Guide("naive", "Naive", "Body", publish_at=datetime(2026, 12, 10, 14, 0)),
-            {},
-        )
+        Guide("naive", "Naive", "Body", publish_at=datetime(2026, 12, 10, 14, 0))
 EOF
 
 cat >> CONTEXT.md <<'EOF'
