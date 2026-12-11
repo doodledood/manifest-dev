@@ -324,5 +324,6 @@
 | 2026-12-07 | [High-signal starter-principles fit pass, pstack additions, plain bold handles, and concrete-choice citation (surfaces v32)](20261207-starter-principles-pstack-fit-pass-handles-and-concrete-citation-surfaces-v32.md) | Accepted | Project context |
 | 2026-12-08 | [Private per-repo surfaces and no-repo-writes mode live strictly out of repo under a canonical repo key](20261208-private-per-repo-surfaces-live-out-of-repo-under-canonical-repo-key.md) | Accepted | Project context |
 | 2026-12-08 | [User-level principles skills use a `personal-` prefix, fall back per area, yield silently to repositories, and stay out of shared outputs](20261208-user-level-principles-skills-use-personal-prefix-and-yield-to-repos.md) | Accepted | Project context |
+| 2026-12-11 | [define states each detail once and names only Defaults set aside on purpose](20261211-define-states-each-detail-once-and-names-only-defaults-set-aside-on-purpose.md) | Accepted | define |
 | 2026-12-11 | [First full looks leave genuine Low polish, and real defects are still fixed](20261211-first-full-looks-leave-genuine-low-polish.md) | Accepted | define / do |
 | 2026-12-11 | [review-code takes a coherent bundle of dimensions in one invocation](20261211-review-code-takes-a-coherent-bundle-of-dimensions.md) | Accepted | Code review |
