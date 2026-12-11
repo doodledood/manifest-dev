@@ -44,7 +44,7 @@ not an operating-system sandbox or a claim of equal results across models.
 `RUN_DIRECTORY` is under `MANIFEST_DEV_FEATURES_EVIDENCE` or the local evidence store outside this
 checkout. Workflow records go in its `records` directory, and the agent's scripts, screenshots and
 other scratch files in its `scratch` directory, so runs side by side never share one. The host
-retains its detailed session record; local evidence keeps terminal replies, settings, snapshots and
+retains the session's transcript; local evidence keeps terminal replies, settings, snapshots and
 artifacts. Recording is the parent's trust boundary: hashes catch input/result mismatches, not an
 invented caller claim about having run an agent. Native plugin registration remains a separate
 instrument; reading a copied skill alone does not prove that a host installed or registered the
