@@ -1,12 +1,12 @@
 ---
 name: review-code
-description: 'Review a change along one specific quality dimension — bugs, design, simplicity, maintainability, testability, test quality, type safety, contracts, operational readiness, docs, prose value, change intent, defect-class completeness after a fix, or context-file adherence. Loads exactly one dimension reference and reports findings graded by consequence; applies a caller-supplied acceptance policy when a gate verdict is requested. Use when verifying a change before merge, auditing a diff for a named concern, or running a manifest acceptance gate.'
+description: 'Review a change along one quality dimension or a coherent bundle of them — bugs, design, simplicity, maintainability, testability, test quality, type safety, contracts, operational readiness, docs, prose value, change intent, defect-class completeness after a fix, or context-file adherence. Loads the reference of each dimension it is given and reports the findings of each, graded by consequence; applies a caller-supplied acceptance policy when a gate verdict is requested. Use when verifying a change before merge, auditing a diff for a named concern, or running a manifest acceptance gate.'
 user-invocable: true
 ---
 
-# review-code — one dimension per invocation
+# review-code — one dimension or a bundle per invocation
 
-Audit a change along **one** review dimension and report findings. Load only that dimension's reference, plus `references/PROJECT_PRINCIPLES.md` where *The project's direction* loads any principles skill.
+Audit a change along one review dimension, or a coherent bundle of them, and report each dimension's findings. Load only the references of the dimensions given, plus `references/PROJECT_PRINCIPLES.md` where *The project's direction* loads any principles skill.
 
 **The project's direction.** What the project's people have set down outranks this skill's general
 standards: the rules its context file states, the principles skills that file points to, its
@@ -45,11 +45,11 @@ local home-directory paths in any form; state technical reasoning directly in pl
 
 ## Input
 
-`$ARGUMENTS` carries the **dimension** plus optional scope, e.g. `dimension=code-bugs` or `code-bugs src/foo.ts`. A caller requesting a gate verdict also supplies the claims to assess and any deliberately required severity, category or approval policy. A Manifest gate carries its claim and source authority; its Evidence names the dimension. If no dimension is given, list the available dimensions and ask which one — one invocation, one dimension. With no one to ask, report BLOCKED: no dimension was named, and naming one settles it.
+`$ARGUMENTS` carries one **dimension**, or a bundle of them, plus optional scope, e.g. `dimension=code-bugs`, `dimensions=code-bugs,contracts,type-safety` or `code-bugs src/foo.ts`. A caller requesting a gate verdict also supplies the claims to assess and any deliberately required severity, category or approval policy, for each dimension where they differ. A Manifest gate carries its claim and source authority; its Evidence names the dimension. If no dimension is given, list the available dimensions and ask which to review. With no one to ask, report BLOCKED: no dimension was named, and naming one settles it.
 
 ## Dimensions
 
-Load `references/<dimension>.md` for the requested dimension and follow it. Its standards are opinionated defaults: where a rule the user stated, in the session or a context file, or a convention the project states or documents (not a pattern its code merely repeats) differs, that rule governs, a change following it raises no finding, and the report names the rule applied — except a Critical finding on the ladder below, which is still reported, naming the rule that produced it. Where *The project's direction* loads any principles skill (`../setup-project/references/PRINCIPLES_SKILLS.md`), also load `references/PROJECT_PRINCIPLES.md` and follow it: a project's principles govern a review in both directions. Classify findings by consequence; the caller chooses the acceptance threshold and handling policy.
+Load `references/<dimension>.md` for each dimension given and follow it. Its standards are opinionated defaults: where a rule the user stated, in the session or a context file, or a convention the project states or documents (not a pattern its code merely repeats) differs, that rule governs, a change following it raises no finding, and the report names the rule applied — except a Critical finding on the ladder below, which is still reported, naming the rule that produced it. Where *The project's direction* loads any principles skill (`../setup-project/references/PRINCIPLES_SKILLS.md`), also load `references/PROJECT_PRINCIPLES.md` and follow it: a project's principles govern a review in both directions. Classify findings by consequence; the caller chooses the acceptance threshold and handling policy.
 
 | Dimension | Reference | Role |
 |-----------|-----------|------|
@@ -69,6 +69,8 @@ Load `references/<dimension>.md` for the requested dimension and follow it. Its 
 | `context-file-adherence` | `references/context-file-adherence.md` | advisory |
 
 Roles define what to look for. **Defect-finders** report divergences, defects, contract mismatches and type holes with a stated trigger. **Advisory** dimensions assess product and quality gaps. Both use the shared severity ladder; neither role decides which findings the caller must address.
+
+**A bundle.** The caller sizes a bundle to the diff: a coherent set of dimensions that read the same code for related concerns, such as the defect-finders on one change, small enough that one reviewer holds the change and every loaded reference at once; a large diff takes smaller bundles. Load the reference of each dimension given, and judge each finding by the reference of the dimension that owns it; a finding two given dimensions own is written once and counted in the result of each. Return a result for every dimension given, "no findings" included, and under a requested gate, each dimension's own verdict. Separate invocations on one change stay independent until the caller pools their findings: none reads another's report.
 
 **Some dimensions are conditional**, and the caller decides whether they apply before requesting them: `contracts` where the change touches API surfaces or durable data contracts, `type-safety` on typed code, and `defect-class` where the change **fixes a defect**. `defect-class` is the one dimension that takes a defect as input rather than producing one as output — it judges the repair's protection against the demonstrated mechanism and accounts for affected sites, so on a change that fixes nothing it has no input and nothing to judge. Requesting it anyway is not an error; it reports no fix found in scope and applies any supplied acceptance policy.
 
@@ -93,9 +95,9 @@ For a fresh review — including a new standalone review when an earlier report 
 
 Stay within scope — never audit the whole project unless explicitly asked. Skip generated copies, lock files, vendored dependencies and binaries. Establish which files are generated from the repository's ownership or build rules; a directory named `dist/` or `build/` may also contain source-owned files that need review.
 
-**Reading scope ≠ reporting scope.** The diff bounds what you *report* (defaults: only issues introduced or exposed by the change). It does not bound what you *read* — trace mechanisms wherever they lead (existing callers, shared state, upstream writers) so boundary issues between changed and unchanged code stay visible. Read widely; report narrowly. Within the resolved scope, examine every file against every category the loaded reference lists — do not cut corners or skip areas — and report only the findings that clear its bar for reporting (its actionability filter, or for defect-class its acceptance rules).
+**Reading scope ≠ reporting scope.** The diff bounds what you *report* (defaults: only issues introduced or exposed by the change). It does not bound what you *read* — trace mechanisms wherever they lead (existing callers, shared state, upstream writers) so boundary issues between changed and unchanged code stay visible. Read widely; report narrowly. Report only the findings that clear the bar for reporting of the dimension that owns them (its actionability filter, or for defect-class its acceptance rules).
 
-**The Pre-existing list, only when asked.** When the caller asks for it on a fresh full look, add a `## Pre-existing` section: issues the loaded dimension owns that you noticed in code you read for the change, that the change neither introduced nor exposed, and that would clear its actionability criteria other than scope: a stated trigger on a defect-finder and a stated cost for a Medium on an advisory dimension. Honor the caller's requested severities and categories; the caller decides how to handle this list. They are not findings: they never count toward the verdict or summary counts. Leave the section out unless asked, and on every follow-up even when asked: a follow-up's scope stays outstanding findings and what the intervening changes introduced or exposed.
+**The Pre-existing list, only when asked.** When the caller asks for it on a fresh full look, add a `## Pre-existing` section: issues a given dimension owns that you noticed in code you read for the change, that the change neither introduced nor exposed, and that would clear its actionability criteria other than scope: a stated trigger on a defect-finder and a stated cost for a Medium on an advisory dimension. Honor the caller's requested severities and categories; the caller decides how to handle this list. They are not findings: they never count toward the verdict or summary counts. Leave the section out unless asked, and on every follow-up even when asked: a follow-up's scope stays outstanding findings and what the intervening changes introduced or exposed.
 
 This skill is **read-only**: never modify repository files; write analysis artifacts only outside the repository, in the host's temporary location. The author implements fixes from your report.
 
@@ -134,11 +136,11 @@ remains unresolved.
 ## Report format (shared)
 
 ```
-# Code Review — <dimension>
+# Code Review — <dimension, or the bundle's dimensions>
 
-**Dimension**: <dimension>
-**Acceptance policy**: [caller-supplied, for a requested gate]
-**Status**: PASS | FAIL | BLOCKED [requested gates only]
+**Dimensions**: <each dimension given>
+**Acceptance policy**: [caller-supplied, for a requested gate; for each dimension where they differ]
+**Status**: PASS | FAIL | BLOCKED [requested gates only; for each dimension of a bundle]
 **Files analyzed**: [...]
 
 ## Prior findings (follow-ups only)
@@ -146,6 +148,7 @@ remains unresolved.
 
 ## Findings
 ### Finding #1: [title]
+- **Dimension**: [the given dimension that owns it; each one, where two do]
 - **Location**: `file:line`
 - **Severity**: Critical | High | Medium | Low
 - **Description**: [what's wrong]
@@ -161,15 +164,15 @@ remains unresolved.
 - [title] — `file:line` — [the issue, with its trigger or cost] — [recommended fix]
 
 ## Summary
-- Critical: N | High: N | Medium: N | Low: N
-- Verdict (requested gates only): apply the caller's acceptance policy to the classified findings.
+- <dimension>: Critical: N | High: N | Medium: N | Low: N, or no findings — one line for each dimension given
+- Verdict (requested gates only): apply the caller's acceptance policy to each dimension's classified findings.
 ```
 
 An empty report is a valid, expected outcome. Do not invent findings to fill it.
 
 ## Verifier contract (PASS / FAIL / BLOCKED)
 
-When invoked as a gate with the caller's acceptance policy, end with one verdict:
+When invoked as a gate with the caller's acceptance policy, end with one verdict for each dimension given:
 
 - **PASS** — the evidence supports the assessed claims under the caller's policy, with no unresolved contradictory finding or material uncertainty.
 - **FAIL** — evidence establishes a failure under that policy; name the defeated claim or explicitly required threshold. The findings are evidence for the caller to assess, not authority to add requirements.
@@ -177,8 +180,8 @@ When invoked as a gate with the caller's acceptance policy, end with one verdict
 
 ## Gotchas
 
-- **One dimension reference only.** Load exactly the dimension reference for the requested dimension; `PROJECT_PRINCIPLES.md` is not a dimension and loads on its own trigger. Loading several defeats progressive disclosure and blurs the orthogonality boundaries each dimension defines against its neighbors.
+- **Only the given dimensions' references.** Load the reference of each dimension given and no other; `PROJECT_PRINCIPLES.md` is not a dimension and loads on its own trigger.
 - **Classify before policy.** A Low label never discharges a correctness or safety failure or a broken binding promise. Check the consequence before applying the caller's policy.
 - **Reportability is a stated trigger, not a confidence level** (defect-finders). Name the condition under which the defect manifests: "this WILL fail when X", with X written down. Where the defect is static rather than sequential — a contract or signature mismatch that is wrong on every call — the trigger is the call or consumer path that reaches it. A finding that cannot name its trigger is not reportable however strongly you suspect it — "this might be a bug", "this looks fragile", "this could break under load" all fail the test. Someone reading only the finding must be able to tell whether it clears this bar, which is what holds the bar in one place across reviewers rather than moving it with whoever is reading. A stated trigger is necessary rather than sufficient — each dimension's own bar for reporting (its actionability filter, or for defect-class its acceptance rules) still applies on top of it.
 - **A Medium is a stated cost, not a strength of feeling** (all dimensions). Name the cost in the finding — the change made harder, the task defeated, the condition under which behavior degrades — specifically enough that someone reading only the finding can tell the grade is earned. A finding whose case rests on "could be cleaner", "feels off", or "not ideal" has not named one, and sits at Low. Each dimension's own calibration still applies on top.
-- **Stay inside the loaded dimension.** Each reference lists what it owns and what belongs to a sibling dimension. A maintainability smell is not a bug; a type hole is not a design critique. Report only what the loaded dimension owns; let the other dimensions' invocations catch the rest.
+- **Stay inside the given dimensions.** Each reference says what its dimension owns and where it borders a neighbor. A maintainability smell is not a bug; a type hole is not a design critique. Report each finding under the given dimension that owns it; what only a dimension outside the invocation owns is left to that dimension's own invocation.

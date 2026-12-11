@@ -111,19 +111,10 @@ Before reporting a bug, it must pass ALL of these criteria. **If it fails ANY cr
 
 ## Out of scope (orthogonality boundaries)
 
-Do NOT report on (owned by other dimensions):
-- **Purpose-level gaps without a mechanical defect** (does the chosen behavior achieve the intended goal?) → the change-intent dimension. A traced mechanical defect, including broken bounds that omit data, stays here even when it also violates the change's intent.
-- **API contract correctness** (wrong params, missing error handling for specific APIs, consumer breakage) → the contracts dimension
-- **Type system improvements** that don't cause runtime bugs → the type-safety dimension
-- **Maintainability concerns** (DRY, coupling, consistency patterns) → the code-maintainability dimension
-- **Over-engineering / complexity** → the code-simplicity dimension
-- **Design fitness** (wrong approach, reinvented wheels, under-engineering) → the code-design dimension
-- **Documentation quality** → the docs dimension
-- **Test coverage gaps** → the test-quality dimension
-- **Testability design** (hard to test, mock friction) → the code-testability dimension
-- **Context file compliance** → the context-file-adherence dimension. Where `PROJECT_PRINCIPLES.md` is loaded, a departure from one of its principles that bears on this dimension's own calls is reported here as well.
-- Security vulnerabilities requiring static analysis (injection, auth design) → separate security audit
-- Performance optimizations (unless causing functional bugs)
+- **Purpose-level gaps without a mechanical defect** (does the chosen behavior achieve the intended goal?) are not reported here. A traced mechanical defect, including broken bounds that omit data, stays here even when it also violates the change's intent.
+- Security vulnerabilities requiring static analysis (injection, auth design) are left to a separate security audit, and performance optimizations are out of scope unless they cause functional bugs.
+
+Where `PROJECT_PRINCIPLES.md` is loaded, a departure from one of its principles that bears on this dimension's own calls is reported here as well.
 
 **Key distinctions from neighboring dimensions:**
 - **change-intent** asks: "Does this change do what the author intended?" (intent-behavior analysis). This dimension asks: "Does this code have mechanical defects?" (runtime failures, resource issues, structural flaws).

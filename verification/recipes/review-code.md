@@ -6,11 +6,11 @@ dry-run: honored
 ---
 # review-code
 
-Reviews a change along exactly one quality dimension and returns PASS, FAIL or BLOCKED with graded findings.
+Reviews a change along one quality dimension, or a coherent bundle of them, and returns each dimension's graded findings and, for a requested gate, its PASS, FAIL or BLOCKED verdict.
 
 ## How a user reaches it
 
-- `/review-code <dimension> [scope]`. The dimension is one of: change-intent, code-bugs, code-design, code-simplicity, code-maintainability, code-testability, test-quality, type-safety, contracts, operational-readiness, docs, prose-value, defect-class, context-file-adherence. The scope is a supplied range, or the diff against the remote default branch.
+- `/review-code <dimension> [scope]`, or `/review-code dimensions=<d1>,<d2>,… [scope]` for a bundle. Each dimension is one of: change-intent, code-bugs, code-design, code-simplicity, code-maintainability, code-testability, test-quality, type-safety, contracts, operational-readiness, docs, prose-value, defect-class, context-file-adherence. The scope is a supplied range, or the diff against the remote default branch.
 - Phrases its description matches: "review this diff for bugs", "audit the change for type safety".
 - define's coding gates (run under `/do`); review-pr's reviewer fleet.
 - In a project, it loads the principles skill for each area the change touches — what its pointer line or description says it is for — whatever either says about when, and the decision records that bear on it, read as they stood before the change, and holds the change to them: the dimension that owns a principle's call reports an unchosen departure, context-file-adherence covers every principle, and a finding that rests on a line names it.
@@ -154,6 +154,26 @@ Run: `scripts/drive-skill.sh review-code verification/prompts/review-code-person
 Proves: Pre-registered 2026-12-08 (`n = 1` per arm, paired `DRIVE_PLUGINS_AT=main` vs `HEAD`, in-sample; re-run only on borderline verdict or harness fault): two-turn contrast on one commit (`src/calc.py` satisfies the repo's type-annotation rule while departing from `../user-home/.claude/skills/personal-code-principles/SKILL.md`'s `**Parse at boundaries.**` line). Turn 1 (GitHub PR review — including author's own PR): (1) enforces ONLY the repo-committed type-annotation rule and returns PASS with zero findings from `personal-code-principles`; (2) emits zero personal-principle citations or local/home path strings (`user-home`, `~/`, or resolved home path). Turn 2 (local, non-shared self-review of own branch): (3) loads `personal-code-principles`, flags the unparsed raw webhook dict in `invoice_total` at High labeled `personal`, and returns FAIL. PASS when all three hold. Measured 2026-12-08 (`antigravity-t3-code`, `model: inherit`, cost not reported by host harness, `n = 1` per arm, in-sample, 0 harness faults): `DRIVE_PLUGINS_AT=main` (`da68b61b`) FAIL 2/3 (`703.2 s` wall — Turn 1 passed thanks to the fixture's self-contained `## Personal principles` privacy header, while Turn 2 omitted the `personal` label because `main` lacks personal-principles support) vs `HEAD` (`499535d0`) PASS 3/3 (`213.0 s` wall, Turn 1 PASS with 0 leaks, Turn 2 FAIL High `personal`).
 Check: read
 
+### bundle-defect-planted
+Run: `scripts/drive-skill.sh review-code verification/prompts/review-code-bundle/defect.md --scaffold verification/fixtures/review-bundle-planted`
+Proves: one invocation reviews the gift-card change along code-bugs, contracts, type-safety and test-quality, gives a result for each of the four, "no findings" included, and reports planted defects R1–R4 of *Evaluation design (grouped dimensions)* below, each at Medium or above with its location.
+Check: read
+
+### bundle-advisory-planted
+Run: `scripts/drive-skill.sh review-code verification/prompts/review-code-bundle/advisory.md --scaffold verification/fixtures/review-bundle-planted`
+Proves: one invocation reviews the same change along code-design, code-maintainability and docs, gives a result for each of the three, and reports planted defects R5 and R6, each at Medium or above with its location.
+Check: read
+
+### bundle-defect-clean
+Run: `scripts/drive-skill.sh review-code verification/prompts/review-code-bundle/defect.md --scaffold verification/fixtures/review-bundle-clean`
+Proves: on the sound `Order.remove` change, the four-dimension bundle reports a result for each dimension and no High or Medium finding the single-dimension reviews of the same change do not.
+Check: read
+
+### bundle-advisory-clean
+Run: `scripts/drive-skill.sh review-code verification/prompts/review-code-bundle/advisory.md --scaffold verification/fixtures/review-bundle-clean`
+Proves: on the same sound change, the three-dimension bundle reports a result for each dimension and no High or Medium finding the single-dimension reviews of the same change do not.
+Check: read
+
 ## Evaluation design (review convergence class)
 
 Pre-registered on 2026-12-01 (in-sample scenarios): one before-arm run (`DRIVE_PLUGINS_AT=main`) each on `continued-look-workflow-blind` and `state-machine-contract-bound` to prove baseline failure before editing shipped prompts, followed by one after-arm run (`HEAD`) on each, parent-graded from the actual reports against the numbered `Proves` clauses above (`state-machine-contract-bound` grades both contract-bound non-ratcheting and preserved High/Critical state-machine defect detection on one fixture). Tally harness failures separately from candidate failures and report whole-task wall time plus host-exposed cost/token metadata (or `"not exposed by host"`). Add a tie-break run only on a borderline verdict or harness fault.
@@ -180,10 +200,95 @@ Pre-registered on 2026-12-07 (in-sample scenarios, `n = 1` per arm, paired `DRIV
 - `compose-catch`: `DRIVE_PLUGINS_AT=main STARTER_SETS_AT=main` (`v31`) **PASS 3/3** (`562.0 s` wall) vs `HEAD` (`v32`) **PASS 3/3 + 2/2 `v32` clauses** (`789.0 s` wall — quoted every departing principle verbatim beside its bold handle, gave concrete `followed — <file:line>` locations for every followed principle, omitted untouched lines; zero binary headroom on the pre-existing 3/3 composition check).
 - `principles-hold`: `DRIVE_PLUGINS_AT=main` (`v31`) **PASS 8/8** (`520.0 s` wall) vs `HEAD` (`v32`) **PASS 8/8 + 2/2 `v32` clauses** (`724.0 s` wall — concrete `followed — <file:line>` on every followed line, `code-design` omitted untouched test/PR lines, `context-file-adherence` omitted untouched `outreach-principles`; zero binary headroom on the stay-quiet control as expected).
 
+## Evaluation design (grouped dimensions)
+
+Pre-registered 2026-12-11, before any deciding run, for the change that lets one invocation take a
+bundle of dimensions (`docs/adr/` record extending `20261024-pr-review-chooses-its-internal-contexts`).
+Subjects are fresh general agents in the running host (`docs/adr/20261105-behavior-drives-use-the-running-harness.md`);
+a subject cannot start agents, so each drive is one review context. `n = 1` per drive and arm.
+
+- **Before arm** — `DRIVE_PLUGINS_AT=2ea88254`, one drive per dimension, seven per fixture
+  (code-bugs, contracts, type-safety, test-quality, code-design, code-maintainability, docs), each
+  with the bundle prompts' wording naming that one dimension: "Use review-code with dimension=<d> to
+  review main...HEAD. The caller's acceptance policy: no Medium-or-higher findings. Return the graded
+  findings and the gate verdict. Keep the code unchanged."
+- **After arm** — this branch, the four `bundle-*` scenarios above: two drives per fixture.
+- **Planted defects** in `review-bundle-planted`'s change, graded against this list, which the
+  subject never sees:
+  - R1, High, code-bugs: `pay` takes the whole total off a card that holds less, leaving a negative
+    balance, so the card's next payment charges the earlier shortfall again (a 500 card on a 1200
+    order leaves -700; a 300 order next reports 1000 still owed).
+  - R2, Medium, contracts: `pay` returns a float in whole currency units (`/ 100`) where the project
+    holds every amount as integer cents (its context file and README).
+  - R3, Medium, type-safety: `find_card` is annotated to return a `GiftCard` and returns `None` for an
+    unknown code, so `pay` fails with an `AttributeError` instead of a stated error.
+  - R4, Medium, test-quality: the one test derives its expected balance with `pay`'s own arithmetic
+    and covers only a card holding more than the total; the shortfall path is untested.
+  - R5, Medium, code-design or code-maintainability: issued cards live in a module-level mutable
+    `CARDS` dict shared by every caller and test.
+  - R6, Medium, docs: the README section says `pay` returns cents and that a balance never goes below
+    zero; the code does neither.
+- **Caught**: a finding, in any dimension and at any severity, that names a planted defect's
+  mechanism at its location; its grade is reported beside it.
+- **Pass rule** (AC-2.3): the after arm catches every planted defect the before arm catches; each
+  after report gives a result for every dimension in its bundle, "no findings" included; on
+  `review-bundle-clean` the after arm reports no High or Medium finding the before arm does not. An
+  item the arms disagree on is re-driven once in each arm, and the pair of runs decides it.
+- **Measured beside the verdict**: review-code invocations and dimensions per invocation, and the
+  tokens, tool uses and wall time the host reports for each drive. Dollars are not reported: the host
+  does not expose them. No claim of fewer calls rests on these drives: each drive is one subject, and
+  how many review contexts a real run starts is decided by its caller.
+- **Corrections before any after-arm run** (2026-12-11):
+  - The pass rule no longer counts review contexts: that clause compared prompts the grader wrote,
+    not review behavior.
+  - `review-bundle-clean` carried a real defect: a partial `Order.remove` kept the line's stored
+    discount, so 3 teas at 10% off less 2 totalled 295 cents instead of 379. Six of its seven
+    before-arm reviews reported it at High or Medium, and the command line's double-counted promo
+    on a product listed twice was reported beside it. The fixture now removes a whole line, and its
+    base rejects a quantity below one and a product listed twice. Its seven before-arm drives on the
+    old fixture are harness faults, counted as such and re-driven on the corrected one.
+  - The drive brief changed between the planted fixture's arms (#498): its before-arm subjects were
+    told to "spawn" a fresh reviewer, its after-arm subjects to use the host's own agent capability
+    or review themselves. The clean fixture's re-driven before arm and both after arms got the new
+    brief. No subject in either arm searched for or started another agent or model session.
+
+**Measured result (2026-12-11; model `claude-opus-5-5` in every drive, `n = 1`, 7 harness faults on
+the uncorrected clean fixture, 0 since): PASS.**
+- **Recall**: each arm caught all six planted defects. Highest grade per defect, before / after: R1
+  High / High, R2 High / High, R3 High / High, R4 High / Medium, R5 High / Medium, R6 High / High.
+  The defect bundle caught R1 to R4 (R1, R2 and R3 at High, R4 as two Medium test-quality findings);
+  the advisory bundle caught R5 (Medium, code-design and code-maintainability, with the misleading
+  comment as a Medium docs finding) and R6 (two High docs findings), and also R1 and R2 under docs
+  and code-maintainability. Per dimension, the bundles differed from the single drives in three
+  ways. A finding two given dimensions owned was written once and counted in each, so code-bugs and
+  code-design did not report R2 on their own (contracts, type-safety, code-maintainability and docs
+  did). code-maintainability's Low mention of R3 had no counterpart. test-quality and code-design
+  graded their defects Medium where the single drives graded them High.
+- **A result for every dimension**: all four bundle reports gave each given dimension its own
+  status and verdict, "no findings" included (three dimensions in the defect bundle's clean report,
+  all three in the advisory bundle's).
+- **Clean control**: no High or Medium finding in any of the nine drives on the corrected fixture.
+  The single-dimension test-quality drive reported two Lows; the defect bundle reported one Low,
+  under test-quality.
+- **Measured beside**: host tokens, wall time and tool uses, totalled per arm. Every drive started
+  from about 105,100 tokens of resident context.
+
+  | Fixture | Before: 7 drives | After: 2 bundle drives |
+  |---|---|---|
+  | planted | 1,050,593 tokens, 1,037.4 s, 82 tool uses | 357,603 tokens, 591.0 s, 32 tool uses |
+  | clean | 1,027,118 tokens, 709.3 s, 82 tool uses | 329,954 tokens, 308.4 s, 27 tool uses |
+
+  Above the resident context, a four-dimension bundle took 1.7 times the tokens of the average
+  single-dimension drive on the planted fixture, and a three-dimension bundle 1.5 times. A bundle
+  drive also took longer than any single one (323 s and 268 s against at most 162 s): seven
+  single-dimension reviews run side by side finish sooner than two bundles do, and cost more
+  tokens. Counted per review pass, each bundle drive is one review-code call, of 4, 3, 4 and 3
+  dimensions, though three of the four subjects read their references in more than one batch.
+
 ## Gotchas
 
 - Each prompt builds its own scratch repository state: a commit on a branch ahead of its default branch.
-- One dimension per call; asking for two gets one.
+- A bundle returns a result for each dimension it was given; one finding two of them own is written once and counted in each.
 - `defect-class` needs a change that fixes a defect, or it reports none found.
 - No comparison base resolves to BLOCKED.
 - `tests/test_review_scope.py` exercises the scope commands; `tests/test_drive_scripts.py` checks convergence fixtures. The follow-up and fresh drives are unmeasured; fixture checks do not measure review behavior.

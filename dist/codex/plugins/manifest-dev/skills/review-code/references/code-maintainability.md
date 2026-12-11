@@ -29,23 +29,13 @@ These categories are guidance, not exhaustive. If you spot a maintainability iss
 
 ## Out of scope (belongs to other dimensions)
 
-Do NOT report on these — they belong elsewhere:
-
 - **Adequacy of a repair against its demonstrated failure mechanism** → the defect-class dimension, including whether proportionate prevention was omitted.
-- **Intent-behavior divergence** (does the change achieve its goal?) → the change-intent dimension.
-- **Over-engineering / YAGNI** → the code-simplicity dimension.
-- **Cognitive complexity** → the code-simplicity dimension.
-- **Unnecessary indirection** → the code-simplicity dimension.
-- **Premature optimization** → the code-simplicity dimension.
-- **Testability design patterns** → the code-testability dimension.
+- **Over-engineering / YAGNI, cognitive complexity, unnecessary indirection and premature optimization** → the code-simplicity dimension.
 - **Type safety holes** — a type weakness that names a trigger → the type-safety dimension. Type *style* consistency stays here under Consistency: interface-versus-type-alias divergence, over-annotation of obvious types, and discriminant naming that is merely inconsistent across the codebase.
-- **Documentation accuracy** → the docs dimension.
-- **Mechanical code defects** (race conditions, resource leaks, null handling) → the code-bugs dimension.
-- **API contract correctness** (wrong params, consumer breakage) → the contracts dimension.
-- **Test coverage gaps** → the test-quality dimension.
 - **Comment value / prose AI-tells in comments and doc files** (this dimension owns dead-code identification; value-of-comment lives with the prose auditor) → the prose-value dimension.
-- **Context file compliance** → the context-file-adherence dimension. Where `PROJECT_PRINCIPLES.md` is loaded, a departure from one of its principles that bears on this dimension's own calls is reported here as well.
 - **Design fitness** (reinvented wheels, code vs configuration boundary, under-engineering, interface foresight, concept misuse/overloading) → the code-design dimension.
+
+Where `PROJECT_PRINCIPLES.md` is loaded, a departure from one of its principles that bears on this dimension's own calls is reported here as well.
 
 ## Scope notes specific to this dimension
 
