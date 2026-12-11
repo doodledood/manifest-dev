@@ -443,7 +443,9 @@ def write_blind(directory: Path, runs: list[Run]) -> None:
     for index, run in enumerate(order, 1):
         code = f"R{index:03d}"
         key[code] = {"run": str(run.directory), "model": run.model_asked, "pointers": run.pointer_block}
-        sections.append(f"## {code}\n\nAsked: {run.prompt}\n\n{run.reply}\n")
+        # A reply often quotes its own run directory, which would tie it back to its arm.
+        reply = run.reply.replace(str(run.directory), "<run>").replace(run.directory.name, "<run>")
+        sections.append(f"## {code}\n\nAsked: {run.prompt}\n\n{reply}\n")
     (directory / "replies.md").write_text("\n".join(sections), encoding="utf-8")
     (directory / "key.json").write_text(json.dumps(key, indent=2) + "\n", encoding="utf-8")
 

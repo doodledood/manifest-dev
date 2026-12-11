@@ -499,3 +499,24 @@ def test_a_skill_path_left_holding_a_variable_fails_loudly(tmp_path: Path) -> No
     graded_run = grade(make_run(tmp_path, events))
     assert graded_run.returncode == 2
     assert "cannot resolve" in graded_run.stderr
+
+
+def test_the_blind_file_hides_the_run_directory_a_reply_quotes(tmp_path: Path) -> None:
+    run = run_dir(tmp_path)
+    make_run(
+        tmp_path,
+        [answer({"type": "text", "text": "No."})],
+        reply=f"No. Files I relied on are under `{run}/project`, run {run.name}.",
+    )
+    blind = tmp_path / "blind"
+    out = subprocess.run(
+        [sys.executable, str(GRADER), "--blind", str(blind), str(run)],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert out.returncode == 0, out.stderr
+    replies = (blind / "replies.md").read_text()
+    assert run.name not in replies and "<run>/project" in replies
+    key = json.loads((blind / "key.json").read_text())
+    assert key["R001"]["run"] == str(run)
