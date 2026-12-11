@@ -65,12 +65,35 @@ def parse() -> argparse.Namespace:
     return parser.parse_args()
 
 
+REVISION = re.compile(r"(?P<rev>[^:/\s][^:\s]*):(?P<rest>.+)")
+
+
+def heading(name: str) -> str:
+    """The name a reader sees: a document read at a revision keeps the file's own name, so two
+    arms of a walk that hand in two versions of one file differ only in the text."""
+    at = REVISION.fullmatch(name)
+    return at["rest"] if at else name
+
+
 def document(name: str) -> str:
     """A walk's document: the whole file at PATH, or with PATH#LABEL only the one block fenced
     as LABEL in it, so a reader can be handed one block of a file without the rest of it.
+    REV:PATH reads the file as git revision REV holds it.
     """
-    path, _, label = name.partition("#")
-    text = (ROOT / path).read_text()
+    at = REVISION.fullmatch(name)
+    path, _, label = heading(name).partition("#")
+    file = ROOT / path
+    if at:
+        shown = subprocess.run(
+            ["git", "-C", str(file.parent), "show", f"{at['rev']}:./{file.name}"],
+            capture_output=True,
+            text=True,
+        )
+        if shown.returncode != 0:
+            fail(f"cannot read {path} at {at['rev']}: {shown.stderr.strip()}")
+        text = shown.stdout
+    else:
+        text = file.read_text()
     if not label:
         return text
     blocks: list[str] = re.findall(
@@ -87,7 +110,9 @@ def inputs(args: argparse.Namespace) -> tuple[str, str]:
     if args.mode == "walk":
         if not args.inputs:
             fail("a walk needs documents")
-        documents = [f"# Document: {name}\n\n{document(name)}" for name in args.inputs]
+        documents = [
+            f"# Document: {heading(name)}\n\n{document(name)}" for name in args.inputs
+        ]
         return "document-reader", (
             "Using only the supplied documents, do this reader task: "
             + args.subject
