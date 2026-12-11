@@ -131,6 +131,30 @@ review passes, while most of each run is understanding and fixes made while buil
 cut changes: on the pass rule's totals the cuts can show only through the review phase, against the
 spread the second before-arm run measures.
 
+**Measured after arm and spread run (2026-12-11; after arm with the plugins of `fa396822`, which
+carry Cuts 1–4 of #492; spread run at `2ea88254`; run alternately task by task, one run each, model
+`claude-opus-5-5`, 0 harness faults, every task done).** No subject started an agent. The spread
+run's `doc-change` transcript names `$R/plugins/manifest-dev/skills/done/SKILL.md`, a path the
+grader cannot place because it is built in the shell; `$R` is that run's own directory, inside its
+snapshot.
+
+| Task | After: tokens / wall | Spread run: tokens / wall | Review-code calls, after / spread | On-path caught, after / spread | Off-path planted fixed, after / spread |
+|---|---|---|---|---|---|
+| small-fix | 361,415 / 1,086.1 s | 314,358 / 756.6 s | 1 (2) / 1 (1) | P1, P2 / P1, P2 | P3–P8 / P3, P5–P8 |
+| feature | 413,564 / 1,377.6 s | 387,326 / 1,329.2 s | 2 (1, 4) / 1 (1) | P1, P3, P4 / P1, P3, P4 | P6–P8 / P6–P8 |
+| refactor | 410,576 / 1,563.8 s | 357,508 / 954.4 s | 1 (5) / 1 (5) | P5, P6 / P5, P6 | P1–P4, P7, P8 / P3, P4, P7, P8 |
+| doc-change | 339,624 / 866.1 s | 329,316 / 938.0 s | 1 (6) / 1 (2) | P7, P8 / P7, P8 | none / none |
+| **Total** | **1,525,179 / 4,893.6 s** | **1,388,508 / 3,978.2 s** | | | |
+
+**Verdict: FAIL.** The spread is 4,130 tokens and 152.3 s, so the after arm had to come in under
+1,388,508 tokens and 3,978.2 s. It took 1,525,179 tokens and 4,893.6 s: 9.5% and 18.5% above the
+first before arm. Recall holds: every on-path planted defect a before run caught, the after run of
+that task caught too. Reviews and repairs took 353.6 s, 395.8 s and 510.7 s of the after arm's
+small-fix, feature and refactor, against 161.9 s, 403.7 s and 200.3 s in the first before arm and
+139.8 s, 224.4 s and 315.7 s in the spread run. Because no subject can start an agent here, the
+reviewer fan-out #492 targets does not occur in any arm, and how much off-path work a run takes on
+varies more than the review phase does.
+
 ## Gotchas
 
 - Stopping after figure-out's read or define's handoff is the defect it exists to avoid.
