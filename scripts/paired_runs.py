@@ -104,8 +104,10 @@ CD_COMMAND = re.compile(r"(?:^|[;&|(\n])\s*cd\s+(['\"]?)([^\s'\";&|()]+)\1")
 AGENT_TOOLS = {"Agent", "Task"}
 CLOSING_LINE = re.compile(r"Cost: wall\b[^\n]*(?:\n(?!\s*\n)[^\n]*)*")
 CLOSING_AGENTS = re.compile(r"reviewer agents started\s+(\d+|unknown)")
+# A pass is `<gate> H<n> M<n> L<n>`; logs written before #492 also name its look between the gate
+# and the counts, which is kept where present.
 CLOSING_PASS = re.compile(
-    r"([\w.-]+)\s+(first|continued|fresh)\s+H(\d+)\s+M(\d+)\s+L(\d+)"
+    r"([\w.-]+)(?:\s+(first|continued|fresh))?\s+H(\d+)\s+M(\d+)\s+L(\d+)"
 )
 CHECK_COMMAND = re.compile(
     r"(?:^|[\s;&|(])(?:python3?\s+(?:-\S+\s+)*-m\s+(?:unittest|pytest)|pytest)(?=\s|$|[;&|)])"
@@ -626,7 +628,7 @@ def closing_line(run: Path) -> dict[str, Any]:
             int(agents.group(1)) if agents and agents.group(1).isdigit() else None
         ),
         "closing_passes": [
-            {"gate": g, "look": k, "high": int(h), "medium": int(m), "low": int(lo)}
+            {"gate": g, "look": k or None, "high": int(h), "medium": int(m), "low": int(lo)}
             for g, k, h, m, lo in CLOSING_PASS.findall(line)
         ],
     }

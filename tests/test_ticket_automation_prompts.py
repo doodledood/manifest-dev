@@ -233,7 +233,7 @@ def test_attempt_record_carries_the_manifest_progress_and_run_facts() -> None:
     for part in (
         "assessed criteria and actual subject",
         "Outcome and gate verdicts with reachable evidence and known staleness",
-        "which judgment gates took their full look",
+        "which judgment gates' reviews are done",
         "supported dispositions and verified repairs",
         "mandatory build work and its disposition",
     ):
@@ -257,7 +257,7 @@ def test_attempt_record_carries_the_manifest_progress_and_run_facts() -> None:
     # A fresh runner resumes the recorded Manifest instead of defining the work again.
     assert "resumes the recorded work against the same gates" in run_ticket
     assert "a new session alone does not erase valid evidence" in run_ticket
-    assert "completed full looks or supported finding dispositions" in run_ticket
+    assert "settled reviews or supported finding dispositions" in run_ticket
     assert "write the Manifest into the attempt record" in run_ticket
     assert "With each pushed checkpoint, refresh the attempt record's progress" in (
         run_ticket

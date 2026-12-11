@@ -59,24 +59,21 @@ The same files always give the same result. `/do` runs it again in full each tim
 the gate. Its result does not change by chance, so it needs no Ratchet.
 
 ### Ratchet
-<!-- context: fddd8f6bf11d -->
-The Ratchet is how `/do` examines a Judgment Gate again after a repair, when the gate states no
-form or is a look-again gate. The first evaluation reads
+<!-- context: 21b686b9ea38 -->
+The Ratchet is how `/do` examines a Judgment Gate again after a repair. The first evaluation reads
 the full change. Later evaluations check open findings and problems caused or exposed by the new
 changes. They carry the earlier criteria, subject state, and finding results. When the gate's
 criteria change, the next evaluation reads the full change again, so a wider gate cannot keep an
 old pass. New external evidence can still
 show a real failure in material already reviewed.
 
-### Look Once / Look Again
-<!-- context: e6054614a06d -->
-A review gate tells in its Evidence how it ends after repairs. A look-once gate, for advisory
-qualities, uncovered principles checks, tests, scripts and docs, gets one full review, and then
-each repair gets only a check. A look-again gate, for product behavior, gets a review after each
-group of repairs. When no later review comes after the run, it gets one new full review after
-other repairs settle, and its fixes get only checks. On high-risk work that changes operational
-or runtime surfaces, operational readiness looks again too. Without this rule, each repair can
-start a new review, and the run does not stop.
+### Review Ending
+<!-- context: 6e9fcdb01307 -->
+A Judgment Gate's review is done when one look at the finished change finds nothing open at the
+gate's bar. A context that did not write the change does that look. Each finding is fixed and the fix checked, or the
+finding is rejected with a reason. Then the review stops: more reviews of settled work find only
+taste, and a run that does them does not stop. The rule is the same for all review gates. The run,
+not the gate, chooses how many reviewers, passes or contexts to use and which dimensions go together.
 
 ### Process Guidance
 <!-- context: abb3d0948b40 -->

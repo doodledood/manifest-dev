@@ -798,27 +798,27 @@ def test_do_log_prompts_preserve_journal_boundaries() -> None:
 
 # Holds docs/adr/20261028-every-pull-request-fixes-what-its-work-meets-and-verification-converges.md:
 # pre-existing issues and below-bar findings are fixed as build work, and verification still
-# converges because neither can fail a verdict, fixes do not chain, and no continued look feeds
-# them back in. Also holds docs/adr/20261211-first-full-looks-leave-genuine-low-polish.md: a
-# below-bar Low of a first full look is left unless its evidence shows a real failure.
+# converges because neither can fail a verdict, fixes do not chain, and a fix's check reopens no
+# settled review. Also holds docs/adr/20261211-first-full-looks-leave-genuine-low-polish.md, as
+# docs/adr/20261211-review-prompts-state-outcomes-and-the-model-chooses-how.md widens it to every
+# look: a genuine below-bar Low is left unless its evidence shows a real failure.
 CONVERGENCE = {
     "do/SKILL.md": (
-        "which you ask for, at Medium or above unless the gate's acceptance includes Low, on the"
-        " first full look of each gate that activates `review-code`",
-        "Of a first full look's below-bar findings, apply those at Medium or above that improve"
-        " the work and dismiss the rest with a reason.",
+        "which you ask for, at Medium or above unless the gate's acceptance includes Low, once for"
+        " each gate that activates `review-code`",
+        "Of review's below-bar findings, apply those at Medium or above that improve the work and"
+        " dismiss the rest with a reason.",
         "A below-bar Low is left, neither applied nor handed over, once its evidence shows no"
         " correctness, safety, binding-promise or clear-contract failure",
         "One whose evidence shows such a failure is regraded and repaired.",
-        "neither fails a judgment gate nor starts a new full look",
+        "neither fails a judgment gate nor reopens a settled review",
         "joins only when it blocks that fix or a check fails, so fixes do not chain",
         "the code it changes, calls into or reads to make that change;",
         "A failing check is one such issue: code read or edited only to fix it is what that fix runs"
         " into, not the path.",
         "These fixes are work the Manifest requires under any scope ceiling it carries, whatever"
         " that ceiling's wording.",
-        "A continued look lists no pre-existing issues, and a below-bar finding it reports is"
-        " left, neither applied nor handed over",
+        "Re-reviewing settled work finds taste, not defects: a fix's check reopens nothing settled",
     ),
     "do/references/EXTERNAL_REVIEW.md": (
         "one that arrives on a repair, including distinct nits from a reviewer that runs"
@@ -833,15 +833,13 @@ CONVERGENCE = {
     "define/references/SCHEMA.md": (
         "the fixes every run owes on its pull request — a pre-existing issue the work met whose fix"
         " is not a project of its own",
-        "a below-bar finding of Medium or above from a first full look applied because it improves"
-        " the work",
+        "a below-bar finding of Medium or above applied because it improves the work",
     ),
     "do/references/HARVEST.md": (
-        "for a below-bar Low of a first full look or any below-bar finding of a continued look,"
-        " left: never debt",
+        "for a genuine below-bar Low, left: never debt",
     ),
     "do/references/LOG.md": (
-        "left — a first full look's below-bar Low, or a continued look's below-bar finding",
+        "or left as a genuine below-bar Low",
     ),
 }
 
@@ -971,7 +969,11 @@ def test_review_pr_required_inspections_keep_context_choice() -> None:
         assert "Honor an explicit request for independent review" in text
         assert "report the context actually used" in text
         assert "invoke the `review-pr-thread-verify` skill" in text
-        assert "Activate the `review-code` skill for each required dimension" in text
+        # How the fleet is grouped is the run's; see
+        # docs/adr/20261211-review-prompts-state-outcomes-and-the-model-chooses-how.md.
+        assert "Activate the `review-code` skill on the required dimensions" in text
+        assert "for each required dimension" not in text
+        assert "independent of sibling reviewers' findings" not in text
         assert "Activate the `review-pr-judgment` skill as its own assessment" in text
         assert "the author's explanation or success report" in text.lower()
         assert "**Narrow-lens reviewers.**" not in text

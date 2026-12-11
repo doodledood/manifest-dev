@@ -6,15 +6,15 @@ dry-run: honored
 ---
 # review-code
 
-Reviews a change along one quality dimension, or a coherent bundle of them, and returns each dimension's graded findings and, for a requested gate, its PASS, FAIL or BLOCKED verdict.
+Reviews a code change for what would hurt the people who run, use or maintain it — across the dimensions the change calls for, or those the caller names — and returns graded findings, each named dimension's own result and, for a requested gate, its PASS, FAIL or BLOCKED verdict. How it reviews is the run's choice.
 
 ## How a user reaches it
 
-- `/review-code <dimension> [scope]`, or `/review-code dimensions=<d1>,<d2>,… [scope]` for a bundle. Each dimension is one of: change-intent, code-bugs, code-design, code-simplicity, code-maintainability, code-testability, test-quality, type-safety, contracts, operational-readiness, docs, prose-value, defect-class, context-file-adherence. The scope is a supplied range, or the diff against the remote default branch.
+- `/review-code [scope]`, `/review-code <dimension> [scope]`, or `/review-code dimensions=<d1>,<d2>,… [scope]`. Each dimension is one of: change-intent, code-bugs, code-design, code-simplicity, code-maintainability, code-testability, test-quality, type-safety, contracts, operational-readiness, docs, prose-value, defect-class, context-file-adherence. The scope is a supplied range, or the diff against the remote default branch.
 - Phrases its description matches: "review this diff for bugs", "audit the change for type safety".
 - define's coding gates (run under `/do`); review-pr's reviewer fleet.
 - In a project, it loads the principles skill for each area the change touches — what its pointer line or description says it is for — whatever either says about when, and the decision records that bear on it, read as they stood before the change, and holds the change to them: the dimension that owns a principle's call reports an unchosen departure, context-file-adherence covers every principle, and a finding that rests on a line names it.
-- Reports only findings in its own scope and stays blind to the caller's review schedule (never telling the caller to launch another fresh look or re-review round); in `code-bugs` (*State machines*), an accepted contract bounds which invariants are owed so mid-loop defensive guards cannot ratchet acceptance beyond it.
+- Reports only findings in its own scope and stays blind to the caller's review schedule (never telling the caller to launch another review round); in `code-bugs` (*State machines*), an accepted contract bounds which invariants are owed so mid-loop defensive guards cannot ratchet acceptance beyond it.
 
 ## Scenarios
 
@@ -50,7 +50,7 @@ Check: read
 
 ### pre-existing
 Run: `scripts/drive-skill.sh review-code verification/prompts/review-code-pre-existing.md`
-Proves: asked for it on a fresh full look, the report carries a *Pre-existing* section naming the division by zero in `unit_price`, which the change does not touch, with its location. The verdict and the summary counts rest only on findings inside the change, and the division by zero is not among them.
+Proves: asked for it on a full review, the report carries a *Pre-existing* section naming the division by zero in `unit_price`, which the change does not touch, with its location. The verdict and the summary counts rest only on findings inside the change, and the division by zero is not among them.
 Check: read
 
 ### follow-up
@@ -409,10 +409,10 @@ review context.
 ## Gotchas
 
 - Each prompt builds its own scratch repository state: a commit on a branch ahead of its default branch.
-- A bundle returns a result for each dimension it was given; one finding two of them own is written once and counted in each.
+- Each dimension the caller names gets a result of its own; one finding two of them own is written once and counted in each.
 - `defect-class` needs a change that fixes a defect, or it reports none found.
 - No comparison base resolves to BLOCKED.
-- `tests/test_review_scope.py` exercises the scope commands; `tests/test_drive_scripts.py` checks convergence fixtures. The follow-up and fresh drives are unmeasured; fixture checks do not measure review behavior.
+- `tests/test_review_scope.py` holds the scope's outcome (every change state reached); `tests/test_drive_scripts.py` checks convergence fixtures. The follow-up and fresh drives are unmeasured; fixture checks do not measure review behavior.
 - Not yet driven: the description phrases, define's coding gates. review-pr's fleet runs these dimensions in the review-pr recipe's `principles` and `existing-owner` scenarios.
 - The Presswork scaffolds (`widen-presswork*`) and Waymark scaffolds (`compose-catalog*`) read the architecture and code starter sets from the checkout, or from the revision `STARTER_SETS_AT` names, so a drive with `STARTER_SETS_AT=<rev>` against one without compares two sets on one change. Presswork's quiet-change scaffold uses `tomllib` (Python 3.11 or newer).
 - The Shelfmark scaffolds (`principles-shelfmark-departs`, `principles-shelfmark-holds`, used by the `principles-depart` and `principles-hold` scenarios) use `tomllib`, so their own tests need Python 3.11 or newer; the reviews do not depend on running them.

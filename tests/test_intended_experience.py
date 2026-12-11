@@ -192,11 +192,9 @@ def test_building_a_surface_starts_from_the_same_yardstick() -> None:
     for clause in (
         "experience fit (whether the person gets what they came for, the project gets what it"
         " wants from them, and the moment feels the way it should) and, within it, task fit",
-        "(experience fit apart from how the moment feels, task fit, functional states, viewport"
-        " behavior) looks again",
+        "copy, and viewport behavior; one gate holds them",
         "and the experience it should give them",
-        "how each moment should feel in the look-once gate's and the rest in the look-again"
-        " gate's",
+        "name them in the gate body, each line marked stated",
         "each line marked stated, naming its source, or inferred, naming what it rests on",
         "a line read from the product's own copy stays inferred, and a line nothing rests on"
         " stays out",

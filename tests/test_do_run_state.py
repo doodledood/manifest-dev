@@ -44,12 +44,8 @@ def test_changed_criteria_take_a_new_full_look() -> None:
             in (text)
         ), path
         assert "re-verifies after every amendment" in text, path
-        # The below-bar and Pre-existing rules, and the ceiling's list of required work, key on
-        # a "first full look"; a new full look must be one, or its findings fit no rule.
-        assert (
-            "It is that gate's first full look under its new criteria for every rule below that "
-            "names a first full look" in text
-        ), path
+        # Work judged under criteria since changed is work no look covered, so it gets its own.
+        assert "Work no look covered" in text, path
         assert "the ceiling when Appetite changes" not in text, path
         assert (
             "new code, changed criteria, argument or evidence can reopen them" in text
@@ -61,7 +57,10 @@ def test_changed_criteria_take_a_new_full_look() -> None:
         ), (path)
         assert "changed code, criteria, argument or evidence can" in text, path
     for path, text in flat("do/references/LOG.md"):
-        assert "taken its full look under its current criteria" in text, path
+        assert (
+            "the look at the finished change it rests on, under which criteria and on which head"
+            in text
+        ), path
 
 
 # `define` rewrites the Manifest in place and the Manifest carries no version. A run that

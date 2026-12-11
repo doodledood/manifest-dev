@@ -179,14 +179,14 @@ NOT_OWNING = {
     "defect-class": "it reviews a fix against a supplied defect and routes no project rules away",
     "operational-readiness": "its out-of-scope list routes no project rules away",
 }
+# The dimensions are review-code's reference files, PROJECT_PRINCIPLES.md aside: each lives in
+# `references/<dimension>.md`, which SKILL.md names as where every standard lives.
 OWNING_DIMENSIONS = sorted(
-    set(
-        re.findall(
-            r"^\| `([a-z-]+)` \| `references/",
-            REVIEW_CODE.read_text(encoding="utf-8"),
-            re.M,
-        )
-    )
+    {
+        reference.stem
+        for reference in (REVIEW_CODE.parent / "references").glob("*.md")
+        if reference.name != "PROJECT_PRINCIPLES.md"
+    }
     - set(NOT_OWNING)
 )
 # The shared review paragraph opens and closes on these; everything between them must match word for
@@ -249,7 +249,10 @@ def test_review_code_carries_the_review_rule_word_for_word() -> None:
         "Where `PROJECT_PRINCIPLES.md` is loaded, a departure from one of its principles that "
         "bears on this dimension's own calls is reported here as well."
     )
-    assert len(OWNING_DIMENSIONS) == 11, "review-code's dimension table was not read"
+    assert len(OWNING_DIMENSIONS) == 11, "review-code's dimension references were not read"
+    assert "Each standard lives in `references/<dimension>.md`" in flat(
+        REVIEW_CODE.read_text(encoding="utf-8")
+    ), "review-code no longer names where each dimension's standard lives"
     for name in OWNING_DIMENSIONS:
         reference = SKILLS / "review-code" / "references" / f"{name}.md"
         assert pointer in flat(

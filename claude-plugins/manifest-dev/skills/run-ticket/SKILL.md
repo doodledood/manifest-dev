@@ -127,7 +127,7 @@ when it exists on this machine, and otherwise recover its content from durable r
 defining the work again. Preserve the existing agreement and decision authority when recovery
 requires redefinition. A fresh runner resumes the recorded work against the same gates under
 `../ticket-up/references/AUTOMATED_EXECUTION.md` → *Recovery boundary*; a new session alone does
-not erase valid evidence, completed full looks or supported finding dispositions.
+not erase valid evidence, settled reviews or supported finding dispositions.
 
 Otherwise invoke `auto` with the Ticket's complete prose anatomy, kind, definition of done,
 source reference, durable progress, and relevant project context as the task. The Ticket bounds
