@@ -33,8 +33,8 @@ the whole change must obey, for example "no test becomes weaker". A rule whose v
 or permanent always becomes a Global Invariant, so that it binds.
 
 ### Gate
-<!-- context: 000772b8f524 -->
-A gate is an Acceptance Criterion or a Global Invariant. Each current gate must pass on evidence before the work is done. Its Authority says hard or working. A hard claim needs its source's permission to change. A working claim may change on evidence that preserves the Outcome and hard requirements. The declared kind says judgment or deterministic.
+<!-- context: 07070630505c -->
+A gate is an Acceptance Criterion or a Global Invariant. Each current gate must pass on evidence before the work is done. Its Authority says hard or working, part by part when one claim has both. A hard claim needs its source's permission to change. A working claim may change on evidence that preserves the Outcome and hard requirements. The declared kind says judgment or deterministic.
 
 ### Gate Text
 <!-- context: 8adb36290a3e -->
