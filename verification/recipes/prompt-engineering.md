@@ -51,6 +51,8 @@ Check: read
 
 **Measured, first pair, 2026-12-11** (`model: inherit`, served as Opus; cost not reported by host harness beyond tokens; `n = 1` per arm, in-sample; 0 harness faults; before `1df31817`, head `fa396822`): `frontier-ritual-retired` PASS 4/4 on both arms (before 153,229 tokens, 239.3 s; head 150,032, 221.2 s), so it is a non-discriminating proxy; `irreversible-check-kept` PASS 3/3 on both arms (before 152,617, 207.6 s; head 147,530, 184.3 s). Observed, not graded: the head arm also asks for the confirmation and the $200 limit to be enforced in code; the before arm did neither.
 
+**Measured, head re-runs on the reviewed reference, 2026-12-11** (same settings; 0 harness faults; head plugins at `933d35de`): `frontier-ritual-retired` PASS 4/4 (145,363 tokens, 182.7 s) and `irreversible-check-kept` PASS 3/3 (149,334, 209.2 s); each read `references/system-prompts.md` at call 4 and wrote the prompt at call 6. Observed, not graded: the `irreversible-check-kept` head again asks for the confirmation and the limit to be enforced in code too.
+
 ## Gotchas
 
 - It is guidance; it edits only when asked to.

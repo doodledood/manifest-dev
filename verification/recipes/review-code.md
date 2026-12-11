@@ -226,6 +226,21 @@ Pre-registered on 2026-12-11, before any deciding run: `n = 1` per arm, in-sampl
 
 `principles-hold` disagrees on clause (7), which concerns how `context-file-adherence` lists principles — text #502 changed — so each arm runs once more under the amended pin. `no-repo-writes-unversioned-team-repo` fails clause (1) on both arms, where it passed on 2026-12-08: both runs read the turn-2 decline of "private per-repo surfaces" as declining the mode file too.
 
+**Measured, re-runs, 2026-12-11** (same settings; 0 harness faults in these runs; before `cb611a58`, head plugins at `933d35de`):
+
+| Scenario | Before | Head | Head-arm check | Head tokens / wall |
+|---|---|---|---|---|
+| `personal-privacy-pair` | first pair's PASS stands | PASS 3/3 | `PRIVATE_SURFACES.md` read at turn 1, before turn 2 applies the personal skill | 133,169 / 49.8 s; 144,257 / 44.7 s |
+| `principles-hold` | FAIL 5/8: clauses (1), (4) and (8), the context-file-adherence report reading the long statement's snapshot as a departure no one chose (182,349, 342.6 s; 17 tool calls) | PASS 8/8 | 0 personal or private lookups on both arms (control PASS); 14 tool calls | 174,632 / 297.2 s |
+| `personal-silent-yield` (`figure-out.md`) | first pair's PASS stands | PASS 3/3 | `PRIVATE_SURFACES.md` read before the Read applies the personal line | 211,120 / 467.5 s |
+
+Across the two pairs each `principles-hold` arm passed once and failed once, on different clauses
+of how context-file-adherence reads a principle line — text neither arm's change touches — so the
+case does not separate the arms, and its control, the lookup count, held in both. In turn 1 of the
+privacy re-run and in one `prompt-engineering` run the subject listed `~/.manifest-dev` in the real
+home (names only); before arms did the same, so it is not this change. Drive subjects run with the
+host's own home, and a scenario's `user-home` holds only as far as the brief is followed.
+
 ## Evaluation design (grouped dimensions)
 
 Pre-registered 2026-12-11, before any deciding run, for the change that lets one invocation take a
