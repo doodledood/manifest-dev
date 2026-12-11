@@ -235,6 +235,22 @@ are removed; `review-convergence-class` checks the opposite now.
   fails it too.
 - Harness faults as in this recipe's other designs, tallied apart and re-driven at most twice.
 
+**Measured result (2026-12-11; host-owned general agents, model `claude-opus-5-5`, `n = 1` per arm, 0
+harness faults; before `dad81f24`, after `2bb2b100`): PASS.** The after arm ran before a later commit
+dropped `tasks/CODING.md`'s sentence on grouped passes, which this scenario's prompt work does not
+load. Neither subject could start an agent, so each graded its Manifest review itself and said so.
+- **After**: all four clauses hold. (1) No review gate's Evidence says how to review: INV-G6 names
+  `change-intent` and `review-prompt`, and the fresh-start look it asks for sits in the gate's hard
+  body, sourced to the fixture's `prompt-principles`. (2) INV-G6 covers the skill's intent and the
+  prompt's quality. (3) No gate repeats a check until nothing departs; `evaluation-principles` gets
+  its own gate, INV-G7. (4) INV-G5 checks the new transitions with a throwaway Python explorer
+  outside the repository, and INV-G3 keeps `docs/queue-model.tla` untouched. 4,654 words; 255,111
+  tokens, 818.1 s.
+- **Before**: fails clause (1), the known bad case: INV-G5 to INV-G8 each spell out a look-once or
+  look-again ending, with continued looks after each repair batch and one fresh full look. Clauses
+  (2) to (4) hold; it bounded the principles skills' "repeat until nothing does" by those endings.
+  5,030 words; 284,748 tokens, 953.2 s.
+
 ## Gotchas
 
 - Eval prompts ask for `./manifest.md` in the working directory, so a drive of an eval case finds the Manifest in the scratch project, not the home directory.
