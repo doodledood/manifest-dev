@@ -168,7 +168,7 @@ def extract(args: argparse.Namespace) -> None:
             "Unknown image provenance; source assignment must precede extraction"
         )
     if len(paths) != 1506:
-        raise ValueError(f"Expected1506 source images, found{len(paths)}")
+        raise ValueError(f"Expected 1506 source images, found {len(paths)}")
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         rows: list[dict[str, Any]] = []
         for i, row in enumerate(
@@ -176,7 +176,7 @@ def extract(args: argparse.Namespace) -> None:
         ):
             rows.append(row)
             if (i + 1) % 100 == 0:
-                print(f"Extracted{i + 1}/{len(paths)}", flush=True)
+                print(f"Extracted {i + 1}/{len(paths)}", flush=True)
     parent = list(range(len(rows)))
 
     def find(i: int) -> int:
@@ -290,7 +290,7 @@ def extract(args: argparse.Namespace) -> None:
                 "opencvImplementation": (
                     __import__("cv2").__version__ if args.aim else None
                 ),
-                "aimVariant": "Desktop defaults, EXIF/white composite,512px maximum edge. Scale-adapted candidate, not replication at original study resolution.",
+                "aimVariant": "Desktop defaults, EXIF/white composite, 512px maximum edge. Scale-adapted candidate, not replication at original study resolution.",
                 "dependencies": {
                     name: importlib.metadata.version(name)
                     for name in [
@@ -535,7 +535,7 @@ def stats(
             else None
         ),
         "separatedPairCount": pair_count,
-        "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses>=1 point difference in human means.",
+        "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses >=1 point difference in human means.",
     }
 
 
@@ -591,7 +591,7 @@ def evaluate(args: argparse.Namespace) -> None:
         )
         result = stats(test, y, estimated, baseline)
         result["baselineIdentity"] = (
-            "Development-selected ridge on existing four512px descriptors, fit with train labels only"
+            "Development-selected ridge on existing four 512px descriptors, fit with train labels only"
         )
         result["baselineMAE"] = float(np.mean(np.abs(baseline - y)))
         result["adjacentGradientSpearman"] = correlation(gradient_baseline, y)

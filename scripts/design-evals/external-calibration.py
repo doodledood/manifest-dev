@@ -51,7 +51,7 @@ def extract(args: argparse.Namespace) -> None:
     root = Path(args.root)
     sample = core.load(root / "sample-freeze.json")
     if len(sample["rows"]) != 420:
-        raise ValueError("Expected the preselected420 screens")
+        raise ValueError("Expected the preselected 420 screens")
     paths = [
         Path(__file__),
         CORE,
@@ -68,7 +68,7 @@ def extract(args: argparse.Namespace) -> None:
         ):
             rows.append(row)
             if (i + 1) % 50 == 0:
-                print(f"Extracted{i + 1}/420 full-page/crop pairs", flush=True)
+                print(f"Extracted {i + 1}/420 full-page/crop pairs", flush=True)
     corpus = core.load(Path(args.models).with_name("features.json"))["rows"]
     exact = {r["pixelHash"] for r in corpus}
     overlaps: list[dict[str, Any]] = []
@@ -104,7 +104,7 @@ def extract(args: argparse.Namespace) -> None:
             "models": str(Path(args.models).resolve()),
             "rows": rows,
             "priorCorpusOverlapCandidates": overlaps,
-            "limits": "Near candidates are screening flags, not confirmed domains/templates. Unknown brand overlap remains. Full-page512max-edge scaling can erase text; top900 is a distinct predeclared input condition.",
+            "limits": "Near candidates are screening flags, not confirmed domains/templates. Unknown brand overlap remains. Full-page 512 max-edge scaling can erase text; top900 is a distinct predeclared input condition.",
         },
     )
 
@@ -173,7 +173,7 @@ def evaluate(args: argparse.Namespace) -> None:
         "featuresSHA256": core.digest(root / "external-features.json"),
         "variants": {},
         "overlapCandidates": data["priorCorpusOverlapCandidates"],
-        "limits": "Published2024 independent rating study;420 filename-hash-selected full-page homepages. AE appearance, US perceived ease, TRU perceived trust; no task success or actual trust. CIs cluster exact pixels, not raters/brands/templates. Scores trained on1-7 first impressions are assessed by ranks against participant-standardized ratings, without refitting or MAE comparison across incompatible scales. Exploratory US/TRU correlations are associations, not predicted task behavior.",
+        "limits": "Published 2024 independent rating study; 420 filename-hash-selected full-page homepages. AE appearance, US perceived ease, TRU perceived trust; no task success or actual trust. CIs cluster exact pixels, not raters/brands/templates. Scores trained on 1-7 first impressions are assessed by ranks against participant-standardized ratings, without refitting or MAE comparison across incompatible scales. Exploratory US/TRU correlations are associations, not predicted task behavior.",
     }
     predictions: dict[str, list[dict[str, Any]]] = {}
     for variant in ["full", "top900"]:

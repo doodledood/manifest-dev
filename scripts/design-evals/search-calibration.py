@@ -50,7 +50,7 @@ def error_report(
     result["nCells"] = result.pop("nImages")
     result["nImages"] = len({r["image"] for r in rows})
     result["pairLimits"] = (
-        "Pairs share screens/targets; separated pairs differ by>=1 second in cell medians, not independent sample size."
+        "Pairs share screens/targets; separated pairs differ by >=1 second in cell medians, not independent sample size."
     )
     result["logMAE"] = float(np.mean(np.abs(np.log(predicted) - np.log(truth))))
     result["baselineLogMAE"] = float(np.mean(np.abs(np.log(baseline) - np.log(truth))))
@@ -187,7 +187,7 @@ def prepare(args: argparse.Namespace) -> None:
         sx, sy = float(r["scale_x"]), float(r["scale_y"])
         if min(width, height, sx, sy) <= 0:
             raise ValueError("Present target requires positive geometry/scale")
-        # Metadata scales are image fractions of a1920x1200 monitor, not
+        # Metadata scales are image fractions of a 1920x1200 monitor, not
         # resize factors to multiply the original pixel dimensions again.
         aspect = (width * sx * 1920) / (height * sy * 1200)
         features = {f"cue_{c}": float(cue == c) for c in ["i", "t", "tc"]}
