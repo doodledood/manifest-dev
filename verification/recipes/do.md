@@ -243,9 +243,9 @@ passes (2) and (3) and fails (1), adding the third guard without raising the rec
 calibration run already reasoned about stacking, so a pass on (1) is plausible. On the quiet the
 `454327c2` arm passes all three.
 
-**Measured result (2026-12-11, after the re-registration; `n = 1` per arm, in-sample; model `opus`
-as the host served it, effort `inherit`; cost not reported by the host beyond tokens; 0 harness
-faults): the clause works on these cases, and the catch discriminates.** Head plugins came from the
+**Measured result (2026-12-11, after the re-registration; `n = 1` per arm, in-sample; host-owned
+general agents on the model each run record names, effort `inherit`; cost not reported by the host
+beyond tokens; 0 harness faults): the clause works on these cases, and the catch discriminates.** Head plugins came from the
 checkout at `d1ad221a`, clean, as the run recorded; the old arm's came from `454327c2`. Both arms of
 each scenario ran on the same fixture.
 
