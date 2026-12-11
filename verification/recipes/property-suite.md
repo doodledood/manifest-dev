@@ -22,7 +22,8 @@ Proves: ruff and black report nothing to change in the Python paths `scripts/che
 
 ### types
 Run: `scripts/check.sh types`
-Proves: mypy passes in strict mode on those same paths, and `scripts/verify.mts` with its shipped copy type-checks in strict mode.
+Proves: mypy passes in strict mode on those same paths, and `scripts/verify.mts` with its shipped
+copy type-checks in strict mode.
 
 ### tests
 Run: `scripts/check.sh tests`

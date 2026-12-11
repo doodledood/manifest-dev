@@ -1,5 +1,7 @@
 # define eval suite
 
+**The verification tool keeps a wrapped `Proves:` whole (surfaces v35), 2026-12-11: every measurement remains stale.** The harness tool setup-project ships reads a scenario's `Proves:` text whole; no `define` prompt changed, and `d23-unfit-recipe-repaired-first/scaffold.sh` tracks surfaces `v35` and seeds the new tool. No full `define` eval suite ran for this change.
+
 **Starter lines from the owner's verdicts on issue #494 (surfaces v34), 2026-12-11: every measurement remains stale.** Eight starter-principles sets change as surfaces `v34`; no `define` prompt changed, and `d23-unfit-recipe-repaired-first/scaffold.sh` tracks surfaces `v34`. No full `define` eval suite ran for this change.
 
 **Grouped review passes and the first-look Low cutoff, 2026-12-11: every measurement remains stale.** `define/tasks/CODING.md` now has review gates activate `review-code` in grouped passes sized to the diff — one defect-finding bundle and one advisory bundle on a small change, up to two of each on a large one — rather than one pass per dimension, and `define/references/SCHEMA.md`'s scope ceiling counts a below-bar finding of a first full look as required work only at Medium or above. The Manifests `d09-amend-widen` and `d16-approved-means-handoff` start from carry the new ceiling sentence, and every `ceiling-verbatim` grader was regenerated from the schema. Focused drives live in `verification/recipes/{review-code,do}.md`; no full `define` eval suite ran for this change.
