@@ -224,6 +224,21 @@ def prepare(args: argparse.Namespace, feature: str, prompt: str) -> Path:
         else ["manifest-dev"] + (["manifest-dev-tools"] if args.tools else [])
     )
     catalog = snapshot(out, names, revision) if args.mode == "skill" else {}
+    # A checkout moves after the run, so name the commit it stood at and whether the copied
+    # plugin sources differed from it.
+    checkout = None
+    if revision == "checkout" and names:
+        edited = subprocess.check_output(
+            ["git", "-C", str(ROOT), "status", "--porcelain", "--"]
+            + [f"claude-plugins/{name}" for name in names],
+            text=True,
+        )
+        checkout = {
+            "head": subprocess.check_output(
+                ["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True
+            ).strip(),
+            "dirty": bool(edited),
+        }
     if args.scaffold:
         fixture = args.scaffold.resolve()
         if ROOT not in fixture.parents or not (fixture / "scaffold.sh").is_file():
@@ -303,6 +318,7 @@ def prepare(args: argparse.Namespace, feature: str, prompt: str) -> Path:
         "records": str(records),
         "scratch": str(scratch),
         "plugins_from": revision,
+        "plugins_checkout": checkout,
         "catalog": catalog,
         "model": os.environ.get("MODEL", "inherit"),
         "reasoning_effort": os.environ.get("MODEL_REASONING_EFFORT", "inherit"),
@@ -528,6 +544,7 @@ def finish(out: Path, args: argparse.Namespace, feature: str, prompt: str) -> No
         "model": result["model"],
         "reasoning_effort": result["reasoning_effort"],
         "plugins_from": request["plugins_from"],
+        "plugins_checkout": request.get("plugins_checkout"),
         "delivery": (
             "document snapshots only"
             if request["mode"] == "walk"

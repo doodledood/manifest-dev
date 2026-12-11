@@ -366,7 +366,25 @@ def test_completed_native_result_is_finalized_as_readable_evidence(
     summary = json.loads((out / "summary.json").read_text())
     assert summary["harness"] == "fixture-host" and summary["model"] == "gpt-6.1-sol"
     assert summary["cost_usd"] == "not reported by host harness"
+    assert summary["plugins_checkout"] == request["plugins_checkout"]
     assert "not a behavior verdict" in result.stdout
+
+
+def test_a_checkout_arm_records_its_commit_and_whether_its_plugins_were_edited(
+    tmp_path: Path,
+) -> None:
+    """`plugins_from: checkout` alone cannot say which plugins a run read: the checkout moves."""
+    _, _, request = prepare(tmp_path)
+    assert request["plugins_from"] == "checkout"
+
+    def git(*args: str) -> str:
+        return subprocess.check_output(["git", "-C", str(ROOT), *args], text=True)
+
+    edited = git("status", "--porcelain", "--", "claude-plugins/manifest-dev")
+    assert request["plugins_checkout"] == {
+        "head": git("rev-parse", "HEAD").strip(),
+        "dirty": bool(edited),
+    }
 
 
 @pytest.mark.parametrize(

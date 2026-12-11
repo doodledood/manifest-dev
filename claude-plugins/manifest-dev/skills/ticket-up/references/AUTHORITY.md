@@ -48,13 +48,14 @@ an agent may change it while the reason still holds, and names the record and th
 its report. Where a person plainly chose the specific itself — their words name it as the point, or
 the record weighs it against alternatives — it is the decision and stays held. A rejection keeps its
 full force, what a person rejected staying rejected, and a `Strategy` record binds whole.
-With no person present, never reopen a held record; follow it. Only on a
-strong case that something material changed since — a premise the record states no longer holds,
-or evidence it could not weigh — raise it to the person who holds it, the one its `Decided by`
-names or otherwise the project's owner, as a decision for them, citing the record and giving your
-reasoning. The one exception is an assignment that explicitly delegates that decision; general
-leave to reopen records, such as a conventions rule letting unattended runs reopen any record
-outside `Strategy`, delegates no decision a person holds. Recording a ruling the person gives in
+With no person present, never reopen a held record; follow it. Only on a strong case that
+something material changed since — a premise the record states no longer holds, or evidence it
+could not weigh, such as a change that adds another guard or exception to keep its decision
+working — raise it to the person who holds it, the one its `Decided by` names or otherwise the
+project's owner, as a decision for them, citing the record and giving your reasoning. The one
+exception is an assignment that explicitly delegates that decision; general leave to reopen
+records, such as a conventions rule letting unattended runs reopen any record outside
+`Strategy`, delegates no decision a person holds. Recording a ruling the person gives in
 the assignment or the session is their decision, not a reopening. A person who knows who decided
 may add a missing `Decided by`; a run never adds one. A record an agent decided with no person's
 review stays open as the project's conventions say, except that a reopening which spends more

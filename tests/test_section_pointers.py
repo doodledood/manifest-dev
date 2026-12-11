@@ -5,6 +5,11 @@ A pointer is written `FILE.md` → *Section*, with `FILE.md`'s *Section* accepte
 same thing. The section must still exist in the target as a heading or as a bold
 paragraph lead (`**Section.**`). A section renamed without its pointers updated sends the
 reader to text that no longer exists, and nothing else notices.
+
+A path written from the file it sits in — one starting `./` or `../` — is read from that file's
+own folder, as its reader follows it, so it must resolve there and nowhere else. A bare name such
+as `ADR_FORMAT.md` is looked for in that folder and the ones above it. Every relative path a
+shipped file writes in backticks or as a link target must resolve the same way, pointer or not.
 """
 
 from __future__ import annotations
@@ -16,6 +21,7 @@ ROOT = Path(__file__).parent.parent
 PLUGINS = ROOT / "claude-plugins"
 
 POINTER = re.compile(r"`?([\w./-]+\.md)`?(?:'s| →) \*([A-Z][^*\n]{2,80})\*")
+RELATIVE = re.compile(r"`(\.\.?/[^`\s]+)`|\]\((\.\.?/[^)\s#]+)")
 
 
 def shipped_markdown() -> list[Path]:
@@ -23,6 +29,9 @@ def shipped_markdown() -> list[Path]:
 
 
 def resolve(source: Path, target: str) -> Path | None:
+    if target.startswith(("./", "../")):
+        candidate = source.parent / target
+        return candidate if candidate.is_file() else None
     for base in (source.parent, *source.parents):
         candidate = base / target
         if candidate.is_file():
@@ -62,4 +71,15 @@ def test_every_pointer_resolves() -> None:
                 f"{where} points to *{title}* in {resolved.relative_to(ROOT)}, "
                 "which has no such heading or bold lead"
             )
+    assert not broken, "\n".join(broken)
+
+
+def test_every_relative_path_resolves_from_its_own_file() -> None:
+    broken = [
+        f"{source.relative_to(ROOT)} writes {target}, which is not there from its own folder"
+        for source in shipped_markdown()
+        for match in RELATIVE.finditer(source.read_text())
+        for target in [match.group(1) or match.group(2)]
+        if not (source.parent / target.split("#")[0]).exists()
+    ]
     assert not broken, "\n".join(broken)

@@ -1,7 +1,7 @@
 # ADR: Unattended runs never reopen a decision a person holds
 
 ## Status
-Accepted; narrowed by 20261211-a-held-record-binds-its-reason-not-the-specifics-it-names-as-means: a held record binds its reason and the trade-off it settled, not a concrete specific it names only as one way of meeting that reason, unless a person plainly chose it
+Accepted; narrowed by 20261211-a-held-record-binds-its-reason-not-the-specifics-it-names-as-means: a held record binds its reason and the trade-off it settled, not a concrete specific it names only as one way of meeting that reason, unless a person plainly chose it; amended by 20261211-guards-stacked-on-a-held-decision-make-the-case-to-raise-it: a change that adds another guard or exception to keep a held decision working is evidence the record could not weigh, so it makes the strong case for raising that record to its holder
 
 ## Area
 ADR conventions

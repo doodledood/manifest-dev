@@ -8,7 +8,7 @@ Command-line tool, read-only overdue web page, and model-backed book-metadata ex
 
 ## Project surfaces
 
-<!-- setup-project surfaces v35 -->
+<!-- setup-project surfaces v36 -->
 
 This project keeps its direction, vocabulary, and decision memory in the repo. Read
 `NORTH_STAR.md` and `CONTEXT.md` at the start of every session.
@@ -66,11 +66,11 @@ yes, after sharpening an existing line is ruled out.
 
 - **Keep one authoritative home per fact.** Give every fact one authoritative home and derive all other copies from it — duplicate sources drift silently while only one gets checked. Yields when measured cost demands a cached copy verified against its home, or when copies are meant to evolve separately.
 - **Extend the existing concern owner.** When a part owns a concern by its purpose (routing, permissions, experiment allocation, feature switching), not merely by exposing a usable API, extend it or fix small gaps inside it rather than adding a parallel mechanism or placing the need on an unrelated part — a second path drifts and stays invisible to everything keyed on the owner. Yields when a concrete failure shows the owner cannot express the need without changing its meaning.
-- **Widen or compose before adding concepts.** Exhaust widening an existing input, setting, or contract — or composing existing mechanisms for the same effect — before adding a new field, setting, mode, abstraction, or domain term, judging by desired effect and carried values rather than the new name — every new concept burdens every caller, reader, guard, and document. Yields when neither can express the need without changing existing meaning or incurring a concrete cost that outweighs the concept, naming the checked parts.
+- **Widen or compose before adding concepts.** Exhaust widening an existing input, setting, or contract, or composing existing mechanisms for the same effect, before adding a new field, setting, mode, abstraction, or domain term, judging by desired effect and carried values rather than the new name — every new concept burdens every caller, reader, guard, and document, and later agents copy it into compounding sprawl. Yields when neither can express the need without changing existing meaning or incurring a concrete cost that outweighs the concept, naming the checked parts.
 - **Earn new standing mechanisms.** Add a new standing mechanism (a service, scheduled job, dependency, vendor, or stored state) only when a real current product requirement, failure, abuse, or bill exposes a gap existing parts cannot fill, and choose the narrowest one — every standing mechanism adds ongoing state, cost, and cognitive load. Yields when a law or contract requires it before a gap shows.
 - **Shape for committed plans, not speculation.** Shape a mechanism for committed plans or a second user that exists now (never blocking that path), pulling planned migrations forward over workarounds on the paths they retire, without generality nobody has raised — work shaped only for today gets redone when the plan lands, while speculative generality weighs down every change. Yields when the planned path does not fit or costs clearly more now than adapting later.
 - **Audit guarantees before replacing a working part.** Before replacing or retiring a working part, list what callers rely on from actual code, tests, and behavior rather than a summary, showing how the replacement keeps each guarantee or why it is dropped — unstated guarantees resurface painfully after the switch. Yields for urgent outage or security fixes, listing right after, or when all callers move in one test-pinned change.
-- **Keep caller-specific choices and vocabulary with the caller.** Keep any decision, concept, or user-facing label belonging to one caller in that caller rather than the shared path — another caller can then choose differently and use the shared part without meeting another caller's words. Holds without a yield; mechanics all callers share alike, such as tracing or retries, belong to no single caller.
+- **Keep caller-specific choices and vocabulary with the caller.** Keep any decision, concept, or user-facing label belonging to one caller in that caller rather than the shared path, counting internal test, QA and staging setups as callers whose modes, flags and invariant bypasses stay in their harness, fixtures or environment — another caller can then choose differently without meeting another caller's words or exceptions. Holds without a yield; mechanics all callers share alike, such as tracing or retries, belong to no single caller.
 - **Keep shared logic pure.** Have shared logic work only from its inputs, including the clock, and return values while entry points perform effects — pure logic behaves identically in tests and replays. Yields where the effect itself is the shared behavior.
 - **Give each lifecycle one transition owner.** Route a record's status changes through one single owner rather than updating status from scattered places — scattered transitions reach states nobody designed. Holds without a yield.
 - **Bound data-driven work.** Cap work whose volume comes from data (per-item calls, model chains, retries) with an explicit count limit, stopping condition, and timeout, each set once where that limit is owned; a caller adds no second cap that a verified queue, semaphore, or autoscaler already holds — unbounded loops overrun budgets and shared systems, and a duplicate cap only adds waiting. Yields for a small fixed set of explicit calls.
@@ -837,7 +837,7 @@ d=.runs/$VERIFY_RUN_ID; test -f "$d/pid" || { echo "no instance for run $VERIFY_
 kill "$(cat "$d/pid")" && rm -f "$d/pid"
 EOF
 chmod +x scripts/serve.sh scripts/stop.sh
-cat > scripts/verify <<'VERIFY_TOOL_V35_EOF'
+cat > scripts/verify <<'VERIFY_TOOL_V36_EOF'
 #!/bin/sh
 # Starts this project's verification tool, verify.mts beside this file: TypeScript that Node
 # 22.18 or newer (23.6 or newer on Node 23) runs directly. `verify --help` says everything else.
@@ -850,9 +850,9 @@ if [ "$major" -lt 22 ] || { [ "$major" -eq 22 ] && [ "$minor" -lt 18 ]; } || { [
   exit 3
 fi
 exec node "$(dirname "$0")/verify.mts" "$@"
-VERIFY_TOOL_V35_EOF
+VERIFY_TOOL_V36_EOF
 chmod +x scripts/verify
-cat > scripts/verify.mts <<'VERIFY_TOOL_V35_EOF'
+cat > scripts/verify.mts <<'VERIFY_TOOL_V36_EOF'
 // verify — this project's one verification harness.
 //
 // Run `verify --help` for everything: what can be checked, how, which checks a change touches,
@@ -2021,7 +2021,7 @@ main(process.argv.slice(2)).then(
     process.exitCode = 1;
   },
 );
-VERIFY_TOOL_V35_EOF
+VERIFY_TOOL_V36_EOF
 cat > verification/harness.md <<'EOF'
 ---
 ask-first: ask
