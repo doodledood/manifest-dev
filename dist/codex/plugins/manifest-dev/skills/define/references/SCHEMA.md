@@ -20,7 +20,8 @@
 ## 2. Initial Approach (Complex Tasks Only)
 *Initial direction, not rigid plan. Expect adjustment when reality diverges.*
 
-- **Architecture:** [High-level HOW — starting direction]
+- **Architecture:** [High-level HOW — starting direction. Summarize the shape and name gates by
+  ID; restate no threshold, list or method a gate owns.]
 
 ## 3. Global Invariants
 *Claims that apply to the entire execution. Each must hold until validly amended.*
@@ -28,10 +29,10 @@
 ### INV-G1 — [Title: the headline requirement, summarized and never extended]
 
 Authority: [hard — the actual user requirement or applicable rule, stated here with its source;
-or working — the agent's operational interpretation and the outcome it serves.]
+or working — the agent's operational interpretation and the outcome it serves; or, where one
+claim carries both, which part is hard and on what source, and which part is working.]
 
-[Body: the claim and its acceptance threshold. Include any explicitly required procedure here.
-Split claims of different authority into separate gates.]
+[Body: the claim and its acceptance threshold. Include any explicitly required procedure here.]
 
 Evidence: [The current method for assessing the claim: observations, commands, artifacts or a
 skill and dimension; for a review gate, also how it re-verifies after repairs, as `SKILL.md` →
