@@ -290,9 +290,9 @@ instead. A rule the user has stated — in the session or in a context file — 
 convention the project states or documents overrides a conflicting Default: omit or adjust the
 Default. Every Default of a loaded file ends up carried, adjusted or omitted — carrying one
 changed in a `PG-*` is adjusting it. Each one a user or project rule overrides or adjusts, and
-each one set aside where it would normally apply, is named in an `ASM-*` with why, so a reader
-can tell a Default set aside on purpose from one lost; a Default clearly inapplicable to this
-work is omitted without an entry. The context file's outcome rules —
+each one set aside or weakened where it would normally apply, is named in an `ASM-*` with why,
+so a reader can tell a Default set aside on purpose from one lost; a Default clearly
+inapplicable to this work is omitted without an entry. The context file's outcome rules —
 naming, structure, architecture — also constrain the shape the Manifest specifies,
 not only which Defaults it drops. The principles skills *The project's direction* loads constrain
 that shape too and outrank a conflicting Default, and a principle the result must not depart from

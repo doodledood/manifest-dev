@@ -42,7 +42,7 @@ every step, at a cost that stays practical on high-end models.
   of what is built, never the length of the Manifest or how many agents its Evidence starts.
 - **Defaults named only when set aside on purpose.** A Known Assumption names each Default a user
   or project rule overrides or adjusts (as `20261013-the-users-rules-override-plugin-defaults`
-  requires) and each one set aside where it would normally apply. A Default clearly inapplicable
+  requires) and each one set aside or weakened where it would normally apply. A Default clearly inapplicable
   to the work is omitted without an entry; the fresh-context review still checks every loaded
   Default the Manifest neither carries nor names, so one that applies and is missing is found.
 - **No prompt-engineering load.** One inline sentence asks for gate bodies that are concrete,
