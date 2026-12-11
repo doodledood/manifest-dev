@@ -15,8 +15,9 @@ routing lines stay.
 ## Context
 `review-code` loaded exactly one dimension reference per invocation, and its body told each
 reviewer to "examine every file against every category the loaded reference lists — do not cut
-corners or skip areas". A Manifest's coding gates name up to thirteen dimensions, so a run that
-follows those instructions literally reads the same change in eleven to seventeen review contexts.
+corners or skip areas". A Manifest's coding gates name eleven base dimensions and up to three
+conditional ones, so a run that follows those instructions literally reads the same change in
+eleven to seventeen review contexts (#492).
 Issue #492 reports runs that reviewed comparable changes in two to four grouped passes and still
 caught their High defects. `20261024-pr-review-chooses-its-internal-contexts` already lets PR review
 place related inspections in one context while each keeps its own result.

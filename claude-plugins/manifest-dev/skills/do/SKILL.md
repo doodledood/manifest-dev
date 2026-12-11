@@ -259,8 +259,8 @@ misstates success, amend it before treating it as settled.
 Read severity by consequence using the activated review skill's standards: Low is polish or a
 nit of any kind — style, naming, structure, or otherwise. Apply the Manifest's chosen severities,
 categories and acceptance thresholds when they are part of its claim; otherwise grades inform
-the substantive assessment. Regrade correctness or safety failures and broken binding promises
-received as Low from their evidence before applying that policy. Keep a deliberately required
+the substantive assessment. Regrade correctness or safety failures, broken binding promises and
+clear-contract failures received as Low from their evidence before applying that policy. Keep a deliberately required
 reviewer approval or external check unresolved until it actually holds; your disposition cannot
 clear it. Preserve supported dispositions across new IDs, pushes and sessions; new code, changed
 criteria, argument or evidence can reopen them. Below-bar findings do not defeat the claim under its policy; the

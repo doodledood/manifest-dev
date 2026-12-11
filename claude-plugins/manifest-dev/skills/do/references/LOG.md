@@ -23,9 +23,9 @@ dispositions and verified repairs; a new invocation alone does not erase them.
 
 ## Discipline
 
-Append only; correct an old entry with a new one. Begin each entry with the time it is written. Read
-the log before deciding a retry in a resumed run, and append after meaningful events, not
-play-by-play. Credentials, tokens and
+Append only; correct an old entry with a new one. Begin each entry with the time it is written,
+read from the clock by the command that writes it. Read the log before deciding a retry in a
+resumed run, and append after meaningful events, not play-by-play. Credentials, tokens and
 personal data never enter it — it outlives the run and travels by path — so record where a secret
 lives, never its value.
 
