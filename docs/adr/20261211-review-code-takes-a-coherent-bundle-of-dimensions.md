@@ -62,6 +62,9 @@ principles. `define/tasks/CODING.md` asks for grouped passes.
   planted High and Medium defects are still caught, on one pair of fixtures and one model.
 - A single-dimension invocation no longer carries a routing list. Its reviewer relies on the
   dimension's own scope and the skill's rule to stay inside the given dimensions.
+- A bundle saves tokens and takes longer than any one of its dimensions alone. On the drives in
+  that recipe, a bundle took 268 to 323 seconds against at most 162 for one dimension, so where a
+  host runs one reviewer per dimension side by side, grouped passes trade wall time for tokens.
 
 ## Enforced by
 partly — `tests/test_review_convergence.py::test_review_code_takes_a_bundle_and_reports_each_dimension`
