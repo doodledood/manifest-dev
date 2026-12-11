@@ -127,6 +127,13 @@ That gives a floor that isn't ceremony:
   records unresolved assumptions and material choices without duplicating that authority;
   an `(auto)` mark points to a choice made without asking. What changed, when and
   why belongs in the figure-out log and `/do`'s Execution Log, never in the Manifest.
+- **One home per detail.** State each requirement, threshold, list and method once, in the
+  gate that owns it. Intent, the Initial Approach, Process Guidance and Known Assumptions say
+  only what no gate says, naming a gate by its ID where they refer to it. A detail stated twice
+  is two texts that drift apart, and an amendment that changes one leaves the other standing.
+  That agent effort is free governs the quality of the solution, never the length of the
+  Manifest or how many agents its Evidence starts: carry every requirement with its source and
+  evidence, size process to what is at stake, and say each thing once.
 - Open Intent with the **Outcome**: the requested result, for whom and in what circumstances.
   Keep operational interpretations in working gates, so an invented detail cannot become hard
   merely by being placed here. State how the whole result will be assessed, using the person's
@@ -200,10 +207,11 @@ That gives a floor that isn't ceremony:
   `private` mode, and report the check name for committed records).
 - Each gate separates its claim from the **Evidence** used to assess it. The body states
   the claim and threshold; **Authority** says `hard` with the actual source obligation, or
-  `working` with the interpretation and intended result it serves. Split mixed-authority
-  claims. The title adds nothing the body omits; optional rationale binds nothing. A hard
-  claim can have a working evidence method. An explicitly required method belongs in the
-  hard claim itself, so replacing the test cannot waive it.
+  `working` with the interpretation and intended result it serves. Where one claim carries
+  hard requirements beside revisable working details, its Authority marks which part is which,
+  rather than twin gates restating the claim. The title adds nothing the body omits; optional
+  rationale binds nothing. A hard claim can have a working evidence method. An explicitly
+  required method belongs in the hard claim itself, so replacing the test cannot waive it.
 - Every specific in a gate or Deliverable has a source or a stated working rationale.
   Hard requirements are deliberately stated by the user or imposed by applicable project,
   safety or permission rules. They stay hard without a rationale. Overall approval of a
@@ -267,10 +275,9 @@ That gives a floor that isn't ceremony:
 - A criterion nothing can check is sharpened or dropped as
   `references/SCHEMA.md` → *Verdicts* states; the Outcome and current gates bind.
 
-Before writing gate bodies, invoke the prompt-engineering skill for its
-calibration if it is available; a body is a prompt the moment an evaluator
-follows it, and readable-but-vague prose states an aspiration where a check
-belongs. Come back here — this skill owns the interview.
+A gate body is a prompt the moment an evaluator follows it: write each as a concrete,
+checkable claim with its threshold, one a reader could find false, never an aspiration that
+reads well and checks nothing.
 
 ## Task files
 
@@ -281,9 +288,10 @@ whose violation would be unsafe or irreversible routes to a Global Invariant
 instead. A rule the user has stated — in the session or in a context file — or a
 convention the project states or documents overrides a conflicting Default: omit or adjust the
 Default. Every Default of a loaded file ends up carried, adjusted or omitted — carrying one
-changed in a `PG-*` is adjusting it — and each adjusted or omitted one is named in an `ASM-*`
-with why: the rule that overrides it, or what makes it clearly inapplicable. A reader can then
-tell a Default set aside on purpose from one lost. The context file's outcome rules —
+changed in a `PG-*` is adjusting it. Each one a user or project rule overrides or adjusts, and
+each one set aside where it would normally apply, is named in an `ASM-*` with why, so a reader
+can tell a Default set aside on purpose from one lost; a Default clearly inapplicable to this
+work is omitted without an entry. The context file's outcome rules —
 naming, structure, architecture — also constrain the shape the Manifest specifies,
 not only which Defaults it drops. The principles skills *The project's direction* loads constrain
 that shape too and outrank a conflicting Default, and a principle the result must not depart from
