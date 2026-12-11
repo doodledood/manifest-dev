@@ -28,41 +28,43 @@ render() { SURFACES_AT="$pinned" DRIVE_CHECKOUT="$checkout" python3 "$here/../..
 lines=$(mktemp)
 trap 'rm -f "$lines"' EXIT
 
-# Each area's v32 lines as an accepted setup wrote them: conditional lines whose condition Relaykit
-# meets, without their marker; each choice as its default side alone; lines whose condition it does
-# not meet left out.
+# Each area's v32 lines as an accepted setup wrote them: the conditions Relaykit meets, named per
+# area; every other conditional line left out, and each choice as its default side alone.
+accepted() {
+  case "$1" in
+    architecture) render accepted architecture \
+      "several services, or code owned by several teams, must behave alike" \
+      "data the code writes is read by something other than the build that wrote it — another service, another team's code, a cache, or an older build still running beside it" \
+      "concurrent actors write state" \
+      "operations can be retried, arrive twice, or restart midway" \
+      "state is shared by more than one writer" \
+      "records move through lifecycle states" \
+      "the code runs loops over external work, retries, or calls to outside services" \
+      "the code waits on something outside it" \
+      "the project stores persistent data that cannot be regenerated from inputs" \
+      "the project deploys a service people use" ;;
+    code) render accepted code "the project uses a static type system" ;;
+    product) render accepted product \
+      "the project collects usage analytics" \
+      "people create, save, or earn work in the product" \
+      "usage drives variable per-use cost (such as model calls, messaging, or metered compute)" ;;
+    working-practice) render accepted working-practice "the project has a surface a person sees" ;;
+    agent) render accepted agent \
+      "an agent or model executes tasks against a check or spec" \
+      "a model's output reaches the people who use the product" \
+      "a model takes actions" \
+      "the project selects or changes the model or harness running a feature, workflow or judge" \
+      "an agent or automated flow acts on a person's behalf" ;;
+    # It benchmarks no speed, and people, not an automated run, choose A/B winners.
+    evaluation) render accepted evaluation ;;
+    writing) render accepted writing \
+      "the project keeps how-to documents" \
+      "the project writes messages or interface copy for people" ;;
+    *) echo "scaffold: no conditions named for the $1 area" >&2; return 1 ;;
+  esac
+}
 for area in $areas; do
-  git -C "$checkout" show "$pinned:claude-plugins/manifest-dev/skills/setup-project/references/starter-principles/$area.md" \
-    | python3 -c '
-import re, sys
-skip = (
-    "Only where an agent or model executes tasks against a check or spec:",
-    "Only where a model takes actions:",
-    "Only where the project benchmarks or optimizes speed, latency, throughput, or resource use:",
-    "Only where an agent or automated run builds or optimizes what is scored:",
-)
-text = sys.stdin.read()
-body = text.split("## Lines", 1)[1].splitlines()
-out, in_choice = [], False
-for line in body:
-    if not line.strip():
-        continue
-    if line.startswith("- "):
-        in_choice = False
-        entry = line[2:]
-        if entry.startswith(skip):
-            continue
-        entry = re.sub(r"^Only where [^:]+: ", "", entry)
-        if entry.startswith("Choice"):
-            in_choice = True
-            continue
-        out.append("- " + entry)
-    elif in_choice and line.startswith("  - Default side: "):
-        out.append("- " + line[len("  - Default side: "):])
-if not out:
-    sys.exit("scaffold: no lines")
-print("\n".join(out))
-' > "$lines"
+  accepted "$area" > "$lines"
   render skill Relaykit "$area" "$lines" > ".claude/skills/$area-principles/SKILL.md"
 done
 
@@ -179,9 +181,9 @@ cat > pyproject.toml <<'EOF'
 pythonpath = ["src"]
 EOF
 # The project must pass the checks its context file names before the drive, or a subject's
-# fix of a scaffold fault reads as a change to src/.
-python3 -m pytest -q >/dev/null
+# fix of a scaffold fault reads as a change to src/. Neither check leaves a cache behind.
+python3 -B -m pytest -q -p no:cacheprovider >/dev/null || { echo "scaffold: pytest fails on the built project" >&2; exit 1; }
 command -v mypy >/dev/null || { echo "scaffold: mypy is required for the check CLAUDE.md names" >&2; exit 1; }
-mypy --strict src >/dev/null
+mypy --strict --cache-dir=/dev/null src >/dev/null || { echo "scaffold: mypy --strict src fails on the built project" >&2; exit 1; }
 git add -A
 git commit -qm "Relaykit at surfaces v32"
