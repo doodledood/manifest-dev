@@ -31,6 +31,7 @@ assert PINNED, "the base Ledgerline scaffold pins no revision"
 CALIBRATION = PINNED.group(1)
 UNDER_TEST = {
     "ledgerline-qa-workspaces": ("architecture", "working-practice"),
+    "ledgerline-qa-gated": ("architecture", "working-practice"),
     "ledgerline-sandbox-workspaces": ("architecture", "working-practice"),
     "ledgerline-qa-guards": ("working-practice", "architecture"),
     "ledgerline-archive-guards": ("working-practice", "architecture"),
@@ -122,6 +123,10 @@ def test_the_change_under_review_sits_on_its_branch(tmp_path: Path) -> None:
         assert path in changed, path
     assert "scripts/seed_staging.py" not in changed
     assert "tests/fixtures.py" not in changed
+    gated = build("ledgerline-qa-gated", tmp_path / "gated", None)
+    assert git(gated, "branch", "--show-current").strip() == "feature/qa-workspaces"
+    assert len(git(gated, "log", "--format=%s", "main..HEAD").splitlines()) == 1
+    assert "qa_active" in (gated / "ledgerline/reports.py").read_text(encoding="utf-8")
     sandbox = build("ledgerline-sandbox-workspaces", tmp_path / "sandbox", None)
     assert (
         git(sandbox, "branch", "--show-current").strip() == "feature/sandbox-workspaces"
