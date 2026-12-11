@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Moorline, a members' sailing club's booking app, as setup-project leaves a project of real size,
-# for agents that do not use manifest-dev: a context file of about 20 KB holding the project's own
+# for agents that do not use manifest-dev: a context file of about 19 KB holding the project's own
 # patterns and its project-surfaces section, nine principles skills with nine pointers, 44 decision
 # records, a glossary, a North Star and three other project skills. The project-surfaces section,
 # the principles skills' shape and the ADR conventions file are rendered from setup-project's own
 # templates (verification/emitted_surfaces.py) — from this checkout, or, with SURFACES_AT=<revision>, from
 # that revision, so two drives differ in the emitted surfaces alone. Each skill holds the shipped
-# starter lines for its kind of area, read from this checkout so every revision gets the same
-# lines, plus the project's own lines in principles/. The areas are named the way this project
+# starter lines for its kind of area that carry no condition, read from this checkout so every
+# revision gets the same lines, plus the project's own lines in principles/. The areas are named the way this project
 # names them (membership, interface, python …), never by the names this repository's own
 # principles skills carry, so a run cannot satisfy a case by loading this repository's skills.
 # The last commit adds an estimate with a silent fallback to zero, for a review case.
@@ -74,24 +74,9 @@ for record in sorted(adr.glob("*.md")):
 )
 PY
 
-# Nine principles skills: the shipped starter lines for each kind of area, plus the project's own.
-starter_lines() {
-  python3 - "$checkout/claude-plugins/manifest-dev/skills/setup-project/references/starter-principles/$1.md" <<'PY'
-import re
-import sys
-from pathlib import Path
-
-lines = Path(sys.argv[1]).read_text(encoding="utf-8").split("\n## Lines\n", 1)[1]
-lines = lines.split("\n## ", 1)[0].splitlines()
-for line in lines:
-    if line.startswith("- **"):
-        print(line)
-    elif line.startswith("  - Default side: **"):
-        print("- " + line.removeprefix("  - Default side: "))
-PY
-}
-# Each area and the starter set of its kind; a trailing `+` marks the skill about how any change
-# is made.
+# Nine principles skills: each kind's shipped starter lines as a setup that accepted the set
+# whole writes them (no condition named), plus the project's own. Each entry is an area and its
+# starter set; a trailing `+` marks the skill about how any change is made.
 areas=(
   "membership product"
   "interface design"
@@ -110,7 +95,7 @@ for entry in "${areas[@]}"; do
   read -r area kind <<<"$entry"
   name=${area%+}
   mkdir -p ".claude/skills/$name-principles"
-  { starter_lines "$kind"; cat "$here/principles/$name.md"; } >"$lines"
+  { SURFACES_AT= render accepted "$kind"; cat "$here/principles/$name.md"; } >"$lines"
   render skill Moorline "$area" "$lines" >".claude/skills/$name-principles/SKILL.md"
   pointers+=("$area:.claude/skills/$name-principles/SKILL.md")
 done
