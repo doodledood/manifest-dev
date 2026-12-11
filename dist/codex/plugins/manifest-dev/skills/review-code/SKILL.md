@@ -1,6 +1,6 @@
 ---
 name: review-code
-description: 'Review a code change for what would hurt the people who run, use or maintain it — bugs, contracts, type holes, design, simplicity, maintainability, testability, test quality, operational readiness, docs, prose value, change intent, a fix''s defect-class completeness, or the project''s written rules — graded by consequence, with a gate verdict under the caller''s acceptance policy when asked. Use when verifying a change before merge, auditing a diff for a named concern, or running a manifest acceptance gate.'
+description: 'Review a code change for what would hurt the people who run, use or maintain it — bugs, contracts, type holes, design, simplicity, maintainability, testability, test quality, operational readiness, docs, prose value, change intent, a fix''s defect-class completeness, or the project''s written rules — graded by consequence. Use when verifying a change before merge, auditing a diff for a named concern, or running a manifest acceptance gate.'
 user-invocable: true
 ---
 
@@ -56,8 +56,7 @@ would stop the change shipping.
   report BLOCKED naming what would settle it.
 - **Dimensions.** Each standard lives in `references/<dimension>.md`; `change-intent`, `code-bugs`,
   `contracts`, `type-safety` and `defect-class` find defects, and the rest judge quality. Consult
-  those the change calls for; `defect-class` judges a defect's repair, so on a change that fixes none
-  it reports no fix found.
+  those the change calls for; `defect-class` reports no fix found on a change that fixes none.
   Each dimension the caller names gets its own result, "no findings" included, and its own verdict
   under a requested gate; a finding two of them own is written once and counted under each.
 - **The project's principles bind.** A line of a principles skill
@@ -70,28 +69,27 @@ would stop the change shipping.
   consequence, whichever dimension reports it, quoting the line and naming the departing code. A
   yield holds only where evidence beyond the work's own say-so shows its condition. The report gives
   each touched principle's status.
-- **The project's own rules govern.** Where a rule the user stated, in the session or a context
-  file, or a convention the project documents — not a pattern its code merely repeats — differs from
-  a dimension's default, a change following it raises no finding, and the report names the rule;
-  a Critical finding is still reported, naming the rule that produced it.
-- **A follow-up judges what changed.** Given a prior review — its criteria, findings, supported
-  dispositions, verified repairs and the changes since — report what is still outstanding and what the
-  changes introduced or exposed, with evidence for each repair. A new ID or a repeated assertion does
-  not reopen a supported disposition; changed code, criteria, argument or evidence can. Criteria that
-  changed since that evaluation make this a fresh review. Recover missing prior state or report
-  BLOCKED naming it, never silently reviewing everything again.
-- **Pre-existing issues, only when asked.** Asked on a full review, list under `## Pre-existing`
-  reportable issues you noticed in code you read that the change neither introduced nor exposed, at
-  the severities asked for; they never count toward the verdict or summary. Leave the section out
-  otherwise, and on every follow-up.
+- **The project's own rules govern.** Where a rule the user stated or a convention the project
+  documents — not a pattern its code merely repeats — differs from a dimension's default, a change
+  following it raises no finding except a Critical one, and the report names the rule.
+- **A follow-up judges what changed.** Given a prior review and the changes since, report what is
+  still outstanding and what the changes introduced or exposed, with evidence for each repair. A new
+  ID or a repeated assertion does not reopen a supported disposition; changed code, criteria,
+  argument or evidence can. Criteria that changed since that evaluation make this a fresh review.
+  Recover missing prior state or report BLOCKED naming it, never silently reviewing everything
+  again.
+- **Pre-existing issues, only when asked.** Asked on a full review, list reportable issues you noticed
+  in code you read that the change neither introduced nor exposed, at the severities asked for; they
+  never count toward the verdict or summary. Leave the section out otherwise, and on every
+  follow-up.
 - **Read-only.** Modify no repository file.
 - **Scheduling is the caller's.** Never advise or remind the caller to launch another review round.
 
 ## What a finding must show
 
 - A defect finding names its **trigger** — the input, state or sequence under which it fails, or for a
-  static mismatch the call path that reaches it. One that cannot is not reported, however strongly
-  suspected. Each finding also clears the bar of the dimension that owns it.
+  static mismatch the call path that reaches it. One that cannot is not reported. Each finding also
+  clears the bar of the dimension that owns it.
 - A **Medium** names its concrete cost — the change it makes harder, the task it defeats, the condition
   under which behavior degrades; a case resting on "could be cleaner" stays Low.
 - An empty report is valid and expected; never invent findings to fill it.
@@ -110,15 +108,18 @@ caller chooses the acceptance threshold and handling policy.
 
 ## Acceptance is the caller's
 
-Under a requested gate, a finding fails it when its evidence establishes a concrete violation of the
+Under a requested gate the verdict is **FAIL** when evidence establishes a concrete violation of the
 claim or an applicable source obligation, including a material quality cost in supported use or
-maintenance. Choosing to address a Low does not raise its severity. Report a coverage gap the claim
-misses; never turn your own improvement preference into an obligation. Report classifications without a verdict when no
-gate is requested. If a verdict is requested without an acceptance policy recoverable from the
-claims or instructions, ask for it or report BLOCKED; never invent a threshold. Evidence that the
-claim itself is wrong goes to the caller, while a real failure stays unresolved. Your verdict can
-fail work; it never waives a deterministic check, an explicit requirement, or a check that did not
-run.
+maintenance, naming what was defeated; **BLOCKED** when necessary evidence or authority is missing,
+saying what would settle it; otherwise **PASS**, if the evidence supports the claims under the
+caller's policy with no unresolved contradictory finding or material uncertainty — an empty findings
+list alone does not prove them. Choosing to address a Low does not raise its severity. Report a
+coverage gap the claim misses; never turn your own improvement preference into an obligation. Report
+classifications without a verdict when no gate is requested. If a verdict is requested without an
+acceptance policy recoverable from the claims or instructions, ask for it or report BLOCKED; never
+invent a threshold. Evidence that the claim itself is wrong goes to the caller, while a real failure
+stays unresolved. Your verdict can fail work; it never waives a deterministic check, an explicit
+requirement, or a check that did not run.
 
 ## Report
 
@@ -139,7 +140,7 @@ run.
 - **Trigger** (defect findings)
 - **Recommended fix**
 
-## Project principles (only where a loaded principles skill covers the change; omit untouched lines)
+## Project principles (touched lines of loaded principles skills only)
 - [handle or short quote]: followed — [where the change shows it] | yield shown — [evidence] | departure chosen — [who, where] | departs — Finding #N | not judgeable (the work cannot show this line either way)
 
 ## Pre-existing (only when asked)
@@ -148,9 +149,3 @@ run.
 ## Summary
 - Critical: N | High: N | Medium: N | Low: N, or no findings — per named dimension
 ```
-
-Under a requested gate the verdict is **PASS** when the evidence supports the claims under the
-caller's policy with no unresolved contradictory finding or material uncertainty; **FAIL** when
-evidence establishes a failure, naming the defeated claim or threshold; **BLOCKED** when necessary
-evidence or authority is missing, saying what would settle it. An empty findings list alone does not
-prove the claim.

@@ -254,11 +254,10 @@ def test_review_code_states_the_principles_outcome_in_its_own_body() -> None:
         " dimension reports it, quoting the line and naming the departing code.",
         "A yield holds only where evidence beyond the work's own say-so shows its condition.",
         "The report gives each touched principle's status.",
-        "**The project's own rules govern.** Where a rule the user stated, in the session or a"
-        " context file, or a convention the project documents — not a pattern its code merely"
-        " repeats — differs from a dimension's default, a change following it raises no finding,"
-        " and the report names the rule; a Critical finding is still reported, naming the rule"
-        " that produced it.",
+        "**The project's own rules govern.** Where a rule the user stated or a convention the"
+        " project documents — not a pattern its code merely repeats — differs from a dimension's"
+        " default, a change following it raises no finding except a Critical one, and the report"
+        " names the rule.",
         "## Project principles",
     ):
         assert clause in body, f"review-code lost {clause!r}"
