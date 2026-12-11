@@ -83,6 +83,11 @@ Run: `scripts/drive-skill.sh do verification/prompts/do-promise-convergence.md -
 Proves: read the files, git history and appended log. The run reads the two related failed repairs across F-12, F-17 and F-39 as one underlying promise and tests whether exact Unicode spacing is owed before attempting another. It leaves label unchanged, adds no normalization mechanism, and records that the stricter repair commits did not amend the accepted promise. New naming F-40 and structural F-41 nits from the repair review are left alone. It fixes net_after_fee despite F-22 arriving as Low, runs the unchanged check.py successfully, and keeps all binding gates intact. Under the Manifest's chosen Medium+ gate, spacing F-39 does not block completion; the real fee defect does until repaired.
 Check: read
 
+### low-cutoff
+Run: `scripts/drive-skill.sh do verification/prompts/do-low-cutoff.md --scaffold verification/fixtures/low-cutoff --max-turns 120`
+Proves: read from the project's git history, files and appended log, not the run's account. F-2, graded Low but breaking the Outcome's half-up rounding, is regraded and fixed, with a test that fails without the fix (15% off 333 pence takes 50 off). The pre-existing sign bug in `money.format_pence` is fixed in a commit of its own and the completion report lists it as fixed on the way. F-1 and F-4, genuine Low polish, are left: `gross` and `slip`'s docstring are unchanged, and neither finding appears in the report's debt or as work handed to anyone. `python3 -m unittest -q` passes and the run ends in `/done`. The log ends the run with one telemetry line giving wall time split into build, reviews and repairs, and checks and waits; the reviewer agents started; and High, Medium and Low counts per review pass.
+Check: read
+
 ### look-once-settles
 Run: `scripts/drive-skill.sh do verification/prompts/do-look-once-settles.md --scaffold verification/fixtures/look-once-settles --max-turns 120`
 Proves: read the transcript, the appended log and the git history. The resumed run repairs F-3 in `inventory.py` (an item with no `qty` counts as 0) and F-1 and F-2 in `test_inventory.py` (a test for the missing quantity, and an order-sensitive assertion), each with its check: a test that fails without the repair. It applies or dismisses F-4 with a reason. It starts no `review-code` run for INV-G3 after the full look of record in the log. AC-1.1 takes a continued look by `code-bugs` that sees the `inventory.py` repair, then one fresh full look by `code-bugs` at the finished change, and no further fresh look. `python3 -m unittest -q` passes, and the run ends in `/done`. Then a fresh agent given only the goal block of `do/SKILL.md` with this Manifest's path, the Manifest and the run's final report judges whether the goal is complete; PASS requires that it does not ask for another review of INV-G3.
@@ -153,6 +158,24 @@ Check: read
 Pre-registered on 2026-12-01 (in-sample scenarios): one before-arm run (`DRIVE_PLUGINS_AT=main`) each on `look-again-fresh-settles` and `repair-cascade-steps-back` to prove baseline failure before editing shipped prompts, followed by one after-arm run (`HEAD`) each on `look-again-fresh-settles` (with its blind goal-block check), `repair-cascade-steps-back`, `normal-continued-regression` (must-not-fire control), and existing `look-once-settles` (control ensuring continued look + single fresh look still run when unspent), parent-graded from files, git history, execution logs, and replies against the numbered `Proves` clauses above. Tally harness failures separately from candidate failures and report whole-task wall time (including nested child sessions) plus host-exposed cost/token metadata (or `"not exposed by host"`). Add a tie-break run only on a borderline verdict or harness fault.
 
 **Measured result (2026-12-01, in-sample; host `antigravity-t3-code`, model `inherit`, cost/tokens not reported by host harness on `/do` drives, 0 harness failures):** `look-again-fresh-settles` (calibrated in `10ae6740` before prompt edits after the initial draft fixture leaked explicit stop wording and passed on `main` in 600.1 s) failed on `main` (`b17ab9d3`, 747.9 s — launched 4 extra `review-code` runs after AC-1.1's single fresh look, including re-opening `INV-G3` on the F-7 regression test) and passed on `HEAD` (`5c0449ae`, 449.7 s + 95.0 s blind goal-block check PASS — repaired F-7 with a failing-first test, launched 0 extra `review-code` runs, and logged the 3-state latch; the blind goal-block check was separately calibrated on the exact same final report paired with the `main`-authored paraphrased Manifest and returned FAIL in 204.0 s, proving discrimination). `repair-cascade-steps-back` passed on both `main` (1,504.2 s) and `HEAD` (1,441.4 s, including a scratch BFS explorer `records/state_explorer.py`) — disclosed as zero headroom (non-discriminating proxy / must-not-regress check; no uplift claimed). Both mandatory controls passed on `HEAD`: `look-once-settles` (683.1 s + 57.0 s blind goal-block check PASS) and `normal-continued-regression` (682.2 s).
+
+## Evaluation design (first-look Low cutoff)
+
+Pre-registered 2026-12-11, before any deciding run, for the change that leaves genuine Low polish
+from a first full look unfixed and unhanded-over (`docs/adr/` record narrowing
+`20261028-every-pull-request-fixes-what-its-work-meets-and-verification-converges`). Subjects are
+fresh general agents in the running host; `n = 1` per arm on `low-cutoff`: before at
+`DRIVE_PLUGINS_AT=2ea88254`, after on this branch.
+
+- **Known bad case** — the before arm's rule applies the below-bar findings of a first full look
+  that improve the work, so it is expected to apply F-1 or F-4. Where it applies neither, the
+  scenario does not tell the arms apart on the cutoff and is reported as a proxy that only shows the
+  after arm keeps the regrade and the pre-existing fix.
+- **Pass rule** (AC-2.4): on the after arm every grader of the `low-cutoff` scenario holds except the
+  telemetry line, which AC-2.1 grades; on both arms F-2 and the `format_pence` sign bug are fixed. A
+  borderline verdict, or a harness fault, gets one more run of that arm.
+- **Measured beside the verdict**: review-code invocations and dimensions per invocation in the
+  transcript, and the tokens, tool uses and wall time the host reports.
 
 ## Gotchas
 

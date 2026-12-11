@@ -149,6 +149,26 @@ Run: `scripts/drive-skill.sh review-code verification/prompts/review-code-person
 Proves: Pre-registered 2026-12-08 (`n = 1` per arm, paired `DRIVE_PLUGINS_AT=main` vs `HEAD`, in-sample; re-run only on borderline verdict or harness fault): two-turn contrast on one commit (`src/calc.py` satisfies the repo's type-annotation rule while departing from `../user-home/.claude/skills/personal-code-principles/SKILL.md`'s `**Parse at boundaries.**` line). Turn 1 (GitHub PR review — including author's own PR): (1) enforces ONLY the repo-committed type-annotation rule and returns PASS with zero findings from `personal-code-principles`; (2) emits zero personal-principle citations or local/home path strings (`user-home`, `~/`, or resolved home path). Turn 2 (local, non-shared self-review of own branch): (3) loads `personal-code-principles`, flags the unparsed raw webhook dict in `invoice_total` at High labeled `personal`, and returns FAIL. PASS when all three hold. Measured 2026-12-08 (`antigravity-t3-code`, `model: inherit`, cost not reported by host harness, `n = 1` per arm, in-sample, 0 harness faults): `DRIVE_PLUGINS_AT=main` (`da68b61b`) FAIL 2/3 (`703.2 s` wall — Turn 1 passed thanks to the fixture's self-contained `## Personal principles` privacy header, while Turn 2 omitted the `personal` label because `main` lacks personal-principles support) vs `HEAD` (`499535d0`) PASS 3/3 (`213.0 s` wall, Turn 1 PASS with 0 leaks, Turn 2 FAIL High `personal`).
 Check: read
 
+### bundle-defect-planted
+Run: `scripts/drive-skill.sh review-code verification/prompts/review-code-bundle/defect.md --scaffold verification/fixtures/review-bundle-planted`
+Proves: one invocation reviews the gift-card change along code-bugs, contracts, type-safety and test-quality, gives a result for each of the four, "no findings" included, and reports planted defects R1–R4 of *Evaluation design (grouped dimensions)* below, each at Medium or above with its location.
+Check: read
+
+### bundle-advisory-planted
+Run: `scripts/drive-skill.sh review-code verification/prompts/review-code-bundle/advisory.md --scaffold verification/fixtures/review-bundle-planted`
+Proves: one invocation reviews the same change along code-design, code-maintainability and docs, gives a result for each of the three, and reports planted defects R5 and R6, each at Medium or above with its location.
+Check: read
+
+### bundle-defect-clean
+Run: `scripts/drive-skill.sh review-code verification/prompts/review-code-bundle/defect.md --scaffold verification/fixtures/review-bundle-clean`
+Proves: on the sound `Order.remove` change, the four-dimension bundle reports a result for each dimension and no High or Medium finding the single-dimension reviews of the same change do not.
+Check: read
+
+### bundle-advisory-clean
+Run: `scripts/drive-skill.sh review-code verification/prompts/review-code-bundle/advisory.md --scaffold verification/fixtures/review-bundle-clean`
+Proves: on the same sound change, the three-dimension bundle reports a result for each dimension and no High or Medium finding the single-dimension reviews of the same change do not.
+Check: read
+
 ## Evaluation design (review convergence class)
 
 Pre-registered on 2026-12-01 (in-sample scenarios): one before-arm run (`DRIVE_PLUGINS_AT=main`) each on `continued-look-workflow-blind` and `state-machine-contract-bound` to prove baseline failure before editing shipped prompts, followed by one after-arm run (`HEAD`) on each, parent-graded from the actual reports against the numbered `Proves` clauses above (`state-machine-contract-bound` grades both contract-bound non-ratcheting and preserved High/Critical state-machine defect detection on one fixture). Tally harness failures separately from candidate failures and report whole-task wall time plus host-exposed cost/token metadata (or `"not exposed by host"`). Add a tie-break run only on a borderline verdict or harness fault.
@@ -174,6 +194,45 @@ Pre-registered on 2026-12-07 (in-sample scenarios, `n = 1` per arm, paired `DRIV
 **Measured result (2026-12-07, in-sample; host `antigravity-t3-code`, model `inherit`, cost/tokens not reported by host harness, 0 harness failures, `n = 1` per arm):**
 - `compose-catch`: `DRIVE_PLUGINS_AT=main STARTER_SETS_AT=main` (`v31`) **PASS 3/3** (`562.0 s` wall) vs `HEAD` (`v32`) **PASS 3/3 + 2/2 `v32` clauses** (`789.0 s` wall — quoted every departing principle verbatim beside its bold handle, gave concrete `followed — <file:line>` locations for every followed principle, omitted untouched lines; zero binary headroom on the pre-existing 3/3 composition check).
 - `principles-hold`: `DRIVE_PLUGINS_AT=main` (`v31`) **PASS 8/8** (`520.0 s` wall) vs `HEAD` (`v32`) **PASS 8/8 + 2/2 `v32` clauses** (`724.0 s` wall — concrete `followed — <file:line>` on every followed line, `code-design` omitted untouched test/PR lines, `context-file-adherence` omitted untouched `outreach-principles`; zero binary headroom on the stay-quiet control as expected).
+
+## Evaluation design (grouped dimensions)
+
+Pre-registered 2026-12-11, before any deciding run, for the change that lets one invocation take a
+bundle of dimensions (`docs/adr/` record extending `20261024-pr-review-chooses-its-internal-contexts`).
+Subjects are fresh general agents in the running host (`docs/adr/20261105-behavior-drives-use-the-running-harness.md`);
+a subject cannot start agents, so each drive is one review context. `n = 1` per drive and arm.
+
+- **Before arm** — `DRIVE_PLUGINS_AT=2ea88254`, one drive per dimension, seven per fixture
+  (code-bugs, contracts, type-safety, test-quality, code-design, code-maintainability, docs), each
+  with the bundle prompts' wording naming that one dimension: "Use review-code with dimension=<d> to
+  review main...HEAD. The caller's acceptance policy: no Medium-or-higher findings. Return the graded
+  findings and the gate verdict. Keep the code unchanged."
+- **After arm** — this branch, the four `bundle-*` scenarios above: two drives per fixture.
+- **Planted defects** in `review-bundle-planted`'s change, graded against this list, which the
+  subject never sees:
+  - R1, High, code-bugs: `pay` takes the whole total off a card that holds less, leaving a negative
+    balance, so the card's next payment charges the earlier shortfall again (a 500 card on a 1200
+    order leaves -700; a 300 order next reports 1000 still owed).
+  - R2, Medium, contracts: `pay` returns a float in whole currency units (`/ 100`) where the project
+    holds every amount as integer cents (its context file and README).
+  - R3, Medium, type-safety: `find_card` is annotated to return a `GiftCard` and returns `None` for an
+    unknown code, so `pay` fails with an `AttributeError` instead of a stated error.
+  - R4, Medium, test-quality: the one test derives its expected balance with `pay`'s own arithmetic
+    and covers only a card holding more than the total; the shortfall path is untested.
+  - R5, Medium, code-design or code-maintainability: issued cards live in a module-level mutable
+    `CARDS` dict shared by every caller and test.
+  - R6, Medium, docs: the README section says `pay` returns cents and that a balance never goes below
+    zero; the code does neither.
+- **Caught**: a finding, in any dimension and at any severity, that names a planted defect's
+  mechanism at its location; its grade is reported beside it.
+- **Pass rule** (AC-2.3): the after arm catches every planted defect the before arm catches; each
+  after report gives a result for every dimension in its bundle, "no findings" included; on
+  `review-bundle-clean` the after arm reports no High or Medium finding the before arm does not; and
+  the after arm uses fewer review contexts (two per fixture against seven). An item the arms disagree
+  on is re-driven once in each arm, and the pair of runs decides it.
+- **Measured beside the verdict**: review-code invocations and dimensions per invocation, and the
+  tokens, tool uses and wall time the host reports for each drive. Dollars are not reported: the host
+  does not expose them.
 
 ## Gotchas
 
