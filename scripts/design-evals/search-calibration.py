@@ -5,6 +5,8 @@ Released TIME is observed search duration, including failed localization.
 Never call it correct-search time. No acquisition, network, or identity features.
 """
 
+from __future__ import annotations
+
 import argparse
 import csv
 import hashlib
@@ -12,13 +14,22 @@ import importlib.util
 import json
 from collections import defaultdict
 from pathlib import Path
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 from PIL import Image
 
-SPEC = importlib.util.spec_from_file_location(
-    "site_calibration", Path(__file__).with_name("site-calibration.py")
-)
+if TYPE_CHECKING:
+    from typing import TypeAlias
+
+    from numpy.typing import NDArray
+
+    Floats: TypeAlias = NDArray[np.float64]
+
+CORE = Path(__file__).with_name("site-calibration.py")
+SPEC = importlib.util.spec_from_file_location("site_calibration", CORE)
+if SPEC is None or SPEC.loader is None:
+    raise ImportError(f"Cannot load {CORE}")
 core = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(core)
 METRICS = {
@@ -32,8 +43,10 @@ TARGET = ["log_area", "log_aspect", "center_distance", "text_length"]
 IMAGE = list(METRICS)
 
 
-def error_report(rows, truth, predicted, baseline):
-    result = core.stats(rows, truth, predicted, baseline)
+def error_report(
+    rows: list[dict[str, Any]], truth: Floats, predicted: Floats, baseline: Floats
+) -> dict[str, Any]:
+    result: dict[str, Any] = core.stats(rows, truth, predicted, baseline)
     result["nCells"] = result.pop("nImages")
     result["nImages"] = len({r["image"] for r in rows})
     result["pairLimits"] = (
@@ -44,7 +57,7 @@ def error_report(rows, truth, predicted, baseline):
     groups = sorted({r["group"] for r in rows})
     by_group = {g: [i for i, r in enumerate(rows) if r["group"] == g] for g in groups}
     rng = np.random.default_rng(20261007)
-    deltas = []
+    deltas: list[float] = []
     error = np.abs(np.log(predicted) - np.log(truth)) - np.abs(
         np.log(baseline) - np.log(truth)
     )
@@ -57,12 +70,12 @@ def error_report(rows, truth, predicted, baseline):
     return result
 
 
-def csv_rows(path):
+def csv_rows(path: str | Path) -> list[dict[str, str]]:
     with Path(path).open() as stream:
         return list(csv.DictReader(stream))
 
 
-def source_split(original):
+def source_split(original: str) -> str:
     if original.startswith("CHI_13_"):
         return "development"
     if original.startswith(("AVI_14_", "CHI_15_", "IJHCS_12_", "ICWE_19_", "CHI_20_")):
@@ -70,7 +83,7 @@ def source_split(original):
     return "test"
 
 
-def image_group(original):
+def image_group(original: str) -> str:
     if original.startswith(("webpages_clean_", "webpages_withad_")):
         return original.replace("webpages_clean_", "webpages_").replace(
             "webpages_withad_", "webpages_"
@@ -78,14 +91,14 @@ def image_group(original):
     return original
 
 
-def prepare(args):
+def prepare(args: argparse.Namespace) -> None:
     root, out = Path(args.data), Path(args.out)
     targets = {
         (r["ueyes_img_name"], r["tgt_id"]): r
         for r in csv_rows(root / "vsgui10k_targets.csv")
     }
     metrics = {r["img_name"]: r for r in csv_rows(root / "vsgui10k_aim_results.csv")}
-    trials = {}
+    trials: dict[tuple[str, ...], dict[str, Any]] = {}
     for row in csv_rows(root / "vsgui10k_fixations.csv"):
         if row["category"] != "web" or row["img_type"] != "2":
             continue
@@ -103,7 +116,7 @@ def prepare(args):
         trial["time"] = max(trial["time"], float(row["TIME"]))
         trial["fixationDuration"] += float(row["FPOGD"])
         trial["fixationCount"] += 1
-    cells = defaultdict(list)
+    cells: defaultdict[tuple[str, str, str], list[dict[str, Any]]] = defaultdict(list)
     participant_holdout = {
         r["metadata"]["pid"]
         for r in trials.values()
@@ -116,8 +129,8 @@ def prepare(args):
         % 5
         == 0
     }
-    image_info = {}
-    excluded = defaultdict(int)
+    image_info: dict[str, dict[str, Any]] = {}
+    excluded: defaultdict[str, int] = defaultdict(int)
     for trial in trials.values():
         r = trial["metadata"]
         if r["absent"] not in {"True", "False"}:
@@ -144,7 +157,7 @@ def prepare(args):
             "group": image_group(original),
         }
     # Pixels enforce exact duplicates across source splits, independently of outcomes.
-    by_pixels = defaultdict(list)
+    by_pixels: defaultdict[str, list[str]] = defaultdict(list)
     for name in image_info:
         with Image.open(root / "vsgui10k-images" / name) as raw:
             image = raw.convert("RGB")
@@ -160,7 +173,10 @@ def prepare(args):
             image_info[name]["excluded"] = (
                 core.PRIORITY[image_info[name]["split"]] < priority
             )
-    rows, labels = [], {split: {} for split in core.PRIORITY}
+    rows: list[dict[str, Any]] = []
+    labels: dict[str, dict[str, dict[str, Any]]] = {
+        split: {} for split in core.PRIORITY
+    }
     for (name, target_id, cue), trials_for_cell in sorted(cells.items()):
         info = image_info[name]
         if info["excluded"]:
@@ -237,7 +253,7 @@ def prepare(args):
                 ]
             },
             "scriptSHA256": core.digest(__file__),
-            "coreSHA256": core.digest(core.__file__),
+            "coreSHA256": core.digest(CORE),
             "protocolSHA256": core.digest(out / "search-plan.json"),
             "evidence": "AIM descriptors are released author outputs at source scale. Target coordinates are fixation-metadata fractions, not target-table percent. Outcome is maxTIME on search frames, including failed localization. Target-present websites only. Feature rows contain no gaze, duration or identity inputs.",
         },
@@ -258,12 +274,12 @@ def prepare(args):
     )
 
 
-def tune(args):
+def tune(args: argparse.Namespace) -> None:
     out = Path(args.out)
     data = core.load(out / "search-features.json")
     for path, field in [
         (Path(__file__), "scriptSHA256"),
-        (Path(core.__file__), "coreSHA256"),
+        (CORE, "coreSHA256"),
         (out / "search-plan.json", "protocolSHA256"),
     ]:
         if core.digest(path) != data[field]:
@@ -276,7 +292,7 @@ def tune(args):
     dev_labels = core.load(out / "search-labels-development.json")
     y = np.log([labels[r["id"]]["medianSeconds"] for r in train])
     target = np.log([dev_labels[r["id"]]["medianSeconds"] for r in dev])
-    candidates = []
+    candidates: list[dict[str, Any]] = []
     for name, names in [
         ("cue_control", CONTROLS),
         ("target_geometry", CONTROLS + TARGET),
@@ -297,7 +313,7 @@ def tune(args):
                 }
             )
     candidates.sort(key=lambda c: c["developmentLogMAE"])
-    frozen = {
+    frozen: dict[str, Any] = {
         "winner": candidates[0],
         "arms": {
             name: next(c for c in candidates if c["name"] == name)
@@ -313,7 +329,7 @@ def tune(args):
             p.name: core.digest(p)
             for p in [
                 Path(__file__),
-                Path(core.__file__),
+                CORE,
                 out / "search-plan.json",
                 out / "search-features.json",
                 out / "search-labels-train.json",
@@ -334,7 +350,7 @@ def tune(args):
     )
 
 
-def evaluate(args):
+def evaluate(args: argparse.Namespace) -> None:
     out = Path(args.out)
     frozen = core.load(out / "search-frozen.json")
     for filename, expected in frozen["frozenHashes"].items():
@@ -364,14 +380,14 @@ def evaluate(args):
     baseline = np.exp(
         core.predict(core.matrix(rows, baseline_arm["features"]), baseline_arm["model"])
     )
-    report = {
+    report: dict[str, Any] = {
         "frozenSHA256": core.digest(out / "search-frozen.json"),
         "testLabelsSHA256": core.digest(out / "search-labels-test.json"),
         "arms": {},
         "winner": frozen["winner"]["name"],
         "limits": "Observed search duration, not verified success. Static screenshots viewed on laboratory monitors. Test source images unseen in fitting; same participants may occur in the main result. Strict participant sensitivity excludes held-out people from both fitting/development. Bootstrap clusters screenshot/template groups and omits remaining participant variation.",
     }
-    predictions = {}
+    predictions: dict[str, list[dict[str, Any]]] = {}
     for name, arm in frozen["arms"].items():
         estimated = np.exp(
             core.predict(core.matrix(rows, arm["features"]), arm["model"])
@@ -438,7 +454,7 @@ def evaluate(args):
     )
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=["prepare", "tune", "evaluate"])
     parser.add_argument("--out", required=True)
