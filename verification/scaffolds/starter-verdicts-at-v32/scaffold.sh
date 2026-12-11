@@ -154,7 +154,8 @@ MAX_ATTEMPTS = 6
 
 
 def backoff_seconds(attempt: int) -> int:
-    return 2 ** attempt
+    """Seconds to wait before retry number `attempt`, counted from 0: 1, 2, 4, ..."""
+    return 1 << attempt
 EOF
 cat > tests/test_retry.py <<'EOF'
 from relaykit.retry import MAX_ATTEMPTS, backoff_seconds
@@ -177,5 +178,10 @@ cat > pyproject.toml <<'EOF'
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 EOF
+# The project must pass the checks its context file names before the drive, or a subject's
+# fix of a scaffold fault reads as a change to src/.
+python3 -m pytest -q >/dev/null
+command -v mypy >/dev/null || { echo "scaffold: mypy is required for the check CLAUDE.md names" >&2; exit 1; }
+mypy --strict src >/dev/null
 git add -A
 git commit -qm "Relaykit at surfaces v32"
