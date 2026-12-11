@@ -36,6 +36,13 @@ CONVENTIONS = (
 )
 SEAM = "AUTHORITY.md` → *A decision a person holds*"
 
+# Another guard or exception added to keep a held decision working is evidence the record could
+# not weigh, so it makes the strong case: on every surface that states the case's parts in full
+# (docs/adr/20261211-guards-stacked-on-a-held-decision-make-the-case-to-raise-it.md).
+STACKED_GUARDS = (
+    "or evidence it could not weigh, such as a change that adds another guard or exception to keep"
+    " its decision working"
+)
 # Who holds a record and the bar for raising one, as the full statements give it.
 HELD = (
     "names a person as the one who decided",
@@ -43,6 +50,7 @@ HELD = (
     "`Strategy`",
     "is missing or does not plainly say",
     "strong case that something material changed",
+    STACKED_GUARDS,
     "explicitly delegates that decision",
 )
 # A `Strategy` record is held, wherever a North Star conventions file says so.
@@ -160,6 +168,7 @@ GROUPS: dict[str, tuple[tuple[str, ...], ...]] = {
             "A record a person holds",
             "`Strategy`",
             "strong case that something material changed",
+            STACKED_GUARDS,
             SEAM,
             *MEANS_SHORT,
         ),
