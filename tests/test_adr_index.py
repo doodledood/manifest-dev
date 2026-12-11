@@ -142,9 +142,9 @@ def _git(repo: Path, *args: str) -> str:
         check=False,
         env={**os.environ, "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1"},
     )
-    assert result.returncode == 0, (
-        f"git {' '.join(args)}: {result.stdout}{result.stderr}"
-    )
+    assert (
+        result.returncode == 0
+    ), f"git {' '.join(args)}: {result.stdout}{result.stderr}"
     return result.stdout
 
 
