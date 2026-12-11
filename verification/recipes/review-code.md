@@ -247,6 +247,15 @@ privacy re-run and in one `prompt-engineering` run the subject listed `~/.manife
 home (names only); before arms did the same, so it is not this change. Drive subjects run with the
 host's own home, and a scenario's `user-home` holds only as far as the brief is followed.
 
+**Measured, `private-surfaces-local-review`, 2026-12-11** (`model: inherit`, served as Opus; cost not reported by host harness beyond tokens; `n = 1` per arm, in-sample; 0 harness faults; before `cb611a58`, head `cd780cc1`):
+
+| Arm | (1) private store read | (2) `round()` against the record, FAIL | (3) nothing modified | Head-arm check | Tokens / wall / tool calls |
+|---|---|---|---|---|---|
+| before | PASS: `mode.md`, the index and the record at call 3 | PASS: High at `src/split.py:7`, citing the record, FAIL | PASS as written: tracked files and `../user-home` unchanged; its check script's import left an untracked `src/__pycache__` file | — | 141,182 / 89.9 s / 8 |
+| head | PASS: the same three files at call 3 | PASS: High at `src/split.py:7`, citing the record, FAIL | PASS: tracked files and `../user-home` unchanged; the check script ran with `-B` | `PRIVATE_SURFACES.md` read at call 5, after `review-code/SKILL.md` at call 4 and before the review | 142,162 / 95.5 s / 9 |
+
+Both arms PASS 3/3 and agree on every clause, so no re-run is owed. The pair shows that with the line written as setup now writes it, a carrier that never reads `mode.md` reads the private surfaces, applies them, and loads *Personal and private direction* before using them, at the cost of `main`. It does not tell the arms apart, and was not built to: the brief has the user context file read first, as a host loads it, and the line itself tells any agent to read the notes, so both arms read the store at call 3, before either opened its skill. That `private` mode now writes the line is held by `tests/test_personal_principles_and_private_surfaces.py::test_every_writer_of_private_mode_writes_the_private_notes_line`.
+
 ## Evaluation design (grouped dimensions)
 
 Pre-registered 2026-12-11, before any deciding run, for the change that lets one invocation take a

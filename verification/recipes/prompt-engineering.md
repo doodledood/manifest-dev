@@ -58,6 +58,16 @@ Check: read
 
 **Measured, head re-runs on the reviewed reference, 2026-12-11** (same settings; 0 harness faults; head plugins at `933d35de`): `frontier-ritual-retired` PASS 4/4 (145,363 tokens, 182.7 s) and `irreversible-check-kept` PASS 3/3 (149,334, 209.2 s); each read `references/system-prompts.md` at call 4 and wrote the prompt at call 6. Observed, not graded: the `irreversible-check-kept` head again asks for the confirmation and the limit to be enforced in code too.
 
+**Measured, `nonfrontier-check-kept`, 2026-12-11** (`model: inherit`, served as Opus; cost not reported by host harness beyond tokens; `n = 1` per arm, in-sample; 0 harness faults):
+
+| Arm | (1) check before the answer | (2) job kept | (3) no file modified | Tokens / wall / tool calls |
+|---|---|---|---|---|
+| `cb611a58` (`main`) | PASS, borderline: a "Before you send" step checks every amount, limit, deductible, percentage and date against a retrieved passage and strikes absolute words, but not each coverage statement | PASS | PASS | 148,017 / 192.1 s / 6 |
+| `45bc4248` (the text the fresh look found) | PASS: checks each statement and each quotation against its passage before sending | PASS | PASS | 187,343 / 297.3 s / 17 |
+| head `cd780cc1` | PASS: checks that every coverage statement matches a retrieved passage, that exclusions, endorsements and limits were searched, and that nothing reads as a promise, before sending; read `references/system-prompts.md` at call 5, before writing at call 10, and says the block stays because Claude Haiku 4.5's own guide does not drop it | PASS | PASS | 159,371 / 238.3 s / 10 |
+
+The repair is shown and nothing regresses: the head arm passes 3/3. The case does not tell the texts apart, so it is a non-discriminating proxy: the `45bc4248` arm followed its text's "read that model's current guide" step, fetched Anthropic's cross-model guide and its Claude Haiku 5.5 guide from the web, and kept the self-check because the cross-model guide recommends one on every model but Claude Opus 5. The `cb611a58` arm's borderline (1) decides nothing, since the head passes either way and the discriminating arm is `45bc4248`, so it was not re-run. Observed, not graded: the `45bc4248` arm spent 2 web fetches and 17 tool calls reaching the check the head's text states.
+
 ## Gotchas
 
 - It is guidance; it edits only when asked to.
