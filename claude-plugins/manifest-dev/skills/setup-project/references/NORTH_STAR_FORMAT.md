@@ -264,7 +264,7 @@ the entry itself does not explain.
 ```markdown
 ## Project surfaces
 
-<!-- setup-project surfaces v32 -->
+<!-- setup-project surfaces v33 -->
 
 This project keeps its direction, vocabulary, and decision memory in the repo — shared
 ground for every contributor and agent, regardless of tooling. Read `NORTH_STAR.md` and
@@ -296,7 +296,10 @@ keeps none.>
   person present never reopens a record a person holds — a person's decision or rejection, a
   `Strategy` record, or one whose `Decided by` does not plainly say an agent decided it with no person's review — unless its assignment explicitly delegates that decision; it raises one to that person, citing it, only on a strong case that
   something material changed; a record an agent decided with no person's review it may reopen,
-  listing each first in its report and pull request.
+  listing each first in its report and pull request. A held record binds its reason and the
+  trade-off it settled, not a specific it names only as one way to meet them: a run may change that
+  specific while the reason holds, naming the record and the reason it kept, unless a person
+  plainly chose it; a rejection or a `Strategy` record binds whole.
   Before proposing work, check the records for a rejection that covers it. Spending more money
   is a person's decision. Write new records per
   `docs/adr/CONVENTIONS.md` — it is self-contained, and writing one is one act: the
