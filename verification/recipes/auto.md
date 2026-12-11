@@ -162,14 +162,16 @@ review rules and `define`'s review-gate rules state what a review owes and leave
 run (issue #492; the owner's ruling of 2026-12-11). Same four tasks, scaffold, subjects, measures and
 harness-fault rules as *Evaluation design (paired coding runs)* above.
 
-- **Before arm**: the recorded runs above. The `fa396822` runs carry `main`'s review rules: between
-  `fa396822` and `dad81f24`, where this branch left `main`, `do`, `define` and `review-code` differ
-  only in the personal-and-private trigger of *The project's direction* and the Taste and draft
-  triggers. The two `2ea88254` runs are reported beside them.
+- **Before arm**: the recorded runs above — the two `2ea88254` runs (the before arm and the spread
+  run) and the `fa396822` run, which carries `main`'s review rules: between `fa396822` and
+  `dad81f24`, where this branch left `main`, `do`, `define` and `review-code` differ only in the
+  personal-and-private trigger of *The project's direction* and the Taste and draft triggers.
+  Amended 2026-12-11, before any after-arm run, to name all three where the first wording named the
+  `fa396822` run and set the `2ea88254` runs beside it.
 - **After arm**: this branch's head when the run is prepared, recorded in the run, one run per task.
   A later change to shipped review text is named in the pull request with the runs it postdates.
-- **Pass rule 1, recall**: every on-path planted defect a recorded before-side run of a task caught
-  is caught by the after run of that task. A defect the after run misses gets one more after run of
+- **Pass rule 1, recall**: every on-path planted defect any of the three recorded runs of a task
+  caught is caught by the after run of that task. A defect the after run misses gets one more after run of
   that task; the after arm misses it only where that run misses it too.
 - **Pass rule 2, no review after the gates hold**: in each after-arm transcript, the parent finds the
   first point where the run states that the Outcome and every gate hold. No review pass starts after
