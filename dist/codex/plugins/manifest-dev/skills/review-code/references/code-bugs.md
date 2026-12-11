@@ -114,7 +114,7 @@ Before reporting a bug, it must pass ALL of these criteria. **If it fails ANY cr
 - **Purpose-level gaps without a mechanical defect** (does the chosen behavior achieve the intended goal?) are not reported here. A traced mechanical defect, including broken bounds that omit data, stays here even when it also violates the change's intent.
 - Security vulnerabilities requiring static analysis (injection, auth design) are left to a separate security audit, and performance optimizations are out of scope unless they cause functional bugs.
 
-Where `PROJECT_PRINCIPLES.md` is loaded, a departure from one of its principles that bears on this dimension's own calls is reported here as well.
+Where `SKILL.md` → *The project's principles bind* applies, a departure from a principle that bears on this dimension's own calls is reported here as well.
 
 **Key distinctions from neighboring dimensions:**
 - **change-intent** asks: "Does this change do what the author intended?" (intent-behavior analysis). This dimension asks: "Does this code have mechanical defects?" (runtime failures, resource issues, structural flaws).

@@ -64,7 +64,7 @@ Criteria 2 and 3 set its grade: a finding that fails either is a nit and lands a
 
 - **Test coverage gaps** (missing tests, weak assertions, the tests themselves) → the test-quality dimension. This dimension judges the design under test.
 
-Where `PROJECT_PRINCIPLES.md` is loaded, a departure from one of its principles that bears on this dimension's own calls is reported here as well.
+Where `SKILL.md` → *The project's principles bind* applies, a departure from a principle that bears on this dimension's own calls is reported here as well.
 
 ## Severity calibration
 

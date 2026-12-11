@@ -298,12 +298,10 @@ inapplicable to this work is omitted without an entry. The context file's outcom
 naming, structure, architecture — also constrain the shape the Manifest specifies,
 not only which Defaults it drops. The principles skills *The project's direction* loads constrain
 that shape too and outrank a conflicting Default, and a principle the result must not depart from
-becomes a gate citing the skill as its source. Check
-project principles through the Manifest's bounded review gates rather than an open-ended re-check
-loop: each review skill carrying *The project's direction* holds artifact-level principles on its
-existing gates, and any area principles skill those gates do not cover — such as process
-principles on how measurements or work are run — gets a look-once check rather than repeating from
-a fresh start until nothing departs. A conflict with a principle left unresolved for an unattended
+becomes a gate citing the skill as its source. Each review skill carrying *The project's direction*
+holds artifact-level principles on its existing gates; an area principles skill those gates do not
+cover — such as process principles on how measurements or work are run — gets a review gate of its
+own. A conflict with a principle left unresolved for an unattended
 caller is encoded on the principle's side, with what was asked in an `(auto)` `ASM-*`; a departure
 the user chose is encoded as asked, its `ASM-*` naming the principle and why
 (`../setup-project/references/PRINCIPLES_SKILLS.md` → *Using one*). Taste
@@ -377,55 +375,15 @@ clearly do not call for it.
 
 **Specialized gates activate a skill.** Put the substantive quality claim in the body and
 the assessment in Evidence: activate the named skill with the claim, relevant source obligations
-and its dimension or register, never prescribe a further context. The skill owns classification;
+and its dimension or register. The skill owns classification;
 the Manifest owns what fails. Reviewer grades and recommendations are evidence about the claim,
 not independent acceptance conditions. A finding must show a concrete failure or material cost
 in the artifact's supported use or maintenance; a preferred shape alone does not establish one.
 Keep a deliberately required severity policy, assessment or approval in the claim with its
 source authority. An agent-selected reviewer or threshold does not become hard by insertion.
-
-**A review gate states how it ends.** Every review gate — whether its Evidence activates a review
-skill, runs a custom reviewer, or checks uncovered project principles — says in that Evidence how
-it re-verifies after repairs, because the executor, its evaluators and a completion check that
-reads only the goal and the Manifest all act on the gate's text, and an open-ended claim never
-reads as done on its own. Place it by what is owed; split a gate whose concerns fall on both
-sides. The claim stays about the artifact.
-
-- **Look again** — product behavior: the Outcome, behaviors the Manifest names, safety
-  obligations, and defect-finding dimensions (the review skill's role table names them) on code
-  and prompts the project ships or deploys, never its tests, fixtures, scripts or tooling. After each repair batch it takes a continued
-  look. Where the Manifest names no later review, its Evidence must also state explicitly: one fresh
-  full look by its defect-finding dimensions at the finished change, once its continued looks report
-  nothing outstanding (or by the look-again reviewer where the gate names no dimension table) and
-  once look-once and principles repairs touching its subject settle; that
-  look's findings get fixes (or reasoned rejections) and repair checks — a failing-first test or
-  reproduction for a behavior finding, otherwise a read against the finding — and that fresh look
-  plus those repair checks are this gate's fresh evidence for the finished change, with no continued
-  look and no further fresh look following. Write that ending in full rather than paraphrasing it
-  away. A later review is a gate that sends defect findings back before merge, such as a
-  pull-request lifecycle gate whose feedback includes a reviewer bot or agent, or a required
-  reviewer approval. A person's read before merging that no gate names is not one.
-- **Look once** — advisory qualities, uncovered project principles checks, and every dimension on
-  supporting code (tests, fixtures, scaffolds, scripts, tooling) and on docs. Its Evidence names one
-  full look at the change as built once every Deliverable it covers is done; each finding fixed or
-  rejected with a reason; each repair checked — by a test or reproduction that fails without it
-  where the finding names a behavior, otherwise by a read against its finding — and says that this
-  look and those checks are its evidence for the finished change, with no further review run owed.
-  Work added after the look — such as a later Deliverable or an amendment that adds work — gets a
-  full look of its own (and a work-adding amendment extending a look-again gate's subject after its
-  single fresh look has run re-opens that gate for the new work). Under unchanged criteria, a pre-fresh-look repair that
-  introduces a new rule, state or mechanism not present in the prior look (beyond tightening an
-  existing branch) also gets a full look of its own strictly before any covering look-again gate's
-  single fresh full look; repairs (including post-fresh-look repairs and repair-check tests) never
-  re-open a look-again gate whose single fresh look has already run under current criteria, and
-  repeated repair expansion defers to stepping back and simplifying rather than looping look-once
-  checks. A repair before that fresh look that changes product behavior is seen by the look-again
-  gates whose subject it changes.
-
-Operational readiness looks once, and looks again where the work is high-stakes and changes
-operational or runtime surfaces — such as work that acts with a person's authority, reaches
-credentials, moves money or people's data, deletes what cannot be restored, or runs unattended in
-production; pure prompt, documentation or test work without those surfaces looks once.
+Evidence never prescribes how the review runs — reviewers, passes or contexts, calls per dimension,
+grouping, or re-review after repairs; when a review is done is `/do`'s rule. A source that requires a
+review procedure makes it a hard claim.
 
 ## What else loads
 

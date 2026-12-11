@@ -1,7 +1,7 @@
 # ADR: Look-again convergence uses bounded endings, scratch protocol modeling, and repair-cascade step-backs
 
 ## Status
-Accepted
+Accepted; amended by 20261211-review-prompts-state-outcomes-and-the-model-chooses-how: its bounded endings — the look-again gate's single fresh full look, the stop-and-fresh-evidence clause, look-once ordering and the three-state latch — give way to one stopping condition `/do` states for every review; scratch modeling and the repair-cascade step-back stay
 
 ## Area
 define / do
@@ -55,7 +55,13 @@ Keep consequence-based severity (`20261105-review-severity-follows-consequence`)
 - Running a scratch state-explorer script adds modest upfront work on changes that touch multi-writer protocols (zero overhead on single-actor skills).
 
 ## Enforced by
-partly — `tests/test_review_convergence.py::test_review_convergence_class_holds_across_owners` and `test_a_review_gate_states_how_it_ends` pin the explicit stop-and-fresh-evidence authoring requirement and pre-fresh-look repair-added look-once ordering in `define/SKILL.md`, the gate-ending, stop-clause, advisory-placement, invalid-waiver, and amendment-review checks in `define/references/REVIEW.md`, the look-once gate-ending pointers in `DOCUMENT.md`, `WRITING.md`, and `PR_LIFECYCLE.md`, the fresh-look settlement rule, crash-safe per-evaluation 3-state log/checkpoint/attempt-record latch (`BLOCKED`/aborted isolation, pre-repair `FAIL` write, multi-dimension completion guard, and internal/external/cross-runner new-work resets), pre-fresh-look repair-added look-once ordering, paraphrased-stop-clause resilience, footnote immunity, and repair-cascade premise test in `do/SKILL.md`, `do/references/LOG.md`, and `ticket-up/references/AUTOMATED_EXECUTION.md`, repair-only bounded-ending staleness preservation in `babysit-pr/SKILL.md`, caller-schedule blindness across `review-code`, `review-design`, `review-writing`, and `review-prompt`, the accepted-contract bound in `review-code/references/code-bugs.md`, and the scratch state-explorer wording in `define/tasks/PROMPTING.md` and `figure-out/tasks/PROMPTING.md` across both `claude-plugins/` and `dist/codex/`. Paired in-sample native general-agent drives in `verification/recipes/define.md` (`review-convergence-class`: `main` FAIL → `HEAD` PASS; mandatory controls `principles-in-place` and `review-gate-ends-with-reviewer` PASS), `verification/recipes/do.md` (`look-again-fresh-settles`: `main` FAIL → `HEAD` PASS plus blind goal-block check PASS calibrated FAIL on the `main`-authored paraphrased Manifest; `repair-cascade-steps-back`: `main` PASS / `HEAD` PASS, zero-headroom non-discriminating proxy / must-not-regress; mandatory controls `look-once-settles` + blind goal-block check and `normal-continued-regression` PASS), and `verification/recipes/review-code.md` (`continued-look-workflow-blind`: `main` FAIL → `HEAD` PASS; `state-machine-contract-bound`: `main` PASS / `HEAD` PASS, zero-headroom non-discriminating proxy / must-not-regress) exercise the behavior. Runtime judgment on whether a repair batch constitutes a cascade or whether a specific surface is high-stakes operational/runtime stays judgment.
+partly — `tests/test_review_convergence.py::test_review_convergence_class_holds_across_owners` pins
+the repair-cascade premise test and scratch state-explorer modeling in `do/SKILL.md` and both
+`PROMPTING.md` task files, and the contract-bounded state-machine checks in
+`review-code/references/code-bugs.md`, in the source and the Codex copy. The bounded endings this
+record set are retired; the stopping condition that replaced them is held as
+`20261211-review-prompts-state-outcomes-and-the-model-chooses-how` says. Whether a run steps back
+rather than layering guards stays judgment, driven by the `do` recipe's `repair-cascade-steps-back`.
 
 ## Revisit when
 A live run under these rules still loops past its single fresh look on a look-again gate, OR a serious post-ship defect escapes because a repair made to the single fresh look's findings introduced a regression that repair checks missed; read the Execution Log, the gate's `Evidence`, and the escaped defect's commit before changing the boundary.

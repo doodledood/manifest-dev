@@ -1,7 +1,7 @@
 # ADR: Gate criteria and evidence travel with execution
 
 ## Status
-Accepted; amended by 20261117-a-review-gate-states-how-it-ends: a look-once gate's continuation checks each repair rather than taking a continued review
+Accepted; amended by 20261117-a-review-gate-states-how-it-ends: a look-once gate's continuation checks each repair rather than taking a continued review; amended by 20261211-review-prompts-state-outcomes-and-the-model-chooses-how: every gate's fix is checked against its finding rather than taking a continued review
 
 ## Area
 define / do

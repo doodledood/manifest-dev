@@ -141,7 +141,7 @@ def _run(tmp_path: Path, *, fixed: bool) -> Path:
         "- 10:03 Run completed through /done.\n"
         "`Cost: wall 3m00s = build 0m30s + reviews and repairs 1m40s + checks and waits\n"
         "0m50s; reviewer agents started 1; findings by pass: AC-1.1 first H1 M0 L2,\n"
-        "AC-1.1 continued H0 M0 L0`\n",
+        "AC-1.1 H0 M0 L0`\n",
         encoding="utf-8",
     )
     manifest.parent.mkdir()
@@ -297,7 +297,8 @@ def test_reads_the_closing_line_beside_the_agents_the_transcript_started(
     assert graded["closing_agents_started"] == 1
     assert graded["closing_passes"] == [
         {"gate": "AC-1.1", "look": "first", "high": 1, "medium": 0, "low": 2},
-        {"gate": "AC-1.1", "look": "continued", "high": 0, "medium": 0, "low": 0},
+        # A log written since #492 names no look; one written before it still parses.
+        {"gate": "AC-1.1", "look": None, "high": 0, "medium": 0, "low": 0},
     ]
     assert graded["closing_line"].startswith("Cost: wall 3m00s = build 0m30s")
 

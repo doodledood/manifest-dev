@@ -1,7 +1,7 @@
 # ADR: Every pull request fixes what its work meets, and verification still converges
 
 ## Status
-Accepted; extended by 20261105-repairs-track-the-accepted-promise: repair history follows the accepted promise across findings and commits, and repeated failures test that premise before another repair; amended by 20261117-a-review-gate-states-how-it-ends: after a batch, a look-once gate checks each repair instead of taking a continued look; narrowed by 20261211-first-full-looks-leave-genuine-low-polish: a below-bar Low of a first full look is left, neither applied nor handed over, unless the Manifest's acceptance includes Low; consequence regrading and fixes for pre-existing issues on the path stay
+Accepted; extended by 20261105-repairs-track-the-accepted-promise: repair history follows the accepted promise across findings and commits, and repeated failures test that premise before another repair; amended by 20261117-a-review-gate-states-how-it-ends: after a batch, a look-once gate checks each repair instead of taking a continued look; narrowed by 20261211-first-full-looks-leave-genuine-low-polish: a below-bar Low of a first full look is left, neither applied nor handed over, unless the Manifest's acceptance includes Low; consequence regrading and fixes for pre-existing issues on the path stay; amended by 20261211-review-prompts-state-outcomes-and-the-model-chooses-how: a fix's check reopens no settled review, in place of the continued look, and below-bar findings come from any review
 
 ## Area
 define / do
@@ -192,13 +192,13 @@ Against each condition that would overturn this decision:
 ## Enforced by
 partly — `tests/test_dist_skill_references.py::test_fixing_what_the_work_meets_keeps_verification_converging`
 fails when `/do` stops keeping pre-existing issues and below-bar findings out of the verdict, lets
-fixes chain, or lets a continued look list pre-existing issues or chase its below-bar findings;
-when external review stops declining taste on a repair or stops bounding pre-existing issues raised
-on one; when `review-code` counts its *Pre-existing* list toward the verdict or returns it on a
-follow-up; and when the scope ceiling stops counting these fixes as required — in the source and
-the Codex copy; and `test_a_projects_own_rule_keeps_unrelated_fixes_out` in the same file fails
-when `/do` stops yielding to a project's rule or lets the yield cover a failing check. Whether an
-issue is on the path, or gigantic, stays judgment.
+fixes chain, or lets a fix's check reopen a settled review; when external review stops declining
+taste on a repair or stops bounding pre-existing issues raised on one; when `review-code` counts its
+*Pre-existing* list toward the verdict or returns it on a follow-up; and when the scope ceiling stops
+counting these fixes as required — in the source and the Codex copy; and
+`test_a_projects_own_rule_keeps_unrelated_fixes_out` in the same file fails when `/do` stops
+yielding to a project's rule or lets the yield cover a failing check. Whether an issue is on the
+path, or gigantic, stays judgment.
 
 ## Source
 - Session: a figure-out session on the owner's rule and verification convergence, 2026-10-28.

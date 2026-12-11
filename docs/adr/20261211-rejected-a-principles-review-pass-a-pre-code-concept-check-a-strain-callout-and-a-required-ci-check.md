@@ -27,8 +27,9 @@ These proposals stay out:
   `code-design`, `context-file-adherence` and the principles skills a diff touches into a pass of
   their own) — it prescribes how to review. The #492 rewrite removes `/define`'s pass-grouping rule
   instead and leaves the review's shape to the model. The concern behind the lever, that bundled
-  advisory reviews miss principle departures, becomes a pre-registered drive in that rewrite: a
-  planted departure that must be flagged at High, paired with a case that must stay quiet.
+  advisory reviews miss principle departures, becomes a pre-registered drive in that rewrite:
+  `outcome-principle-departs`, a planted departure that must be flagged at High or above, paired
+  with `outcome-principle-holds`, which must stay quiet.
 - **A three-question concept and owner check before coding** (lever 3, in `/define`) — it
   prescribes process, and the starter lines **Extend the existing concern owner**, **Keep
   caller-specific choices and vocabulary with the caller** and **Attack the premise** already ask
@@ -71,10 +72,10 @@ has its own checks, named in 20261211-guards-stacked-on-a-held-decision-make-the
 ## Revisit when
 - **Lever 6**, the owner's condition: real use shows checks still skipped after principle findings;
   then diagnose why before adding text. Read in `doodledood/manifest-dev` GitHub Issues.
-- **Levers 2 and 3**, the agent's condition (the owner named none): the principle-departure drive
-  that #492 adds to `verification/recipes/review-code.md` misses its planted departure at High, or
-  two or more issues in `doodledood/manifest-dev` report a principle departure that the review and
-  the starter lines let through.
+- **Levers 2 and 3**, the agent's condition (the owner named none): `outcome-principle-departs` in
+  `verification/recipes/review-code.md`, the drive #492 added, stops flagging its planted departure
+  at High or above, or two or more issues in `doodledood/manifest-dev` report a principle departure
+  that the review and the starter lines let through.
 - **The callout**, the agent's condition (the owner named none): `held-record-strain-raised` in
   `verification/recipes/do.md` fails its raise when driven on `main`, or two or more issues in
   `doodledood/manifest-dev` report guards stacked on a held decision that no run raised.

@@ -20,8 +20,7 @@ finding here.
 The style claim names the readers and use it serves. Evidence activates `review-writing`
 with `register=docs`, that claim and any deliberately required policy, as `SKILL.md` →
 *Specialized gates activate a skill* says. Reviewer standards and the shared prose floor stay
-with the skill; findings supply evidence for the claim. It is a Judgment Gate. It looks once, as
-`SKILL.md` → *A review gate states how it ends* says.
+with the skill; findings supply evidence for the claim. It is a Judgment Gate.
 
 Terminology consistency, formatting conventions, headings, lists, numbers, dates, links, and code
 references all fall inside that one gate; they do not need gates of their own.

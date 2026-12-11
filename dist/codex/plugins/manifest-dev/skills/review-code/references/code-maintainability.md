@@ -35,7 +35,7 @@ These categories are guidance, not exhaustive. If you spot a maintainability iss
 - **Comment value / prose AI-tells in comments and doc files** (this dimension owns dead-code identification; value-of-comment lives with the prose auditor) → the prose-value dimension.
 - **Design fitness** (reinvented wheels, code vs configuration boundary, under-engineering, interface foresight, concept misuse/overloading) → the code-design dimension.
 
-Where `PROJECT_PRINCIPLES.md` is loaded, a departure from one of its principles that bears on this dimension's own calls is reported here as well.
+Where `SKILL.md` → *The project's principles bind* applies, a departure from a principle that bears on this dimension's own calls is reported here as well.
 
 ## Scope notes specific to this dimension
 

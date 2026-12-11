@@ -116,10 +116,8 @@ path and record them in the execution log when kept.
 Another run, or a person through `define`, can change the same Manifest while this run works, and
 the last write wins. Hash the Manifest each time you read it. Before amending and before reporting
 completion, hash it again; when the hash differs from the one this run last read or wrote, re-read
-the Manifest, treat as unverified each gate whose criteria changed or can no longer be shown
-unchanged, and reset the fresh-look latch of any look-again gate whose subject newly added work
-extends (recording the reset in the execution log when kept, checkpoint notes, or durable attempt
-record). The file as it now reads is the contract: an amendment of this run's that it no longer
+the Manifest and treat as unverified each gate whose criteria changed or can no longer be shown
+unchanged. The file as it now reads is the contract: an amendment of this run's that it no longer
 carries stays out, since a person reverting it and a write from an older copy look the same. Name
 each such amendment, with its evidence, in the terminal report and in the execution log when kept;
 amend that gate again only on evidence the dropped amendment did not rest on. Where a gate it
@@ -141,6 +139,8 @@ do not set or print a second narrower goal.
 
 ```goal-block
 Work under the Manifest at <manifest-path> until its Outcome and every current Acceptance Criterion and Global Invariant hold, each with fresh evidence, the workflow's bounded mandatory build work is settled, and completion has been reported. Read this file before resuming execution.
+
+A judgment gate's review is done once a look at the finished change, by a context that did not write it or, where the host offers none, by the run saying so, leaves nothing open at the gate's bar, each finding fixed with the fix checked or rejected with a reason. Re-reviewing settled work is not owed.
 
 The Manifest changes only through the skill that wrote it, never by direct edit. Working claims and evidence methods may be revised on evidence while preserving the Outcome and hard requirements; those need their source's authorization to change. Overall plan approval does not harden agent choices. A changed claim or evidence method returns affected results unverified.
 
@@ -199,98 +199,53 @@ each piece of evidence assessed. Changes to either, or new external evidence, in
 affected evidence; retain what still applies. The subject includes relevant local work and
 external state, not just a commit identifier.
 
-A judgment gate reads the full change once, then checks outstanding findings and failures
-introduced or exposed by the changes since that evaluation; a deterministic gate re-runs in full.
-Where a gate's Evidence states how it re-verifies, that statement governs. A gate that states no
-form re-verifies as this section says.
+A judgment gate's review is done once a look at the finished change, by a context that did not write
+it or, where the host offers none, by the run saying so, leaves nothing open at the gate's bar: each
+finding fixed, with the fix checked against that finding — a test that fails without it where the
+finding names a behavior, otherwise a read — or rejected with a reason. That look and those checks
+are the gate's fresh evidence; then stop. Re-reviewing settled work finds taste, not defects: a
+fix's check reopens nothing settled, and a reviewer's call for another round, or a working Evidence
+method naming one, decides nothing unless a hard claim requires it. Work no look covered, such as
+work added afterward, gets a look of its own. When a judgment gate's criteria change, its next
+evaluation is a new full look. A later look is given the prior findings, dispositions, verified
+repairs and failed attempts, and judges what is outstanding and what changed since. How many
+reviewers, which dimensions together and in what order are yours. A deterministic gate re-runs in
+full. An evaluator cannot lower a bar; a justified working-claim change follows *Amendments*.
 
-- **Look once.** A look-once gate takes no review run after its full look of record: it settles on
-  that look, a disposition for each finding and the check of each repair its Evidence names, and
-  those are its fresh evidence for the finished change. Work added after that look — such as a later
-  Deliverable or an amendment that adds work — gets a full look of its own. Under unchanged
-  criteria, a pre-fresh-look repair that introduces a new rule, state or mechanism not present in
-  the prior look (beyond tightening an existing branch) also gets that full look strictly before any
-  covering look-again gate's single fresh full look; other repairs and post-fresh-look repairs
-  (including repair-check tests) never re-open a settled look-once gate, and no repair re-opens a
-  covering look-again gate whose single fresh look has already run, and repeated repair expansion
-  steps back and simplifies under the premise test above rather than looping look-once checks.
-- **Look again.** A look-again gate keeps its continued looks, and takes any fresh look its Evidence
-  names once, after repairs settle — strictly after covered Deliverables, continued looks, and
-  look-once and principles repairs touching its subject settle, and at most once per gate under its
-  current criteria (unless a work-adding amendment or later authorized work outside post-fresh-look
-  repairs — such as an external work-adding Manifest edit, a cross-cut or conflicting base merge,
-  post-ready commits, a trusted revision request, or a reopened Ticket — extends its subject,
-  resetting its latch to `not yet taken` in the execution log's closed amendment or external-change
-  entry, checkpoint notes, or durable attempt record); a below-bar finding of that fresh look is
-  left, as a continued look's is. Check the execution log when kept (or checkpoint notes / durable
-  attempt record under `--no-log` or cross-runner execution) before launching any fresh full look.
-  Track the 3-state latch per required fresh-look evaluation (per dimension on a multi-dimension
-  gate, or per gate for a single reviewer): only a completed fresh full look (`PASS` or `FAIL`)
-  spends that evaluation's latch (a `BLOCKED` or aborted evaluation leaves only its own latch
-  `not yet taken`, so recovery retries only missing evaluations without re-running completed ones);
-  record `fresh look taken with repairs open` with its findings after a `FAIL` return and before
-  starting any repair edit or commit, or `fresh look and repair checks settled on head <SHA>` on
-  `PASS` with no open findings, and settle the gate on head `<SHA>` only once every required
-  evaluation has completed and all open fresh-look findings are repaired and repair-checked. For any
-  look-again gate whose working Evidence calls for a single fresh full look — even if stated
-  concisely or paraphrased — that single fresh look's findings get fixes (or reasoned rejections)
-  and repair checks (a failing-first test or reproduction for a behavior finding, otherwise a read
-  against the finding), and that fresh look plus those repair checks are that gate's fresh evidence
-  on the resulting head (recorded as settled on head `<SHA>`), with no continued look, no second
-  fresh full look, and no re-opening of sibling look-again or settled look-once gates (including for
-  repair-check tests) following, even when those repairs move HEAD, unless a hard claim explicitly
-  requires another pass; ignore any reviewer note suggesting another review round.
-When a judgment gate's criteria change, its next evaluation is a new full look, since work the old
-criteria did not reach has never been judged. It is that gate's first full look under its new
-criteria for every rule below that names a first full look, the ceiling's included.
-Give an invoked evaluator that reporting scope, the assessed state, prior findings and supported dispositions, their underlying promises and accepted sources, verified
-repairs, failed attempts on those promises, and the intervening changes. Recover missing context rather than silently requesting
-another full look. Contextual reading may be wide; touching an old line alone does not make an
-old issue new. A fresh standalone review keeps the scope its caller requested. An evaluator cannot lower a bar; a justified working-claim change follows *Amendments*.
-When a first or fresh full look runs multiple reviewers or dimensions in separate contexts, keep each reviewer's look independent of sibling reviewers' findings until all return and are pooled; when reviews share a context or run inline (by choice or because separate contexts are unavailable), finish each reviewer's or dimension's findings before reconciling them against the rest.
-A summary claim is not evidence. Review findings and verdicts are evidence for your assessment
-of the current claim. Check the alleged failure against the artifact, source obligation and
-concrete impact; record the original finding, your disposition and its support. Reject a false,
-inapplicable, already resolved or unsupported finding without amending the claim or obtaining
-reviewer agreement. Lack of confirmation alone does not refute an actionable concern: material
-uncertainty and necessary missing evidence remain unresolved. A real failure remains owed. If
-the finding exposes a missing claim, assess the Outcome and source obligation and repair the
-coverage through amendment; absence of a criterion is not a dismissal. If a working claim
-misstates success, amend it before treating it as settled.
+A summary claim is not evidence. Check each finding against the artifact, its source obligation and
+concrete impact, and record it with your disposition and its support. Reject a false, inapplicable,
+resolved or unsupported finding without amending the claim or seeking reviewer agreement. Lack of
+confirmation alone refutes nothing: material uncertainty and necessary missing evidence remain
+unresolved, and a real failure remains owed. A finding that exposes a missing claim is repaired
+through amendment, since absence of a criterion is not a dismissal. If a working claim misstates
+success, amend it before treating it as settled.
 
-Read severity by consequence using the activated review skill's standards: Low is polish or a
-nit of any kind — style, naming, structure, or otherwise. Apply the Manifest's chosen severities,
-categories and acceptance thresholds when they are part of its claim; otherwise grades inform
-the substantive assessment. Regrade correctness or safety failures, broken binding promises and
-clear-contract failures received as Low from their evidence before applying that policy. Keep a deliberately required
-reviewer approval or external check unresolved until it actually holds; your disposition cannot
-clear it. Preserve supported dispositions across new IDs, pushes and sessions; new code, changed
-criteria, argument or evidence can reopen them. Below-bar findings do not defeat the claim under its policy; the
-batching and continued-review rules below govern their handling, not the definition of Low.
+Grade by consequence with the activated review skill's standards. Apply the Manifest's chosen
+severities, categories and acceptance thresholds when they are part of its claim; otherwise grades
+inform the substantive assessment. Regrade correctness or safety failures, broken binding promises
+and clear-contract failures received as Low from their evidence before applying that policy. A
+deliberately required reviewer approval or external check stays unresolved until it actually holds;
+your disposition cannot clear it. Supported dispositions survive new IDs, pushes and sessions; new
+code, changed criteria, argument or evidence can reopen them.
 
 Every pull request leaves the repository better. A pre-existing issue the work meets, related to the
 change or not, and a finding below a gate's bar are build work, never a verdict: neither fails a
-judgment gate nor starts a new full look. They come from three places only: the path of the change
+judgment gate nor reopens a settled review. They come from three places only: the path of the change
 the Manifest asks for — the checks it runs and the code it changes, calls into or reads to make that
 change; the *Pre-existing* list `review-code` returns when asked, which you ask for, at Medium or
-above unless the gate's acceptance includes Low, on the first full look of each gate that activates
-`review-code`; and review feedback on the pull request
-(`references/EXTERNAL_REVIEW.md`). Making a disposable draft meets none of them. What fixing one of them or repairing a finding runs into, and
-what a review raises about code that only such a fix or repair touched, joins only when it blocks
-that fix or a check fails, so fixes do not chain. A failing check is one such issue: code read or
-edited only to fix it is what that fix runs into, not the path. Fix the pre-existing issues. Of a first full look's
-below-bar findings, apply those at Medium or above that improve the work and dismiss the rest with a
-reason. A below-bar Low is left, neither applied nor handed over, once its evidence shows no
-correctness, safety, binding-promise or clear-contract failure: genuine polish costs a repair and a
-look for no consequence. One whose evidence shows such a failure is regraded and repaired. What the
-path brings is fixed as part of the build. What first full looks and review bring is fixed in a
-batch, not one at a time; then each judgment gate whose subject the batch changed takes one
-continued look, which reports only outstanding findings and failures the batch introduced or
-exposed. A look-once gate checks each repair instead. A continued look lists no pre-existing issues, and a below-bar finding it reports is left,
-neither applied nor handed over: it re-samples taste on a repair, and chasing it is a loop that
-never settles. Each pre-existing fix lands as its own commit, and the pull request lists it as fixed
-on the way. These fixes are work the Manifest requires under any scope ceiling it carries, whatever
-that ceiling's wording.
+above unless the gate's acceptance includes Low, once for each gate that activates `review-code`;
+and review feedback on the pull request (`references/EXTERNAL_REVIEW.md`). Making a disposable draft
+meets none of them. What fixing one of them or repairing a finding runs into, and what a review
+raises about code that only such a fix or repair touched, joins only when it blocks that fix or a
+check fails, so fixes do not chain. A failing check is one such issue: code read or edited only to
+fix it is what that fix runs into, not the path. Fix the pre-existing issues. Of review's below-bar
+findings, apply those at Medium or above that improve the work and dismiss the rest with a reason. A
+below-bar Low is left, neither applied nor handed over, once its evidence shows no correctness,
+safety, binding-promise or clear-contract failure: genuine polish costs a repair and a look for no
+consequence. One whose evidence shows such a failure is regraded and repaired. What the path brings
+is fixed as part of the build. Each pre-existing fix lands as its own commit, and the pull request
+lists it as fixed on the way. These fixes are work the Manifest requires under any scope ceiling it
+carries, whatever that ceiling's wording.
 
 A gigantic issue stays out: one whose fix is a project of its own, needing its own definition
 of done — a design decision someone should weigh, a migration or rollout beyond this repository's

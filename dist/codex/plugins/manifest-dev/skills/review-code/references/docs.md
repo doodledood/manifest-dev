@@ -17,7 +17,7 @@ These examples are guidance, not exhaustive. If you identify a documentation acc
 Before reporting a documentation issue, check it against these criteria. **A finding that fails criterion 1, 2, 5 or 6 is dropped entirely.** Criteria 3 and 4 grade the ones that remain: they distinguish substantive gaps from polish or nits of any kind using the shared ladder, and a nit lands at Low.
 
 1. **In scope** — two modes:
-   - **Diff-based review** (default, no paths specified): ONLY report doc issues caused by the code changes. Pre-existing doc problems are strictly out of scope as findings — even if you notice them, do not report them as findings (a caller may ask for them in a separate list; `SKILL.md` → *The Pre-existing list, only when asked*). The goal is ensuring the change doesn't break docs, not auditing all documentation.
+   - **Diff-based review** (default, no paths specified): ONLY report doc issues caused by the code changes. Pre-existing doc problems are strictly out of scope as findings — even if you notice them, do not report them as findings (a caller may ask for them in a separate list; `SKILL.md` → *Pre-existing issues, only when asked*). The goal is ensuring the change doesn't break docs, not auditing all documentation.
    - **Explicit path review** (caller specified files/directories): audit everything in scope. Pre-existing inaccuracies are valid findings since a full review of those paths was requested.
 2. **Actually incorrect or missing** — "could add more detail" is not a finding. "This parameter is documented as optional but the code requires it" is a finding.
 3. **User would be blocked or confused** — name the failing instruction, incorrect claim or concrete missing explanation. A workaround does not lower a broken promise to Low.
@@ -27,7 +27,7 @@ Before reporting a documentation issue, check it against these criteria. **A fin
 
 ## Out of scope (belongs to a sibling dimension)
 
-Where `PROJECT_PRINCIPLES.md` is loaded, a departure from one of its principles that bears on this dimension's own calls is reported here as well.
+Where `SKILL.md` → *The project's principles bind* applies, a departure from a principle that bears on this dimension's own calls is reported here as well.
 
 **Boundary with prose-value:** this dimension owns *accuracy* — whether comments and doc files match what the code actually does (drift, stale content, wrong signatures). The prose-value dimension owns whether the prose *earns its place* (value, AI-tells). Accuracy here; worth-keeping there.
 

@@ -68,7 +68,7 @@ When looking for simplifications, prefer changes that delete concepts over chang
 
 - **DRY violations, dead code, coupling/cohesion and consistency issues** → belong to the code-maintainability dimension.
 
-Where `PROJECT_PRINCIPLES.md` is loaded, a departure from one of its principles that bears on this dimension's own calls is reported here as well.
+Where `SKILL.md` → *The project's principles bind* applies, a departure from a principle that bears on this dimension's own calls is reported here as well.
 
 **Key distinction from maintainability:**
 

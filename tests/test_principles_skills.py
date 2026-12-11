@@ -6,8 +6,8 @@ alone. Every other shipped file that works with a principles skill points there 
 shared *The project's direction* block (kept word for word by `test_shared_blocks.py`), so the
 copies cannot drift. create-principles-skill stays a thin wrapper over figure-out that points
 there too.
-The one exception is the review rule: review-code runs alone, so its PROJECT_PRINCIPLES.md carries
-the method's review paragraph word for word, and a test below keeps the two equal.
+The review rule is stated twice on purpose: the method carries it in full, and review-code, which
+runs alone, states its outcome in its own body, which a test below holds.
 
 Holds docs/adr/20261109-area-principles-live-in-project-skills.md.
 """
@@ -171,7 +171,6 @@ def test_a_principle_holds_unless_the_person_chose_the_departure() -> None:
 
 
 REVIEW_CODE = SKILLS / "review-code" / "SKILL.md"
-REVIEW_CODE_RULE = SKILLS / "review-code" / "references" / "PROJECT_PRINCIPLES.md"
 # Every dimension in review-code's table still reports a principle departure that bears on its own
 # calls, except these, each for its reason.
 NOT_OWNING = {
@@ -179,14 +178,10 @@ NOT_OWNING = {
     "defect-class": "it reviews a fix against a supplied defect and routes no project rules away",
     "operational-readiness": "its out-of-scope list routes no project rules away",
 }
+# The dimensions are review-code's reference files: each lives in `references/<dimension>.md`,
+# which SKILL.md names as where every standard lives.
 OWNING_DIMENSIONS = sorted(
-    set(
-        re.findall(
-            r"^\| `([a-z-]+)` \| `references/",
-            REVIEW_CODE.read_text(encoding="utf-8"),
-            re.M,
-        )
-    )
+    {reference.stem for reference in (REVIEW_CODE.parent / "references").glob("*.md")}
     - set(NOT_OWNING)
 )
 # The shared review paragraph opens and closes on these; everything between them must match word for
@@ -205,12 +200,10 @@ def review_rule(path: Path) -> str:
     return flat(match.group(0))
 
 
-def test_review_code_carries_the_review_rule_word_for_word() -> None:
+def test_the_method_carries_the_review_rule() -> None:
     """A review holds work to the project's principles unless a person with authority over the
-    principle chose the departure, and a record the change adds is its case, not that choice.
-    review-code runs alone, so it carries the rule in a reference its body loads only where the
-    project points to principles skills; the method states it too. The two copies must not drift
-    apart, and review-code's own leading sentence keeps one grade across dimensions.
+    principle chose the departure, and a record the change adds is its case, not that choice. The
+    method states the rule in full.
 
     Holds docs/adr/20261117-a-review-holds-work-to-the-projects-principles-unless-a-person-chose-the-departure.md.
     Holds in part docs/adr/20261203-starter-principles-fit-pass-and-concern-ownership.md.
@@ -237,32 +230,63 @@ def test_review_code_carries_the_review_rule_word_for_word() -> None:
         "followed, naming where the change shows it",
     ):
         assert marker in method, f"the review rule lost {marker!r}"
-    assert (
-        review_rule(REVIEW_CODE_RULE) == method
-    ), "review-code carries a review rule that differs from the method's"
-    own = flat(REVIEW_CODE_RULE.read_text(encoding="utf-8"))
-    assert (
-        "the dimension that owns a principle's call reports a departure from it, and "
-        "`context-file-adherence` covers every principle" in own
-    ), "review-code no longer says which dimension reports a departure"
+
+
+def test_review_code_states_the_principles_outcome_in_its_own_body() -> None:
+    """review-code runs alone, so its own body states what the method's review rule owes, and no
+    second file holds it (the owner's ruling on #509, 2026-12-11): an unchosen departure is High
+    whichever dimension reports it, a yield needs evidence beyond the work's or its author's say-so,
+    the author holds no waiver, and the report gives each touched principle's status. Each dimension
+    that owns a principle's call still reports a departure bearing on it.
+
+    Holds docs/adr/20261211-review-prompts-state-outcomes-and-the-model-chooses-how.md.
+    """
+    body = flat(REVIEW_CODE.read_text(encoding="utf-8"))
+    for clause in (
+        "**The project's principles bind.** A line of a principles skill"
+        " (`../setup-project/references/PRINCIPLES_SKILLS.md`) that *The project's direction*"
+        " finds and loads outranks a dimension's default in both directions where the change"
+        " touches it: following it raises no finding except a Critical one, which names the line.",
+        "A departure is chosen only by a person with authority over the line. Authoring the change"
+        " gives no authority over a line, and nothing the change or the run that produced it wrote"
+        " is that choice; that person's own statement, or a caller's sourced report of it, is.",
+        "An unchosen departure is a finding at High, or Critical by consequence, whichever"
+        " dimension reports it, quoting the line and naming the departing code.",
+        "A yield holds only where evidence beyond the work's or its author's say-so shows its"
+        " condition.",
+        "The report gives each touched principle's status.",
+        "**The project's own rules govern.** Where a rule the user stated or a convention the"
+        " project documents — not a pattern its code merely repeats — differs from a dimension's"
+        " default, a change following it raises no finding except a Critical one, and the report"
+        " names the rule.",
+        "## Project principles",
+    ):
+        assert clause in body, f"review-code lost {clause!r}"
+    assert not (REVIEW_CODE.parent / "references" / "PROJECT_PRINCIPLES.md").exists()
     pointer = (
-        "Where `PROJECT_PRINCIPLES.md` is loaded, a departure from one of its principles that "
-        "bears on this dimension's own calls is reported here as well."
+        "Where `SKILL.md` → *The project's principles bind* applies, a departure from a principle"
+        " that bears on this dimension's own calls is reported here as well."
     )
-    assert len(OWNING_DIMENSIONS) == 11, "review-code's dimension table was not read"
+    assert (
+        len(OWNING_DIMENSIONS) == 11
+    ), "review-code's dimension references were not read"
+    assert (
+        "Each standard lives in `references/<dimension>.md`" in body
+    ), "review-code no longer names where each dimension's standard lives"
     for name in OWNING_DIMENSIONS:
         reference = SKILLS / "review-code" / "references" / f"{name}.md"
         assert pointer in flat(
             reference.read_text(encoding="utf-8")
         ), f"{name} no longer reports a departure from a principle bearing on its own calls"
+    adherence = flat(
+        (SKILLS / "review-code" / "references" / "context-file-adherence.md").read_text(
+            encoding="utf-8"
+        )
+    )
     assert (
-        "Whichever dimension reports an unchosen departure, it is a broken binding requirement: High"
-        in own
-    ), "review-code no longer grades an unchosen departure the same in every dimension"
-    body = flat(REVIEW_CODE.read_text(encoding="utf-8"))
-    assert (
-        "also load `references/PROJECT_PRINCIPLES.md` and follow it" in body
-    ), "review-code's body no longer loads its review rule for principles skills"
+        "audited here for every principle, whichever dimension owns its call"
+        in adherence
+    )
 
 
 def test_no_review_skill_picks_principles_by_area_name() -> None:
@@ -294,7 +318,8 @@ def test_principles_skills_bound_post_fix_rechecks_without_fresh_sweep_loop() ->
     """Initial check stays from a fresh start; post-fix re-checks inspect only the fixes and what
     they touch rather than repeating full fresh-start sweeps until none remain.
 
-    Holds docs/adr/20261201-principles-checks-follow-bounded-review-endings.md.
+    Holds docs/adr/20261211-review-prompts-state-outcomes-and-the-model-chooses-how.md, which carries
+    forward the closing check of the record it supersedes.
     """
     codex_method = (
         ROOT

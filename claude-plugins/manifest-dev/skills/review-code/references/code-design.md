@@ -99,7 +99,7 @@ Note: This category requires understanding the change as a whole, not just indiv
 - **Adequacy of a repair against its demonstrated failure mechanism** → the defect-class dimension, including whether proportionate prevention was omitted.
 - **Concept & contract drift** (same concept represented incompatibly across modules, representation inconsistency) → the code-maintainability dimension
 
-Where `PROJECT_PRINCIPLES.md` is loaded, a departure from one of its principles that bears on this dimension's own calls is reported here as well.
+Where `SKILL.md` → *The project's principles bind* applies, a departure from a principle that bears on this dimension's own calls is reported here as well.
 
 **Boundary lines against the closest neighbors:**
 - **Maintainability** asks: "Is this well-organized for future changes?" (DRY, coupling, consistency, boundary leakage)

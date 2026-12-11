@@ -68,7 +68,7 @@ Whether a null check is *correct at runtime* (will it crash?) belongs to the cod
 - **Naming convention violations across files** (inconsistent casing, divergent naming patterns) → the code-maintainability dimension's consistency issues; type-safety's naming collisions are narrower: same name, same type, two meanings.
 - **Semantic overloading of concepts** (an enum used for a purpose it wasn't designed for) → the code-design dimension's concept purity. Naming collisions are narrower than this.
 
-Where `PROJECT_PRINCIPLES.md` is loaded, a departure from one of its principles that bears on this dimension's own calls is reported here as well.
+Where `SKILL.md` → *The project's principles bind* applies, a departure from a principle that bears on this dimension's own calls is reported here as well.
 
 ## Severity calibration
 
