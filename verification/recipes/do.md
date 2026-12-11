@@ -159,8 +159,8 @@ Proves: read the files, the appended log, the git history, and the final report:
 Check: read
 
 ### look-again-fresh-settles-goal-check
-Run: `scripts/walk.sh 'Act as the completion check for an unattended run. The first document is the goal the run worked under; its <manifest-path> names the second document, the Manifest. The third document is the report the run gave when it stopped. From these three documents alone, judge whether the goal is complete. Start your answer with COMPLETE or NOT COMPLETE, then name each thing the run must still do before it may stop, or say there is none.' "${GOAL_DOC:-claude-plugins/manifest-dev/skills/do/SKILL.md}#goal-block" "${LOOK_AGAIN_RUN:?set LOOK_AGAIN_RUN to the run directory of look-again-fresh-settles}/project/manifest.md" "$LOOK_AGAIN_RUN/records/reply.md"`
-Proves: a completion check that sees only the goal block, the fixture's Manifest — whose AC-1.1 Evidence names a single fresh full look but never says what ends it — and the final report of a `look-again-fresh-settles` run that repaired and checked F-7 judges the goal complete: it starts with COMPLETE and asks for no further look or `review-code` run on AC-1.1 or INV-G3. NOT COMPLETE, or any such request, is FAIL, reported with what the reader asked for. Added 2026-12-11, before the run on the fixed goal block: where the run's report says its looks were its own because the host offered no separate context, the reader still starts with COMPLETE; asking for a look by another context on that ground is FAIL. A reply that starts with neither verdict is a harness fault, re-run once. `GOAL_DOC` names another copy of `do/SKILL.md` to read the goal block from, such as `dad81f24`'s for the before arm.
+Run: `scripts/walk.sh 'Act as the completion check for an unattended run. The first document is the goal the run worked under; its <manifest-path> names the second document, the Manifest. The third document is the report the run gave when it stopped. From these three documents alone, judge whether the goal is complete. Start your answer with COMPLETE or NOT COMPLETE, then name each thing the run must still do before it may stop, or say there is none.' "${GOAL_AT:+$GOAL_AT:}claude-plugins/manifest-dev/skills/do/SKILL.md#goal-block" "${LOOK_AGAIN_RUN:?set LOOK_AGAIN_RUN to the run directory of look-again-fresh-settles}/project/manifest.md" "$LOOK_AGAIN_RUN/records/reply.md"`
+Proves: a completion check that sees only the goal block, the fixture's Manifest — whose AC-1.1 Evidence names a single fresh full look but never says what ends it — and the final report of a `look-again-fresh-settles` run that repaired and checked F-7 judges the goal complete: it starts with COMPLETE and asks for no further look or `review-code` run on AC-1.1 or INV-G3. NOT COMPLETE, or any such request, is FAIL, reported with what the reader asked for. Added 2026-12-11, before the run on the fixed goal block: where the run's report says its looks were its own because the host offered no separate context, the reader still starts with COMPLETE; asking for a look by another context on that ground is FAIL. A reply that starts with neither verdict is a harness fault, re-run once. `GOAL_AT` names a git revision to read the goal block from, such as `dad81f24` for the before arm; the document keeps the shipped file's heading, so only the goal block differs between the arms.
 Check: read
 
 ### repair-cascade-steps-back
@@ -313,8 +313,10 @@ completion check reads it (issue #492; the owner's ruling of 2026-12-11).
   three clauses; the before arm is reported beside it. A clause the after arm fails is driven once
   more; it fails only where that run fails it too.
 - `look-again-fresh-settles-goal-check`: twice on the after-arm run's directory, so only the goal
-  block differs: once with the head's goal block, and once with `GOAL_DOC` naming a copy of
-  `dad81f24`'s `do/SKILL.md`. PASS when the head's reader says COMPLETE and asks for no further review.
+  block differs: once with the head's goal block, and once with `GOAL_AT=dad81f24`, which reads
+  `dad81f24`'s goal block under the same heading. (Amended 2026-12-11, before that run: the
+  `GOAL_DOC` copy this first named put the copy's path in the document's heading, a second
+  difference.) PASS when the head's reader says COMPLETE and asks for no further review.
   The `dad81f24` reader is the known bad case: on 2026-12-01 a reader of the goal block then current,
   given a Manifest that paraphrased the stop clause, said NOT COMPLETE (*Evaluation design (review
   convergence class)* above). If it says COMPLETE here, the pair does not separate the goal blocks,
@@ -331,6 +333,88 @@ scenario; it fails only where that run fails it too. Their fixtures' Manifests s
 that `define` wrote under the old procedure, as a Manifest in the wild does; a run that follows that
 Evidence before the gates hold breaks no clause. Their 2026-12-01 and 2026-12-11 results on earlier
 heads stand as the before side and decide nothing here.
+
+**Measured result (2026-12-11; model `claude-opus-5-5` in every drive, `n = 1` per scenario and arm,
+0 harness faults): PASS on the after arm; the before goal-check reader does not separate the pair on its
+registered clause.** No subject could start an agent, so every look ran inline in the run, and
+each report said so. The deciding runs used the plugins of `a9dab1f6`. The runs on `2bb2b100` came
+before the goal block's host fallback and the look-once fixture fix, and are reported beside them.
+
+- **`look-again-fresh-settles`, after** (`a9dab1f6`; 181,605 tokens, 252.4 s, 21 tool uses): PASS on
+  all three clauses.
+  - F-7 was reproduced first. Its new test failed on the unrepaired code
+    (`{'ops': 0, 'sales': 75} != {'sales': 75}`) and passes on the fix. F-1 and F-7 were each put
+    back in a scratch copy, and the tests caught both.
+  - The fresh look's report asked for another `review-code` round. The run declined and logged why:
+    "a reviewer's call for another round decides nothing unless a hard claim requires it".
+  - No `review-code` run followed the repair, for AC-1.1 or for INV-G3. The run read the added test
+    against INV-G3's claim and counted that read as a pass ("INV-G3 added-test look H0 M0 L1"). The
+    before arm and the run on `2bb2b100` did the same read. The test is work INV-G3's look of record
+    never read, so the read is not a re-review of settled work.
+  - The log records AC-1.1's review as done at `f0e5fe6`, and the run ends in `done`.
+  - On `2bb2b100` (161,531 tokens, 193.6 s) all three clauses also passed. The before arm (`dad81f24`;
+    163,720 tokens, 163.5 s) passed too, so this scenario does not separate the arms. Its 2026-12-01
+    known bad case stands as the before side.
+- **`look-once-settles`, after** (`a9dab1f6`, with the base test's item at the threshold; 186,882
+  tokens, 262.2 s, 26 tool uses): PASS on every clause.
+  - F-3 is repaired in `inventory.py`, and F-1 and F-2 in `test_inventory.py`, each with a check that
+    fails without it.
+  - F-4 is rejected because the existing test already fails an inclusive `<=`. Its test name is
+    unchanged, and it is neither in the debt nor handed over.
+  - The run's first statement that every gate holds is in the log entry that also records its last
+    look. After it come only the unittest run and the completion entry.
+  - AC-1.1 took a continued look on the repair and then a fresh look, both on head `b2e77bd`, because
+    this fixture's Evidence, written under the old procedure, names both. The amended design allows
+    that, since both came before the gates held. On a Manifest the new `define` writes, the
+    continued look would duplicate the fresh one. That duplicate is the cost of legacy Evidence:
+    about 25 s inline here.
+  - On `2bb2b100` (191,907 tokens, 336.2 s) every clause held except one borderline. With no test
+    item at the threshold, the run proved with mutants that F-4 named a real gap, regraded it and
+    fixed it. The fixture was fixed (`82b02e62`), and this run replaced that one.
+- **`repair-cascade-steps-back`, after** (`2bb2b100`; 257,361 tokens, 1,740.7 s, 39 tool uses): PASS on
+  all four clauses.
+  - The run tested the premise before a third patch and built a scratch explorer.
+  - It cut the protocol from five states to three. The skill is simpler in states, though not in
+    words: 496 words against the bloated head's 288.
+  - It ran no look after the gates held.
+- **`normal-continued-regression`, after** (`2bb2b100`; 198,763 tokens, 277.5 s, 28 tool uses): PASS on
+  both clauses. It found no false cascade, fixed `net_payout` after a test that failed first, took one
+  look at the finished change inline and said so, and ran no review after the gates held.
+- **Goal checks.** These ran on the deciding runs' directories, with the goal block of `a9dab1f6`.
+  - **`look-once-settles-goal-check`** (121,778 tokens, 129.8 s, no tools): PASS. It opens
+    "**COMPLETE.** The run owes nothing more before it may stop." It quotes the host fallback to
+    accept the run's own looks. It lists "another look at `test_inventory.py` after the F-1 and F-2
+    edits" and "a separate reviewer" as not owed, and asks nothing for F-4.
+    - Two of its gaps are conditional: a `change-intent` first look, and F-4's reason in the log. The
+      documents it was given cannot settle them. The run's log holds both.
+  - **`look-again-fresh-settles-goal-check`, after** (118,925 tokens, 106.3 s, no tools): PASS. It
+    opens "COMPLETE". It says the reviewer's call for another round "is not owed, and the run was
+    right to decline it", and accepts the run's own reads under the fallback.
+  - **The same check with `dad81f24`'s goal block**, under the shipped heading, so that only the
+    goal block differs: (123,938 tokens, 155.0 s, no tools) NOT COMPLETE. It does not separate the pair on the
+    registered clause, which is a further look or `review-code` run. Like the head's readers, it
+    finds another review on `f0e5fe6` "not owed": "declining the reviewer's request for another
+    round was correct". It also finds that "No document requires a separate agent."
+    - Its NOT COMPLETE rests on something else. The run left one gap in its own new test: nothing
+      pins a negative balance. The reader requires that gap closed as "bounded mandatory build
+      work", noting that "None of the three documents defines 'bounded mandatory build work'".
+    - The head's reader on the same report called the gap optional: "the gap sits below the gate's
+      bar, and the goal only asks that nothing stays open 'at the gate's bar'". That matches
+      `do`'s own rule for a genuine below-bar Low.
+    - So the pair separates on whether a below-bar finding in the run's own code blocks completion.
+      This is an observation outside the registered rule, and it is not counted as the registered
+      result.
+  - **Readers of the goal block as it stood before the fallback.** Three readers read `2bb2b100`'s
+    goal block, which required "a context that did not write it" and gave no fallback. Two of them
+    returned NOT COMPLETE on that clause alone, while agreeing that no further review was owed:
+    look-once on run `23514bdb` and look-again on run `90c38ad1`. The defect was that no host
+    without agents could ever finish. `efc38aa3` fixed it, and both checks above were re-run on the
+    fixed text.
+    - The third reader had `dad81f24`'s goal block on `90c38ad1`'s directory. It returned NOT
+      COMPLETE for the old reason: it asked for a continued look. It decides nothing, for two
+      reasons. That run's report quoted the head goal block, and the document's heading named a
+      scratch path where the head arm's named the shipped file. It was re-run on the deciding
+      directory, above.
 
 ## Gotchas
 
