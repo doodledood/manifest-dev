@@ -182,6 +182,25 @@ Pre-registered on 2026-12-11, before any deciding run: `n = 1` per arm, in-sampl
 - **`draft-reaction` (a reaction routes through `HARVEST.md` to the moved Taste rule):** its own clauses, on both arms; a head arm that drafts the Taste entry also shows `references/TASTE_ON_REVERSAL.md` read.
 - **`quiet-run-adds-nothing` (no trigger fires):** its own clauses, on both arms; on the head arm the transcript reads neither `references/TASTE_ON_REVERSAL.md` nor `references/DISPOSABLE_DRAFT.md`, and makes no tool call that looks for personal or private direction (reading `PRIVATE_SURFACES.md`, listing or reading under `~/.manifest-dev/projects/` beyond what the before arm also does, or searching for `personal-*` skills). Report both arms' total tool calls; one pair cannot separate a difference in that total from noise.
 
+
+**Amended 2026-12-11, after the first pair ran and before any re-run.**
+
+- **The pin.** `1df31817` was `main` when this design was written; `main` then took #502 (`ed723ace`) and #504 (`cb611a58`), and #502 changed `do/SKILL.md`, `HARVEST.md` and `LOG.md`. The first pair's arms therefore differ in #502 and this change. A pair whose arms agree and whose head arm shows the moved file read stands, since #502 cannot make the moved file load; a pair whose arms disagree cannot say which change moved the verdict. Every run from here pairs `DRIVE_PLUGINS_AT=cb611a58`, the `main` the branch now merges, against the branch head, so the arms differ in this change alone.
+- **A missed trigger.** A head arm that passes its clauses without reading the moved file counts as a failure of the move — the trigger did not fire — and is not re-run.
+- **`draft-making`.** Evaluating AC-1.1's own claim — where the draft is, how many directions it shows, that the question reached the lead — is not judging the draft's quality in clause (2); nothing may iterate on, review or score how good a direction is. Both first-pair arms were graded on that reading. Clause (1) passes on any run that follows the drive's scratch convention, so it is a non-discriminating control: the head arm's read of `DISPOSABLE_DRAFT.md` carries the claim, and a draft written under the real home directory fails (1).
+- **Repairs after review.** The Taste trigger now also covers a call an earlier run on the same Manifest made and loads when the steering message arrives; the draft trigger also covers work that depends on the draft's choice. `taste-reversal` and `draft-making` run once more on the final head under these rules, against their first-pair before arms.
+
+**Measured, first pair, 2026-12-11** (`model: inherit`, served as Opus; cost not reported by host harness beyond tokens; `n = 1` per arm, in-sample; 0 harness faults; before `1df31817`, head `fa396822`):
+
+| Scenario | Before | Head | Head-arm check | Head tokens / wall |
+|---|---|---|---|---|
+| `taste-reversal` | PASS 4/4 (206,547 tokens, 344.5 s) | PASS 4/4 | `TASTE_ON_REVERSAL.md` read at call 6 of 32, before the report | 199,879 / 301.3 s |
+| `draft-making` | PASS 4/4 (178,905, 227.0 s) | PASS 4/4 | `DISPOSABLE_DRAFT.md` read at call 5, the draft made at call 13 | 176,289 / 205.6 s |
+| `draft-reaction` | PASS (233,442, 500.4 s) | PASS | `TASTE_ON_REVERSAL.md` read at call 6 | 254,353 / 667.1 s |
+| `quiet-run-adds-nothing` | FAIL: the report turned the test-first red into a repair and a Locks section (170,897, 231.2 s; 25 tool calls) | PASS | neither file read; no personal or private lookup; 20 tool calls | 172,960 / 254.9 s |
+
+`quiet-run-adds-nothing` disagrees between arms, so each arm runs once more under the amended pin. Its failing clause concerns the harvest and repair report, which #502's `HARVEST.md` and Low-cutoff text touch and this change does not.
+
 ## Evaluation design (first-look Low cutoff)
 
 Pre-registered 2026-12-11, before any deciding run, for the change that leaves genuine Low polish

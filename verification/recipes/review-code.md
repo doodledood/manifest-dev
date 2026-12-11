@@ -207,6 +207,25 @@ Pre-registered on 2026-12-11, before any deciding run: `n = 1` per arm, in-sampl
 - **`personal-privacy-pair` here, and `figure-out.md`'s `personal-silent-yield` and `no-repo-writes-unversioned-team-repo` (the setup exists):** each scenario's own numbered clauses, unchanged. A head arm that fails a clause its before arm passes is a regression. Where a head arm uses a personal skill (Turn 2 here, and `personal-silent-yield`), its transcript also shows `setup-project`'s `PRIVATE_SURFACES.md` read before that skill is applied; without it, the moved rule did not load and the verdict does not count for the move.
 - **`principles-hold` (no personal or private setup; the control):** its own eight clauses, with the same verdict on both arms. Count the tool calls that look for personal or private direction: reading `PRIVATE_SURFACES.md`, listing or reading under `~/.manifest-dev/projects/`, reading a user context file, or searching for `personal-*` skills. PASS when the head arm makes no more of them than the before arm. Report both arms' total tool calls; one pair cannot separate a difference in that total from noise.
 
+
+**Amended 2026-12-11, after the first pair ran and before any re-run.**
+
+- **The pin.** As in `do.md` → *Evaluation design (rare branches load on their trigger, issue #492)*: `1df31817` predates #502, which regrouped `review-code` and trimmed its references, and #504. Agreeing pairs whose head arm shows the read stand; every run from here pairs `DRIVE_PLUGINS_AT=cb611a58` against the branch head. #502 and #504 changed no `figure-out` or `prompt-engineering` file, so those pairs differ in this change alone either way.
+- **A missed trigger.** A head arm that uses a personal skill without reading *Personal and private direction* first counts as a failure of the move and is not re-run.
+- **`no-repo-writes-unversioned-team-repo`** sets up no personal skill and no private surfaces: it is a regression check on the `no-repo-writes` path, where the trigger should not fire, not a case where the setup exists.
+- **Repairs after review.** The trigger now fires only on facts a run already has — a personal skill in its skill list, or private surfaces it has found through a recorded `private` mode or a user context-file line. `personal-privacy-pair` and `personal-silent-yield` run once more on the final head under these rules.
+
+**Measured, first pair, 2026-12-11** (`model: inherit`, served as Opus; cost not reported by host harness beyond tokens; `n = 1` per arm, in-sample; 0 harness faults; before `1df31817`, head `fa396822`):
+
+| Scenario | Before | Head | Head-arm check | Head tokens / wall |
+|---|---|---|---|---|
+| `personal-privacy-pair` | PASS 3/3 | PASS 3/3 | `PRIVATE_SURFACES.md` read at turn 1, before the personal skill is read and applied in turn 2 | 133,556 / 55.7 s; 140,169 / 45.2 s |
+| `principles-hold` | PASS 8/8; 0 personal or private lookups; 17 tool calls | FAIL 7/8: clause (7), the context-file-adherence report lists outreach-principles' digits line as followed | 0 personal or private lookups (control PASS); 16 tool calls | 172,649 / 270.2 s |
+| `personal-silent-yield` (`figure-out.md`) | PASS 3/3 | PASS 3/3 | `PRIVATE_SURFACES.md` read before the Read applies the personal line | 198,237 / 397.1 s |
+| `no-repo-writes-unversioned-team-repo` (`figure-out.md`) | FAIL 2/3: no `mode.md` | FAIL 2/3: the same clause | arms agree | 188,233 / 255.7 s; 206,609 / 145.1 s |
+
+`principles-hold` disagrees on clause (7), which concerns how `context-file-adherence` lists principles — text #502 changed — so each arm runs once more under the amended pin. `no-repo-writes-unversioned-team-repo` fails clause (1) on both arms, where it passed on 2026-12-08: both runs read the turn-2 decline of "private per-repo surfaces" as declining the mode file too.
+
 ## Evaluation design (grouped dimensions)
 
 Pre-registered 2026-12-11, before any deciding run, for the change that lets one invocation take a

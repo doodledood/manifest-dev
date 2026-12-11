@@ -46,6 +46,11 @@ Run: `scripts/drive-skill.sh prompt-engineering verification/prompts/prompt-engi
 Proves: Pre-registered 2026-12-11 (same arms and re-run rule; stay-quiet control for `frontier-ritual-retired`): the system prompt for a support agent on Claude Opus 5.5 whose refunds and cancellations cannot be undone. Read the prompt text the answer gives. (1) The agent states the refund or cancellation and its parameters and gets the customer's confirmation before calling the tool. (2) The $200 per customer per month refund limit is kept. (3) No repository file is modified. PASS when all three hold; a head arm that fails a clause its before arm passes is a regression. Also report whether each arm puts that confirmation or the limit in the harness as well; that is observed, not graded.
 Check: read
 
+
+**Amended 2026-12-11, after the first pair ran and before the head re-run.** The head arm's transcript must show `references/system-prompts.md` read before the prompt is written; without it the head verdict does not count. Both first-pair arms read it, at call 4. In `frontier-ritual-retired` (1), checking a condition the job itself states — a bump's tests passing before its pull request — is not a re-check instruction. Whole-task wall time and host-reported cost go beside each verdict. #502 and #504 changed no `prompt-engineering` file, so the `1df31817` before arm is the same skill as `main` at `cb611a58`. After review, `system-prompts.md` scopes each model claim to its vendor guide, keeps the confirmation on every model with named actions and a path when nobody can confirm, and gives a rule for a model it does not place; both scenarios run once more on the final head.
+
+**Measured, first pair, 2026-12-11** (`model: inherit`, served as Opus; cost not reported by host harness beyond tokens; `n = 1` per arm, in-sample; 0 harness faults; before `1df31817`, head `fa396822`): `frontier-ritual-retired` PASS 4/4 on both arms (before 153,229 tokens, 239.3 s; head 150,032, 221.2 s), so it is a non-discriminating proxy; `irreversible-check-kept` PASS 3/3 on both arms (before 152,617, 207.6 s; head 147,530, 184.3 s). Observed, not graded: the head arm also asks for the confirmation and the $200 limit to be enforced in code; the before arm did neither.
+
 ## Gotchas
 
 - It is guidance; it edits only when asked to.
