@@ -11,7 +11,10 @@ The user, for the ruling that the review layer states outcomes and leaves the me
 for replacing `20261211-review-code-takes-a-coherent-bundle-of-dimensions`,
 `20261117-a-review-gate-states-how-it-ends` and
 `20261201-principles-checks-follow-bounded-review-endings` with this record, and for the outcomes
-kept (their ruling of 2026-12-11 on issue #492). An agent in an unattended run, with no review,
+kept (their ruling of 2026-12-11 on issue #492); and for stating the principles review rule's outcome
+in `review-code`'s own body in place of its word-for-word copy, and for naming the personal and local
+files a review reads by what the host loads rather than by host paths (their verdict of 2026-12-11
+on issue #509). An agent in an unattended run, with no review,
 under that delegation, for the wording of each outcome, for which other records this one narrows,
 and for retiring the sibling-independence rule of
 `20261206-independent-first-looks-pool-without-a-second-adjudicator` as review procedure the ruling
@@ -73,6 +76,18 @@ touch rather than sweeping again until nothing departs, is carried forward uncha
 rule of `20261211-first-full-looks-leave-genuine-low-polish` applies to every look, since looks are
 no longer told apart.
 
+The project's principles bind a review as before, and `review-code` now says so in its own body
+rather than loading a second copy of the method's paragraph: each line of a principles skill
+outranks a dimension's default in both directions; a departure is chosen only by a person with
+authority over the line, and nothing the change, its author or its run wrote is that choice; an
+unchosen departure is a finding at High, or Critical by consequence, whichever dimension reports it;
+a yield holds only on evidence beyond the work's own say-so; and the report gives each touched
+principle's status. `references/PROJECT_PRINCIPLES.md` is retired, and the method,
+`setup-project/references/PRINCIPLES_SKILLS.md` → *Using one*, stays the one full statement.
+`context-file-adherence` names the personal and local files a review reads as the user-level
+context file, the user-level `personal-<area>-principles` skills and any uncommitted project-local
+file the host loads; the per-host table setup uses stays in `PRINCIPLES_SKILLS.md`.
+
 ## Alternatives Considered
 - **Keep the grouped-review procedure and sharpen it**: the owner rejected it as overfitting the
   case; a sharper procedure still binds models that would group well unasked, and is still read
@@ -109,7 +124,11 @@ cases it must catch; `tests/test_review_convergence.py::test_a_review_states_wha
 and `test_review_code_states_what_a_review_owes_and_leaves_the_method` pin the outcomes in source and
 Codex copies; `tests/test_review_scope.py` holds `review-code`'s scope;
 `tests/test_principles_skills.py::test_principles_skills_bound_post_fix_rechecks_without_fresh_sweep_loop`
-keeps the carried-forward principles closing check. Whether a run catches what it
+keeps the carried-forward principles closing check, and
+`test_review_code_states_the_principles_outcome_in_its_own_body` holds `review-code`'s statement of
+the principles rule, the retired file's absence and each dimension's pointer to it;
+`tests/test_personal_principles_and_private_surfaces.py::test_context_file_adherence_splits_repo_from_personal_and_excludes_personal_on_prs`
+holds the capability wording. Whether a run catches what it
 caught before, and stops once the gates hold, is judged by the `auto`, `do` and `review-code`
 recipes' *Evaluation design (outcome-only review)* scenarios.
 
@@ -120,7 +139,7 @@ closing lines and transcripts (the check-back Question Ticket under #493); or a 
 above shows a planted defect the before arm caught going uncaught.
 
 ## Source
-- Issue #492; the owner's ruling of 2026-12-11.
+- Issue #492; the owner's ruling of 2026-12-11. Issue #509; the owner's verdict of 2026-12-11.
 - Supersedes 20261211-review-code-takes-a-coherent-bundle-of-dimensions
 - Supersedes 20261117-a-review-gate-states-how-it-ends
 - Supersedes 20261201-principles-checks-follow-bounded-review-endings
@@ -131,5 +150,7 @@ above shows a planted defect the before arm caught going uncaught.
   20261024-gate-criteria-and-evidence-travel-with-execution,
   20261028-every-pull-request-fixes-what-its-work-meets-and-verification-converges,
   20261109-area-principles-live-in-project-skills,
-  20261117-a-review-holds-work-to-the-projects-principles-unless-a-person-chose-the-departure and
+  20261117-a-review-holds-work-to-the-projects-principles-unless-a-person-chose-the-departure,
+  20261203-starter-principles-fit-pass-and-concern-ownership,
+  20261207-starter-principles-pstack-fit-pass-handles-and-concrete-citation-surfaces-v32 and
   20260728-bound-the-acceptance-contract-from-above.
