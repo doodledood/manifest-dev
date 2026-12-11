@@ -1,7 +1,7 @@
 # ADR: Review evidence serves substantive acceptance
 
 ## Status
-Accepted; amended by 20261117-a-review-gate-states-how-it-ends: each review gate's Evidence also states how it re-verifies after repairs
+Accepted; amended by 20261117-a-review-gate-states-how-it-ends: each review gate's Evidence also states how it re-verifies after repairs; amended by 20261211-review-prompts-state-outcomes-and-the-model-chooses-how: a review gate's Evidence names what to review, never how it re-verifies, and when a review is done is `/do`'s rule for every gate
 
 ## Area
 define / do

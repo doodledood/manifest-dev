@@ -297,7 +297,8 @@ def test_principles_skills_bound_post_fix_rechecks_without_fresh_sweep_loop() ->
     """Initial check stays from a fresh start; post-fix re-checks inspect only the fixes and what
     they touch rather than repeating full fresh-start sweeps until none remain.
 
-    Holds docs/adr/20261201-principles-checks-follow-bounded-review-endings.md.
+    Holds docs/adr/20261211-review-prompts-state-outcomes-and-the-model-chooses-how.md, which carries
+    forward the closing check of the record it supersedes.
     """
     codex_method = (
         ROOT
