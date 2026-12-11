@@ -28,23 +28,37 @@ Add a section only where its gap is real. A simple prompt with one goal and no e
 
 Adapt these; do not paste them. Each closes a gap that appears in deployment loops.
 
-**A verification pass before an irreversible step** — for a prompt driving commits, deletes, deploys, or evidence-grounded output where a requirement miss would do real damage:
+Which model runs the prompt decides some of them. The more capable Claude models, starting with the Opus 5 release, check their own work, fix their own mistakes and report their progress without being told to. On those models a re-check pass, a "double-check your answer" line, per-call narration, or emphasis asking for extra care adds lookups and tokens with no gain in results, and Anthropic's guidance is to remove such lines rather than rewrite them [1][2][3]. For those models, state completion criteria in the prompt, have the harness check the finished work against them, and send specific failures back [3]. The blocks marked *earlier models only* are for a model that calls work done without checking it. For another provider's model, read its current prompting guide, and add such a block only where a test shows the model needs it.
+
+**A confirmation before an irreversible step** — on every model, for a prompt driving commits, deletes, deploys, payments, or messages that cannot be recalled:
+
+```
+If the next action has external consequences that cannot be undone, state the
+action and its parameters and wait for confirmation.
+```
+
+Hold the same confirmation in the harness too, as a check in code or a person's approval before the call runs: an instruction steers a model and does not guarantee what it does, and a model asked to check in less often still needs your confirmation step for risky actions [4].
+
+**A self-check before the final answer** — *earlier models only*, where a requirement miss would do real damage:
 
 ```
 Before any final answer or irreversible step, check: does the output cover what
 was asked? Are factual claims grounded in tool output or supplied context rather
-than memory? Does the format match what was requested? If the next action has
-external consequences, state the action and its parameters and wait for confirmation.
+than memory? Does the format match what was requested?
 
 If a check fails, revise before continuing.
 ```
 
-**Narrate, execute, confirm** — for an agent mutating external state with each call, where un-narrated actions cannot be recovered:
+On a model that checks its own work, state the same things once as a success criterion (covers what was asked), a constraint (claims grounded in tool output or supplied context), and an output contract, and let the harness check the finished output.
+
+**Narrate, execute, confirm** — *earlier models only*, for an agent mutating external state with each call, where un-narrated actions cannot be recovered:
 
 ```
 Treat every state-changing call as narrate → execute → confirm. Narrate what you
 are about to do and with what inputs; confirm the outcome and what you checked.
 ```
+
+Those models announce what they are about to do and report what they found between tool calls without this block, so it only adds narration. To change those updates, describe the cadence and shape you want, with an example [1][5].
 
 **A tool-call budget** — for search and retrieval loops that over-tool or under-tool depending on phrasing:
 
@@ -68,4 +82,12 @@ When facts may have changed and no tool can check, answer in general terms and s
 so. Invent no figures, dates, or sources.
 ```
 
-**A high-risk self-check** — for legal, financial, medical, compliance or safety contexts, where an overstated claim causes real harm. Scan the draft for numbers not grounded in the provided context, assumptions the reader may not share, and absolute language; qualify them, state the assumptions, and replace an ungrounded claim with what would need to be checked.
+**A high-risk claims constraint** — for legal, financial, medical, compliance or safety contexts, where an overstated claim causes real harm. Ground every number in the provided context, state assumptions the reader may not share, avoid absolute language, and replace an ungrounded claim with what would need to be checked. State it as a constraint on every model; on an earlier model, also have it scan the draft for those faults before it answers.
+
+## Sources
+
+1. Anthropic, *Prompting Claude Opus 5* — *Task scope and over-verification*, *Self-correction* and *User-facing progress updates*: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5
+2. Anthropic, *Prompting best practices* — on self-checks, with Claude Opus 5 as the exception: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
+3. Lance Martin, *Unhobbling agent harnesses*, claude.dev, 8 December 2026 — verification rituals, per-call reviewers and boosters raising cost on a support-desk benchmark, and the guidance to check finished work against completion criteria: https://claude.dev/blog/unhobbling-agent-harnesses/
+4. Anthropic, *Prompting Claude Fable 5.2* — *Finish the whole task* and *Keep caution from piling up*: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2
+5. Anthropic, *Prompting Claude Opus 5.5* — *User-facing progress updates*: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5

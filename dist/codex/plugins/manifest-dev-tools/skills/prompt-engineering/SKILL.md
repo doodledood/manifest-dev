@@ -138,5 +138,5 @@ Guard against building a wall around a single observed failure. One instance is 
 ## References
 
 - `references/mechanics.md` — the shapes: a skill's frontmatter, naming and layout; an agent's isolation and capability declarations; a knowledge skill whose gap is data rather than behaviour.
-- `references/system-prompts.md` — a system prompt that ships in a deployment loop, and the ready-made blocks for one: verification passes, tool-call budgets, ambiguity handling, output contracts, high-risk self-checks. For that artifact only.
+- `references/system-prompts.md` — a system prompt that ships in a deployment loop, and the ready-made blocks for one: a confirmation before irreversible steps, tool-call budgets, ambiguity handling, output contracts, high-risk claims, and which blocks only earlier models need. For that artifact only.
 - `references/metaprompting.md` — diagnosing a failing prompt against logged traces.
