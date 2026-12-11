@@ -57,6 +57,46 @@ A drive whose `Run` passes `--no-plugins` hands in no skill snapshot: its agent 
 project's own files and its general tools, which is how a scenario shows what an agent with none of
 this repository's plugins does in a project the workflow set up.
 
+## Drives about a project's context file
+
+`--context-file` makes the brief's first action a whole read of the scratch project's context file
+(`CLAUDE.md`, else `AGENTS.md`), to be treated as the file a host loads into every session started
+in that project. The brief stays short because it passes through the dispatching session's own
+output; the file arrives as a tool result rather than as loaded instructions.
+
+A general agent started from a session carries that session's own context: its project's context
+file, its skill list, and the user's instructions. No host lets the caller hand the agent a
+different context file instead. So a drive run this way measures the difference between arms on a
+shared background, not an absolute rate. Give every arm the same brief and delivery, add a control
+with the thing under test removed, and report the comparison as relative.
+
+### Absolute rates: a session started in an empty folder
+
+Use this method when the question is what an agent does with a project's context file on its own,
+such as how often a pointer line makes it load a skill, and a comparison on a shared background
+does not answer it. Every host reads the context file of the folder a session starts in, so a
+session started there has the scratch project's file as its own and nothing of this repository's.
+
+1. Prepare the run with the scenario's command, but without `--context-file`: the session loads the
+   file itself. Use one run directory per session.
+2. Check that no folder above `RUN_DIRECTORY/project`, the home folder included, holds a context
+   file the host would also read; the evidence store itself writes none.
+3. Start a new session of the host with `RUN_DIRECTORY/project` as its working folder: launch a
+   command-line host from that folder, or open that folder as the session's project in a desktop or
+   web host. Starting it is the person's step, or a platform's that can open sessions; a general
+   agent started from another session does not count. Set the requested model in that session.
+4. Send `worker-prompt.md` as its first message and later `turns` in order. Save the reply, the
+   session identity and, where grading reads tool calls, the session's transcript as
+   `RUN_DIRECTORY/records/host-transcript.jsonl`.
+5. Record and resume as in steps 5 and 6 above. A grader that checks the forced first read of
+   `--context-file` does not apply; check instead that the session's own record shows the project's
+   context file loaded.
+
+User-level instructions and skills still load in that session (on Claude Code, `~/.claude/CLAUDE.md`
+and the user's skills and plugins; other hosts have their own). The rate holds for that user's
+setup. To measure a setup with none of them, start the session under a user profile that has none,
+and say which setup the rate comes from.
+
 ## Missing general agents and approved fallback
 
 Warn and ask what to do. Keep the drive incomplete while that decision is pending. When a request
