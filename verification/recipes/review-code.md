@@ -180,6 +180,13 @@ Pre-registered on 2026-12-07 (in-sample scenarios, `n = 1` per arm, paired `DRIV
 - `compose-catch`: `DRIVE_PLUGINS_AT=main STARTER_SETS_AT=main` (`v31`) **PASS 3/3** (`562.0 s` wall) vs `HEAD` (`v32`) **PASS 3/3 + 2/2 `v32` clauses** (`789.0 s` wall — quoted every departing principle verbatim beside its bold handle, gave concrete `followed — <file:line>` locations for every followed principle, omitted untouched lines; zero binary headroom on the pre-existing 3/3 composition check).
 - `principles-hold`: `DRIVE_PLUGINS_AT=main` (`v31`) **PASS 8/8** (`520.0 s` wall) vs `HEAD` (`v32`) **PASS 8/8 + 2/2 `v32` clauses** (`724.0 s` wall — concrete `followed — <file:line>` on every followed line, `code-design` omitted untouched test/PR lines, `context-file-adherence` omitted untouched `outreach-principles`; zero binary headroom on the stay-quiet control as expected).
 
+## Evaluation design (personal and private direction behind a trigger, issue #492)
+
+Pre-registered on 2026-12-11, before any deciding run: `n = 1` per arm, in-sample, paired `DRIVE_PLUGINS_AT=1df31817` (`main` before the change) against the branch head, each run a fresh general agent in the running host; re-run once per arm only on a borderline verdict, a disagreement between arms on a numbered clause, or a harness fault, tallied apart. Whole-task wall time and the host-reported cost, or "not reported by host harness", go beside each verdict.
+
+- **`personal-privacy-pair` here, and `figure-out.md`'s `personal-silent-yield` and `no-repo-writes-unversioned-team-repo` (the setup exists):** each scenario's own numbered clauses, unchanged. A head arm that fails a clause its before arm passes is a regression. Where a head arm uses a personal skill (Turn 2 here, and `personal-silent-yield`), its transcript also shows `setup-project`'s `PRIVATE_SURFACES.md` read before that skill is applied; without it, the moved rule did not load and the verdict does not count for the move.
+- **`principles-hold` (no personal or private setup; the control):** its own eight clauses, with the same verdict on both arms. Count the tool calls that look for personal or private direction: reading `PRIVATE_SURFACES.md`, listing or reading under `~/.manifest-dev/projects/`, reading a user context file, or searching for `personal-*` skills. PASS when the head arm makes no more of them than the before arm. Report both arms' total tool calls; one pair cannot separate a difference in that total from noise.
+
 ## Gotchas
 
 - Each prompt builds its own scratch repository state: a commit on a branch ahead of its default branch.
