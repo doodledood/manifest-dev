@@ -1,11 +1,13 @@
 """The system-prompt reference keeps its safety block on every model and grounds its model claims.
 
 prompt-engineering's `references/system-prompts.md` says which of its blocks a model needs. Issue
-#492 retired the verification and narration rituals for models whose vendor guide says to remove
-them; its review found the first rewrite left three gaps: no rule for a model the text did not
-place, a confirmation block with no path for a run nobody can confirm, and a narration claim one
-of its own sources contradicts. Each assertion pins the line that closes one, and the citation
-check keeps every claim tied to a source the file lists.
+#492 retired the verification and narration rituals for frontier models whose vendor guide says to
+remove them. Its reviews found four gaps in the rewrites: no rule for a model the text did not
+place, a confirmation block with no path for a run nobody can confirm, a narration claim one of its
+own sources contradicts, and then a rule that left the checks out on every model no guide or test
+placed, though the cross-model guide still gives a self-check to every model but Claude Opus 5.
+Each assertion pins the line that closes one, and the citation check keeps every claim tied to a
+source the file lists.
 """
 
 from __future__ import annotations
@@ -43,16 +45,32 @@ def test_the_confirmation_holds_on_every_model_and_has_a_path_when_nobody_can_co
 
 def test_a_model_the_text_does_not_place_gets_a_rule() -> None:
     blocks = flat(section(_text(), "Blocks"))
-    assert (
-        "For another provider's model, a Claude model whose guide does not say, or a prompt "
-        "whose model is not yet chosen, read that model's current guide and add such a block "
-        "only where a test on that model shows it needs it" in blocks
-    )
-    assert "when the request names no model, ask which" in blocks
+    assert "When the request names no model, ask which" in blocks
     # The narration claim is scoped to the models whose guides make it.
     fable = "Claude Fable 5.2 can make its first tool call without saying what it is about to do"
     assert fable in blocks
     assert "earlier models only" not in blocks
+
+
+def test_the_checks_are_left_out_only_where_the_models_own_guide_drops_them() -> None:
+    blocks = flat(section(_text(), "Blocks"))
+    assert (
+        "Leave the blocks marked *unless the model's guide drops it* out only on a model whose own "
+        "guide says to remove such instructions, and include them everywhere else"
+        in blocks
+    )
+    for kept in (
+        "a Claude model whose own guide does not say",
+        "another provider's model, unless that model's own guide says to remove such instructions",
+        "a prompt whose model is not yet chosen",
+    ):
+        assert kept in blocks, f"the include-by-default lost {kept!r}"
+    # Where the sources disagree, the reference says so and which way it leans.
+    assert "The sources disagree on Claude Fable 5.2" in blocks
+    assert "include the blocks on Fable 5.2 until its guide says otherwise" in blocks
+    # Both blocks carry the marker the rule names, and no test alone turns them off.
+    assert blocks.count("— *unless the model's guide drops it*") == 2
+    assert "only where a test on that model shows it needs it" not in blocks
 
 
 def test_every_citation_has_a_source_and_every_source_is_cited() -> None:
