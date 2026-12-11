@@ -7,12 +7,14 @@ Accepted
 Project context
 
 ## Decided by
-The user, for the cut (issue #492, Cut 4): the personal and private fallback tail of *The project's
-direction* leaves its carriers for a compact trigger pointing to `setup-project`'s
-`PRIVATE_SURFACES.md`, leaving the block's core safety rails intact. An agent in an unattended run,
-with no review, within the user's assignment to fix and close #492, for the rest: keeping the
-output-channel sentence inline in every carrier as one of those rails, the trigger's wording and the
-facts it fires on, the section's name and place, and the tests.
+The user, for the cut and its two conditions (issue #492, Cut 4): the personal and private
+fallback tail of *The project's direction* leaves its carriers for a compact trigger pointing to
+`setup-project`'s `PRIVATE_SURFACES.md`, leaving the block's core safety rails intact, without
+breaking the personal and private fallback and without extra tool calls on ordinary runs. An agent
+in an unattended run, with no review, within the user's assignment to fix and close #492, for the
+rest: keeping the output-channel sentence inline in every carrier as one of those rails, the
+trigger's wording and the facts it fires on, the section's name and place, the private-notes line
+that meets both conditions, and the tests.
 
 ## Context
 Twenty-one shipped skills carry *The project's direction* word for word, and each run of one reads
@@ -49,13 +51,18 @@ since private surfaces are not tied to one area of work. Every carrier states th
 The trigger fires only on facts a run already has. A host lists the skills available to a session;
 `define`, `do`, `figure-out` and `setup-project` read a repository's recorded mode as part of their
 own work; and a user context file is loaded in every session. So a run with neither setup makes no
-extra tool call for this rule, and a run that has either reads the rules before it applies them. A
-carrier that never reads the recorded mode, such as `review-code`, reads private surfaces only where
-the user's context file names them. The block's earlier "where configured" asked every carrier to
-read them without saying to look, and the control drive in `verification/recipes/review-code.md`
-recorded no run looking on either arm; making every carrier reach them would mean setup-project's
-`--private` setup always writing that context-file line, which today is the user's choice. The
-output-channel sentence stays in every carrier unchanged.
+extra tool call for this rule, and a run that has either reads the rules before it applies them.
+
+A carrier that never reads the recorded mode, such as `review-code`, finds private surfaces through
+the user's context file. So every skill that records `private` mode — `setup-project --private`, or
+figure-out saving a decline — writes one line for the repository under `## Private project notes`
+in that file, naming the repository, the folder it is checked out in and its store, as
+`PRIVATE_SURFACES.md` → *The private-notes line and output privacy* gives; choosing the mode is the
+yes for it. Switching to `no-repo-writes` or to shared setup removes the line. A store set up before
+the line was written has none: setup-project's private update offers it, and a run that reads a
+`private` mode with no line naming the repository says so in its local report. Every carrier thus
+keeps the fallback the block's "where configured" gave, on a fact its host loads in every session.
+The output-channel sentence stays in every carrier unchanged.
 
 ## Alternatives Considered
 - **Keep the sentence in every carrier**: every run reads 80 words that change nothing unless the
@@ -66,6 +73,9 @@ output-channel sentence stays in every carrier unchanged.
 - **Fire on "this repository keeps private surfaces"**: rejected. A carrier that does not already
   read the recorded mode would have to look under the home directory on every run to know, an extra
   tool call #492 rules out, or skip the look and never fire.
+- **Keep the context-file line optional, as before**: rejected. In a `private` repository whose user
+  skipped it, every carrier that does not read the recorded mode would work without the private
+  surfaces, breaking the fallback #492 keeps.
 - **Point to `PRINCIPLES_SKILLS.md` → *User-level principles skills***: that section tells an
   installer how to write a personal skill and is read when one is made. `PRIVATE_SURFACES.md` already
   owns the rule that committed repository direction wins over private files, which the moved
@@ -89,8 +99,12 @@ output-channel sentence stays in every carrier unchanged.
   personal skill made by hand in such an install has the output-channel sentence and no yield rule.
 - A run where a personal skill exists reads the whole `PRIVATE_SURFACES.md`, about 1,000 words, even
   for work that skill does not cover.
-- In a `private` repository, a carrier that does not read the recorded mode, run in a session whose
-  user context file does not name the private surfaces, works without them.
+- `private` mode now writes a line in the user's context file, outside any repository, one per
+  repository; the user can no longer keep the mode without it and still have every skill read the
+  private surfaces. A store set up before this change keeps the gap until the private update adds
+  the line, and a run that reads its mode says so until then.
+- A clone or worktree in a folder the line does not name is matched only through its recorded mode,
+  until the mode is recorded there too.
 - `design` and `review-design` no longer resolve every file they name inside their own directory:
   `tests/test_design_standalone.py` checks the direction block's pointer to another skill's file
   against that skill, which ships beside them in the same plugin, instead of inside an isolated
@@ -100,18 +114,22 @@ output-channel sentence stays in every carrier unchanged.
 partly — `tests/test_shared_blocks.py::test_block_is_verbatim_in_each_file` holds the trigger and the
 output-channel sentence word for word in every carrier;
 `tests/test_personal_principles_and_private_surfaces.py::test_direction_block_triggers_the_personal_rules_and_keeps_the_privacy_boundary`
-pins the trigger and that the moved clauses left the block, and
+pins the trigger and that the moved clauses left the block,
+`::test_every_writer_of_private_mode_writes_the_private_notes_line` holds every skill that records
+`private` mode to writing the context-file line, and
 `::test_private_surfaces_carries_the_personal_fallback_and_silent_yield` reads the section's title
 from the trigger, finds that section, pins every moved clause with its opening condition, and checks
 that each section it names exists; `tests/test_design_standalone.py` fails when the named file is
 gone from `setup-project` or when a pointer other than the block's leaves the skill. Whether a run
 fires the trigger exactly when that setup exists is judged by the behavior drives in
-`verification/recipes/review-code.md` and `verification/recipes/figure-out.md`.
+`verification/recipes/review-code.md`, `private-surfaces-local-review` among them, and
+`verification/recipes/figure-out.md`.
 
 ## Revisit when
 A drive or a reported issue shows a run with a personal skill or private surfaces applying a
 personal line over a repository rule, or asking whether a personal line moved, or a run with
-neither reading the section. Read in the `personal-privacy-pair`, `principles-hold`,
+neither reading the section, or a carrier in a `private` repository working without its private
+surfaces. Read in the `personal-privacy-pair`, `private-surfaces-local-review`, `principles-hold`,
 `personal-silent-yield` and `no-repo-writes-unversioned-team-repo` results in those recipes and in
 `doodledood/manifest-dev` GitHub Issues.
 
@@ -119,4 +137,4 @@ neither reading the section. Read in the `personal-privacy-pair`, `principles-ho
 - Session: GitHub issue #492
 - Amends: 20261206-every-call-and-finding-brings-the-projects-direction-to-bear
 - Amends: 20261208-user-level-principles-skills-use-personal-prefix-and-yield-to-repos
-- Related: 20261208-private-per-repo-surfaces-live-out-of-repo-under-canonical-repo-key
+- Amends: 20261208-private-per-repo-surfaces-live-out-of-repo-under-canonical-repo-key

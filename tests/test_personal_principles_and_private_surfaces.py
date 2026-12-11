@@ -138,6 +138,61 @@ def test_shared_output_skills_enforce_privacy_boundary() -> None:
     assert "never post or cite them in Slack" in team
 
 
+# Holds docs/adr/20261211-personal-and-private-direction-loads-only-where-that-setup-exists.md: a
+# carrier that never reads `mode.md` reaches private surfaces only through a line its host loads in
+# every session, so every skill that records `private` mode writes that line. Without it those
+# carriers lose the fallback the direction block gave on `main`, or pay a lookup on every run.
+def test_every_writer_of_private_mode_writes_the_private_notes_line() -> None:
+    raw = (CORE / "setup-project" / "references" / "PRIVATE_SURFACES.md").read_text(
+        encoding="utf-8"
+    )
+    rule = flat(section(raw, "The private-notes line and output privacy"))
+    for clause in (
+        "whichever skill records `private` mode — `setup-project --private`, or figure-out saving "
+        "a decline — writes one line for the repository under `## Private project notes` in the "
+        "user's active context file",
+        "Choosing `private` mode is the yes for it",
+        "It names the repository identity, the folder it is checked out in, and its store",
+        "Switching the repository to `no-repo-writes` or to shared in-repo setup removes its line",
+        "With no person present, write nothing and report the missing line.",
+    ):
+        assert clause in rule, f"PRIVATE_SURFACES.md lost {clause!r}"
+    template = re.search(
+        r"```markdown\n\s*## Private project notes\n\s*\n\s*(- [^\n]+)\n\s*```", raw
+    )
+    assert template, "PRIVATE_SURFACES.md has no private-notes line template"
+    for part in (
+        "checked out at",
+        "`~/.manifest-dev/projects/",
+        "anything the repository commits wins",
+    ):
+        assert part in template[1], f"the private-notes line template lost {part!r}"
+    direction = flat(section(raw, "Personal and private direction"))
+    assert (
+        "is in `private` mode and no line in the user's context file names it"
+        in direction
+    )
+
+    setup = _read(CORE / "setup-project" / "SKILL.md")
+    assert (
+        "in `private` mode, write the repository's private-notes line in the user context file"
+        in setup
+    )
+    assert "optional pointer line" not in setup
+    assert (
+        "and the repository's private-notes line, and pruning an empty legacy directory"
+        in setup
+    )
+    update = _read(CORE / "setup-project" / "references" / "UPDATE.md")
+    assert "In `private` mode, offer the private-notes line" in update
+    assert "and remove the repository's private-notes line" in update
+    with_docs = _read(CORE / "figure-out" / "references" / "WITH_DOCS.md")
+    assert (
+        "`private` when they opt into private surfaces, writing the repository's private-notes "
+        "line with it" in with_docs
+    )
+
+
 def test_private_surfaces_spec_forbids_illegal_mode_state_and_repo_writes() -> None:
     spec_path = CORE / "setup-project" / "references" / "PRIVATE_SURFACES.md"
     assert spec_path.is_file()

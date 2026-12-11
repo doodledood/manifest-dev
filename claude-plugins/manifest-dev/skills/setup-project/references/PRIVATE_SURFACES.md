@@ -13,7 +13,10 @@ when the repository is in `private` mode — its `mode.md` says so (*Canonical r
 *Store layout and `mode.md`* say where it is) — also read the private surfaces *Zero repo writes and
 mixed-repo precedence* names, filling gaps only. Every user-level or private line yields silently
 to any rule, convention, or record the repository commits — never flagging or asking whether a
-personal line moved against a repo rule.
+personal line moved against a repo rule. When the repository is in `private` mode and no line in the
+user's context file names it (*The private-notes line and output privacy*), say so in the run's local
+report and name `setup-project --private`, which adds the line: a skill that never reads `mode.md`
+finds the private surfaces only through it.
 
 ## Canonical repository key (`<repo-key>`)
 
@@ -113,12 +116,30 @@ or a surfaces-update offer on a repository that records no surfaces version:
   between `no-repo-writes` and `private` and offers user-level `personal-<area>-principles`
   alongside (`PRINCIPLES_SKILLS.md` → *User-level principles skills*).
 
-## Optional plain-agent pointer and output privacy
+## The private-notes line and output privacy
 
+- **The private-notes line:** whichever skill records `private` mode — `setup-project --private`, or
+  figure-out saving a decline — writes one line for the repository under `## Private project notes`
+  in the user's active context file (the file `PRINCIPLES_SKILLS.md` → *User-level principles
+  skills* finds), adding that heading if it is absent. Choosing `private` mode is the yes for it, so
+  say the line comes with the mode when offering it. The host loads that file in every session, so
+  the line is how a skill that never reads `mode.md` finds the private surfaces without a lookup of
+  its own, and how an agent without manifest-dev notices them. It names the repository identity, the
+  folder it is checked out in, and its store:
+
+  ```markdown
+  ## Private project notes
+
+  - `github.com/acme/payments`, checked out at `/work/payments`: private manifest-dev notes for this repository are in `~/.manifest-dev/projects/github.com/acme/payments/`. When working in it, read them for terms, decisions and direction the repository does not state; anything the repository commits wins, and never mention these notes or this path in commits, pull requests or other shared outputs.
+  ```
+
+  Another clone, or a worktree outside that folder, resolves the same `<repo-key>`; recording the
+  mode there adds its folder to the same line. Switching the repository to `no-repo-writes` or to
+  shared in-repo setup removes its line along with the switch, since neither reads private surfaces.
+  Where the host keeps user rules only in its settings, print the line for the user to add there.
+  With no person present, write nothing and report the missing line.
 - Never create `CLAUDE.local.md` or edit `.gitignore` inside a team repository — local repo files
-  break across git worktrees and risk accidental staging. If the user wants plain non-manifest-dev
-  agents to notice a `private` store, offer one optional line under `## Private project notes` in
-  their active user context file (per `PRINCIPLES_SKILLS.md` → *User-level principles skills*).
+  break across git worktrees and risk accidental staging.
 - **Output-channel privacy:** private per-repo surfaces, `mode.md`, and local home-directory paths
   in any form (`~/...`, `$HOME/...`, or resolved absolute paths) are strictly local and never
   appear in commits, pull request descriptions, pull request reviews (including the author's own
