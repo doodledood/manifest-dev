@@ -50,10 +50,8 @@ def test_a_model_the_text_does_not_place_gets_a_rule() -> None:
     )
     assert "when the request names no model, ask which" in blocks
     # The narration claim is scoped to the models whose guides make it.
-    assert (
-        "Claude Fable 5.2 can make its first tool call without saying what it is about to do"
-        in (blocks)
-    )
+    fable = "Claude Fable 5.2 can make its first tool call without saying what it is about to do"
+    assert fable in blocks
     assert "earlier models only" not in blocks
 
 

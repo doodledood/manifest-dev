@@ -211,6 +211,17 @@ def test_no_repo_writes_and_private_mode_guarded_across_all_writers() -> None:
         "for a repository-committed `NORTH_STAR.md` in `private` mode, never edit the repository file",
         "User-level starter update",
         "~/.manifest-dev/personal-state.md",
+        # A decline on an unversioned repository is saved as `no-repo-writes` in `mode.md`, the one
+        # file that mode writes; the record is not a private surface, so declining those too still
+        # saves it (docs/adr/20261208-private-per-repo-surfaces-live-out-of-repo-under-canonical-repo-key.md,
+        # decisions 3 and 4).
+        "write ZERO surfaces anywhere beyond `mode.md` itself",
+        "When the user declines shared setup or an update, save the decline in "
+        "`~/.manifest-dev/projects/<repo-key>/mode.md` — `no-repo-writes`, or `private` when they "
+        "opt into private surfaces",
+        "`mode.md` records the decline and is not a private surface, so declining private surfaces "
+        "too still saves `no-repo-writes`.",
+        "`no-repo-writes` writes nothing beyond `mode.md`",
     ):
         assert clause in with_docs, f"WITH_DOCS.md lost {clause!r}"
 
@@ -288,3 +299,23 @@ def test_every_skill_referencing_repo_key_or_mode_points_to_private_surfaces_spe
     assert (
         not missing
     ), f"files referencing mode.md/<repo-key> without PRIVATE_SURFACES.md: {missing}"
+
+
+# Holds docs/adr/20261208-private-per-repo-surfaces-live-out-of-repo-under-canonical-repo-key.md,
+# decision 3: `no-repo-writes` writes nothing beyond `mode.md`. A sentence that says the mode writes
+# nothing without that exception reads as forbidding the record a decline is saved in, and runs then
+# skip it, so the offer repeats every session.
+def test_no_sentence_says_no_repo_writes_writes_nothing_without_mode_md() -> None:
+    offenders = []
+    for path in sorted(CORE.glob("*/**/*.md")) + sorted(TOOLS.glob("*/**/*.md")):
+        for sentence in re.split(r"(?<=[.;])\s", _read(path)):
+            if "no-repo-writes" not in sentence:
+                continue
+            mode_wide = re.search(
+                r"`no-repo-writes`\W+writes (?:nothing|zero)|zero surfaces (?:are written )?anywhere",
+                sentence,
+                re.IGNORECASE,
+            )
+            if mode_wide and "mode.md" not in sentence:
+                offenders.append(f"{path.relative_to(ROOT)}: {sentence[:160]}")
+    assert not offenders, "\n".join(offenders)
