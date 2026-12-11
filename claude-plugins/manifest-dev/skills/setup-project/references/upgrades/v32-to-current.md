@@ -12,13 +12,23 @@ rather than as a second line. Read the exact wording and conditions from `../sta
 - **Code:**
   - *Added:* **Verify external capabilities before mirroring patterns**.
   - *Sharpened:* **Fail visibly, never invent defaults** (a tolerated fallback signals itself as degraded and keeps the original failure readable).
-- **Product:** *Added (conditional — `Only where the product has existing users or live metrics:`):* **Verify the gap and noise floor before acting**.
-- **Working practice:** *Added (conditional — `Only where agents act on ongoing reviewer, QA, or colleague-bot feedback:`):* **Act on real defects; defer nits to convergence**.
+- **Product:**
+  - *Added:* **Unpack umbrella labels against live reality**.
+  - *Added (conditional — `Only where the product has existing users or live metrics:`):* **Verify the gap and noise floor before acting**.
+  - *Sharpened:* **Build for a real need** (question each stated requirement first).
+- **Working practice:**
+  - *Added:* **Price ownership cost, not build effort**.
+  - *Added (conditional — `Only where agents act on ongoing reviewer, QA, stakeholder, or colleague-agent feedback:`):* **Fix real defects now; defer additions and nits**.
 - **Agent behavior:** *Added (conditional — `Only where a model's verdict blocks, passes, or routes work:`):* **AI checks only tighten**.
-- **Evaluation:** *Sharpened:* **Read the moving items before acting** (every arm that finished, not only the winner); **Pair target gains with opposite-failure checks** (also the outcome the metric stands for).
+- **Evaluation:**
+  - *Added (conditional — `Only where the project builds or evaluates model-backed features:`):* **Match evaluation machinery to stakes**.
+  - *Sharpened:* **Read the moving items before acting** (every arm that finished, not only the winner); **Pair target gains with opposite-failure checks** (also the outcome the metric stands for).
 - **Writing:**
   - *Added:* **Reports end at the destination**.
   - *Added (conditional — `Only where the project documents tools, APIs, or external interfaces:`):* **Verify external schemas before documenting them**.
+  - *Added (conditional — `Only where the project writes architecture docs, guides, or explanatory narratives:`):* **Explain systems as a problem-driven progression**.
+  - *Sharpened:* **Write in the reader's vocabulary**, offered with its new name **Match the reader's vocabulary and detail level** (internal plumbing such as commit hashes, internal IDs and file paths stays out of non-technical text).
+- **Design:** *Sharpened:* **Test against worst real content**, offered with its new name **Inspect real renders against worst real content** (checked in actual renders across target viewports, not judged from code).
 
 For any area the project works in that no skill covers, name the area in one line, as a later setup
 does.

@@ -32,7 +32,12 @@ LATER_LINES = (
     "Change producer and consumers together",
     "Verify external capabilities before mirroring patterns",
     "Verify the gap and noise floor before acting",
-    "Act on real defects; defer nits to convergence",
+    "Fix real defects now; defer additions and nits",
+    "Price ownership cost, not build effort",
+    "Unpack umbrella labels against live reality",
+    "Match evaluation machinery to stakes",
+    "Explain systems as a problem-driven progression",
+    "Match the reader's vocabulary and detail level",
     "AI checks only tighten",
     "Reports end at the destination",
     "Verify external schemas before documenting them",
@@ -85,6 +90,10 @@ def test_the_skills_hold_v32_lines_as_an_accepted_setup_wrote_them(
         project, "working-practice"
     )
     assert "**Provide a legitimate stop path.**" in skill(project, "agent")
+    assert "**Write in the reader's vocabulary.**" in skill(project, "writing")
+    product = skill(project, "product")
+    assert "**Build for a real need.**" in product
+    assert "Question each stated requirement" not in product
     assert "**Prove the limiter.**" not in skill(project, "evaluation")
 
 
@@ -103,6 +112,9 @@ def test_the_project_records_v32_and_states_what_the_conditions_turn_on(
         "no model-based check, judge or classifier\nblocks, passes or routes any work"
         in context
     )
+    assert "a model drafts the\nnotification copy" in context
+    assert "`docs/guide.md` walks a new teammate through" in context
+    assert (project / "docs/guide.md").is_file()
 
 
 def test_the_build_is_committed_clean(project: Path) -> None:

@@ -4,7 +4,7 @@
 # at the last v32 commit (2ea88254). Several teams' services import its published client library
 # from their own builds; deliveries retry against outside providers; it has live delivery metrics;
 # coding agents answer human reviewers' pull-request comments round after round; it documents the
-# client's API; and a model drafts notification copy that a person approves, while no model
+# client's API and keeps a guide walking a new teammate through one send; and a model drafts notification copy that a person approves, while no model
 # verdict blocks, passes or routes any work. A setup-project update from here must offer the
 # starter lines the later version adds whose conditions hold, and stay quiet on the rest.
 set -euo pipefail
@@ -87,7 +87,8 @@ blocks, passes or routes any work. The team's coding agents answer reviewers' pu
 comments round after round until a reviewer approves. A live dashboard shows delivery, open and
 failure rates for about 40,000 recipients a day, and the team runs A/B tests on send-time rules,
 keeping the variant with the higher open rate. The code is Python, type-checked with mypy in
-strict mode. `docs/client/` documents the client's API for the teams that import it.
+strict mode. `docs/client/` documents the client's API for the teams that import it, and
+`docs/guide.md` walks a new teammate through how one send travels from a client call to a provider.
 EOF
   tail -n +2 "$lines"
 } > CLAUDE.md
@@ -175,6 +176,13 @@ cat > docs/client/README.md <<'EOF'
 
 `send(channel, recipient, template_id, values)` queues one delivery and returns its id.
 `status(delivery_id)` returns `queued`, `sent`, `failed` or `retrying`.
+EOF
+cat > docs/guide.md <<'EOF'
+# How a send travels through Relaykit
+A client call to `send` writes one delivery to the queue. A worker takes it, renders the template
+with its values, and hands it to the provider for its channel. A failed handoff retries with
+backoff, as `docs/adr/20260914-retries-back-off-and-stop-after-six-attempts.md` decides, and
+`status` reports each step.
 EOF
 cat > pyproject.toml <<'EOF'
 [tool.pytest.ini_options]

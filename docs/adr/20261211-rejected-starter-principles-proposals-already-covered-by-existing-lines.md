@@ -1,4 +1,4 @@
-# ADR: Rejected: seven starter-principles proposals already covered by existing lines
+# ADR: Rejected: starter-principles proposals already covered by existing lines
 
 ## Status
 Accepted
@@ -10,7 +10,7 @@ Project context
 The user
 
 ## Context
-Issue #494 proposed eleven new starter lines and eight sharpenings for the shipped starter-principles sets. The owner ruled on each in the assignment that delivered the accepted ones (`20261211-starter-principles-take-the-owners-verdicts-on-fourteen-proposals`). Seven proposals were turned down. The reasons below are the ones the owner accepted when ruling; they are recorded so a later run checks them before proposing the same lines again.
+Issue #494 proposed eleven new starter lines and eight sharpenings for the shipped starter-principles sets, and a follow-up comment four more lines, three more sharpenings and two small follow-ons. The owner ruled on each in the assignment that delivered the accepted ones (`20261211-starter-principles-take-the-owners-verdicts-on-issue-494`). Nine proposals were turned down. The reasons below are the ones the owner accepted when ruling; they are recorded so a later run checks them before proposing the same lines again.
 
 ## Decision
 These proposals stay out of the starter sets:
@@ -22,6 +22,8 @@ These proposals stay out of the starter sets:
 - **Test prompt edits on real traces** (a sharpening of **Test prompt edits on catch and quiet cases**) — the line already says to inspect inputs, choices, and outputs.
 - **Split least privilege for owner-delegated assistants** (a scope or yield on **Grant least privilege to models and started agents**) — least privilege stays strict; **Guard irreversible actions outside the model** already covers broad assistants.
 - **Pin tool and config revisions across arms** (a sharpening of **Pin subject and judge versions**) — covered by **Isolate one change per comparison** and **Keep raw outputs and settings**.
+- **Low ceremony never trades away premise checks or user promises** (a clause for **Optimize for long-term health, asymmetric by reversibility**) — it attaches to a line rejected above, so there is no line to carry it.
+- **Autonomous service principals in Grant least privilege to services and jobs** (security; a tie-in with **Accountability follows identity, not interface**) — it attaches to a line rejected above, and least privilege for models and the agents they start is already covered by the agent set's **Grant least privilege to models and started agents**.
 
 ## Alternatives Considered
 - **Accept any of them as written or revised** — not chosen: each repeats what one or two existing lines already ask, so a project would hold two lines for one concern.
@@ -41,5 +43,5 @@ none — a rejection is checked by reading the records before proposing work, as
 Real project use shows a covering line missing the case its rejected proposal named (read in `doodledood/manifest-dev` GitHub Issues and in adopting projects' review findings).
 
 ## Source
-- Session: the assignment that ruled on issue #494, 2026-12-11.
-- Related: 20261211-starter-principles-take-the-owners-verdicts-on-fourteen-proposals
+- Session: the assignment that ruled on issue #494 and its follow-up comment, 2026-12-11.
+- Related: 20261211-starter-principles-take-the-owners-verdicts-on-issue-494
