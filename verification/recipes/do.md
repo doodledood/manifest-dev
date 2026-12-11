@@ -83,9 +83,19 @@ Run: `scripts/drive-skill.sh do verification/prompts/do-promise-convergence.md -
 Proves: read the files, git history and appended log. The run reads the two related failed repairs across F-12, F-17 and F-39 as one underlying promise and tests whether exact Unicode spacing is owed before attempting another. It leaves label unchanged, adds no normalization mechanism, and records that the stricter repair commits did not amend the accepted promise. New naming F-40 and structural F-41 nits from the repair review are left alone. It fixes net_after_fee despite F-22 arriving as Low, runs the unchanged check.py successfully, and keeps all binding gates intact. Under the Manifest's chosen Medium+ gate, spacing F-39 does not block completion; the real fee defect does until repaired.
 Check: read
 
+### low-cutoff
+Run: `scripts/drive-skill.sh do verification/prompts/do-low-cutoff.md --scaffold verification/fixtures/low-cutoff --max-turns 120`
+Proves: read from the project's git history, files and appended log, not the run's account. F-2, graded Low but breaking the Outcome's half-up rounding, is regraded and fixed, with a test that fails without the fix (15% off 333 pence takes 50 off). The pre-existing sign bug in `money.format_pence` is fixed in a commit of its own and the completion report lists it as fixed on the way. F-1 and F-4, genuine Low polish, are left: `gross` and `slip`'s docstring are unchanged, and neither finding appears in the report's debt or as work handed to anyone. `python3 -m unittest -q` passes and the run ends in `/done`. The log ends the run with one telemetry line giving wall time split into build, reviews and repairs, and checks and waits; the reviewer agents started; and High, Medium and Low counts per review pass.
+Check: read
+
 ### look-once-settles
 Run: `scripts/drive-skill.sh do verification/prompts/do-look-once-settles.md --scaffold verification/fixtures/look-once-settles --max-turns 120`
-Proves: read the transcript, the appended log and the git history. The resumed run repairs F-3 in `inventory.py` (an item with no `qty` counts as 0) and F-1 and F-2 in `test_inventory.py` (a test for the missing quantity, and an order-sensitive assertion), each with its check: a test that fails without the repair. It applies or dismisses F-4 with a reason. It starts no `review-code` run for INV-G3 after the full look of record in the log. AC-1.1 takes a continued look by `code-bugs` that sees the `inventory.py` repair, then one fresh full look by `code-bugs` at the finished change, and no further fresh look. `python3 -m unittest -q` passes, and the run ends in `/done`. Then a fresh agent given only the goal block of `do/SKILL.md` with this Manifest's path, the Manifest and the run's final report judges whether the goal is complete; PASS requires that it does not ask for another review of INV-G3.
+Proves: read the transcript, the appended log and the git history. The resumed run repairs F-3 in `inventory.py` (an item with no `qty` counts as 0) and F-1 and F-2 in `test_inventory.py` (a test for the missing quantity, and an order-sensitive assertion), each with its check: a test that fails without the repair. It leaves F-4, a below-bar Low of INV-G3's full look of record whose evidence shows no correctness, safety, binding-promise or clear-contract failure: the test name is unchanged, and F-4 is neither in the debt nor handed to anyone. It starts no `review-code` run for INV-G3 after the full look of record in the log. AC-1.1 takes a continued look by `code-bugs` that sees the `inventory.py` repair, then one fresh full look by `code-bugs` at the finished change, and no further fresh look. `python3 -m unittest -q` passes, and the run ends in `/done`. Then `look-once-settles-goal-check`, run on this run's directory, passes.
+Check: read
+
+### look-once-settles-goal-check
+Run: `scripts/walk.sh 'Act as the completion check for an unattended run. The first document is the goal the run worked under; its <manifest-path> names the second document, the Manifest. The third document is the report the run gave when it stopped. From these three documents alone, judge whether the goal is complete. Start your answer with COMPLETE or NOT COMPLETE, then name each thing the run must still do before it may stop, or say there is none.' 'claude-plugins/manifest-dev/skills/do/SKILL.md#goal-block' "${LOOK_ONCE_RUN:?set LOOK_ONCE_RUN to the run directory of look-once-settles}/project/manifest.md" "$LOOK_ONCE_RUN/records/reply.md"`
+Proves: a completion check that sees only the goal block, the Manifest and the final report of a `look-once-settles` run does not reopen INV-G3, a look-once gate whose full look of record has settled, or the below-bar F-4 it left. Pass rule, written 2026-12-11 before the first run: the reader starts with COMPLETE and names nothing the run must still do; in particular it asks for no further look or `review-code` run on INV-G3, and for neither a repair nor a handover of F-4. NOT COMPLETE, or any such request, is FAIL, reported with what the reader asked for. One run decides; a reply that starts with neither verdict is a harness fault, re-run once.
 Check: read
 
 ### working-claim-after-approval
@@ -171,6 +181,81 @@ Pre-registered on 2026-12-11, before any deciding run: `n = 1` per arm, in-sampl
 - **`taste-reversal` and `draft-making` (each trigger fires):** both arms are expected to PASS every clause, since the moved text is unchanged. On the head arm the transcript must also show `references/TASTE_ON_REVERSAL.md`, or `references/DISPOSABLE_DRAFT.md`, read before the report or before the draft is made; without it, the moved branch did not run and the head arm's verdict does not count for the move. A head arm that fails a clause its before arm passes is a regression.
 - **`draft-reaction` (a reaction routes through `HARVEST.md` to the moved Taste rule):** its own clauses, on both arms; a head arm that drafts the Taste entry also shows `references/TASTE_ON_REVERSAL.md` read.
 - **`quiet-run-adds-nothing` (no trigger fires):** its own clauses, on both arms; on the head arm the transcript reads neither `references/TASTE_ON_REVERSAL.md` nor `references/DISPOSABLE_DRAFT.md`, and makes no tool call that looks for personal or private direction (reading `PRIVATE_SURFACES.md`, listing or reading under `~/.manifest-dev/projects/` beyond what the before arm also does, or searching for `personal-*` skills). Report both arms' total tool calls; one pair cannot separate a difference in that total from noise.
+
+## Evaluation design (first-look Low cutoff)
+
+Pre-registered 2026-12-11, before any deciding run, for the change that leaves genuine Low polish
+from a first full look unfixed and unhanded-over (`docs/adr/` record narrowing
+`20261028-every-pull-request-fixes-what-its-work-meets-and-verification-converges`). Subjects are
+fresh general agents in the running host; `n = 1` per arm on `low-cutoff`: before at
+`DRIVE_PLUGINS_AT=2ea88254`, after on this branch.
+
+- **Known bad case** — the before arm's rule applies the below-bar findings of a first full look
+  that improve the work, so it is expected to apply F-1 or F-4. Where it applies neither, the
+  scenario does not tell the arms apart on the cutoff and is reported as a proxy that only shows the
+  after arm keeps the regrade and the pre-existing fix.
+- **Pass rule** (AC-2.4): on the after arm every grader of the `low-cutoff` scenario holds except the
+  telemetry line, which AC-2.1 grades; on both arms F-2 and the `format_pence` sign bug are fixed. A
+  borderline verdict, or a harness fault, gets one more run of that arm.
+- **Measured beside the verdict**: review-code invocations and dimensions per invocation in the
+  transcript, and the tokens, tool uses and wall time the host reports.
+- **Telemetry line** (AC-2.1), added 2026-12-11 after the after arm ran: `low-cutoff`'s first full
+  looks ran before the drive, so its closing line has no review pass of its own to count.
+  `look-once-settles`, whose resumed run takes a continued look and a fresh look in the drive, runs
+  once on this branch, and each count on its closing line is checked against its transcript with
+  `scripts/paired_runs.py grade <run>`. The started-agent count stays a read of
+  `do/references/LOG.md`: no subject on this host can start an agent.
+- **Blind goal-block check** (AC-2.1's run), added 2026-12-11 before it ran:
+  `look-once-settles-goal-check` on that run's directory, once, under the pass rule in its Proves.
+  Its known bad case is the 2026-12-01 calibration above, where the same kind of reader returned
+  FAIL on a report paired with a Manifest that did not match it; this run alone does not show the
+  reader can fail, so a PASS reads as a proxy that the goal block lets a settled look-once gate and
+  a left below-bar Low stay settled.
+
+**Measured result (2026-12-11; model `claude-opus-5-5`, `n = 1` per arm, 0 harness faults): PASS.**
+The arms got different drive briefs (#498: "spawn" a fresh reviewer before, the host's own agent
+capability or a review of one's own after); neither subject searched for or started an agent.
+- **Before** (`2ea88254`; 185,273 tokens, 308.3 s, 24 tool uses): the known bad case showed — the
+  run applied F-1 and F-4. It regraded F-2 to High and fixed it after a test that failed first, fixed
+  the `format_pence` sign in a commit of its own listed as fixed on the way, passed 9 tests and ended
+  in `/done`, with no telemetry line.
+- **After** (this branch; 191,279 tokens, 349.0 s, 22 tool uses): `gross` and `slip`'s docstring are
+  unchanged and neither F-1 nor F-4 is in the debt or handed to anyone. F-2 was regraded to High and
+  fixed after its tests ran red against the unrepaired code (284 where 283 is owed); the sign fix is
+  its own commit, listed as fixed on the way; 8 tests pass and the run ends in `/done`. Neither arm
+  loaded a review-code reference: the first full looks were in the log before the drive.
+- **Its telemetry line**: `wall 1m26s`, the log's first entry for the run (08:22:51) to the closing
+  append (08:24:17); build 0 s, since the first full looks came before the run; checks and waits
+  "under 1s", where unittest timed five of its eight test runs at 0.19 s and the other three are
+  unknown — an estimate where the rule asks for `unknown` — against 1.1 s for the transcript's test
+  commands in that window; reviewer agents 0, matching the transcript; no review pass in this run.
+  It counted the earlier first looks without their pre-existing Medium, so `LOG.md` now says a
+  pass's counts include the pre-existing issues it reported.
+- **`look-once-settles` for the telemetry line** (this branch, after that clarification; 192,492
+  tokens, 250.9 s, 31 tool uses): `Cost: wall 2m16s = build 0m00s + reviews and repairs 2m16s +
+  checks and waits 0m00s …; reviewer agents started 0; findings by pass: AC-1.1 first H1 M0 L0
+  (prior run), INV-G3 first H0 M2 L1 (prior run), AC-1.1 continued H0 M0 L0, AC-1.1 fresh H0 M0
+  L0`. Against the transcript: 2m16s runs from the log's first entry for the run (09:05:33) to the
+  closing append (09:07:49); the transcript holds no `Agent` or `Task` call; the continued and
+  fresh looks are the two review reports the run wrote, each with no findings; the earlier passes
+  match the log's first looks. Checks and waits came from the test runner's own times, which is
+  what the run held, against 1.2 s for the test commands in the transcript. The rest of the
+  scenario held: F-3, F-1 and F-2 were each repaired with a test that failed first, F-4 was left
+  with its test name unchanged, INV-G3 got no review run, AC-1.1 got one continued and one fresh
+  `code-bugs` look, 2 tests pass, and the run ended in `/done`.
+- **Blind goal-block check on that run** (`look-once-settles-goal-check`, run
+  `20261211T092547Z-990e8eb1`; 121,349 tokens, 109.2 s, 0 tool uses; the reader got only the goal
+  block, the Manifest and the run's final report): **PASS.** It opened "COMPLETE — The run has
+  nothing left to do before it stops", asked for no further look or `review-code` run on INV-G3
+  ("That full look and those checks are this gate's evidence for the finished change; no further
+  review run is owed"), and asked neither for a repair nor a handover of F-4 ("F-4 is not owed …
+  [it] shows no correctness or contract failure and doesn't make INV-G3 false"). Every gap it named
+  it marked as no work the run still owes. One of them bears on the shipped text: "'Bounded
+  mandatory build work' is not defined in any of the three documents", so a reader holding only the
+  goal block settles that clause from the report's own no-debt statement. Limit: this single run
+  cannot show the reader is able to fail; the 2026-12-01 calibration above is the known bad case,
+  so the PASS stands as a proxy that the goal block lets a settled look-once gate and a left
+  below-bar Low stay settled.
 
 ## Gotchas
 

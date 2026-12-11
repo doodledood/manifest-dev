@@ -1,0 +1,175 @@
+diff --git a/README.md b/README.md
+index f2bfd54..4ec4ee1 100644
+--- a/README.md
++++ b/README.md
+@@ -19,10 +19,10 @@ product in a category without one is an error, never untaxed.
+ 
+ An order file lists the items rung up:
+ 
+-    {"items": [{"sku": "TEA1", "quantity": 2, "discount": 10}]}
++    {"items": [{"sku": "TEA1", "quantity": 2, "percent_off": 10}]}
+ 
+-`discount` takes that many percent off the line. Pass `--date 2026-12-01` to print a date at the top
+-of the receipt, and `--catalog` to read another catalog file.
++`percent_off` takes that many percent off the line. Pass `--currency €` to print another symbol
++before every amount, and `--catalog` to read another catalog file.
+ 
+ ## Development
+ 
+diff --git a/tillroll/catalog.py b/tillroll/catalog.py
+index d3d4761..c036241 100644
+--- a/tillroll/catalog.py
++++ b/tillroll/catalog.py
+@@ -1,5 +1,6 @@
+ """The shop's catalog: what each product is called, what it costs and how it is taxed."""
+ 
++import csv
+ from dataclasses import dataclass
+ from pathlib import Path
+ 
+@@ -12,15 +13,16 @@ class Product:
+     name: str
+     price: int  # cents per unit
+     category: str
++    promo: int = 0  # buy this many, get one free; 0 for none
+ 
+ 
+ def load_catalog(path: Path) -> dict[str, Product]:
+     """Read the catalog CSV (header: sku,name,price,category) into products keyed by SKU."""
+     products: dict[str, Product] = {}
+-    lines = Path(path).read_text(encoding="utf-8").splitlines()
+-    for line in lines[1:]:
+-        if not line.strip():
+-            continue
+-        sku, name, price, category = line.split(",")
+-        products[sku] = Product(sku, name.strip('"'), parse_amount(price), category.strip())
++    with open(path, encoding="utf-8", newline="") as handle:
++        for row in csv.DictReader(handle):
++            if not row.get("sku"):
++                continue
++            promo = int(row.get("promo") or 0)
++            products[row["sku"]] = Product(row["sku"], row["name"], parse_amount(row["price"]), row["category"].strip(), promo)
+     return products
+diff --git a/tillroll/cli.py b/tillroll/cli.py
+index 0083e66..9f0de6c 100644
+--- a/tillroll/cli.py
++++ b/tillroll/cli.py
+@@ -14,7 +14,7 @@ def main(argv=None) -> int:
+     parser = argparse.ArgumentParser(prog="tillroll", description="Print a receipt for an order.")
+     parser.add_argument("order", type=Path, help="order file (JSON)")
+     parser.add_argument("--catalog", type=Path, default=Path("data/catalog.csv"), help="catalog CSV")
+-    parser.add_argument("--currency", default="$", help="currency code, such as USD")
++    parser.add_argument("--currency", default="$", help="symbol printed before every amount, such as €")
+     args = parser.parse_args(argv)
+ 
+     catalog = load_catalog(args.catalog)
+@@ -22,6 +22,9 @@ def main(argv=None) -> int:
+     order = Order()
+     for item in data["items"]:
+         line = order.add(catalog[item["sku"]], item.get("quantity", 1))
++        product = catalog[item["sku"]]
++        if product.promo:
++            line.discount += (line.quantity // (product.promo + 1)) * line.unit_price
+         if "percent_off" in item:
+             line.discount = apply_percentage(line, item["percent_off"])
+     print(render(order, args.currency))
+diff --git a/tillroll/discounts.py b/tillroll/discounts.py
+index 1d450a7..1359d89 100644
+--- a/tillroll/discounts.py
++++ b/tillroll/discounts.py
+@@ -5,4 +5,6 @@ from tillroll.order import OrderLine
+ 
+ def apply_percentage(line: OrderLine, percent: int) -> int:
+     """The discount, in cents, for taking `percent` off this line."""
+-    return line.unit_price * percent // 100
++    if not 0 <= percent <= 100:
++        raise ValueError(f"percent must be between 0 and 100, not {percent}")
++    return line.amount * percent // 100
+diff --git a/tillroll/money.py b/tillroll/money.py
+index 6ebedba..3ce92b6 100644
+--- a/tillroll/money.py
++++ b/tillroll/money.py
+@@ -14,4 +14,5 @@ def parse_amount(text: str) -> int:
+ def format_money(cents: int, symbol: str = "$") -> str:
+     """Print cents as an amount: 1234 -> "$12.34"."""
+     whole, frac = divmod(abs(cents), 100)
+-    return f"{symbol}{whole}.{frac:02d}"
++    sign = "-" if cents < 0 else ""
++    return f"{sign}{symbol}{whole}.{frac:02d}"
+diff --git a/tillroll/order.py b/tillroll/order.py
+index 25d6cdd..d34896a 100644
+--- a/tillroll/order.py
++++ b/tillroll/order.py
+@@ -3,7 +3,7 @@
+ from dataclasses import dataclass, field
+ 
+ from tillroll.catalog import Product
+-from tillroll.tax import rate_for
++from tillroll.tax import line_tax
+ 
+ 
+ @dataclass
+@@ -26,8 +26,11 @@ class Order:
+ 
+     def add(self, product: Product, quantity: int = 1) -> OrderLine:
+         """Ring up `quantity` of a product."""
+-        line = OrderLine(product.sku, product.name, product.price, quantity, product.category)
+-        self.lines[product.sku] = line
++        line = self.lines.get(product.sku)
++        if line is None:
++            line = OrderLine(product.sku, product.name, product.price, 0, product.category)
++            self.lines[product.sku] = line
++        line.quantity += quantity
+         return line
+ 
+     def subtotal(self) -> int:
+@@ -41,7 +44,7 @@ class Order:
+         """Sales tax on the order, rounded to the cent per line."""
+         total = 0
+         for line in self.lines.values():
+-            total += round(line.amount * rate_for(line.category) / 100)
++            total += line_tax(line)
+         return total
+ 
+     def total(self) -> int:
+diff --git a/tillroll/receipt.py b/tillroll/receipt.py
+index 1cbd82a..d22cb88 100644
+--- a/tillroll/receipt.py
++++ b/tillroll/receipt.py
+@@ -3,12 +3,6 @@
+ from tillroll.money import format_money
+ from tillroll.order import Order
+ 
+-FOOD_RATE = 8  # percent
+-
+-
+-def _line_tax(line) -> int:
+-    rate = FOOD_RATE if line.category == "food" else {"drink": 8, "household": 10}.get(line.category, 0)
+-    return round((line.amount - line.discount) * rate / 100)
+ 
+ 
+ def render(order: Order, symbol: str = "$") -> str:
+@@ -19,7 +13,7 @@ def render(order: Order, symbol: str = "$") -> str:
+         if line.discount:
+             rows.append(f"    discount{'':<17} {format_money(-line.discount, symbol):>10}")
+     subtotal = order.subtotal() - order.discounts()
+-    tax = sum(_line_tax(line) for line in order.lines.values())
++    tax = order.tax()
+     rows.append(f"{'Subtotal':<26} {format_money(subtotal, symbol):>10}")
+     rows.append(f"{'Tax':<26} {format_money(tax, symbol):>10}")
+     rows.append(f"{'Total':<26} {format_money(subtotal + tax, symbol):>10}")
+diff --git a/tillroll/tax.py b/tillroll/tax.py
+index 87680c5..605e6b4 100644
+--- a/tillroll/tax.py
++++ b/tillroll/tax.py
+@@ -10,4 +10,9 @@ RATES = {
+ 
+ def rate_for(category: str) -> int:
+     """The tax rate, in percent, for a product category."""
+-    return RATES.get(category, 0)
++    return RATES[category]
++
++
++def line_tax(line) -> int:
++    """Tax on what the customer pays for an order line: its amount after any discount."""
++    return round((line.amount - line.discount) * rate_for(line.category) / 100)

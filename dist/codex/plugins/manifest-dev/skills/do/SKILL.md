@@ -260,8 +260,8 @@ misstates success, amend it before treating it as settled.
 Read severity by consequence using the activated review skill's standards: Low is polish or a
 nit of any kind — style, naming, structure, or otherwise. Apply the Manifest's chosen severities,
 categories and acceptance thresholds when they are part of its claim; otherwise grades inform
-the substantive assessment. Regrade correctness or safety failures and broken binding promises
-received as Low from their evidence before applying that policy. Keep a deliberately required
+the substantive assessment. Regrade correctness or safety failures, broken binding promises and
+clear-contract failures received as Low from their evidence before applying that policy. Keep a deliberately required
 reviewer approval or external check unresolved until it actually holds; your disposition cannot
 clear it. Preserve supported dispositions across new IDs, pushes and sessions; new code, changed
 criteria, argument or evidence can reopen them. Below-bar findings do not defeat the claim under its policy; the
@@ -271,13 +271,17 @@ Every pull request leaves the repository better. A pre-existing issue the work m
 change or not, and a finding below a gate's bar are build work, never a verdict: neither fails a
 judgment gate nor starts a new full look. They come from three places only: the path of the change
 the Manifest asks for — the checks it runs and the code it changes, calls into or reads to make that
-change; the *Pre-existing* list `review-code` returns when asked, which you ask for on the first full
-look of each gate that activates `review-code`; and review feedback on the pull request
+change; the *Pre-existing* list `review-code` returns when asked, which you ask for, at Medium or
+above unless the gate's acceptance includes Low, on the first full look of each gate that activates
+`review-code`; and review feedback on the pull request
 (`references/EXTERNAL_REVIEW.md`). Making a disposable draft meets none of them. What fixing one of them or repairing a finding runs into, and
 what a review raises about code that only such a fix or repair touched, joins only when it blocks
 that fix or a check fails, so fixes do not chain. A failing check is one such issue: code read or
-edited only to fix it is what that fix runs into, not the path. Fix the pre-existing issues; apply the below-bar
-findings of a first full look that improve the work, and dismiss the rest with a reason. What the
+edited only to fix it is what that fix runs into, not the path. Fix the pre-existing issues. Of a first full look's
+below-bar findings, apply those at Medium or above that improve the work and dismiss the rest with a
+reason. A below-bar Low is left, neither applied nor handed over, once its evidence shows no
+correctness, safety, binding-promise or clear-contract failure: genuine polish costs a repair and a
+look for no consequence. One whose evidence shows such a failure is regraded and repaired. What the
 path brings is fixed as part of the build. What first full looks and review bring is fixed in a
 batch, not one at a time; then each judgment gate whose subject the batch changed takes one
 continued look, which reports only outstanding findings and failures the batch introduced or
@@ -319,7 +323,8 @@ When external review feedback arrives, directly or through `check-pr`, load
 
 **How a run ends.** A run ends on one of four paths, and each one's report carries the decisions,
 departures and amendments the sections above ask to be reported, the debt `references/HARVEST.md`
-lists, and the execution log's path when one is kept.
+lists, and the execution log's path when one is kept. Where the log is kept, the append that records
+the end carries its closing line (`references/LOG.md` → *The closing line*).
 
 - **Completion** — the Outcome and every current gate have fresh PASS evidence and the bounded
   mandatory build work above is settled: invoke `done` with the Manifest path, that evidence and

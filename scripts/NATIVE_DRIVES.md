@@ -51,7 +51,10 @@ instrument; reading a copied skill alone does not prove that a host installed or
 plugin.
 
 Document walks use the same flow with only the task and document snapshots. After reading the
-brief, their reader answers from those documents without further tools or a skill catalog.
+brief, their reader answers from those documents without further tools or a skill catalog. A
+document named `PATH#LABEL` hands in only the one block fenced as `LABEL` in that file, such as
+`do/SKILL.md#goal-block`, so a reader can judge a block without the file around it; a file with
+no such block, or more than one, stops the walk.
 
 A drive whose `Run` passes `--no-plugins` hands in no skill snapshot: its agent works from the
 project's own files and its general tools, which is how a scenario shows what an agent with none of

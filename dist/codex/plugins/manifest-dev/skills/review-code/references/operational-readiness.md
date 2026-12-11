@@ -63,10 +63,6 @@ Before reporting an operational risk, it must pass ALL criteria:
 
 Do NOT report on:
 
-- Pure code correctness with no operational dimension → belongs to the code-bugs dimension
-- API request/response contract mismatch → belongs to the contracts dimension
-- General design fitness or misplaced responsibility with no runtime/deploy consequence → belongs to the code-design dimension
-- Test coverage gaps or tautological tests → belongs to the test-quality dimension
 - Pure security analysis beyond operational exposure/config evidence → belongs to security review
 - Style, naming, or formatting unless they obscure an operationally important contract
 - Speculative performance improvements without a concrete scale path

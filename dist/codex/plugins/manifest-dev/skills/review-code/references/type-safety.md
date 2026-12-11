@@ -65,15 +65,10 @@ Before reporting a type safety issue, it must pass ALL of these. If a finding fa
 Whether a null check is *correct at runtime* (will it crash?) belongs to the code-bugs dimension. This dimension focuses on whether the *type system* could catch it at compile time. Do not report:
 
 - **Adequacy of a repair against its demonstrated failure mechanism** → the defect-class dimension, including whether proportionate prevention was omitted.
-- **Intent-behavior divergence** (does the change achieve its goal?) → the change-intent dimension.
-- **Mechanical code defects** (race conditions, resource leaks, runtime null handling) → the code-bugs dimension.
-- **API contract correctness** (wrong params, consumer breakage) → the contracts dimension.
-- **Code organization** (DRY, coupling, consistency) → the code-maintainability dimension. Maintainability's "consistency issues" covers naming convention violations across files (inconsistent casing, divergent naming patterns); type-safety's naming collisions are narrower: same name, same type, two meanings.
-- **Over-engineering / complexity** → the code-simplicity dimension.
+- **Naming convention violations across files** (inconsistent casing, divergent naming patterns) → the code-maintainability dimension's consistency issues; type-safety's naming collisions are narrower: same name, same type, two meanings.
 - **Semantic overloading of concepts** (an enum used for a purpose it wasn't designed for) → the code-design dimension's concept purity. Naming collisions are narrower than this.
-- **Documentation accuracy** → the docs dimension.
-- **Test coverage gaps** → the test-quality dimension.
-- **Context file compliance** → the context-file-adherence dimension. Where `PROJECT_PRINCIPLES.md` is loaded, a departure from one of its principles that bears on this dimension's own calls is reported here as well.
+
+Where `PROJECT_PRINCIPLES.md` is loaded, a departure from one of its principles that bears on this dimension's own calls is reported here as well.
 
 ## Severity calibration
 

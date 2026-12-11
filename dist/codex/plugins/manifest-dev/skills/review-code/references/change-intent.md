@@ -87,19 +87,7 @@ Before reporting a divergence, it must pass ALL of these criteria. **If it fails
 
 ## Out of scope
 
-This dimension owns the question of whether the **logic achieves the change's goal**. Do NOT report on the following — each belongs to a sibling dimension:
-
-- **Mechanical code defects** (race conditions, resource leaks, null handling, dangerous defaults) → belongs to the code-bugs dimension
-- **API contract correctness** (wrong params, missing error handling for specific APIs, consumer breakage) → belongs to the contracts dimension
-- **Type system improvements** that don't cause behavioral divergence → belongs to the type-safety dimension
-- **Code organization** (DRY, coupling, consistency patterns) → belongs to the code-maintainability dimension
-- **Over-engineering / complexity** → belongs to the code-simplicity dimension
-- **Design fitness** (wrong approach, reinvented wheels, under-engineering) → belongs to the code-design dimension
-- **Prompt structure quality** (clarity, anti-patterns, information density) → no dimension of this skill owns it; where one is seen, say in the report that it is not assessed here
-- **Test coverage gaps** (missing tests) → belongs to the test-quality dimension
-- **Testability design** (hard to test, mock friction) → belongs to the code-testability dimension
-- **Documentation accuracy** (stale docs) → belongs to the docs dimension
-- **Context file compliance** (project rule violations) → belongs to the context-file-adherence dimension. Where `PROJECT_PRINCIPLES.md` is loaded, a departure from one of its principles that bears on this dimension's own calls is reported here as well.
+This dimension owns the question of whether the **logic achieves the change's goal**. **Prompt structure quality** (clarity, anti-patterns, information density) is owned by no dimension of this skill; where one is seen, say in the report that it is not assessed here. Where `PROJECT_PRINCIPLES.md` is loaded, a departure from one of its principles that bears on this dimension's own calls is reported here as well.
 
 **Key distinctions from neighboring dimensions:**
 - The **code-bugs** dimension asks: "Does this code have mechanical defects?" (race conditions, resource leaks, edge case crashes). This dimension asks: "Does this code do what the author intended?"

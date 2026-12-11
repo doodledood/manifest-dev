@@ -1,0 +1,5 @@
+{"items": [
+  {"sku": "BRD1", "quantity": 1},
+  {"sku": "TEA1", "quantity": 1, "percent_off": 10},
+  {"sku": "SOP1", "quantity": 1}
+]}

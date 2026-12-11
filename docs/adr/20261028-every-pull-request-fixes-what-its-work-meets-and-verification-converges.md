@@ -1,7 +1,7 @@
 # ADR: Every pull request fixes what its work meets, and verification still converges
 
 ## Status
-Accepted; extended by 20261105-repairs-track-the-accepted-promise: repair history follows the accepted promise across findings and commits, and repeated failures test that premise before another repair; amended by 20261117-a-review-gate-states-how-it-ends: after a batch, a look-once gate checks each repair instead of taking a continued look
+Accepted; extended by 20261105-repairs-track-the-accepted-promise: repair history follows the accepted promise across findings and commits, and repeated failures test that premise before another repair; amended by 20261117-a-review-gate-states-how-it-ends: after a batch, a look-once gate checks each repair instead of taking a continued look; narrowed by 20261211-first-full-looks-leave-genuine-low-polish: a below-bar Low of a first full look is left, neither applied nor handed over, unless the Manifest's acceptance includes Low; consequence regrading and fixes for pre-existing issues on the path stay
 
 ## Area
 define / do

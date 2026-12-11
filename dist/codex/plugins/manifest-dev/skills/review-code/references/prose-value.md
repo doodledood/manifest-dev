@@ -92,8 +92,6 @@ Do NOT report on:
 
 - **Documentation accuracy / drift** (docs say X but code does Y) → belongs to the docs dimension. The boundary: prose-value asks *does this prose earn its place*; docs asks *is it accurate vs the code*.
 - **Project-specific anti-comment policies** (CLAUDE.md / AGENTS.md rules about commenting) → belongs to the context-file-adherence dimension. Where `PROJECT_PRINCIPLES.md` is loaded, a departure from one of its principles that bears on this dimension's own calls is reported here as well.
-- **Dead code / commented-out code** → belongs to the code-maintainability dimension
-- **Code itself is verbose / over-engineered** → belongs to the code-simplicity dimension
 - **Standalone authored prose** (articles, marketing copy, blog posts) → outside this dimension's domain; the `review-writing` skill reviews a whole text against the project's writing standards, in whichever register governs it
 - **Style-standard conformance** (heading case, list punctuation, terminology consistency, link text, date and number format) → also `review-writing`. The boundary: this dimension asks whether prose *earns its place* in a diff; that skill asks whether a text *conforms to the style standard* for its register. A README paragraph that says nothing is this dimension's finding; the same paragraph in title case with a bare-URL link is that skill's
 
