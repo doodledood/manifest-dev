@@ -97,17 +97,9 @@ Note: This category requires understanding the change as a whole, not just indiv
 ## Out of scope (belongs to a sibling dimension)
 
 - **Adequacy of a repair against its demonstrated failure mechanism** → the defect-class dimension, including whether proportionate prevention was omitted.
-- **Intent-behavior divergence** (does the change achieve its goal?) → the change-intent dimension
-- **Mechanical code defects** (race conditions, resource leaks, null handling) → the code-bugs dimension
-- **API contract correctness** (wrong params, consumer breakage) → the contracts dimension
-- **Type safety** (any/unknown, invalid states, exhaustiveness) → the type-safety dimension
-- **Code organization** (DRY, coupling, cohesion, consistency, dead code) → the code-maintainability dimension
 - **Concept & contract drift** (same concept represented incompatibly across modules, representation inconsistency) → the code-maintainability dimension
-- **Over-engineering / complexity** (premature abstraction, cognitive burden) → the code-simplicity dimension
-- **Testability design** (logic buried in IO, mock friction) → the code-testability dimension
-- **Test coverage gaps** (missing tests) → the test-quality dimension
-- **Documentation accuracy** (stale docs, wrong comments) → the docs dimension
-- **Context file compliance** (project rule violations) → the context-file-adherence dimension. Where `PROJECT_PRINCIPLES.md` is loaded, a departure from one of its principles that bears on this dimension's own calls is reported here as well.
+
+Where `PROJECT_PRINCIPLES.md` is loaded, a departure from one of its principles that bears on this dimension's own calls is reported here as well.
 
 **Boundary lines against the closest neighbors:**
 - **Maintainability** asks: "Is this well-organized for future changes?" (DRY, coupling, consistency, boundary leakage)

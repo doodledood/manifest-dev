@@ -68,17 +68,7 @@ Before reporting a violation, it must pass ALL of:
 
 ## Out of scope (belongs to a sibling dimension)
 
-Do NOT report on:
-
-- **Intent-behavior divergence** (does the change achieve its goal?) → belongs to the change-intent dimension
-- **Mechanical code defects** (race conditions, resource leaks, null handling) → belongs to the code-bugs dimension
-- **API contract correctness** (wrong params, consumer breakage) → belongs to the contracts dimension
-- **General maintainability** (not specified in a context file or a principles skill it points to) → belongs to the code-maintainability dimension
-- **Over-engineering / complexity** (not specified in a context file or a principles skill it points to) → belongs to the code-simplicity dimension
-- **Type safety** → belongs to the type-safety dimension
-- **Documentation accuracy** (not specified in a context file or a principles skill it points to) → belongs to the docs dimension
-- **Test coverage** → belongs to the test-quality dimension
-- **Prose value / AI-tells in comments and doc files** (when not explicitly specified as a context-file rule) → belongs to the prose-value dimension
+A quality concern that no context file, or principles skill it points to, specifies is not reported here.
 
 **Cross-dimension boundary**: If a context file contains rules about code quality (e.g., "all functions must have tests"), only flag violations of the context-file rule itself. The underlying quality concern is owned by the appropriate specialized dimension.
 

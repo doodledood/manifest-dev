@@ -1,0 +1,1 @@
+/manifest-dev:auto Tax is worked out in two places today — `Order.tax` and the receipt's own `_line_tax`, with its own copy of the rates — so a rate change has to be made twice. Move tax into one place in `tillroll/tax.py` that both use.
