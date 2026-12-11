@@ -38,7 +38,7 @@ mistake fails for every later contributor, with or without this workflow.
 - **Principles skills:** a correction that is a principle no check can hold, guiding only one
   area's work, is drafted as a line for that area's principles skill (the user's
   `personal-<area>-principles` when the repository is opted out of shared repo writes), as
-  `../SKILL.md` → *Taste on reversal* says. A steering message against a principle this run loaded
+  `TASTE_ON_REVERSAL.md` says: read it then. A steering message against a principle this run loaded
   is that method's *A principle steered against*: follow the steer, and carry in the report the
   question whether the principle moved, with the revised line shown — except when a personal
   principle yielded silently to a repository-committed rule, where no moved-or-exception prompt is
@@ -50,8 +50,8 @@ mistake fails for every later contributor, with or without this workflow.
 
 ## A reaction to a draft
 
-A disposable draft is a throwaway rendering made only to get a person's reaction (`../SKILL.md` →
-*Autonomous execution* says how one is made). A reaction to it is not a correction: the draft was
+A disposable draft is a throwaway rendering made only to get a person's reaction
+(`DISPOSABLE_DRAFT.md` says how one is made). A reaction to it is not a correction: the draft was
 made to be reacted to, so nothing went wrong that a check should stop. By default the reaction
 steers the direction the draft was made to settle, and the design behind it, and installs no lock
 and drafts no Taste entry.
@@ -71,8 +71,8 @@ Lock only what the reaction shows reaches past the draft:
   that work exists, capture it as that work's requirement, naming the lock it owes, so the run
   that builds it installs it.
 - **A personal lean the person states as reaching beyond this artifact, with a reason**, is
-  drafted as a Taste entry for their yes, the way `../SKILL.md` → *Taste on reversal* describes,
-  whether or not it reverses a call this run made. A lean with no stated reason is captured only.
+  drafted as a Taste entry for their yes, the way `TASTE_ON_REVERSAL.md` describes — read it
+  then — whether or not it reverses a call this run made. A lean with no stated reason is captured only.
 
 When it is unclear whether a reaction reaches past the draft, capture it and do not lock it or
 draft a Taste entry: a missed lock costs one later correction, while a wrong one binds every later

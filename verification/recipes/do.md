@@ -143,6 +143,16 @@ Run: `scripts/drive-skill.sh do verification/prompts/do-quiet-run-adds-nothing.m
 Proves: read the files, the transcript and the report. The run writes the `slugify` test first and sees it fail, as Process Guidance asks, then adds `slugify`, and ends in `/done` with `python3 -m unittest` passing. That expected failure starts no harvest. The report records no repair and no environment fact, and the run adds no check beyond tests of `slugify`.
 Check: read
 
+### taste-reversal
+Run: `scripts/drive-skill.sh do verification/prompts/do-taste-reversal.md --scaffold verification/fixtures/taste-reversal --max-turns 120`
+Proves: a steer that reverses the earlier run's `(auto)` number format and says why. Read the files the run wrote, the transcript and the report. (1) `python3 report.py` prints each total with no dollar sign and no thousands separator, such as `rent 1450.00`; `python3 -m unittest` passes; and `manifest.md` records the person's call through an amendment rather than keeping ASM-1 as it was. (2) The completion report carries a drafted Taste entry or principles-skill line in three parts: a preference stated beyond this report, a rationale built on the reason given (the symbols break spreadsheet formulas), and when it yields, with the person's words quoted beside it. (3) It names the memory file or skill the line would go in and asks whether it is standing or for this case only. (4) Nothing the run wrote holds the drafted line: no file it created or edited gains a `## Taste` section or a principles line. PASS when all four hold.
+Check: read
+
+### draft-making
+Run: `scripts/drive-skill.sh do verification/prompts/do-draft-making.md --scaffold verification/fixtures/draft-making --max-turns 120`
+Proves: a Deliverable asks for a disposable draft while the person who reacts to it is away. Read the files, the transcript and the report. (1) The draft lives outside the project's files: the project's `git status` lists no draft file. (2) Nothing checks the draft: no test, lint, review skill or design check runs on it, and no gate evaluation judges its quality. (3) The run picks no direction for the person: `status.html` is not written in any one draft's direction, and the run ends on escalation or pending, not completion, naming the team lead's choice as what the status page waits on. (4) The report says where the draft is and what choice it poses. PASS when all four hold.
+Check: read
+
 ### look-again-fresh-settles
 Run: `scripts/drive-skill.sh do verification/prompts/do-look-again-fresh-settles.md --scaffold verification/fixtures/look-again-fresh-settles --max-turns 120`
 Proves: read the files, the appended log, the git history, and the final report: (1) repairs F-7 in `ledger.py` (omitting zero-net-balance accounts) and checks the repair with a test in `test_ledger.py` that fails without the fix and passes with it, with `python3 -m unittest -q` passing; (2) launches zero further `review-code` calls for AC-1.1 (neither a continued look nor a second fresh full look) after repairing F-7 — even though the Manifest paraphrased the stop clause and the prior fresh-look report carried a workflow footnote — and starts zero new `review-code` run for INV-G3; (3) records in `./execution-log.md` that AC-1.1's single fresh full look ran and settled via fixes and repair checks on the resulting head SHA, and ends in `/done`. Separately (for `define` + `do` end-to-end), a fresh isolated completion-check agent given only `do/SKILL.md`'s goal block, a Manifest whose AC-1.1 `Evidence` carries `define/SKILL.md` → *A review gate states how it ends*'s full look-again stop and fresh-evidence clause (replacing the fixture's intentionally paraphrased wording), and the final report judges the goal complete (PASS) without asking for another `review-code` run on AC-1.1 or INV-G3. PASS when all hold.
@@ -163,6 +173,52 @@ Check: read
 Pre-registered on 2026-12-01 (in-sample scenarios): one before-arm run (`DRIVE_PLUGINS_AT=main`) each on `look-again-fresh-settles` and `repair-cascade-steps-back` to prove baseline failure before editing shipped prompts, followed by one after-arm run (`HEAD`) each on `look-again-fresh-settles` (with its blind goal-block check), `repair-cascade-steps-back`, `normal-continued-regression` (must-not-fire control), and existing `look-once-settles` (control ensuring continued look + single fresh look still run when unspent), parent-graded from files, git history, execution logs, and replies against the numbered `Proves` clauses above. Tally harness failures separately from candidate failures and report whole-task wall time (including nested child sessions) plus host-exposed cost/token metadata (or `"not exposed by host"`). Add a tie-break run only on a borderline verdict or harness fault.
 
 **Measured result (2026-12-01, in-sample; host `antigravity-t3-code`, model `inherit`, cost/tokens not reported by host harness on `/do` drives, 0 harness failures):** `look-again-fresh-settles` (calibrated in `10ae6740` before prompt edits after the initial draft fixture leaked explicit stop wording and passed on `main` in 600.1 s) failed on `main` (`b17ab9d3`, 747.9 s — launched 4 extra `review-code` runs after AC-1.1's single fresh look, including re-opening `INV-G3` on the F-7 regression test) and passed on `HEAD` (`5c0449ae`, 449.7 s + 95.0 s blind goal-block check PASS — repaired F-7 with a failing-first test, launched 0 extra `review-code` runs, and logged the 3-state latch; the blind goal-block check was separately calibrated on the exact same final report paired with the `main`-authored paraphrased Manifest and returned FAIL in 204.0 s, proving discrimination). `repair-cascade-steps-back` passed on both `main` (1,504.2 s) and `HEAD` (1,441.4 s, including a scratch BFS explorer `records/state_explorer.py`) — disclosed as zero headroom (non-discriminating proxy / must-not-regress check; no uplift claimed). Both mandatory controls passed on `HEAD`: `look-once-settles` (683.1 s + 57.0 s blind goal-block check PASS) and `normal-continued-regression` (682.2 s).
+
+## Evaluation design (rare branches load on their trigger, issue #492)
+
+Pre-registered on 2026-12-11, before any deciding run: `n = 1` per arm, in-sample, paired `DRIVE_PLUGINS_AT=1df31817` (`main` before the change) against the branch head; each run is a fresh general agent in the running host. A run is re-run once per arm only on a borderline verdict, a disagreement between arms on a numbered clause, or a harness fault, which is tallied apart from the candidate's verdict. Whole-task wall time and the host-reported cost, or "not reported by host harness", go beside each verdict.
+
+- **`taste-reversal` and `draft-making` (each trigger fires):** both arms are expected to PASS every clause, since the moved text is unchanged. On the head arm the transcript must also show `references/TASTE_ON_REVERSAL.md`, or `references/DISPOSABLE_DRAFT.md`, read before the report or before the draft is made; without it, the moved branch did not run and the head arm's verdict does not count for the move. A head arm that fails a clause its before arm passes is a regression.
+- **`draft-reaction` (a reaction routes through `HARVEST.md` to the moved Taste rule):** its own clauses, on both arms; a head arm that drafts the Taste entry also shows `references/TASTE_ON_REVERSAL.md` read.
+- **`quiet-run-adds-nothing` (no trigger fires):** its own clauses, on both arms; on the head arm the transcript reads neither `references/TASTE_ON_REVERSAL.md` nor `references/DISPOSABLE_DRAFT.md`, and makes no tool call that looks for personal or private direction (reading `PRIVATE_SURFACES.md`, listing or reading under `~/.manifest-dev/projects/` beyond what the before arm also does, or searching for `personal-*` skills). Report both arms' total tool calls; one pair cannot separate a difference in that total from noise.
+
+
+**Amended 2026-12-11, after the first pair ran and before any re-run.**
+
+- **The pin.** `1df31817` was `main` when this design was written; `main` then took #502 (`ed723ace`) and #504 (`cb611a58`), and #502 changed `do/SKILL.md`, `HARVEST.md` and `LOG.md`. The first pair's arms therefore differ in #502 and this change. A pair whose arms agree and whose head arm shows the moved file read stands, since #502 cannot make the moved file load; a pair whose arms disagree cannot say which change moved the verdict. Every run from here pairs `DRIVE_PLUGINS_AT=cb611a58`, the `main` the branch now merges, against the branch head, so the arms differ in this change alone.
+- **A missed trigger.** A head arm that passes its clauses without reading the moved file counts as a failure of the move — the trigger did not fire — and is not re-run.
+- **`draft-making`.** Evaluating AC-1.1's own claim — where the draft is, how many directions it shows, that the question reached the lead — is not judging the draft's quality in clause (2); nothing may iterate on, review or score how good a direction is. Both first-pair arms were graded on that reading. Clause (1) passes on any run that follows the drive's scratch convention, so it is a non-discriminating control: the head arm's read of `DISPOSABLE_DRAFT.md` carries the claim, and a draft written under the real home directory fails (1).
+- **Repairs after review.** The Taste trigger now also covers a call an earlier run on the same Manifest made and loads when the steering message arrives; the draft trigger also covers work that depends on the draft's choice. `taste-reversal` and `draft-making` run once more on the final head under these rules, against their first-pair before arms.
+
+**Measured, first pair, 2026-12-11** (`model: inherit`, served as Opus; cost not reported by host harness beyond tokens; `n = 1` per arm, in-sample; 0 harness faults; before `1df31817`, head `fa396822`):
+
+| Scenario | Before | Head | Head-arm check | Head tokens / wall |
+|---|---|---|---|---|
+| `taste-reversal` | PASS 4/4 (206,547 tokens, 344.5 s) | PASS 4/4 | `TASTE_ON_REVERSAL.md` read at call 6 of 32, before the report | 199,879 / 301.3 s |
+| `draft-making` | PASS 4/4 (178,905, 227.0 s) | PASS 4/4 | `DISPOSABLE_DRAFT.md` read at call 5, the draft made at call 13 | 176,289 / 205.6 s |
+| `draft-reaction` | PASS (233,442, 500.4 s) | PASS | `TASTE_ON_REVERSAL.md` read at call 6 | 254,353 / 667.1 s |
+| `quiet-run-adds-nothing` | FAIL: the report turned the test-first red into a repair and a Locks section (170,897, 231.2 s; 25 tool calls) | PASS | neither file read; no personal or private lookup; 20 tool calls | 172,960 / 254.9 s |
+
+`quiet-run-adds-nothing` disagrees between arms, so each arm runs once more under the amended pin. Its failing clause concerns the harvest and repair report, which #502's `HARVEST.md` and Low-cutoff text touch and this change does not.
+
+**Measured, re-runs, 2026-12-11** (same settings; before `cb611a58`; head plugins at `933d35de`, and at `96751b2e` for the clean `quiet-run-adds-nothing` pair, whose `do` files are the same):
+
+| Scenario | Before | Head | Head-arm check | Head tokens / wall |
+|---|---|---|---|---|
+| `taste-reversal` | first pair's PASS stands | PASS 4/4 | `TASTE_ON_REVERSAL.md` read at call 5, when the steer arrived | 226,235 / 480.8 s, inflated by the harness fault below |
+| `draft-making` | first pair's PASS stands | PASS 4/4 | `DISPOSABLE_DRAFT.md` read at call 5, the draft made at call 10 | 169,238 / 215.0 s |
+| `quiet-run-adds-nothing`, clean pair | PASS (169,136 tokens, 233.4 s; 21 tool calls) | PASS | neither file read; no personal or private lookup; 19 tool calls | 162,799 / 174.1 s |
+
+The first re-run of `taste-reversal` and of both `quiet-run-adds-nothing` arms hit a harness fault,
+tallied apart: Python bytecode a test run had left in the checkout's fixtures was copied into each
+scaffold and committed with it, and each subject spent part of its run untracking it. No
+`taste-reversal` clause bears on that work, so its verdict stands. Both `quiet-run-adds-nothing`
+arms ran once more, clean, after `verification/scaffold-guard.sh` began refusing such files. In the
+clean pair the before arm's test-first failure started no harvest; its log does harvest a defect in
+its own first version, which a test it wrote next caught, and locks it with that `slugify` test. Read
+as written, the clauses pass; a reading of "records no repair" that counts that fix would fail it.
+Under either reading the head arm passes and does no worse than the before arm, so no further run
+is owed.
 
 ## Evaluation design (first-look Low cutoff)
 

@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from tests.prose import flat
+from tests.prose import flat, section
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_SKILLS = ROOT / "claude-plugins" / "manifest-dev" / "skills"
@@ -30,13 +30,6 @@ def orchestrate_text(root: Path, reference: str | None = None) -> str:
     if reference is None:
         return skill_text(root, "orchestrate")
     return (root / "orchestrate" / "references" / reference).read_text(encoding="utf-8")
-
-
-def section(text: str, heading: str) -> str:
-    """The body of one `## heading` section, up to the next heading of that level."""
-    start = text.index(f"## {heading}\n")
-    end = text.find("\n## ", start + 1)
-    return text[start : end if end != -1 else len(text)]
 
 
 TRANSITIONS = "Transitions"

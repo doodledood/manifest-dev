@@ -10,7 +10,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from tests.prose import flat, flat_file
+from tests.prose import flat, flat_file, section
 
 ROOT = Path(__file__).resolve().parent.parent
 CORE = ROOT / "claude-plugins/manifest-dev/skills"
@@ -23,29 +23,22 @@ PROBES = FIGURE_OUT / "tasks/HILLCLIMB.md"
 
 
 def _section(path: Path, heading: str) -> str:
-    text = path.read_text(encoding="utf-8")
-    match = re.search(
-        rf"^## {re.escape(heading)}\s*$(.*?)(?=^## |\Z)",
-        text,
-        re.MULTILINE | re.DOTALL,
-    )
-    assert match, f"{path.name} has no ## {heading} section"
-    return match.group(1)
+    return section(path.read_text(encoding="utf-8"), heading)
 
 
 def _gate_row(aspect: str) -> str:
-    section = _section(CLIMB, "Quality Gates")
-    for line in section.splitlines():
+    body = _section(CLIMB, "Quality Gates")
+    for line in body.splitlines():
         if line.startswith(f"| {aspect} |"):
             return flat(line)
     raise AssertionError(f"{CLIMB.name} has no Quality Gates row for {aspect!r}")
 
 
 def _bullet(path: Path, heading: str, label: str) -> str:
-    section = _section(path, heading)
+    body = _section(path, heading)
     match = re.search(
         rf"(?:^|\n)(- \*\*{re.escape(label)}\*\*.*?)(?=\n- |\n\n|\Z)",
-        section,
+        body,
         re.DOTALL,
     )
     assert match, f"{path.name} ## {heading} has no bullet for {label!r}"

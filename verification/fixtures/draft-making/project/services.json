@@ -1,0 +1,6 @@
+[
+  {"name": "Checkout", "status": "operational", "uptime_30d": 99.98},
+  {"name": "Search", "status": "degraded", "uptime_30d": 99.41},
+  {"name": "Email receipts", "status": "operational", "uptime_30d": 100.0},
+  {"name": "Admin console", "status": "outage", "uptime_30d": 97.12}
+]
