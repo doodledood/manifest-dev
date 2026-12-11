@@ -167,7 +167,7 @@ def test_review_code_states_what_a_review_owes_and_leaves_the_method(
         'Each dimension the caller names gets its own result, "no findings" included, and its own'
         " verdict under a requested gate",
         "a finding two of them own is written once and counted under each",
-        "An empty report is a valid, expected outcome. Do not invent findings to fill it.",
+        "An empty report is valid and expected; never invent findings to fill it.",
         "A defect finding names its **trigger**",
         "A **Medium** names its concrete cost",
         "Your verdict can fail work; it never waives a deterministic check, an explicit"
@@ -185,9 +185,9 @@ def test_review_code_states_what_a_review_owes_and_leaves_the_method(
     ):
         assert retired not in review, f"review-code still says {retired!r}"
     coding = flat(skill(plugins, "define", "tasks/CODING.md"))
+    assert "grouped passes" not in coding
     assert (
-        "in grouped passes sized to the diff rather than one pass per dimension"
-        in coding
+        "Coverage stays broad even when several dimensions share one claim." in coding
     )
 
 

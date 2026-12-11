@@ -27,7 +27,7 @@ Before reporting a documentation issue, check it against these criteria. **A fin
 
 ## Out of scope (belongs to a sibling dimension)
 
-Where `PROJECT_PRINCIPLES.md` is loaded, a departure from one of its principles that bears on this dimension's own calls is reported here as well.
+Where `SKILL.md` → *The project's principles bind* applies, a departure from a principle that bears on this dimension's own calls is reported here as well.
 
 **Boundary with prose-value:** this dimension owns *accuracy* — whether comments and doc files match what the code actually does (drift, stale content, wrong signatures). The prose-value dimension owns whether the prose *earns its place* (value, AI-tells). Accuracy here; worth-keeping there.
 

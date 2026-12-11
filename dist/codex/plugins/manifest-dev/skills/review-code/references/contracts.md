@@ -104,7 +104,7 @@ Before reporting, a finding must pass ALL of these. If it fails ANY, drop it ent
 
 ## Out of scope (orthogonality)
 
-Where `PROJECT_PRINCIPLES.md` is loaded, a departure from one of its principles that bears on this dimension's own calls is reported here as well.
+Where `SKILL.md` → *The project's principles bind* applies, a departure from a principle that bears on this dimension's own calls is reported here as well.
 
 **Key distinctions from neighboring dimensions:**
 - **code-bugs** asks: "Will this code crash or produce wrong output?" (runtime defects). This dimension asks: "Does this code match the API's documented contract?"

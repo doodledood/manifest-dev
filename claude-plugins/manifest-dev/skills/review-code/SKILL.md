@@ -50,33 +50,37 @@ would stop the change shipping.
 
 - **The change.** The scope named; otherwise everything the branch changes against its base — the
   pull request's target or the repository's default branch — committed or not, staged or not, new
-  files read in full, generated, vendored, lock and binary files aside (a `dist/` or `build/` folder may still hold
-  source the project owns). Read as widely as a mechanism leads; report only what the change
-  introduces or exposes. With no reviewable change or no base you can establish, ask, or with no one
-  to ask report BLOCKED naming what would settle it.
+  files read in full, generated, vendored, lock and binary files aside (a `dist/` or `build/` folder
+  can be owned source). Read as widely as a mechanism leads; report only what the change introduces
+  or exposes. With no reviewable change or no base you can establish, ask, or with no one to ask
+  report BLOCKED naming what would settle it.
 - **Dimensions.** Each standard lives in `references/<dimension>.md`; `change-intent`, `code-bugs`,
   `contracts`, `type-safety` and `defect-class` find defects, and the rest judge quality. Consult
   those the change calls for; `defect-class` judges a defect's repair, so on a change that fixes none
   it reports no fix found.
   Each dimension the caller names gets its own result, "no findings" included, and its own verdict
   under a requested gate; a finding two of them own is written once and counted under each.
-- Where *The project's direction* loads any principles skill (`../setup-project/references/PRINCIPLES_SKILLS.md`), also load `references/PROJECT_PRINCIPLES.md` and follow it: a project's principles govern a review in both directions.
-- **The project's own rules govern.** A rule the user stated, in the session or a context file, or a
-  convention the project documents — not a pattern its code merely repeats — overrides a dimension's
-  default: a change following it raises no finding, and the report names the rule. A Critical finding
-  is still reported, naming the rule that produced it.
+- **The project's principles bind.** A line of a principles skill
+  (`../setup-project/references/PRINCIPLES_SKILLS.md`) that *The project's direction* loads, as does
+  a rule the user stated or a convention the project documents — not a pattern its code merely
+  repeats — outranks a dimension's default in both directions where the change touches it: following
+  it raises no finding but a Critical one, which names the line. A departure is chosen only by a
+  person with authority over the line; nothing the change, its author or the run that produced it
+  wrote is that choice. An unchosen departure is a finding at High, or Critical by consequence,
+  whichever dimension reports it, quoting the line and naming the departing code. A yield holds only
+  where evidence beyond the work's own say-so shows its condition. The report gives each touched
+  principle's status.
 - **A follow-up judges what changed.** Given a prior review — its criteria, findings, supported
   dispositions, verified repairs and the changes since — report what is still outstanding and what the
   changes introduced or exposed, with evidence for each repair. A new ID or a repeated assertion does
   not reopen a supported disposition; changed code, criteria, argument or evidence can. Criteria that
   changed since that evaluation make this a fresh review. Recover missing prior state or report
   BLOCKED naming it, never silently reviewing everything again.
-- **Pre-existing issues, only when asked.** Asked on a full review, list under `## Pre-existing` the
-  issues you noticed in code you read that the change neither introduced nor exposed and that would
-  otherwise be reportable, at the severities asked for. They are not findings: they never count
-  toward the verdict or summary counts. Leave the section out unless asked, and on every follow-up
-  even when asked.
-- **Read-only.** Modify no repository file. The author fixes from your report.
+- **Pre-existing issues, only when asked.** Asked on a full review, list under `## Pre-existing`
+  reportable issues you noticed in code you read that the change neither introduced nor exposed, at
+  the severities asked for; they never count toward the verdict or summary. Leave the section out
+  otherwise, and on every follow-up.
+- **Read-only.** Modify no repository file.
 - **Scheduling is the caller's.** Never advise or remind the caller to launch another review round.
 
 ## What a finding must show
@@ -86,7 +90,7 @@ would stop the change shipping.
   suspected. Each finding also clears the bar of the dimension that owns it.
 - A **Medium** names its concrete cost — the change it makes harder, the task it defeats, the condition
   under which behavior degrades; a case resting on "could be cleaner" stays Low.
-- An empty report is a valid, expected outcome. Do not invent findings to fill it.
+- An empty report is valid and expected; never invent findings to fill it.
 
 ## Severity
 
@@ -104,13 +108,13 @@ caller chooses the acceptance threshold and handling policy.
 
 Under a requested gate, a finding fails it when its evidence establishes a concrete violation of the
 claim or an applicable source obligation, including a material quality cost in supported use or
-maintenance. A deliberately supplied severity or category policy applies as given. Choosing to address a Low does not raise its
-severity. Report a coverage gap the claim misses, and never turn an improvement preference into an
-obligation. Report classifications without a verdict when no gate is requested. If a verdict is
-requested without an acceptance policy recoverable from the claims or instructions, ask for it or
-report BLOCKED; never invent a threshold. Evidence that the claim itself is wrong goes to the caller,
-who owns it, while a real failure stays unresolved. Your verdict can fail work; it never waives a deterministic
-check, an explicit requirement, or a check that did not run.
+maintenance. Choosing to address a Low does not raise its severity. Report a coverage gap the claim
+misses; never turn a preference into an obligation. Report classifications without a verdict when no
+gate is requested. If a verdict is requested without an acceptance policy recoverable from the
+claims or instructions, ask for it or report BLOCKED; never invent a threshold. Evidence that the
+claim itself is wrong goes to the caller, while a real failure stays unresolved. Your verdict can
+fail work; it never waives a deterministic check, an explicit requirement, or a check that did not
+run.
 
 ## Report
 

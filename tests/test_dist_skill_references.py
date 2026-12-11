@@ -186,10 +186,8 @@ def test_codex_code_review_skill_carries_every_dimension() -> None:
         / "review-code"
         / "references"
     )
-    # Every dimension ships, plus the one shared reference the body loads for principles skills.
-    assert {p.stem for p in refs.glob("*.md")} == CODE_REVIEW_DIMENSIONS | {
-        "PROJECT_PRINCIPLES"
-    }
+    # Every dimension ships, and nothing else: the principles rule lives in SKILL.md itself.
+    assert {p.stem for p in refs.glob("*.md")} == CODE_REVIEW_DIMENSIONS
 
 
 def test_codex_does_not_ship_reviewer_agents_or_removed_skills() -> None:
@@ -827,20 +825,16 @@ CONVERGENCE = {
         " only when it blocks that repair or a check fails",
     ),
     "review-code/SKILL.md": (
-        "They are not findings: they never count toward the verdict",
-        "Leave the section out unless asked, and on every follow-up even when asked",
+        "they never count toward the verdict or summary",
+        "Leave the section out otherwise, and on every follow-up.",
     ),
     "define/references/SCHEMA.md": (
         "the fixes every run owes on its pull request — a pre-existing issue the work met whose fix"
         " is not a project of its own",
         "a below-bar finding of Medium or above applied because it improves the work",
     ),
-    "do/references/HARVEST.md": (
-        "for a genuine below-bar Low, left: never debt",
-    ),
-    "do/references/LOG.md": (
-        "or left as a genuine below-bar Low",
-    ),
+    "do/references/HARVEST.md": ("for a genuine below-bar Low, left: never debt",),
+    "do/references/LOG.md": ("or left as a genuine below-bar Low",),
 }
 
 # The rule 20261211-first-full-looks-leave-genuine-low-polish.md narrowed.
