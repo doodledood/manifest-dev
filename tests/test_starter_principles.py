@@ -142,6 +142,7 @@ def method_table() -> dict[str, str]:
 # Holds in part docs/adr/20261203-starter-principles-fit-pass-and-concern-ownership.md.
 # Holds in part docs/adr/20261206-evaluation-and-agent-starter-principles-widen-surfaces-v31.md.
 # Holds in part docs/adr/20261207-starter-principles-pstack-fit-pass-handles-and-concrete-citation-surfaces-v32.md.
+# Holds in part docs/adr/20261211-rejected-standalone-starter-lines-for-test-modes-and-stacked-guards.md.
 def test_every_starter_set_keeps_the_shape_setup_reads() -> None:
     failures = {p.name: set_errors(p) for p in sorted(SETS.glob("*.md"))}
     failures = {name: errs for name, errs in failures.items() if errs}
