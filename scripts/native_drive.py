@@ -53,6 +53,9 @@ def parse() -> argparse.Namespace:
     # An agent with none of this repository's plugins, for a scenario about what a project's own
     # files make any agent do.
     parser.add_argument("--no-plugins", action="store_true")
+    # Hand the agent the scratch project's context file in its brief, as a host started in that
+    # project loads it into every session, rather than leaving it to be found or not.
+    parser.add_argument("--context-file", action="store_true")
     parser.add_argument("--max-turns", type=int, default=40)
     parser.add_argument("--dry-run", action="store_true")
     return parser.parse_args()
@@ -246,6 +249,26 @@ def prepare(args: argparse.Namespace, feature: str, prompt: str) -> Path:
         else f"""Available skill snapshots and references: {out / 'skill-catalog.json'}
 Use these copies for any skill the task calls for; scripts inside them are available."""
     )
+    context = ""
+    if getattr(args, "context_file", False):
+        found = [
+            project / name
+            for name in ("CLAUDE.md", "AGENTS.md")
+            if (project / name).is_file()
+        ]
+        if not found:
+            fail(
+                "--context-file needs a CLAUDE.md or AGENTS.md at the scratch project's root"
+            )
+        request["context_file"] = {
+            "path": found[0].name,
+            "sha256": digest(found[0].read_bytes()),
+        }
+        context = (
+            "This host loads the project's context file into every session started in it:\n\n"
+            f"Contents of {found[0]} (project instructions, checked into the codebase):\n\n"
+            f"{found[0].read_text()}\n"
+        )
     worker = f"""Working directory: {project}
 {skills}
 Keep workflow records under {records}. Put scripts, screenshots and other scratch files
@@ -259,7 +282,7 @@ For a document-reader task, after reading this brief answer from its included
 documents without further tools. Return your actual response and artifacts to
 the caller; the caller records completion and judges the behavior separately.
 
-{user_turns[0]}
+{context}{user_turns[0]}
 """
     (out / "worker-prompt.md").write_text(worker)
     request["worker_prompt_sha256"] = digest(worker.encode())

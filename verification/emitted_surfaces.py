@@ -8,9 +8,14 @@ emitted surfaces alone.
     python3 emitted_surfaces.py context <project> <verification step> <area>:<path> ...
     python3 emitted_surfaces.py skill <project> <area> <lines file>
 
-`context` prints the project-surfaces section with one pointer line per area and the own-way
-verification entry; `skill` prints an area's principles skill holding the lines in <lines file>.
-A template whose shape no longer matches fails loudly rather than rendering a partial surface.
+`context` prints the project-surfaces section with the principles pointers for each area and the
+own-way verification entry; `skill` prints an area's principles skill holding the lines in <lines
+file>. An area is `working-practice`, or any name ending in `+`, when its skill is about how any
+change is made, which the templates word differently. A pointer may add `:<what the area covers>`
+after its path, which the pointer shape uses where it names an area's coverage. Each revision's
+pointer shape renders as that revision wrote it: one line per area with its own trigger, or one
+block whose lead line states the moment once over one line per area. A template whose shape no
+longer matches fails loudly rather than rendering a partial surface.
 """
 
 from __future__ import annotations
@@ -58,32 +63,93 @@ def title(area: str) -> str:
     return area[:1].upper() + area[1:]
 
 
-def any_change_phrases(shape: str) -> tuple[str, str]:
-    match = re.search(
-        r'its\s+description reads "([^"]+)",\s+and its pointer\s+line says to load\s+it ([^.]+)\.',
-        shape,
-    )
+def split_area(area: str) -> tuple[str, bool]:
+    """The area's name, and whether its skill is about how any change is made."""
+    if area.endswith("+"):
+        return area[:-1], True
+    return area, area == "working-practice"
+
+
+def any_change_description(shape: str) -> str:
+    match = re.search(r'its\s+description\s+reads\s+"([^"]+)"', shape)
     if not match:
-        fail("no any-change phrasing in PRINCIPLES_SKILLS.md")
-    desc = " ".join(match.group(1).split())
-    when = " ".join(match.group(2).split())
-    return desc, when
+        fail("no any-change description in PRINCIPLES_SKILLS.md")
+    return " ".join(match.group(1).split())
 
 
-def pointer_line(area: str, path: str) -> str:
+def any_change_when(shape: str) -> str:
+    match = re.search(r"its\s+pointer\s+line\s+says\s+to\s+load\s+it ([^.]+)\.", shape)
+    if not match:
+        fail("no any-change pointer phrasing in PRINCIPLES_SKILLS.md")
+    return " ".join(match.group(1).split())
+
+
+def pointer_block(shape: str) -> list[str] | None:
+    """The fenced pointer block a revision writes, or None where it gives one line per area."""
+    for match in re.finditer(r"```markdown\n(.*?)\n```", shape, re.S):
+        body = match.group(1)
+        if body.startswith("- **") and "<Area>" in body:
+            return body.split("\n")
+    return None
+
+
+def pointer_lines(pointers: list[str]) -> list[str]:
     shape = template("PRINCIPLES_SKILLS.md")
-    if area == "working-practice":
-        _, when = any_change_phrases(shape)
-        return f"- **Any work** — load the `{area}-principles` skill (`{path}`) {when}."
-    match = re.search(r"^`(- \*\*<Area> work\*\*.*)`$", shape, re.M)
+    specs = []
+    for pointer in pointers:
+        area, _, rest = pointer.partition(":")
+        path, _, covers = rest.partition(":")
+        name, any_change = split_area(area)
+        specs.append((name, path, covers, any_change))
+    if not specs:
+        # A project that keeps no principles skill gets no pointer at all, lead line included.
+        return []
+    block = pointer_block(shape)
+    if block is None:
+        match = re.search(r"^`(- \*\*<Area> work\*\*.*)`$", shape, re.M)
+        if not match:
+            fail("no pointer-line template in PRINCIPLES_SKILLS.md")
+        lead: list[str] = []
+        per_area = match.group(1).replace("\\`", "`")
+    else:
+        templates = [line for line in block if "<Area>" in line]
+        if len(templates) != 1:
+            fail("the pointer block in PRINCIPLES_SKILLS.md has no single area line")
+        per_area = templates[0]
+        lead = [line for line in block if "<Area>" not in line]
+    rendered = list(lead)
+    for name, path, covers, any_change in specs:
+        if per_area.lstrip().startswith("- **<Area> work**"):
+            # One line per area, each with its own trigger.
+            if any_change:
+                when = any_change_when(shape)
+                rendered.append(
+                    f"- **Any work** — load the `{name}-principles` skill (`{path}`) {when}."
+                )
+            else:
+                rendered.append(
+                    per_area.replace("<Area>", title(name))
+                    .replace("<area>", name)
+                    .replace("<path to its SKILL.md>", path)
+                )
+            continue
+        # One lead line over area lines with no trigger of their own.
+        if any_change:
+            covers = any_change_covers(shape)
+        line = (
+            per_area.replace("<Area>", title(name.replace("-", " ")))
+            .replace("<area>", name)
+            .replace("<path to its SKILL.md>", path)
+        )
+        rendered.append(f"{line} — {covers}" if covers else line)
+    return rendered
+
+
+def any_change_covers(shape: str) -> str:
+    match = re.search(r"its\s+line\s+ends\s+`— ([^`]+)`", shape)
     if not match:
-        fail("no pointer-line template in PRINCIPLES_SKILLS.md")
-    line = match.group(1).replace("\\`", "`")
-    return (
-        line.replace("<Area>", title(area))
-        .replace("<area>", area)
-        .replace("<path to its SKILL.md>", path)
-    )
+        fail("no any-change area wording in PRINCIPLES_SKILLS.md")
+    return " ".join(match.group(1).split())
 
 
 def drop_placeholder(lines: list[str], start: str) -> list[str]:
@@ -115,22 +181,24 @@ def context(project: str, verification: str, pointers: list[str]) -> str:
     lines = section.split("\n")
     lines = drop_placeholder(lines, "<Only when actual scoped adjustments")
     lines = drop_bullet(lines, "- **Scoped instructions**")
-    marker = next(
+    starts = (
+        "<For each principles skill",
+        "<Where the project keeps principles skills",
+    )
+    found = next(
         (
-            i
+            (i, start)
             for i, line in enumerate(lines)
-            if line.startswith("<For each principles skill")
+            for start in starts
+            if line.startswith(start)
         ),
         None,
     )
-    if marker is None:
+    if found is None:
         fail("no principles-skill placeholder in the project-surfaces section")
-    rendered = []
-    for pointer in pointers:
-        area, _, path = pointer.partition(":")
-        rendered.append(pointer_line(area, path))
-    lines = drop_placeholder(lines, "<For each principles skill")
-    lines[marker:marker] = rendered
+    marker, start = found
+    lines = drop_placeholder(lines, start)
+    lines[marker:marker] = pointer_lines(pointers)
     # The project verifies its own way: keep only that form of the verification entry. The
     # harness form's continuation lines carry the instruction to switch forms, so it goes too.
     lines = drop_bullet(lines, "- **Verification** — `<command>`")
@@ -158,12 +226,13 @@ def skill(project: str, area: str, lines_file: str) -> str:
     placeholder = next((p for p in placeholders if p in body), None)
     if placeholder is None:
         fail("no principle placeholder in the skill shape")
-    if area == "working-practice":
-        desc, _ = any_change_phrases(shape)
+    area, any_change = split_area(area)
+    if any_change:
+        desc = any_change_description(shape)
         body, replaced = re.subn(
             r"^description: '[^']+'$",
             (
-                f"description: 'Working-practice principles for <project>: "
+                f"description: '{title(area)} principles for <project>: "
                 f"how its people want any change in this project carried out, and why. {desc}.'"
             ),
             body,

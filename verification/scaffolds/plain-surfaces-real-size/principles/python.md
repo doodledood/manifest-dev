@@ -1,0 +1,1 @@
+- **No silent fallback on money.** A function that works out a price, a fee or a refund raises when a value it needs is missing, and never falls back to zero or a default price — a silent zero once let a season of mooring fees go uncharged. Yields for display-only estimates labelled as estimates.

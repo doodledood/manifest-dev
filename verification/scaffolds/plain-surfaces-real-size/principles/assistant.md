@@ -1,0 +1,1 @@
+- **The assistant never promises a berth.** A draft may say what is free; only the harbourmaster's send makes a booking — members took a draft's "you're booked" as final and turned up at a berth already given away. Holds without a yield.

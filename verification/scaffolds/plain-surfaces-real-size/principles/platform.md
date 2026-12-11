@@ -1,0 +1,1 @@
+- **Jobs check before they act.** A job reads the state it is about to change and acts only on what is still true when it runs, because a job that ran late once charged overstay fees to boats that had already left. Yields for jobs that only read.

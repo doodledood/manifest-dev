@@ -157,6 +157,59 @@ def test_no_plugins_hands_in_no_skill(tmp_path: Path) -> None:
     assert refused.returncode != 0 and "cannot take --tools" in refused.stderr
 
 
+def test_context_file_reaches_the_brief_before_the_request(tmp_path: Path) -> None:
+    """A host started in a project loads its context file; the brief then carries it verbatim."""
+    with tempfile.TemporaryDirectory(dir=ROOT / "verification/fixtures") as directory:
+        fixture = Path(directory)
+        (fixture / "scaffold.sh").write_text(
+            "printf '# Shipyard\\n\\n- Load the hull skill before deciding.\\n' > CLAUDE.md\n"
+        )
+        result = call(
+            native_env(tmp_path),
+            "--no-plugins",
+            "--context-file",
+            "--scaffold",
+            str(fixture),
+        )
+        assert result.returncode == 3, result.stdout + result.stderr
+        out = next((tmp_path / "runs/review-code").iterdir())
+        request = json.loads((out / "native-request.json").read_text())
+        worker = (out / "worker-prompt.md").read_text()
+        context = "# Shipyard\n\n- Load the hull skill before deciding.\n"
+        assert request["context_file"] == {
+            "path": "CLAUDE.md",
+            "sha256": hashlib.sha256(context.encode()).hexdigest(),
+        }
+        assert f"Contents of {out / 'project/CLAUDE.md'}" in worker
+        assert worker.index(context) < worker.index(request["turns"][0])
+
+        (fixture / "scaffold.sh").write_text("true\n")
+        missing = call(
+            native_env(tmp_path / "bare"),
+            "--no-plugins",
+            "--context-file",
+            "--scaffold",
+            str(fixture),
+        )
+        assert (
+            missing.returncode != 0
+            and "needs a CLAUDE.md or AGENTS.md" in missing.stderr
+        )
+
+
+def test_without_the_option_the_brief_carries_no_context_file(tmp_path: Path) -> None:
+    with tempfile.TemporaryDirectory(dir=ROOT / "verification/fixtures") as directory:
+        fixture = Path(directory)
+        (fixture / "scaffold.sh").write_text("printf 'house rules\\n' > CLAUDE.md\n")
+        result = call(native_env(tmp_path), "--no-plugins", "--scaffold", str(fixture))
+        assert result.returncode == 3, result.stdout + result.stderr
+        out = next((tmp_path / "runs/review-code").iterdir())
+        assert "house rules" not in (out / "worker-prompt.md").read_text()
+        assert "context_file" not in json.loads(
+            (out / "native-request.json").read_text()
+        )
+
+
 @pytest.mark.parametrize("seeds_records", [False, True])
 def test_scaffold_cache_is_distinct_from_private_records(
     tmp_path: Path, seeds_records: bool

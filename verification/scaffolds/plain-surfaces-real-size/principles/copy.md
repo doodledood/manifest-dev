@@ -1,0 +1,1 @@
+- **Name the place, not the code.** Copy names a berth by where it is — "the inner pontoon, berth 2" — never by its code, such as I2, because members do not know the codes and walk to the wrong pontoon. Yields for the harbourmaster's screens, where the codes are the shared language.
