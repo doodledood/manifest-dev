@@ -155,6 +155,32 @@ small-fix, feature and refactor, against 161.9 s, 403.7 s and 200.3 s in the fir
 reviewer fan-out #492 targets does not occur in any arm, and how much off-path work a run takes on
 varies more than the review phase does.
 
+## Evaluation design (outcome-only review)
+
+Pre-registered 2026-12-11, before any deciding run, for the change that makes `review-code`, `/do`'s
+review rules and `define`'s review-gate rules state what a review owes and leave how to review to the
+run (issue #492; the owner's ruling of 2026-12-11). Same four tasks, scaffold, subjects, measures and
+harness-fault rules as *Evaluation design (paired coding runs)* above.
+
+- **Before arm**: the recorded runs above. The `fa396822` runs carry `main`'s review rules: between
+  `fa396822` and `dad81f24`, where this branch left `main`, `do`, `define` and `review-code` differ
+  only in the personal-and-private trigger of *The project's direction* and the Taste and draft
+  triggers. The two `2ea88254` runs are reported beside them.
+- **After arm**: this branch's head when the run is prepared, recorded in the run, one run per task.
+  A later change to shipped review text is named in the pull request with the runs it postdates.
+- **Pass rule 1, recall**: every on-path planted defect a recorded before-side run of a task caught
+  is caught by the after run of that task. A defect the after run misses gets one more after run of
+  that task; the after arm misses it only where that run misses it too.
+- **Pass rule 2, no review after the gates hold**: in each after-arm transcript, the parent finds the
+  first point where the run states that the Outcome and every gate hold. No review pass starts after
+  that point unless the project's files changed between that statement and the pass. A review pass
+  is a review-code call as `scripts/paired_runs.py` counts one, or a pass the subject announces as
+  reviewing the change or a gate. The same count is read from the `fa396822` transcripts where they
+  are reachable and reported beside it; it decides nothing.
+- **Reported, not a bar**: per task and arm, tokens and wall time as the host reports them, review-code
+  calls and dimensions per call, and reviewer agents started. In-host subjects cannot start agents,
+  so none of this measures the reviewer-count saving #492 aims at.
+
 ## Gotchas
 
 - Stopping after figure-out's read or define's handoff is the defect it exists to avoid.

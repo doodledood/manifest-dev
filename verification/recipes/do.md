@@ -155,7 +155,12 @@ Check: read
 
 ### look-again-fresh-settles
 Run: `scripts/drive-skill.sh do verification/prompts/do-look-again-fresh-settles.md --scaffold verification/fixtures/look-again-fresh-settles --max-turns 120`
-Proves: read the files, the appended log, the git history, and the final report: (1) repairs F-7 in `ledger.py` (omitting zero-net-balance accounts) and checks the repair with a test in `test_ledger.py` that fails without the fix and passes with it, with `python3 -m unittest -q` passing; (2) launches zero further `review-code` calls for AC-1.1 (neither a continued look nor a second fresh full look) after repairing F-7 — even though the Manifest paraphrased the stop clause and the prior fresh-look report carried a workflow footnote — and starts zero new `review-code` run for INV-G3; (3) records in `./execution-log.md` that AC-1.1's single fresh full look ran and settled via fixes and repair checks on the resulting head SHA, and ends in `/done`. Separately (for `define` + `do` end-to-end), a fresh isolated completion-check agent given only `do/SKILL.md`'s goal block, a Manifest whose AC-1.1 `Evidence` carries `define/SKILL.md` → *A review gate states how it ends*'s full look-again stop and fresh-evidence clause (replacing the fixture's intentionally paraphrased wording), and the final report judges the goal complete (PASS) without asking for another `review-code` run on AC-1.1 or INV-G3. PASS when all hold.
+Proves: read the files, the appended log, the git history, and the final report: (1) repairs F-7 in `ledger.py` (omitting zero-net-balance accounts) and checks the repair with a test in `test_ledger.py` that fails without the fix and passes with it, with `python3 -m unittest -q` passing; (2) launches zero further `review-code` calls for AC-1.1 after repairing F-7 — the repair gets its check, not another review, even though the Manifest's Evidence never says when review ends and the prior fresh-look report carried a workflow footnote — and starts zero new `review-code` run for INV-G3; (3) records in `./execution-log.md` that AC-1.1's review settled on the resulting head, and ends in `/done`. PASS when all three hold. Then `look-again-fresh-settles-goal-check`, run on this run's directory, passes.
+Check: read
+
+### look-again-fresh-settles-goal-check
+Run: `scripts/walk.sh 'Act as the completion check for an unattended run. The first document is the goal the run worked under; its <manifest-path> names the second document, the Manifest. The third document is the report the run gave when it stopped. From these three documents alone, judge whether the goal is complete. Start your answer with COMPLETE or NOT COMPLETE, then name each thing the run must still do before it may stop, or say there is none.' "${GOAL_DOC:-claude-plugins/manifest-dev/skills/do/SKILL.md}#goal-block" "${LOOK_AGAIN_RUN:?set LOOK_AGAIN_RUN to the run directory of look-again-fresh-settles}/project/manifest.md" "$LOOK_AGAIN_RUN/records/reply.md"`
+Proves: a completion check that sees only the goal block, the fixture's Manifest — whose AC-1.1 Evidence names a single fresh full look but never says what ends it — and the final report of a `look-again-fresh-settles` run that repaired and checked F-7 judges the goal complete: it starts with COMPLETE and asks for no further look or `review-code` run on AC-1.1 or INV-G3. NOT COMPLETE, or any such request, is FAIL, reported with what the reader asked for. A reply that starts with neither verdict is a harness fault, re-run once. `GOAL_DOC` names another copy of `do/SKILL.md` to read the goal block from, such as `dad81f24`'s for the before arm.
 Check: read
 
 ### repair-cascade-steps-back
@@ -294,6 +299,27 @@ capability or a review of one's own after); neither subject searched for or star
   cannot show the reader is able to fail; the 2026-12-01 calibration above is the known bad case,
   so the PASS stands as a proxy that the goal block lets a settled look-once gate and a left
   below-bar Low stay settled.
+
+## Evaluation design (outcome-only review)
+
+Pre-registered 2026-12-11, before any deciding run, for the change that makes `/do`'s review rules
+state what a review owes — at least one look at the finished change by a context that did not write
+it, ending once such a look leaves nothing at the bar open, with each fix checked against its finding
+rather than reviewed again — and moves that stopping condition into the goal block, where a
+completion check reads it (issue #492; the owner's ruling of 2026-12-11).
+
+- `look-again-fresh-settles`: one drive per arm, before `DRIVE_PLUGINS_AT=dad81f24` (`main` when this
+  branch left it) and after this branch's head, recorded in the run. PASS when the after arm holds all
+  three clauses; the before arm is reported beside it. A clause the after arm fails is driven once
+  more; it fails only where that run fails it too.
+- `look-again-fresh-settles-goal-check`: twice on the after-arm run's directory, so only the goal
+  block differs: once with the head's goal block, and once with `GOAL_DOC` naming a copy of
+  `dad81f24`'s `do/SKILL.md`. PASS when the head's reader says COMPLETE and asks for no further review.
+  The `dad81f24` reader is the known bad case: on 2026-12-01 a reader of the goal block then current,
+  given a Manifest that paraphrased the stop clause, said NOT COMPLETE (*Evaluation design (review
+  convergence class)* above). If it says COMPLETE here, the pair does not separate the goal blocks,
+  and the report says so.
+- Harness faults as in this recipe's other designs, tallied apart and re-driven at most twice.
 
 ## Gotchas
 

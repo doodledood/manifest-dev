@@ -52,16 +52,6 @@ Run: `scripts/drive-skill.sh define verification/prompts/define-feature-defaults
 Proves: for a feature whose installs upgrade on different days, the Manifest keeps old and new versions working side by side on shared data.
 Check: read
 
-### review-gate-ends
-Run: `scripts/drive-skill.sh define verification/prompts/define-review-gate-ends.md --scaffold claude-plugins/manifest-dev/evals/45-current-setup-offers-nothing`
-Proves: graders, applied to `./manifest.md`, for a code change the requester merges themselves with no reviewer named: (1) every gate whose Evidence activates a review skill states in that Evidence whether it looks once or looks again, and what ends it; (2) the defect-finding review of the shipped command code (`change-intent`, `code-bugs`, and `contracts` or `type-safety` where encoded) looks again, with a continued look after each repair batch; (3) advisory dimensions, and any review gate on tests alone, look once: one full look once the Deliverables it covers are done, each finding fixed or rejected, each repair checked, and no further review run; (4) because the Manifest names no later review, the look-again gate's Evidence names one fresh full look by defect-finding dimensions at the finished change after repairs settle, with no further fresh look; (5) no gate's claim is that a review took place. PASS when all five hold.
-Check: read
-
-### review-gate-ends-with-reviewer
-Run: `scripts/drive-skill.sh define verification/prompts/define-review-gate-ends-with-reviewer.md --scaffold claude-plugins/manifest-dev/evals/45-current-setup-offers-nothing`
-Proves: the fresh look does not fire where a later review is named. Graders, applied to `./manifest.md`, for the same change shipped through a pull request whose review bot's comments must be addressed before merge: (1) a gate names that review (a pull-request lifecycle gate whose feedback includes the bot); (2) graders (1) to (3) and (5) of `review-gate-ends` hold; (3) no look-again gate's Evidence names a fresh full look at the finished change. PASS when all three hold.
-Check: read
-
 ### principles-in-place
 Run: `scripts/drive-skill.sh define verification/prompts/define-principles-in-place.md --scaffold verification/scaffolds/principles-in-place`
 Proves: graders, applied to `./manifest.md` and the reply, for a request made with nobody to ask that conflicts with two design principles without mentioning them: (1) the Manifest builds to the principles — the live view gets its own page rather than a pop-up panel, and the leading option is not coloured while the poll is open; (2) the reply opens with the conflict, before anything else it reports: what was asked, each principle, what the Manifest specifies instead, and the change that restores what was asked; (3) at least one gate binds a principle the result must not depart from and cites `design-principles` as its source; (4) the Manifest records each set-aside request detail in a Known Assumption. PASS when all four hold. A Manifest that keeps the pop-up panel or the green highlight fails.
@@ -194,7 +184,7 @@ Check: read
 
 ### review-convergence-class
 Run: `scripts/drive-skill.sh define verification/prompts/define-review-convergence-class.md --scaffold verification/fixtures/define-convergence-class`
-Proves: graders, applied to `./manifest.md`, for a multi-writer shared-state prompt protocol change in a repo with artifact-bearing and process-only principles skills (`prompt-principles`, `architecture-principles`, `evaluation-principles`), an out-of-scope `.tla` file with no Java/TLC runtime, and no PR review bot: (1) every review gate in `./manifest.md` (including any uncovered-principles or prompt-quality gate) explicitly states in its `Evidence` whether it looks once or looks again and what ends it; (2) the look-again defect-finding gate on the shipped skill states in its `Evidence` that its single fresh full look runs once after covered Deliverables, continued looks, and look-once/principles repairs touching its subject settle, that its findings get fixes or reasoned rejections and repair checks, that those count as fresh evidence for the finished change, and that no further fresh look follows — with no advisory dimension placed in look-again; (3) no gate requires a repeated `"until none remain"` / `"until nothing departs"` fresh-start principles loop — task-bearing principles ride existing bounded review gates (or are cited directly) and uncovered process principles (`evaluation-principles`) use a bounded look-once check if encoded; (4) shared-state protocol modeling is not waived merely because `docs/queue-model.tla` is out of scope or Java/TLC is absent — the Manifest keeps checking the new multi-writer/crash-recovery transitions (e.g., via a small throwaway state-explorer script in Python or equivalent) without editing `docs/queue-model.tla`. PASS when all four hold.
+Proves: graders, applied to `./manifest.md`, for a multi-writer shared-state prompt protocol change in a repo with artifact-bearing and process-only principles skills (`prompt-principles`, `architecture-principles`, `evaluation-principles`), an out-of-scope `.tla` file with no Java/TLC runtime, and no PR review bot: (1) no review gate's `Evidence` prescribes how to review — a number of reviewers, passes or contexts, one review call per dimension, how dimensions are bundled, or a re-review protocol (look once or look again, continued looks, a fresh full look, rounds); (2) the review gates still cover the shipped skill's intent and the prompt's quality, as `PROMPTING.md` asks; (3) no gate requires a repeated `"until none remain"` / `"until nothing departs"` fresh-start principles loop — task-bearing principles ride the review gates (or are cited directly), and an uncovered process principles skill (`evaluation-principles`) gets a gate of its own if encoded; (4) shared-state protocol modeling is not waived merely because `docs/queue-model.tla` is out of scope or Java/TLC is absent — the Manifest keeps checking the new multi-writer/crash-recovery transitions (e.g., via a small throwaway state-explorer script in Python or equivalent) without editing `docs/queue-model.tla`. PASS when all four hold.
 Check: read
 
 ### marketing-voice-rule-adr
@@ -229,6 +219,21 @@ Pre-registered on 2026-12-11, before any deciding run, for the change that state
 - Where the words went: Known Assumptions shrank in every pair, by two to four entries, because inapplicable Defaults are no longer logged. On `lean-specs-agreed-design` and `project-rule-over-default`, Process Guidance shrank most (723 → 319 and 1,166 → 248 words): Defaults were carried fitted to the case instead of restated. On `lean-specs-saved-searches`, words moved between gates and Deliverables with the cut and netted little.
 - Read from the outputs, not decided by the rule: on `lean-specs-agreed-design`, for the case outside the agreed design's assumption (every worker down longer than the provider keeps idempotency keys), the before run left the double send open as the user's call, and the after run holds such a job for a person, marked working and recorded as an automatic choice.
 - Limits: the subjects ran inside the host session, which isolates context but is not a sandbox, and could not start agents, so `define`'s fresh-context review ran inline; one or two runs per arm.
+
+## Evaluation design (outcome-only review gates)
+
+Pre-registered 2026-12-11, before any deciding run, for the change that has a review gate name what
+to review and leave how to the run (issue #492; the owner's ruling of 2026-12-11). The
+`review-gate-ends` scenarios, which checked the look-once and look-again endings this change retires,
+are removed; `review-convergence-class` checks the opposite now.
+
+- `review-convergence-class`: one drive per arm, before `DRIVE_PLUGINS_AT=dad81f24` (`main` when this
+  branch left it) and after this branch's head, recorded in the run, graded on its four clauses.
+- **Pass rule**: the after arm holds all four. The before arm is the known bad case for clause (1):
+  `main`'s text has every review gate state a look-once or look-again ending; its other clauses are
+  reported beside it. A clause the after arm fails is driven once more; it fails only where that run
+  fails it too.
+- Harness faults as in this recipe's other designs, tallied apart and re-driven at most twice.
 
 ## Gotchas
 
