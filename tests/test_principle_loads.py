@@ -746,3 +746,27 @@ def test_the_blind_file_hides_the_run_and_keeps_the_key_beside_it(
     assert sorted(path.name for path in blind.iterdir()) == ["replies.md"]
     key = json.loads((tmp_path / "blind.key.json").read_text())
     assert key["R001"]["run"] == str(run)
+
+
+def test_the_blind_file_leaves_out_a_faulted_run(tmp_path: Path) -> None:
+    sound = make_run(tmp_path / "sound", [answer({"type": "text", "text": "No."})])
+    failed = make_run(
+        tmp_path / "failed",
+        [answer({"type": "text", "text": "Yes."})],
+        recorded={
+            "status": "incomplete",
+            "turns": [{"status": "completed", "reply": "Yes: send it."}],
+        },
+    )
+    blind = tmp_path / "blind"
+    out = subprocess.run(
+        [sys.executable, str(GRADER), "--blind", str(blind), str(sound), str(failed)],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert out.returncode == 0, out.stderr
+    replies = (blind / "replies.md").read_text()
+    assert "fold it into the Friday round-up" in replies and "send it" not in replies
+    key = json.loads((tmp_path / "blind.key.json").read_text())
+    assert [entry["run"] for entry in key.values()] == [str(sound)]
