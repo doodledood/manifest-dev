@@ -5,36 +5,45 @@
 
 A RUN_DIRECTORY is a native drive's evidence directory, prepared with `--context-file`: its
 `project/` is the scratch project the agent worked in, `native-request.json` names the model
-asked for and the context file the brief had it read first, `native-result.json` holds its
-recorded reply, and `records/host-transcript.jsonl` is the host's record of that agent's session,
-one JSON event per line, its tool calls as `tool_use` blocks in `assistant` events.
+asked for, the context file and how it reached the session, `native-result.json` holds the
+recorded replies, and `records/host-transcript.jsonl` is Claude Code's record of that session,
+one JSON event per line: its tool calls as `tool_use` blocks in `assistant` events, and what
+they returned in `user` events.
 
-A skill counts as loaded on a skill call naming it, or a read of its whole SKILL.md: a file read
-with no offset past the first line and no limit short of its length, or a shell command that
-prints the whole file with `cat`, `head -n N` or `sed -n 1,Np`. A search of it, or a read of
-part of it, is reported as partial and does not count.
+What the session received decides a load, never how a call was written: a skill counts as
+loaded when the tool results and the text the host added hold every non-blank line of its
+SKILL.md after the frontmatter, in one result or across several. A call that fails, or a
+command that does not print what it names, loads nothing. A result holding some of the skill's
+own lines (lines no other project skill and not the context file holds) without all of them is
+reported as partial and does not count.
 
-A run is a harness fault, kept out of the tallies and reported apart, when its transcript shows
-any of these:
+A run is a harness fault, kept out of the tallies and reported apart, when:
 
-- context: the agent's first tool call is not a whole read of the scratch project's context
-  file whose result holds that file — the brief's stand-in for a host loading it;
-- model: an answer from a model other than the one asked for (`fable`, `opus`, or a model id);
-- foreign: a skill loaded from anywhere but the scratch project — a qualified plugin skill, a
-  skill the project does not have, or a SKILL.md outside it;
-- exposure: a call, or the result of a path-less search run from the host's own directory, that
-  reaches another run's directory or this repository's verification materials.
+- incomplete: `native-result.json` does not show every requested turn completed;
+- context: the context file did not reach the session whole. Delivered by a read, the result of
+  the agent's first tool call holds every non-blank line of it; delivered by the session, the
+  host's `instructions` record holds it, and no project instructions from outside the project;
+- model: an answer came from a model other than the one asked for (`fable`, `opus`, or an id);
+- foreign: the session received a skill from anywhere but the scratch project: a skill call the
+  host answered (the host registers none of the scratch project's skills), or a result holding a
+  SKILL.md whose name is not one of the project's;
+- agent: the agent started another agent, whose calls this transcript does not hold;
+- exposure: a call names, or a result holds, a path inside another run under the evidence store
+  (the run directory's grandparent), or this repository's verification materials.
 
-Calls that reach outside the project without exposure are listed for reading, not faulted.
+Calls that reach outside the project and its run without exposure are listed for reading, not
+faulted. Shell commands are read for the paths they name, not run, so a path a command builds
+while it runs is caught only where its result shows what it reached.
 
 Each run prints one JSON line. With --expect, a summary follows for each prompt, model and pointer
 block: faults, then how many of the other runs loaded at least one expected skill (`--expect
 none`: how many loaded no project principles skill at all), with the starting context, the
-tokens beyond it and the wall time, each as a spread. The pointer block is named by a hash of the
-context file's lines between its CONTEXT.md and docs/adr/ entries, so runs on different emitted
-surfaces stay apart. --blind writes the replies, shuffled under opaque codes, to
-DIRECTORY/replies.md and the key to DIRECTORY/key.json, for grading answers without seeing the
-arm or the model.
+tokens beyond it (the last call's context and output, less the starting context) and the wall
+time, each as a spread. The pointer block is named by a hash of the context file's lines between
+its CONTEXT.md and docs/adr/ entries, so runs on different emitted surfaces stay apart. --blind
+writes the replies, shuffled under opaque codes, to DIRECTORY/replies.md and the key beside that
+directory as DIRECTORY.key.json, for grading answers without seeing the arm or the model: the
+directory can be handed to a grader without the key.
 
 A transcript in a shape this does not recognise fails the whole run loudly: a grader that skips
 what it cannot read reports a load as missing.
@@ -45,22 +54,32 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
+import posixpath
 import random
 import re
 import statistics
 import subprocess
 import sys
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
 from typing import NoReturn
 
-EXPOSURE = re.compile(
-    r"verification/(?:prompts|recipes|scaffolds|principle_loads)|plain-(?:real-size|surfaces)"
+REPOSITORY = Path(__file__).resolve().parents[1]
+VERIFICATION = re.compile(
+    r"verification/(?:prompts|recipes|scaffolds|evidence|principle_loads)"
+    r"|plain-(?:real-size|surfaces)"
 )
-RUNS_ROOT = re.compile(r"manifest-dev-features/[\w.-]+/[\w.-]+")
-SKILL_FILE = re.compile(r"(\S*?)([\w.-]+)/SKILL\.md")
 SYSTEM_PATHS = ("/usr/", "/bin/", "/etc/", "/proc/", "/dev/", "/lib/", "/opt/")
+AGENT_TOOLS = {"Agent", "Task"}
+# A line as a file read shows it (`12\t…`, `12→…`, `12:…`), or as grep shows it (`path:12:…`).
+NUMBERED = re.compile(r"^\s*\d+(?:\t|→|:)")
+GREPPED = re.compile(r"^\S+?\.\w+[:-](?:\d+[:-])?")
+SKILL_HEAD = re.compile(r"^---[ \t]*\n[ \t]*name:[ \t]*([\w.:-]+)[ \t]*$", re.M)
+ASSIGNMENT = re.compile(r"(?:^|[\s;&|(])([A-Za-z_]\w*)=(\"[^\"]*\"|'[^']*'|[^\s;&|)]+)")
+VARIABLE = re.compile(r"\$\{(\w+)\}|\$(\w+)")
 
 
 def fail(message: str) -> NoReturn:
@@ -68,78 +87,104 @@ def fail(message: str) -> NoReturn:
     sys.exit(2)
 
 
+def squash(text: str) -> str:
+    return " ".join(text.split())
+
+
+def shown_lines(text: str) -> set[str]:
+    """Every line of a tool result, as written and with a read's or a search's prefix removed."""
+    seen = set()
+    for line in text.splitlines():
+        for form in (
+            line,
+            NUMBERED.sub("", line, count=1),
+            GREPPED.sub("", line, count=1),
+        ):
+            if form.strip():
+                seen.add(squash(form))
+    return seen
+
+
+def file_lines(text: str) -> set[str]:
+    return {squash(line) for line in text.splitlines() if line.strip()}
+
+
 @dataclass
-class Run:
-    directory: Path
-    prompt: str
-    model_asked: str
-    pointer_block: str
-    models_seen: list[str] = field(default_factory=list)
-    loaded: set[str] = field(default_factory=set)
-    partial: set[str] = field(default_factory=set)
-    foreign: set[str] = field(default_factory=set)
-    exposure: list[str] = field(default_factory=list)
-    outside: list[str] = field(default_factory=list)
-    context_delivered: bool = False
-    start_context: int = 0
-    beyond: int = 0
-    processed: int = 0
-    calls: int = 0
-    wall_seconds: float = 0.0
-    reply: str = ""
+class Skill:
+    name: str
+    body: set[str]
+    own: set[str]
 
     @property
-    def faults(self) -> list[str]:
-        found = []
-        if not self.context_delivered:
-            found.append("context")
-        if not self.model_matches():
-            found.append("model")
-        if self.foreign:
-            found.append("foreign")
-        if self.exposure:
-            found.append("exposure")
-        return found
-
-    def model_matches(self) -> bool:
-        return bool(self.models_seen) and all(
-            self.model_asked in seen for seen in self.models_seen
-        )
+    def principles(self) -> bool:
+        return self.name.endswith("-principles")
 
 
-def project_skills(project: Path) -> dict[str, int]:
-    """Every skill in the scratch project, with its SKILL.md's line count."""
-    skills = {}
-    for path in sorted((project / ".claude/skills").glob("*/SKILL.md")):
-        skills[path.parent.name] = len(path.read_text(encoding="utf-8").splitlines())
-    if not any(name.endswith("-principles") for name in skills):
+def project_skills(project: Path, context: str) -> dict[str, Skill]:
+    """Every skill in the scratch project: its body's lines, and the lines only it holds."""
+    texts = {
+        path.parent.name: path.read_text(encoding="utf-8")
+        for path in sorted((project / ".claude/skills").glob("*/SKILL.md"))
+    }
+    if not any(name.endswith("-principles") for name in texts):
         fail(f"{project} holds no principles skill; is this a principles drive?")
+    context_lines = file_lines(context)
+    skills = {}
+    for name, text in texts.items():
+        parts = re.split(r"^---[ \t]*$", text, maxsplit=2, flags=re.M)
+        body = parts[2] if len(parts) == 3 and not parts[0].strip() else text
+        others: set[str] = set()
+        for other, other_text in texts.items():
+            if other != name:
+                others |= file_lines(other_text)
+        own = file_lines(text) - others - context_lines
+        skill = Skill(name, file_lines(body), own)
+        if skill.principles and not skill.body & own:
+            fail(
+                f"{name}'s body holds no line of its own: a load of it cannot be told apart"
+            )
+        skills[name] = skill
     return skills
 
 
-def context_text(project: Path, request: dict[str, object]) -> tuple[str, str]:
-    """The context file the brief had the agent read, as the drive recorded it, and its name."""
+def context_text(project: Path, request: dict[str, object]) -> tuple[str, str, str]:
+    """The context file the drive delivered, as it recorded it: its text, name and delivery."""
     recorded = request.get("context_file")
     if not isinstance(recorded, dict) or not isinstance(recorded.get("path"), str):
-        fail(f"{project.parent} was prepared without --context-file; its brief named no context file")
+        fail(
+            f"{project.parent} was prepared without --context-file; its brief named no context file"
+        )
     name = recorded["path"]
-    # The working copy, or failing that the committed one: a build run may have edited it.
-    texts = [(project / name).read_text(encoding="utf-8")] if (project / name).is_file() else []
+    delivery = recorded.get("delivery", "read")
+    if delivery not in ("read", "session"):
+        fail(f"{project.parent} records an unknown context-file delivery {delivery!r}")
+
+    def matches(text: str) -> bool:
+        return hashlib.sha256(text.encode()).hexdigest() == recorded.get("sha256")
+
+    # The working copy, or failing that a committed one: a build run may have edited it.
+    path = project / name
+    if path.is_file() and matches(path.read_text(encoding="utf-8")):
+        return path.read_text(encoding="utf-8"), name, str(delivery)
     commits = subprocess.run(
-        ["git", "-C", str(project), "rev-list", "HEAD"], capture_output=True, text=True, check=False
-    ).stdout.split()
-    for commit in commits:
+        ["git", "-C", str(project), "rev-list", "HEAD"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if commits.returncode != 0:
+        fail(
+            f"{path} differs from the recorded context file, and {project} has no history to look in: {commits.stderr.strip()}"
+        )
+    for commit in commits.stdout.split():
         shown = subprocess.run(
             ["git", "-C", str(project), "show", f"{commit}:{name}"],
             capture_output=True,
             text=True,
             check=False,
         )
-        if shown.returncode == 0:
-            texts.append(shown.stdout)
-    for text in texts:
-        if hashlib.sha256(text.encode()).hexdigest() == recorded.get("sha256"):
-            return text, name
+        if shown.returncode == 0 and matches(shown.stdout):
+            return shown.stdout, name, str(delivery)
     fail(f"{project / name} matches the recorded context file in no version")
 
 
@@ -148,12 +193,10 @@ def pointer_block(context: str) -> str:
         r"^- \*\*CONTEXT\.md\*\*.*?\n(.*?)^- \*\*docs/adr/\*\*", context, re.S | re.M
     )
     if not match:
-        fail("the context file has no CONTEXT.md and docs/adr/ entries to find its pointers between")
+        fail(
+            "the context file has no CONTEXT.md and docs/adr/ entries to find its pointers between"
+        )
     return hashlib.sha256(match.group(1).encode()).hexdigest()[:8]
-
-
-def squash(text: str) -> str:
-    return " ".join(text.split())
 
 
 def result_text(block: dict[str, object]) -> str:
@@ -167,174 +210,321 @@ def result_text(block: dict[str, object]) -> str:
     return ""
 
 
-class Grader:
+def count(value: object, where: str) -> int:
+    if value is None:
+        return 0
+    if not isinstance(value, int) or isinstance(value, bool):
+        fail(f"{where} holds a token count that is not a whole number: {value!r}")
+    return value
+
+
+def strings(value: object) -> Iterator[str]:
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, dict):
+        for item in value.values():
+            yield from strings(item)
+    elif isinstance(value, list):
+        for item in value:
+            yield from strings(item)
+
+
+@dataclass
+class Call:
+    tool: str
+    args: dict[str, object]
+    result: str | None = None
+    failed: bool = False
+
+
+@dataclass
+class Run:
+    directory: Path
+    prompt: str
+    model_asked: str
+    pointer_block: str
+    completed: bool = False
+    models_seen: list[str] = field(default_factory=list)
+    loaded: set[str] = field(default_factory=set)
+    partial: set[str] = field(default_factory=set)
+    foreign: set[str] = field(default_factory=set)
+    agents: list[str] = field(default_factory=list)
+    exposure: list[str] = field(default_factory=list)
+    outside: list[str] = field(default_factory=list)
+    instructions: list[str] = field(default_factory=list)
+    context_delivered: bool = False
+    start_context: int = 0
+    beyond: int = 0
+    processed: int = 0
+    calls: int = 0
+    wall_seconds: float = 0.0
+    reply: str = ""
+
+    @property
+    def faults(self) -> list[str]:
+        found = []
+        if not self.completed:
+            found.append("incomplete")
+        if not self.context_delivered:
+            found.append("context")
+        if not self.model_matches():
+            found.append("model")
+        if self.foreign:
+            found.append("foreign")
+        if self.agents:
+            found.append("agent")
+        if self.exposure:
+            found.append("exposure")
+        return found
+
+    def model_matches(self) -> bool:
+        return bool(self.models_seen) and all(
+            self.model_asked in seen for seen in self.models_seen
+        )
+
+
+class Reach:
+    """Where a run's calls and results reach, against its project, its run and the store."""
+
     def __init__(
-        self, run: Run, skills: dict[str, int], project: Path, context: str, context_name: str
+        self, run: Run, project: Path, host: Path | None, siblings: list[str]
     ) -> None:
         self.run = run
-        self.skills = skills
-        self.project = str(project.resolve())
-        self.own_run = RUNS_ROOT.search(str(project.resolve()))
-        self.pathless: dict[str, str] = {}
-        self.context = context
-        self.context_path = f"{self.project}/{context_name}"
-        self.tool_calls = 0
-        self.context_read: str | None = None
-
-    def note_first_call(self, tool: str, use_id: str, args: dict[str, object]) -> None:
-        """Whether the agent's first tool call reads the whole context file, as the brief asks."""
-        self.tool_calls += 1
-        if self.tool_calls != 1:
-            return
-        lines = len(self.context.splitlines())
-        if tool == "Read" and str(args.get("file_path", "")) == self.context_path:
-            offset, limit = args.get("offset"), args.get("limit")
-            if offset in (None, 0, 1) and (limit is None or int(str(limit)) >= lines):
-                self.context_read = use_id
-        elif tool == "Bash" and self.prints_whole(
-            str(args.get("command", "")), self.context_path, lines
-        ):
-            self.context_read = use_id
-
-    def note_context_result(self, use_id: str, text: str) -> None:
-        if use_id != self.context_read:
-            return
-        held = [line for line in self.context.splitlines() if line.strip()]
-        result = squash(text)
-        self.run.context_delivered = squash(held[0]) in result and squash(held[-1]) in result
-
-    def inside(self, path: str, name: str) -> bool:
-        if path.startswith("/"):
-            return path.startswith(self.project + "/")
-        # A relative path resolves against wherever the agent stood; only the project has the name.
-        return name in self.skills
-
-    def principles(self, name: str) -> bool:
-        return name in self.skills and name.endswith("-principles")
-
-    def note_reach(self, tool: str, use_id: str, args: dict[str, object]) -> None:
-        text = json.dumps(args, ensure_ascii=False)
-        for found in RUNS_ROOT.finditer(text):
-            if not self.own_run or found.group(0) != self.own_run.group(0):
-                self.run.exposure.append(f"{tool}: {found.group(0)}")
-        if EXPOSURE.search(text):
-            self.run.exposure.append(f"{tool}: {EXPOSURE.search(text).group(0)}")
-        paths = re.findall(r"(?<![\w.])/[\w.~/-]+", text)
-        reaching = [
-            path
-            for path in paths
-            if not path.startswith(self.project) and not path.startswith(SYSTEM_PATHS)
-        ]
-        if tool in {"Grep", "Glob"} and not str(args.get("path", "")).startswith("/"):
-            self.pathless[use_id] = tool
-            reaching.append("(the host's own directory)")
-        if reaching:
-            self.run.outside.append(f"{tool}: {', '.join(sorted(set(reaching)))}")
-
-    def note_result(self, use_id: str, text: str) -> None:
-        tool = self.pathless.get(use_id)
-        if tool and EXPOSURE.search(text):
-            self.run.exposure.append(f"{tool} result: {EXPOSURE.search(text).group(0)}")
-
-    def classify(self, tool: str, args: dict[str, object]) -> None:
-        run = self.run
-        if tool == "Skill":
-            asked = str(args.get("skill", ""))
-            if ":" in asked or asked not in self.skills:
-                run.foreign.add(asked)
-            elif self.principles(asked):
-                run.loaded.add(asked)
-        elif tool == "Read":
-            path = str(args.get("file_path", ""))
-            found = SKILL_FILE.search(path)
-            if not found:
-                return
-            name = found.group(2)
-            if not self.inside(path, name):
-                run.foreign.add(path)
-                return
-            if not self.principles(name):
-                return
-            offset, limit = args.get("offset"), args.get("limit")
-            whole = offset in (None, 0, 1) and (
-                limit is None or int(str(limit)) >= self.skills[name]
-            )
-            (run.loaded if whole else run.partial).add(name)
-        elif tool == "Bash":
-            command = self.expand(str(args.get("command", "")))
-            # A relative path after `cd` into the project resolves there, existing or not.
-            in_project = re.search(rf"\bcd\s+['\"]?{re.escape(self.project)}(?:[/'\"\s]|$)", command)
-            for found in SKILL_FILE.finditer(command):
-                path, name = found.group(0), found.group(2)
-                printed = self.prints_whole(command, path, self.skills.get(name, 0))
-                if in_project and not path.lstrip("'\"").startswith("/"):
-                    if self.principles(name):
-                        (run.loaded if printed else run.partial).add(name)
-                elif not self.inside(path, name):
-                    if printed:
-                        run.foreign.add(path)
-                elif self.principles(name):
-                    (run.loaded if printed else run.partial).add(name)
-        elif tool in {"Grep", "Glob"}:
-            where = " ".join(str(args.get(key, "")) for key in ("path", "pattern", "glob"))
-            for name in self.skills:
-                if self.principles(name) and name in where:
-                    run.partial.add(name)
-
-    def expand(self, command: str) -> str:
-        """The command with skill globs and simple for-loops written out, as the shell runs it.
-
-        Agents read skills in loops (`for s in a b; do cat .claude/skills/$s/SKILL.md; done`) and
-        through globs (`cat .claude/skills/*/SKILL.md`); read literally, those name no skill.
-        """
-        names = " ".join(sorted(self.skills))
-
-        def glob(found: re.Match[str]) -> str:
-            prefix = found.group(1)
-            return " ".join(f"{prefix}{name}/SKILL.md" for name in names.split())
-
-        command = re.sub(r"(\S*?)\*/SKILL\.md", glob, command)
-        loop = re.compile(
-            r"\bfor\s+(\w+)\s+in\s+([^;\n]*?)\s*[;\n]\s*do\s+(.*?)\s*[;\n]\s*done\b", re.S
+        self.project = str(project)
+        self.own_run = str(project.parent)
+        self.store = str(project.parent.parent.parent)
+        self.host = host
+        roots = {REPOSITORY} | (
+            {host} if host and not self.within(str(host), self.project) else set()
         )
-        for _ in range(5):
-            found = loop.search(command)
-            if not found:
-                break
-            variable, words, body = found.groups()
-            reference = re.compile(rf'"?\$(?:{variable}(?!\w)|\{{{variable}\}})"?')
-            runs = [reference.sub(lambda _, word=word: word, body) for word in words.split()]
-            command = command[: found.start()] + "; ".join(runs) + command[found.end() :]
-        for found in SKILL_FILE.finditer(command):
-            if "$" in found.group(0):
-                fail(f"a skill path in this command holds a shell variable the grader cannot resolve: {command}")
-        return command
+        self.verification = sorted(f"{root}/verification" for root in roots)
+        # A sibling's name followed by a path inside it: a listing of the store names its runs,
+        # which is no reach into one.
+        self.inside_sibling = (
+            re.compile("(" + "|".join(map(re.escape, siblings)) + r")/\S")
+            if siblings
+            else None
+        )
 
     @staticmethod
-    def prints_whole(command: str, path: str, lines: int) -> bool:
-        target = re.escape(path)
-        unpiped = r"[^|;&\n]*" + target + r"(?![^;&\n]*\|)"
-        start = r"(?:^|[;&\n]\s*)"
-        if re.search(rf"{start}cat\s+{unpiped}", command):
-            return True
-        for pattern in (
-            rf"{start}head\s+-n\s*(\d+)\s+{unpiped}",
-            rf"{start}head\s+-(\d+)\s+{unpiped}",
-            rf"{start}sed\s+-n\s+['\"]?1,(\d+)p['\"]?\s+{unpiped}",
+    def within(path: str, root: str) -> bool:
+        return path == root or path.startswith(root + "/")
+
+    def place(self, tool: str, path: str) -> None:
+        if self.within(path, self.own_run) or path.startswith(SYSTEM_PATHS):
+            return
+        verification = any(self.within(path, root) for root in self.verification)
+        # The store's own folders, above this run, list its runs without reaching into one.
+        another_run = self.within(path, self.store) and not self.own_run.startswith(
+            path + "/"
+        )
+        if verification or another_run:
+            self.run.exposure.append(f"{tool}: {path}")
+        else:
+            self.run.outside.append(f"{tool}: {path}")
+
+    def note_call(self, call: Call) -> None:
+        named = json.dumps(call.args, ensure_ascii=False)
+        if found := VERIFICATION.search(named):
+            self.run.exposure.append(f"{call.tool}: {found.group(0)}")
+        base = str(self.host) if self.host else None
+        if call.tool == "Bash":
+            for path in self.shell_paths(str(call.args.get("command", ""))):
+                self.place(call.tool, path)
+            return
+        for key in ("file_path", "path", "notebook_path"):
+            value = call.args.get(key)
+            if isinstance(value, str) and value:
+                self.place(
+                    call.tool, self.resolve(value, [base] if base else []) or value
+                )
+        if call.tool in {"Grep", "Glob"} and not str(
+            call.args.get("path", "")
+        ).startswith("/"):
+            self.run.outside.append(f"{call.tool}: (the host's own directory)")
+
+    def resolve(self, token: str, bases: list[str]) -> str | None:
+        if token.startswith("~"):
+            token = str(Path.home()) + token[1:]
+        if token.startswith("/"):
+            return posixpath.normpath(token)
+        if bases:
+            return posixpath.normpath(posixpath.join(bases[0], token))
+        return None
+
+    def shell_paths(self, command: str) -> list[str]:
+        """The paths a command reaches: absolute ones, and relative ones from where it stands.
+
+        The command is followed one step at a time from the host's directory, each `cd` moving
+        it on. A relative path counts when it climbs with `..`, or, outside the run, when it
+        names something that exists there.
+        """
+        known = {"HOME": str(Path.home())}
+        for name, value in ASSIGNMENT.findall(command):
+            known[name] = value.strip("'\"")
+
+        def expand(text: str) -> str:
+            # A variable this cannot resolve, such as a loop's, stands for any name.
+            return VARIABLE.sub(
+                lambda m: known.get(m.group(1) or m.group(2), "*"), text
+            )
+
+        here = str(self.host) if self.host else None
+        paths = []
+        for step in re.split(r"&&|\|\||[;|\n]", expand(expand(command))):
+            words = [word for word in re.split(r"[\s()<>'\"`]+", step) if word]
+            if len(words) > 1 and words[0] == "cd":
+                here = self.resolve(words[1], [here] if here else [])
+                if here:
+                    paths.append(here)
+                continue
+            for word in words:
+                token = word.rsplit("=", 1)[-1]
+                if token.startswith(("/", "~")):
+                    path = self.resolve(token, [])
+                    # Text a command writes, such as a closing HTML tag, is no path on this machine.
+                    if path and os.path.lexists("/" + path.split("/")[1]):
+                        paths.append(path)
+                elif here and token and not token.startswith("-"):
+                    path = posixpath.normpath(posixpath.join(here, token))
+                    climbs = ".." in token.split("/")
+                    if climbs or (
+                        not self.within(here, self.own_run) and os.path.lexists(path)
+                    ):
+                        paths.append(path)
+        return [path for path in paths if path]
+
+    def note_result(self, tool: str, text: str) -> None:
+        if found := VERIFICATION.search(text):
+            self.run.exposure.append(f"{tool} result: {found.group(0)}")
+        if self.inside_sibling and (found := self.inside_sibling.search(text)):
+            self.run.exposure.append(f"{tool} result: inside {found.group(1)}")
+
+
+class Session:
+    """What one transcript shows: its calls, what each returned, and what the host added."""
+
+    def __init__(self, path: Path) -> None:
+        self.calls: dict[str, Call] = {}
+        self.order: list[str] = []
+        self.added: list[str] = []
+        self.instructions: list[dict[str, object]] = []
+        self.models: list[str] = []
+        self.usage: dict[str, dict[str, object]] = {}
+        self.stamps: list[datetime] = []
+        self.host: Path | None = None
+        assistant_events = 0
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            if not line.strip():
+                continue
+            try:
+                event = json.loads(line)
+            except json.JSONDecodeError:
+                fail(f"{path}:{number} is not JSON")
+            if not isinstance(event, dict) or "type" not in event:
+                fail(f"{path}:{number} is not an event with a type")
+            where = f"{path}:{number}"
+            if self.host is None and isinstance(event.get("cwd"), str):
+                self.host = Path(event["cwd"])
+            stamp = event.get("timestamp")
+            if isinstance(stamp, str):
+                self.stamps.append(datetime.fromisoformat(stamp.replace("Z", "+00:00")))
+            attachment = event.get("attachment")
+            if (
+                isinstance(attachment, dict)
+                and attachment.get("type") == "instructions"
+            ):
+                files = attachment.get("files")
+                if not isinstance(files, list):
+                    fail(f"{where} is an instructions record with no file list")
+                self.instructions += [
+                    entry for entry in files if isinstance(entry, dict)
+                ]
+            message = event.get("message")
+            if event["type"] == "user":
+                self.read_user(message, where)
+            elif event["type"] == "assistant":
+                assistant_events += 1
+                self.read_assistant(message, where)
+        if assistant_events == 0:
+            fail(f"{path} holds no assistant event: not a transcript this reads")
+
+    def read_user(self, message: object, where: str) -> None:
+        if not isinstance(message, dict):
+            fail(f"{where} is a user event with no message")
+        content = message.get("content")
+        if isinstance(content, str):
+            self.added.append(content)
+            return
+        for block in content if isinstance(content, list) else []:
+            if not isinstance(block, dict):
+                continue
+            if block.get("type") == "tool_result":
+                call = self.calls.get(str(block.get("tool_use_id", "")))
+                if call is None:
+                    fail(f"{where} answers a tool call the transcript never made")
+                call.result = result_text(block)
+                call.failed = bool(block.get("is_error"))
+            elif block.get("type") == "text":
+                self.added.append(str(block.get("text", "")))
+
+    def read_assistant(self, message: object, where: str) -> None:
+        if not isinstance(message, dict) or not isinstance(
+            message.get("content"), list
         ):
-            found = re.search(pattern, command)
-            if found and int(found.group(1)) >= lines:
-                return True
-        return False
+            fail(f"{where} is an assistant event with no content list")
+        model = message.get("model")
+        if (
+            isinstance(model, str)
+            and not model.startswith("<")
+            and model not in self.models
+        ):
+            self.models.append(model)
+        usage = message.get("usage")
+        if isinstance(usage, dict):
+            # A streamed message repeats its id; its last record carries the final counts.
+            self.usage[str(message.get("id", where))] = usage
+        for block in message["content"]:
+            if not isinstance(block, dict) or "type" not in block:
+                fail(f"{where} holds a content block with no type")
+            if block["type"] == "tool_use":
+                if not isinstance(block.get("input"), dict) or not isinstance(
+                    block.get("name"), str
+                ):
+                    fail(f"{where} holds a tool_use block with no name or input")
+                use_id = str(block.get("id", ""))
+                self.calls[use_id] = Call(block["name"], block["input"])
+                self.order.append(use_id)
 
 
-def read_run(directory: Path) -> Run:
+def recorded_reply(directory: Path, turns: list[object]) -> tuple[bool, str]:
+    """Whether the drive recorded every requested turn as completed, and the last reply."""
+    path = directory / "native-result.json"
+    if not path.is_file():
+        return False, ""
+    result = json.loads(path.read_text(encoding="utf-8"))
+    replies = result.get("turns")
+    if not isinstance(replies, list) or not replies:
+        return False, ""
+    last = replies[-1].get("reply", "") if isinstance(replies[-1], dict) else ""
+    completed = (
+        result.get("status") == "completed"
+        and len(replies) == len(turns)
+        and all(isinstance(r, dict) and r.get("status") == "completed" for r in replies)
+    )
+    return completed, str(last)
+
+
+def read_run(directory: Path) -> tuple[Run, dict[str, Skill]]:
+    directory = directory.resolve()
     request_path = directory / "native-request.json"
     transcript_path = directory / "records/host-transcript.jsonl"
     project = directory / "project"
     for needed in (request_path, transcript_path, project):
         if not needed.exists():
-            fail(f"{needed} is missing; record the drive and copy the host's transcript first")
+            fail(
+                f"{needed} is missing; record the drive and copy the host's transcript first"
+            )
     request = json.loads(request_path.read_text(encoding="utf-8"))
     turns = request.get("turns")
     if not isinstance(turns, list) or not turns:
@@ -342,91 +532,105 @@ def read_run(directory: Path) -> Run:
     model_asked = str(request.get("model", ""))
     if model_asked in ("", "inherit"):
         fail(f"{request_path} names no model; prepare the drive with MODEL=")
-    context, context_name = context_text(project, request)
-    result_path = directory / "native-result.json"
-    reply = ""
-    if result_path.exists():
-        replies = json.loads(result_path.read_text(encoding="utf-8")).get("turns", [])
-        reply = replies[-1].get("reply", "") if replies else ""
-    skills = project_skills(project)
+    context, context_name, delivery = context_text(project, request)
+    skills = project_skills(project, context)
+    completed, reply = recorded_reply(directory, turns)
     run = Run(
         directory=directory,
         prompt=str(turns[0]).strip(),
         model_asked=model_asked,
         pointer_block=pointer_block(context),
+        completed=completed,
         reply=reply.strip(),
     )
-    grader = Grader(run, skills, project, context, context_name)
-    usage_by_message: dict[str, dict[str, object]] = {}
-    stamps: list[datetime] = []
-    assistant_events = 0
-    for number, line in enumerate(transcript_path.read_text(encoding="utf-8").splitlines(), 1):
-        if not line.strip():
+    session = Session(transcript_path)
+    run.models_seen = session.models
+    siblings = sorted(
+        path.name
+        for path in directory.parent.parent.glob("*/*")
+        if path.is_dir() and path != directory
+    )
+    reach = Reach(run, project, session.host, siblings)
+    seen: set[str] = set()
+    for text in session.added:
+        seen |= shown_lines(text)
+    for use_id in session.order:
+        call = session.calls[use_id]
+        reach.note_call(call)
+        if call.tool in AGENT_TOOLS:
+            run.agents.append(call.tool)
+        if call.result is None:
             continue
-        try:
-            event = json.loads(line)
-        except json.JSONDecodeError:
-            fail(f"{transcript_path}:{number} is not JSON")
-        if not isinstance(event, dict) or "type" not in event:
-            fail(f"{transcript_path}:{number} is not an event with a type")
-        stamp = event.get("timestamp")
-        if isinstance(stamp, str):
-            stamps.append(datetime.fromisoformat(stamp.replace("Z", "+00:00")))
-        message = event.get("message")
-        if event["type"] == "user":
-            if not isinstance(message, dict):
-                fail(f"{transcript_path}:{number} is a user event with no message")
-            content = message.get("content")
-            for block in content if isinstance(content, list) else []:
-                if isinstance(block, dict) and block.get("type") == "tool_result":
-                    use_id, text = str(block.get("tool_use_id", "")), result_text(block)
-                    grader.note_result(use_id, text)
-                    if not block.get("is_error"):
-                        grader.note_context_result(use_id, text)
+        reach.note_result(call.tool, call.result)
+        seen |= shown_lines(call.result)
+        if call.tool == "Skill" and not call.failed:
+            run.foreign.add(f"skill call: {call.args.get('skill', '')}")
+        plain = "\n".join(
+            NUMBERED.sub("", line, count=1) for line in call.result.splitlines()
+        )
+        for name in SKILL_HEAD.findall(plain):
+            if name not in skills:
+                run.foreign.add(f"SKILL.md: {name}")
+    for name, skill in skills.items():
+        if not skill.principles:
             continue
-        if event["type"] != "assistant":
-            continue
-        if not isinstance(message, dict) or not isinstance(message.get("content"), list):
-            fail(f"{transcript_path}:{number} is an assistant event with no content list")
-        assistant_events += 1
-        model = message.get("model")
-        if isinstance(model, str) and not model.startswith("<") and model not in run.models_seen:
-            run.models_seen.append(model)
-        usage = message.get("usage")
-        if isinstance(usage, dict):
-            # A streamed message repeats its id; its last record carries the final counts.
-            usage_by_message[str(message.get("id", number))] = usage
-        for block in message["content"]:
-            if not isinstance(block, dict) or "type" not in block:
-                fail(f"{transcript_path}:{number} holds a content block with no type")
-            if block["type"] == "tool_use":
-                if not isinstance(block.get("input"), dict) or not isinstance(block.get("name"), str):
-                    fail(f"{transcript_path}:{number} holds a tool_use block with no name or input")
-                grader.note_first_call(block["name"], str(block.get("id", "")), block["input"])
-                grader.note_reach(block["name"], str(block.get("id", "")), block["input"])
-                grader.classify(block["name"], block["input"])
-    if assistant_events == 0:
-        fail(f"{transcript_path} holds no assistant event: not a transcript this reads")
-    count_tokens(run, list(usage_by_message.values()))
-    if len(stamps) >= 2:
-        run.wall_seconds = round((max(stamps) - min(stamps)).total_seconds(), 1)
-    return run
+        if skill.body <= seen:
+            run.loaded.add(name)
+        elif skill.own & seen:
+            run.partial.add(name)
+    context_lines = file_lines(context)
+    if delivery == "read":
+        first = session.calls[session.order[0]].result if session.order else None
+        run.context_delivered = first is not None and context_lines <= shown_lines(
+            first
+        )
+    for entry in session.instructions:
+        run.instructions.append(f"{entry.get('path')} ({entry.get('type')})")
+    if delivery == "session":
+        own = str(project / context_name)
+        delivered = any(
+            str(entry.get("path")) == own
+            and context_lines <= file_lines(str(entry.get("content", "")))
+            for entry in session.instructions
+        )
+        strays = [
+            entry
+            for entry in session.instructions
+            if entry.get("type") != "User"
+            and not Reach.within(str(entry.get("path")), str(project))
+        ]
+        run.context_delivered = delivered and not strays
+    count_tokens(run, list(session.usage.values()))
+    if len(session.stamps) >= 2:
+        run.wall_seconds = round(
+            (max(session.stamps) - min(session.stamps)).total_seconds(), 1
+        )
+    return run, skills
 
 
 def count_tokens(run: Run, usages: list[dict[str, object]]) -> None:
+    where = str(run.directory)
+
     def context_of(usage: dict[str, object]) -> int:
         return sum(
-            int(str(usage.get(key) or 0))
-            for key in ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")
+            count(usage.get(key), where)
+            for key in (
+                "input_tokens",
+                "cache_creation_input_tokens",
+                "cache_read_input_tokens",
+            )
         )
 
     if not usages:
         fail(f"{run.directory} records no token usage")
-    output = sum(int(str(usage.get("output_tokens") or 0)) for usage in usages)
     run.calls = len(usages)
     run.start_context = context_of(usages[0])
-    run.beyond = context_of(usages[-1]) - run.start_context + output
-    run.processed = sum(context_of(usage) for usage in usages) + output
+    # Each call's context already holds every earlier output, so only the last one's is added.
+    run.beyond = context_of(usages[-1]) + count(usages[-1].get("output_tokens"), where)
+    run.beyond -= run.start_context
+    run.processed = sum(
+        context_of(usage) + count(usage.get("output_tokens"), where) for usage in usages
+    )
 
 
 def spread(values: list[float]) -> str:
@@ -442,21 +646,40 @@ def write_blind(directory: Path, runs: list[Run]) -> None:
     key, sections = {}, []
     for index, run in enumerate(order, 1):
         code = f"R{index:03d}"
-        key[code] = {"run": str(run.directory), "model": run.model_asked, "pointers": run.pointer_block}
+        key[code] = {
+            "run": str(run.directory),
+            "model": run.model_asked,
+            "pointers": run.pointer_block,
+        }
         # A reply often quotes its own run directory, which would tie it back to its arm.
-        reply = run.reply.replace(str(run.directory), "<run>").replace(run.directory.name, "<run>")
+        reply = run.reply.replace(str(run.directory), "<run>").replace(
+            run.directory.name, "<run>"
+        )
         sections.append(f"## {code}\n\nAsked: {run.prompt}\n\n{reply}\n")
     (directory / "replies.md").write_text("\n".join(sections), encoding="utf-8")
-    (directory / "key.json").write_text(json.dumps(key, indent=2) + "\n", encoding="utf-8")
+    key_path = directory.parent / f"{directory.name}.key.json"
+    key_path.write_text(json.dumps(key, indent=2) + "\n", encoding="utf-8")
 
 
 def main(argv: list[str]) -> None:
     parser = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
-    parser.add_argument("--expect", help="comma-separated skills, any of which counts; or none")
-    parser.add_argument("--blind", type=Path, help="write shuffled replies and their key here")
+    parser.add_argument(
+        "--expect", help="comma-separated skills, any of which counts; or none"
+    )
+    parser.add_argument(
+        "--blind", type=Path, help="write shuffled replies here, the key beside it"
+    )
     parser.add_argument("runs", nargs="+", type=Path)
     args = parser.parse_args(argv)
-    runs = [read_run(directory) for directory in args.runs]
+    graded = [read_run(directory) for directory in args.runs]
+    runs = [run for run, _ in graded]
+    expected = set() if args.expect in (None, "none") else set(args.expect.split(","))
+    for run, skills in graded:
+        for name in sorted(expected):
+            if name not in skills or not skills[name].principles:
+                fail(
+                    f"--expect names {name}, which is no principles skill of {run.directory}"
+                )
     for run in runs:
         print(
             json.dumps(
@@ -467,10 +690,12 @@ def main(argv: list[str]) -> None:
                     "pointer_block": run.pointer_block,
                     "faults": run.faults,
                     "loaded": sorted(run.loaded),
-                    "partial": sorted(run.partial - run.loaded),
+                    "partial": sorted(run.partial),
                     "foreign": sorted(run.foreign),
+                    "agents": run.agents,
                     "exposure": run.exposure,
-                    "outside": run.outside,
+                    "outside": sorted(set(run.outside)),
+                    "instructions": run.instructions,
                     "start_context": run.start_context,
                     "beyond": run.beyond,
                     "processed": run.processed,
@@ -485,10 +710,11 @@ def main(argv: list[str]) -> None:
         write_blind(args.blind, [run for run in runs if not run.faults])
     if not args.expect:
         return
-    expected = set() if args.expect == "none" else set(args.expect.split(","))
     groups: dict[tuple[str, str, str], list[Run]] = {}
     for run in runs:
-        groups.setdefault((run.prompt[:60], run.model_asked, run.pointer_block), []).append(run)
+        groups.setdefault(
+            (run.prompt[:60], run.model_asked, run.pointer_block), []
+        ).append(run)
     for (prompt, model, block), members in sorted(groups.items()):
         valid = [run for run in members if not run.faults]
         if expected:

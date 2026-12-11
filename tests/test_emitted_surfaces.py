@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import os
 import re
-import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -81,7 +80,7 @@ def test_the_pointer_line_and_skill_follow_the_shape(tmp_path: Path) -> None:
         "Pollbox",
         "`make test`",
         f"design:{SKILL_PATH}",
-        f"working-practice:{wp_path}",
+        f"working-practice+:{wp_path}",
     )
     assert expected_design in ctx
     assert expected_wp in ctx
@@ -97,7 +96,7 @@ def test_the_pointer_line_and_skill_follow_the_shape(tmp_path: Path) -> None:
         "Whenever you cite a principle from this skill, name the specific choice it changed, "
         "and cite only skills you read in this session." in flat(skill)
     )
-    wp_skill = render("skill", "Pollbox", "working-practice", str(lines))
+    wp_skill = render("skill", "Pollbox", "working-practice+", str(lines))
     assert "Use before deciding on or making any change in this project.'" in wp_skill
     assert (
         "Before calling any change done, check it against these principles" in wp_skill
@@ -115,7 +114,7 @@ def test_an_earlier_revision_renders_its_own_surfaces(
         "Pollbox",
         "`make test`",
         f"design:{SKILL_PATH}",
-        f"working-practice:{wp_path}",
+        f"working-practice+:{wp_path}",
         at=revision,
     )
     assert "<!-- setup-project surfaces v29 -->" in out
@@ -167,73 +166,51 @@ def test_skill_fails_loudly_on_broken_templates(tmp_path: Path) -> None:
     assert "unfilled placeholders remain in the skill shape" in res_extra.stderr
 
 
-BLOCK_SHAPE = """**The pointer block** goes in the project context file's project-surfaces section. Its lead
-line states once when to load a principles skill; under it, one line per skill:
-
-```markdown
-- **Before deciding anything here** — load the principles skill of each area it touches:
-  - **<Area>** — `<area>-principles` (`<path to its SKILL.md>`)
-```
-
-Where an area's name alone leaves unclear what it covers, its line ends with that. A skill about
-how any change is made says so in both places: its description reads "Use before deciding on or
-making any change in this project", and its line ends `— how any change here is carried out`.
-"""
-
-
-def block_checkout(tmp_path: Path) -> Path:
-    """A checkout whose PRINCIPLES_SKILLS.md writes one pointer block, not a line per area."""
-    refs_rel = Path("claude-plugins/manifest-dev/skills/setup-project/references")
-    checkout = tmp_path / "block-shape"
-    shutil.copytree(REFERENCES, checkout / refs_rel)
-    shape = (REFERENCES / "PRINCIPLES_SKILLS.md").read_text(encoding="utf-8")
-    start = shape.index("**The pointer line** goes")
-    end = shape.index(
-        "in the project.\n", shape.index("A skill about how any change")
-    ) + len("in the project.\n")
-    (checkout / refs_rel / "PRINCIPLES_SKILLS.md").write_text(
-        shape[:start] + BLOCK_SHAPE + shape[end:], encoding="utf-8"
-    )
-    return checkout
-
-
-def test_a_block_shape_renders_one_lead_over_each_areas_line(tmp_path: Path) -> None:
-    checkout = block_checkout(tmp_path)
+def test_a_plus_marks_the_any_change_area_on_any_name(tmp_path: Path) -> None:
+    """The real-size scaffold names its any-change area `delivery+`, not `working-practice`."""
     out = render(
         "context",
         "Moorline",
         "`make test`",
-        "membership:.claude/skills/membership-principles/SKILL.md:what members get",
         "assistant-evals:.claude/skills/assistant-evals-principles/SKILL.md",
         "delivery+:.claude/skills/delivery-principles/SKILL.md",
-        checkout=checkout,
+        "working-practice:.claude/skills/working-practice-principles/SKILL.md",
     )
-    expected = [
-        "- **Before deciding anything here** — load the principles skill of each area it touches:",
-        "  - **Membership** — `membership-principles` (`.claude/skills/membership-principles/SKILL.md`) — what members get",
-        "  - **Assistant evals** — `assistant-evals-principles` (`.claude/skills/assistant-evals-principles/SKILL.md`)",
-        "  - **Delivery** — `delivery-principles` (`.claude/skills/delivery-principles/SKILL.md`) — how any change here is carried out",
-    ]
     lines = out.split("\n")
-    first = lines.index(expected[0])
-    assert lines[first : first + 4] == expected
-    skill = render(
-        "skill", "Moorline", "delivery+", str(write_lines(tmp_path)), checkout=checkout
+    first = lines.index(
+        "- **Assistant-evals work** — load the `assistant-evals-principles` skill "
+        "(`.claude/skills/assistant-evals-principles/SKILL.md`) before deciding on, planning, "
+        "designing, building or reviewing it."
     )
+    assert lines[first + 1 : first + 3] == [
+        "- **Any work** — load the `delivery-principles` skill "
+        "(`.claude/skills/delivery-principles/SKILL.md`) before deciding on or changing "
+        "anything in the project.",
+        # Without the mark, a working-practice area is an area like any other.
+        "- **Working-practice work** — load the `working-practice-principles` skill "
+        "(`.claude/skills/working-practice-principles/SKILL.md`) before deciding on, planning, "
+        "designing, building or reviewing it.",
+    ]
+    skill = render("skill", "Moorline", "delivery+", str(write_lines(tmp_path)))
     assert skill.startswith(
-        "---\nname: delivery-principles\ndescription: 'Delivery principles"
+        "---\nname: delivery-principles\ndescription: 'Delivery principles for Moorline: "
+        "how its people want any change in this project carried out, and why. "
+        "Use before deciding on or making any change in this project.'"
     )
-    assert "Use before deciding on or making any change in this project.'" in skill
+    assert "Before calling any change done," in skill
 
 
-def test_a_project_with_no_principles_skill_gets_no_pointer_at_all(
-    tmp_path: Path,
-) -> None:
-    for checkout in (REPO_ROOT, block_checkout(tmp_path)):
-        out = render("context", "Moorline", "`make test`", checkout=checkout)
-        assert "-principles" not in out
-        assert "Before deciding anything here" not in out
-        assert "<" not in out.replace("<!--", "")
+def test_a_project_with_no_principles_skill_gets_no_pointer_at_all() -> None:
+    out = render("context", "Moorline", "`make test`")
+    assert "-principles" not in out
+    assert "<" not in out.replace("<!--", "")
+
+
+def test_an_unknown_revision_fails_naming_it() -> None:
+    res = run_render("conventions", at="no-such-revision")
+    assert res.returncode != 0
+    assert "SURFACES_AT=no-such-revision gives no" in res.stderr
+    assert "Traceback" not in res.stderr
 
 
 def write_lines(tmp_path: Path) -> Path:

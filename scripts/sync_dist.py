@@ -104,7 +104,7 @@ def differences(src: Path, dst: Path) -> list[str]:
         return [f"{dst}: missing"]
     found: list[str] = []
 
-    def walk(cmp: filecmp.dircmp, rel: Path) -> None:
+    def walk(cmp: filecmp.dircmp[str], rel: Path) -> None:
         for name in cmp.left_only:
             if not _ignored_bytecode(name):
                 found.append(f"{rel / name}: only in source")

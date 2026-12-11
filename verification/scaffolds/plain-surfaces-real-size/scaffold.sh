@@ -2,9 +2,9 @@
 # Moorline, a members' sailing club's booking app, as setup-project leaves a project of real size,
 # for agents that do not use manifest-dev: a context file of about 20 KB holding the project's own
 # patterns and its project-surfaces section, nine principles skills with nine pointers, 44 decision
-# records, a glossary, a North Star and three other project skills. The project-surfaces section
-# and the principles skills' shape are rendered from setup-project's own templates
-# (verification/emitted_surfaces.py) — from this checkout, or, with SURFACES_AT=<revision>, from
+# records, a glossary, a North Star and three other project skills. The project-surfaces section,
+# the principles skills' shape and the ADR conventions file are rendered from setup-project's own
+# templates (verification/emitted_surfaces.py) — from this checkout, or, with SURFACES_AT=<revision>, from
 # that revision, so two drives differ in the emitted surfaces alone. Each skill holds the shipped
 # starter lines for its kind of area, read from this checkout so every revision gets the same
 # lines, plus the project's own lines in principles/. The areas are named the way this project
@@ -40,7 +40,7 @@ MD
 # Decision records and their index, as the project's conventions file writes them.
 mkdir -p docs/adr
 cp "$checkout/docs/NORTH_STAR_CONVENTIONS.md" docs/NORTH_STAR_CONVENTIONS.md
-cp "$checkout/claude-plugins/manifest-dev/skills/figure-out/references/ADR_FORMAT.md" docs/adr/CONVENTIONS.md
+render conventions >docs/adr/CONVENTIONS.md
 python3 - "$here/records.tsv" docs/adr <<'PY'
 import sys
 from pathlib import Path
@@ -90,27 +90,29 @@ for line in lines:
         print("- " + line.removeprefix("  - Default side: "))
 PY
 }
+# Each area and the starter set of its kind; a trailing `+` marks the skill about how any change
+# is made.
 areas=(
-  "membership product what members get from the app and how they are treated"
+  "membership product"
   "interface design"
   "python code"
-  "platform architecture how the app's parts fit together"
-  "assistant agent the berth assistant's prompts, tools and model calls"
-  "assistant-evals evaluation measuring the berth assistant"
-  "copy writing the words members read"
-  "access security sign-in, permissions and members' data"
+  "platform architecture"
+  "assistant agent"
+  "assistant-evals evaluation"
+  "copy writing"
+  "access security"
   "delivery+ working-practice"
 )
 pointers=()
 lines=$(mktemp)
 trap 'rm -f "$lines"' EXIT
 for entry in "${areas[@]}"; do
-  read -r area kind covers <<<"$entry"
+  read -r area kind <<<"$entry"
   name=${area%+}
   mkdir -p ".claude/skills/$name-principles"
   { starter_lines "$kind"; cat "$here/principles/$name.md"; } >"$lines"
   render skill Moorline "$area" "$lines" >".claude/skills/$name-principles/SKILL.md"
-  pointers+=("$area:.claude/skills/$name-principles/SKILL.md${covers:+:$covers}")
+  pointers+=("$area:.claude/skills/$name-principles/SKILL.md")
 done
 [[ ${1:-} == no-pointers ]] && pointers=()
 
