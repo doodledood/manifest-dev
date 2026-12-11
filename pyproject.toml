@@ -17,12 +17,7 @@ warn_redundant_casts = true
 warn_unused_ignores = true
 warn_no_return = true
 warn_unreachable = true
-files = [
-    "tests",
-    "scripts/*.py",
-    "verification/*.py",
-    "claude-plugins/manifest-dev/skills/setup-project/scripts/repo-key.py",
-]
+# Which files mypy checks is set in scripts/check.sh, the one list ruff and black share.
 explicit_package_bases = true
 ignore_missing_imports = true
 follow_imports = "skip"
