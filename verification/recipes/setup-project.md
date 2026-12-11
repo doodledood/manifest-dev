@@ -1,6 +1,6 @@
 ---
 kind: skill
-covers: claude-plugins/manifest-dev/skills/setup-project
+covers: claude-plugins/manifest-dev/skills/setup-project, verification/emitted_surfaces.py, verification/principle_loads.py, tests/test_emitted_surfaces.py, tests/test_principle_loads.py
 ask-first: starts a fresh agent per scenario, which uses model quota
 dry-run: honored
 ---
