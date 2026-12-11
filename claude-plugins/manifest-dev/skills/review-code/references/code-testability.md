@@ -62,16 +62,9 @@ Criteria 2 and 3 set its grade: a finding that fails either is a nit and lands a
 
 ## Out of scope (orthogonality boundaries)
 
-Do NOT report on (owned by other dimensions):
-- **Intent-behavior divergence** (does the change achieve its goal?) → the change-intent dimension
-- **Code duplication** (DRY violations) → the code-maintainability dimension
-- **Over-engineering** (premature abstraction) → the code-simplicity dimension
-- **Type safety** (any abuse, invalid states) → the type-safety dimension
-- **Test coverage gaps** (missing tests, weak assertions, the tests themselves) → the test-quality dimension
-- **Mechanical code defects** (race conditions, resource leaks) → the code-bugs dimension
-- **API contract correctness** (wrong params, consumer breakage) → the contracts dimension
-- **Documentation** (stale comments) → the docs dimension
-- **Context file compliance** → the context-file-adherence dimension. Where `PROJECT_PRINCIPLES.md` is loaded, a departure from one of its principles that bears on this dimension's own calls is reported here as well.
+- **Test coverage gaps** (missing tests, weak assertions, the tests themselves) → the test-quality dimension. This dimension judges the design under test.
+
+Where `PROJECT_PRINCIPLES.md` is loaded, a departure from one of its principles that bears on this dimension's own calls is reported here as well.
 
 ## Severity calibration
 

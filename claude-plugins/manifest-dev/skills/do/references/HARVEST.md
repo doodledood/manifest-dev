@@ -116,8 +116,9 @@ keep out of the pull request. A failing check across the whole tree, or one a ga
 fix is gigantic is a blocker, never debt. A green but unfit check leaves any necessary proof it
 cannot supply unresolved; follow `VERIFICATION.md` → *do: building and keeping the verification harness*
 for an authorized alternative or blocker. A maintenance defect that leaves required evidence
-valid may still be debt under the rule above. The other pre-existing issues the work met, and below-bar
-findings, are fixed, applied or dismissed with a reason, never debt.
+valid may still be debt under the rule above. The other pre-existing issues the work met are fixed, and
+below-bar findings are applied, dismissed with a reason or, for a below-bar Low of a first full look
+or any below-bar finding of a continued look, left: never debt.
 
 - Record each item in the execution log as it is found.
 - Carry the list into the run's report on whichever path it ends (`../SKILL.md` → *How a run ends*):

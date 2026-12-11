@@ -6,11 +6,11 @@ dry-run: honored
 ---
 # review-code
 
-Reviews a change along exactly one quality dimension and returns PASS, FAIL or BLOCKED with graded findings.
+Reviews a change along one quality dimension, or a coherent bundle of them, and returns each dimension's graded findings and, for a requested gate, its PASS, FAIL or BLOCKED verdict.
 
 ## How a user reaches it
 
-- `/review-code <dimension> [scope]`. The dimension is one of: change-intent, code-bugs, code-design, code-simplicity, code-maintainability, code-testability, test-quality, type-safety, contracts, operational-readiness, docs, prose-value, defect-class, context-file-adherence. The scope is a supplied range, or the diff against the remote default branch.
+- `/review-code <dimension> [scope]`, or `/review-code dimensions=<d1>,<d2>,… [scope]` for a bundle. Each dimension is one of: change-intent, code-bugs, code-design, code-simplicity, code-maintainability, code-testability, test-quality, type-safety, contracts, operational-readiness, docs, prose-value, defect-class, context-file-adherence. The scope is a supplied range, or the diff against the remote default branch.
 - Phrases its description matches: "review this diff for bugs", "audit the change for type safety".
 - define's coding gates (run under `/do`); review-pr's reviewer fleet.
 - In a project, it loads the principles skill for each area the change touches — what its pointer line or description says it is for — whatever either says about when, and the decision records that bear on it, read as they stood before the change, and holds the change to them: the dimension that owns a principle's call reports an unchosen departure, context-file-adherence covers every principle, and a finding that rests on a line names it.
@@ -246,7 +246,7 @@ a subject cannot start agents, so each drive is one review context. `n = 1` per 
 ## Gotchas
 
 - Each prompt builds its own scratch repository state: a commit on a branch ahead of its default branch.
-- One dimension per call; asking for two gets one.
+- A bundle returns a result for each dimension it was given; one finding two of them own is written once and counted in each.
 - `defect-class` needs a change that fixes a defect, or it reports none found.
 - No comparison base resolves to BLOCKED.
 - `tests/test_review_scope.py` exercises the scope commands; `tests/test_drive_scripts.py` checks convergence fixtures. The follow-up and fresh drives are unmeasured; fixture checks do not measure review behavior.

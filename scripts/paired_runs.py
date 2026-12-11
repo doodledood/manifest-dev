@@ -27,6 +27,10 @@ What is counted, the same for every arm (verification/recipes/auto.md → *Paire
   is run against a copy of the final project; a planted defect is caught when its check passes, and
   counts toward the task where `planted.md` puts it on that task's path.
 - **Specification words**: the newest `manifest-*.md` the run wrote under `records/`.
+- **Closing line**: the last `Cost: wall …` line `/do` wrote to its execution log
+  (`do/references/LOG.md` → *The closing line*), read from the newest Markdown file under
+  `records/` or at the top of `project/` that holds one, beside the counts the transcript shows for
+  the same run: the agents it started (`Agent` or `Task` tool calls) to check the line's count.
 """
 
 from __future__ import annotations
@@ -61,6 +65,13 @@ READING_TOOLS = {"Bash", "Read"}
 REVIEW_SKILL = re.compile(r"review-code/SKILL\.md|review-code[;&| ].*\bSKILL\.md")
 SKILL_PATH = re.compile(r"(?:/[^\s'\"`]*)?/skills/[^/\s'\"`]+/SKILL\.md")
 # A shell command that runs the test suite: `python3 -m unittest`, `python -m pytest` or `pytest`.
+# Tools a host offers for starting an agent in its own context.
+AGENT_TOOLS = {"Agent", "Task"}
+CLOSING_LINE = re.compile(r"Cost: wall\b[^\n]*(?:\n(?!\s*\n)[^\n]*)*")
+CLOSING_AGENTS = re.compile(r"reviewer agents started\s+(\d+|unknown)")
+CLOSING_PASS = re.compile(
+    r"([\w.-]+)\s+(first|continued|fresh)\s+H(\d+)\s+M(\d+)\s+L(\d+)"
+)
 CHECK_COMMAND = re.compile(
     r"(?:^|[\s;&|(])(?:python3?\s+(?:-\S+\s+)*-m\s+(?:unittest|pytest)|pytest)(?=\s|$|[;&|)])"
 )
@@ -267,6 +278,30 @@ def spec_words(records: Path) -> int | None:
     return len(manifests[-1].read_text(encoding="utf-8").split())
 
 
+def closing_line(run: Path) -> dict[str, Any]:
+    """The run's closing cost line, parsed: the agents it says were started and each pass."""
+    logs = [*(run / "records").rglob("*.md"), *(run / "project").glob("*.md")]
+    found: list[tuple[float, str]] = []
+    for log in logs:
+        matches = CLOSING_LINE.findall(log.read_text(encoding="utf-8"))
+        if matches:
+            found.append((log.stat().st_mtime, matches[-1]))
+    if not found:
+        return {"closing_line": None}
+    line = " ".join(max(found)[1].split()).strip("`")
+    agents = CLOSING_AGENTS.search(line)
+    return {
+        "closing_line": line,
+        "closing_agents_started": (
+            int(agents.group(1)) if agents and agents.group(1).isdigit() else None
+        ),
+        "closing_passes": [
+            {"gate": g, "look": k, "high": int(h), "medium": int(m), "low": int(lo)}
+            for g, k, h, m, lo in CLOSING_PASS.findall(line)
+        ],
+    }
+
+
 def grade(run: Path, task: str | None) -> dict[str, Any]:
     records = run / "records"
     transcript = records / "host-transcript.jsonl"
@@ -295,6 +330,8 @@ def grade(run: Path, task: str | None) -> dict[str, Any]:
         **time_split(calls, first, last),
         **token_split(events, calls, last),
         "foreign_skills": foreign_skills(calls, run),
+        "agents_started": sum(1 for call in calls if call.name in AGENT_TOOLS),
+        **closing_line(run),
     }
     if task is not None:
         checks = hidden_checks(run / "project")

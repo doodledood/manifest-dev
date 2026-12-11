@@ -66,19 +66,9 @@ When looking for simplifications, prefer changes that delete concepts over chang
 
 ## Out of scope (belongs to a sibling dimension)
 
-Do NOT report on:
+- **DRY violations, dead code, coupling/cohesion and consistency issues** → belong to the code-maintainability dimension.
 
-- **Intent-behavior divergence** (does the change achieve its goal?) → belongs to the change-intent dimension
-- **DRY violations** (duplicate code) → belongs to the code-maintainability dimension
-- **Dead code** (unused functions) → belongs to the code-maintainability dimension
-- **Coupling/cohesion** (module dependencies) → belongs to the code-maintainability dimension
-- **Consistency issues** (mixed patterns across codebase) → belongs to the code-maintainability dimension
-- **Mechanical code defects** (race conditions, resource leaks, null handling) → belongs to the code-bugs dimension
-- **API contract correctness** (wrong params, consumer breakage) → belongs to the contracts dimension
-- **Type safety** (any/unknown, invalid states) → belongs to the type-safety dimension
-- **Documentation accuracy** → belongs to the docs dimension
-- **Test coverage gaps** → belongs to the test-quality dimension
-- **Context file compliance** → belongs to the context-file-adherence dimension. Where `PROJECT_PRINCIPLES.md` is loaded, a departure from one of its principles that bears on this dimension's own calls is reported here as well.
+Where `PROJECT_PRINCIPLES.md` is loaded, a departure from one of its principles that bears on this dimension's own calls is reported here as well.
 
 **Key distinction from maintainability:**
 

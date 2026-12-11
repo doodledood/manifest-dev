@@ -89,6 +89,8 @@ def _run(tmp_path: Path, *, fixed: bool) -> Path:
         _result(140, "e"),
         _tool(150, "f", "Bash", command="cat /elsewhere/plugins/x/skills/foo/SKILL.md"),
         _result(151, "f"),
+        _tool(160, "h", "Agent", prompt="review the change along code-bugs"),
+        _result(170, "h"),
         _tool(
             180, "g", "SubagentHandback", message="per references/code-bugs.md: PASS"
         ),
@@ -102,6 +104,13 @@ def _run(tmp_path: Path, *, fixed: bool) -> Path:
     )
     (run / "native-request.json").write_text(
         json.dumps({"plugins_from": "2ea88254"}), encoding="utf-8"
+    )
+    (records / "do-manifest-1.md").write_text(
+        "- 10:03 Run completed through /done.\n"
+        "`Cost: wall 3m00s = build 0m30s + reviews and repairs 1m40s + checks and waits\n"
+        "0m50s; reviewer agents started 1; findings by pass: AC-1.1 first H1 M0 L2,\n"
+        "AC-1.1 continued H0 M0 L0`\n",
+        encoding="utf-8",
     )
     (records / "manifests").mkdir()
     (records / "manifests" / "manifest-1.md").write_text(
@@ -144,8 +153,21 @@ def test_splits_time_at_the_first_review_load_and_takes_checks_out(
     assert graded["reviews_and_repairs_seconds"] == 100.0  # 120 s after it, less 20 s
     assert graded["checks_seconds"] == 50.0
     assert graded["build_tokens"] == 2 * 110
-    assert graded["reviews_and_repairs_tokens"] == 5 * 110
+    assert graded["reviews_and_repairs_tokens"] == 6 * 110
     assert graded["starting_tokens"] == 100
+
+
+def test_reads_the_closing_line_beside_the_agents_the_transcript_started(
+    runs: tuple[Path, Path],
+) -> None:
+    graded = _grade(runs[0])
+    assert graded["agents_started"] == 1
+    assert graded["closing_agents_started"] == 1
+    assert graded["closing_passes"] == [
+        {"gate": "AC-1.1", "look": "first", "high": 1, "medium": 0, "low": 2},
+        {"gate": "AC-1.1", "look": "continued", "high": 0, "medium": 0, "low": 0},
+    ]
+    assert graded["closing_line"].startswith("Cost: wall 3m00s = build 0m30s")
 
 
 def test_names_a_skill_loaded_outside_the_snapshot(runs: tuple[Path, Path]) -> None:

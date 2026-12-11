@@ -799,9 +799,17 @@ def test_do_log_prompts_preserve_journal_boundaries() -> None:
 # Holds docs/adr/20261028-every-pull-request-fixes-what-its-work-meets-and-verification-converges.md:
 # pre-existing issues and below-bar findings are fixed as build work, and verification still
 # converges because neither can fail a verdict, fixes do not chain, and no continued look feeds
-# them back in.
+# them back in. Also holds docs/adr/20261211-first-full-looks-leave-genuine-low-polish.md: a
+# below-bar Low of a first full look is left unless its evidence shows a real failure.
 CONVERGENCE = {
     "do/SKILL.md": (
+        "which you ask for, at Medium or above unless the gate's acceptance includes Low, on the"
+        " first full look of each gate that activates `review-code`",
+        "Of a first full look's below-bar findings, apply those at Medium or above that improve"
+        " the work and dismiss the rest with a reason.",
+        "A below-bar Low is left, neither applied nor handed over, once its evidence shows no"
+        " correctness, safety, binding-promise or clear-contract failure",
+        "One whose evidence shows such a failure is regraded and repaired.",
         "neither fails a judgment gate nor starts a new full look",
         "joins only when it blocks that fix or a check fails, so fixes do not chain",
         "the code it changes, calls into or reads to make that change;",
@@ -825,8 +833,23 @@ CONVERGENCE = {
     "define/references/SCHEMA.md": (
         "the fixes every run owes on its pull request — a pre-existing issue the work met whose fix"
         " is not a project of its own",
+        "a below-bar finding of Medium or above from a first full look applied because it improves"
+        " the work",
+    ),
+    "do/references/HARVEST.md": (
+        "for a below-bar Low of a first full look or any below-bar finding of a continued look,"
+        " left: never debt",
+    ),
+    "do/references/LOG.md": (
+        "left — a first full look's below-bar Low, or a continued look's below-bar finding",
     ),
 }
+
+# The rule 20261211-first-full-looks-leave-genuine-low-polish.md narrowed.
+RETIRED_FIRST_LOOK_RULE = (
+    "apply the below-bar findings of a first full look that improve the work",
+    "a below-bar finding from a first full look applied because it improves the work",
+)
 
 
 # Holds the yield in docs/adr/20261028-every-pull-request-fixes-what-its-work-meets-and-verification-converges.md:
@@ -860,6 +883,8 @@ def test_fixing_what_the_work_meets_keeps_verification_converging() -> None:
             text = flat((skills / name).read_text(encoding="utf-8"))
             for clause in clauses:
                 assert clause in text, f"{skills / name} lost: {clause!r}"
+            for retired in RETIRED_FIRST_LOOK_RULE:
+                assert retired not in text, f"{skills / name} keeps {retired!r}"
 
 
 def test_define_task_gates_do_not_select_evaluator_topology() -> None:

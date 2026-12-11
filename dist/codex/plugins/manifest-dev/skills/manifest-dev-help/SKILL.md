@@ -111,7 +111,7 @@ For example, delegate visual direction but retain acceptance of the rendered res
 | `/run-ticket` | Investigate a Question or deliver Shaped work, keeping its result and progress on the same Ticket. |
 | `/orchestrate` | Coordinate a queue or assigned outcome, with a status page and a list of what waits for you. |
 | `/figure-out-team` | Do the work of `/figure-out` with a team in a Slack channel or thread. |
-| `/review-code` | Review a change for one quality dimension. Manifest gates use it. |
+| `/review-code` | Review a change for one quality dimension or a group of them. Manifest gates use it. |
 | `/audit-state-machines` | Find each state machine in a codebase, check each one with a model, and get the bugs it finds. It does not change code. |
 | `/create-principles-skill` | Make or refresh a project skill that holds how your team wants one area of work done, such as design. Use `--user` for a personal skill across repositories. |
 | `/review-writing` | Review text against its style standards. |
