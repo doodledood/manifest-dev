@@ -201,6 +201,10 @@ const REMOVED_SCENARIO_FIELDS = ["Line", "Workload"] as const;
 const REMOVED_SETTINGS = ["headroom", "raise"] as const;
 const REMOVED_WHY = "time lines were removed from the harness, so nothing reads it; delete it";
 const REMOVED_FIELD = new RegExp(`^(?:${REMOVED_SCENARIO_FIELDS.join("|")}):.*$`, "gm");
+// A recipe wraps a long `Proves:` onto the lines below it; the text runs on until a blank line,
+// the next field or a heading.
+const FIELD = `(?:Run|Proves|Check|${REMOVED_SCENARIO_FIELDS.join("|")}):`;
+const PROVES = new RegExp(`^Proves:[ \\t]*(.*(?:\\n(?![ \\t]*$|#{1,6}[ \\t]|${FIELD}).*)*)`, "m");
 // The default branches `affected` tries, in order, after origin/HEAD when given no base.
 const DEFAULT_BRANCHES = ["origin/main", "origin/master", "main", "master"];
 /** How long a failed run waits on the project's `logs:` command before giving up on it. */
@@ -303,7 +307,7 @@ function parseRecipe(path: string): Recipe {
     const name = (newline < 0 ? block : block.slice(0, newline)).trim();
     const rest = newline < 0 ? "" : block.slice(newline);
     const run = /^Run:\s*`([^`]+)`/m.exec(rest);
-    const proves = /^Proves:\s*(.+)$/m.exec(rest);
+    const proves = PROVES.exec(rest);
     const check = /^Check:\s*(\S+)/m.exec(rest);
     for (const [left] of rest.matchAll(REMOVED_FIELD)) {
       leftovers.push(`${file}: scenario '${name}' carries \`${left.trim()}\`: ${REMOVED_WHY}`);
@@ -314,7 +318,8 @@ function parseRecipe(path: string): Recipe {
     if (check && check[1] !== "read" && check[1] !== "exit") {
       throw stop(`${file}: scenario '${name}' Check: must be \`read\` or \`exit\``);
     }
-    scenarios.push({ name, run: run[1], proves: proves?.[1]?.trim() ?? "", judged: check?.[1] === "read" });
+    const said = (proves?.[1] ?? "").split("\n").map((line) => line.trim()).join(" ").trim();
+    scenarios.push({ name, run: run[1], proves: said, judged: check?.[1] === "read" });
   }
   if (leftovers.length) throw new Problem(leftovers.join("\n"));
   return {

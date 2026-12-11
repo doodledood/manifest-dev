@@ -6,26 +6,37 @@ the three Dataverse collections named in external-plan.json. Dependencies are
 the same as site-calibration.py. Both full-page and top900 variants are reported.
 """
 
+from __future__ import annotations
+
 import argparse
 import csv
 import importlib.util
 import json
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 from PIL import Image, ImageOps
 
-SPEC = importlib.util.spec_from_file_location(
-    "calibration", Path(__file__).with_name("site-calibration.py")
-)
+if TYPE_CHECKING:
+    from typing import TypeAlias
+
+    from numpy.typing import NDArray
+
+    Floats: TypeAlias = NDArray[np.float64]
+
+CORE = Path(__file__).with_name("site-calibration.py")
+SPEC = importlib.util.spec_from_file_location("calibration", CORE)
+if SPEC is None or SPEC.loader is None:
+    raise ImportError(f"Cannot load {CORE}")
 core = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(core)
 
 
-def feature_pair(args):
-    row, root, aim = args
-    root = Path(root)
+def feature_pair(args: tuple[dict[str, Any], str, str | None]) -> dict[str, Any]:
+    row, root_name, aim = args
+    root = Path(root_name)
     path = root / "images" / row["filename"]
     full = core.image_features((path, aim))
     crop = root / "top900" / (path.stem + ".png")
@@ -36,14 +47,14 @@ def feature_pair(args):
     return {**row, "full": full, "top900": top}
 
 
-def extract(args):
+def extract(args: argparse.Namespace) -> None:
     root = Path(args.root)
     sample = core.load(root / "sample-freeze.json")
     if len(sample["rows"]) != 420:
-        raise ValueError("Expected the preselected420 screens")
+        raise ValueError("Expected the preselected 420 screens")
     paths = [
         Path(__file__),
-        Path(core.__file__),
+        CORE,
         root / "external-plan.json",
         root / "sample-freeze.json",
         Path(args.models),
@@ -51,21 +62,21 @@ def extract(args):
     hashes = {str(p.resolve()): core.digest(p) for p in paths}
     (root / "top900").mkdir(exist_ok=True)
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
-        rows = []
+        rows: list[dict[str, Any]] = []
         for i, row in enumerate(
             pool.map(feature_pair, [(r, str(root), args.aim) for r in sample["rows"]])
         ):
             rows.append(row)
             if (i + 1) % 50 == 0:
-                print(f"Extracted{i + 1}/420 full-page/crop pairs", flush=True)
+                print(f"Extracted {i + 1}/420 full-page/crop pairs", flush=True)
     corpus = core.load(Path(args.models).with_name("features.json"))["rows"]
     exact = {r["pixelHash"] for r in corpus}
-    overlaps = []
+    overlaps: list[dict[str, Any]] = []
     for row in rows:
         for variant in ["full", "top900"]:
             view = row[variant]
             row[variant]["exactPriorCorpusOverlap"] = view["pixelHash"] in exact
-            near = []
+            near: list[dict[str, Any]] = []
             for prior in corpus:
                 dh = (
                     int(view["differenceHash"], 16) ^ int(prior["differenceHash"], 16)
@@ -93,17 +104,20 @@ def extract(args):
             "models": str(Path(args.models).resolve()),
             "rows": rows,
             "priorCorpusOverlapCandidates": overlaps,
-            "limits": "Near candidates are screening flags, not confirmed domains/templates. Unknown brand overlap remains. Full-page512max-edge scaling can erase text; top900 is a distinct predeclared input condition.",
+            "limits": "Near candidates are screening flags, not confirmed domains/templates. Unknown brand overlap remains. Full-page 512 max-edge scaling can erase text; top900 is a distinct predeclared input condition.",
         },
     )
 
 
-def rank_report(rows, truth, predicted, baseline):
+def rank_report(
+    rows: list[dict[str, Any]], truth: Floats, predicted: Floats, baseline: Floats
+) -> dict[str, Any]:
     # Exact duplicates share a bootstrap group. Brand/template IDs unavailable.
     groups = sorted({r["group"] for r in rows})
     indices = {g: [i for i, r in enumerate(rows) if r["group"] == g] for g in groups}
     rng = np.random.default_rng(20261007)
-    rho, delta = [], []
+    rho: list[float] = []
+    delta: list[float] = []
     for _ in range(1000):
         sample = np.concatenate(
             [indices[g] for g in rng.choice(groups, len(groups), replace=True)]
@@ -126,7 +140,7 @@ def rank_report(rows, truth, predicted, baseline):
     }
 
 
-def evaluate(args):
+def evaluate(args: argparse.Namespace) -> None:
     root = Path(args.root)
     data = core.load(root / "external-features.json")
     for path, expected in data["frozenHashes"].items():
@@ -140,7 +154,7 @@ def evaluate(args):
             },
             marker,
         )
-    labels = {}
+    labels: dict[str, dict[str, float]] = {}
     selected = {r["filename"] for r in data["rows"]}
     for path in sorted(root.glob("ratings.avg.*.txt")):
         with path.open() as stream:
@@ -154,14 +168,14 @@ def evaluate(args):
                     continue
                 labels[row["stimulusId"]] = values
     frozen = core.load(data["models"])
-    report = {
+    report: dict[str, Any] = {
         "modelsSHA256": core.digest(data["models"]),
         "featuresSHA256": core.digest(root / "external-features.json"),
         "variants": {},
         "overlapCandidates": data["priorCorpusOverlapCandidates"],
-        "limits": "Published2024 independent rating study;420 filename-hash-selected full-page homepages. AE appearance, US perceived ease, TRU perceived trust; no task success or actual trust. CIs cluster exact pixels, not raters/brands/templates. Scores trained on1-7 first impressions are assessed by ranks against participant-standardized ratings, without refitting or MAE comparison across incompatible scales. Exploratory US/TRU correlations are associations, not predicted task behavior.",
+        "limits": "Published 2024 independent rating study; 420 filename-hash-selected full-page homepages. AE appearance, US perceived ease, TRU perceived trust; no task success or actual trust. CIs cluster exact pixels, not raters/brands/templates. Scores trained on 1-7 first impressions are assessed by ranks against participant-standardized ratings, without refitting or MAE comparison across incompatible scales. Exploratory US/TRU correlations are associations, not predicted task behavior.",
     }
-    predictions = {}
+    predictions: dict[str, list[dict[str, Any]]] = {}
     for variant in ["full", "top900"]:
         rows = [r for r in data["rows"] if not r[variant]["exactPriorCorpusOverlap"]]
         views = [{**r[variant], "group": r[variant]["pixelHash"]} for r in rows]
@@ -179,7 +193,7 @@ def evaluate(args):
             predicted = core.predict(
                 core.matrix(views, model["features"]), model["model"]
             )
-            axis_reports = {}
+            axis_reports: dict[str, dict[str, Any]] = {}
             for axis in (
                 ["AE", "US", "TRU"] if name != "aesthetics_native" else ["AE"]
             ):
@@ -219,7 +233,7 @@ def evaluate(args):
     )
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=["extract", "evaluate"])
     parser.add_argument("--root", required=True)

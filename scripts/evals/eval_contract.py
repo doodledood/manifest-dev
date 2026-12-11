@@ -292,7 +292,7 @@ def report_inventory(contract: dict[str, Any]) -> str:
 def expected_graders(
     case: dict[str, Any], contract: dict[str, Any], arm: str
 ) -> list[dict[str, Any]]:
-    graders = case["graders"]
+    graders: list[dict[str, Any]] = case["graders"]
     if arm == "without" and not all(diagnostic(g) for g in graders):
         return [g for g in graders if not diagnostic(g)]
     return graders

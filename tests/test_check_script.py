@@ -4,6 +4,9 @@ A global mypy, ruff or black that happens to be on PATH gives wrong verdicts —
 cannot see pytest's types and reports dozens of false errors — so the script must never fall
 through to one. Each test runs a copy of the script in a scratch tree whose `.venv/bin` holds
 stand-in tools that record their name, with a decoy of each first on PATH that fails.
+
+ruff, black and mypy also take one list of paths, so a file one of them checks is checked by
+all three.
 """
 
 from __future__ import annotations
@@ -58,6 +61,31 @@ def test_every_tool_runs_from_the_virtual_environment(tmp_path: Path) -> None:
     assert "decoy" not in calls, calls
     for name in TOOLS:
         assert f"venv {name}" in calls, calls
+
+
+def test_lint_format_and_types_check_the_same_python(tmp_path: Path) -> None:
+    tree, env = _tree(tmp_path, venv=True)
+    (tree / "verification" / "fixtures" / "planted").mkdir(parents=True)
+    (tree / "verification" / "tool.py").write_text("")
+    (tree / "verification" / "fixtures" / "planted" / "bug.py").write_text("")
+    result = subprocess.run(
+        ["bash", str(tree / "scripts" / "check.sh"), "lint", "types"],
+        env=env,
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 0, result.stderr
+    scopes = {}
+    for line in (tmp_path / "calls").read_text().splitlines():
+        _, name, *args = line.split()
+        if name in ("ruff", "black", "mypy"):
+            scopes[name] = [a for a in args if a not in ("check", "--check")]
+    assert scopes["ruff"] == scopes["black"] == scopes["mypy"], scopes
+    # scripts/ is handed over whole, so a new folder of scripts is checked from its
+    # first commit; verification/ only at the top, never the projects drives run on.
+    assert "scripts/" in scopes["mypy"], scopes
+    assert "verification/tool.py" in scopes["mypy"], scopes
+    assert not any("fixtures" in path for path in scopes["mypy"]), scopes
 
 
 def test_a_missing_virtual_environment_stops_with_the_setup_pointer(

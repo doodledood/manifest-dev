@@ -24,8 +24,8 @@
       ],
       "separatedPairAccuracy": 0.8011364873397052,
       "separatedPairCount": 137793,
-      "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses>=1 point difference in human means.",
-      "baselineIdentity": "Development-selected ridge on existing four512px descriptors, fit with train labels only",
+      "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses >=1 point difference in human means.",
+      "baselineIdentity": "Development-selected ridge on existing four 512px descriptors, fit with train labels only",
       "adjacentGradientSpearman": 0.40419249079276115,
       "nativeOnlyRefinement": {
         "nImages": 756,
@@ -48,7 +48,7 @@
         ],
         "separatedPairAccuracy": 0.7996052049088125,
         "separatedPairCount": 137793,
-        "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses>=1 point difference in human means.",
+        "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses >=1 point difference in human means.",
         "bySource": {
           "CHI_20": {
             "nImages": 261,
@@ -71,7 +71,7 @@
             ],
             "separatedPairAccuracy": 0.7941526156506701,
             "separatedPairCount": 18504,
-            "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses>=1 point difference in human means."
+            "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses >=1 point difference in human means."
           },
           "ICWE_19": {
             "nImages": 495,
@@ -94,7 +94,7 @@
             ],
             "separatedPairAccuracy": 0.8045570651167956,
             "separatedPairCount": 54026,
-            "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses>=1 point difference in human means."
+            "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses >=1 point difference in human means."
           }
         }
       },
@@ -126,7 +126,7 @@
           ],
           "separatedPairAccuracy": 0.7923692174664937,
           "separatedPairCount": 18504,
-          "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses>=1 point difference in human means."
+          "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses >=1 point difference in human means."
         },
         "ICWE_19": {
           "nImages": 495,
@@ -149,7 +149,7 @@
           ],
           "separatedPairAccuracy": 0.8099618702106394,
           "separatedPairCount": 54026,
-          "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses>=1 point difference in human means."
+          "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses >=1 point difference in human means."
         }
       },
       "randomObservationHalfAgreement": {
@@ -182,8 +182,8 @@
       ],
       "separatedPairAccuracy": 0.7643869067925951,
       "separatedPairCount": 111386,
-      "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses>=1 point difference in human means.",
-      "baselineIdentity": "Development-selected ridge on existing four512px descriptors, fit with train labels only",
+      "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses >=1 point difference in human means.",
+      "baselineIdentity": "Development-selected ridge on existing four 512px descriptors, fit with train labels only",
       "adjacentGradientSpearman": -0.2106025144521984,
       "nativeOnlyRefinement": {
         "nImages": 756,
@@ -206,7 +206,7 @@
         ],
         "separatedPairAccuracy": 0.7607149911119889,
         "separatedPairCount": 111386,
-        "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses>=1 point difference in human means.",
+        "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses >=1 point difference in human means.",
         "bySource": {
           "CHI_20": {
             "nImages": 261,
@@ -229,7 +229,7 @@
             ],
             "separatedPairAccuracy": 0.7320286036883703,
             "separatedPairCount": 13285,
-            "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses>=1 point difference in human means."
+            "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses >=1 point difference in human means."
           },
           "ICWE_19": {
             "nImages": 495,
@@ -252,7 +252,7 @@
             ],
             "separatedPairAccuracy": 0.7848860741410919,
             "separatedPairCount": 42001,
-            "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses>=1 point difference in human means."
+            "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses >=1 point difference in human means."
           }
         }
       },
@@ -284,7 +284,7 @@
           ],
           "separatedPairAccuracy": 0.7308995107263832,
           "separatedPairCount": 13285,
-          "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses>=1 point difference in human means."
+          "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses >=1 point difference in human means."
         },
         "ICWE_19": {
           "nImages": 495,
@@ -307,7 +307,7 @@
           ],
           "separatedPairAccuracy": 0.7863146115568677,
           "separatedPairCount": 42001,
-          "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses>=1 point difference in human means."
+          "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses >=1 point difference in human means."
         }
       },
       "randomObservationHalfAgreement": {
@@ -340,8 +340,8 @@
       ],
       "separatedPairAccuracy": 0.7627967495642354,
       "separatedPairCount": 122199,
-      "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses>=1 point difference in human means.",
-      "baselineIdentity": "Development-selected ridge on existing four512px descriptors, fit with train labels only",
+      "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses >=1 point difference in human means.",
+      "baselineIdentity": "Development-selected ridge on existing four 512px descriptors, fit with train labels only",
       "adjacentGradientSpearman": -0.2107449447443475,
       "nativeOnlyRefinement": {
         "nImages": 756,
@@ -364,7 +364,7 @@
         ],
         "separatedPairAccuracy": 0.7627967495642354,
         "separatedPairCount": 122199,
-        "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses>=1 point difference in human means.",
+        "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses >=1 point difference in human means.",
         "bySource": {
           "CHI_20": {
             "nImages": 261,
@@ -387,7 +387,7 @@
             ],
             "separatedPairAccuracy": 0.6934781151551712,
             "separatedPairCount": 14919,
-            "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses>=1 point difference in human means."
+            "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses >=1 point difference in human means."
           },
           "ICWE_19": {
             "nImages": 495,
@@ -410,7 +410,7 @@
             ],
             "separatedPairAccuracy": 0.803756048687941,
             "separatedPairCount": 46911,
-            "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses>=1 point difference in human means."
+            "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses >=1 point difference in human means."
           }
         }
       },
@@ -442,7 +442,7 @@
           ],
           "separatedPairAccuracy": 0.6934781151551712,
           "separatedPairCount": 14919,
-          "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses>=1 point difference in human means."
+          "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses >=1 point difference in human means."
         },
         "ICWE_19": {
           "nImages": 495,
@@ -465,7 +465,7 @@
           ],
           "separatedPairAccuracy": 0.803756048687941,
           "separatedPairCount": 46911,
-          "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses>=1 point difference in human means."
+          "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses >=1 point difference in human means."
         }
       },
       "randomObservationHalfAgreement": {
@@ -498,8 +498,8 @@
       ],
       "separatedPairAccuracy": 0.8028403092812919,
       "separatedPairCount": 140196,
-      "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses>=1 point difference in human means.",
-      "baselineIdentity": "Development-selected ridge on existing four512px descriptors, fit with train labels only",
+      "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses >=1 point difference in human means.",
+      "baselineIdentity": "Development-selected ridge on existing four 512px descriptors, fit with train labels only",
       "adjacentGradientSpearman": -0.08357593101360908,
       "nativeOnlyRefinement": {
         "nImages": 756,
@@ -522,7 +522,7 @@
         ],
         "separatedPairAccuracy": 0.8004008673571286,
         "separatedPairCount": 140196,
-        "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses>=1 point difference in human means.",
+        "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses >=1 point difference in human means.",
         "bySource": {
           "CHI_20": {
             "nImages": 261,
@@ -545,7 +545,7 @@
             ],
             "separatedPairAccuracy": 0.7603567656378359,
             "separatedPairCount": 17042,
-            "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses>=1 point difference in human means."
+            "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses >=1 point difference in human means."
           },
           "ICWE_19": {
             "nImages": 495,
@@ -568,7 +568,7 @@
             ],
             "separatedPairAccuracy": 0.8262715644122527,
             "separatedPairCount": 56053,
-            "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses>=1 point difference in human means."
+            "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses >=1 point difference in human means."
           }
         }
       },
@@ -600,7 +600,7 @@
           ],
           "separatedPairAccuracy": 0.7801901185306889,
           "separatedPairCount": 17042,
-          "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses>=1 point difference in human means."
+          "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses >=1 point difference in human means."
         },
         "ICWE_19": {
           "nImages": 495,
@@ -623,7 +623,7 @@
           ],
           "separatedPairAccuracy": 0.8183148091984372,
           "separatedPairCount": 56053,
-          "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses>=1 point difference in human means."
+          "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses >=1 point difference in human means."
         }
       },
       "randomObservationHalfAgreement": {
@@ -656,8 +656,8 @@
       ],
       "separatedPairAccuracy": 0.6712748153964515,
       "separatedPairCount": 126081,
-      "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses>=1 point difference in human means.",
-      "baselineIdentity": "Development-selected ridge on existing four512px descriptors, fit with train labels only",
+      "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses >=1 point difference in human means.",
+      "baselineIdentity": "Development-selected ridge on existing four 512px descriptors, fit with train labels only",
       "adjacentGradientSpearman": 0.24973958147595066,
       "nativeOnlyRefinement": {
         "nImages": 756,
@@ -680,7 +680,7 @@
         ],
         "separatedPairAccuracy": 0.6712748153964515,
         "separatedPairCount": 126081,
-        "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses>=1 point difference in human means.",
+        "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses >=1 point difference in human means.",
         "bySource": {
           "CHI_20": {
             "nImages": 261,
@@ -703,7 +703,7 @@
             ],
             "separatedPairAccuracy": 0.6091561727668588,
             "separatedPairCount": 16994,
-            "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses>=1 point difference in human means."
+            "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses >=1 point difference in human means."
           },
           "ICWE_19": {
             "nImages": 495,
@@ -726,7 +726,7 @@
             ],
             "separatedPairAccuracy": 0.710962029319419,
             "separatedPairCount": 44271,
-            "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses>=1 point difference in human means."
+            "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses >=1 point difference in human means."
           }
         }
       },
@@ -758,7 +758,7 @@
           ],
           "separatedPairAccuracy": 0.6091561727668588,
           "separatedPairCount": 16994,
-          "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses>=1 point difference in human means."
+          "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses >=1 point difference in human means."
         },
         "ICWE_19": {
           "nImages": 495,
@@ -781,7 +781,7 @@
           ],
           "separatedPairAccuracy": 0.710962029319419,
           "separatedPairCount": 44271,
-          "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses>=1 point difference in human means."
+          "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses >=1 point difference in human means."
         }
       },
       "randomObservationHalfAgreement": {

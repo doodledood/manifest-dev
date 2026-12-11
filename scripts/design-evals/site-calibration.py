@@ -7,6 +7,8 @@ Requires Pillow, NumPy, SciPy, scikit-learn; AIM comparison also needs OpenCV,
 pydantic and an explicit local AIM checkout. No network access occurs here.
 """
 
+from __future__ import annotations
+
 import argparse
 import base64
 import csv
@@ -21,12 +23,20 @@ import sys
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 from PIL import Image, ImageOps
 from scipy.fft import dctn
 from scipy.stats import spearmanr
 from sklearn.preprocessing import PolynomialFeatures
+
+if TYPE_CHECKING:
+    from typing import TypeAlias
+
+    from numpy.typing import ArrayLike, NDArray
+
+    Floats: TypeAlias = NDArray[np.float64]
 
 AXES = ["complexity", "aesthetics", "craftsmanship", "novelty", "technical-condition"]
 SOURCES = {
@@ -47,22 +57,22 @@ AIM_MODULES = {
 }
 
 
-def digest(path):
+def digest(path: str | Path) -> str:
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def save(path, value):
+def save(path: str | Path, value: object) -> None:
     path = Path(path)
     if path.exists():
         raise FileExistsError(f"Preserve the earlier evidence; output exists: {path}")
     path.write_text(json.dumps(value, indent=2, allow_nan=False) + "\n")
 
 
-def load(path):
+def load(path: str | Path) -> Any:
     return json.loads(Path(path).read_text())
 
 
-def correlation(x, y):
+def correlation(x: ArrayLike, y: ArrayLike) -> float | None:
     if not np.all(np.isfinite(x)) or not np.all(np.isfinite(y)):
         raise ValueError("Correlation input must be finite")
     if len(x) < 3 or np.ptp(x) == 0 or np.ptp(y) == 0:
@@ -71,7 +81,7 @@ def correlation(x, y):
     return result if np.isfinite(result) else None
 
 
-def image_features(args):
+def image_features(args: tuple[str | Path, str | None]) -> dict[str, Any]:
     path, aim = args
     path = Path(path)
     with Image.open(path) as raw:
@@ -91,7 +101,7 @@ def image_features(args):
         norm="ortho",
     )[:8, :8].ravel()[1:]
     phash = int("".join("1" if x else "0" for x in frequency > np.median(frequency)), 2)
-    features = {}
+    features: dict[str, float] = {}
     for scale in [128, 256, 512]:
         view = image.copy()
         view.thumbnail((scale, scale), Image.Resampling.LANCZOS)
@@ -137,7 +147,7 @@ def image_features(args):
     return {
         "id": name,
         "source": source,
-        "split": SOURCES.get(source),
+        "split": SOURCES[source] if source is not None else None,
         "originalSize": list(image.size),
         "sha256": digest(path),
         "pixelHash": full,
@@ -148,7 +158,7 @@ def image_features(args):
     }
 
 
-def extract(args):
+def extract(args: argparse.Namespace) -> None:
     initial_code_hash = digest(__file__)
     paths = sorted(Path(args.images).rglob("*.png"))
     if len({p.name for p in paths}) != len(paths):
@@ -158,24 +168,24 @@ def extract(args):
             "Unknown image provenance; source assignment must precede extraction"
         )
     if len(paths) != 1506:
-        raise ValueError(f"Expected1506 source images, found{len(paths)}")
+        raise ValueError(f"Expected 1506 source images, found {len(paths)}")
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
-        rows = []
+        rows: list[dict[str, Any]] = []
         for i, row in enumerate(
             pool.map(image_features, [(str(p), args.aim) for p in paths])
         ):
             rows.append(row)
             if (i + 1) % 100 == 0:
-                print(f"Extracted{i + 1}/{len(paths)}", flush=True)
+                print(f"Extracted {i + 1}/{len(paths)}", flush=True)
     parent = list(range(len(rows)))
 
-    def find(i):
+    def find(i: int) -> int:
         while parent[i] != i:
             parent[i] = parent[parent[i]]
             i = parent[i]
         return i
 
-    near = []
+    near: list[dict[str, Any]] = []
     for i, a in enumerate(rows):
         for j in range(i):
             b = rows[j]
@@ -223,17 +233,17 @@ def extract(args):
                     near.append(
                         {"a": a["id"], "b": b["id"], "exact": True, "grouped": True}
                     )
-    groups = {}
+    groups: dict[int, list[dict[str, Any]]] = {}
     for i, row in enumerate(rows):
         groups.setdefault(find(i), []).append(row)
-    excluded = []
+    excluded: list[dict[str, str]] = []
     for members in groups.values():
         group = min(row["id"] for row in members)
         latest = max(PRIORITY[row["split"]] for row in members)
-        seen = set()
+        seen: set[str] = set()
         for row in members:
             row["group"] = group
-            reason = None
+            reason: str | None = None
             if PRIORITY[row["split"]] < latest:
                 reason = "Near duplicate/template in a later split"
             elif row["pixelHash"] in seen:
@@ -242,7 +252,7 @@ def extract(args):
             row["excluded"] = reason
             if reason:
                 excluded.append({"id": row["id"], "reason": reason})
-    aim_provenance = None
+    aim_provenance: dict[str, Any] | None = None
     if args.aim:
         aim_root = Path(args.aim)
         modules = [
@@ -280,7 +290,7 @@ def extract(args):
                 "opencvImplementation": (
                     __import__("cv2").__version__ if args.aim else None
                 ),
-                "aimVariant": "Desktop defaults, EXIF/white composite,512px maximum edge. Scale-adapted candidate, not replication at original study resolution.",
+                "aimVariant": "Desktop defaults, EXIF/white composite, 512px maximum edge. Scale-adapted candidate, not replication at original study resolution.",
                 "dependencies": {
                     name: importlib.metadata.version(name)
                     for name in [
@@ -303,15 +313,15 @@ def extract(args):
     )
     for split in PRIORITY:
         ids = {r["id"] for r in rows if r["split"] == split and not r["excluded"]}
-        labels = {}
+        labels: dict[str, dict[str, dict[str, Any]]] = {}
         for axis in AXES:
-            ratings = {}
+            ratings: dict[str, dict[str, Any]] = {}
             with (Path(args.ratings) / f"{axis}.tsv").open() as source:
-                for row in csv.reader(source, delimiter="\t"):
-                    if row[0] not in ids:
+                for record in csv.reader(source, delimiter="\t"):
+                    if record[0] not in ids:
                         continue
-                    values = [float(v) for v in row[1:] if v != "NA"]
-                    ratings[row[0]] = {
+                    values = [float(v) for v in record[1:] if v != "NA"]
+                    ratings[record[0]] = {
                         "mean": float(np.mean(values)),
                         "count": len(values),
                         "sd": float(np.std(values, ddof=1)),
@@ -327,11 +337,11 @@ def extract(args):
     )
 
 
-def matrix(rows, names):
+def matrix(rows: list[dict[str, Any]], names: list[str]) -> Floats:
     return np.array([[r["features"][name] for name in names] for r in rows])
 
 
-def fit(x, y, alpha, quadratic):
+def fit(x: Floats, y: Floats, alpha: float, quadratic: bool) -> dict[str, Any]:
     means = x.mean(axis=0)
     scales = x.std(axis=0)
     scales[scales == 0] = 1
@@ -358,7 +368,7 @@ def fit(x, y, alpha, quadratic):
     }
 
 
-def predict(x, model):
+def predict(x: Floats, model: dict[str, Any]) -> Floats:
     values = (x - model["means"]) / model["scales"]
     if model["powers"] is not None:
         values = np.prod(
@@ -369,7 +379,7 @@ def predict(x, model):
     ]
 
 
-def tune(args):
+def tune(args: argparse.Namespace) -> None:
     data = load(Path(args.out) / "features.json")
     if data["decoder"]["scriptSHA256"] != digest(__file__) or data["decoder"][
         "protocolSHA256"
@@ -386,7 +396,7 @@ def tune(args):
     native_names = [n for n in all_names if not n.startswith(("aim_", "jpeg70"))]
     base_names = ["gradient_512", "edge_512_0.08", "entropy_512", "colorfulness_512"]
     aim_names = [n for n in all_names if n.startswith("aim_") or n.startswith("jpeg70")]
-    frozen = {
+    frozen: dict[str, Any] = {
         "featureSHA256": digest(Path(args.out) / "features.json"),
         "scriptSHA256": digest(__file__),
         "protocolSHA256": digest(Path(args.out) / "calibration-plan.json"),
@@ -403,7 +413,7 @@ def tune(args):
     for axis in AXES:
         y = np.array([training[axis][r["id"]]["mean"] for r in train])
         target = np.array([development[axis][r["id"]]["mean"] for r in dev])
-        candidates = []
+        candidates: list[dict[str, Any]] = []
         sets = [(name, [name]) for name in all_names] + [
             ("current_four", base_names),
             ("all_linear", combined_names),
@@ -472,11 +482,15 @@ def tune(args):
     )
 
 
-def stats(rows, truth, predicted, baseline):
+def stats(
+    rows: list[dict[str, Any]], truth: Floats, predicted: Floats, baseline: Floats
+) -> dict[str, Any]:
     groups = sorted({r["group"] for r in rows})
     by_group = {g: [i for i, r in enumerate(rows) if r["group"] == g] for g in groups}
     rng = np.random.default_rng(20261007)
-    correlations, deltas, errors = [], [], []
+    correlations: list[float] = []
+    deltas: list[float] = []
+    errors: list[float] = []
     for _ in range(1000):
         indices = np.concatenate(
             [by_group[g] for g in rng.choice(groups, size=len(groups), replace=True)]
@@ -521,11 +535,11 @@ def stats(rows, truth, predicted, baseline):
             else None
         ),
         "separatedPairCount": pair_count,
-        "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses>=1 point difference in human means.",
+        "pairLimits": "Pairs share images; pair count is not an independent sample size. Eligibility uses >=1 point difference in human means.",
     }
 
 
-def evaluate(args):
+def evaluate(args: argparse.Namespace) -> None:
     out = Path(args.out)
     if (out / "test-evaluation-started.json").exists():
         raise FileExistsError(
@@ -557,14 +571,14 @@ def evaluate(args):
         )
     labels = load(out / "labels-test.json")
     training = load(out / "labels-train.json")
-    report = {
+    report: dict[str, Any] = {
         "modelsSHA256": digest(out / "frozen-models.json"),
         "featureSHA256": digest(out / "features.json"),
         "testLabelSHA256": digest(out / "labels-test.json"),
         "axes": {},
         "limits": "One new rating study across six image source collections. Bootstrap samples duplicate groups, not raters; confidence intervals omit systematic rater variation. Screenshot judgments are first impressions, not task performance. Artificial IDs cannot guarantee independent domains/templates.",
     }
-    predictions = {}
+    predictions: dict[str, list[dict[str, Any]]] = {}
     for axis in AXES:
         chosen = frozen["models"][axis]
         y = np.array([labels[axis][r["id"]]["mean"] for r in test])
@@ -577,7 +591,7 @@ def evaluate(args):
         )
         result = stats(test, y, estimated, baseline)
         result["baselineIdentity"] = (
-            "Development-selected ridge on existing four512px descriptors, fit with train labels only"
+            "Development-selected ridge on existing four 512px descriptors, fit with train labels only"
         )
         result["baselineMAE"] = float(np.mean(np.abs(baseline - y)))
         result["adjacentGradientSpearman"] = correlation(gradient_baseline, y)
@@ -609,7 +623,7 @@ def evaluate(args):
                 baseline[indices],
             )
         rng = np.random.default_rng(20261007)
-        half_agreement = []
+        half_agreement: list[float | None] = []
         for _ in range(100):
             halves = [rng.permutation(labels[axis][r["id"]]["values"]) for r in test]
             first = [np.mean(v[: len(v) // 2]) for v in halves]
@@ -659,7 +673,7 @@ def evaluate(args):
     )
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=["extract", "tune", "evaluate"])
     parser.add_argument("--out", required=True)
