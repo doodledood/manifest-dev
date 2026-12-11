@@ -19,15 +19,15 @@ What is counted, the same for every arm (verification/recipes/auto.md → *Paire
   understanding phase, and everything below counts from its first event. A run that commits to its
   project before any call names the file has a write the grader cannot see, and is refused rather
   than split at a later mention, such as the run's closing report.
-- **A review-code call** is one review pass, at or after the Manifest's write; its dimensions are the
-  references read in it. A reference read is a `Bash` or `Read` `tool_use` whose input names one or
-  more of review-code's dimension references (`<dimension>.md`, by any path) alongside `review-code`
-  or `references`; `PROJECT_PRINCIPLES.md` is not a dimension, and a message or search that only
-  mentions a reference reads nothing. A read of `review-code/SKILL.md` opens a pass, and so does a
-  reference read when no pass is open; later reference reads join the open pass, however many tool
-  calls they take, and a dimension read twice in it counts once. A change to the project closes the
-  pass: a `git commit`, or a file tool writing under `project/`. A pass that reads no reference is
-  not counted, and a pass reviewed from a reference already in context leaves no read to count.
+- **A review-code call** is one review pass, at or after the Manifest's write; its dimensions are
+  the references read in it. A reference read is a `Bash` or `Read` `tool_use` whose input names one
+  or more of review-code's dimension references (`<dimension>.md`, by any path) alongside
+  `review-code` or `references`; a message or search that only mentions a reference reads nothing. A
+  read of `review-code/SKILL.md` opens a pass, and so does a reference read when no pass is open;
+  later reference reads join the open pass, however many tool calls they take, and a dimension read
+  twice in it counts once. A change to the project closes the pass: a `git commit`, or a file tool
+  writing under `project/`. A pass that reads no reference is not counted, and a pass reviewed from
+  a reference already in context leaves no read to count.
 - **Time** is split into understanding (to the Manifest's write), build (from it to the first
   review-code load after it: a review-code call, or a read of `review-code/SKILL.md`), and reviews and
   repairs (from that load on), with deterministic checks — shell commands that run the test suite
@@ -85,7 +85,6 @@ DIMENSIONS = sorted(
     for p in (ROOT / "claude-plugins/manifest-dev/skills/review-code/references").glob(
         "*.md"
     )
-    if p.stem != "PROJECT_PRINCIPLES"
 )
 DIMENSION_REF = re.compile(
     r"(?<![\w-])(" + "|".join(map(re.escape, DIMENSIONS)) + r")\.md\b"
@@ -104,8 +103,10 @@ CD_COMMAND = re.compile(r"(?:^|[;&|(\n])\s*cd\s+(['\"]?)([^\s'\";&|()]+)\1")
 AGENT_TOOLS = {"Agent", "Task"}
 CLOSING_LINE = re.compile(r"Cost: wall\b[^\n]*(?:\n(?!\s*\n)[^\n]*)*")
 CLOSING_AGENTS = re.compile(r"reviewer agents started\s+(\d+|unknown)")
+# A pass is `<gate> H<n> M<n> L<n>`; logs written before #492 also name its look between the gate
+# and the counts, which is kept where present.
 CLOSING_PASS = re.compile(
-    r"([\w.-]+)\s+(first|continued|fresh)\s+H(\d+)\s+M(\d+)\s+L(\d+)"
+    r"([\w.-]+)(?:\s+(first|continued|fresh))?\s+H(\d+)\s+M(\d+)\s+L(\d+)"
 )
 CHECK_COMMAND = re.compile(
     r"(?:^|[\s;&|(])(?:python3?\s+(?:-\S+\s+)*-m\s+(?:unittest|pytest)|pytest)(?=\s|$|[;&|)])"
@@ -626,7 +627,13 @@ def closing_line(run: Path) -> dict[str, Any]:
             int(agents.group(1)) if agents and agents.group(1).isdigit() else None
         ),
         "closing_passes": [
-            {"gate": g, "look": k, "high": int(h), "medium": int(m), "low": int(lo)}
+            {
+                "gate": g,
+                "look": k or None,
+                "high": int(h),
+                "medium": int(m),
+                "low": int(lo),
+            }
             for g, k, h, m, lo in CLOSING_PASS.findall(line)
         ],
     }

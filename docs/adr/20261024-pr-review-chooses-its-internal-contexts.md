@@ -1,7 +1,7 @@
 # ADR: PR review chooses its internal contexts
 
 ## Status
-Accepted; extended by 20261211-review-code-takes-a-coherent-bundle-of-dimensions: one review-code invocation takes one dimension or a coherent bundle sized to the diff, and every dimension keeps its own result
+Accepted; extended by 20261211-review-code-takes-a-coherent-bundle-of-dimensions: one review-code invocation takes one dimension or a coherent bundle sized to the diff, and every dimension keeps its own result; amended by 20261211-review-prompts-state-outcomes-and-the-model-chooses-how: how reviews are split across calls and contexts, and which dimensions go together, is the run's choice, and review-code takes whichever dimensions it is given
 
 ## Area
 PR review

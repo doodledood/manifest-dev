@@ -563,6 +563,42 @@ def test_walk_document_label_hands_in_only_that_fenced_block(tmp_path: Path) -> 
     assert "How the run works." not in turn and "When to stop." not in turn
 
 
+def test_walk_document_at_a_revision_keeps_the_heading_of_the_file(
+    tmp_path: Path,
+) -> None:
+    """Two arms of a walk that hand in two versions of one file differ only in the text read."""
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    skill = repo / "SKILL.md"
+    skill.write_text("How.\n\n```goal-block\nOld goal.\n```\n")
+    git = ["git", "-C", str(repo), "-c", "user.name=t", "-c", "user.email=t@t"]
+    subprocess.run([*git, "init", "-q"], check=True)
+    subprocess.run([*git, "add", "SKILL.md"], check=True)
+    subprocess.run([*git, "commit", "-qm", "old"], check=True)
+    skill.write_text("How.\n\n```goal-block\nNew goal.\n```\n")
+
+    turns = []
+    for arm, name in (
+        ("at-head", f"HEAD:{skill}#goal-block"),
+        ("current", f"{skill}#goal-block"),
+    ):
+        result = walk(tmp_path / arm, name)
+        assert result.returncode == 3 and "HOST_AGENT_REQUEST:" in result.stdout
+        out = next((tmp_path / arm / "runs/document-reader").iterdir())
+        turns.append(json.loads((out / "native-request.json").read_text())["turns"][0])
+    at_head, current = turns
+    assert f"# Document: {skill}#goal-block\n\nOld goal.\n" in at_head
+    assert "New goal." not in at_head
+    assert f"# Document: {skill}#goal-block\n\nNew goal.\n" in current
+
+
+def test_walk_document_at_an_unknown_revision_fails(tmp_path: Path) -> None:
+    result = walk(tmp_path, f"no-such-revision:{ROOT / 'CONTEXT.md'}")
+    assert result.returncode == 3
+    assert "at no-such-revision" in result.stderr
+    assert not (tmp_path / "runs").exists()
+
+
 @pytest.mark.parametrize(
     "body",
     [

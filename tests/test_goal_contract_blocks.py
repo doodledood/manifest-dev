@@ -323,6 +323,31 @@ def test_the_blocks_are_actually_present() -> None:
     assert backstop_sites(), "no file arms a completion backstop"
 
 
+# The paragraph of a Manifest goal that says when a judgment gate's review is done.
+REVIEW_DONE = "A judgment gate's review is done once"
+
+
+# Holds docs/adr/20261211-review-prompts-state-outcomes-and-the-model-chooses-how.md: a completion
+# check reads only the goal it was handed. Under `babysit-pr`, `/do` arms no goal of its own, so the
+# PR goal block is all the host reads, and its gate clause leans on "a judgment gate's done review".
+def test_every_manifest_goal_says_when_a_review_is_done_in_one_wording() -> None:
+    """Both Manifest goals carry the review-done paragraph, word for word the same."""
+    wordings: dict[str, list[str]] = {}
+    for label in (GOAL_BLOCK, "pr-goal-block"):
+        for text, paths in copies_by_block()[label].items():
+            stops = [p for p in text.split("\n\n") if p.startswith(REVIEW_DONE)]
+            assert len(stops) == 1, (
+                f"the {label} block in {', '.join(rel(p) for p in paths)} carries"
+                f" {len(stops)} paragraphs saying when a review is done, not one"
+            )
+            wordings.setdefault(stops[0], []).append(label)
+    assert (
+        len(wordings) == 1
+    ), "the goal blocks say when a review is done in different words:\n" + "\n".join(
+        f"  {', '.join(labels)}: {text}" for text, labels in wordings.items()
+    )
+
+
 # Holds the decision in docs/adr/20260907-executors-own-unattended-decisions-within-explicit-bounds.md.
 def test_blocker_continuation_survives_every_outer_goal() -> None:
     """A caller's shorter stop rule must not park useful independent work."""

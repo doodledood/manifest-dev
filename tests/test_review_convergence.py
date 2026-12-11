@@ -4,9 +4,9 @@ Behavior drives exercise decisions; these locks prevent contradictory prompt own
 ADR: 20261105-review-severity-follows-consequence
 Also holds 20261105-repairs-track-the-accepted-promise,
 20261106-review-evidence-serves-substantive-acceptance,
-20261117-a-review-gate-states-how-it-ends,
-20261201-look-again-convergence-uses-bounded-endings-scratch-modeling-and-cascade-step-backs, and
-20261201-principles-checks-follow-bounded-review-endings.
+20261201-look-again-convergence-uses-bounded-endings-scratch-modeling-and-cascade-step-backs (its
+scratch modeling and cascade step-back), and
+20261211-review-prompts-state-outcomes-and-the-model-chooses-how.
 """
 
 from pathlib import Path
@@ -30,7 +30,7 @@ def skill(plugins: Path, name: str, file: str = "SKILL.md") -> str:
 def test_severity_cannot_make_rarity_a_license_to_drop_wrong_behavior(
     plugins: Path,
 ) -> None:
-    review = skill(plugins, "review-code")
+    review = flat(skill(plugins, "review-code"))
     assert "no LOW" not in review
     assert (
         "polish or a nit of any kind: style, naming, structure, or otherwise" in review
@@ -155,40 +155,51 @@ def test_mechanical_failure_cannot_disappear_as_an_intent_mismatch(
     assert "cannot waive that promise" in intent
 
 
-# Holds docs/adr/20261211-review-code-takes-a-coherent-bundle-of-dimensions.md: one invocation
-# takes a bundle sized to the diff, and every dimension it was given keeps its own result.
-def test_review_code_takes_a_bundle_and_reports_each_dimension(plugins: Path) -> None:
+# Holds docs/adr/20261211-review-prompts-state-outcomes-and-the-model-chooses-how.md: review-code
+# states what a review owes and leaves how to run it to the model; every dimension a caller names
+# keeps its own result.
+def test_review_code_states_what_a_review_owes_and_leaves_the_method(
+    plugins: Path,
+) -> None:
     review = flat(skill(plugins, "review-code"))
     for clause in (
-        "Review a change along one quality dimension or a coherent bundle of them",
-        "The caller sizes a bundle to the diff",
-        "a finding two given dimensions own is written once and counted in the result of each",
-        'Return a result for every dimension given, "no findings" included, and under a'
-        " requested gate, each dimension's own verdict",
-        "Separate invocations on one change stay independent until the caller pools their"
-        " findings",
-        "end with one verdict for each dimension given",
+        "How you review — passes, contexts, dimensions, order — is yours.",
+        'Each dimension the caller names gets its own result, "no findings" included, and its own'
+        " verdict under a requested gate",
+        "a finding two of them own is written once and counted under each",
+        "An empty report is valid and expected; never invent findings to fill it.",
+        "A defect finding names its **trigger**",
+        "A **Medium** names its concrete cost",
+        "Your verdict can fail work; it never waives a deterministic check, an explicit"
+        " requirement, or a check that did not run.",
+        "**Read-only.** Modify no repository file.",
     ):
         assert clause in review, f"review-code lost: {clause!r}"
     for retired in (
-        "do not cut corners or skip areas",
+        "coherent bundle",
+        "The caller sizes a bundle to the diff",
         "one invocation, one dimension",
         "Loads exactly one dimension reference",
-        "One dimension reference only",
+        "Separate invocations on one change stay independent",
+        "## Determining scope",
     ):
         assert retired not in review, f"review-code still says {retired!r}"
     coding = flat(skill(plugins, "define", "tasks/CODING.md"))
+    assert "grouped passes" not in coding
     assert (
-        "in grouped passes sized to the diff rather than one pass per dimension"
-        in coding
+        "Coverage stays broad even when several dimensions share one claim." in coding
     )
 
 
 def test_caller_owns_gate_and_handling_without_changing_severity(plugins: Path) -> None:
     reviewer = flat(skill(plugins, "review-code"))
     assert "Choosing to address a Low does not raise its severity" in reviewer
+    # Without a requested gate the report classifies and gives no verdict: the template carries
+    # the status and acceptance policy for requested gates only.
+    assert "**Acceptance policy**: <requested gates only>" in reviewer
     assert (
-        "Report classifications without a verdict when no gate is requested" in reviewer
+        "**Status**: PASS | FAIL | BLOCKED [requested gates only; per named dimension]"
+        in reviewer
     )
     assert "If a verdict is requested without an acceptance policy" in reviewer
     assert "Every dimension uses the same threshold" not in reviewer
@@ -264,114 +275,60 @@ def test_amendment_repairs_the_fault_in_claim_or_evidence(plugins: Path) -> None
     assert "findings descended in severity across waves" not in research
 
 
-# 20261117-a-review-gate-states-how-it-ends: each string is one load-bearing clause of the rule that
-# record's Decision states, in the words each file uses; rewording a file without changing the rule
-# updates its string here.
-REVIEW_GATE_ENDS = {
-    "define/SKILL.md": (
-        "A review gate states how it ends.",
-        "Place it by what is owed; split a gate whose concerns fall on both sides.",
-        "The claim stays about the artifact.",
-        "**Look again** — product behavior",
-        "Where the Manifest names no later review",
-        "never its tests, fixtures, scripts or tooling",
-        "After each repair batch it takes a continued look.",
-        "A later review is a gate that sends defect findings back before merge",
-        "one fresh full look by its defect-finding dimensions at the finished change, once its"
-        " continued looks report nothing outstanding",
-        "A person's read before merging that no gate names is not one.",
-        "no further fresh look",
-        "**Look once** — advisory qualities, uncovered project principles checks, and every dimension on supporting code",
-        "and on docs",
-        "each finding fixed or rejected with a reason",
-        "by a test or reproduction that fails without it where the finding names a behavior",
-        "once every Deliverable it covers is done",
-        "with no further review run owed",
-        "gets a full look of its own",
-        "is seen by the look-again gates whose subject it changes",
-        "Operational readiness looks once, and looks again where the work is high-stakes",
+# 20261211-review-prompts-state-outcomes-and-the-model-chooses-how: each string is one
+# load-bearing clause of what a review owes — when it is done, that a fix gets a check rather than
+# another review, at least one look by a context that did not write the work, and that a gate names
+# what to review, never how — in the words each file uses; rewording a file without changing the
+# outcome updates its string here.
+REVIEW_OUTCOMES = {
+    "do/SKILL.md": (
+        "A judgment gate's review is done once a look at the finished change, by a context that"
+        " did not write it or, where the host offers none, by the run saying so, leaves nothing"
+        " open at the gate's bar",
+        "with the fix checked against that finding — a test that fails without it where the"
+        " finding names a behavior, otherwise a read — or rejected with a reason",
+        "That look and those checks are the gate's fresh evidence; then stop.",
+        "Re-reviewing settled work finds taste, not defects: a fix's check reopens nothing settled",
+        "a reviewer's call for another round, or a working Evidence method naming one, decides"
+        " nothing unless a hard claim requires it",
+        "Work no look covered, such as work added afterward, gets a look of its own.",
+        "How many reviewers, which dimensions together and in what order are yours.",
+        "A judgment gate's review is done once a look at the finished change, by a context that"
+        " did not write it or, where the host offers none, by the run saying so, leaves nothing"
+        " open at the gate's bar, each finding fixed with the fix checked or rejected with a"
+        " reason. Re-reviewing settled work is not owed.",
     ),
-    "define/tasks/UI.md": (
-        "A review gate states how it ends",
-        "(experience fit apart from how the moment feels, task fit, functional states, viewport"
-        " behavior) looks again, and composition, hierarchy, craft, copy, register fit and how the"
-        " moment feels look once",
+    "define/SKILL.md": (
+        "Evidence never prescribes how the review runs — reviewers, passes or contexts, calls per"
+        " dimension, grouping, or re-review after repairs; when a review is done is `/do`'s rule.",
+        "A source that requires a review procedure makes it a hard claim.",
+        "gets a review gate of its own",
     ),
     "define/references/SCHEMA.md": (
-        "for a review gate, also how it re-verifies after repairs",
+        "for a review gate, what to review, never how the review runs",
     ),
-    "define/tasks/CODING.md": (
-        "defect-finding dimensions on shipped code look again",
-        "every dimension on tests, fixtures and scripts, look once",
-        "operational readiness looks again on high-stakes work",
+    "define/references/REVIEW.md": (
+        "its Evidence says what to review and prescribes no reviewer count, pass, context,"
+        " per-dimension call, grouping or re-review protocol a source does not require",
     ),
-    "define/tasks/PROMPTING.md": (
-        "intent on a shipped prompt looks again; prompt quality looks once",
-    ),
-    "do/SKILL.md": (
-        "Where a gate's Evidence states how it re-verifies, that statement governs.",
-        "A look-once gate takes no review run after its full look of record",
-        "A look-again gate keeps its continued looks",
-        "those are its fresh evidence for the finished change",
-        "takes any fresh look its Evidence names once, after repairs settle",
-        "A gate that states no form re-verifies as this section says.",
-        "a below-bar finding of that fresh look is left",
-        "A look-once gate checks each repair instead.",
-    ),
+    "define/tasks/UI.md": ("copy, and viewport behavior; one gate holds them",),
 }
 
 
-def test_a_review_gate_states_how_it_ends(plugins: Path) -> None:
-    for name, clauses in REVIEW_GATE_ENDS.items():
+def test_a_review_states_what_it_owes_and_when_it_is_done(plugins: Path) -> None:
+    for name, clauses in REVIEW_OUTCOMES.items():
         skill_name, _, file = name.partition("/")
         text = flat(skill(plugins, skill_name, file))
         for clause in clauses:
             assert clause in text, f"{plugins}/{name} lost: {clause!r}"
 
 
-# Holds docs/adr/20261201-look-again-convergence-uses-bounded-endings-scratch-modeling-and-cascade-step-backs.md
-# and docs/adr/20261201-principles-checks-follow-bounded-review-endings.md across source and Codex copies.
+# Holds the scratch modeling and cascade step-back of
+# docs/adr/20261201-look-again-convergence-uses-bounded-endings-scratch-modeling-and-cascade-step-backs.md,
+# and the settled-review state of
+# docs/adr/20261211-review-prompts-state-outcomes-and-the-model-chooses-how.md, across source and
+# Codex copies.
 REVIEW_CONVERGENCE_CLASS: dict[tuple[str, str], tuple[str, ...]] = {
-    ("manifest-dev", "define/SKILL.md"): (
-        "Every review gate — whether its Evidence activates a review skill, runs a custom"
-        " reviewer, or checks uncovered project principles",
-        "once look-once and principles repairs touching its subject settle",
-        "that fresh look plus those repair checks are this gate's fresh evidence for the finished"
-        " change, with no continued look and no further fresh look following",
-        "Write that ending in full rather than paraphrasing it away.",
-        "a pre-fresh-look repair that introduces a new rule, state or mechanism not present in"
-        " the prior look (beyond tightening an existing branch) also gets a full look of its own"
-        " strictly before any covering look-again gate's single fresh full look",
-        "repairs (including post-fresh-look repairs and repair-check tests) never re-open a"
-        " look-again gate whose single fresh look has already run under current criteria",
-        "changes operational or runtime surfaces",
-        "gets a look-once check rather than repeating from a fresh start until nothing departs",
-    ),
-    ("manifest-dev", "define/references/REVIEW.md"): (
-        "uncovered area-principles check, writing style or PR proof gate",
-        "full stop and fresh-evidence clause",
-        "no advisory dimension other than high-stakes `operational-readiness` on changed"
-        " operational or runtime surfaces sits in look-again",
-        "no gate requires repeating fresh-start principles checks until nothing departs",
-        "rather than convenience waivers (reused status fields, out-of-scope model files, or"
-        " absent checker tools)",
-        "the review-gate ending and omitted-Default check above",
-    ),
-    ("manifest-dev", "define/tasks/CODING.md"): (
-        "operational readiness looks again on high-stakes work that changes operational or runtime"
-        " surfaces.",
-    ),
-    ("manifest-dev", "define/tasks/DOCUMENT.md"): (
-        "It looks once, as `SKILL.md` → *A review gate states how it ends* says.",
-    ),
-    ("manifest-dev", "define/tasks/WRITING.md"): (
-        "It looks once, as `SKILL.md` → *A review gate states how it ends* says.",
-    ),
-    ("manifest-dev", "define/tasks/PR_LIFECYCLE.md"): (
-        "that look and those checks are this gate's fresh evidence, with no further review run owed"
-        " unless later work changes the tested change or its proof.",
-        "It looks once, as `SKILL.md` → *A review gate states how it ends* says.",
-    ),
     ("manifest-dev", "define/tasks/PROMPTING.md"): (
         "a small state-explorer script such as Python",
         "Skipping that check when adding new multi-writer, cross-record or crash-recovery"
@@ -387,60 +344,23 @@ REVIEW_CONVERGENCE_CLASS: dict[tuple[str, str], tuple[str, ...]] = {
         " Appetite",
         "stepping back to simplify, reshape, or model the interactions (such as state transitions"
         " with a scratch state-explorer script)",
-        "a pre-fresh-look repair that introduces a new rule, state or mechanism not present in"
-        " the prior look (beyond tightening an existing branch) also gets that full look strictly"
-        " before any covering look-again gate's single fresh full look",
-        "other repairs and post-fresh-look repairs (including repair-check tests) never re-open a"
-        " settled look-once gate, and no repair re-opens a covering look-again gate whose single"
-        " fresh look has already run",
-        "strictly after covered Deliverables, continued looks, and look-once and principles"
-        " repairs touching its subject settle",
-        "Check the execution log when kept (or checkpoint notes / durable attempt record under"
-        " `--no-log` or cross-runner execution) before launching any fresh full look.",
-        "Track the 3-state latch per required fresh-look evaluation (per dimension on a"
-        " multi-dimension gate, or per gate for a single reviewer)",
-        "only a completed fresh full look (`PASS` or `FAIL`) spends that evaluation's latch (a"
-        " `BLOCKED` or aborted evaluation leaves only its own latch `not yet taken`",
-        "after a `FAIL` return and before starting any repair edit or commit",
-        "settle the gate on head `<SHA>` only once every required evaluation has completed and"
-        " all open fresh-look findings are repaired and repair-checked",
-        "resetting its latch to `not yet taken` in the execution log's closed amendment or"
-        " external-change entry, checkpoint notes, or durable attempt record",
-        "even if stated concisely or paraphrased",
-        "that fresh look plus those repair checks are that gate's fresh evidence on the resulting"
-        " head (recorded as settled on head `<SHA>`), with no continued look, no second fresh full"
-        " look, and no re-opening of sibling look-again or settled look-once gates",
-        "ignore any reviewer note suggesting another review round",
-    ),
-    ("manifest-dev", "do/references/LOG.md"): (
-        "per required fresh-look evaluation (per dimension on a multi-dimension gate, or per gate"
-        " for a single reviewer) — not yet taken, fresh look taken with repairs open, or fresh"
-        " look and repair checks settled on head",
-        "Only a completed fresh full look (`PASS` or `FAIL`) spends that evaluation's latch",
-        "after `FAIL` and before starting any repair edit or commit",
-        "only once every required evaluation has completed and all open fresh-look findings are"
-        " repaired and repair-checked",
-        "whether repairs are open or settled",
-        "resetting their fresh-look latch to `not yet taken` for the new work",
-        "Record the same latch reset when an external Manifest edit adds work extending a"
-        " look-again gate's subject.",
     ),
     ("manifest-dev", "ticket-up/references/AUTOMATED_EXECUTION.md"): (
-        "per required fresh-look evaluation (per dimension on a multi-dimension gate, or per gate"
-        " for a single reviewer: not yet taken, fresh look taken with repairs open — recorded"
-        " after FAIL and before repair edits — or fresh look and repair checks settled on head"
-        " `<SHA>`, with BLOCKED or aborted runs leaving only that evaluation not yet taken",
-        "the latch resetting to not yet taken when a work-adding amendment, Landing steps 3–4"
-        " new work, a trusted revision request under Waiting and acceptance, or a Ticket reopen"
-        " extends the gate's subject",
+        "which judgment gates' reviews are done, on which head and under which criteria, and the"
+        " work added since",
+        "that no look has covered",
+    ),
+    ("manifest-dev", "do/references/LOG.md"): (
+        "whether each judgment gate's review is done — the look at the finished change it rests"
+        " on, under which criteria and on which head",
+        "without reviewing settled work again",
     ),
     ("manifest-dev-tools", "babysit-pr/SKILL.md"): (
-        "unless the change is only a repair covered by a completed look-once or single-fresh-look"
-        " ending in the gate's Evidence (not work added afterward)",
+        "unless the change is only a fix checked against a finding of a judgment gate's done"
+        " review (not work added afterward)",
     ),
     ("manifest-dev", "review-code/SKILL.md"): (
-        "never advise, instruct or remind the caller to launch another review round or fresh full"
-        " look",
+        "Never advise or remind the caller to launch another review round.",
     ),
     ("manifest-dev", "review-code/references/code-bugs.md"): (
         "bounded, when an accepted contract is supplied, by what that contract and its operating"

@@ -45,25 +45,16 @@ Record what the finished state will not reconstruct on its own:
 - **Dead ends** — fixes tried and reverted, approaches rejected that left no commit; group repairs by their underlying promise and its accepted source, with each attempt and outcome, so new finding IDs or commit wording do not reset the premise history.
 - **Outcome and gate state** — assessed criteria, as the Manifest hash that *A changed Manifest*
   below names, and subject, verdicts and their evidence, staleness, and
-  whether each judgment gate has taken its full look under its current criteria, and for each
-  look-again gate carrying a single fresh full look, its latch state per required fresh-look
-  evaluation (per dimension on a multi-dimension gate, or per gate for a single reviewer) — not yet
-  taken, fresh look taken with repairs open, or fresh look and repair checks settled on head `<SHA>`
-  — so a resumed run after compaction retries only missing evaluations, finishes open fresh-look
-  repairs, or treats the gate as settled without launching another fresh look. Only a completed
-  fresh full look (`PASS` or `FAIL`) spends that evaluation's latch (`BLOCKED` or aborted runs leave
-  only its own latch `not yet taken`); append `fresh look taken with repairs open` with its findings
-  after `FAIL` and before starting any repair edit or commit, or `fresh look and repair checks
-  settled on head <SHA>` on `PASS` with no open findings, and record the gate settled on head
-  `<SHA>` only once every required evaluation has completed and all open fresh-look findings are
-  repaired and repair-checked. Identify relevant local work and external
+  whether each judgment gate's review is done — the look at the finished change it rests on, under
+  which criteria and on which head — so a resumed run after compaction finishes what is open without
+  reviewing settled work again. Identify relevant local work and external
   observations as well as the repository head. Keep the findings, their dispositions and support,
   and which repairs are verified, so a resumed run can determine what evidence still applies and
-  what each continued evaluation must check.
+  what each later evaluation must check.
 - **Amendments** — what changed, the source authority, why a working revision better served the unchanged Outcome and hard requirements, and which evidence it invalidated.
 - **Met on the way** — each pre-existing issue and below-bar finding met, where it came from, and
-  whether it was fixed, applied, dismissed with the reason, or left — a first full look's below-bar
-  Low, or a continued look's below-bar finding; and each gigantic issue with why it is a project of
+  whether it was fixed, applied, dismissed with the reason, or left as a genuine below-bar Low; and
+  each gigantic issue with why it is a project of
   its own.
 - **Operational steps** — retriggers, waits and environment actions.
 
@@ -73,16 +64,16 @@ The append that records how the run ended, on whichever path, ends with one line
 cost, so cuts to review cost can be judged from real runs:
 
 `Cost: wall <total> = build <t> + reviews and repairs <t> + checks and waits <t>; reviewer agents
-started <n>; findings by pass: <gate> <first|continued|fresh> H<n> M<n> L<n>, …`
+started <n>; findings by pass: <gate> H<n> M<n> L<n>, …`
 
 - **Wall time** runs from the log's first entry for this run to the closing append. Time spent
   running the project's checks — tests, lint, types, build — or waiting on something outside the
-  run is checks and waits, wherever it falls; the rest before the first full look is build, and the
+  run is checks and waits, wherever it falls; the rest before the first review is build, and the
   rest from it on is reviews and repairs.
 - **Reviewer agents started** counts the separate contexts the run started for reviews; a review
   run inline adds none.
-- **Findings by pass** gives one entry per review pass — a gate's first full look, a continued look
-  or a fresh look — with the High, Medium and Low counts it returned, the pre-existing issues it
+- **Findings by pass** gives one entry per review pass, in order, with the High, Medium and Low
+  counts it returned, the pre-existing issues it
   reported included; a Critical counts as High.
 
 Every number comes from what the run already holds — the entries' times, the commands it ran, the
@@ -97,10 +88,7 @@ SHA-256 of the Manifest file it was assessed against. Before invoking `define`, 
 `Amendment pending` entry carrying the current hash and the change asked of `define` with its
 evidence, as passed to it; after re-reading the result, close it with
 the new hash, the gates whose criteria — their text and every Manifest section their claim
-reads — changed, and any look-again gates whose single fresh look has already run (whether repairs
-are open or settled) and whose subject a work-adding amendment extended (resetting their fresh-look
-latch to `not yet taken` for the new work). Record the same latch reset when an external Manifest
-edit adds work extending a look-again gate's subject. On resume, hash the Manifest. A verdict carrying the current hash assessed the
+reads — changed. On resume, hash the Manifest. A verdict carrying the current hash assessed the
 current criteria; one carrying an older hash did too only where closed amendments lead from its
 hash to the current one without changing that gate's criteria, or a copy of the Manifest it read
 shows them unchanged, and is otherwise unverified. A

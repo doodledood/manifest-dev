@@ -1,7 +1,7 @@
 # ADR: First full looks leave genuine Low polish, and real defects are still fixed
 
 ## Status
-Accepted
+Accepted; extended by 20261211-review-prompts-state-outcomes-and-the-model-chooses-how: a genuine below-bar Low is left whichever look reports it, since looks are no longer told apart
 
 ## Area
 define / do

@@ -86,24 +86,32 @@ def test_context_file_adherence_splits_repo_from_personal_and_excludes_personal_
     repo_part = text[repo_idx:personal_idx]
     personal_part = text[personal_idx:]
 
-    # User home-directory context files must NOT sit in the repo-committed section.
+    # Personal and local files are named by what the host loads, never by a per-host path list:
+    # a list goes stale with every host added or moved, and a home-directory path in the
+    # repo-committed section would put personal files under pull-request review.
     for home_ref in (
+        "~/",
         "~/.claude/CLAUDE.md",
         "~/.codex/AGENTS",
         "~/.config/opencode/AGENTS.md",
         "~/.pi/agent/AGENTS",
         "CLAUDE.local.md",
     ):
-        assert home_ref not in repo_part, f"{home_ref} leaked into repo section"
-        assert home_ref in personal_part, f"{home_ref} missing from personal section"
+        assert (
+            home_ref not in text
+        ), f"context-file-adherence.md names the host path {home_ref}"
+    assert (
+        "personal" not in repo_part
+    ), "the repo-committed section names personal files"
 
     for clause in (
+        "The user-level context file and user-level `personal-<area>-principles` skills the host "
+        "loads, and any project-local file the host loads beside the repository's context file "
+        "without committing it.",
         "ONLY on local, non-shared reviews",
         "NEVER when reviewing any pull request, including the author's own PR",
         "yields silently to any conflicting rule, convention, or record the repository commits",
         "personal-<area>-principles",
-        "Cursor",
-        "Antigravity",
     ):
         assert clause in personal_part, f"context-file-adherence.md lost {clause!r}"
 

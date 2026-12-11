@@ -8,7 +8,7 @@ The project context file (the always-loaded instruction file the harness reads f
 
 ### Base Gates (always applicable)
 
-Each row names a quality to assess through a **dimension** of `review-code` (one reference per dimension, loaded on demand; one invocation can take a bundle of dimensions). Express the claim for the work's supported use and useful life. Roles control applicability and omission: only advisory dimensions are eligible for `/define`'s bearer-test omission valve (`define/SKILL.md` → *The omission valve*); defect-finding coverage always remains.
+Each row names a quality to assess through a **dimension** of `review-code`. Express the claim for the work's supported use and useful life. Roles control applicability and omission: only advisory dimensions are eligible for `/define`'s bearer-test omission valve (`define/SKILL.md` → *The omission valve*); defect-finding coverage always remains.
 
 | Aspect | Dimension | Quality owed |
 |--------|-----------|-----------|
@@ -33,15 +33,8 @@ Each row names a quality to assess through a **dimension** of `review-code` (one
 
 **Encoding:** claims state the relevant qualities, grounded in this work. Evidence activates
 `review-code` on the applicable dimensions with the claims each assesses, as
-`define/SKILL.md` → *Specialized gates activate a skill* says, in grouped passes sized to the diff
-rather than one pass per dimension: each pass a coherent bundle that reads the change once, the
-defect-finding dimensions in one and the advisory ones in another on a small diff, and up to two of
-each on a large or complex one. Coverage stays broad even when several dimensions share one claim
-or one pass. Preserve a deliberately required review policy with its source.
-Each gate states how it ends, as `define/SKILL.md` → *A review gate states how it ends* says:
-defect-finding dimensions on shipped code look again; advisory dimensions, and every dimension
-on tests, fixtures and scripts, look once; operational readiness looks again on high-stakes work
-that changes operational or runtime surfaces.
+`define/SKILL.md` → *Specialized gates activate a skill* says. Coverage stays broad even when several
+dimensions share one claim. Preserve a deliberately required review policy with its source.
 
 **Kind:** these quality claims are **Judgment Gates**, assessed from concrete findings and evidence rather than a command outcome. The defect-finding dimensions run alongside the project's mechanical gates below (typecheck, lint, test, format), which are Deterministic Gates. An overlay may add a dimension, as `BUG.md` adds `defect-class`.
 

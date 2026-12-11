@@ -35,9 +35,8 @@ claim carries both, which part is hard and on what source, and which part is wor
 [Body: the claim and its acceptance threshold. Include any explicitly required procedure here.]
 
 Evidence: [The current method for assessing the claim: observations, commands, artifacts or a
-skill and dimension; for a review gate, also how it re-verifies after repairs, as `SKILL.md` →
-*A review gate states how it ends* says. This method is revisable; it cannot silently add or
-weaken a requirement.]
+skill and dimension; for a review gate, what to review, never how the review runs. This method is
+revisable; it cannot silently add or weaken a requirement.]
 
 Why: [optional context, binds nothing — omit where the body already carries it]
 
@@ -129,8 +128,7 @@ Required although no criterion names it: work inherited rather than added — th
 Manifest was synthesized over, and anything arriving from outside the run such as a base branch
 merged into the head — the fixes every run owes on its pull request — a pre-existing issue the
 work met whose fix is not a project of its own and that the project's own rules do not keep out,
-and a below-bar finding of Medium or above from a first full look applied because it improves
-the work — and work discharging what a criterion required, including
+and a below-bar finding of Medium or above applied because it improves the work — and work discharging what a criterion required, including
 sweeping a changed rule into every copy and surface that holds it.
 
 FAIL only on work none of the above accounts for. Treat an unclear case as required work, and

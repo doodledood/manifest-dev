@@ -1,7 +1,7 @@
 # ADR: Principles checks follow bounded review endings instead of fresh-start re-check loops
 
 ## Status
-Accepted
+Superseded by 20261211-review-prompts-state-outcomes-and-the-model-chooses-how
 
 ## Area
 Code review

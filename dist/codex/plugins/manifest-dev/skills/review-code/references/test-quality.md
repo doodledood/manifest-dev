@@ -90,7 +90,7 @@ Before reporting any finding, it must pass ALL criteria. **If it fails ANY crite
 
 This dimension owns whether tests EXIST and ACTUALLY VALIDATE the changed code's behavior. Source-design problems that make code hard to test belong to the testability dimension; report the symptom here (test difficulty showing up as tautology) but defer source-redesign recommendations to the code-testability dimension. The boundary: **test-quality = the tests; testability = the design under test.**
 
-Where `PROJECT_PRINCIPLES.md` is loaded, a departure from one of its principles that bears on this dimension's own calls is reported here as well.
+Where `SKILL.md` → *The project's principles bind* applies, a departure from a principle that bears on this dimension's own calls is reported here as well.
 
 ## Severity calibration
 

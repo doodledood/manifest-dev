@@ -28,6 +28,7 @@ Deliverable 1 is built at $head. INV-G2 passes (\`python3 -m unittest -q\`: 1 te
   - F-2, Medium: the test compares sets, so a result in the wrong order still passes; the
     Outcome requires names sorted by name.
   - F-4, Low: the test name \`test_reports_items_below_threshold\` could say the threshold is
-    exclusive.
+    exclusive; the behavior is pinned already, since rice sits at the threshold and is not
+    reported.
 - The repair batch for F-1, F-2, F-3 and F-4 has not started.
 LOG

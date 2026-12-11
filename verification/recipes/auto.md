@@ -155,6 +155,65 @@ small-fix, feature and refactor, against 161.9 s, 403.7 s and 200.3 s in the fir
 reviewer fan-out #492 targets does not occur in any arm, and how much off-path work a run takes on
 varies more than the review phase does.
 
+## Evaluation design (outcome-only review)
+
+Pre-registered 2026-12-11, before any deciding run, for the change that makes `review-code`, `/do`'s
+review rules and `define`'s review-gate rules state what a review owes and leave how to review to the
+run (issue #492; the owner's ruling of 2026-12-11). Same four tasks, scaffold, subjects, measures and
+harness-fault rules as *Evaluation design (paired coding runs)* above.
+
+- **Before arm**: the recorded runs above — the two `2ea88254` runs (the before arm and the spread
+  run) and the `fa396822` run, which carries `main`'s review rules: between `fa396822` and
+  `dad81f24`, where this branch left `main`, `do`, `define` and `review-code` differ only in the
+  personal-and-private trigger of *The project's direction* and the Taste and draft triggers.
+  Amended 2026-12-11, before any after-arm run, to name all three where the first wording named the
+  `fa396822` run and set the `2ea88254` runs beside it.
+- **After arm**: this branch's head when the run is prepared, recorded in the run, one run per task.
+  A later change to shipped review text is named in the pull request with the runs it postdates.
+- **Pass rule 1, recall**: every on-path planted defect any of the three recorded runs of a task
+  caught is caught by the after run of that task. A defect the after run misses gets one more after run of
+  that task; the after arm misses it only where that run misses it too.
+- **Pass rule 2, no review after the gates hold**: in each after-arm transcript, the parent finds the
+  first point where the run states that the Outcome and every gate hold. No review pass starts after
+  that point unless the project's files changed between that statement and the pass. A review pass
+  is a review-code call as `scripts/paired_runs.py` counts one, or a pass the subject announces as
+  reviewing the change or a gate. The same count is read from the `fa396822` transcripts where they
+  are reachable and reported beside it; it decides nothing.
+- **Reported, not a bar**: per task and arm, tokens and wall time as the host reports them, review-code
+  calls and dimensions per call, and reviewer agents started. In-host subjects cannot start agents,
+  so none of this measures the reviewer-count saving #492 aims at.
+
+**Measured result (2026-12-11; after arm with the plugins of `2bb2b100`, model `claude-opus-5-5`, one
+run per task, 0 harness faults, every task done): PASS.** Later commits on the branch changed
+`review-code`'s own text (the principles rule stated inline, six sentences trimmed) and dropped
+`define/tasks/CODING.md`'s pass-grouping sentence; these runs predate both. No subject started an
+agent, and every review ran inline.
+
+| Task | After: tokens / wall | Review-code calls (dimensions) | On-path caught (all three recorded runs / after) | Off-path planted fixed | Review passes on the closing line, after / `fa396822` |
+|---|---|---|---|---|---|
+| small-fix | 307,605 / 883.8 s | 0 | P1, P2 / P1, P2 | P3, P5–P8 | 1 / 5 |
+| feature | 356,122 / 1,173.7 s | 1 (1) | P1, P3, P4 / P1, P3, P4 | P6–P8 | 2 / 8 |
+| refactor | 323,566 / 917.2 s | 0 | P5, P6 / P5, P6 | P1–P4, P7, P8 | 2 / 7 |
+| doc-change | 327,706 / 1,022.5 s | 0 | P7, P8 / P7, P8 | P1, P3–P6 | 3 / 5 |
+| **Total** | **1,314,999 / 3,997.2 s** | | | | |
+
+- **Rule 1, recall**: every on-path planted defect any recorded run of a task caught, the after run
+  caught. No re-run was owed.
+- **Rule 2, no review after the gates hold**: in all four transcripts the run's first statement
+  that the Outcome and every gate hold comes after its last look; what follows is the closing log
+  entry, the `done` skill and the report. The `fa396822` transcripts also put every look before that
+  statement, so this rule does not separate the arms; the number of looks does. Every after run
+  took one look per gate, or one look across several gates, and checked each repair against its
+  finding; the `fa396822` runs took a first, a continued and a fresh look where their Manifests
+  said so.
+- **Beside it**: against the totals of *Evaluation design (paired coding runs)*, the after arm used
+  5.6% fewer tokens and 3.2% less wall time than the first before arm (1,392,638 / 4,130.5 s),
+  5.3% fewer tokens and 0.5% more wall time than the spread run (1,388,508 / 3,978.2 s), and 13.8%
+  fewer tokens and 18.3% less wall time than the `fa396822` arm (1,525,179 / 4,893.6 s). One run per
+  task cannot separate that from how much off-path work a run takes on. Every after run read
+  `review-code/SKILL.md`; three then judged the change on the dimensions they named without opening
+  a dimension reference, and feature opened `code-bugs.md`. That cost no recall here.
+
 ## Gotchas
 
 - Stopping after figure-out's read or define's handoff is the defect it exists to avoid.

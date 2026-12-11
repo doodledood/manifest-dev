@@ -1,7 +1,7 @@
 # ADR: Independent multi-reviewer first looks pool before reconciliation without adding a second adjudicator
 
 ## Status
-Accepted
+Superseded by 20261211-review-prompts-state-outcomes-and-the-model-chooses-how
 
 ## Area
 PR review

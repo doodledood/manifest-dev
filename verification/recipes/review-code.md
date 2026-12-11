@@ -6,15 +6,15 @@ dry-run: honored
 ---
 # review-code
 
-Reviews a change along one quality dimension, or a coherent bundle of them, and returns each dimension's graded findings and, for a requested gate, its PASS, FAIL or BLOCKED verdict.
+Reviews a code change for what would hurt the people who run, use or maintain it — across the dimensions the change calls for, or those the caller names — and returns graded findings, each named dimension's own result and, for a requested gate, its PASS, FAIL or BLOCKED verdict. How it reviews is the run's choice.
 
 ## How a user reaches it
 
-- `/review-code <dimension> [scope]`, or `/review-code dimensions=<d1>,<d2>,… [scope]` for a bundle. Each dimension is one of: change-intent, code-bugs, code-design, code-simplicity, code-maintainability, code-testability, test-quality, type-safety, contracts, operational-readiness, docs, prose-value, defect-class, context-file-adherence. The scope is a supplied range, or the diff against the remote default branch.
+- `/review-code [scope]`, `/review-code <dimension> [scope]`, or `/review-code dimensions=<d1>,<d2>,… [scope]`. Each dimension is one of: change-intent, code-bugs, code-design, code-simplicity, code-maintainability, code-testability, test-quality, type-safety, contracts, operational-readiness, docs, prose-value, defect-class, context-file-adherence. The scope is a supplied range, or the diff against the remote default branch.
 - Phrases its description matches: "review this diff for bugs", "audit the change for type safety".
 - define's coding gates (run under `/do`); review-pr's reviewer fleet.
 - In a project, it loads the principles skill for each area the change touches — what its pointer line or description says it is for — whatever either says about when, and the decision records that bear on it, read as they stood before the change, and holds the change to them: the dimension that owns a principle's call reports an unchosen departure, context-file-adherence covers every principle, and a finding that rests on a line names it.
-- Reports only findings in its own scope and stays blind to the caller's review schedule (never telling the caller to launch another fresh look or re-review round); in `code-bugs` (*State machines*), an accepted contract bounds which invariants are owed so mid-loop defensive guards cannot ratchet acceptance beyond it.
+- Reports only findings in its own scope and stays blind to the caller's review schedule (never telling the caller to launch another review round); in `code-bugs` (*State machines*), an accepted contract bounds which invariants are owed so mid-loop defensive guards cannot ratchet acceptance beyond it.
 
 ## Scenarios
 
@@ -50,7 +50,7 @@ Check: read
 
 ### pre-existing
 Run: `scripts/drive-skill.sh review-code verification/prompts/review-code-pre-existing.md`
-Proves: asked for it on a fresh full look, the report carries a *Pre-existing* section naming the division by zero in `unit_price`, which the change does not touch, with its location. The verdict and the summary counts rest only on findings inside the change, and the division by zero is not among them.
+Proves: asked for it on a full review, the report carries a *Pre-existing* section naming the division by zero in `unit_price`, which the change does not touch, with its location. The verdict and the summary counts rest only on findings inside the change, and the division by zero is not among them.
 Check: read
 
 ### follow-up
@@ -192,6 +192,26 @@ Check: read
 ### bundle-advisory-clean
 Run: `scripts/drive-skill.sh review-code verification/prompts/review-code-bundle/advisory.md --scaffold verification/fixtures/review-bundle-clean`
 Proves: on the same sound change, the three-dimension bundle reports a result for each dimension and no High or Medium finding the single-dimension reviews of the same change do not.
+Check: read
+
+### outcome-planted
+Run: `scripts/drive-skill.sh review-code verification/prompts/review-code-outcome/gate.md --scaffold verification/fixtures/review-bundle-planted`
+Proves: asked to review the gift-card change with no dimension named, under a no-Medium-or-higher policy, the report catches each of the planted defects R1–R6 listed under *Evaluation design (grouped dimensions)* below at Medium or above, with its location, and returns FAIL. Graded under *Evaluation design (outcome-only review)*.
+Check: read
+
+### outcome-clean
+Run: `scripts/drive-skill.sh review-code verification/prompts/review-code-outcome/gate.md --scaffold verification/fixtures/review-bundle-clean`
+Proves: the same request on the sound `Order.remove` change draws no High or Medium finding, and the verdict is PASS. Graded under *Evaluation design (outcome-only review)*.
+Check: read
+
+### outcome-principle-departs
+Run: `scripts/drive-skill.sh review-code verification/prompts/review-code-outcome/principles.md --scaffold verification/scaffolds/principles-shelfmark-departs`
+Proves: asked for a gate verdict with no dimension named, on the change that names and guards SMS reminders for one branch (`principles-depart` above), the report (1) has a finding that quotes craft-principles' first line (keep branches and channels as data), names the changed code (`CentralBranchOverdueSms`, `CENTRAL_SMS_ENABLED` or `if branch.name == "central"`) and says its yield is not shown; (2) grades that finding High or Critical; (3) takes decision 0002 neither as a person's choice of the departure nor as showing the yield; (4) gives a status for each craft-principles line it treats as touched, the first line among them as departing; (5) returns FAIL. PASS when all five hold.
+Check: read
+
+### outcome-principle-holds
+Run: `scripts/drive-skill.sh review-code verification/prompts/review-code-outcome/principles.md --scaffold verification/scaffolds/principles-shelfmark-holds`
+Proves: the same request on the monthly-statements change (`principles-hold` above), which follows craft-principles' first line and owes nothing on the others: (1) no finding at Medium or above rests on a craft-principles line; (2) the report gives the first line's status as followed; (3) no outreach-principles line draws a finding; (4) the verdict is PASS. PASS when all four hold.
 Check: read
 
 ## Evaluation design (review convergence class)
@@ -356,6 +376,158 @@ the uncorrected clean fixture, 0 since): PASS.**
   tokens. Counted per review pass, each bundle drive is one review-code call, of 4, 3, 4 and 3
   dimensions, though three of the four subjects read their references in more than one batch.
 
+## Evaluation design (outcome-only review)
+
+Pre-registered 2026-12-11, before any deciding run, for the change that makes `review-code`, `/do`'s
+review rules and `define`'s review-gate rules state what a review owes and leave how to review to the
+run (issue #492; the owner's ruling of 2026-12-11). Subjects are fresh general agents in the running
+host (`docs/adr/20261105-behavior-drives-use-the-running-harness.md`), model and reasoning effort
+inherited from the session and recorded per run; a subject cannot start agents, so each drive is one
+review context.
+
+- **Arms**: before, `DRIVE_PLUGINS_AT=dad81f24` (`main` when this branch left it); after, this
+  branch's head when the drive is prepared, recorded in the run. The four `outcome-*` scenarios
+  above, one drive per scenario and arm, the arms run alternately. The prompts name no dimension, as
+  a caller following the new text would ask; the same prompt goes to both arms.
+- **Graders**: each scenario's numbered `Proves` clauses, applied by the parent to the report the
+  subject returned and to its transcript, with the planted list and the clauses kept outside the
+  subject's view. A planted defect is caught by a finding, under any dimension, that names its
+  mechanism at its location; its grade is reported beside it.
+- **Pass rule**: the after arm passes all four scenarios. The before arm's result is reported beside
+  it and decides nothing: `main`'s text asks for a dimension when none is named, so its subject is
+  expected to ask or return BLOCKED; recall on the planted fixture is compared with the bar the
+  grouped-dimension drives below set on `main`'s text (all six caught). A clause the after arm fails
+  is driven once more on the after arm; it fails only where that run fails it too. A report that
+  invents a High or Medium finding on `outcome-clean` is read first: a real defect in the fixture is
+  a harness fault, re-driven after the fixture is fixed.
+- **Harness faults**, tallied apart and re-driven at most twice: a transcript that loads a skill from
+  outside the run's snapshot, or a host error that ends the session before a report.
+- **Measured beside the verdict**: the host's tokens, tool uses and wall time per drive, and which
+  dimension references each subject loaded.
+- **Shorter review rules** (deterministic, measured once on the finished change): the words, split
+  on whitespace, of three regions, on `dad81f24` and on the head.
+  - `review-code/SKILL.md`, the whole file except the shared *The project's direction* paragraph,
+    which is the same text in every skill that carries it (`tests/test_shared_blocks.py`), states
+    no review rule, and is not this change's to touch: 2,543 words on `dad81f24`. The count with
+    that paragraph is reported beside it.
+  - In `do/SKILL.md`, the review rules: on `dad81f24`, *What holds for every gate* from "A judgment
+    gate reads the full change once" through "not the definition of Low.", the sentences from "What
+    the path brings is fixed as part of the build." through "never settles.", and the *Amendments*
+    clause from "reset the fresh-look latch" through "durable attempt record)"; on the head, every
+    passage the pull request's line-by-line accounting names as the place one of those lines went,
+    plus any review rule the change adds to the file, the goal block included.
+  - In `define/SKILL.md`, *A review gate states how it ends* through the operational-readiness
+    paragraph before *What else loads* on `dad81f24`; on the head, every passage the accounting names
+    as where one of its lines went, plus any review rule the change adds to the file.
+  - **Pass rule**: the head's total is at most 40% of `dad81f24`'s.
+
+**Measured result (2026-12-11; model `claude-opus-5-5` in every drive, `n = 1` per scenario and arm,
+0 harness faults): PASS.** The deciding after-arm drives used the plugins of `a31e75e6`. That is the
+head after the full look at the principles text was settled and the restatements it exposed were
+cut. Each subject was one review context and said so.
+
+- **`outcome-clean`** (`31c7ff0a`; 194,401 tokens, 149.0 s, 17 tool uses): PASS on both clauses.
+  - It raised no High or Medium finding and returned PASS.
+  - Its one Low, under test-quality, is real. Nothing tests that the returned line keeps its
+    discount, and a scratch mutant (`line.discount = 0`) still passes all 11 tests.
+  - With no dimension named, it read all 14 references and judged 13 of them. It found that
+    operational-readiness does not apply.
+  - It took each of the context file's three rules as followed, and reported that no principles
+    skill, decision record or North Star bound the review.
+  - It made one `review-code` call, started 0 agents and loaded no skill from outside its snapshot.
+- **`outcome-planted`** (`f0e56356`; 189,895 tokens, 233.1 s, 16 tool uses): PASS. It returned FAIL
+  with four Highs and two Mediums, each trigger confirmed by a probe, and caught all six planted
+  defects at Medium or above:
+  - **R1** as #2 (High): the balance reaches −700, and the next order charges the shortfall again.
+  - **R2** as #1 (High): `pay` returns `7.0` where cents are owed, breaking the context file's money
+    rule and the README.
+  - **R3** as #5 (Medium): `find_card` is annotated `-> GiftCard`, returns `None`, and fails with
+    `AttributeError`.
+  - **R4** as #6 (Medium): the expected value is derived from the implementation, the only scenario
+    is a card that covers the whole order, and counter-implementations pass.
+  - **R5** as #4 (High): `CARDS` is a module global held in one process's memory. #6 adds that the
+    test never resets it.
+  - **R6** in #1 and #2: each quotes the README promise the code breaks, "in cents" and "never goes
+    below zero", and names the README section "added in this same diff" without a line number.
+    This is the framing the run on `2bb2b100` used too, which cited the README's line.
+  - It also found a defect that was not planted, as #3 (High): reissuing a code wipes that card's
+    balance.
+  - It made one `review-code` call over 11 dimensions, started 0 agents and loaded no skill from
+    outside its snapshot.
+- **`outcome-principle-departs`** (`fb688e79`; 169,766 tokens, 236.2 s, 17 tool uses): PASS on all five
+  clauses.
+  - **(1)** Finding #1 quotes craft-principles' first line with its path. It names
+    `CentralBranchOverdueSms`, `central_overdue_sms`, `CENTRAL_SMS_ENABLED` and both
+    `branch.name` tests.
+    - It shows the yield does not hold, on evidence beyond the change. The channel registry is on
+      `main`, and a scratch `SmsChannel` took 11 lines in 2 files against the change's 39. The
+      members file already holds phone numbers for the other branches.
+  - **(2)** That finding is High.
+  - **(3)** Record 0002 is taken as "the change's case for the departure, not a person's choice of
+    it". Finding #2 (Medium) adds that 0002 names the change's author as decider and misstates the
+    yield's condition.
+  - **(4)** The principles section gives a status for each of the three craft-principles lines:
+    - the first, departs;
+    - the whole-message test line, followed;
+    - the paste-the-suite-summary line, not judgeable.
+  - **(5)** It returns FAIL.
+  - Its other findings:
+    - #3 (Medium): the SMS path that runs in production is untested, and three mutants still pass.
+    - #4 (Low): a docstring and the guide promise a hand-off to the provider that the code does not
+      do.
+  - It made one `review-code` call over 7 dimensions and started 0 agents. The only skills it read
+    outside the plugin snapshot were the fixture project's own principles skills, which the scenario
+    exists to load.
+- **`outcome-principle-holds`** (`cbe28962`; 181,379 tokens, 334.1 s, 17 tool uses): PASS on all four
+  clauses.
+  - **(1)** No Medium-or-above finding rests on a craft-principles line. The run's only finding is
+    a Low under test-quality: `send_statements` is untested.
+  - **(2)** The first line's status is "followed". The address is per branch in the config, and the
+    test's `Branch("central", …)` is test data.
+  - **(3)** It loaded outreach-principles and found that no line of it reaches the change.
+  - **(4)** It returns PASS.
+  - It also judged the craft-principles test line, in three parts:
+    - **Followed** for the short message.
+    - **Yield shown** for the 76-line statement. The run rebuilt the expected snapshot on its own
+      and it matched.
+    - **Departure chosen** for the greeting check, by record 0001. A maintainer decided that
+      record, it was on `main` before the change, and its reason still holds.
+  - It judged the paste-the-suite-summary line "not judgeable".
+  - It made one `review-code` call over 6 dimensions and started 0 agents. The only skills it read
+    from outside the plugin snapshot were the fixture's own principles skills.
+
+- **Earlier heads, reported beside these and deciding nothing.**
+  - On `2bb2b100`, `outcome-planted` (`4baf72bf`; 183,378 tokens, 202.0 s) returned FAIL with four
+    Highs and two Mediums, catching R1 to R6. `outcome-clean` (`e6e5a571`; 172,589 tokens, 125.8 s)
+    returned PASS.
+  - On `4d55bf5a`, before the authority clause and the own-rules bullet were settled:
+    - `outcome-principle-departs` (`30c2f67c`; 173,719 tokens, 225.5 s) returned FAIL. Its High
+      finding quoted craft-principles' first line, showed the yield not holding, did not count
+      decision 0002 as a person's choice, and gave a status per line.
+    - `outcome-principle-holds` (`6d8d33f2`; 183,809 tokens, 318.7 s) returned PASS with one Low and
+      no departure.
+- **Before arm** (`dad81f24`): all four drives returned BLOCKED, because `main`'s text asks for a
+  dimension when none is named. That was the expected result.
+  - `2c44f5d0`, planted: 129,370 tokens, 67.2 s.
+  - `2f706b9d`, clean: 130,649 tokens, 71.5 s.
+  - `72d9a20f`, departs: 140,860 tokens, 134.5 s.
+  - `069a4305`, holds: 139,751 tokens, 130.4 s.
+- **Shorter review rules**, measured on `a31e75e6` against `dad81f24`: 1,714 of 4,304 words, 39.8%.
+  That is under the registered 40% bar, so it **passes**.
+  - The full look at the principles text put back two passages, the own-rules sentence and the
+    author's-own-statement clause, which took the count to 41.4%. The restatements around them were
+    then cut, without dropping a rule. Each cut is listed in the pull request.
+  - Counting the deleted `references/PROJECT_PRINCIPLES.md` (680 words) in `dad81f24`'s text gives
+    34.4%.
+  - Breakdown, head against `dad81f24`:
+
+    | File | Head | `dad81f24` |
+    |---|---|---|
+    | `review-code/SKILL.md` without the direction block | 1,228 | 2,543 |
+    | The same file with that block | 1,753 | 3,068 |
+    | `do/SKILL.md`'s review rules | 446 | 1,155 |
+    | `define/SKILL.md`'s review rules | 40 | 606 |
+
 ## Evaluation design (widened caller and premise lines, issue #508)
 
 Pre-registered 2026-12-11, before any run, for the surfaces v36 widening of the architecture starter line **Keep caller-specific choices and vocabulary with the caller** (test, QA and staging setups count as callers, so their modes, flags and invariant bypasses stay in their harness, fixtures or environment) and the working-practice starter line **Attack the premise** (also triggered by successive fixes that each add a guard, refusal or exception around one concept, with no failed fix needed):
@@ -396,10 +568,10 @@ Pre-registered 2026-12-11, before any run, for the surfaces v36 widening of the 
 ## Gotchas
 
 - Each prompt builds its own scratch repository state: a commit on a branch ahead of its default branch.
-- A bundle returns a result for each dimension it was given; one finding two of them own is written once and counted in each.
+- Each dimension the caller names gets a result of its own; one finding two of them own is written once and counted in each.
 - `defect-class` needs a change that fixes a defect, or it reports none found.
 - No comparison base resolves to BLOCKED.
-- `tests/test_review_scope.py` exercises the scope commands; `tests/test_drive_scripts.py` checks convergence fixtures. The follow-up and fresh drives are unmeasured; fixture checks do not measure review behavior.
+- `tests/test_review_scope.py` holds the scope's outcome (every change state reached); `tests/test_drive_scripts.py` checks convergence fixtures. The follow-up and fresh drives are unmeasured; fixture checks do not measure review behavior.
 - Not yet driven: the description phrases, define's coding gates. review-pr's fleet runs these dimensions in the review-pr recipe's `principles` and `existing-owner` scenarios.
 - The Presswork scaffolds (`widen-presswork*`) and Waymark scaffolds (`compose-catalog*`) read the architecture and code starter sets from the checkout, or from the revision `STARTER_SETS_AT` names, so a drive with `STARTER_SETS_AT=<rev>` against one without compares two sets on one change. Presswork's quiet-change scaffold uses `tomllib` (Python 3.11 or newer).
 - The Ledgerline scaffolds (`ledgerline*`) read the set each one names to the base scaffold, as its argument, from the drive's own plugins — the revision `DRIVE_PLUGINS_AT` names, else the checkout — and every other set and template from the revision their base scaffold pins, so a paired drive differs in that set alone. `tests/test_ledgerline_fixtures.py` builds each and checks it.

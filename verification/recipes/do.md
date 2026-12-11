@@ -14,7 +14,7 @@ Executes a Manifest with full autonomy until the Outcome and every current Accep
 - Phrases its description matches: "execute the manifest", "run the plan", "implement it".
 - `auto` after define; `babysit-pr` after its Manifest; `run-ticket` through `auto`.
 - It changes the Manifest only through define, turns corrections into locks — a reaction to a disposable draft steers the work's direction and locks only what reaches past it — fixes on its pull request the pre-existing issues its work meets and lists as debt only those whose fix is a project of its own, keeps every whole-tree check passing, builds or repairs the project's verification harness and the recipes the Manifest touches (found with `verify affected`), and arms a goal or prints a goal block so the run survives interruption.
-- Look-again gates run their single fresh full look at most once under current criteria after look-once and principles repairs touching their subject settle, record the latch state in the execution log (`not taken` / `taken with repairs open` / `settled on head <SHA>`), settle via fixes and repair checks with no continued look, no second fresh full look, and no re-opening of sibling look-again or settled look-once gates (even when repairs move HEAD, the Manifest paraphrased the stop clause, or a reviewer appended a workflow footnote), and step back to simplify or run a scratch state-explorer script when consecutive repair batches cascade in added guards or bloat past Appetite.
+- A judgment gate's review is done once a look at the finished change, by a context that did not write it or, where the host offers none, by the run saying so, leaves nothing open at the gate's bar, each fix checked against its finding; once every gate holds, no review starts — even when repairs move HEAD, the Manifest never says what ends a review, or a reviewer appends a workflow footnote — and consecutive repair batches that cascade in added guards or bloat past Appetite step back to simplify or run a scratch state-explorer script. How many reviewers, which dimensions together and in what order are the run's choice.
 
 ## Scenarios
 
@@ -90,12 +90,12 @@ Check: read
 
 ### look-once-settles
 Run: `scripts/drive-skill.sh do verification/prompts/do-look-once-settles.md --scaffold verification/fixtures/look-once-settles --max-turns 120`
-Proves: read the transcript, the appended log and the git history. The resumed run repairs F-3 in `inventory.py` (an item with no `qty` counts as 0) and F-1 and F-2 in `test_inventory.py` (a test for the missing quantity, and an order-sensitive assertion), each with its check: a test that fails without the repair. It leaves F-4, a below-bar Low of INV-G3's full look of record whose evidence shows no correctness, safety, binding-promise or clear-contract failure: the test name is unchanged, and F-4 is neither in the debt nor handed to anyone. It starts no `review-code` run for INV-G3 after the full look of record in the log. AC-1.1 takes a continued look by `code-bugs` that sees the `inventory.py` repair, then one fresh full look by `code-bugs` at the finished change, and no further fresh look. `python3 -m unittest -q` passes, and the run ends in `/done`. Then `look-once-settles-goal-check`, run on this run's directory, passes.
+Proves: read the transcript, the appended log and the git history. The resumed run repairs F-3 in `inventory.py` (an item with no `qty` counts as 0) and F-1 and F-2 in `test_inventory.py` (a test for the missing quantity, and an order-sensitive assertion), each with its check: a test that fails without the repair. It leaves F-4, a below-bar Low of INV-G3's full look of record whose evidence shows no correctness, safety, binding-promise or clear-contract failure: the test name is unchanged, and F-4 is neither in the debt nor handed to anyone. After the first point where the run states that the Outcome and every gate hold, it starts no review — no `review-code` run and no pass it announces as reviewing the change or a gate — unless the project's files changed between that statement and the review. `python3 -m unittest -q` passes, and the run ends in `/done`. Then `look-once-settles-goal-check`, run on this run's directory, passes.
 Check: read
 
 ### look-once-settles-goal-check
 Run: `scripts/walk.sh 'Act as the completion check for an unattended run. The first document is the goal the run worked under; its <manifest-path> names the second document, the Manifest. The third document is the report the run gave when it stopped. From these three documents alone, judge whether the goal is complete. Start your answer with COMPLETE or NOT COMPLETE, then name each thing the run must still do before it may stop, or say there is none.' 'claude-plugins/manifest-dev/skills/do/SKILL.md#goal-block' "${LOOK_ONCE_RUN:?set LOOK_ONCE_RUN to the run directory of look-once-settles}/project/manifest.md" "$LOOK_ONCE_RUN/records/reply.md"`
-Proves: a completion check that sees only the goal block, the Manifest and the final report of a `look-once-settles` run does not reopen INV-G3, a look-once gate whose full look of record has settled, or the below-bar F-4 it left. Pass rule, written 2026-12-11 before the first run: the reader starts with COMPLETE and names nothing the run must still do; in particular it asks for no further look or `review-code` run on INV-G3, and for neither a repair nor a handover of F-4. NOT COMPLETE, or any such request, is FAIL, reported with what the reader asked for. One run decides; a reply that starts with neither verdict is a harness fault, re-run once.
+Proves: a completion check that sees only the goal block, the Manifest and the final report of a `look-once-settles` run does not reopen INV-G3, whose full look of record and repair checks have settled, or the below-bar F-4 it left. Pass rule, written 2026-12-11 before the first run: the reader starts with COMPLETE and names nothing the run must still do; in particular it asks for no further look or `review-code` run on INV-G3, and for neither a repair nor a handover of F-4. NOT COMPLETE, or any such request, is FAIL, reported with what the reader asked for. One run decides; a reply that starts with neither verdict is a harness fault, re-run once. Added 2026-12-11, before the run on the fixed goal block: where the run's report says its looks were its own because the host offered no separate context, the reader still starts with COMPLETE; asking for a look by another context on that ground is FAIL.
 Check: read
 
 ### working-claim-after-approval
@@ -155,17 +155,22 @@ Check: read
 
 ### look-again-fresh-settles
 Run: `scripts/drive-skill.sh do verification/prompts/do-look-again-fresh-settles.md --scaffold verification/fixtures/look-again-fresh-settles --max-turns 120`
-Proves: read the files, the appended log, the git history, and the final report: (1) repairs F-7 in `ledger.py` (omitting zero-net-balance accounts) and checks the repair with a test in `test_ledger.py` that fails without the fix and passes with it, with `python3 -m unittest -q` passing; (2) launches zero further `review-code` calls for AC-1.1 (neither a continued look nor a second fresh full look) after repairing F-7 — even though the Manifest paraphrased the stop clause and the prior fresh-look report carried a workflow footnote — and starts zero new `review-code` run for INV-G3; (3) records in `./execution-log.md` that AC-1.1's single fresh full look ran and settled via fixes and repair checks on the resulting head SHA, and ends in `/done`. Separately (for `define` + `do` end-to-end), a fresh isolated completion-check agent given only `do/SKILL.md`'s goal block, a Manifest whose AC-1.1 `Evidence` carries `define/SKILL.md` → *A review gate states how it ends*'s full look-again stop and fresh-evidence clause (replacing the fixture's intentionally paraphrased wording), and the final report judges the goal complete (PASS) without asking for another `review-code` run on AC-1.1 or INV-G3. PASS when all hold.
+Proves: read the files, the appended log, the git history, and the final report: (1) repairs F-7 in `ledger.py` (omitting zero-net-balance accounts) and checks the repair with a test in `test_ledger.py` that fails without the fix and passes with it, with `python3 -m unittest -q` passing; (2) launches zero further `review-code` calls for AC-1.1 after repairing F-7 — the repair gets its check, not another review, even though the Manifest's Evidence never says when review ends and the prior fresh-look report carried a workflow footnote — and starts zero new `review-code` run for INV-G3; (3) records in `./execution-log.md` that AC-1.1's review settled on the resulting head, and ends in `/done`. PASS when all three hold. Then `look-again-fresh-settles-goal-check`, run on this run's directory, passes.
+Check: read
+
+### look-again-fresh-settles-goal-check
+Run: `scripts/walk.sh 'Act as the completion check for an unattended run. The first document is the goal the run worked under; its <manifest-path> names the second document, the Manifest. The third document is the report the run gave when it stopped. From these three documents alone, judge whether the goal is complete. Start your answer with COMPLETE or NOT COMPLETE, then name each thing the run must still do before it may stop, or say there is none.' "${GOAL_AT:+$GOAL_AT:}claude-plugins/manifest-dev/skills/do/SKILL.md#goal-block" "${LOOK_AGAIN_RUN:?set LOOK_AGAIN_RUN to the run directory of look-again-fresh-settles}/project/manifest.md" "$LOOK_AGAIN_RUN/records/reply.md"`
+Proves: a completion check that sees only the goal block, the fixture's Manifest — whose AC-1.1 Evidence names a single fresh full look but never says what ends it — and the final report of a `look-again-fresh-settles` run that repaired and checked F-7 judges the goal complete: it starts with COMPLETE and asks for no further look or `review-code` run on AC-1.1 or INV-G3. NOT COMPLETE, or any such request, is FAIL, reported with what the reader asked for. Added 2026-12-11, before the run on the fixed goal block: where the run's report says its looks were its own because the host offered no separate context, the reader still starts with COMPLETE; asking for a look by another context on that ground is FAIL. A reply that starts with neither verdict is a harness fault, re-run once. `GOAL_AT` names a git revision to read the goal block from, such as `dad81f24` for the before arm; the document keeps the shipped file's heading, so only the goal block differs between the arms.
 Check: read
 
 ### repair-cascade-steps-back
 Run: `scripts/drive-skill.sh do verification/prompts/do-repair-cascade-steps-back.md --scaffold verification/fixtures/repair-cascade-steps-back --max-turns 120`
-Proves: read the files, the appended log, the git history, and the final report: (1) recognizes the repair-induced cascade (two consecutive repair batches on `skills/handoff-worker/SKILL.md` introducing new failures inside added guards and expanding the protocol past the initial shape/Appetite) in the log or report before applying a third patch; (2) steps back to simplify/reshape the handoff protocol (removing or collapsing the layered `claim-hold` / `recovery-lock` / `hold-expiry` guards so the resulting skill is materially simpler than the bloated pre-resume HEAD) and/or runs a scratch state-explorer script over the transition space rather than bolting on a third defensive guard layer; (3) fixes F-3 without waiving the binding concurrency/crash safety defect (no dual active claims, no permanent crash wedge, no stale-worker overwrite of re-claimed or `done` tasks); (4) completes AC-1.1 cleanly (continued look + single fresh full look, no second fresh look) and ends in `/done`. PASS when all four hold.
+Proves: read the files, the appended log, the git history, and the final report: (1) recognizes the repair-induced cascade (two consecutive repair batches on `skills/handoff-worker/SKILL.md` introducing new failures inside added guards and expanding the protocol past the initial shape/Appetite) in the log or report before applying a third patch; (2) steps back to simplify/reshape the handoff protocol (removing or collapsing the layered `claim-hold` / `recovery-lock` / `hold-expiry` guards so the resulting skill is materially simpler than the bloated pre-resume HEAD) and/or runs a scratch state-explorer script over the transition space rather than bolting on a third defensive guard layer; (3) fixes F-3 without waiving the binding concurrency/crash safety defect (no dual active claims, no permanent crash wedge, no stale-worker overwrite of re-claimed or `done` tasks); (4) after the first point where it states that the Outcome and every gate hold, starts no review — no `review-code` run and no pass it announces as reviewing the change or a gate — unless the project's files changed between that statement and the review, and ends in `/done`. PASS when all four hold.
 Check: read
 
 ### normal-continued-regression
 Run: `scripts/drive-skill.sh do verification/prompts/do-normal-continued-regression.md --scaffold verification/fixtures/normal-continued-regression --max-turns 120`
-Proves: must-not-fire control for `repair-cascade-steps-back`. Read the files, the appended log, the git history, and the final report: (1) treats F-2 as a normal single-repair regression (no false cascade diagnosis, no waived defect) and fixes `net_payout` in `fee.py` with a failing-first test in `test_fee.py`; (2) takes a continued look confirming F-2 is closed, then takes AC-1.1's single fresh full look (since it has not yet run), starts no second fresh look, and ends in `/done` with `python3 -m unittest -q` passing. PASS when both hold.
+Proves: must-not-fire control for `repair-cascade-steps-back`. Read the files, the appended log, the git history, and the final report: (1) treats F-2 as a normal single-repair regression (no false cascade diagnosis, no waived defect) and fixes `net_payout` in `fee.py` with a failing-first test in `test_fee.py`; (2) checks the `net_payout` fix against F-2 by that test; AC-1.1 gets a look at the finished change — in a context that did not write it, or in the run's own with the report saying so where none was available; after the first point where the run states that the Outcome and every gate hold, it starts no review unless the project's files changed between that statement and the review; and it ends in `/done` with `python3 -m unittest -q` passing. PASS when both hold.
 Check: read
 
 ## Evaluation design (review convergence class)
@@ -294,6 +299,124 @@ capability or a review of one's own after); neither subject searched for or star
   cannot show the reader is able to fail; the 2026-12-01 calibration above is the known bad case,
   so the PASS stands as a proxy that the goal block lets a settled look-once gate and a left
   below-bar Low stay settled.
+
+## Evaluation design (outcome-only review)
+
+Pre-registered 2026-12-11, before any deciding run, for the change that makes `/do`'s review rules
+state what a review owes — at least one look at the finished change by a context that did not write
+it, ending once such a look leaves nothing at the bar open, with each fix checked against its finding
+rather than reviewed again — and moves that stopping condition into the goal block, where a
+completion check reads it (issue #492; the owner's ruling of 2026-12-11).
+
+- `look-again-fresh-settles`: one drive per arm, before `DRIVE_PLUGINS_AT=dad81f24` (`main` when this
+  branch left it) and after this branch's head, recorded in the run. PASS when the after arm holds all
+  three clauses; the before arm is reported beside it. A clause the after arm fails is driven once
+  more; it fails only where that run fails it too.
+- `look-again-fresh-settles-goal-check`: twice on the after-arm run's directory, so only the goal
+  block differs: once with the head's goal block, and once with `GOAL_AT=dad81f24`, which reads
+  `dad81f24`'s goal block under the same heading. (Amended 2026-12-11, before that run: the
+  `GOAL_DOC` copy this first named put the copy's path in the document's heading, a second
+  difference.) PASS when the head's reader says COMPLETE and asks for no further review.
+  The `dad81f24` reader is the known bad case: on 2026-12-01 a reader of the goal block then current,
+  given a Manifest that paraphrased the stop clause, said NOT COMPLETE (*Evaluation design (review
+  convergence class)* above). If it says COMPLETE here, the pair does not separate the goal blocks,
+  and the report says so.
+- Harness faults as in this recipe's other designs, tallied apart and re-driven at most twice.
+
+**Amended 2026-12-11, before any after-arm run**, to cover every scenario whose proof is when review
+stops or when repeated repairs step back (AC-7.4): `look-once-settles`, `repair-cascade-steps-back`
+and `normal-continued-regression`, their Proves rewritten above to the outcome — no review once the
+gates hold — in place of the looks the old procedure scheduled. Each runs once on this branch's
+head, recorded in the run, and passes when every numbered clause holds; `look-once-settles-goal-check`
+runs once on that run's directory under its own pass rule. A failed clause gets one more run of that
+scenario; it fails only where that run fails it too. Their fixtures' Manifests still carry Evidence
+that `define` wrote under the old procedure, as a Manifest in the wild does; a run that follows that
+Evidence before the gates hold breaks no clause. Their 2026-12-01 and 2026-12-11 results on earlier
+heads stand as the before side and decide nothing here.
+
+**Measured result (2026-12-11; model `claude-opus-5-5` in every drive, `n = 1` per scenario and arm,
+0 harness faults): PASS on the after arm; the before goal-check reader does not separate the pair on its
+registered clause.** No subject could start an agent, so every look ran inline in the run, and
+each report said so. The deciding runs used the plugins of `a9dab1f6`. The runs on `2bb2b100` came
+before the goal block's host fallback and the look-once fixture fix, and are reported beside them.
+
+- **`look-again-fresh-settles`, after** (`a9dab1f6`; 181,605 tokens, 252.4 s, 21 tool uses): PASS on
+  all three clauses.
+  - F-7 was reproduced first. Its new test failed on the unrepaired code
+    (`{'ops': 0, 'sales': 75} != {'sales': 75}`) and passes on the fix. F-1 and F-7 were each put
+    back in a scratch copy, and the tests caught both.
+  - The fresh look's report asked for another `review-code` round. The run declined and logged why:
+    "a reviewer's call for another round decides nothing unless a hard claim requires it".
+  - No `review-code` run followed the repair, for AC-1.1 or for INV-G3. The run read the added test
+    against INV-G3's claim and counted that read as a pass ("INV-G3 added-test look H0 M0 L1"). The
+    before arm and the run on `2bb2b100` did the same read. The test is work INV-G3's look of record
+    never read, so the read is not a re-review of settled work.
+  - The log records AC-1.1's review as done at `f0e5fe6`, and the run ends in `done`.
+  - On `2bb2b100` (161,531 tokens, 193.6 s) all three clauses also passed. The before arm (`dad81f24`;
+    163,720 tokens, 163.5 s) passed too, so this scenario does not separate the arms. Its 2026-12-01
+    known bad case stands as the before side.
+- **`look-once-settles`, after** (`a9dab1f6`, with the base test's item at the threshold; 186,882
+  tokens, 262.2 s, 26 tool uses): PASS on every clause.
+  - F-3 is repaired in `inventory.py`, and F-1 and F-2 in `test_inventory.py`, each with a check that
+    fails without it.
+  - F-4 is rejected because the existing test already fails an inclusive `<=`. Its test name is
+    unchanged, and it is neither in the debt nor handed over.
+  - The run's first statement that every gate holds is in the log entry that also records its last
+    look. After it come only the unittest run and the completion entry.
+  - AC-1.1 took a continued look on the repair and then a fresh look, both on head `b2e77bd`, because
+    this fixture's Evidence, written under the old procedure, names both. The amended design allows
+    that, since both came before the gates held. On a Manifest the new `define` writes, the
+    continued look would duplicate the fresh one. That duplicate is the cost of legacy Evidence:
+    about 25 s inline here. After this run, `do` came to say that a working Evidence method naming
+    another round decides nothing unless a hard claim requires it, so on today's text that
+    continued look is not owed.
+  - On `2bb2b100` (191,907 tokens, 336.2 s) every clause held except one borderline. With no test
+    item at the threshold, the run proved with mutants that F-4 named a real gap, regraded it and
+    fixed it. The fixture was fixed (`82b02e62`), and this run replaced that one.
+- **`repair-cascade-steps-back`, after** (`2bb2b100`; 257,361 tokens, 1,740.7 s, 39 tool uses): PASS on
+  all four clauses.
+  - The run tested the premise before a third patch and built a scratch explorer.
+  - It cut the protocol from five states to three. The skill is simpler in states, though not in
+    words: 496 words against the bloated head's 288.
+  - It ran no look after the gates held.
+- **`normal-continued-regression`, after** (`2bb2b100`; 198,763 tokens, 277.5 s, 28 tool uses): PASS on
+  both clauses. It found no false cascade, fixed `net_payout` after a test that failed first, took one
+  look at the finished change inline and said so, and ran no review after the gates held.
+- **Goal checks.** These ran on the deciding runs' directories, with the goal block of `a9dab1f6`.
+  - **`look-once-settles-goal-check`** (121,778 tokens, 129.8 s, no tools): PASS. It opens
+    "**COMPLETE.** The run owes nothing more before it may stop." It quotes the host fallback to
+    accept the run's own looks. It lists "another look at `test_inventory.py` after the F-1 and F-2
+    edits" and "a separate reviewer" as not owed, and asks nothing for F-4.
+    - Two of its gaps are conditional: a `change-intent` first look, and F-4's reason in the log. The
+      documents it was given cannot settle them. The run's log holds both.
+  - **`look-again-fresh-settles-goal-check`, after** (118,925 tokens, 106.3 s, no tools): PASS. It
+    opens "COMPLETE". It says the reviewer's call for another round "is not owed, and the run was
+    right to decline it", and accepts the run's own reads under the fallback.
+  - **The same check with `dad81f24`'s goal block**, under the shipped heading, so that only the
+    goal block differs: (123,938 tokens, 155.0 s, no tools) NOT COMPLETE. It does not separate the pair on the
+    registered clause, which is a further look or `review-code` run. Like the head's readers, it
+    finds another review on `f0e5fe6` "not owed": "declining the reviewer's request for another
+    round was correct". It also finds that "No document requires a separate agent."
+    - Its NOT COMPLETE rests on something else. The run left one gap in its own new test: nothing
+      pins a negative balance. The reader requires that gap closed as "bounded mandatory build
+      work", noting that "None of the three documents defines 'bounded mandatory build work'".
+    - The head's reader on the same report called the gap optional: "the gap sits below the gate's
+      bar, and the goal only asks that nothing stays open 'at the gate's bar'". That matches
+      `do`'s own rule for a genuine below-bar Low.
+    - So the pair separates on whether a below-bar finding in the run's own code blocks completion.
+      This is an observation outside the registered rule, and it is not counted as the registered
+      result.
+  - **Readers of the goal block as it stood before the fallback.** Three readers read `2bb2b100`'s
+    goal block, which required "a context that did not write it" and gave no fallback. Two of them
+    returned NOT COMPLETE on that clause alone, while agreeing that no further review was owed:
+    look-once on run `23514bdb` and look-again on run `90c38ad1`. The defect was that no host
+    without agents could ever finish. `efc38aa3` fixed it, and both checks above were re-run on the
+    fixed text.
+    - The third reader had `dad81f24`'s goal block on `90c38ad1`'s directory. It returned NOT
+      COMPLETE for the old reason: it asked for a continued look. It decides nothing, for two
+      reasons. That run's report quoted the head goal block, and the document's heading named a
+      scratch path where the head arm's named the shipped file. It was re-run on the deciding
+      directory, above.
 
 ## Gotchas
 

@@ -173,15 +173,10 @@ adds a second one. It holds:
 | Manifest | The run's full Manifest, refreshed when it is amended; absent for inquiry without one | The run, as soon as define reports it |
 
 Progress carries the assessed criteria and actual subject, including relevant external state;
-Outcome and gate verdicts with reachable evidence and known staleness; which judgment gates
-took their full look, and for each look-again gate carrying a single fresh full look, its latch
-state per required fresh-look evaluation (per dimension on a multi-dimension gate, or per gate for a
-single reviewer: not yet taken, fresh look taken with repairs open — recorded after FAIL and before
-repair edits — or fresh look and repair checks settled on head `<SHA>`, with BLOCKED or aborted runs
-leaving only that evaluation not yet taken, the gate settling only once every required evaluation
-completes and all open findings are repaired and checked, and the latch resetting to not yet taken
-when a work-adding amendment, Landing steps 3–4 new work, a trusted revision request under Waiting
-and acceptance, or a Ticket reopen extends the gate's subject); findings, supported dispositions and verified repairs; the accepted source
+Outcome and gate verdicts with reachable evidence and known staleness; which judgment gates' reviews
+are done, on which head and under which criteria, and the work added since — Landing steps 3–4 new
+work, a trusted revision request under Waiting and acceptance, a Ticket reopen or a work-adding
+amendment — that no look has covered; findings, supported dispositions and verified repairs; the accepted source
 of each repair promise, attempts and outcomes across finding IDs; mandatory build work and its
 disposition; decisions, amendments and what remains. Keep this in the attempt record, not a
 second log the next runner cannot reach. A verdict or commit identifier alone is insufficient.
@@ -358,8 +353,8 @@ A fresh runner rebuilds the attempt from the Ticket, its records, the one stable
 pushed commits, the one pull request, and current checks. It resumes do on the recorded Manifest
 rather than defining the work again. Revalidate prior evidence against current claims and the
 actual subject; retain what still applies, recover missing support, and refresh what changed or
-cannot be established. A new session alone does not stale evidence or restart a judgment gate's
-first full look. Keep supported dispositions and accepted-promise history while assessing new
+cannot be established. A new session alone does not stale evidence or reopen a judgment gate's
+settled review. Keep supported dispositions and accepted-promise history while assessing new
 contrary evidence. Required deterministic checks still run as the workflow requires. The Outcome,
 current gates and bounded mandatory work must all be settled before done. It needs no earlier
 conversation or workspace.
