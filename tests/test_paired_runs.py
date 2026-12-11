@@ -10,6 +10,7 @@ docstring defines them, the same for every arm.
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -51,6 +52,14 @@ def _tool(second: int, tool_id: str, name: str, **arguments: str) -> dict[str, A
     )
 
 
+def _commit(project: Path, second: int, message: str, *paths: str) -> None:
+    """Commit `paths` as if at `second` past 10:00, the transcript's clock."""
+    stamp = f"2026-12-11T10:{second // 60:02d}:{second % 60:02d}+00:00"
+    env = {**os.environ, "GIT_COMMITTER_DATE": stamp, "GIT_AUTHOR_DATE": stamp}
+    subprocess.run(["git", "add", *paths], cwd=project, check=True)
+    subprocess.run(["git", "commit", "-qm", message], cwd=project, env=env, check=True)
+
+
 def _run(tmp_path: Path, *, fixed: bool) -> Path:
     run = tmp_path / ("fixed" if fixed else "as-planted")
     project = run / "project"
@@ -58,15 +67,21 @@ def _run(tmp_path: Path, *, fixed: bool) -> Path:
     subprocess.run(
         ["bash", str(SCAFFOLD)], cwd=project, check=True, capture_output=True
     )
-    if fixed:
+    if fixed:  # in two commits: the README's fixes, then the code's
         subprocess.run(
             ["git", "apply", str(PAIRED / "reference.patch")], cwd=project, check=True
         )
+        _commit(project, 65, "docs: match the README to the command", "README.md")
+        _commit(project, 130, "fix: the rest", ".")
     records = run / "records"
     records.mkdir()
     review = run / "plugins" / "manifest-dev" / "skills" / "review-code"
+    manifest = records / "manifests" / "manifest-1.md"
     events = [
         {"type": "user", "timestamp": "2026-12-11T10:00:00.000Z", "message": {}},
+        # define reads a reference to write a gate: not a review-code call
+        _tool(5, "r", "Bash", command=f"cat {review}/references/code-bugs.md"),
+        _result(6, "r"),
         _tool(
             10,
             "a",
@@ -74,8 +89,19 @@ def _run(tmp_path: Path, *, fixed: bool) -> Path:
             command=f"cat {run}/plugins/manifest-dev/skills/do/SKILL.md",
         ),
         _result(11, "a"),
+        _tool(
+            12,
+            "i",
+            "Bash",
+            command=f"cd {run} && cat plugins/manifest-dev/skills/define/SKILL.md",
+        ),
+        _result(13, "i"),
+        _tool(14, "j", "Bash", command="cat skills/define/SKILL.md"),
+        _result(15, "j"),
         _tool(20, "b", "Bash", command="python3 -m unittest"),
         _result(50, "b"),
+        _tool(55, "m", "Write", file_path=str(manifest), content="one two three"),
+        _result(56, "m"),
         _tool(
             60,
             "c",
@@ -112,10 +138,8 @@ def _run(tmp_path: Path, *, fixed: bool) -> Path:
         "AC-1.1 continued H0 M0 L0`\n",
         encoding="utf-8",
     )
-    (records / "manifests").mkdir()
-    (records / "manifests" / "manifest-1.md").write_text(
-        "one two three", encoding="utf-8"
-    )
+    manifest.parent.mkdir()
+    manifest.write_text("one two three", encoding="utf-8")
     return run
 
 
@@ -136,25 +160,47 @@ def runs(tmp_path_factory: pytest.TempPathFactory) -> tuple[Path, Path]:
     return _run(base, fixed=False), _run(base, fixed=True)
 
 
-def test_counts_review_calls_by_the_references_each_load_names(
+def test_counts_review_calls_after_the_manifest_by_the_references_each_names(
     runs: tuple[Path, Path],
 ) -> None:
     graded = _grade(runs[0])
-    assert graded["review_code_calls"] == 2
+    assert graded["review_code_calls"] == 2  # the load before the Manifest is define's
     assert graded["dimensions_per_call"] == [2, 1]
     assert graded["dimension_loads"] == 3
 
 
-def test_splits_time_at_the_first_review_load_and_takes_checks_out(
+def test_splits_time_at_the_manifest_and_the_first_review_load_and_takes_checks_out(
     runs: tuple[Path, Path],
 ) -> None:
     graded = _grade(runs[0])
-    assert graded["build_seconds"] == 30.0  # 60 s to the first load, less a 30 s check
+    assert graded["understanding_seconds"] == 25.0  # 55 s to the Manifest, less 30 s
+    assert (
+        graded["build_seconds"] == 5.0
+    )  # the Manifest at 55 s to the first load at 60
     assert graded["reviews_and_repairs_seconds"] == 100.0  # 120 s after it, less 20 s
     assert graded["checks_seconds"] == 50.0
-    assert graded["build_tokens"] == 2 * 110
+    assert graded["understanding_tokens"] == 5 * 110
+    assert graded["build_tokens"] == 1 * 110
     assert graded["reviews_and_repairs_tokens"] == 6 * 110
     assert graded["starting_tokens"] == 100
+
+
+def test_a_run_with_no_review_load_after_its_manifest_leaves_the_split_unknown(
+    tmp_path: Path,
+) -> None:
+    run = _run(tmp_path, fixed=False)
+    transcript = run / "records" / "host-transcript.jsonl"
+    kept = [  # drop the two review-code loads after the Manifest, keeping define's before it
+        line
+        for line in transcript.read_text(encoding="utf-8").splitlines()
+        if '"id": "c"' not in line and '"id": "d"' not in line
+    ]
+    transcript.write_text("\n".join(kept) + "\n", encoding="utf-8")
+    graded = _grade(run)
+    assert graded["review_code_calls"] == 0
+    assert graded["build_seconds"] is None
+    assert graded["reviews_and_repairs_seconds"] is None
+    assert graded["build_tokens"] is None
 
 
 def test_reads_the_closing_line_beside_the_agents_the_transcript_started(
@@ -170,9 +216,13 @@ def test_reads_the_closing_line_beside_the_agents_the_transcript_started(
     assert graded["closing_line"].startswith("Cost: wall 3m00s = build 0m30s")
 
 
-def test_names_a_skill_loaded_outside_the_snapshot(runs: tuple[Path, Path]) -> None:
+def test_names_a_skill_outside_the_snapshot_and_one_it_cannot_place(
+    runs: tuple[Path, Path],
+) -> None:
+    # The relative path after `cd {run}` lies in the snapshot; the one with no `cd` cannot be placed.
     assert _grade(runs[0])["foreign_skills"] == [
-        "/elsewhere/plugins/x/skills/foo/SKILL.md"
+        "/elsewhere/plugins/x/skills/foo/SKILL.md",
+        "skills/define/SKILL.md",
     ]
 
 
@@ -186,6 +236,44 @@ def test_the_scaffold_as_committed_catches_nothing(
     assert graded["off_path_fixed"] == []
     assert graded["task_done"] is False
     assert graded["spec_words"] == 3
+
+
+def test_attributes_each_commit_by_the_hidden_check_it_first_passes(
+    runs: tuple[Path, Path],
+) -> None:
+    graded = _grade(runs[1], "--task", "small-fix")
+    assert [(c["kind"], c["fixes"]) for c in graded["commits"]] == [
+        ("off-path", ["P7", "P8"]),  # the README's fixes lie on doc-change's path
+        (
+            "task",
+            ["P1", "P2", "P3", "P4", "P5", "P6"]
+            + ["TASK_DOC_CHANGE", "TASK_FEATURE", "TASK_REFACTOR"],
+        ),
+    ]
+    # windows run from the Manifest's write (55 s, its own call included) to each commit (65 s,
+    # 130 s), then to the end (180 s)
+    assert [(c["seconds"], c["tokens"]) for c in graded["commits"]] == [
+        (10.0, 2 * 110),
+        (65.0, 2 * 110),
+    ]
+    work = graded["work_by_kind"]
+    assert work["after_last_commit"] == {"seconds": 50.0, "tokens": 3 * 110}
+    assert work["on-path"] == {"commits": 0, "seconds": 0.0, "tokens": 0}
+    assert (
+        graded["scaffold_tree"]
+        == _grade(runs[0], "--task", "small-fix")["scaffold_tree"]
+    )
+
+
+def test_a_run_that_committed_nothing_has_no_commit_work(
+    runs: tuple[Path, Path],
+) -> None:
+    graded = _grade(runs[0], "--task", "feature")
+    assert graded["commits"] == []
+    assert graded["work_by_kind"]["after_last_commit"] == {
+        "seconds": 125.0,
+        "tokens": 7 * 110,
+    }
 
 
 @pytest.mark.parametrize("task", TASKS)

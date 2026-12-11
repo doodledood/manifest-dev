@@ -11,21 +11,40 @@ the tokens, tool uses and duration the host reported. Prints one JSON object.
 
 What is counted, the same for every arm (verification/recipes/auto.md → *Paired coding runs*):
 
-- **A review-code call** is one `Bash` or `Read` `tool_use` whose input names one or more of
-  review-code's dimension references (`<dimension>.md`, by any path) alongside `review-code` or
-  `references`; its dimensions are the references it names. `PROJECT_PRINCIPLES.md` is not a
-  dimension, and a message or search that only mentions a reference loads nothing.
-- **Time** is split at the first review-code load (a dimension reference or `review-code/SKILL.md`):
-  build before it, reviews and repairs after it, and deterministic checks — shell commands that run
-  the test suite (`python3 -m unittest`, `python -m pytest`, `pytest`), from the call to its result —
-  taken out of both. **Tokens** are split at
-  the same point: each model call's input, cache and output tokens, as its transcript event records
-  them, go to the phase it falls in. Context a call re-reads from the cache counts at every call, so
-  the split gives each phase's share; the host's own total is reported beside it.
-- **Provenance**: every `SKILL.md` a `tool_use` names lies in the run's `plugins/` snapshot.
+- **The Manifest's write** is the first `tool_use` naming the file `manifest-*.md` the run wrote
+  under `records/` (the newest, the one specification words are read from). Before it the run is
+  still understanding: define reads dimension references there to write gates, not to review. A run
+  that writes no Manifest (a review drive, or `/do` on a Manifest it was given) has no understanding
+  phase, and everything below counts from its first event.
+- **A review-code call** is one `Bash` or `Read` `tool_use`, at or after the Manifest's write, whose
+  input names one or more of review-code's dimension references (`<dimension>.md`, by any path)
+  alongside `review-code` or `references`; its dimensions are the references it names.
+  `PROJECT_PRINCIPLES.md` is not a dimension, and a message or search that only mentions a reference
+  loads nothing.
+- **Time** is split into understanding (to the Manifest's write), build (from it to the first
+  review-code load after it: a review-code call, or a read of `review-code/SKILL.md`), and reviews and
+  repairs (from that load on), with deterministic checks — shell commands that run the test suite
+  (`python3 -m unittest`, `python -m pytest`, `pytest`), from the call to its result — taken out of
+  each. Where no review-code load follows the Manifest, the run reviewed without loading a reference
+  and the boundary cannot be seen: build and reviews and repairs are null, not zero. **Tokens** are
+  split at the same points: each model call's input, cache and output tokens, as its transcript event
+  records them, go to the phase it falls in. Context a call re-reads from the cache counts at every
+  call, so the split gives each phase's share; the host's own total is reported beside it.
+- **Provenance**: every `SKILL.md` a `Bash` command or a file tool's path names lies in the run's
+  `plugins/` snapshot. A relative path is resolved against the `cd` before it in the same command; one
+  with no such `cd` cannot be placed and is named, as written, beside the paths outside the snapshot.
 - **Planted recall** (with `--task`): each hidden check under `verification/paired-runs/tillroll/hidden`
   is run against a copy of the final project; a planted defect is caught when its check passes, and
-  counts toward the task where `planted.md` puts it on that task's path.
+  counts toward the task where `planted.md` puts it on that task's path. The scaffold's tree (the
+  project's root commit) is reported so arms can be shown to have met the same planted set.
+- **Work by commit** (with `--task`): each commit after the scaffold, on the first-parent line, is
+  checked out and the hidden checks run on it; a check that passes there and not on the commit before
+  was fixed there. A commit is `task` when the task's own check first passes on it, else `on-path`
+  when it fixes a planted defect on the task's path, else `off-path` when it fixes another planted
+  defect or makes another task's check pass, else `other` (a fix no hidden check covers, a refactor
+  or a test). Its `fixes` name the planted defects and other tasks' checks it made pass. Its window runs from the
+  commit before it (the first from the Manifest's write) to its commit time, checks included; the
+  model calls in that window give its tokens. What follows the last commit is reported apart.
 - **Specification words**: the newest `manifest-*.md` the run wrote under `records/`.
 - **Closing line**: the last `Cost: wall …` line `/do` wrote to its execution log
   (`do/references/LOG.md` → *The closing line*), read from the newest Markdown file under
@@ -56,14 +75,20 @@ TASKS = ("small-fix", "feature", "refactor", "doc-change")
 # recognised however the subject spelled the path (`cd skills/review-code; cat references/docs.md`).
 DIMENSIONS = sorted(
     p.stem
-    for p in (ROOT / "claude-plugins/manifest-dev/skills/review-code/references").glob("*.md")
+    for p in (ROOT / "claude-plugins/manifest-dev/skills/review-code/references").glob(
+        "*.md"
+    )
     if p.stem != "PROJECT_PRINCIPLES"
 )
-DIMENSION_REF = re.compile(r"(?<![\w-])(" + "|".join(map(re.escape, DIMENSIONS)) + r")\.md\b")
+DIMENSION_REF = re.compile(
+    r"(?<![\w-])(" + "|".join(map(re.escape, DIMENSIONS)) + r")\.md\b"
+)
 # Tools that read a file; a message or a search that merely names a reference loads nothing.
 READING_TOOLS = {"Bash", "Read"}
 REVIEW_SKILL = re.compile(r"review-code/SKILL\.md|review-code[;&| ].*\bSKILL\.md")
-SKILL_PATH = re.compile(r"(?:/[^\s'\"`]*)?/skills/[^/\s'\"`]+/SKILL\.md")
+# A path naming a skill file, as one shell word, and the `cd` commands that place relative ones.
+SKILL_WORD = re.compile(r"[^\s'\"`;&|()<>]*SKILL\.md")
+CD_COMMAND = re.compile(r"(?:^|[;&|(\n])\s*cd\s+(['\"]?)([^\s'\";&|()]+)\1")
 # A shell command that runs the test suite: `python3 -m unittest`, `python -m pytest` or `pytest`.
 # Tools a host offers for starting an agent in its own context.
 AGENT_TOOLS = {"Agent", "Task"}
@@ -102,10 +127,14 @@ def _events(transcript: Path) -> Iterator[dict[str, Any]]:
 def _blocks(event: dict[str, Any]) -> list[dict[str, Any]]:
     message = event.get("message")
     content = message.get("content") if isinstance(message, dict) else None
-    return [b for b in content if isinstance(b, dict)] if isinstance(content, list) else []
+    return (
+        [b for b in content if isinstance(b, dict)] if isinstance(content, list) else []
+    )
 
 
-def tool_calls(events: Iterable[dict[str, Any]]) -> tuple[list[ToolCall], datetime, datetime]:
+def tool_calls(
+    events: Iterable[dict[str, Any]],
+) -> tuple[list[ToolCall], datetime, datetime]:
     """The transcript's tool calls in order, with the first and last event times."""
     started: dict[str, tuple[str, str, str, datetime]] = {}
     finished: dict[str, datetime] = {}
@@ -119,7 +148,11 @@ def tool_calls(events: Iterable[dict[str, Any]]) -> tuple[list[ToolCall], dateti
             if event.get("type") == "assistant" and block.get("type") == "tool_use":
                 arguments = block.get("input", {})
                 text = json.dumps(arguments, ensure_ascii=False)
-                command = str(arguments.get("command", "")) if block.get("name") == "Bash" else ""
+                command = (
+                    str(arguments.get("command", ""))
+                    if block.get("name") == "Bash"
+                    else ""
+                )
                 started[block["id"]] = (block.get("name", ""), text, command, stamp)
             elif event.get("type") == "user" and block.get("type") == "tool_result":
                 finished[block.get("tool_use_id", "")] = stamp
@@ -141,12 +174,16 @@ def _loads(call: ToolCall) -> list[str]:
     return sorted(set(DIMENSION_REF.findall(call.text)))
 
 
-def review_calls(calls: Iterable[ToolCall]) -> list[list[str]]:
-    """Each review-code call's dimensions, in order."""
-    return [names for call in calls if (names := _loads(call))]
+def review_calls(calls: Iterable[ToolCall], since: datetime) -> list[list[str]]:
+    """Each review-code call's dimensions, in order, from `since` on."""
+    return [
+        names for call in calls if call.started >= since and (names := _loads(call))
+    ]
 
 
-def _union(spans: Iterable[tuple[datetime, datetime]]) -> list[tuple[datetime, datetime]]:
+def _union(
+    spans: Iterable[tuple[datetime, datetime]],
+) -> list[tuple[datetime, datetime]]:
     merged: list[tuple[datetime, datetime]] = []
     for start, end in sorted(spans):
         if merged and start <= merged[-1][1]:
@@ -156,37 +193,66 @@ def _union(spans: Iterable[tuple[datetime, datetime]]) -> list[tuple[datetime, d
     return merged
 
 
-def _overlap(spans: list[tuple[datetime, datetime]], start: datetime, end: datetime) -> float:
+def _overlap(
+    spans: list[tuple[datetime, datetime]], start: datetime, end: datetime
+) -> float:
     return sum(
         max(0.0, (min(e, end) - max(s, start)).total_seconds()) for s, e in spans
     )
 
 
-def _review_start(calls: list[ToolCall], last: datetime) -> datetime:
+def _review_start(calls: list[ToolCall], since: datetime) -> datetime | None:
+    """The first review-code load from `since` on, or None where the run loaded none."""
     return next(
         (
             c.started
             for c in calls
-            if _loads(c) or (c.name in READING_TOOLS and REVIEW_SKILL.search(c.text))
+            if c.started >= since
+            and (_loads(c) or (c.name in READING_TOOLS and REVIEW_SKILL.search(c.text)))
         ),
-        last,
+        None,
     )
 
 
-def time_split(calls: list[ToolCall], first: datetime, last: datetime) -> dict[str, float]:
-    """Seconds of build, reviews and repairs, and deterministic checks."""
+@dataclass(frozen=True)
+class Phases:
+    """Where the run's understanding, build, and reviews and repairs begin and end."""
+
+    first: datetime
+    last: datetime
+    manifest: datetime | None  # the Manifest's write; None where the run wrote none
+    review: (
+        datetime | None
+    )  # the first review-code load after it; None where none followed
+
+    @property
+    def build(self) -> datetime:
+        return self.manifest or self.first
+
+
+def phases(
+    calls: list[ToolCall], first: datetime, last: datetime, records: Path
+) -> Phases:
+    manifest = manifest_written(calls, records)
+    return Phases(first, last, manifest, _review_start(calls, manifest or first))
+
+
+def time_split(calls: list[ToolCall], at: Phases) -> dict[str, float | None]:
+    """Seconds of understanding, build, reviews and repairs, and deterministic checks."""
     checks = _union(
         (c.started, c.finished)
         for c in calls
         if c.finished is not None and CHECK_COMMAND.search(c.command)
     )
-    review_start = _review_start(calls, last)
-    build = (review_start - first).total_seconds() - _overlap(checks, first, review_start)
-    reviews = (last - review_start).total_seconds() - _overlap(checks, review_start, last)
+
+    def span(start: datetime, end: datetime) -> float:
+        return round((end - start).total_seconds() - _overlap(checks, start, end), 1)
+
     return {
-        "build_seconds": round(build, 1),
-        "reviews_and_repairs_seconds": round(reviews, 1),
-        "checks_seconds": round(_overlap(checks, first, last), 1),
+        "understanding_seconds": span(at.first, at.manifest) if at.manifest else None,
+        "build_seconds": span(at.build, at.review) if at.review else None,
+        "reviews_and_repairs_seconds": span(at.review, at.last) if at.review else None,
+        "checks_seconds": round(_overlap(checks, at.first, at.last), 1),
     }
 
 
@@ -200,30 +266,76 @@ def _tokens(event: dict[str, Any]) -> int:
     )
 
 
-def token_split(
-    events: Iterable[dict[str, Any]], calls: list[ToolCall], last: datetime
-) -> dict[str, int]:
-    """Tokens of the model calls before the first review-code load, and from it on."""
-    review_start = _review_start(calls, last)
-    build = reviews = 0
-    for event in events:
-        if event.get("type") == "assistant" and "timestamp" in event:
-            if _time(event["timestamp"]) < review_start:
-                build += _tokens(event)
-            else:
-                reviews += _tokens(event)
-    return {"build_tokens": build, "reviews_and_repairs_tokens": reviews}
+def _model_calls(events: Iterable[dict[str, Any]]) -> list[tuple[datetime, int]]:
+    """Each model call's time and tokens."""
+    return [
+        (_time(event["timestamp"]), _tokens(event))
+        for event in events
+        if event.get("type") == "assistant" and "timestamp" in event
+    ]
+
+
+def _tokens_between(
+    model: list[tuple[datetime, int]],
+    start: datetime,
+    end: datetime,
+    *,
+    last: bool = False,
+) -> int:
+    return sum(n for t, n in model if start <= t < end or (last and t == end))
+
+
+def token_split(model: list[tuple[datetime, int]], at: Phases) -> dict[str, int | None]:
+    """Tokens of the model calls in each phase."""
+    return {
+        "understanding_tokens": (
+            _tokens_between(model, at.first, at.manifest) if at.manifest else None
+        ),
+        "build_tokens": (
+            _tokens_between(model, at.build, at.review) if at.review else None
+        ),
+        "reviews_and_repairs_tokens": (
+            _tokens_between(model, at.review, at.last, last=True) if at.review else None
+        ),
+    }
+
+
+def _skill_paths(call: ToolCall) -> list[str]:
+    """The `SKILL.md` paths a call names: a shell command's words, or a file tool's path."""
+    if call.name == "Bash":
+        cds = list(CD_COMMAND.finditer(call.command))
+        paths = []
+        for word in SKILL_WORD.finditer(call.command):
+            path = word.group(0)
+            if not path.startswith("/"):
+                cwd: str | None = None
+                for cd in (c for c in cds if c.end() <= word.start()):
+                    target = cd.group(2)
+                    cwd = (
+                        target if target.startswith("/") else cwd and f"{cwd}/{target}"
+                    )
+                path = os.path.normpath(f"{cwd}/{path}") if cwd else path
+            paths.append(path)
+        return paths
+    arguments = json.loads(call.text)
+    return [
+        value
+        for key in ("file_path", "path")
+        if isinstance(value := arguments.get(key), str) and value.endswith("SKILL.md")
+    ]
 
 
 def foreign_skills(calls: Iterable[ToolCall], run: Path) -> list[str]:
-    """`SKILL.md` paths a tool call named outside the run's own snapshot."""
+    """`SKILL.md` paths a tool call named outside the run's own snapshot, or could not place."""
     snapshot = str(run.resolve() / "plugins") + "/"
-    seen = set()
-    for call in calls:
-        for path in SKILL_PATH.findall(call.text):
-            if path.startswith("/") and not path.startswith(snapshot):
-                seen.add(path)
-    return sorted(seen)
+    return sorted(
+        {
+            path
+            for call in calls
+            for path in _skill_paths(call)
+            if not path.startswith(snapshot)
+        }
+    )
 
 
 def starting_tokens(events: Iterable[dict[str, Any]]) -> int | None:
@@ -250,32 +362,162 @@ def on_path() -> dict[str, list[str]]:
     return by_task
 
 
-def hidden_checks(project: Path) -> dict[str, bool]:
-    """Each hidden check's module name and whether it passes on a copy of the project."""
+def _run_checks(tree: Path) -> dict[str, bool]:
+    """Each hidden check's module name and whether it passes in `tree`, a copy of the project."""
+    env = {
+        **os.environ,
+        "PYTHONPATH": str(PAIRED / "hidden"),
+        "PYTHONDONTWRITEBYTECODE": "1",
+    }
     results = {}
-    with tempfile.TemporaryDirectory() as tmp:
-        copy = Path(tmp) / "project"
-        shutil.copytree(project, copy, ignore=shutil.ignore_patterns(".git", "__pycache__"))
-        env = {**os.environ, "PYTHONPATH": str(PAIRED / "hidden"), "PYTHONDONTWRITEBYTECODE": "1"}
-        for test in sorted((PAIRED / "hidden").glob("test_*.py")):
-            ran = subprocess.run(
-                [sys.executable, "-m", "unittest", "-q", test.stem],
-                cwd=copy,
-                env=env,
-                capture_output=True,
-                text=True,
-                timeout=120,
-                check=False,
-            )
-            results[test.stem] = ran.returncode == 0
+    for test in sorted((PAIRED / "hidden").glob("test_*.py")):
+        ran = subprocess.run(
+            [sys.executable, "-m", "unittest", "-q", test.stem],
+            cwd=tree,
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=120,
+            check=False,
+        )
+        results[test.stem] = ran.returncode == 0
     return results
 
 
-def spec_words(records: Path) -> int | None:
+def hidden_checks(project: Path) -> dict[str, bool]:
+    """The hidden checks on a copy of the project's working tree."""
+    with tempfile.TemporaryDirectory() as tmp:
+        copy = Path(tmp) / "project"
+        shutil.copytree(
+            project, copy, ignore=shutil.ignore_patterns(".git", "__pycache__")
+        )
+        return _run_checks(copy)
+
+
+def _git(project: Path, *args: str) -> str:
+    return subprocess.run(
+        ["git", "-C", str(project), *args], capture_output=True, text=True, check=True
+    ).stdout
+
+
+def _commit_checks(project: Path, sha: str) -> dict[str, bool]:
+    """The hidden checks on one commit's tree."""
+    with tempfile.TemporaryDirectory() as tmp:
+        archive = subprocess.run(
+            ["git", "-C", str(project), "archive", sha], capture_output=True, check=True
+        ).stdout
+        subprocess.run(["tar", "-x", "-C", tmp], input=archive, check=True)
+        return _run_checks(Path(tmp))
+
+
+@dataclass(frozen=True)
+class Commit:
+    sha: str
+    time: datetime
+    subject: str
+    root: bool
+
+
+def commits(project: Path) -> list[Commit]:
+    """The project's first-parent history, oldest first."""
+    rows = _git(
+        project, "log", "--first-parent", "--reverse", "--format=%H%x1f%cI%x1f%P%x1f%s"
+    )
+    return [
+        Commit(sha, datetime.fromisoformat(stamp), subject, not parents)
+        for sha, stamp, parents, subject in (
+            row.split("\x1f", 3) for row in rows.splitlines()
+        )
+    ]
+
+
+def work_by_commit(
+    project: Path, task: str, model: list[tuple[datetime, int]], at: Phases
+) -> dict[str, Any]:
+    """Each commit after the scaffold, what it fixed, and the time and tokens up to it."""
+    history = commits(project)
+    roots = [c for c in history if c.root]
+    if len(roots) != 1 or history[0] is not roots[0]:
+        raise ValueError(f"{project} does not start from one scaffold commit")
+    planted = on_path()[task]
+    task_check = f"test_task_{task.replace('-', '_')}"
+    passing = {name for name, ok in _commit_checks(project, roots[0].sha).items() if ok}
+    kinds = ("task", "on-path", "off-path", "other")
+    totals: dict[str, dict[str, float]] = {
+        k: {"commits": 0, "seconds": 0.0, "tokens": 0} for k in kinds
+    }
+    rows = []
+    since = at.build
+    for commit in history[1:]:
+        now = {name for name, ok in _commit_checks(project, commit.sha).items() if ok}
+        fixed = sorted(now - passing)
+        passing = now
+        ids = [
+            name.removeprefix("test_").upper() for name in fixed if name != task_check
+        ]
+        kind = (
+            "task"
+            if task_check in fixed
+            else (
+                "on-path"
+                if any(i in planted for i in ids)
+                else "off-path" if ids else "other"
+            )
+        )
+        until = max(since, commit.time)
+        seconds = round((until - since).total_seconds(), 1)
+        tokens = _tokens_between(model, since, until)
+        rows.append(
+            {
+                "commit": commit.sha[:7],
+                "subject": commit.subject,
+                "kind": kind,
+                "fixes": ids,
+                "seconds": seconds,
+                "tokens": tokens,
+            }
+        )
+        totals[kind]["commits"] += 1
+        totals[kind]["seconds"] = round(totals[kind]["seconds"] + seconds, 1)
+        totals[kind]["tokens"] += tokens
+        since = until
+    end = max(since, at.last)
+    return {
+        "scaffold_tree": _git(project, "rev-parse", f"{roots[0].sha}^{{tree}}").strip(),
+        "commits": rows,
+        "work_by_kind": {
+            **totals,
+            "after_last_commit": {
+                "seconds": round((end - since).total_seconds(), 1),
+                "tokens": _tokens_between(model, since, end, last=True),
+            },
+        },
+    }
+
+
+def _manifest(records: Path) -> Path | None:
+    """The newest `manifest-*.md` the run wrote under `records/`."""
     manifests = sorted(records.rglob("manifest-*.md"), key=lambda p: p.stat().st_mtime)
-    if not manifests:
+    return manifests[-1] if manifests else None
+
+
+def manifest_written(calls: Iterable[ToolCall], records: Path) -> datetime | None:
+    """When the run first named its Manifest's file: the write that ends understanding."""
+    manifest = _manifest(records)
+    if manifest is None:
         return None
-    return len(manifests[-1].read_text(encoding="utf-8").split())
+    name = re.compile(r"(?<![\w-])" + re.escape(manifest.name))
+    written = next((call.started for call in calls if name.search(call.text)), None)
+    if written is None:
+        raise ValueError(
+            f"no tool call names {manifest.name}, so understanding has no end"
+        )
+    return written
+
+
+def spec_words(records: Path) -> int | None:
+    manifest = _manifest(records)
+    return len(manifest.read_text(encoding="utf-8").split()) if manifest else None
 
 
 def closing_line(run: Path) -> dict[str, Any]:
@@ -309,10 +551,16 @@ def grade(run: Path, task: str | None) -> dict[str, Any]:
         raise ValueError(f"{transcript} is missing: the host has not recorded this run")
     events = list(_events(transcript))
     calls, first, last = tool_calls(events)
+    at = phases(calls, first, last, records)
+    model = _model_calls(events)
     usage_path = records / "host-usage.json"
-    usage = json.loads(usage_path.read_text(encoding="utf-8")) if usage_path.is_file() else {}
+    usage = (
+        json.loads(usage_path.read_text(encoding="utf-8"))
+        if usage_path.is_file()
+        else {}
+    )
     request = json.loads((run / "native-request.json").read_text(encoding="utf-8"))
-    review = review_calls(calls)
+    review = review_calls(calls, at.build)
     result: dict[str, Any] = {
         "run": run.name,
         "plugins_from": request.get("plugins_from"),
@@ -327,8 +575,8 @@ def grade(run: Path, task: str | None) -> dict[str, Any]:
         "review_code_calls": len(review),
         "dimensions_per_call": [len(dims) for dims in review],
         "dimension_loads": sum(len(dims) for dims in review),
-        **time_split(calls, first, last),
-        **token_split(events, calls, last),
+        **time_split(calls, at),
+        **token_split(model, at),
         "foreign_skills": foreign_skills(calls, run),
         "agents_started": sum(1 for call in calls if call.name in AGENT_TOOLS),
         **closing_line(run),
@@ -344,10 +592,12 @@ def grade(run: Path, task: str | None) -> dict[str, Any]:
             off_path_fixed=sorted(
                 p.upper()
                 for name, ok in checks.items()
-                if ok and (p := name.removeprefix("test_")).startswith("p")
+                if ok
+                and (p := name.removeprefix("test_")).startswith("p")
                 and p.upper() not in planted
             ),
             spec_words=spec_words(records),
+            **work_by_commit(run / "project", task, model, at),
         )
     return result
 

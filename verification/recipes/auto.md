@@ -76,6 +76,46 @@ scaffold and passes once `reference.patch` is applied (`tests/test_paired_runs.p
   ends the session before `/done` or `/escalate`.
 - **Reported** per task and arm: the measures above, and the run's share of tokens and of wall time
   that went to reviews and repairs.
+- **Corrections after the before arm, before any after-arm run** (2026-12-11). Each changes how a
+  recorded run is read, never the pass rule, and every arm is graded with the corrected grader:
+  - The provenance check read the tail of a relative path inside the snapshot (`cd <run> && cat
+    plugins/…/SKILL.md`) as an absolute path outside it, so it named a skill from outside the
+    snapshot in every run. It now resolves a relative path against the `cd` before it in the same
+    command, and names one it cannot place.
+  - Review-code calls and the time and token split began at the first review-code load, which in
+    every before-arm run fell inside define, reading references to write gates. The run is now split
+    at the Manifest's write into understanding and the rest, calls are counted from the write on, and
+    where no review-code load follows it the build and review shares are null rather than zero.
+  - Each run's work after the Manifest is also given commit by commit (`work_by_kind`): every
+    before-arm run fixed planted defects and other issues off its task's path, which no measure above
+    separated. The scaffold's tree is reported so the after arm can be shown to meet the same
+    planted set (`5f53c994` in every before-arm run).
+  - The drive brief changed between arms (#498): the before arm's subjects were told to "spawn" a
+    fresh reviewer, and three of the four searched for a tool to start an agent before reviewing
+    inline; after-arm subjects are told to use the host's own agent capability or review themselves.
+    No before-arm subject started a command-line model session.
+
+**Measured before arm (2026-12-11; plugins `2ea88254`, model `claude-opus-5-5`, one run per task,
+0 harness faults, every task done, every on-path planted defect caught).** Tokens and wall time are
+the host's; the understanding, path-fix and review shares come from the transcript and the commits.
+
+| Task | Tokens | Wall | Understanding | Review-code calls | On-path caught | Off-path planted fixed | Commits (task / on-path / off-path / other) |
+|---|---|---|---|---|---|---|---|
+| small-fix | 318,036 | 880.3 s | 498.4 s | 1 (1) | P1, P2 | P3, P5, P6, P7, P8 | 1 / 2 / 5 / 3 |
+| feature | 429,709 | 1,387.4 s | 466.2 s | 3 (2, 1, 1) | P1, P3, P4 | P6, P7, P8 | 1 / 3 / 3 / 8 |
+| refactor | 334,841 | 998.9 s | 518.7 s | 1 (1) | P5, P6 | P3, P7, P8 | 1 / 2 / 3 / 7 |
+| doc-change | 310,052 | 863.9 s | 460.3 s | 0 | P7, P8 | P3 | 1 / 0 / 2 / 3 |
+| **Total** | **1,392,638** | **4,130.5 s** | | | | | |
+
+No subject started an agent, and every review ran inline. After the Manifest, the commits'
+windows split the wall time as follows. Off-path and other work was 62%, 56%, 59% and 61% of the
+post-Manifest time, against 8%, 12%, 8% and 20% for the task's own commit; the time after the last
+commit (verification and the report) was 21%, 13%, 13% and 19%. Where a review-code load marks the
+review phase, reviews and repairs took 162 s, 404 s and 200 s of small-fix, feature and refactor;
+doc-change reviewed without loading a reference, so its review share cannot be read. Both cuts act on
+review passes, while most of each run is understanding and fixes made while building, which neither
+cut changes: on the pass rule's totals the cuts can show only through the review phase, against the
+spread the second before-arm run measures.
 
 ## Gotchas
 
