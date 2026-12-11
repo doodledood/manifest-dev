@@ -31,6 +31,7 @@ What the line asks and when it yields are unchanged, so a project at the previou
 
 ### Positive
 - The line says why a concept added for one need costs more in a codebase agents build than the change that adds it.
+- The added reason costs the line no catch where it was measured: on `compose-catch`, rebuilt so that composing existing parts demonstrably meets the need, the sharpened line and the previous wording each led review-code to fault the new concept and name the composition (`n = 1` per arm, in-sample; `verification/recipes/review-code.md`). That case does not separate the two wordings.
 
 ### Negative
 - The line runs to 88 words, from 82, counting every word after its leading `- `, handle included, where half the sets' lines run 45 to 60.
