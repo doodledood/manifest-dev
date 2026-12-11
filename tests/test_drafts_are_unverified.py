@@ -172,7 +172,8 @@ def test_do_reads_the_draft_rule_when_a_reaction_arrives() -> None:
     # while the person's exact words are still in context to quote.
     assert (
         "When a steering message reverses a call this run or an earlier run on this Manifest made "
-        "and states why, read `references/TASTE_ON_REVERSAL.md` when that message arrives" in text
+        "and states why, read `references/TASTE_ON_REVERSAL.md` when that message arrives"
+        in text
     )
     assert "draft a Taste entry in three parts" not in text
     taste = _flat(DO_TASTE)

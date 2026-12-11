@@ -25,9 +25,14 @@ def _text() -> str:
     return REFERENCE.read_text(encoding="utf-8")
 
 
-def test_the_confirmation_holds_on_every_model_and_has_a_path_when_nobody_can_confirm() -> None:
+def test_the_confirmation_holds_on_every_model_and_has_a_path_when_nobody_can_confirm() -> (
+    None
+):
     blocks = flat(section(_text(), "Blocks"))
-    assert "**A confirmation before a risky or irreversible step** — on every model" in blocks
+    assert (
+        "**A confirmation before a risky or irreversible step** — on every model"
+        in blocks
+    )
     assert "Name those actions in the prompt rather than a whole category" in blocks
     assert (
         "If no one can confirm during this run, leave the action undone and report it with its "
@@ -45,8 +50,9 @@ def test_a_model_the_text_does_not_place_gets_a_rule() -> None:
     )
     assert "when the request names no model, ask which" in blocks
     # The narration claim is scoped to the models whose guides make it.
-    assert "Claude Fable 5.2 can make its first tool call without saying what it is about to do" in (
-        blocks
+    assert (
+        "Claude Fable 5.2 can make its first tool call without saying what it is about to do"
+        in (blocks)
     )
     assert "earlier models only" not in blocks
 
@@ -56,5 +62,7 @@ def test_every_citation_has_a_source_and_every_source_is_cited() -> None:
     sources = section(text, "Sources")
     listed = {int(n) for n in re.findall(r"^(\d+)\. ", sources, re.MULTILINE)}
     cited = {int(n) for n in re.findall(r"\[(\d+)\]", text.replace(sources, ""))}
-    assert listed == set(range(1, len(listed) + 1)), f"sources are not numbered 1..n: {listed}"
+    assert listed == set(
+        range(1, len(listed) + 1)
+    ), f"sources are not numbered 1..n: {listed}"
     assert cited == listed, f"cited {sorted(cited)} but listed {sorted(listed)}"

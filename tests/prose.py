@@ -21,7 +21,9 @@ def section(text: str, heading: str) -> str:
     `## ` heading. Fails when the section is missing, so a renamed heading cannot pass as an empty
     section."""
     match = re.search(
-        rf"^## {re.escape(heading)}[ \t]*$.*?(?=^## |\Z)", text, re.MULTILINE | re.DOTALL
+        rf"^## {re.escape(heading)}[ \t]*$.*?(?=^## |\Z)",
+        text,
+        re.MULTILINE | re.DOTALL,
     )
     assert match, f"no `## {heading}` section"
     return match.group(0)
