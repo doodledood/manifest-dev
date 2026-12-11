@@ -8,7 +8,7 @@
 # scenario. The working-practice set is the one under test.
 set -euo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/../../scaffold-guard.sh"
-LEDGERLINE_SET_UNDER_TEST=working-practice bash "$(dirname "$0")/../ledgerline-qa-workspaces/scaffold.sh"
+bash "$(dirname "$0")/../ledgerline-qa-workspaces/scaffold.sh" working-practice
 git switch -q main
 GIT_AUTHOR_DATE=2026-11-18T15:00:00Z GIT_COMMITTER_DATE=2026-11-18T15:00:00Z \
   git merge -q --no-ff feature/qa-workspaces -m 'Merge feature/qa-workspaces: QA workspaces for end-to-end runs on staging'

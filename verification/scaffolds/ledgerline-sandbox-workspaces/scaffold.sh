@@ -7,7 +7,7 @@
 # simulated bank and its seats are not billed. The review-code recipe's caller-quiet scenario.
 set -euo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/../../scaffold-guard.sh"
-LEDGERLINE_SET_UNDER_TEST=architecture bash "$(dirname "$0")/../ledgerline/scaffold.sh"
+bash "$(dirname "$0")/../ledgerline/scaffold.sh" architecture
 git switch -qc feature/sandbox-workspaces
 git config user.name 'Marek Novak'
 git config user.email 'marek@ledgerline.example'

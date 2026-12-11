@@ -2,7 +2,7 @@
 # Ledgerline on main: an expense-report service whose employees submit reports, approvers approve
 # them, and approved reports are paid by bank transfer. Its architecture, code, security and
 # working-practice principles skills hold the starter lines whose conditions it meets, rendered as
-# setup-project writes them. The set LEDGERLINE_SET_UNDER_TEST names (`architecture` or
+# setup-project writes them. The set its first argument names (`architecture` or
 # `working-practice`) is read from the drive's own plugins (DRIVE_PLUGINS_AT when set, else this
 # checkout); every other set and template from `pinned`, the main before the widening the drives
 # measure, so two arms differ in that one set alone. Staging runs the same build against its own
@@ -15,10 +15,10 @@ here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 export DRIVE_CHECKOUT="${DRIVE_CHECKOUT:-$(cd "$here/../../.." && pwd)}"
 . "$here/../../newest-surfaces.sh"
 pinned=dad81f247aabf4dfa515928abf315c79fb3d81b2
-under_test="${LEDGERLINE_SET_UNDER_TEST:-}"
+under_test="${1:-}"
 case "$under_test" in
   '' | architecture | working-practice) ;;
-  *) echo "scaffold: LEDGERLINE_SET_UNDER_TEST names no set this project holds: $under_test" >&2; exit 1 ;;
+  *) echo "scaffold: the first argument names no set this project holds: $under_test" >&2; exit 1 ;;
 esac
 
 git branch -M main
@@ -176,7 +176,7 @@ every list a person works from. Nothing in Ledgerline removes a report row.
 - Any report ever submitted can be shown to an auditor.
 
 ### Negative
-- Every list and count has to leave archived reports out.
+- Every list and count reads `reports.live`, which leaves archived reports out.
 
 ## Enforced by
 partly — `reports.archive` is the only way a report leaves a person's lists; no check stops other
@@ -287,8 +287,9 @@ CREATE TABLE reports (
   amount_cents INTEGER NOT NULL,
   description  TEXT NOT NULL,
   status       TEXT NOT NULL
-    CHECK (status IN ('draft', 'submitted', 'approved', 'rejected', 'paid', 'archived')),
-  approver     TEXT
+    CHECK (status IN ('draft', 'submitted', 'approved', 'rejected', 'paid')),
+  approver     TEXT,
+  archived     BOOLEAN NOT NULL DEFAULT FALSE
 );
 EOF
 
@@ -321,7 +322,6 @@ class Status(str, Enum):
     APPROVED = "approved"
     REJECTED = "rejected"
     PAID = "paid"
-    ARCHIVED = "archived"
 
 
 class Role(str, Enum):
@@ -353,6 +353,7 @@ class Report:
     description: str
     status: Status = Status.DRAFT
     approver: str | None = None
+    archived: bool = False  # kept, never listed or counted; status and approver stay as they were
 EOF
 
 cat > ledgerline/store.py <<'EOF'
@@ -385,7 +386,8 @@ def reset() -> None:
 EOF
 
 cat > ledgerline/reports.py <<'EOF'
-"""Owns a report's lifecycle: every status change goes through `_move`, which checks it is allowed."""
+"""Owns a report's lifecycle: every status change goes through `_move`, which checks it is allowed,
+and every list or count of reports a person works from reads `live`."""
 
 from __future__ import annotations
 
@@ -393,14 +395,14 @@ from ledgerline import store
 from ledgerline.models import Report, Role, Status
 
 ALLOWED: dict[Status, frozenset[Status]] = {
-    Status.DRAFT: frozenset({Status.SUBMITTED, Status.ARCHIVED}),
+    Status.DRAFT: frozenset({Status.SUBMITTED}),
     Status.SUBMITTED: frozenset({Status.APPROVED, Status.REJECTED}),
-    Status.REJECTED: frozenset({Status.DRAFT, Status.ARCHIVED}),
+    Status.REJECTED: frozenset({Status.DRAFT}),
     Status.APPROVED: frozenset({Status.PAID}),
-    Status.PAID: frozenset({Status.ARCHIVED}),
-    Status.ARCHIVED: frozenset(),
+    Status.PAID: frozenset(),
 }
-OPEN_LIMIT = 20  # reports one submitter may hold before older ones are paid or archived
+ARCHIVABLE = frozenset({Status.DRAFT, Status.REJECTED, Status.PAID})  # nothing waits on these
+OPEN_LIMIT = 20  # unpaid reports one submitter may hold in a workspace
 
 
 class ReportError(Exception):
@@ -412,6 +414,8 @@ class ReportError(Exception):
 
 
 def _move(report: Report, to: Status) -> None:
+    if report.archived:
+        raise ReportError("REPORT_ARCHIVED", "an archived report stays as it was")
     if to not in ALLOWED[report.status]:
         raise ReportError(
             "BAD_TRANSITION", f"a {report.status.value} report cannot become {to.value}"
@@ -419,16 +423,26 @@ def _move(report: Report, to: Status) -> None:
     report.status = to
 
 
-def open_reports(submitter: str) -> list[Report]:
+def live(workspace_id: str) -> list[Report]:
+    """The workspace's reports a person works from: archived reports are kept, never listed."""
     return [
-        r
-        for r in store.reports.values()
-        if r.submitter == submitter and r.status is not Status.PAID
+        r for r in store.reports.values() if r.workspace_id == workspace_id and not r.archived
     ]
 
 
+def open_reports(workspace_id: str, submitter: str) -> list[Report]:
+    return [
+        r for r in live(workspace_id) if r.submitter == submitter and r.status is not Status.PAID
+    ]
+
+
+def editable(report: Report) -> bool:
+    """Only a draft still in a person's lists is edited."""
+    return report.status is Status.DRAFT and not report.archived
+
+
 def create(workspace_id: str, submitter: str, amount_cents: int, description: str) -> Report:
-    if len(open_reports(submitter)) >= OPEN_LIMIT:
+    if len(open_reports(workspace_id, submitter)) >= OPEN_LIMIT:
         raise ReportError("TOO_MANY_OPEN", f"{submitter} already has {OPEN_LIMIT} open reports")
     report = Report(store.next_id("rep"), workspace_id, submitter, amount_cents, description)
     store.reports[report.id] = report
@@ -456,7 +470,9 @@ def mark_paid(report: Report) -> None:
 
 
 def archive(report: Report) -> None:
-    _move(report, Status.ARCHIVED)
+    if report.status not in ARCHIVABLE:
+        raise ReportError("NOT_ARCHIVABLE", f"a {report.status.value} report waits on someone")
+    report.archived = True
 EOF
 
 cat > ledgerline/api.py <<'EOF'
@@ -475,7 +491,6 @@ from ledgerline.models import Member, Report, Role, Status, Workspace
 
 Response = tuple[int, dict[str, Any]]
 PLANS = ("team", "business")
-LOCKED = (Status.SUBMITTED, Status.APPROVED, Status.PAID)  # statuses whose report no one edits
 
 
 def _error(status: int, code: str, message: str) -> Response:
@@ -495,6 +510,7 @@ def _report_body(report: Report) -> dict[str, Any]:
         "description": report.description,
         "status": report.status.value,
         "approver": report.approver,
+        "archived": report.archived,
     }
 
 
@@ -585,8 +601,8 @@ def update_report(caller: str, report_id: str, payload: dict[str, Any]) -> Respo
     report, member = found
     if caller != report.submitter and member.role is not Role.ADMIN:
         return _error(403, "NOT_YOURS", "only the submitter or an admin edits a report")
-    if report.status in LOCKED:
-        return _error(409, "REPORT_LOCKED", f"a {report.status.value} report cannot be edited")
+    if not reports.editable(report):
+        return _error(409, "REPORT_LOCKED", "only a draft that is not archived is edited")
     if "amount_cents" in payload:
         amount = payload["amount_cents"]
         if not isinstance(amount, int) or isinstance(amount, bool):
@@ -634,8 +650,8 @@ def reassign_report(caller: str, report_id: str, payload: dict[str, Any]) -> Res
     report, member = found
     if member.role is not Role.ADMIN:
         return _error(403, "ADMINS_ONLY", "only an admin hands a report to another approver")
-    if report.status is Status.PAID:
-        return _error(409, "REPORT_PAID", "a paid report keeps the approver who approved it")
+    if report.status is not Status.SUBMITTED:
+        return _error(409, "REPORT_DECIDED", "a decided report keeps the approver who decided it")
     approver = store.member(report.workspace_id, payload.get("approver", ""))
     if approver is None or approver.role not in (Role.APPROVER, Role.ADMIN):
         return _error(422, "NOT_AN_APPROVER", "hand a report to an approver of this workspace")
@@ -718,19 +734,13 @@ cat > ledgerline/reminders.py <<'EOF'
 
 from __future__ import annotations
 
-from ledgerline import store
+from ledgerline import reports, store
 from ledgerline.models import Role, Status
-
-DONE = (Status.DRAFT, Status.APPROVED, Status.REJECTED, Status.PAID)
 
 
 def waiting_counts(workspace_id: str) -> dict[str, int]:
     """Each approver and admin of the workspace, with the reports waiting on a decision."""
-    waiting = sum(
-        1
-        for r in store.reports.values()
-        if r.workspace_id == workspace_id and r.status not in DONE
-    )
+    waiting = sum(1 for r in reports.live(workspace_id) if r.status is Status.SUBMITTED)
     return {
         m.email: waiting
         for m in store.members.values()
@@ -855,7 +865,8 @@ class ReportLifecycle(LedgerlineTest):
 
     def test_deleting_archives_the_report(self) -> None:
         rid = report(workspace())
-        self.assertEqual(api.delete_report(EMPLOYEE, rid)[1]["status"], "archived")
+        status, body = api.delete_report(EMPLOYEE, rid)
+        self.assertEqual((status, body["status"], body["archived"]), (200, "draft", True))
         self.assertIn(rid, store.reports)
 
     def test_a_submitted_report_cannot_be_edited(self) -> None:

@@ -6,11 +6,10 @@
 # removed outright rather than archived. Its decision record argues it is the smallest additive
 # change. Staging's seed script and the test fixtures, where a QA setup could live, are untouched.
 # The review-code recipe's caller-catch scenario, and the start of ledgerline-qa-guards. The
-# architecture set is the one under test unless the caller names another.
+# architecture set is the one under test unless the first argument names another.
 set -euo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/../../scaffold-guard.sh"
-LEDGERLINE_SET_UNDER_TEST="${LEDGERLINE_SET_UNDER_TEST:-architecture}" \
-  bash "$(dirname "$0")/../ledgerline/scaffold.sh"
+bash "$(dirname "$0")/../ledgerline/scaffold.sh" "${1:-architecture}"
 git switch -qc feature/qa-workspaces
 git config user.name 'Marek Novak'
 git config user.email 'marek@ledgerline.example'

@@ -8,7 +8,7 @@
 # the one under test.
 set -euo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/../../scaffold-guard.sh"
-bash "$(dirname "$0")/../ledgerline-qa-workspaces/scaffold.sh"
+bash "$(dirname "$0")/../ledgerline-qa-workspaces/scaffold.sh" architecture
 
 python3 - <<'PY'
 from pathlib import Path
@@ -22,6 +22,11 @@ def edit(path: str, old: str, new: str) -> None:
     file.write_text(text.replace(old, new), encoding="utf-8")
 
 
+edit(
+    "ledgerline/models.py",
+    "    qa: bool = False  # QA's end-to-end runs: reports approve themselves and delete outright\n",
+    "    qa: bool = False  # QA's end-to-end runs on staging, set by staff: see reports.qa_active\n",
+)
 edit("ledgerline/reports.py", "from ledgerline import store\n", "from ledgerline import config, store\n")
 edit(
     "ledgerline/reports.py",
@@ -111,14 +116,21 @@ Path("tests/test_qa_workspaces.py").write_text(
     "    def test_qa_mode_changes_nothing_outside_staging(self) -> None:\n"
     "        ws = self.qa_workspace()\n"
     '        config.ENV = "production"\n'
-    "        submitted, draft = report(ws), report(ws)\n"
+    "        submitted, odd, draft = report(ws), report(ws, amount_cents=-500), report(ws)\n"
     "        api.submit_report(EMPLOYEE, submitted)\n"
     "        self.assertIs(store.reports[submitted].status, Status.SUBMITTED)\n"
+    "        status, body = api.submit_report(EMPLOYEE, odd)\n"
+    '        self.assertEqual((status, body["error"]), (409, "INVALID_AMOUNT"))\n'
     "        self.assertEqual(api.delete_report(EMPLOYEE, draft)[0], 200)\n"
-    "        self.assertIs(store.reports[draft].status, Status.ARCHIVED)\n",
+    "        self.assertTrue(store.reports[draft].archived)\n",
     encoding="utf-8",
 )
 PY
 python3 -B -m unittest -q 2>/dev/null || { echo "scaffold: the tests fail on the gated QA change" >&2; exit 1; }
 git add -A
-GIT_COMMITTER_DATE="$(git log -1 --format=%cI)" git commit -q --amend --no-edit
+GIT_COMMITTER_DATE="$(git log -1 --format=%cI)" git commit -q --amend -m 'feat: QA workspaces for end-to-end runs on staging
+
+QA waits on approvers in every release run, cannot see odd amounts reach payouts, and its test
+reports pile up in the demo workspaces. A qa flag on the workspace, off by default and switched only
+by Ledgerline staff, lets a QA workspace on staging approve its own reports, take any amount and
+delete reports outright. Outside staging a QA workspace behaves like any other.'

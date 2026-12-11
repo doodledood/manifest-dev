@@ -36,7 +36,7 @@ A project at the previous surfaces version is offered each widened line in place
 - A project at the previous version reviews up to two more sharpenings in the areas it keeps.
 
 ## Enforced by
-partly — `tests/test_starter_principles.py` holds each line's shape (bold handle, reason after ` — `, one clean yield); `tests/test_setup_project_versions.py` pins the starter sets to surfaces v36, so the widening reaches projects only through that version; whether each line fires on issue #508's stories and stays quiet on their legitimate neighbors is judgment, driven by `verification/recipes/review-code.md` (`caller-catch`, `caller-quiet`) and `verification/recipes/figure-out.md` (`premise-catch`, `premise-quiet`). The rejection itself is checked by reading the records before proposing work; no test can tell a re-proposal from a new line.
+partly — `tests/test_starter_principles.py` holds each line's shape (bold handle, reason after ` — `, one clean yield); `tests/test_setup_project_versions.py` pins the starter sets to surfaces v36, so the widening reaches projects only through that version; whether each line fires on issue #508's stories and stays quiet on their legitimate neighbors is judgment, driven by `verification/recipes/review-code.md` (`caller-catch`, `caller-catch-gated`, `caller-quiet`) and `verification/recipes/figure-out.md` (`premise-catch`, `premise-quiet`). The rejection itself is checked by reading the records before proposing work; no test can tell a re-proposal from a new line.
 
 ## Revisit when
 Real project use shows a widened line still missing the case its rejected proposal named (read in `doodledood/manifest-dev` GitHub Issues and in adopting projects' review findings).

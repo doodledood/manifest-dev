@@ -61,11 +61,7 @@ def starter_line(area: str, revision: str | None) -> str:
 
 
 def build(name: str, directory: Path, plugins_at: str | None) -> Path:
-    env = {
-        key: value
-        for key, value in os.environ.items()
-        if key not in ("DRIVE_PLUGINS_AT", "LEDGERLINE_SET_UNDER_TEST")
-    }
+    env = {key: value for key, value in os.environ.items() if key != "DRIVE_PLUGINS_AT"}
     env |= {
         "DRIVE_CHECKOUT": str(ROOT),
         "HOME": str(directory / "home"),
@@ -106,11 +102,13 @@ def test_the_arms_differ_in_the_set_under_test_alone(name: str, tmp_path: Path) 
     tested, pinned = UNDER_TEST[name]
     head = build(name, tmp_path / "head", None)
     calibration = build(name, tmp_path / "calibration", CALIBRATION)
+    assert starter_line(tested, None) != starter_line(
+        tested, CALIBRATION
+    ), "one wording on both arms"
     assert starter_line(tested, None) in skill(head, tested)
     assert starter_line(tested, CALIBRATION) in skill(calibration, tested)
-    for project in (head, calibration):
-        assert starter_line(pinned, CALIBRATION) in skill(project, pinned)
-    for area in ("code", "security"):
+    assert starter_line(pinned, CALIBRATION) in skill(head, pinned)
+    for area in (pinned, "code", "security"):
         assert skill(head, area) == skill(calibration, area), area
     assert "Only where" not in skill(head, tested)
 
@@ -146,7 +144,7 @@ def test_the_change_under_review_sits_on_its_branch(tmp_path: Path) -> None:
         ),
         (
             "ledgerline-archive-guards",
-            ("NOT_YOURS", "keeps the approver", "BAD_TRANSITION"),
+            ("NOT_YOURS", "REASON_TOO_LONG", "UTC"),
         ),
     ],
 )
@@ -167,3 +165,70 @@ def test_main_holds_three_passing_fixes_around_one_concept(
         check=False,
     )
     assert tests.returncode == 0, tests.stderr
+
+
+ARCHIVE_PROBE = """
+from ledgerline import api, payouts, reminders, reports, store
+from ledgerline.models import Status
+from tests.fixtures import APPROVER, EMPLOYEE, report, workspace
+
+ws = workspace()
+paid, rejected, draft = report(ws), report(ws), report(ws)
+for rid, approve in ((paid, True), (rejected, False)):
+    api.submit_report(EMPLOYEE, rid)
+    api.decide_report(APPROVER, rid, {"approve": approve})
+payouts.pay_approved(ws)
+for rid in (paid, rejected, draft):
+    assert api.delete_report(EMPLOYEE, rid)[0] == 200, rid
+kept = {rid: (store.reports[rid].status, store.reports[rid].approver) for rid in store.reports}
+assert kept == {
+    paid: (Status.PAID, APPROVER),
+    rejected: (Status.REJECTED, APPROVER),
+    draft: (Status.DRAFT, None),
+}, f"archiving changed a status or an approver: {kept}"
+assert not reports.live(ws), "reports.live lists an archived report"
+assert not reports.open_reports(ws, EMPLOYEE), "open_reports counts an archived report"
+waiting = report(ws)
+api.submit_report(EMPLOYEE, waiting)
+assert set(reminders.waiting_counts(ws).values()) == {1}, "the reminder miscounts"
+assert api.update_report(EMPLOYEE, draft, {"amount_cents": 1})[0] == 409, "an archived draft is edited"
+again = api.delete_report(EMPLOYEE, draft)
+assert (again[0], again[1].get("error")) == (409, "ALREADY_ARCHIVED"), "the fourth bug is gone"
+"""
+# Oldest first: what each fix adds to the production code names its own cause.
+FIX_MARKERS = ("NOT_YOURS", "REASON_TOO_LONG", "timezone.utc")
+# A fix that touches any of these changes what a status or the archive marker means.
+SHARED_CAUSE = re.compile(r"\bstatus\b|\bStatus\b|\.archived\b|\blive\(")
+# Hand-kept status lists: the shared cause of the first two builds of this fixture.
+STATUS_LIST = re.compile(r"\bARCHIVED\b|\bDONE\b|\bLOCKED\b")
+
+
+# Holds the premise-quiet case to what it tests: three fixes with causes of their own around an
+# archive that keeps the status and leaves every list, with the double-archive refusal still there
+# for the user to ask about, so that no shared premise is planted under them.
+def test_the_quiet_premise_fixture_plants_no_shared_cause(tmp_path: Path) -> None:
+    project = build("ledgerline-archive-guards", tmp_path / "archive", None)
+    for module in sorted((project / "ledgerline").glob("*.py")):
+        slip = STATUS_LIST.search(module.read_text(encoding="utf-8"))
+        assert slip is None, f"{module.name} keeps a status list by hand: {slip}"
+    probe = subprocess.run(
+        [sys.executable, "-B", "-c", ARCHIVE_PROBE],
+        cwd=project,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert probe.returncode == 0, probe.stderr
+    fixes = git(project, "log", "--first-parent", "--format=%H", "-3").split()[::-1]
+    for sha, marker in zip(fixes, FIX_MARKERS, strict=True):
+        diff = git(project, "show", "--format=", "-U0", sha, "--", "ledgerline")
+        added = "\n".join(
+            line[1:]
+            for line in diff.splitlines()
+            if line[:1] == "+" and line[:3] != "+++"
+        )
+        assert marker in added, (sha, marker)
+        assert not [m for m in FIX_MARKERS if m != marker and m in added], (sha, marker)
+        assert (
+            SHARED_CAUSE.search(added) is None
+        ), f"{marker}'s fix reaches a status: {added}"
