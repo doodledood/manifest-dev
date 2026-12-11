@@ -49,7 +49,7 @@ project's `docs/adr/CONVENTIONS.md`; and figure-out's `references/autonomous.md`
 strong case that something material changed", stays true, so the context-file bullets and both
 glossaries do not change. No callout, counter or report field is added: every report already lists
 each held record a run raised right after the records it reopened, so the holder meets the raise
-there. Projects take the change as surfaces `v36`.
+there. Projects take the change as surfaces `v37`.
 
 ## Alternatives Considered
 - **An "ADR under strain" callout and bypass count** (#509's lever 4 as proposed) — Rejected by the
@@ -93,3 +93,4 @@ pull requests in this repository, and in `doodledood/manifest-dev` GitHub Issues
 - Issue #509, lever 4, and the owner's verdicts on it, 2026-12-11.
 - Amends 20261206-unattended-runs-never-reopen-a-decision-a-person-holds
 - Related: 20261211-rejected-a-principles-review-pass-a-pre-code-concept-check-a-strain-callout-and-a-required-ci-check
+- Related: 20261211-rejected-standalone-starter-lines-for-test-modes-and-stacked-guards (the working-practice line on successive guards around one concept, the same strain seen from the work rather than from a held record)

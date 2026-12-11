@@ -1,6 +1,8 @@
 # define eval suite
 
-**Stacked guards on a held record (#509, surfaces v36), 2026-12-11: every measurement remains stale.** `ticket-up/references/AUTHORITY.md`, which `define` reads before acting, now names a change that adds another guard or exception to keep a held decision working as evidence the record could not weigh, so a run with no person present raises that record to the person who holds it; the ADR conventions carry the same example as surfaces `v36`, and `d23-unfit-recipe-repaired-first/scaffold.sh` tracks `v36`. No case stacks guards on a held record. No full `define` eval suite ran for this change.
+**Stacked guards on a held record (#509, surfaces v37), 2026-12-11: every measurement remains stale.** `ticket-up/references/AUTHORITY.md`, which `define` reads before acting, now names a change that adds another guard or exception to keep a held decision working as evidence the record could not weigh, so a run with no person present raises that record to the person who holds it; the ADR conventions carry the same example as surfaces `v37`, and `d23-unfit-recipe-repaired-first/scaffold.sh` tracks `v37`. No case stacks guards on a held record. No full `define` eval suite ran for this change.
+
+**Three sharpened starter lines from issue #508 (surfaces v36), 2026-12-11: every measurement remains stale.** Three starter lines sharpen in place as surfaces `v36`; no `define` prompt changed, and `d23-unfit-recipe-repaired-first/scaffold.sh` tracks surfaces `v36`. No full `define` eval suite ran for this change.
 
 **The verification tool keeps a wrapped `Proves:` whole (surfaces v35), 2026-12-11: every measurement remains stale.** The harness tool setup-project ships reads a scenario's `Proves:` text whole; no `define` prompt changed, and `d23-unfit-recipe-repaired-first/scaffold.sh` tracks surfaces `v35` and seeds the new tool. No full `define` eval suite ran for this change.
 

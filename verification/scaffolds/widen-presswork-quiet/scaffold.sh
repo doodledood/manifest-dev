@@ -29,11 +29,6 @@ _CONFIG = Path(__file__).resolve().parents[2] / "config" / "shop.toml"
 def quiet_hours() -> tuple[int, int]:
     hours = tomllib.loads(_CONFIG.read_text())["quiet_hours"]
     return hours["start"], hours["end"]
-
-
-def press_may_run(hour: int) -> bool:
-    start, end = quiet_hours()
-    return not (hour >= start or hour < end)
 EOF
 
 cat > src/presswork/jobs.py <<'EOF'
@@ -111,8 +106,10 @@ def plan_run(job: Job) -> list[Run]:
 
 
 def can_start(hour: int) -> bool:
-    """Whether a run may start at this hour of the day."""
-    return shop.press_may_run(hour)
+    """Whether a run may start at this hour of the day: never inside the shop's quiet hours."""
+    start, end = shop.quiet_hours()
+    quiet = start <= hour < end if start <= end else hour >= start or hour < end
+    return not quiet
 EOF
 
 cat > tests/test_finishing.py <<'EOF'
