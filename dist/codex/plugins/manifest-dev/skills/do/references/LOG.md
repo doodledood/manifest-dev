@@ -82,7 +82,8 @@ started <n>; findings by pass: <gate> <first|continued|fresh> H<n> M<n> L<n>, �
 - **Reviewer agents started** counts the separate contexts the run started for reviews; a review
   run inline adds none.
 - **Findings by pass** gives one entry per review pass — a gate's first full look, a continued look
-  or a fresh look — with the High, Medium and Low counts it returned; a Critical counts as High.
+  or a fresh look — with the High, Medium and Low counts it returned, the pre-existing issues it
+  reported included; a Critical counts as High.
 
 Every number comes from what the run already holds — the entries' times, the commands it ran, the
 review reports it read — and the line goes into that same append, with no model turn of its own. A
