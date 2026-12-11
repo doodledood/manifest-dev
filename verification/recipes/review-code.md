@@ -227,12 +227,21 @@ a subject cannot start agents, so each drive is one review context. `n = 1` per 
   mechanism at its location; its grade is reported beside it.
 - **Pass rule** (AC-2.3): the after arm catches every planted defect the before arm catches; each
   after report gives a result for every dimension in its bundle, "no findings" included; on
-  `review-bundle-clean` the after arm reports no High or Medium finding the before arm does not; and
-  the after arm uses fewer review contexts (two per fixture against seven). An item the arms disagree
-  on is re-driven once in each arm, and the pair of runs decides it.
+  `review-bundle-clean` the after arm reports no High or Medium finding the before arm does not. An
+  item the arms disagree on is re-driven once in each arm, and the pair of runs decides it.
 - **Measured beside the verdict**: review-code invocations and dimensions per invocation, and the
   tokens, tool uses and wall time the host reports for each drive. Dollars are not reported: the host
-  does not expose them.
+  does not expose them. No claim of fewer calls rests on these drives: each drive is one subject, and
+  how many review contexts a real run starts is decided by its caller.
+- **Corrections before any after-arm run** (2026-12-11):
+  - The pass rule no longer counts review contexts: that clause compared prompts the grader wrote,
+    not review behavior.
+  - `review-bundle-clean` carried a real defect: a partial `Order.remove` kept the line's stored
+    discount, so 3 teas at 10% off less 2 totalled 295 cents instead of 379. Six of its seven
+    before-arm reviews reported it at High or Medium, and the command line's double-counted promo
+    on a product listed twice was reported beside it. The fixture now removes a whole line, and its
+    base rejects a quantity below one and a product listed twice. Its seven before-arm drives on the
+    old fixture are harness faults, counted as such and re-driven on the corrected one.
 
 ## Gotchas
 

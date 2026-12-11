@@ -1,0 +1,1 @@
+/manifest-dev:auto The README's "Printing a receipt" section and the command's `--help` text are out of date: `--currency` sets the symbol printed before every amount (for example `€`), and neither says so correctly. Bring both up to date with how the command works today.

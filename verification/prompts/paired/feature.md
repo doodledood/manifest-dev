@@ -1,0 +1,1 @@
+/manifest-dev:auto Add "buy N, get one free" offers. The catalog CSV gets an optional `promo` column holding N — 3 means every fourth unit of that product is free — the order applies it, and the printed receipt shows the saving as its own line under the product.

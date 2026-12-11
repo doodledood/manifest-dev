@@ -1,13 +1,8 @@
 
-    def remove(self, sku: str, quantity: int = 1) -> None:
-        """Take `quantity` units of a product off the order, dropping its line at zero.
+    def remove(self, sku: str) -> OrderLine:
+        """Take a product off the order: its line goes, with any discount on it.
 
-        Raises KeyError for a product not on the order, and ValueError for a quantity that is not
-        positive or exceeds what is on the line.
+        Returns the removed line. Raises KeyError, leaving the order unchanged, for a product that
+        is not on the order.
         """
-        line = self.lines[sku]
-        if not 0 < quantity <= line.quantity:
-            raise ValueError(f"cannot remove {quantity} of {line.quantity} {sku}")
-        line.quantity -= quantity
-        if line.quantity == 0:
-            del self.lines[sku]
+        return self.lines.pop(sku)
