@@ -20,21 +20,49 @@ def _read(path: Path) -> str:
     return flat(path.read_text(encoding="utf-8"))
 
 
-def test_direction_block_carries_personal_fallback_silent_yield_and_privacy_boundary() -> (
+def test_direction_block_triggers_the_personal_rules_and_keeps_the_privacy_boundary() -> (
     None
 ):
+    # Holds docs/adr/20261211-personal-and-private-direction-loads-only-where-that-setup-exists.md:
+    # the load-and-yield rules load only where a personal skill or private store exists, while the
+    # output-channel prohibition stays in every carrier because every run may write to a shared
+    # channel.
     block = flat(DIRECTION)
     for clause in (
-        "personal-<area>-principles",
-        "on local, non-shared work and reviews",
-        "supersedes the user's for that area",
-        "yields silently to any rule, convention, or record the repository commits",
-        "never flagging or asking whether a personal line moved against a repo rule",
+        "Where a `personal-<area>-principles` skill is available or this repository keeps private "
+        "surfaces under `~/.manifest-dev/projects/`, read *Personal and private direction* in "
+        "`setup-project`'s `PRIVATE_SURFACES.md` before using either.",
         "targeting a pull request (including the author's own)",
         "enforces only repository-committed direction",
         "never cites personal principles, private per-repo surfaces, or local home-directory paths in any form",
     ):
         assert clause in block, f"DIRECTION lost {clause!r}"
+    for moved in (
+        "on local, non-shared work and reviews",
+        "yields silently to any rule, convention, or record the repository commits",
+    ):
+        assert moved not in block, f"DIRECTION still carries the moved rule {moved!r}"
+
+
+def test_private_surfaces_carries_the_personal_fallback_and_silent_yield() -> None:
+    text = _read(
+        CORE / "setup-project" / "references" / "PRIVATE_SURFACES.md"
+    )
+    # The carriers name this section in prose the section-pointer check cannot see, so its
+    # heading is held here.
+    start = text.index("## Personal and private direction")
+    section = text[start : text.index(" ## ", start + 3)]
+    for clause in (
+        "load the user's matching `personal-<area>-principles` skill",
+        "on local, non-shared work and reviews",
+        "in `private` mode, read the private per-repo surfaces *Zero repo writes and mixed-repo "
+        "precedence* names, filling gaps only",
+        "supersedes the user's for that area",
+        "yields silently to any rule, convention, or record the repository commits",
+        "never flagging or asking whether a personal line moved against a repo rule",
+    ):
+        assert clause in section, f"*Personal and private direction* lost {clause!r}"
+    assert "## Zero repo writes and mixed-repo precedence" in text
 
 
 def test_context_file_adherence_splits_repo_from_personal_and_excludes_personal_on_prs() -> (
@@ -186,6 +214,7 @@ def test_no_repo_writes_and_private_mode_guarded_across_all_writers() -> None:
         ),
         ("figure-out/references/TASTE.md", "no-repo-writes` or `private` mode"),
         ("define/references/TASTE_ON_REVERSAL.md", "no-repo-writes` or `private` mode"),
+        ("do/references/TASTE_ON_REVERSAL.md", "no-repo-writes` or `private` mode"),
         (
             "ticket-up/references/AUTHORITY.md",
             "PRIVATE_SURFACES.md`) is `no-repo-writes`",

@@ -4,6 +4,15 @@ When a developer works inside a team repository that rejects committing shared m
 the repository stays completely untouched while per-repo mode and optional private surfaces live
 strictly outside the repository under `~/.manifest-dev/projects/<repo-key>/`.
 
+## Personal and private direction
+
+For any area the project's own principles skills do not cover, load
+the user's matching `personal-<area>-principles` skill on local, non-shared work and reviews (and,
+in `private` mode, read the private per-repo surfaces *Zero repo writes and mixed-repo precedence*
+names, filling gaps only); a project principles skill covering an area supersedes the user's for
+that area, and every user-level or private line yields silently to any rule, convention, or record
+the repository commits — never flagging or asking whether a personal line moved against a repo rule.
+
 ## Canonical repository key (`<repo-key>`)
 
 Resolve `<repo-key>`, `store_dir`, `mode_file`, and `legacy_store_dir` deterministically by running
