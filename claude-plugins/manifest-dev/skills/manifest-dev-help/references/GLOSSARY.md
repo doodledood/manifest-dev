@@ -330,7 +330,7 @@ session reads a term with the wrong meaning. A term goes into it when the projec
 term.
 
 ### Decision Record
-<!-- context: 9efba2b30e6e -->
+<!-- context: 5f6a851ef65d -->
 A Decision Record is one file that records a decision with a large effect on later work. It is also
 called an ADR. It gives the context, the alternatives, the results, who decided, and the check that
 enforces the decision. After it is published, nobody changes its decision. A newer record replaces
@@ -346,6 +346,12 @@ With no person present, a run does not reopen a record that belongs to a person.
 the choice to that person, with the record, when something important changed. This is so that a
 choice that a person made stays with that person. The only exception is a task that gives the run
 that decision by name.
+
+A record that belongs to a person binds its reason and the trade-off that it settled. The record can
+name a detail, such as a position, an order, a color, or a word, as one way to get that reason. That
+detail does not bind a run, and the run can change it while the reason stays true. The run then
+names the record and the reason that it kept in its report. But when the person chose the detail
+itself, the detail stays with the person. A rejection and a Strategy record bind completely.
 
 A run with no person present can reopen a record that an agent decided with no review. It does this
 when a fact that the record rests on is no longer true. It also does this when a need that the
