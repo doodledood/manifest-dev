@@ -431,11 +431,12 @@ def _report(
         (480, "Bash", "cat", False, 60),
         (60, "Bash", "echo", False, 480),
         (60, "Bash", "cat", True, 480),
-        (60, "exec_command", "cat", False, None),
+        (60, "exec_command", "cat", False, 480),
+        (480, "exec_command", "cat", False, 60),
     ],
 )
 def test_mentions_only_move_the_historical_estimate(
-    tmp_path: Path, at: int, tool: str, prefix: str, failed: bool, expected: int | None
+    tmp_path: Path, at: int, tool: str, prefix: str, failed: bool, expected: int
 ) -> None:
     read = _tool(
         at,
@@ -467,6 +468,7 @@ def test_mentions_only_move_the_historical_estimate(
     )
     assert report["host_duration_seconds"] == 600
     assert report["reference_estimate_v1"]["reviews_and_repairs_seconds"] == expected
+    assert report["reference_estimate_v1"]["dimensions_per_call"] == [1]
     assert report["reference_estimate_v1"]["checks_seconds"] == 60
     assert report["observed"]["review_and_repair_seconds"] is None
     assert report["observed"]["reviewer_starts"] is None

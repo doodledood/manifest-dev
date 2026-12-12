@@ -33,9 +33,12 @@ runs that had adjacent faults to repair.
   Missing usage makes the corresponding totals unknown, including per-commit
   totals. A missing, malformed or unsupported trace cannot establish zero
   reads. Independent host measurements remain usable. An agent call there
-  is an attempt, irrespective of role. This historical
-  estimate cannot establish review or repair. Equivalent shell check commands
-  in `exec_command.cmd` are now recognized alongside `Bash.command`.
+  is an attempt, irrespective of role. This historical estimate cannot
+  establish review or repair. Within the same `tool_use` event format,
+  `exec_command.cmd` now counts like `Bash.command` for references,
+  commits and checks. Reproducing the original Bash and Read runs
+  still uses the original convention. A raw transcript from a different
+  host still needs supported events before assigning any phase.
 - `self_report` is the original closing statement under its own clock and
   definitions. Commit windows describe work that landed, including incidental
   changes. Neither classifies time spent on necessary work versus waste.
@@ -80,6 +83,27 @@ A missing or unsupported transcript leaves the historical estimate and skill
 exposure unknown. The report still shows supported host observations. Per-commit
 attribution for the Tillroll study requires its original transcript format.
 
+### Reading these two reports together
+
+These are the results of `grade` with the receipts above, synthetic source and
+request hashes, no transcript and no closing statement. A dash means unknown.
+
+| Report field | Complete | Partial |
+| --- | ---: | ---: |
+| Host seconds | 600 | 600 |
+| Recorded build / check seconds | 400 / 110 | — / — |
+| Recorded review / adjacent repair seconds | 110 / 30 | 4 / — |
+| Recorded other repair / repeat / wait seconds | 0 / 0 / 0 | — / — / — |
+| Review and repair seconds, overlaps counted once | 130 | — |
+| Reviewers started | 2 | — |
+| Reviewer / whole-run tokens | 150 / 900 | — / — |
+| Amount billed | — | — |
+| Historical reference estimate / self-report | — / — | — / — |
+
+Equal elapsed time does not make the runs comparable. The second report lacks
+the host, model, effort, tools, independent review capability and fixture.
+Even the complete one cannot say whether an adjacent repair was avoidable.
+
 The deterministic cases in `tests/test_paired_runs.py` exercise both forms
 and the early and late reference estimates through the report command.
 
@@ -115,3 +139,6 @@ inconclusive outcome. Neither synthetic comparisons nor future releases fill it.
 
 The [transfer protocol](transfer.md) covers decision quality and execution across
 the full workflow.
+
+See the [December 12 matched exercises](december-12.md) for observed behavior,
+resource receipts, negative results and remaining limits.

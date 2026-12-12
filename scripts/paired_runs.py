@@ -13,7 +13,9 @@ The observed section uses host receipts only. Its optional activity schema and
 complete and partial examples are in verification/paired-runs/README.md.
 reference_estimate_v1 reproduces the historical transcript heuristic, including
 path mentions that did not actually read a file. Its fields are estimates,
-never measured activity. The closing line is a separate self-report.
+never measured activity. In this event format, `exec_command.cmd` is now
+recognized wherever the original instrument used `Bash.command`. The closing
+line is a separate self-report.
 What the original heuristic counted (verification/recipes/auto.md → *Paired coding runs*):
 
 - **The Manifest's write** is the first `tool_use` whose input or result names the file
@@ -96,8 +98,10 @@ DIMENSIONS = sorted(
 DIMENSION_REF = re.compile(
     r"(?<![\w-])(" + "|".join(map(re.escape, DIMENSIONS)) + r")\.md\b"
 )
-# Tools that read a file; a message or a search that merely names a reference loads nothing.
-READING_TOOLS = {"Bash", "Read"}
+# Recognize equivalent shell requests consistently in each part of the estimate.
+# A path mention is sufficient here, even if the command failed.
+SHELL_COMMAND = {"Bash": "command", "exec_command": "cmd"}
+READING_TOOLS = {"Read", *SHELL_COMMAND}
 # What changes the project, closing a review pass: a commit, or a file tool writing in it.
 WRITING_TOOLS = {"Write", "Edit", "MultiEdit", "NotebookEdit"}
 COMMIT_COMMAND = re.compile(r"\bgit(?:\s+-[Cc]\s+\S+)*\s+commit\b")
@@ -178,16 +182,10 @@ def tool_calls(
             if event.get("type") == "assistant" and block.get("type") == "tool_use":
                 arguments = block.get("input", {})
                 text = json.dumps(arguments, ensure_ascii=False)
-                command = (
-                    str(arguments.get("command", ""))
-                    if block.get("name") == "Bash"
-                    else (
-                        str(arguments.get("cmd", ""))
-                        if block.get("name") == "exec_command"
-                        else ""
-                    )
-                )
-                started[block["id"]] = (block.get("name", ""), text, command, stamp)
+                name = block["name"]
+                field = SHELL_COMMAND.get(name)
+                command = str(arguments.get(field, "")) if field else ""
+                started[block["id"]] = (name, text, command, stamp)
             elif event.get("type") == "user" and block.get("type") == "tool_result":
                 finished[block.get("tool_use_id", "")] = (stamp, _result_text(block))
     if not stamps:
@@ -218,7 +216,7 @@ def _loads(call: ToolCall) -> list[str]:
 
 def _changes_project(call: ToolCall, project: str) -> bool:
     """Whether a tool call changes the project: a commit, or a file tool writing in it."""
-    if call.name in {"Bash", "exec_command"}:
+    if call.name in SHELL_COMMAND:
         return bool(COMMIT_COMMAND.search(call.command))
     if call.name in WRITING_TOOLS:
         arguments = json.loads(call.text)
@@ -387,7 +385,7 @@ def token_split(
 
 def _skill_paths(call: ToolCall) -> list[str]:
     """The `SKILL.md` paths a call names: a shell command's words, or a file tool's path."""
-    if call.name in {"Bash", "exec_command"}:
+    if call.name in SHELL_COMMAND:
         cds = list(CD_COMMAND.finditer(call.command))
         paths = []
         for word in SKILL_WORD.finditer(call.command):
