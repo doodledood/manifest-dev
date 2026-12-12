@@ -408,7 +408,13 @@ def _report(
     records = tmp_path / "records"
     records.mkdir(exist_ok=True)
     (tmp_path / "native-request.json").write_text(
-        json.dumps({"plugins_from": "abc", "prompt_sha256": "def"})
+        json.dumps(
+            {
+                "plugins_from": "a" * 40,
+                "source_sha256": {"file": "c" * 64},
+                "prompt_sha256": "def",
+            }
+        )
     )
     (records / "host-usage.json").write_text(
         json.dumps({"duration_ms": 600000, **usage})
@@ -514,7 +520,7 @@ def test_parallel_review_uses_elapsed_union_and_counts_each_child_once(
     assert actual["reviewer_tokens"] == 150
     assert actual["whole_run_tokens"] == total
     assert actual["whole_run_usd"] is None
-    assert report["reference_estimate_v1"]["reviews_and_repairs_seconds"] is None
+    assert report["reference_estimate_v1"] is None  # only user events, no read coverage
 
 
 def test_partial_starts_and_inline_work_are_not_inferred_from_tools(
@@ -587,3 +593,71 @@ def test_receipts_survive_missing_and_unsupported_transcripts(tmp_path: Path) ->
         assert result["observed"]["whole_run_tokens"] == 230
         assert result["host_duration_seconds"] == 600
         assert result["model"] == "example"
+
+
+@pytest.mark.parametrize(
+    "usage",
+    [{"whole_run_usd": x} for x in ("unknown", -1, float("inf"), True)]
+    + [
+        {
+            "tokens": 100,
+            "activity": {
+                "token_scope": "whole_run",
+                "children": [
+                    {"id": "first", "role": "reviewer", "tokens": 70},
+                    {"id": "second", "tokens": n},
+                ],
+            },
+        }
+        for n in (-1, 31)
+    ],
+)
+def test_impossible_billing_and_partial_child_subtotals_are_refused(
+    tmp_path: Path, usage: dict[str, Any]
+) -> None:
+    with pytest.raises(subprocess.CalledProcessError) as failure:
+        _report(tmp_path, [], **usage)
+    assert (
+        "whole_run_usd" in failure.value.stderr
+        or "child tokens" in failure.value.stderr
+    )
+
+
+def test_unsupported_trace_does_not_erase_a_good_receipt(tmp_path: Path) -> None:
+    result = _report(tmp_path, [], tokens=15, activity={"token_scope": "whole_run"})
+    assert result["reference_estimate_v1"] is None
+    assert result["foreign_skills"] is None
+    (tmp_path / "records/host-transcript.jsonl").write_text('{"type":')
+    result = _grade(tmp_path)
+    assert result["observed"]["whole_run_tokens"] == 15
+    assert result["transcript_fault"] == "invalid transcript"
+
+
+def test_missing_usage_is_unknown_at_every_level(tmp_path: Path) -> None:
+    run = _run(tmp_path, fixed=True)
+    trace = run / "records/host-transcript.jsonl"
+    events = [json.loads(x) for x in trace.read_text().splitlines()]
+    next(x for x in events if x["type"] == "assistant")["message"]["usage"] = {}
+    trace.write_text("\n".join(map(json.dumps, events)))
+    report = _grade(run, "--task", "small-fix")
+    assert report["starting_tokens"] is None
+    assert report["reference_estimate_v1"]["build_tokens"] is None
+    assert all(row["tokens"] is None for row in report["commits"])
+    assert all(row["tokens"] is None for row in report["work_by_kind"].values())
+
+
+def test_two_dirty_snapshots_on_one_commit_are_distinguishable(tmp_path: Path) -> None:
+    _report(tmp_path, [])
+    path = tmp_path / "native-request.json"
+    fields = {"plugins_checkout": {"dirty": True, "head": "f" * 40}}
+    path.write_text(json.dumps(fields))
+    assert "source_digest" in _grade(tmp_path)["comparison"]["unknown"]
+    ids = []
+    for data in [
+        {"a": "a" * 64, "b": "b" * 64},
+        {"b": "b" * 64, "a": "a" * 64},
+        {"a": "c" * 64, "b": "b" * 64},
+    ]:
+        path.write_text(json.dumps({**fields, "source_sha256": data}))
+        ids.append(_grade(tmp_path)["comparison"]["inputs"]["source_digest"])
+    assert ids[0] == ids[1] != ids[2]

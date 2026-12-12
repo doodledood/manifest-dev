@@ -67,7 +67,9 @@ What the original heuristic counted (verification/recipes/auto.md → *Paired co
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import math
 import os
 import re
 import shutil
@@ -325,36 +327,50 @@ def time_split(calls: list[ToolCall], at: Phases) -> dict[str, float | None]:
     }
 
 
-def _tokens(event: dict[str, Any]) -> int:
-    usage = event.get("message", {}).get("usage", {})
-    return int(
-        usage.get("input_tokens", 0)
-        + usage.get("cache_creation_input_tokens", 0)
-        + usage.get("cache_read_input_tokens", 0)
-        + usage.get("output_tokens", 0)
-    )
-
-
-def _model_calls(events: Iterable[dict[str, Any]]) -> list[tuple[datetime, int]]:
-    """Each model call's time and tokens."""
-    return [
-        (_time(event["timestamp"]), _tokens(event))
-        for event in events
-        if event.get("type") == "assistant" and "timestamp" in event
+def _tokens(event: dict[str, Any], *, inputs_only: bool = False) -> int | None:
+    usage = event.get("message", {}).get("usage")
+    if not isinstance(usage, dict):
+        return None
+    counts = [
+        usage.get("input_tokens"),
+        usage.get("cache_creation_input_tokens", 0),
+        usage.get("cache_read_input_tokens", 0),
     ]
+    if not inputs_only:
+        counts.append(usage.get("output_tokens"))
+    if any(type(n) is not int or n < 0 for n in counts):
+        return None
+    return int(sum(counts))
+
+
+def _model_calls(events: Iterable[dict[str, Any]]) -> list[tuple[datetime, int]] | None:
+    """Only a complete series supports allocating usage to phases or commits."""
+    calls = []
+    for event in events:
+        if event.get("type") != "assistant":
+            continue
+        n = _tokens(event)
+        if "timestamp" not in event or n is None:
+            return None
+        calls.append((_time(event["timestamp"]), n))
+    return calls or None
 
 
 def _tokens_between(
-    model: list[tuple[datetime, int]],
+    model: list[tuple[datetime, int]] | None,
     start: datetime,
     end: datetime,
     *,
     last: bool = False,
-) -> int:
+) -> int | None:
+    if model is None:
+        return None
     return sum(n for t, n in model if start <= t < end or (last and t == end))
 
 
-def token_split(model: list[tuple[datetime, int]], at: Phases) -> dict[str, int | None]:
+def token_split(
+    model: list[tuple[datetime, int]] | None, at: Phases
+) -> dict[str, int | None]:
     """Tokens of the model calls in each phase."""
     return {
         "understanding_tokens": (
@@ -411,12 +427,7 @@ def starting_tokens(events: Iterable[dict[str, Any]]) -> int | None:
     """The context the subject started with: the first model call's input tokens."""
     for event in events:
         if event.get("type") == "assistant":
-            usage = event.get("message", {}).get("usage", {})
-            return int(
-                usage.get("input_tokens", 0)
-                + usage.get("cache_creation_input_tokens", 0)
-                + usage.get("cache_read_input_tokens", 0)
-            )  # the resident context, before any output
+            return _tokens(event, inputs_only=True)
     return None
 
 
@@ -501,7 +512,7 @@ def commits(project: Path) -> list[Commit]:
 
 
 def work_by_commit(
-    project: Path, task: str, model: list[tuple[datetime, int]], at: Phases
+    project: Path, task: str, model: list[tuple[datetime, int]] | None, at: Phases
 ) -> dict[str, Any]:
     """Each commit after the scaffold, what it fixed, and the time and tokens up to it."""
     history = commits(project)
@@ -548,14 +559,18 @@ def work_by_commit(
         )
         totals[kind]["commits"] += 1
         totals[kind]["seconds"] = round(totals[kind]["seconds"] + seconds, 1)
-        totals[kind]["tokens"] += tokens
+        if tokens is not None:
+            totals[kind]["tokens"] += tokens
         since = until
     end = max(since, at.last)
     return {
         "scaffold_tree": _git(project, "rev-parse", f"{roots[0].sha}^{{tree}}").strip(),
         "commits": rows,
         "work_by_kind": {
-            **totals,
+            **{
+                key: {**row, "tokens": row["tokens"] if model is not None else None}
+                for key, row in totals.items()
+            },
             "after_last_commit": {
                 "seconds": round((end - since).total_seconds(), 1),
                 "tokens": _tokens_between(model, since, end, last=True),
@@ -714,10 +729,21 @@ def observed_activity(usage: dict[str, Any]) -> dict[str, Any]:
     reviewers = [c for c in children.values() if c.get("role") == "reviewer"]
     roles_known = all(c.get("role") in ("reviewer", "other") for c in children.values())
 
+    known = [
+        _quantity(c["tokens"], "child tokens")
+        for c in children.values()
+        if c.get("tokens") is not None
+    ]
+    bill = usage.get("whole_run_usd")
+    if bill is not None and (
+        type(bill) not in (int, float) or not math.isfinite(bill) or bill < 0
+    ):
+        raise ValueError("whole_run_usd must be a finite nonnegative amount")
+
     def tokens(rows: list[dict[str, Any]]) -> int | None:
         if any(c.get("tokens") is None for c in rows):
             return None
-        return sum(_quantity(c["tokens"], "child tokens") for c in rows)
+        return sum(int(c["tokens"]) for c in rows)
 
     scope = activity.get("token_scope")
     child_tokens = tokens(list(children.values())) if complete_children else None
@@ -726,6 +752,8 @@ def observed_activity(usage: dict[str, Any]) -> dict[str, Any]:
     if host_tokens is not None:
         _quantity(host_tokens, "host tokens")
         if scope == "whole_run":
+            if sum(known) > host_tokens:
+                raise ValueError("child tokens exceed whole-run total")
             total_tokens = host_tokens
         elif scope == "parent_only" and child_tokens is not None:
             total_tokens = host_tokens + child_tokens
@@ -744,13 +772,30 @@ def observed_activity(usage: dict[str, Any]) -> dict[str, Any]:
         ),
         "token_scope": scope if scope in ("whole_run", "parent_only") else None,
         "whole_run_tokens": total_tokens,
-        "whole_run_usd": usage.get("whole_run_usd"),
+        "whole_run_usd": bill,
     }
 
 
 def comparison_inputs(request: dict[str, Any], usage: dict[str, Any]) -> dict[str, Any]:
     """Requested defaults such as 'inherit' are not observed model settings."""
+    direct = request.get("settings", {}).get("matched") == "direct"
+    sources = request.get("source_sha256")
+    snapshot = None
+    if (
+        isinstance(sources, dict)
+        and sources
+        and all(
+            isinstance(digest, str) and re.fullmatch("[a-f0-9]{64}", digest)
+            for digest in sources.values()
+        )
+    ):
+        snapshot = hashlib.sha256(
+            json.dumps(sources, sort_keys=True, separators=(",", ":")).encode()
+        ).hexdigest()
+    checkout = request.get("plugins_checkout") or {}
+    origin = checkout.get("head") or request.get("plugins_from")
     inputs = {
+        "source_digest": "direct" if direct else snapshot,
         "host": usage.get("host"),
         "model": usage.get("model")
         or usage.get("host_meta", {}).get("pickedEffortModel"),
@@ -761,8 +806,12 @@ def comparison_inputs(request: dict[str, Any], usage: dict[str, Any]) -> dict[st
         "fixture": request.get("fixture_tree") or usage.get("fixture_sha256"),
         "plugins_from": (
             "direct"
-            if request.get("settings", {}).get("matched") == "direct"
-            else (request.get("plugins_checkout") or request.get("plugins_from"))
+            if direct
+            else (
+                origin
+                if isinstance(origin, str) and re.fullmatch("[0-9a-f]{40,64}", origin)
+                else None
+            )
         ),
     }
     return {
@@ -773,10 +822,41 @@ def comparison_inputs(request: dict[str, Any], usage: dict[str, Any]) -> dict[st
     }
 
 
+def _legacy_trace(
+    events: list[dict[str, Any]],
+) -> tuple[list[ToolCall], datetime, datetime] | None:
+    """Quarantine unsupported transcripts without losing independent host receipts."""
+    has_assistant = False
+    try:
+        for event in events:
+            kind = event.get("type")
+            if kind in ("turn_context", "response_item", "session_meta", "event_msg"):
+                return None
+            if kind in ("user", "assistant") or "timestamp" in event:
+                _time(event["timestamp"])
+            if kind == "assistant":
+                message = event.get("message")
+                if not isinstance(message, dict) or not isinstance(
+                    message.get("content"), list
+                ):
+                    return None
+                has_assistant = True
+        return tool_calls(events) if has_assistant else None
+    except (ValueError, KeyError, AttributeError, TypeError):
+        return None
+
+
 def grade(run: Path, task: str | None) -> dict[str, Any]:
     records = run / "records"
     transcript = records / "host-transcript.jsonl"
-    events = list(_events(transcript)) if transcript.is_file() else []
+    fault = None
+    try:
+        events = list(_events(transcript)) if transcript.is_file() else []
+        if any(not isinstance(event, dict) for event in events):
+            raise ValueError("invalid event")
+    except ValueError:
+        events = []
+        fault = "invalid transcript"
     usage_path = records / "host-usage.json"
     usage = (
         json.loads(usage_path.read_text(encoding="utf-8"))
@@ -793,7 +873,8 @@ def grade(run: Path, task: str | None) -> dict[str, Any]:
         "model_requested": usage.get("model_requested", request.get("model")),
         "model": usage.get("model")
         or usage.get("host_meta", {}).get("pickedEffortModel"),
-        "starting_tokens": starting_tokens(events),
+        "starting_tokens": None,
+        "transcript_fault": fault,
         "tokens": usage.get("tokens"),
         "tool_uses": usage.get("tool_uses"),
         "host_duration_seconds": (
@@ -809,16 +890,15 @@ def grade(run: Path, task: str | None) -> dict[str, Any]:
     }
     # v1 needs the original event protocol. A Codex trace, missing transcript or
     # mixed schema can still supply measured totals but cannot establish zero reads.
-    legacy = any(
-        e.get("type") in ("assistant", "user") and "timestamp" in e for e in events
-    )
-    if not legacy or any(
-        e.get("type") in ("turn_context", "response_item") for e in events
-    ):
+    calls_and_bounds = _legacy_trace(events)
+    if calls_and_bounds is None:
+        if events:
+            result["transcript_fault"] = "unsupported or insufficient transcript"
         if task is not None:
             raise ValueError("commit attribution needs a timestamped legacy transcript")
         return result
-    calls, first, last = tool_calls(events)
+    result["starting_tokens"] = starting_tokens(events)
+    calls, first, last = calls_and_bounds
     at = phases(calls, first, last, run)
     model = _model_calls(events)
     review = review_calls(calls, at.build, run / "project")
@@ -828,19 +908,7 @@ def grade(run: Path, task: str | None) -> dict[str, Any]:
         "dimensions_per_call": [len(dims) for dims in review],
         "dimension_loads": sum(len(dims) for dims in review),
         **time_split(calls, at),
-        **{
-            k: (
-                v
-                if model
-                and all(
-                    e.get("message", {}).get("usage")
-                    for e in events
-                    if e.get("type") == "assistant"
-                )
-                else None
-            )
-            for k, v in token_split(model, at).items()
-        },
+        **token_split(model, at),
         "agent_calls": sum(1 for call in calls if call.name in AGENT_TOOLS),
     }
     if task is not None:

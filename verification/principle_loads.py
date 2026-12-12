@@ -258,8 +258,8 @@ class Run:
     start_context: int | None = None
     beyond: int | None = None
     processed: int | None = None
-    calls: int = 0
-    wall_seconds: float = 0.0
+    calls: int | None = None
+    wall_seconds: float | None = None
     reply: str = ""
 
     @property
@@ -331,10 +331,25 @@ class Reach:
         named = json.dumps(call.args, ensure_ascii=False)
         if found := VERIFICATION.search(named):
             self.run.exposure.append(f"{call.tool}: {found.group(0)}")
+        if self.inside_sibling and (found := self.inside_sibling.search(named)):
+            self.run.exposure.append(f"{call.tool}: inside {found.group(1)}")
         base = str(self.host) if self.host else None
+        workdir = call.args.get("workdir")
+        if isinstance(workdir, str) and workdir:
+            base = self.resolve(workdir, [base] if base else [])
+            if base:
+                self.place(call.tool, base)
+        if call.tool == "exec":
+            # Arbitrary wrapper code needs a provenance check, even if its
+            # literal paths look clean. Never evaluate the subject's source.
+            self.run.outside.append("exec: inspect wrapper and resolved paths")
+            for path in re.findall(
+                r"""(?:['"`])(/[^'"`\s]+)""", str(call.args.get("command", ""))
+            ):
+                self.place(call.tool, posixpath.normpath(path))
         if call.tool in ("Bash", "exec_command"):
             for path in self.shell_paths(
-                str(call.args.get("command", call.args.get("cmd", "")))
+                str(call.args.get("command", call.args.get("cmd", ""))), base
             ):
                 self.place(call.tool, path)
             return
@@ -358,7 +373,7 @@ class Reach:
             return posixpath.normpath(posixpath.join(bases[0], token))
         return None
 
-    def shell_paths(self, command: str) -> list[str]:
+    def shell_paths(self, command: str, here: str | None) -> list[str]:
         """The paths a command reaches: absolute ones, and relative ones from where it stands.
 
         The command is followed one step at a time from the host's directory, each `cd` moving
@@ -375,7 +390,6 @@ class Reach:
                 lambda m: known.get(m.group(1) or m.group(2), "*"), text
             )
 
-        here = str(self.host) if self.host else None
         paths = []
         for step in re.split(r"&&|\|\||[;|\n]", expand(expand(command))):
             words = [word for word in re.split(r"[\s()<>'\"`]+", step) if word]
@@ -438,6 +452,11 @@ class Session:
         self.usage: dict[str, dict[str, object]] = {}
         self.stamps: list[datetime] = []
         self.host: Path | None = None
+        self.session_id: str | None = None
+        self.efforts: set[str] = set()
+        self.replies: list[str] = []
+        self.native = False
+        legacy = False
         assistant_events = 0
         for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
             if not line.strip():
@@ -452,12 +471,59 @@ class Session:
             if self.host is None and isinstance(event.get("cwd"), str):
                 self.host = Path(event["cwd"])
             stamp = event.get("timestamp")
+            native_event = event["type"] in (
+                "session_meta",
+                "turn_context",
+                "response_item",
+                "event_msg",
+            )
+            legacy |= (
+                event["type"] in ("assistant", "user", "attachment")
+                or "attachment" in event
+            )
+            self.native |= native_event
+            if legacy and self.native:
+                fail(f"{where} mixed transcript protocols")
+            if native_event and not isinstance(stamp, str):
+                fail(f"{where} missing timestamp")
             if isinstance(stamp, str):
-                self.stamps.append(datetime.fromisoformat(stamp.replace("Z", "+00:00")))
+                try:
+                    instant = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+                except ValueError:
+                    fail(f"{where} invalid timestamp")
+                if native_event and (
+                    instant.tzinfo is None
+                    or (self.stamps and instant < self.stamps[-1])
+                ):
+                    fail(f"{where} invalid native chronology")
+                self.stamps.append(instant)
             # Native Codex tool receipts. Never treat a request, model prose or
             # a missing result as evidence of what reached the subject.
             payload = event.get("payload")
+            if native_event:
+                if not isinstance(payload, dict):
+                    fail(f"{where} missing native payload")
+                if event["type"] == "session_meta":
+                    if self.session_id or not isinstance(payload.get("id"), str):
+                        fail(f"{where} invalid session metadata")
+                    self.session_id = payload["id"]
+                if not self.session_id:
+                    fail(f"{where} missing session identity")
+                if (
+                    event["type"] == "event_msg"
+                    and payload.get("type") == "task_complete"
+                ):
+                    self.replies.append(
+                        str(payload.get("last_agent_message", "")).strip()
+                    )
             if isinstance(payload, dict) and event["type"] == "turn_context":
+                if (
+                    self.efforts
+                    or not isinstance(payload.get("model"), str)
+                    or not payload.get("cwd")
+                ):
+                    fail(f"{where} invalid or repeated native turn")
+                self.efforts.add(str(payload.get("effort", "")))
                 model = payload.get("model")
                 if isinstance(model, str) and model not in self.models:
                     self.models.append(model)
@@ -466,6 +532,10 @@ class Session:
             if isinstance(payload, dict) and event["type"] == "response_item":
                 kind = payload.get("type")
                 if kind in ("function_call", "custom_tool_call"):
+                    if not self.models or self.replies:
+                        fail(f"{where} tool call outside the measured turn")
+                    if payload.get("call_id") in self.calls:
+                        fail(f"{where} duplicate tool call")
                     assistant_events += 1
                     arguments = payload.get("arguments")
                     if kind == "custom_tool_call":
@@ -573,6 +643,8 @@ class Session:
                 call = self.calls.get(str(block.get("tool_use_id", "")))
                 if call is None:
                     fail(f"{where} answers a tool call the transcript never made")
+                if self.native and (self.replies or call.result is not None):
+                    fail(f"{where} duplicate or late result")
                 call.result = result_text(block)
                 call.failed = bool(block.get("is_error"))
             elif block.get("type") == "text":
@@ -654,6 +726,27 @@ def read_run(directory: Path) -> tuple[Run, dict[str, Skill]]:
         reply=reply.strip(),
     )
     session = Session(transcript_path)
+    if session.native:
+        result = (
+            json.loads((directory / "native-result.json").read_text(encoding="utf-8"))
+            if completed
+            else {}
+        )
+        effort = request.get("reasoning_effort")
+        if (
+            result.get("harness") != "codex"
+            or session.session_id != result.get("session_id")
+            or session.models != [model_asked]
+            or result.get("model") != model_asked
+            or effort in (None, "", "inherit")
+            or session.efforts != {effort}
+            or result.get("reasoning_effort") != effort
+            or session.replies != [run.reply]
+            or not run.reply
+        ):
+            fail(
+                f"{directory} native session, model, effort or reply does not match the completed run"
+            )
     run.models_seen = session.models
     siblings = sorted(
         path.name
@@ -845,7 +938,7 @@ def main(argv: list[str]) -> None:
             f" harness faults {len(members) - len(valid)};"
             f" starting context {spread([float(r.start_context) for r in valid if r.start_context is not None])};"
             f" tokens beyond it {spread([float(r.beyond) for r in valid if r.beyond is not None])};"
-            f" wall s {spread([r.wall_seconds for r in valid])}"
+            f" wall s {spread([r.wall_seconds for r in valid if r.wall_seconds is not None])}"
         )
 
 

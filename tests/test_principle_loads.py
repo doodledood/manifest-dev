@@ -787,10 +787,20 @@ def test_codex_tool_results_are_required_without_inventing_usage(
     fields["context_file"].update(
         path="AGENTS.md", sha256=hashlib.sha256(context.encode()).hexdigest()
     )
+    fields["reasoning_effort"] = "max"
     request.write_text(json.dumps(fields))
+    result_path = run / "native-result.json"
+    result_record = json.loads(result_path.read_text())
+    result_record.update(
+        harness="codex", session_id="subject", model="probe", reasoning_effort="max"
+    )
+    result_path.write_text(json.dumps(result_record))
     trace = run / "records/host-transcript.jsonl"
     events: list[dict[str, Any]] = [
-        {"type": "turn_context", "payload": {"cwd": str(proj), "model": "probe"}}
+        {
+            "type": "turn_context",
+            "payload": {"cwd": str(proj), "model": "probe", "effort": "max"},
+        }
     ]
     for key, name, text in (
         ("a", "AGENTS.md", context),
@@ -817,11 +827,63 @@ def test_codex_tool_results_are_required_without_inventing_usage(
                 },
             ]
         )
-    trace.write_text("\n".join(map(json.dumps, events)))
+
+    def record(entries: list[dict[str, Any]]) -> None:
+        rows = [
+            {"type": "session_meta", "payload": {"id": "subject"}},
+            *entries,
+            {
+                "type": "event_msg",
+                "payload": {
+                    "type": "task_complete",
+                    "last_agent_message": result_record["turns"][0]["reply"],
+                },
+            },
+        ]
+        trace.write_text(
+            "\n".join(
+                json.dumps({"timestamp": f"2026-12-11T10:00:{n:02d}Z", **e})
+                for n, e in enumerate(rows)
+            )
+        )
+
+    record(events)
     row = graded(run)
     assert not row["faults"]
     assert row["loaded"] == ["membership-principles"]
-    assert row["processed"] is None
+    assert row["processed"] is row["calls"] is None
+    assert row["wall_seconds"] == 6
+    record([{**events[0], "timestamp": None}, *events[1:]])
+    assert "timestamp" in grade(run).stderr
+    record([*events, answer()])
+    assert "mixed transcript" in grade(run).stderr
+    record([*events, *events[1:]])
+    assert "duplicate" in grade(run).stderr
+    for key, value in (("model", "probe-next"), ("effort", "low")):
+        record(
+            [
+                {**events[0], "payload": {**events[0]["payload"], key: value}},
+                *events[1:],
+            ]
+        )
+        assert "does not match" in grade(run).stderr
+    record(events)
+    for key, value in (
+        ("session_id", "other"),
+        ("model", "probe-next"),
+        ("reasoning_effort", "low"),
+    ):
+        result_path.write_text(json.dumps({**result_record, key: value}))
+        assert "does not match" in grade(run).stderr
+    result_path.write_text(json.dumps(result_record))
+    sibling = str(run.parent / SIBLING / "project")
+    args = events[-2]["payload"]["arguments"]
+    events[-2]["payload"]["arguments"] = json.dumps(
+        {"cmd": "cat SKILL.md", "workdir": sibling}
+    )
+    record(events)
+    assert "exposure" in graded(run)["faults"]
+    events[-2]["payload"]["arguments"] = args
     for event in events[1:]:
         part = event["payload"]
         if "arguments" in part:
@@ -847,20 +909,27 @@ def test_codex_tool_results_are_required_without_inventing_usage(
                     {"type": "input_image", "image_url": "data:"},
                 ],
             )
-    trace.write_text("\n".join(map(json.dumps, events)))
+    record(events)
     assert graded(run)["loaded"] == ["membership-principles"]
+    wrapper = events[-2]["payload"]["input"]
+    events[-2]["payload"][
+        "input"
+    ] = f'tools.exec_command({{workdir:"{sibling}",cmd:"cat SKILL.md"}})'
+    record(events)
+    assert "exposure" in graded(run)["faults"]
+    events[-2]["payload"]["input"] = wrapper
     events[-1]["payload"]["output"][0][
         "text"
     ] = "Warning: truncated output (original token count: 7200)"
-    trace.write_text("\n".join(map(json.dumps, events)))
+    record(events)
     assert "truncated" in graded(run)["faults"]
     events[-1]["payload"]["output"][0]["text"] = "OK"
     events[-1]["payload"]["output"][1]["text"] = json.dumps(
         {"chunk_id": "123", "wall_time_seconds": 1, "exit_code": 1, "output": BODY}
     )
-    trace.write_text("\n".join(map(json.dumps, events)))
+    record(events)
     assert not graded(run)["loaded"]
-    trace.write_text("\n".join(map(json.dumps, events[:-1])))
+    record(events[:-1])
     assert "missing result" in grade(run).stderr
 
 

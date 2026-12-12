@@ -383,8 +383,12 @@ usage or unknowns. Report shared-session results as relative. Delivery by
 reading `AGENTS.md` cannot establish ordinary startup behavior.
 
 Use `verification/principle_loads.py` on each run with its native tool receipts
-and recorded reply. For Codex it accepts timestamped `turn_context` and
-`response_item` function calls with matching output and the actual model.
+and recorded reply. For the one-turn Codex cases retain timestamped `session_meta`
+(ID only), `turn_context` (working directory, actual model and effort),
+`response_item` tool calls and results, and the `task_complete` event with
+its last reply. Keep all tool receipts in order. Compare the session ID,
+settings and reply with the native result. Inspect wrapper calls and resolved
+paths manually. A clean path scan alone cannot certify isolation.
 Confirm the whole context arrived first and inspect the order of evidence
 before the decision. Missing, mixed or truncated evidence invalidates a cell.
 Keep transcripts private. Grade the principle-only answer blind before matching

@@ -9,7 +9,10 @@ passes its hidden check. It cannot tell who found the fault.
 Compare the same assignment and input tree, capabilities, model, effort and
 host. Record the exact plugin revision and the one intentional difference.
 The `comparison` block lists recorded inputs and holes. Even two empty lists of
-holes require checking that the values match. A requested setting of `inherit`
+holes require checking that the values match. The workflow source digest
+covers the sorted file-to-hash map in the request. Two dirty trees on one
+commit can differ. An unidentified revision or missing source map leaves
+the corresponding comparison input unknown. A requested setting of `inherit`
 does not identify the model that answered. Report clean runs separately from
 runs that had adjacent faults to repair.
 
@@ -27,7 +30,10 @@ runs that had adjacent faults to repair.
   host trace identifies them. Never ask the subject to reconstruct this data.
 - `reference_estimate_v1` retains the December 11 transcript convention. It
   estimates a phase from a reference path, even a failed or echoed command.
-  An agent call there is an attempt, irrespective of role. This historical
+  Missing usage makes the corresponding totals unknown, including per-commit
+  totals. A missing, malformed or unsupported trace cannot establish zero
+  reads. Independent host measurements remain usable. An agent call there
+  is an attempt, irrespective of role. This historical
   estimate cannot establish review or repair. Equivalent shell check commands
   in `exec_command.cmd` are now recognized alongside `Bash.command`.
 - `self_report` is the original closing statement under its own clock and
