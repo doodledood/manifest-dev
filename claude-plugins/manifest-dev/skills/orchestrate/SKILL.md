@@ -7,6 +7,10 @@ user-invocable: true
 
 # orchestrate
 
+Judge progress against the assigned result. A quiet queue can mean a dependency,
+a deferred observation or a retained decision. Distinguish these from completion,
+including when every reachable implementation change has landed.
+
 Work through a Ticket Store's ready Tickets, or pursue an explicitly assigned outcome through
 useful investigation and delivery. A queue invocation stays a finite queue assignment; standing
 delegation and `--autonomous` do not turn it into project operation. A **Ticket** is a self-sufficient

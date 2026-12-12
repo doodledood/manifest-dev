@@ -48,13 +48,20 @@ local home-directory paths in any form; state technical reasoning directly in pl
 
 ## One-Shot Pass
 
-Every invocation, including non-`--loop`, performs one complete PR-state advance:
+Ground each pass in GitHub state and the current checkout. It owes three results
+within the caller's authority. An advice-only assignment leaves GitHub untouched.
+Review approval, a passing check and permission to publish or merge are distinct.
 
-1. **Advance our existing threads.** For every thread *Per-Thread Verification* covers, run that verification and act on its disposition. Post needed thread replies, resolve terminal threads, reopen a resolved one whose concern still stands, and leave genuinely pending threads open.
-2. **Verify the change.** **Manifest mode** (`--manifest`): load `references/MANIFEST_MODE.md` and follow it to verify the manifest contract against the PR head — the generic reviewer fleet is skipped entirely. **No-manifest mode:** run the generic reviewer fleet over the review range (*Review range*, below). In **both** modes, include the judgment pass (below) under its continuation rule.
-3. **Post outcomes.** Submit new surviving findings as a single GitHub review with decision `comment`. Thread replies are posted on their existing threads, not as new review comments. End with the cycle summary below.
-
-Each invocation starts from GitHub state and the current checkout.
+- **Existing threads.** Every thread covered by *Per-Thread Verification* has a
+  supported disposition. Reply where needed, resolve terminal threads, reopen a
+  resolved concern that still stands and leave genuinely pending threads open.
+- **Change assessment.** In **Manifest mode** (`--manifest`), follow
+  `references/MANIFEST_MODE.md` against the PR head instead of the generic
+  reviewer fleet. In **no-manifest mode**, the fleet covers the review range.
+  Both owe the judgment pass under its continuation rule.
+- **Outcomes.** Post surviving new findings in a single GitHub review with
+  decision `comment`. Replies belong on the existing thread. End with the cycle
+  summary below, distinguishing proposed actions from confirmed ones.
 
 **An invocation always verifies the change.** Choosing to run review-pr again is the operator's call — often a risky change worth a second read, under a different model — so a fresh invocation reviews the head even when we already reviewed it and nothing has moved since. The review range is then the full PR diff, and the prune below is what keeps the pass to whatever it has new to add: a second read that simply concurs posts nothing.
 

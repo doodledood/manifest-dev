@@ -87,6 +87,8 @@ Judge the answer to the specific consequence. It may disprove the concern, mitig
 justify the benefit, or show that a decision-maker with applicable authority knowingly accepts
 that trade-off. Naming who requested the feature or their title alone does none of these.
 
+Approval carries only the decision its holder could and did make. A reviewer
+accepting a size trade-off cannot drop a field the user explicitly requires.
 An informed, authorized trade-off can settle the discussion without changing the reviewer's
 recommendation. Record both honestly. Stop repeating a settled argument; relevant new evidence
 or a materially changed proposal can reopen it. A decision cannot waive an independent defect

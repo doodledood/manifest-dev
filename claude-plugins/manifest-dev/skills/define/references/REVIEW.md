@@ -11,6 +11,12 @@ rule this brief names and that no reader would misread is not a finding; a defec
 executor parses — a gate's ID, its Authority, Evidence and kind lines, the ceiling invariant
 verbatim — is.
 
+Before relying on the conversation, judge the agreement a new executor would receive.
+Would it admit a convincing but wrong result, disallow a good alternative, or send the
+executor back to the user to rediscover a decision already made? Locate the first loss
+of meaning in the text and name the consequence. A good alternative cannot overrule
+a deliberately required method.
+
 Check it against two things, both handed to you:
 
 - **The rules it was written under** — `/define`'s `SKILL.md`, the schema, the task files the

@@ -102,6 +102,9 @@ Whatever version is recorded, the newest included, also load `references/upgrade
 
 ## The run
 
+The result is a project a fresh session can use. A claimed installation needs
+working paths from the context file to the actual resources. Distinguish an
+existing equivalent, a proposed update, a declined choice and a working change.
 Steps 2 to 6 install what a project lacks. On a project that already carries surfaces, they run only through *The update pass* above: nothing in them is written unless the update offered it and the user accepted it or, for a mechanical item, the assignment authorizes it — or, for the harness step 4 installs by default, the user was told and did not opt out. A surface the project lacks entirely — no conventions file, no North Star, no surfaces section, or no recommended verification harness, whatever the project verifies with now — is installed by its step when accepted, offered as one item of the update whatever version the project records.
 
 1. **Resolve the project context file.** Its name differs by CLI — `CLAUDE.md`, `AGENTS.md`, or another — so detect it rather than assuming. The active-host detection and context-file resolution rules live in `../review-code/references/context-file-adherence.md`; read them and use them. Resolve the glossary through `CONTEXT-MAP.md` where present, otherwise `CONTEXT.md`. Preserve an existing glossary; create a missing one with the known project name, one-line purpose, and empty Language section before mining or wiring. This also runs under `--no-mine`.

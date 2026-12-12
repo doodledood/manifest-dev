@@ -9,18 +9,17 @@ Read `../ticket-up/references/AUTHORITY.md` before acting. Keep this assignment,
 authority and retained decisions in every skill handoff; an isolated caller must receive them
 explicitly, with the useful intent and evidence.
 
-Run the flow for the task given or inferable from the conversation; with
-neither, halt with usage.
+Use the task given or clear from the conversation. With neither, halt with usage.
+Carry the latest request through each handoff. A summary can lose why a choice matters,
+turn an estimate into a limit or mistake agreement for permission. Resolve a discrepancy
+against the source before relying on it.
 
-Where shared understanding is missing, invoke figure-out with the task and
-`--autonomous`; invoke define with `--autonomous`; invoke do with the exact
-Manifest path define reports. No path → stop and report.
-
-figure-out and define each end by stopping and leaving the next step to their
-caller. You are that caller: figure-out's read and define's handoff are
-checkpoints that return control to this flow, so invoke the next step in the
-same turn rather than ending it or offering the step to the user. The run ends when do finishes or escalates, or
-when define reports no path.
+Where shared understanding is missing, invoke figure-out with `--autonomous`.
+If the investigation settles the request without a build, return its finding, basis and
+what would reopen it. An explicit deliverable or unresolved obligation still stands.
+For work to deliver, invoke define with `--autonomous` and do with the exact Manifest
+path define reports. No path → stop and report. Their handoffs return control
+to you. Continue in the same turn within the grant until do finishes or escalates.
 
 The chain runs the same with or without a project — a chat with no workspace, a home or
 scratch folder. Each skill it invokes decides whether any project surface applies.

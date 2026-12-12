@@ -112,14 +112,10 @@ applied register's scale, which is still reported, naming the rule. Say in the r
 
 ## Reporting
 
-Report each finding with:
-
-- the severity and the rule area
-- the exact quoted prose, with its location
-- what the rule requires, and why this instance fails it
-- the concrete fix — the rewritten line where one line is enough, the shape of the change where it isn't
-
-Order findings by severity, then by position in the text.
+Let the author act on the most consequential finding first. Each finding needs
+its severity, rule area, location, exact words and why the rule applies here.
+Give a concrete fix, down to the rewritten line when that is enough. Group
+repeated instances where a single correction explains them.
 
 A clean text is a real result: say so plainly, name the register and reference set you applied,
 and stop. Never pad a report with marginal findings to look thorough — a manufactured finding

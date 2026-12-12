@@ -7,7 +7,12 @@ user-invocable: true
 
 Produce a self-contained context payload that lets a fresh agent continue this work without re-deriving or re-learning what this session already established. The argument is what the next session is for — use it to shape what's captured and what's left out.
 
-Capture what's hard-won — anything the new session would have to re-do otherwise. For each item that travels, carry the grounding with it, so the receiver inherits the working state rather than just the conclusion. *Examples (illustrative, not required):* a settled decision travels with the alternatives considered and why this won; a verified fact travels with how it was verified (file:line, command output, doc URL); an open thread travels with what would close it.
+A new executor should know what to trust, what could still change, and the first
+unresolved obligation without access to this conversation. Carry the evidence that
+makes reuse safe, including where it came from and which version it covers. Separate
+the source request and later corrections from the session's proposed solution.
+A useful summary must still let the receiver reject a false success or choose
+a better method.
 
 Carry the next session's assigned activity and scope, the source and limits of delegated
 choices, retained decisions, and any accepted artifact/version. Preserve current withdrawals

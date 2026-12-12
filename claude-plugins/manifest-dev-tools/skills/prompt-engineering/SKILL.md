@@ -55,28 +55,34 @@ Complete means complete for the task: the fix usually trades noise for the missi
 
 ## Where a line came from
 
-Ask this before asking whether the line helps. A line can be true, relevant, and still worth cutting, so usefulness does not settle it. Provenance does, and you can answer it from memory:
+Start from the goal. Each line beyond it needs a source.
 
-- **The user ruled it** — a decision, preference, or constraint they stated. Nothing derives it. Keep.
-- **The world holds it, out of the run's reach** — an unwritten convention, a failure you observed, a fact outside what the run will read. Keep, and prefer a pointer to the source over a copy that can go stale.
-- **It counteracts a default you have watched the model take** — keep, when the default is observed rather than feared.
-- **You worked it out from material the run will also read** — cut. A conclusion available in the corpus is one the run reaches itself, so writing it down buys nothing and spends load on every invocation.
+- Preserve the requester's rulings and the limits on who may decide. A choice delegated
+  to the executor remains open to them. A proposal, default or overall approval gives
+  nobody permission to change an end or commit someone else's resources.
+- Supply facts the run will lack. Prefer a durable pointer where the run can actually
+  follow it in time. Availability in a catalogue says little about what the run reads.
+- Counter a default someone observed. Locate the failure first. A missing input, a
+  missed pointer and a rule read too late need different repairs. Preserve the trigger
+  and timing that made the correction work.
 
-That last class is the one that feels most earned, because you did the work to reach it, and it is where over-specification comes from. Two tells: a line you could justify from the same sources the run gets, and a sentence that merely argues for the instruction above it without adding information admitted by the tests above.
-
-**A choice the request left open belongs to whoever made the request.** Some of what you would add is not padding but a decision — what ranks one candidate over another, an exception to a rule they gave you, a deliverable beyond what they asked for. It reads as thoroughness and it commits them to something they never chose, under their name, in a file they will quote back later. Ask where the answer would change the work; leave it out where it would not.
-
-**A finished prompt looks thinner than you expect it to, and that is the result rather than a warning sign.** Two rulings and a goal make a short document; the pull at that point is to fill it out — a section on how to rank, a definition of the term in its own name, a third source of evidence nobody asked for — and everything reached for that way comes from the class above. When it reads as too slight, check the goal is stated and the rulings are in it, then ship it.
-
-The counterfactual question — *would the model do this without the line?* — asks for a prediction about the model's own behaviour, which is not reliably answerable from the inside. Ask it second, of what provenance already admitted: it can still cut a line provenance allowed, never keep one provenance rejected.
-
-When two people disagree about whether a line is doing work, the argument is about the model's default, so settle it by running the document with the line removed and comparing. That is a tiebreak available when it is worth the trouble, not a step every line has to pass.
+Cut a conclusion supported only by your reasoning over what the run itself will read.
+A documented failure to reach or apply that conclusion is independent evidence.
+A prediction about what the model might miss is not. The question “would the model
+do this anyway?” can remove an otherwise justified line, never supply its provenance.
 
 ## Author upward
 
-Start from the goal sentence. Add only what the questions above admit, one line at a time.
+Build outward from the requested result. State what counts as success, the real
+constraints and when to stop. Leave technique open where different approaches can
+serve them. Require a sequence only where the source, safety or a dependency demands
+it, or the order itself prevents an observed failure.
 
-Writing broadly and pruning afterwards costs more and lands longer: every line you would cut is one you already argued for, and the draft's own weight reads as evidence that it was needed.
+Where the choice matters, see what a fresh reader does with the generated prompt.
+A useful comparison holds the task and available inputs fixed, tries a valid alternative
+and a tempting failure, and checks the result and actions. Include a case where
+the instruction should stay quiet. Keep rare protections when evidence is weak.
+Length alone settles nothing.
 
 ## Two budgets
 

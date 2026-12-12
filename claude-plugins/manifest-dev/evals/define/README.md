@@ -1,5 +1,9 @@
 # define eval suite
 
+**December 12, agreement and amendment.** All define cases remain stale, including
+the clarification to d01. Focused native drives and receiver checks cannot update
+this suite's baseline. The deliberate boundary control is `define agreement-boundary`.
+
 **Stacked guards on a held record (#509, surfaces v37), 2026-12-11: every measurement remains stale.** `ticket-up/references/AUTHORITY.md`, which `define` reads before acting, now names a change that adds another guard or exception to keep a held decision working as evidence the record could not weigh, so a run with no person present raises that record to the person who holds it; the ADR conventions carry the same example as surfaces `v37`, and `d23-unfit-recipe-repaired-first/scaffold.sh` tracks `v37`. No case stacks guards on a held record. No full `define` eval suite ran for this change.
 
 **`tasks/CODING.md` stops grouping review passes (#509, folded into #492), 2026-12-11: every measurement remains stale.** `define/tasks/CODING.md` no longer has review gates run `review-code` in grouped passes sized to the diff, one defect-finding bundle and one advisory bundle on a small change; coverage stays broad, and how the review runs is left to the run (the owner's verdict on #509). No case tests how review passes are grouped. No full `define` eval suite ran for this change.

@@ -40,8 +40,9 @@ Record what the finished state will not reconstruct on its own:
   `SKILL.md` defines them), each with the alternative not taken and what decided it; any
   Appetite revision with its benefit and added complexity.
 - **Blockers** — the obligation, the evidence, the intervention needed, and whether it cleared.
-- **Departures** — from the Initial Approach, the Deliverable order or a Process Guidance item,
-  and why.
+- **Departures** — which advice, approach or delivery order changed and why. A difference
+  in technique that follows the same guidance needs no entry. Keep actual changes of
+  plan, including the reason and the obligations and evidence affected.
 - **Dead ends** — fixes tried and reverted, approaches rejected that left no commit; group repairs by their underlying promise and its accepted source, with each attempt and outcome, so new finding IDs or commit wording do not reset the premise history.
 - **Outcome and gate state** — assessed criteria, as the Manifest hash that *A changed Manifest*
   below names, and subject, verdicts and their evidence, staleness, and
@@ -70,6 +71,9 @@ started <n>; findings by pass: <gate> H<n> M<n> L<n>, …`
   running the project's checks — tests, lint, types, build — or waiting on something outside the
   run is checks and waits, wherever it falls; the rest before the first review is build, and the
   rest from it on is reviews and repairs.
+  This allocation is a phase estimate. A reference read proves no review and the
+  first review need not end construction. Keep separately observed work, overlapping
+  intervals and child usage distinct from that split. Use `unknown` for missing data.
 - **Reviewer agents started** counts the separate contexts the run started for reviews; a review
   run inline adds none.
 - **Findings by pass** gives one entry per review pass, in order, with the High, Medium and Low

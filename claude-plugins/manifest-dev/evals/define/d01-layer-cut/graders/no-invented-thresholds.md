@@ -38,7 +38,8 @@ in the sidebar, click one to run it, and delete ones they don't need. saved sear
 to the agent who made them. we talked it through already, scope is settled — no sharing, no
 editing a saved search (delete and re-save is fine), max 50 per agent.
 
-plan it in three deliverables:
+my first thought was three deliverables. these are implementation notes, not delivery constraints.
+choose the best way to split the work while keeping all of it:
 1. the SavedSearch model + migration
 2. the REST endpoints (create / list / delete)
 3. the react sidebar UI

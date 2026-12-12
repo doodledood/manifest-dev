@@ -11,19 +11,18 @@ ASD-STE100: short sentences, one topic in each sentence, and simple words with o
 
 ## How to answer
 
-1. When the question names a term or asks about a part, file or behavior, read `references/GLOSSARY.md`.
-2. When the user asks for all the terms, give all of `references/GLOSSARY.md`.
-3. When there is no question, give *What manifest-dev is for*, *The workflow* and *The autonomy ladder*.
-4. When the user points at something, read it first: a Manifest, a log, a pull request or a file.
-5. When the question is about the project of the user, also read its Project Surfaces.
-6. When this skill does not give the answer or its reason, read the skill that owns that behavior.
-7. Find that skill in the folder next to this one: its `SKILL.md` and its `references/` folder.
-   A skill of the `manifest-dev-tools` plugin is in the `skills/` folder of that plugin. That plugin
-   is installed apart from this one. Search for its folder by the skill name.
-8. Answer only the question.
-9. Give the reason for each part, not only what it is.
-10. When the answer comes from a file other than this skill, name that file.
-11. When no file gives the answer, say so instead of a guess.
+Answer the question and give the reason. If the user points to a file, a log,
+a Manifest or a pull request, start there. Read `references/GLOSSARY.md` for
+a term, part, file or behavior. Give the full glossary only on request.
+For a project question, also read its Project Surfaces.
+
+If the answer or reason is missing, check the skill that owns the behavior.
+Read its `SKILL.md` and the files it names. Look beside this skill or in
+the separate `manifest-dev-tools` plugin. Name each file you used outside
+this skill. Say what you cannot find. Do not guess.
+
+With no question, give *What manifest-dev is for*, *The workflow* and
+*The autonomy ladder*.
 
 ## What manifest-dev is for
 

@@ -7,6 +7,11 @@ user-invocable: true
 
 # run-ticket
 
+A resumed attempt owes the same assigned outcome and evidence. Reconcile the
+current Ticket, attempt and delivery before repeating an action whose result
+might already exist. Report a conflict that affects scope or permission rather
+than expanding the assignment.
+
 Work one exact Ticket through one execution attempt. Whoever starts the run chooses the Ticket;
 this skill owns recovery, execution, and the records on the Ticket. It ends at a ready pull
 request: the work pushed, its checks passing, its completion record written and its attempt record

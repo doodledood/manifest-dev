@@ -45,7 +45,10 @@ local home-directory paths in any form; state technical reasoning directly in pl
 
 Preserve Low findings retained by the caller's chosen policy; consolidation does not impose its own severity cutoff.
 
-**Does, in this order:**
+**What the result owes.** The final set gives each live concern one useful
+home. Evidence that an earlier fix no longer holds belongs with that concern.
+Check the dispositions against the reviewed range and caller policy before
+returning anything for publication.
 
 - **Prunes** duplicate concerns already covered by existing threads, findings refuted by evidence, findings grounded only in user-level personal principles, personal/local context files, or private per-repo surfaces (never enforced on any PR, including the author's own), and defect findings whose entire objection is to an explicit intentional requirement. A stated intention establishes scope; evidence establishes behavior. Retain a judgment question unless the PR already answers that specific consequence under `../review-pr-judgment/SKILL.md` → *What answers a concern*. Keep any settled disagreement in the returned assessment even when no comment remains to post. An author's claim alone does not refute a demonstrated failure.
 - **Dedupes** across reviewers: merge near-duplicates into one comment when they raise the same underlying concern.

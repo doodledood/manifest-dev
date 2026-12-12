@@ -5,6 +5,9 @@ description: 'Author self-sufficient Tickets in the project''s store from a fini
 
 # ticket-up
 
+A reader starting from the Ticket alone should know what result settles it,
+the evidence needed and whose permission reaches which action. Preserve a
+genuine open question, even when one proposed implementation seems obvious.
 `ticket-up` is the single Ticket-authoring boundary. It shapes prose, applies the convention, deduplicates, and renders the result through the project's configured venue.
 
 Read `references/TICKET_CONVENTION.md` before emitting. It defines the unit, kinds, anatomy, lifecycle, and priority every venue must preserve.

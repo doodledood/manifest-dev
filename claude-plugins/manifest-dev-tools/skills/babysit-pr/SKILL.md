@@ -68,7 +68,17 @@ Assume the user is AFK; make authorized decisions without asking questions. Surf
 Track the Outcome and every Acceptance Criterion and Global Invariant in the Manifest: its id, its latest verdict, the evidence behind that verdict, and whether that evidence is still fresh relative to the last relevant change to the gate's subject. Completion requires the Outcome and every current gate to hold on fresh evidence, with bounded mandatory build work settled and no unresolved amendment or necessary missing evidence. Unverified, failing, stale, actionably blocked, or escalation-pending gates do not satisfy successful completion. A terminal wait is reported as pending, never as success. A substantive change to a gate's subject after it passed marks it stale until re-judged — unless the change is only a fix checked against a finding of a judgment gate's done review (not work added afterward), under which that review and its fix checks remain its fresh evidence for the finished change — while re-reading, re-examining, and cosmetic or no-op edits never mark a gate stale. Never accept unevidenced self-attestation, "looks done", or a summary claim in place of the evidence the gate names.
 ```
 
-**Execution.** After resolving the manifest path, invoke `do` on it. For `--ci`, pass CI one-shot / no-wait context to `/do`. Unless `--no-log` is present, pass the resolved journal path to `/do` so it reads prior context before acting and appends after. When `--no-log` is present, forward it to `/do` so the opt-out holds there too — otherwise `/do`'s own default execution log would recreate the record the user declined. Do not print a follow-up command as the primary outcome; this skill owns the define→do chain. `/do` owns the execution from there, and the tend ends on one of the terminal paths its *How a run ends* names.
+**Execution.** Invoke `do` on the resolved Manifest path. This skill owns the
+handoff through execution. A follow-up command cannot substitute for it. Carry
+`--ci` as one-shot / no-wait, and the resolved journal path so `do` reads prior
+context before acting and appends afterward. Forward `--no-log` instead when
+given, so the opt-out holds throughout. The tend ends on one of the terminal paths
+its *How a run ends* names.
+
+A wake owes the outstanding work on the current head. Reconcile known effects
+with live state before retrying a push, reply or retrigger. A lost response may
+hide a successful write. Reuse a verified disposition until relevant facts
+change. No wake or approval grants new authority. Never merge.
 
 **CI mode.** `--ci` means one complete state advance, then exit. Execute every immediately actionable step, including trusted auto-fixes, tests, commits, pushes, retriggers, safe description syncs, and safe replies/resolutions. When only waiting remains, report the wait state and exit successfully; do not keep the runner alive with long sleeps. The next GitHub event, scheduled run, or manual dispatch reinvokes the skill. Run one tend per PR at a time — in CI, a concurrency group keyed to the PR that queues a new run behind the running one — since two runs at once each read the same state and post the same replies; say so to the user when setting up a CI tend, and in a report only when the run sees another tend overlap it.
 
