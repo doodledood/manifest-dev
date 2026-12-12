@@ -190,7 +190,7 @@ start, including on resumption. Recover the last supported state from the curren
 Manifest, work, log and available receipts. If they disagree, establish which claims
 are affected before relying on them. A changed label, new session or repeated reminder
 alone calls for no repeat work. An unchanged label alone cannot establish freshness.
-Stop when the completion conditions hold, even before writing the report.
+When the completion conditions hold, stop verifying and give the required terminal report.
 
 How you verify is yours; these conventions are not. Understand each gate before making the
 choices it constrains, including the applicable standards it delegates to a skill or reference.

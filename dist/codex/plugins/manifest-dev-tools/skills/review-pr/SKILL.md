@@ -49,8 +49,9 @@ local home-directory paths in any form; state technical reasoning directly in pl
 ## One-Shot Pass
 
 Ground each pass in GitHub state and the current checkout. It owes three results
-within the caller's authority. An advice-only assignment leaves GitHub untouched.
-Review approval, a passing check and permission to publish or merge are distinct.
+within the caller's authority. In an advice-only assignment every write below, in references and on loop wakes
+becomes a proposed action in the local summary. Leave GitHub untouched, including
+replies, resolutions, reviews and approvals. Review approval, a passing check and permission to publish or merge are distinct.
 
 - **Existing threads.** Every thread covered by *Per-Thread Verification* has a
   supported disposition. Reply where needed, resolve terminal threads, reopen a
@@ -71,7 +72,7 @@ The one unchanged-head skip is a `--loop` wake after that invocation's first pas
 
 ## Per-Thread Verification
 
-This verification covers every unresolved thread we authored or replied to, and every thread opened by our finding that someone other than this account resolved — a resolution says nothing about whether the concern is gone, so it is verified like a reply. Such a resolved thread is verified once per invocation: on a `--loop` wake, only when a reply, a commit touching its range, or a new resolution arrived after the checkpoint that recorded its disposition. A resolved judgment-marked thread is recovered by *Judgment continuation* instead. For each, invoke the `review-pr-thread-verify` skill. Supply the evidence for that thread:
+This verification covers every unresolved thread we authored or replied to, and every thread opened by our finding that someone other than this account resolved — a resolution says nothing about whether the concern is gone, so it is verified like a reply. Also revisit a thread we resolved when a change or new evidence calls our disposition into question. An unchanged fix stays settled. A resolved thread in scope is verified once per invocation: on a `--loop` wake, only when a reply, a commit touching its range, or a new resolution arrived after the checkpoint that recorded its disposition. A resolved judgment-marked thread is recovered by *Judgment continuation* instead. For each, invoke the `review-pr-thread-verify` skill. Supply the evidence for that thread:
 
 - The original finding: anchor, body, review commit/head SHA, and concrete concern.
 - Whether the thread is resolved, and by whom.
@@ -84,7 +85,7 @@ This verification covers every unresolved thread we authored or replied to, and 
 
 It returns exactly one disposition, a short reason, and a drafted reply where the disposition calls for one; for judgment, also the current recommendation and whether the discussion is settled. Preserve that assessment in the cycle summary even after resolving the thread. Act on it:
 
-| Disposition | Unresolved thread | Thread someone else resolved |
+| Disposition | Unresolved thread | Resolved thread in scope |
 |---|---|---|
 | `addressed-by-fix` | Resolve it, posting the reply only if one was drafted. | Leave it resolved, posting the reply only if one was drafted. |
 | `addressed-by-valid-reply` | Post the concession, then resolve. | Post the concession; leave it resolved. |

@@ -77,6 +77,8 @@ When they reach for it: five situations so far.
 
 ## Goal
 
+**Proposed addition, pending maintainer acceptance**
+
 *"When I bring a problem I cannot yet frame, I leave knowing what matters,
 what to do next and what evidence could change that decision. Sometimes I
 can confidently leave the project alone."*
@@ -142,7 +144,7 @@ recognition is welcome as a consequence, never a target traded against those end
 
 ## How we know
 
-- **Avoidable decisions reopened** — among consequential decisions reassessed
+- **Proposed measure pending acceptance — avoidable reopenings** — among consequential decisions reassessed
   with enough evidence, the share reopened because we missed a decisive fact,
   constraint or alternative we could have found at the time. Down. Sample
   before results are known, including choices to proceed, change course or
@@ -177,7 +179,14 @@ recognition is welcome as a consequence, never a target traded against those end
 
 ## What this rests on
 
-- **The bet:** deliberate inquiry, preservation of intent and independent
+- **The bet:** spending more tokens and more up-front process — on understanding, on what's
+  worth doing next, and on what done means — leaves a project better off than moving faster
+  without them.
+
+  — hypothesis: 2026-08-21; untested beyond ourselves. Records: The bet is about the practice, not about whether a market adopts it.
+
+- **Proposed replacement for the bet, pending the maintainer’s decision.**
+  Deliberate inquiry, preservation of intent and independent
   judgment improve decisions and delivered outcomes enough to justify their
   total cost compared with giving an equally capable agent the same request
   directly. Compare like work with equal access and authority, including

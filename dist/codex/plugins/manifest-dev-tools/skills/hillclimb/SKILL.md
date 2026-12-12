@@ -9,8 +9,6 @@ Hill-climb the target the arguments name toward the goal they state, in the requ
 with any measure or results from real use they bring. With no target given or inferable, halt with
 usage.
 
-The climb succeeds only when the user's outcome improves. A proxy can tell the
-run where to look. A gain that fails in real use calls the measure into question.
 Pass the original request and any contrary observations to figure-out, define
 and do as a hill-climb. Their task files own the loop and its stopping conditions.
 A climb continuing an earlier one names that climb's

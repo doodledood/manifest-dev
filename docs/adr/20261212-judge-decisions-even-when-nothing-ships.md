@@ -7,8 +7,9 @@ Proposed
 Positioning
 
 ## Decided by
-The maintainer asked to measure decision quality and revisit the central bet.
-The maintainer retains approval of this wording and the amendment.
+The user chose to include decision quality and reconsider the central bet.
+The replacement wording and record remain proposals for the maintainer to accept.
+Until then, the August bet still applies.
 
 ## Context
 A person can leave an investigation with a sound reason to abandon the proposed
@@ -55,7 +56,8 @@ The decision-quality walk in `verification/recipes/decide-whether-manifest-dev-i
 tests interpretation. Actual benefit remains unmeasured.
 
 ## Revisit when
-On comparable assignments a practice repeatedly fails to justify its time,
+In the paired assessments of our own assignments and later decision reviews,
+a practice repeatedly fails to justify its time,
 attention, resources and upkeep. Narrow or retire that practice. If this holds
 across the project's uses, reconsider the whole bet, including stopping.
 
