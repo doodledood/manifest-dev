@@ -1035,8 +1035,17 @@ def test_auto_continues_past_each_child_skills_stop() -> None:
             (root / "figure-out/references/autonomous.md").read_text(encoding="utf-8")
         )
         assert "invoke define with `--autonomous`" in auto, root
-        assert "checkpoints that return control to this flow" in auto, root
-        assert "invoke the next step in the same turn" in auto, root
+        assert "invoke figure-out with `--autonomous`" in auto, root
+        assert (
+            "An explicit deliverable or unresolved obligation still stands" in auto
+        ), root
+        assert "do with the exact Manifest path define reports" in auto, root
+        assert "No path → stop and report" in auto, root
+        assert "Their handoffs return control to you" in auto, root
+        assert (
+            "Continue in the same turn within the grant until do finishes or escalates"
+            in auto
+        ), root
         assert "returns the read to the caller" in child, root
         assert "chaining into execution belongs to the caller" not in child, root
 

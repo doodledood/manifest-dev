@@ -6,9 +6,11 @@ dry-run: honored
 ---
 # Assess a new model
 
+Invoke `modernize-manifest-dev` in a repository checkout after a model or host change.
+
 ## How a user reaches it
 
-Invoke `modernize-manifest-dev` in a repository checkout after a model or host change.
+`.claude/skills/modernize-manifest-dev/SKILL.md` → *What changed for a person?* and *What would distinguish the alternatives?*
 
 ## Scenarios
 
