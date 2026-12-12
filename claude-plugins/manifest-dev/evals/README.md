@@ -2,7 +2,8 @@
 
 **December 12, investigation and transfer.** All figure-out cases remain stale.
 The source and rival checks now cover related reports explicitly. Draft mechanics
-live with their first-use directions. The focused `figure-out` recipe includes
+live with their first-use directions. Steering now recalls the existing
+Taste test when a reason recurs. The focused `figure-out` recipe includes
 matched and underdetermined diagnoses, a no-purchase case and linked and unrelated
 multi-turn effects. None is a new suite baseline.
 
