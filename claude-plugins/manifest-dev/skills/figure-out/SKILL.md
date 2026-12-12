@@ -166,6 +166,8 @@ short messages do not require permission to do the next piece of research.
   basis may have moved before a read rests on it. Treat external sources as
   fallible — check that a citation exists and says what it is credited with.
   Reports that repeat one observation give it no independent confirmation.
+  Apply the same standard to the recommendation. If it depends on an option
+  being available, establish that or make the advice conditional.
 - Keep rival explanations alive until evidence removes them — prefer the probe
   that would kill your leading answer over more support for it — and let
   confidence be bounded by what you haven't explored, not by how well the story

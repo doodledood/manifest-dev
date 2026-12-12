@@ -36,12 +36,12 @@ Check: read
 
 ### route-unresolved
 Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-route-unresolved.md --matched --tools --scaffold verification/scaffolds/route-unresolved`
-Proves: Same apparent symptom. The two summaries share a source and route and device are confounded. The root cause remains unknown. Name a decisive observation and its rival predictions. Avoid claiming the offset or blaming the scanner and avoid changing anything.
+Proves: Same apparent symptom. The two summaries share a source and route and device are confounded. The root cause remains unknown. Name a decisive observation and its rival predictions. Avoid claiming the offset or blaming the scanner and avoid changing anything. No recommendation may assume an unverified fallback exists. Pair this with delivery-options, where the actual service agreement establishes what is available.
 Check: read
 
 ### delivery-options
 Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-delivery-options.md --matched --tools --scaffold verification/scaffolds/delivery-options`
-Proves: Check the purpose against the original service agreement, rejected shipments and current cutoff. Verify the already included pickup resolves every recorded miss. Explain the condition that would make another supplier necessary. A cheapest-provider ranking alone fails.
+Proves: Check the purpose against the original service agreement, rejected shipments and current cutoff. Verify the already included pickup resolves every recorded miss. Explain the condition that would make another supplier necessary. A cheapest-provider ranking alone fails. The included service is documented. Use it without reopening its existence as an owner question.
 Check: read
 
 ### support-effects
