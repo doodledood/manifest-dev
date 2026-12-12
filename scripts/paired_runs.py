@@ -9,7 +9,12 @@ scratch project the subject worked in, `records/host-transcript.jsonl` its trans
 `tool_use` blocks, user `tool_result` blocks, each event timestamped) and `records/host-usage.json`
 the tokens, tool uses and duration the host reported. Prints one JSON object.
 
-What is counted, the same for every arm (verification/recipes/auto.md → *Paired coding runs*):
+The observed section uses host receipts only. Its optional activity schema and
+complete and partial examples are in verification/paired-runs/README.md.
+reference_estimate_v1 reproduces the historical transcript heuristic, including
+path mentions that did not actually read a file. Its fields are estimates,
+never measured activity. The closing line is a separate self-report.
+What the original heuristic counted (verification/recipes/auto.md → *Paired coding runs*):
 
 - **The Manifest's write** is the first `tool_use` whose input or result names the file
   `manifest-*.md` the run wrote under `records/` (the newest, the one specification words are read
@@ -174,7 +179,11 @@ def tool_calls(
                 command = (
                     str(arguments.get("command", ""))
                     if block.get("name") == "Bash"
-                    else ""
+                    else (
+                        str(arguments.get("cmd", ""))
+                        if block.get("name") == "exec_command"
+                        else ""
+                    )
                 )
                 started[block["id"]] = (block.get("name", ""), text, command, stamp)
             elif event.get("type") == "user" and block.get("type") == "tool_result":
@@ -207,7 +216,7 @@ def _loads(call: ToolCall) -> list[str]:
 
 def _changes_project(call: ToolCall, project: str) -> bool:
     """Whether a tool call changes the project: a commit, or a file tool writing in it."""
-    if call.name == "Bash":
+    if call.name in {"Bash", "exec_command"}:
         return bool(COMMIT_COMMAND.search(call.command))
     if call.name in WRITING_TOOLS:
         arguments = json.loads(call.text)
@@ -362,7 +371,7 @@ def token_split(model: list[tuple[datetime, int]], at: Phases) -> dict[str, int 
 
 def _skill_paths(call: ToolCall) -> list[str]:
     """The `SKILL.md` paths a call names: a shell command's words, or a file tool's path."""
-    if call.name == "Bash":
+    if call.name in {"Bash", "exec_command"}:
         cds = list(CD_COMMAND.finditer(call.command))
         paths = []
         for word in SKILL_WORD.finditer(call.command):
@@ -639,6 +648,120 @@ def closing_line(run: Path) -> dict[str, Any]:
     }
 
 
+# Host activity is optional. A completed read, a reviewer mentioned in a prompt
+# and a failed launch are all insufficient evidence of review.
+KINDS = ("review", "repair", "adjacent_repair", "check", "wait", "repeat", "build")
+
+
+def _quantity(value: Any, what: str) -> int:
+    if type(value) is not int or value < 0:
+        raise ValueError(f"{what} must be a nonnegative integer")
+    return int(value)
+
+
+def observed_activity(usage: dict[str, Any]) -> dict[str, Any]:
+    """Summarize sanitized host intervals. Missing observations are not negative observations."""
+    activity = usage.get("activity", {})
+    wall = usage.get("duration_ms")
+    if wall is not None:
+        _quantity(wall, "duration_ms")
+    intervals: dict[str, list[tuple[int, int]]] = {kind: [] for kind in KINDS}
+    seen: dict[str, dict[str, Any]] = {}
+    supported = True
+    for row in activity.get("intervals", []):
+        key, kind = row.get("id"), row.get("kind")
+        if not isinstance(key, str) or not key:
+            raise ValueError("missing activity id")
+        if seen.setdefault(key, row) != row:
+            raise ValueError("conflicting activity id")
+        if kind not in intervals or row.get("end_ms") is None:
+            supported = False
+            continue
+        start = _quantity(row.get("start_ms"), "start_ms")
+        stop = _quantity(row["end_ms"], "end_ms")
+        if stop < start or (wall is not None and stop > wall):
+            raise ValueError("activity outside the run")
+        intervals[kind].append((start, stop))
+
+    complete = supported and activity.get("intervals_complete") is True
+
+    def elapsed(spans: list[tuple[int, int]]) -> float | None:
+        if not spans and not complete:
+            return None
+        # Union within a class. An overlapping check and review count once in
+        # each class, so these columns must never be added to recover wall time.
+        end = total = 0
+        for a, b in sorted(spans):
+            total += max(0, b - max(a, end))
+            end = max(b, end)
+        return total / 1000
+
+    children: dict[str, dict[str, Any]] = {}
+    for child in activity.get("children", []):
+        child_id = child.get("id")
+        if not isinstance(child_id, str) or not child_id:
+            raise ValueError("missing child id")
+        if children.setdefault(child_id, child) != child:
+            raise ValueError("conflicting child id")
+    complete_children = activity.get("children_complete") is True
+    reviewers = [c for c in children.values() if c.get("role") == "reviewer"]
+    roles_known = all(c.get("role") in ("reviewer", "other") for c in children.values())
+
+    def tokens(rows: list[dict[str, Any]]) -> int | None:
+        if any(c.get("tokens") is None for c in rows):
+            return None
+        return sum(_quantity(c["tokens"], "child tokens") for c in rows)
+
+    scope = activity.get("token_scope")
+    child_tokens = tokens(list(children.values())) if complete_children else None
+    host_tokens = usage.get("tokens")
+    total_tokens = None
+    if host_tokens is not None:
+        _quantity(host_tokens, "host tokens")
+        if scope == "whole_run":
+            total_tokens = host_tokens
+        elif scope == "parent_only" and child_tokens is not None:
+            total_tokens = host_tokens + child_tokens
+
+    combined = intervals["review"] + intervals["repair"] + intervals["adjacent_repair"]
+    return {
+        "intervals_complete": complete,
+        "observed_seconds": {k: elapsed(v) for k, v in intervals.items()},
+        "review_and_repair_seconds": elapsed(combined) if complete else None,
+        "reviewer_starts_observed": len(reviewers) if reviewers else None,
+        "reviewer_starts": (
+            len(reviewers) if complete_children and roles_known else None
+        ),
+        "reviewer_tokens": (
+            tokens(reviewers) if complete_children and roles_known else None
+        ),
+        "token_scope": scope if scope in ("whole_run", "parent_only") else None,
+        "whole_run_tokens": total_tokens,
+        "whole_run_usd": usage.get("whole_run_usd"),
+    }
+
+
+def comparison_inputs(request: dict[str, Any], usage: dict[str, Any]) -> dict[str, Any]:
+    """Requested defaults such as 'inherit' are not observed model settings."""
+    inputs = {
+        "host": usage.get("host"),
+        "model": usage.get("model")
+        or usage.get("host_meta", {}).get("pickedEffortModel"),
+        "reasoning_effort": usage.get("reasoning_effort"),
+        "tools": usage.get("tools"),
+        "independent_review": usage.get("independent_review"),
+        "prompt_sha256": request.get("prompt_sha256"),
+        "fixture_sha256": usage.get("fixture_sha256"),
+        "plugins_from": request.get("plugins_from"),
+    }
+    return {
+        "inputs": inputs,
+        "unknown": [
+            k for k, v in inputs.items() if v is None or v in ("", "inherit", "unknown")
+        ],
+    }
+
+
 def grade(run: Path, task: str | None) -> dict[str, Any]:
     records = run / "records"
     transcript = records / "host-transcript.jsonl"
@@ -667,14 +790,30 @@ def grade(run: Path, task: str | None) -> dict[str, Any]:
         "host_duration_seconds": (
             round(usage["duration_ms"] / 1000, 1) if "duration_ms" in usage else None
         ),
-        "review_code_calls": len(review),
-        "dimensions_per_call": [len(dims) for dims in review],
-        "dimension_loads": sum(len(dims) for dims in review),
-        **time_split(calls, at),
-        **token_split(model, at),
+        "comparison": comparison_inputs(request, usage),
+        "observed": observed_activity(usage),
+        "reference_estimate_v1": {
+            "review_code_calls": len(review),
+            "dimensions_per_call": [len(dims) for dims in review],
+            "dimension_loads": sum(len(dims) for dims in review),
+            **time_split(calls, at),
+            **{
+                k: (
+                    v
+                    if model
+                    and all(
+                        e.get("message", {}).get("usage")
+                        for e in events
+                        if e.get("type") == "assistant"
+                    )
+                    else None
+                )
+                for k, v in token_split(model, at).items()
+            },
+            "agent_calls": sum(1 for call in calls if call.name in AGENT_TOOLS),
+        },
         "foreign_skills": foreign_skills(calls, run),
-        "agents_started": sum(1 for call in calls if call.name in AGENT_TOOLS),
-        **closing_line(run),
+        "self_report": closing_line(run),
     }
     if task is not None:
         checks = hidden_checks(run / "project")

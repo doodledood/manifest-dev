@@ -360,3 +360,38 @@ today's arm renders them.
 - `tests/test_setup_project_versions.py` (a change to an emitted file ships a new version) and `tests/test_project_conventions_forks.py` (this repo's copies match the defaults) also check it; behavior cases `30`, `45` and `53` cover figure-out's offer of it (all `unmeasured`). `PRINCIPLES_SKILLS.md` → *The shape* (digested by `tests/test_setup_project_versions.py`; edits to it bump the surfaces version) bounds a principles skill's post-fix re-checks to each fix and what it touches while keeping the initial check from a fresh start. The eval suites cover `figure-out` and `define` only, so setup-project's own runs are checked here: the v1, v3 and app scaffolds live under `verification/scaffolds/`.
 - The `plain-real-size-*` scenarios are graded from outside the drive: after the host records a run, copy that agent's transcript (where Claude Code keeps it: `scripts/NATIVE_DRIVES.md` → *Drives about a project's context file*) to `RUN_DIRECTORY/records/host-transcript.jsonl` and run `python3 verification/principle_loads.py --expect <skill> RUN_DIRECTORY...` (`--expect none` for lookup and typo, `--blind DIR` for the answer-graded case, which writes the key beside `DIR`, not in it). Prepare each run with `MODEL=` set — the grader refuses a run that names no model — and with the arm's `SURFACES_AT`, which no run file records: keep a list of which run directory had which arm. A subject's working directory is the host's own, so a call with no path of its own reaches this repository; the grader lists such a call and faults the run when a call or any result reaches this repository's verification materials or another run.
 - Not yet driven: the description phrases, figure-out's offer.
+
+## Native Codex pointer comparison, December 12
+
+This is the separate study at https://github.com/doodledood/manifest-dev/issues/500.
+No run is authorized by this design. Obtain the account and trial grant first.
+Use a Codex host with fresh general agents and the native recipe above, with
+`MODEL` set to the actual pinned model and the same effort, tools, onboarding
+and visible skills throughout. Run each of the six `plain-real-size-` scenarios
+(principle-call, record-call, build, review, lookup, typo) once per condition.
+Use the ordinary six scenarios, **never the control-prefixed ones**. For example,
+`CODEX_POINTERS=none scripts/verify drive setup-project plain-real-size-lookup --yes`.
+
+The scaffold takes `CODEX_POINTERS=none`, `shipped` or `experimental`. The first
+two compare no pointers with the unchanged template. The third reconstructs
+the earlier alternative from `arms/a.md`. That wording never shipped. Pin the
+same scaffold revision in all arms. Rotate their order by one for each case.
+These 18 observations are a screen. No retries or decisions about changing
+the shipped template on this sample. A fault leaves its cell unmeasured.
+Record the actual model, effort, tools, context delivery, duration and exposed
+usage or unknowns. Report shared-session results as relative. Delivery by
+reading `AGENTS.md` cannot establish ordinary startup behavior.
+
+Use `verification/principle_loads.py` on each run with its native tool receipts
+and recorded reply. For Codex it accepts timestamped `turn_context` and
+`response_item` function calls with matching output and the actual model.
+Confirm the whole context arrived first and inspect the order of evidence
+before the decision. Missing, mixed or truncated evidence invalidates a cell.
+Keep transcripts private. Grade the principle-only answer blind before matching
+the results. Require the membership rule applied and loaded there, the interface
+skill loaded for the record question, any of membership, interface or python
+for the build, and python for review. Score lookup and typo on zero loads,
+also reporting separately the any-change delivery skill the fixture directs
+a typo fix to read. A failed quiet control can reflect obedience. Preserve
+the raw result even then. Report the six outcomes individually, all faults
+and any model or host limitation, including an inconclusive comparison.

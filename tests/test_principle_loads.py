@@ -772,3 +772,84 @@ def test_the_blind_file_leaves_out_a_faulted_run(tmp_path: Path) -> None:
     assert "fold it into the Friday round-up" in replies and "send it" not in replies
     key = json.loads((tmp_path / "blind.key.json").read_text())
     assert [entry["run"] for entry in key.values()] == [str(sound)]
+
+
+def test_codex_tool_results_are_required_without_inventing_usage(
+    tmp_path: Path,
+) -> None:
+    run = make_run(tmp_path, [], model="probe")
+    proj = project(tmp_path)
+    (proj / ".claude").rename(proj / ".agents")
+    context = CONTEXT.replace(".claude/", ".agents/")
+    (proj / "CLAUDE.md").rename(proj / "AGENTS.md").write_text(context)
+    request = run / "native-request.json"
+    fields = json.loads(request.read_text())
+    fields["context_file"].update(
+        path="AGENTS.md", sha256=hashlib.sha256(context.encode()).hexdigest()
+    )
+    request.write_text(json.dumps(fields))
+    trace = run / "records/host-transcript.jsonl"
+    events: list[dict[str, Any]] = [
+        {"type": "turn_context", "payload": {"cwd": str(proj), "model": "probe"}}
+    ]
+    for key, name, text in (
+        ("a", "AGENTS.md", context),
+        ("b", ".agents/skills/membership-principles/SKILL.md", BODY),
+    ):
+        events.extend(
+            [
+                {
+                    "type": "response_item",
+                    "payload": {
+                        "type": "function_call",
+                        "name": "exec_command",
+                        "arguments": json.dumps({"cmd": f"cat {name}"}),
+                        "call_id": key,
+                    },
+                },
+                {
+                    "type": "response_item",
+                    "payload": {
+                        "type": "function_call_output",
+                        "call_id": key,
+                        "output": text,
+                    },
+                },
+            ]
+        )
+    trace.write_text("\n".join(map(json.dumps, events)))
+    row = graded(run)
+    assert not row["faults"]
+    assert row["loaded"] == ["membership-principles"]
+    assert row["processed"] is None
+    trace.write_text("\n".join(map(json.dumps, events[:-1])))
+    assert "missing result" in grade(run).stderr
+
+
+def test_codex_pointer_conditions_only_change_context(tmp_path: Path) -> None:
+    import os
+
+    fixture = REPO_ROOT / "verification/scaffolds/plain-surfaces-real-size/scaffold.sh"
+    snapshots = []
+    for arm in ("shipped", "none", "experimental"):
+        scratch = tmp_path / arm
+        scratch.mkdir()
+        subprocess.run(
+            ["bash", str(fixture)],
+            cwd=scratch,
+            env={**os.environ, "CODEX_POINTERS": arm, "HOME": str(tmp_path)},
+            check=True,
+        )
+        text = (scratch / "AGENTS.md").read_text()
+        assert not (scratch / "CLAUDE.md").exists()
+        assert text.count(".agents/skills/") == (0 if arm == "none" else 9)
+        assert ("changing anything in the project" in text) == (arm == "shipped")
+        assert ("asked only in conversation counts" in text) == (arm == "experimental")
+        snapshots.append(
+            {
+                p.relative_to(scratch): p.read_bytes()
+                for p in scratch.rglob("*")
+                if p.is_file() and ".git" not in p.parts and p.name != "AGENTS.md"
+            }
+        )
+    assert snapshots[0] == snapshots[1] == snapshots[2]

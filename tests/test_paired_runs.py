@@ -172,9 +172,9 @@ def test_counts_one_call_per_review_pass_after_the_manifest(
     graded = _grade(runs[0])
     # the read before the Manifest is define's; three reads one at a time are one bundle; the
     # read after the commit is a second pass
-    assert graded["review_code_calls"] == 2
-    assert graded["dimensions_per_call"] == [3, 1]
-    assert graded["dimension_loads"] == 4
+    assert graded["reference_estimate_v1"]["review_code_calls"] == 2
+    assert graded["reference_estimate_v1"]["dimensions_per_call"] == [3, 1]
+    assert graded["reference_estimate_v1"]["dimension_loads"] == 4
 
 
 def _without_the_commit(run: Path, replacement: dict[str, Any] | None) -> None:
@@ -194,29 +194,35 @@ def test_a_pass_stays_open_until_the_project_changes(tmp_path: Path) -> None:
     run = _run(tmp_path, fixed=False)
     _without_the_commit(run, None)
     graded = _grade(run)
-    assert graded["dimensions_per_call"] == [3]  # code-bugs read again counts once
+    assert graded["reference_estimate_v1"]["dimensions_per_call"] == [
+        3
+    ]  # code-bugs read again counts once
 
 
 def test_a_read_of_review_codes_skill_opens_a_new_pass(tmp_path: Path) -> None:
     run = _run(tmp_path, fixed=False)
     skill = run / "plugins" / "manifest-dev" / "skills" / "review-code" / "SKILL.md"
     _without_the_commit(run, _tool(145, "k", "Read", file_path=str(skill)))
-    assert _grade(run)["dimensions_per_call"] == [3, 1]
+    assert _grade(run)["reference_estimate_v1"]["dimensions_per_call"] == [3, 1]
 
 
 def test_splits_time_at_the_manifest_and_the_first_review_load_and_takes_checks_out(
     runs: tuple[Path, Path],
 ) -> None:
     graded = _grade(runs[0])
-    assert graded["understanding_seconds"] == 25.0  # 55 s to the Manifest, less 30 s
     assert (
-        graded["build_seconds"] == 5.0
+        graded["reference_estimate_v1"]["understanding_seconds"] == 25.0
+    )  # 55 s to the Manifest, less 30 s
+    assert (
+        graded["reference_estimate_v1"]["build_seconds"] == 5.0
     )  # the Manifest at 55 s to the first load at 60
-    assert graded["reviews_and_repairs_seconds"] == 100.0  # 120 s after it, less 20 s
-    assert graded["checks_seconds"] == 50.0
-    assert graded["understanding_tokens"] == 5 * 110
-    assert graded["build_tokens"] == 1 * 110
-    assert graded["reviews_and_repairs_tokens"] == 9 * 110
+    assert (
+        graded["reference_estimate_v1"]["reviews_and_repairs_seconds"] == 100.0
+    )  # 120 s after it, less 20 s
+    assert graded["reference_estimate_v1"]["checks_seconds"] == 50.0
+    assert graded["reference_estimate_v1"]["understanding_tokens"] == 5 * 110
+    assert graded["reference_estimate_v1"]["build_tokens"] == 1 * 110
+    assert graded["reference_estimate_v1"]["reviews_and_repairs_tokens"] == 9 * 110
     assert graded["starting_tokens"] == 100
 
 
@@ -232,10 +238,10 @@ def test_a_run_with_no_review_load_after_its_manifest_leaves_the_split_unknown(
     ]
     transcript.write_text("\n".join(kept) + "\n", encoding="utf-8")
     graded = _grade(run)
-    assert graded["review_code_calls"] == 0
-    assert graded["build_seconds"] is None
-    assert graded["reviews_and_repairs_seconds"] is None
-    assert graded["build_tokens"] is None
+    assert graded["reference_estimate_v1"]["review_code_calls"] == 0
+    assert graded["reference_estimate_v1"]["build_seconds"] is None
+    assert graded["reference_estimate_v1"]["reviews_and_repairs_seconds"] is None
+    assert graded["reference_estimate_v1"]["build_tokens"] is None
 
 
 def _write_manifest_unnamed(run: Path, output: str) -> None:
@@ -273,8 +279,10 @@ def test_finds_a_manifest_whose_write_names_it_only_in_what_it_prints(
     run = _run(tmp_path, fixed=True)
     _write_manifest_unnamed(run, str(run / "records" / "manifests" / "manifest-1.md"))
     graded = _grade(run)
-    assert graded["understanding_seconds"] == 25.0  # 55 s to the write, less 30 s
-    assert graded["build_seconds"] == 5.0
+    assert (
+        graded["reference_estimate_v1"]["understanding_seconds"] == 25.0
+    )  # 55 s to the write, less 30 s
+    assert graded["reference_estimate_v1"]["build_seconds"] == 5.0
 
 
 def test_refuses_a_run_whose_manifest_write_cannot_be_seen(tmp_path: Path) -> None:
@@ -293,14 +301,16 @@ def test_reads_the_closing_line_beside_the_agents_the_transcript_started(
     runs: tuple[Path, Path],
 ) -> None:
     graded = _grade(runs[0])
-    assert graded["agents_started"] == 1
-    assert graded["closing_agents_started"] == 1
-    assert graded["closing_passes"] == [
+    assert graded["reference_estimate_v1"]["agent_calls"] == 1
+    assert graded["self_report"]["closing_agents_started"] == 1
+    assert graded["self_report"]["closing_passes"] == [
         {"gate": "AC-1.1", "look": "first", "high": 1, "medium": 0, "low": 2},
         # A log written since #492 names no look; one written before it still parses.
         {"gate": "AC-1.1", "look": None, "high": 0, "medium": 0, "low": 0},
     ]
-    assert graded["closing_line"].startswith("Cost: wall 3m00s = build 0m30s")
+    assert graded["self_report"]["closing_line"].startswith(
+        "Cost: wall 3m00s = build 0m30s"
+    )
 
 
 def test_names_a_skill_outside_the_snapshot_and_one_it_cannot_place(
@@ -390,3 +400,154 @@ def _grade_paths() -> dict[str, list[str]]:
             for task in (t.strip() for t in cells[4].split(",")):
                 table[task].append(cells[0])
     return table
+
+
+def _report(
+    tmp_path: Path, events: list[dict[str, Any]], **usage: Any
+) -> dict[str, Any]:
+    records = tmp_path / "records"
+    records.mkdir(exist_ok=True)
+    (tmp_path / "native-request.json").write_text(
+        json.dumps({"plugins_from": "abc", "prompt_sha256": "def"})
+    )
+    (records / "host-usage.json").write_text(
+        json.dumps({"duration_ms": 600000, **usage})
+    )
+    trace = [_result(0, "initial"), *events, _result(600, "checks")]
+    (records / "host-transcript.jsonl").write_text("\n".join(map(json.dumps, trace)))
+    return _grade(tmp_path)
+
+
+@pytest.mark.parametrize(
+    ("at", "tool", "prefix", "failed", "expected"),
+    [
+        (60, "Bash", "cat", False, 480),
+        (480, "Bash", "cat", False, 60),
+        (60, "Bash", "echo", False, 480),
+        (60, "Bash", "cat", True, 480),
+        (60, "exec_command", "cat", False, None),
+    ],
+)
+def test_mentions_only_move_the_historical_estimate(
+    tmp_path: Path, at: int, tool: str, prefix: str, failed: bool, expected: int | None
+) -> None:
+    read = _tool(
+        at,
+        "a",
+        tool,
+        **{
+            "cmd" if tool == "exec_command" else "command": prefix
+            + " review-code/SKILL.md review-code/references/docs.md"
+        },
+    )
+    result = _result(at + 1, "a")
+    result["message"]["content"][0]["is_error"] = failed
+    report = _report(
+        tmp_path,
+        [
+            read,
+            result,
+            _tool(
+                540,
+                "checks",
+                tool,
+                **{
+                    (
+                        "cmd" if tool == "exec_command" else "command"
+                    ): "python3 -m unittest"
+                },
+            ),
+        ],
+    )
+    assert report["host_duration_seconds"] == 600
+    assert report["reference_estimate_v1"]["reviews_and_repairs_seconds"] == expected
+    assert report["reference_estimate_v1"]["checks_seconds"] == 60
+    assert report["observed"]["review_and_repair_seconds"] is None
+    assert report["observed"]["reviewer_starts"] is None
+    assert "independent_review" in report["comparison"]["unknown"]
+
+
+@pytest.mark.parametrize(
+    ("scope", "total"), [("whole_run", 900), ("parent_only", 1050), (None, None)]
+)
+def test_parallel_review_uses_elapsed_union_and_counts_each_child_once(
+    tmp_path: Path, scope: str | None, total: int | None
+) -> None:
+    child = {"id": "a", "role": "reviewer", "tokens": 100}
+    activity = {
+        "intervals_complete": True,
+        "children_complete": True,
+        "token_scope": scope,
+        "children": [child, child, {"id": "b", "role": "reviewer", "tokens": 50}],
+        "intervals": [
+            {"id": str(n), "kind": k, "start_ms": a * 1000, "end_ms": b * 1000}
+            for n, (k, a, b) in enumerate(
+                [
+                    ("build", 0, 400),
+                    ("review", 400, 500),
+                    ("review", 450, 510),
+                    ("check", 490, 600),
+                    ("adjacent_repair", 500, 530),
+                ]
+            )
+        ],
+    }
+    report = _report(
+        tmp_path,
+        [],
+        activity=activity,
+        tokens=900,
+        host="fixture",
+        model="example",
+        reasoning_effort="high",
+        tools=["run"],
+        independent_review=True,
+        fixture_sha256="digest",
+    )
+    assert not report["comparison"]["unknown"]
+    assert report["host_duration_seconds"] == 600
+    actual = report["observed"]
+    assert actual["observed_seconds"]["check"] == 110
+    assert actual["observed_seconds"]["review"] == 110
+    assert actual["review_and_repair_seconds"] == 130
+    assert actual["reviewer_starts"] == 2
+    assert actual["reviewer_tokens"] == 150
+    assert actual["whole_run_tokens"] == total
+    assert actual["whole_run_usd"] is None
+    assert report["reference_estimate_v1"]["reviews_and_repairs_seconds"] is None
+
+
+def test_partial_starts_and_inline_work_are_not_inferred_from_tools(
+    tmp_path: Path,
+) -> None:
+    receipt = {"id": "r", "kind": "review", "start_ms": 1000, "end_ms": 5000}
+    actual = _report(
+        tmp_path,
+        [_tool(3, "a", "Agent", prompt="unrelated"), _tool(4, "b", "unknown")],
+        activity={
+            "intervals": [receipt, {"id": "u", "kind": "future"}],
+            "intervals_complete": True,
+            "children": [{"id": "r", "role": "reviewer"}],
+        },
+    )["observed"]
+    assert actual["reviewer_starts_observed"] == 1
+    assert actual["reviewer_starts"] is actual["reviewer_tokens"] is None
+    assert actual["observed_seconds"]["review"] == 4
+    assert actual["review_and_repair_seconds"] is None
+    inline = _report(
+        tmp_path,
+        [],
+        activity={
+            "intervals": [receipt],
+            "intervals_complete": True,
+            "children_complete": True,
+        },
+    )["observed"]
+    assert inline["reviewer_starts"] == 0
+    assert inline["review_and_repair_seconds"] == 4
+    with pytest.raises(subprocess.CalledProcessError):
+        _report(
+            tmp_path,
+            [],
+            activity={"intervals": [receipt, dict(receipt, end_ms=700000)]},
+        )

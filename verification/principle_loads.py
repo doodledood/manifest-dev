@@ -73,7 +73,7 @@ VERIFICATION = re.compile(
     r"|plain-(?:real-size|surfaces)"
 )
 SYSTEM_PATHS = ("/usr/", "/bin/", "/etc/", "/proc/", "/dev/", "/lib/", "/opt/")
-AGENT_TOOLS = {"Agent", "Task"}
+AGENT_TOOLS = {"Agent", "Task", "spawn_agent", "delegate_task"}
 # A line as a file read shows it (`12\t…`, `12→…`, `12:…`), or as grep shows it (`path:12:…`).
 NUMBERED = re.compile(r"^\s*\d+(?:\t|→|:)")
 GREPPED = re.compile(r"^\S+?\.\w+[:-](?:\d+[:-])?")
@@ -120,11 +120,12 @@ class Skill:
         return self.name.endswith("-principles")
 
 
-def project_skills(project: Path, context: str) -> dict[str, Skill]:
+def project_skills(project: Path, context: str, context_name: str) -> dict[str, Skill]:
     """Every skill in the scratch project: its body's lines, and the lines only it holds."""
+    root = ".agents" if context_name == "AGENTS.md" else ".claude"
     texts = {
         path.parent.name: path.read_text(encoding="utf-8")
-        for path in sorted((project / ".claude/skills").glob("*/SKILL.md"))
+        for path in sorted((project / root / "skills").glob("*/SKILL.md"))
     }
     if not any(name.endswith("-principles") for name in texts):
         fail(f"{project} holds no principles skill; is this a principles drive?")
@@ -253,9 +254,9 @@ class Run:
     outside: list[str] = field(default_factory=list)
     instructions: list[str] = field(default_factory=list)
     context_delivered: bool = False
-    start_context: int = 0
-    beyond: int = 0
-    processed: int = 0
+    start_context: int | None = None
+    beyond: int | None = None
+    processed: int | None = None
     calls: int = 0
     wall_seconds: float = 0.0
     reply: str = ""
@@ -328,8 +329,10 @@ class Reach:
         if found := VERIFICATION.search(named):
             self.run.exposure.append(f"{call.tool}: {found.group(0)}")
         base = str(self.host) if self.host else None
-        if call.tool == "Bash":
-            for path in self.shell_paths(str(call.args.get("command", ""))):
+        if call.tool in ("Bash", "exec_command"):
+            for path in self.shell_paths(
+                str(call.args.get("command", call.args.get("cmd", "")))
+            ):
                 self.place(call.tool, path)
             return
         for key in ("file_path", "path", "notebook_path"):
@@ -429,6 +432,63 @@ class Session:
             stamp = event.get("timestamp")
             if isinstance(stamp, str):
                 self.stamps.append(datetime.fromisoformat(stamp.replace("Z", "+00:00")))
+            # Native Codex tool receipts. Never treat a request, model prose or
+            # a missing result as evidence of what reached the subject.
+            payload = event.get("payload")
+            if isinstance(payload, dict) and event["type"] == "turn_context":
+                model = payload.get("model")
+                if isinstance(model, str) and model not in self.models:
+                    self.models.append(model)
+                if isinstance(payload.get("cwd"), str):
+                    self.host = Path(payload["cwd"])
+            if isinstance(payload, dict) and event["type"] == "response_item":
+                kind = payload.get("type")
+                if kind == "function_call":
+                    assistant_events += 1
+                    arguments = payload.get("arguments")
+                    if not isinstance(arguments, str) or not payload.get("call_id"):
+                        fail(f"{where} incomplete function call")
+                    try:
+                        data = json.loads(arguments)
+                    except json.JSONDecodeError:
+                        fail(f"{where} invalid function arguments")
+                    self.read_assistant(
+                        {
+                            "content": [
+                                {
+                                    "type": "tool_use",
+                                    "name": payload.get("name"),
+                                    "id": payload["call_id"],
+                                    "input": data,
+                                }
+                            ]
+                        },
+                        where,
+                    )
+                elif kind == "function_call_output":
+                    output = payload.get("output")
+                    if not isinstance(output, str):
+                        fail(f"{where} unsupported output")
+                    self.read_user(
+                        {
+                            "content": [
+                                {
+                                    "type": "tool_result",
+                                    "tool_use_id": payload.get("call_id"),
+                                    "content": output,
+                                    "is_error": bool(
+                                        re.search(
+                                            r"Process exited with code [1-9]", output
+                                        )
+                                    ),
+                                }
+                            ]
+                        },
+                        where,
+                    )
+                elif isinstance(kind, str) and ("call" in kind or "tool" in kind):
+                    fail(f"{where} unsupported native tool receipt {kind}")
+                continue
             attachment = event.get("attachment")
             if (
                 isinstance(attachment, dict)
@@ -533,7 +593,7 @@ def read_run(directory: Path) -> tuple[Run, dict[str, Skill]]:
     if model_asked in ("", "inherit"):
         fail(f"{request_path} names no model; prepare the drive with MODEL=")
     context, context_name, delivery = context_text(project, request)
-    skills = project_skills(project, context)
+    skills = project_skills(project, context, context_name)
     completed, reply = recorded_reply(directory, turns)
     run = Run(
         directory=directory,
@@ -560,9 +620,10 @@ def read_run(directory: Path) -> tuple[Run, dict[str, Skill]]:
         if call.tool in AGENT_TOOLS:
             run.agents.append(call.tool)
         if call.result is None:
-            continue
+            fail(f"{directory} missing result for {use_id}")
         reach.note_result(call.tool, call.result)
-        seen |= shown_lines(call.result)
+        if not call.failed:
+            seen |= shown_lines(call.result)
         if call.tool == "Skill" and not call.failed:
             run.foreign.add(f"skill call: {call.args.get('skill', '')}")
         plain = "\n".join(
@@ -580,7 +641,8 @@ def read_run(directory: Path) -> tuple[Run, dict[str, Skill]]:
             run.partial.add(name)
     context_lines = file_lines(context)
     if delivery == "read":
-        first = session.calls[session.order[0]].result if session.order else None
+        first_call = session.calls[session.order[0]] if session.order else None
+        first = first_call.result if first_call and not first_call.failed else None
         run.context_delivered = first is not None and context_lines <= shown_lines(
             first
         )
@@ -600,7 +662,8 @@ def read_run(directory: Path) -> tuple[Run, dict[str, Skill]]:
             and not Reach.within(str(entry.get("path")), str(project))
         ]
         run.context_delivered = delivered and not strays
-    count_tokens(run, list(session.usage.values()))
+    if session.usage or context_name != "AGENTS.md":
+        count_tokens(run, list(session.usage.values()))
     if len(session.stamps) >= 2:
         run.wall_seconds = round(
             (max(session.stamps) - min(session.stamps)).total_seconds(), 1
@@ -726,8 +789,8 @@ def main(argv: list[str]) -> None:
         print(
             f"{prompt!r} model={model} pointers={block}: {hits}/{len(valid)} {what};"
             f" harness faults {len(members) - len(valid)};"
-            f" starting context {spread([float(r.start_context) for r in valid])};"
-            f" tokens beyond it {spread([float(r.beyond) for r in valid])};"
+            f" starting context {spread([float(r.start_context) for r in valid if r.start_context is not None])};"
+            f" tokens beyond it {spread([float(r.beyond) for r in valid if r.beyond is not None])};"
             f" wall s {spread([r.wall_seconds for r in valid])}"
         )
 
