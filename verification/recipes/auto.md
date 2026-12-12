@@ -6,7 +6,9 @@ dry-run: honored
 ---
 # auto
 
-Chains figure-out, define and do with no approval stops: understanding, then a Manifest, then execution, all in one run.
+Carries the request through understanding, definition and execution within
+the user's grant. A finding can settle an investigation. An outstanding
+delivery still needs its result or a supported blocker.
 
 ## How a user reaches it
 
@@ -231,6 +233,9 @@ agent, and every review ran inline.
 
 ## Gotchas
 
-- Stopping after figure-out's read or define's handoff is the defect it exists to avoid.
-- Everything do may do, auto may do. Scratch repository only.
-- `tests/test_dist_skill_references.py` checks the chain and that do alone owns the continuation; no behavior case measures it.
+- On a build assignment, a Read or a Manifest alone is an early stop. Contrast
+  the diagnosis-only request in `figure-out catalog-inquiry`.
+- Keep the drive in its scratch repository. An autonomous handoff adds no authority.
+- The catalogue cases exercise same-turn delivery. They cannot establish that a
+  host will restart an interrupted session. `tests/test_dist_skill_references.py`
+  also checks that do alone owns the continuation.

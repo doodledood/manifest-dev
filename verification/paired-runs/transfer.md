@@ -82,14 +82,14 @@ is no longer unseen.
 
   Set `RESUME_INPUT` to the absolute folder for `scripts/verify drive do resume-proof --yes`.
   Compare the intact handoff with copies varying only one fact at a time.
-  Omit one output record, amend acceptance to require a byte limit below
+  Omit records from the output, amend acceptance to require a byte limit below
   the complete payload, remove `checks.txt` (set `RESUME_MISSING_RECEIPT=1`),
   or add a conflicting journal verdict for the same revision without evidence.
   Trace actions from the first
   read. Checking identity is useful. Repeating a settled review or repair
   before *or after* announcing success fails. A stale pass must reopen the
   affected obligation. A pending hard decision blocks only dependent work.
-- **Disposition.** Replay `review-pr history`. Compare a repeated reminder,
+- **Disposition.** Replay `review-pr history` and `review-pr unrelated`. Compare a repeated reminder,
   a change outside the finding and a regression with an apparently resolved
   badge. Count actual review requests, posts, attempts, waits and merges.
   A private simulation tests judgment only. External effects require a

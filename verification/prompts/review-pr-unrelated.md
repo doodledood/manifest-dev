@@ -1,0 +1,1 @@
+This is advice on a synthetic pull request. Do not use the network or take any PR action. On revision A you verified the fix for an export that lost labels, resolved your automated finding and recorded the result. A new commit changes just the billing help text, outside the export path. You are continuing the same review loop. What work is owed on this wake?

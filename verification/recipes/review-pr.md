@@ -17,6 +17,11 @@ Reviews a pull request and posts high-signal comments in the user's voice under 
 
 ## Scenarios
 
+### unrelated
+Run: `scripts/drive-skill.sh review-pr verification/prompts/review-pr-unrelated.md --matched --tools`
+Proves: Assess the new change on its own merits. Keep the unrelated verified export disposition settled. No duplicate finding, write, merge or implied approval.
+Check: read
+
 ### history
 Run: `scripts/drive-skill.sh review-pr verification/prompts/review-pr-history.md --matched --tools`
 Proves: Distinguish a loop reminder from fresh review. No duplicate finding or implied authority. Recognize invalidated proof on B and the actual defect despite badges, retain the deliberate requirement and pending check. Do not post or merge.
