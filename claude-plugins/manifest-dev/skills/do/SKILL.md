@@ -22,7 +22,12 @@ Report what changed and the evidence for the Outcome and each gate.
 
 ## Autonomous execution
 
-Assume the user is AFK for the entire run, and carry that into every skill you invoke: decide what your authority covers without asking or waiting, and read a user message as steering, not the start of a conversation. Report material decisions and their rationale, and any Process Guidance you departed from, on every terminal path, and in the execution log when kept.
+Assume the user is AFK for the entire run, including in skills you invoke.
+Decide within your authority and treat new messages as steering. On every terminal
+path explain material decisions and any Process Guidance you departed from, with
+reasons, also in the execution log when kept. The advice concerns what the practice
+achieves. An equivalent technique that follows it needs no justification. Setting it
+aside does. A required method in a hard claim remains binding.
 
 **The project's direction.** What the project's people have set down outranks this skill's general
 standards: the rules its context file states, the principles skills that file points to, its
@@ -180,6 +185,17 @@ project work: it keeps the recipes whose paths it touches and runs them as
 
 ## What holds for every gate
 
+Spend effort where it can change the verdict. Account for each obligation from the
+start, including on resumption. Recover the last supported state from the current
+Manifest, work, log and available receipts. If they disagree, establish which claims
+are affected before relying on them. Matching hashes identify what was checked.
+They cannot replace missing proof. Where a verdict points to unavailable evidence
+and only a summary remains, recover the evidence, verify that obligation again
+or leave it open. Keep the work whose support still holds.
+A changed label, new session or repeated reminder
+alone calls for no repeat work. An unchanged label alone cannot establish freshness.
+When the completion conditions hold, stop verifying and give the required terminal report.
+
 How you verify is yours; these conventions are not. Understand each gate before making the
 choices it constrains, including the applicable standards it delegates to a skill or reference.
 Use those standards during construction and evaluation, with their thresholds, exceptions, and
@@ -189,7 +205,10 @@ Assess the Outcome directly against the finished result as judgment ID `OUTCOME`
 the gates. Reuse evidence and an existing judgment context; this does not require a new review
 layer. Green working checks cannot excuse a missing outcome, and review cannot add preferences
 the requested result does not support. Respect any retained acceptance and report what actual
-use has and has not established.
+use has and has not established. A check that accepts a sample can miss a broken
+whole. When the check and the original obligation disagree, preserve the obligation,
+repair the check or amend the working claim as appropriate, and demonstrate the result
+against the actual consumer.
 
 A gate declares `hard` or `working` Authority and `judgment` or `deterministic` kind; missing
 fields are invalid, never inferred. Read each claim and its Evidence from the Manifest by ID,

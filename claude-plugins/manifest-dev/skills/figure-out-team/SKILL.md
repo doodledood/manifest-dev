@@ -5,7 +5,7 @@ argument-hint: '[topic] [--no-docs] [--no-log]'
 user-invocable: true
 ---
 
-Discovery wrapper for figure-out's team mode. The deliberation itself — trust boundary, Slack polling, mrkdwn, convergence and wrap-up rules — lives in the figure-out skill's `references/team.md` overrides, so team sessions inherit figure-out's full investigation discipline.
+Keep the team's original question, disputed claims and decision owners visible to figure-out. A participant's suggestion or the group's agreement alone supplies no new authority. The deliberation itself — trust boundary, Slack polling, mrkdwn, convergence and wrap-up rules — lives in the figure-out skill's `references/team.md` overrides, so team sessions inherit figure-out's full investigation discipline.
 
 Invoke the figure-out skill with: "$ARGUMENTS --team"
 

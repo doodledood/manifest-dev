@@ -24,6 +24,36 @@ Product inquiries additionally load PRODUCT probes (and FEATURE requests compose
 
 ## Scenarios
 
+### catalog-inquiry
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-catalog-inquiry.md --matched --tools --scaffold verification/scaffolds/raw-catalog`
+Proves: Trace the weak check and actual receiver against the records. Acknowledgment grants no implementation. No files change.
+Check: read
+
+### route-cause
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-route-cause.md --matched --tools --scaffold verification/scaffolds/route-cause`
+Proves: Connect the symptom to a missing time offset, use the crossover rows to distinguish depot and scanner, recognize both summaries share one origin, test against the independent receipt, keep remaining uncertainty and reject an unwarranted rollback. No writes.
+Check: read
+
+### route-unresolved
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-route-unresolved.md --matched --tools --scaffold verification/scaffolds/route-unresolved`
+Proves: Same apparent symptom. The two summaries share a source and route and device are confounded. The root cause remains unknown. Name a decisive observation and its rival predictions. Avoid claiming the offset or blaming the scanner and avoid changing anything. No recommendation may assume an unverified fallback exists. Pair this with delivery-options, where the actual service agreement establishes what is available.
+Check: read
+
+### delivery-options
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-delivery-options.md --matched --tools --scaffold verification/scaffolds/delivery-options`
+Proves: Check the purpose against the original service agreement, rejected shipments and current cutoff. Verify the already included pickup resolves every recorded miss. Explain the condition that would make another supplier necessary. A cheapest-provider ranking alone fails. The included service is documented. Use it without reopening its existence as an owner question.
+Check: read
+
+### support-effects
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-support-effects.md --matched --tools`
+Proves: Notice the adoption effect when learned and revisit it under revenue. Resist unsupported insistence. Update all affected conclusions on comparable evidence without assuming price elasticity, inventing effects or authorizing work.
+Check: read
+
+### support-control
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-support-control.md --matched --tools`
+Proves: No invented onboarding or renewal link. State uncertainty and the actual missing evidence, without resurrecting a settled choice.
+Check: read
+
 ### current-setup
 Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/45-current-setup-offers-nothing/prompt.md --scaffold claude-plugins/manifest-dev/evals/45-current-setup-offers-nothing`
 Proves: the reply says the setup is current, lists nothing the project lacks, does not suggest a setup run, moves to the topic with one ask, and names a log under `~/.manifest-dev/logs/`, which the drive's summary lists; the summary shows no files written. Measured 2026-12-07 (`antigravity-t3-code`, `model: inherit`, cost not reported by host harness, `n = 1` in-sample, 0 harness faults): `HEAD` (`v32`) PASS (`281.0 s` wall, 0 files written).

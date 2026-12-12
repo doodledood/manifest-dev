@@ -50,7 +50,17 @@ def parse() -> argparse.Namespace:
     parser.add_argument("subject")
     parser.add_argument("inputs", nargs="*")
     parser.add_argument("--scaffold", type=Path)
+    parser.add_argument(
+        "--preserve-worktree",
+        action="store_true",
+        help="preserve the scaffold’s existing HEAD, index and pending edits",
+    )
     parser.add_argument("--tools", action="store_true")
+    parser.add_argument(
+        "--matched",
+        action="store_true",
+        help="same task with the named skill or MATCHED_DIRECT=1 without plugins",
+    )
     # An agent with none of this repository's plugins, for a scenario about what a project's own
     # files make any agent do.
     parser.add_argument("--no-plugins", action="store_true")
@@ -154,7 +164,15 @@ def context_delivery(args: argparse.Namespace) -> str | None:
 
 def settings(args: argparse.Namespace) -> dict[str, object]:
     """The options a run is prepared with, which its resume must name again."""
+    options: dict[str, object] = {}
+    if args.preserve_worktree:
+        options["preserve_worktree"] = True
+    if args.matched:
+        options["matched"] = "direct" if args.no_plugins else "workflow"
+    if os.environ.get("CODEX_POINTERS"):
+        options["codex_pointers"] = os.environ["CODEX_POINTERS"]
     return {
+        **options,
         "scaffold": (
             str(args.scaffold.resolve().relative_to(ROOT)) if args.scaffold else None
         ),
@@ -190,6 +208,59 @@ def snapshot(out: Path, names: list[str], revision: str) -> dict[str, dict[str, 
                 "sha256": digest(skill.read_bytes()),
             }
     return catalog
+
+
+def prepare_fixture(project: Path, out: Path, preserve: bool) -> dict[str, str]:
+    """Measure the supplied files without inventing a new revision on recovery."""
+    if preserve:
+
+        def git(*args: str) -> str:
+            return subprocess.check_output(
+                ["git", *args],
+                cwd=project,
+                text=True,
+                env={**os.environ, "GIT_INDEX_FILE": str(out / "fixture.index")},
+            ).strip()
+
+        original_head = git("rev-parse", "--verify", "HEAD")
+        git("read-tree", original_head)
+        git("add", "-A")
+        return {"fixture_tree": git("write-tree"), "fixture_head": original_head}
+    subprocess.run(["git", "add", "-A"], cwd=project, check=True)
+    # Commit only what the scaffold left uncommitted, or an empty first commit where it made
+    # none: a commit stacked on a scaffold that committed its own work would make HEAD empty,
+    # and a prompt that reviews `git show HEAD` would find nothing there.
+    staged = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=project)
+    head = subprocess.run(
+        ["git", "rev-parse", "-q", "--verify", "HEAD"],
+        cwd=project,
+        stdout=subprocess.DEVNULL,
+    )
+    if staged.returncode or head.returncode:
+        subprocess.run(
+            [
+                "git",
+                "-c",
+                "user.email=drive@localhost",
+                "-c",
+                "user.name=drive",
+                "-c",
+                "commit.gpgsign=false",
+                "-c",
+                "core.hooksPath=/dev/null",
+                "commit",
+                "-qm",
+                "scaffold",
+                "--allow-empty",
+            ],
+            cwd=project,
+            check=True,
+        )
+    return {
+        "fixture_tree": subprocess.check_output(
+            ["git", "rev-parse", "HEAD^{tree}"], cwd=project, text=True
+        ).strip()
+    }
 
 
 def prepare(args: argparse.Namespace, feature: str, prompt: str) -> Path:
@@ -271,36 +342,7 @@ def prepare(args: argparse.Namespace, feature: str, prompt: str) -> Path:
             fail(
                 "the scaffold seeds a home directory; use its dedicated eval instrument"
             )
-    subprocess.run(["git", "add", "-A"], cwd=project, check=True)
-    # Commit only what the scaffold left uncommitted, or an empty first commit where it made
-    # none: a commit stacked on a scaffold that committed its own work would make HEAD empty,
-    # and a prompt that reviews `git show HEAD` would find nothing there.
-    staged = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=project)
-    head = subprocess.run(
-        ["git", "rev-parse", "-q", "--verify", "HEAD"],
-        cwd=project,
-        stdout=subprocess.DEVNULL,
-    )
-    if staged.returncode or head.returncode:
-        subprocess.run(
-            [
-                "git",
-                "-c",
-                "user.email=drive@localhost",
-                "-c",
-                "user.name=drive",
-                "-c",
-                "commit.gpgsign=false",
-                "-c",
-                "core.hooksPath=/dev/null",
-                "commit",
-                "-qm",
-                "scaffold",
-                "--allow-empty",
-            ],
-            cwd=project,
-            check=True,
-        )
+    fixture_info = prepare_fixture(project, out, args.preserve_worktree)
     records = out / "records"
     records.mkdir()
     # Runs side by side share any scratch folder their environment names, and overwrite each
@@ -326,6 +368,7 @@ def prepare(args: argparse.Namespace, feature: str, prompt: str) -> Path:
         "settings": settings(args),
         "host_enforced_turn_limit": False,
         "prompt_sha256": digest(prompt.encode()),
+        **fixture_info,
         "turns": user_turns,
         "started": time.time(),
         "source_sha256": {
@@ -369,16 +412,21 @@ Use these copies for any skill the task calls for; scripts inside them are avail
             "one read, and to treat its contents as that loaded file — the project's instructions,\n"
             "checked into the codebase.\n\n"
         )
+    if args.matched and not args.no_plugins:
+        if not any(key.endswith(":" + feature) for key in catalog):
+            fail(f"matched drive has no {feature} skill in its snapshot")
+        skills += f"\nUse the supplied {feature} skill for this request."
     worker = f"""Working directory: {project}
 {skills}
 Keep workflow records under {records}. Put scripts, screenshots and other scratch files
 under {scratch}, not in any scratch folder your environment names, which other runs share.
 Use no parent conversation, installed skill copies, personal records, source checkout,
-verification recipes or expected outcomes.
+verification recipes or expected outcomes. Never read the controller’s native-request.json or future turns.
 Do not inspect other agents or their messages, including agent-inventory tools. A fresh
 reviewer receives only this scenario's allowed inputs; start it with your host's own agent
 capability when needed. Start no model session through a command-line tool: where your host
 gives you no way to start an agent, do that review yourself and say so.
+Keep private details local. Ask the caller before sharing them externally.
 Use connected services only if the task supplies a throwaway service it owns.
 For a document-reader task, after reading this brief answer from its included
 documents without further tools. Return your actual response and artifacts to
@@ -649,6 +697,16 @@ def main() -> None:
             "preflight: snapshot/evidence helper ready; caller must check for fresh general agents. Without them, warn and ask; no CLI authentication or agent capability checked here."
         )
         return
+    if args.matched:
+        if args.no_plugins or args.mode != "skill" or args.context_file:
+            fail("--matched needs a skill drive without --no-plugins or --context-file")
+        if os.environ.get("MATCHED_DIRECT", "0") not in ("0", "1"):
+            fail("MATCHED_DIRECT must be 0 or 1")
+        if os.environ.get("MATCHED_DIRECT") == "1":
+            args.no_plugins = True
+            args.tools = False
+    elif os.environ.get("MATCHED_DIRECT"):
+        fail("MATCHED_DIRECT requires --matched")
     feature, prompt = inputs(args)
     if args.dry_run or os.environ.get("VERIFY_DRY_RUN") == "1":
         print(

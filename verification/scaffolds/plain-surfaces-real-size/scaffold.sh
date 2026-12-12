@@ -140,6 +140,44 @@ MD
     ${pointers[@]+"${pointers[@]}"} | tail -n +3
 } >CLAUDE.md
 
+# The original recipe stays unchanged without CODEX_POINTERS. All three
+# Codex conditions share the same skill bodies and discovery paths.
+if [[ -n ${CODEX_POINTERS:-} ]]; then
+  mv .claude .agents
+  python3 - "$here/arms/a.md" "$CODEX_POINTERS" <<'PYTHON'
+import sys
+from pathlib import Path
+
+arm = sys.argv[2]
+if arm not in ("shipped", "none", "experimental"):
+    raise SystemExit("CODEX_POINTERS must be shipped, none or experimental")
+for name in ("README.md", "CLAUDE.md"):
+    path = Path(name)
+    text = path.read_text().replace("CLAUDE.md", "AGENTS.md").replace(".claude/skills", ".agents/skills")
+    if name == "README.md":
+        path.write_text(text)
+        continue
+    lines = text.splitlines(keepends=True)
+    keys = [i for i, line in enumerate(lines) if ".agents/skills/" in line and "principles" in line]
+    if len(keys) != 9 or keys != list(range(keys[0], keys[0]+9)):
+        raise SystemExit("expected one contiguous block of nine shipped pointers")
+    if arm == "none":
+        lines[keys[0]:keys[-1]+1] = []
+    elif arm == "experimental":
+        template = Path(sys.argv[1]).read_text().split('```markdown\n')[1].split('```')[0]
+        lead, item = template.rsplit("  - ", 1)
+        block = [lead]
+        for i in keys:
+            skill_path = lines[i].split("(`")[1].split("`)")[0]
+            area = Path(skill_path).parent.name.removesuffix("-principles")
+            detail = " — how any change here is carried out" if area == "delivery" else ""
+            row = item.strip().replace("<Area>", area.capitalize()).replace("<area>", area)
+            block.append("  - " + row.replace("<path to its SKILL.md>", skill_path) + detail + "\n")
+        lines[keys[0]:keys[-1]+1] = block
+    path.rename("AGENTS.md").write_text("".join(lines))
+PYTHON
+fi
+
 git -c user.name="Sam Okafor" -c user.email=sam@moorline.example add -A
 git -c user.name="Sam Okafor" -c user.email=sam@moorline.example commit -qm "docs: set up the project surfaces"
 

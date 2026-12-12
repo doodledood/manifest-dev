@@ -12,6 +12,14 @@ Thank you for your interest in contributing! This guide will help you add plugin
 6. **Test locally** before submitting
 7. **Submit a PR** with your plugin
 
+## When a new model arrives
+
+In this checkout, invoke `modernize-manifest-dev` with the model and host you
+want to assess. You can start without a patch. The skill investigates what
+still helps people make decisions, what impedes them and what needs a real
+comparison. It stops with a recommendation. See the
+[comparison protocol](verification/paired-runs/transfer.md) for running the cases.
+
 ## Plugin Development Process
 
 ### Step 1: Copy the Template

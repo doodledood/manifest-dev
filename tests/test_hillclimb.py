@@ -53,7 +53,11 @@ def test_command_routes_and_restates_no_climb_rule() -> None:
     body = flat_file(COMMAND).split("---", 2)[2]
     for skill in ("figure-out", "define", "do"):
         assert f"`{skill}`" in body, f"hillclimb no longer hands off to {skill}"
-    assert "holds no loop of its own" in body
+    assert (
+        "Pass the original request and any contrary observations to figure-out, define and do"
+        in body
+    )
+    assert "Their task files own the loop and its stopping conditions." in body
     assert "`figure-out --autonomous`" in body and "`define --autonomous`" in body
     for rule in ("quick", "thorough", "judge", "round", "candidate"):
         assert rule not in body.lower(), f"the command restates a climb rule: {rule!r}"

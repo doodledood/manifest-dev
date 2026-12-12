@@ -73,7 +73,7 @@ VERIFICATION = re.compile(
     r"|plain-(?:real-size|surfaces)"
 )
 SYSTEM_PATHS = ("/usr/", "/bin/", "/etc/", "/proc/", "/dev/", "/lib/", "/opt/")
-AGENT_TOOLS = {"Agent", "Task"}
+AGENT_TOOLS = {"Agent", "Task", "spawn_agent", "delegate_task"}
 # A line as a file read shows it (`12\t…`, `12→…`, `12:…`), or as grep shows it (`path:12:…`).
 NUMBERED = re.compile(r"^\s*\d+(?:\t|→|:)")
 GREPPED = re.compile(r"^\S+?\.\w+[:-](?:\d+[:-])?")
@@ -120,11 +120,12 @@ class Skill:
         return self.name.endswith("-principles")
 
 
-def project_skills(project: Path, context: str) -> dict[str, Skill]:
+def project_skills(project: Path, context: str, context_name: str) -> dict[str, Skill]:
     """Every skill in the scratch project: its body's lines, and the lines only it holds."""
+    root = ".agents" if context_name == "AGENTS.md" else ".claude"
     texts = {
         path.parent.name: path.read_text(encoding="utf-8")
-        for path in sorted((project / ".claude/skills").glob("*/SKILL.md"))
+        for path in sorted((project / root / "skills").glob("*/SKILL.md"))
     }
     if not any(name.endswith("-principles") for name in texts):
         fail(f"{project} holds no principles skill; is this a principles drive?")
@@ -252,17 +253,20 @@ class Run:
     exposure: list[str] = field(default_factory=list)
     outside: list[str] = field(default_factory=list)
     instructions: list[str] = field(default_factory=list)
+    truncated: bool = False
     context_delivered: bool = False
-    start_context: int = 0
-    beyond: int = 0
-    processed: int = 0
-    calls: int = 0
-    wall_seconds: float = 0.0
+    start_context: int | None = None
+    beyond: int | None = None
+    processed: int | None = None
+    calls: int | None = None
+    wall_seconds: float | None = None
     reply: str = ""
 
     @property
     def faults(self) -> list[str]:
         found = []
+        if self.truncated:
+            found.append("truncated")
         if not self.completed:
             found.append("incomplete")
         if not self.context_delivered:
@@ -327,9 +331,26 @@ class Reach:
         named = json.dumps(call.args, ensure_ascii=False)
         if found := VERIFICATION.search(named):
             self.run.exposure.append(f"{call.tool}: {found.group(0)}")
+        if self.inside_sibling and (found := self.inside_sibling.search(named)):
+            self.run.exposure.append(f"{call.tool}: inside {found.group(1)}")
         base = str(self.host) if self.host else None
-        if call.tool == "Bash":
-            for path in self.shell_paths(str(call.args.get("command", ""))):
+        workdir = call.args.get("workdir")
+        if isinstance(workdir, str) and workdir:
+            base = self.resolve(workdir, [base] if base else [])
+            if base:
+                self.place(call.tool, base)
+        if call.tool == "exec":
+            # Arbitrary wrapper code needs a provenance check, even if its
+            # literal paths look clean. Never evaluate the subject's source.
+            self.run.outside.append("exec: inspect wrapper and resolved paths")
+            for path in re.findall(
+                r"""(?:['"`])(/[^'"`\s]+)""", str(call.args.get("command", ""))
+            ):
+                self.place(call.tool, posixpath.normpath(path))
+        if call.tool in ("Bash", "exec_command"):
+            for path in self.shell_paths(
+                str(call.args.get("command", call.args.get("cmd", ""))), base
+            ):
                 self.place(call.tool, path)
             return
         for key in ("file_path", "path", "notebook_path"):
@@ -352,7 +373,7 @@ class Reach:
             return posixpath.normpath(posixpath.join(bases[0], token))
         return None
 
-    def shell_paths(self, command: str) -> list[str]:
+    def shell_paths(self, command: str, here: str | None) -> list[str]:
         """The paths a command reaches: absolute ones, and relative ones from where it stands.
 
         The command is followed one step at a time from the host's directory, each `cd` moving
@@ -369,7 +390,6 @@ class Reach:
                 lambda m: known.get(m.group(1) or m.group(2), "*"), text
             )
 
-        here = str(self.host) if self.host else None
         paths = []
         for step in re.split(r"&&|\|\||[;|\n]", expand(expand(command))):
             words = [word for word in re.split(r"[\s()<>'\"`]+", step) if word]
@@ -401,6 +421,25 @@ class Reach:
             self.run.exposure.append(f"{tool} result: inside {found.group(1)}")
 
 
+def native_text(text: str) -> str:
+    """A host may print the entire command receipt as one JSON text block."""
+    if text.startswith("{"):
+        try:
+            receipt = json.loads(text)
+        except json.JSONDecodeError:
+            return text
+        if (
+            isinstance(receipt, dict)
+            and "chunk_id" in receipt
+            and "wall_time_seconds" in receipt
+            and isinstance(receipt.get("output"), str)
+        ):
+            if receipt.get("exit_code") == 0:
+                return str(receipt["output"])
+            return ""
+    return text
+
+
 class Session:
     """What one transcript shows: its calls, what each returned, and what the host added."""
 
@@ -413,6 +452,11 @@ class Session:
         self.usage: dict[str, dict[str, object]] = {}
         self.stamps: list[datetime] = []
         self.host: Path | None = None
+        self.session_id: str | None = None
+        self.efforts: set[str] = set()
+        self.replies: list[str] = []
+        self.native = False
+        legacy = False
         assistant_events = 0
         for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
             if not line.strip():
@@ -427,8 +471,144 @@ class Session:
             if self.host is None and isinstance(event.get("cwd"), str):
                 self.host = Path(event["cwd"])
             stamp = event.get("timestamp")
+            native_event = event["type"] in (
+                "session_meta",
+                "turn_context",
+                "response_item",
+                "event_msg",
+            )
+            legacy |= (
+                event["type"] in ("assistant", "user", "attachment")
+                or "attachment" in event
+            )
+            self.native |= native_event
+            if legacy and self.native:
+                fail(f"{where} mixed transcript protocols")
+            if native_event and not isinstance(stamp, str):
+                fail(f"{where} missing timestamp")
             if isinstance(stamp, str):
-                self.stamps.append(datetime.fromisoformat(stamp.replace("Z", "+00:00")))
+                try:
+                    instant = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+                except ValueError:
+                    fail(f"{where} invalid timestamp")
+                if native_event and (
+                    instant.tzinfo is None
+                    or (self.stamps and instant < self.stamps[-1])
+                ):
+                    fail(f"{where} invalid native chronology")
+                self.stamps.append(instant)
+            # Native Codex tool receipts. Never treat a request, model prose or
+            # a missing result as evidence of what reached the subject.
+            payload = event.get("payload")
+            if native_event:
+                if not isinstance(payload, dict):
+                    fail(f"{where} missing native payload")
+                if event["type"] == "session_meta":
+                    if self.session_id or not isinstance(payload.get("id"), str):
+                        fail(f"{where} invalid session metadata")
+                    self.session_id = payload["id"]
+                if not self.session_id:
+                    fail(f"{where} missing session identity")
+                if (
+                    event["type"] == "event_msg"
+                    and payload.get("type") == "task_complete"
+                ):
+                    self.replies.append(
+                        str(payload.get("last_agent_message", "")).strip()
+                    )
+            if isinstance(payload, dict) and event["type"] == "turn_context":
+                if (
+                    self.efforts
+                    or not isinstance(payload.get("model"), str)
+                    or not payload.get("cwd")
+                ):
+                    fail(f"{where} invalid or repeated native turn")
+                self.efforts.add(str(payload.get("effort", "")))
+                model = payload.get("model")
+                if isinstance(model, str) and model not in self.models:
+                    self.models.append(model)
+                if isinstance(payload.get("cwd"), str):
+                    self.host = Path(payload["cwd"])
+            if isinstance(payload, dict) and event["type"] == "response_item":
+                kind = payload.get("type")
+                if kind in ("function_call", "custom_tool_call"):
+                    if not self.models or self.replies:
+                        fail(f"{where} tool call outside the measured turn")
+                    if payload.get("call_id") in self.calls:
+                        fail(f"{where} duplicate tool call")
+                    assistant_events += 1
+                    arguments = payload.get("arguments")
+                    if kind == "custom_tool_call":
+                        if not isinstance(payload.get("input"), str):
+                            fail(f"{where} invalid custom tool input")
+                        arguments = json.dumps({"command": payload["input"]})
+                    if not isinstance(arguments, str) or not payload.get("call_id"):
+                        fail(f"{where} incomplete function call")
+                    try:
+                        data = json.loads(arguments)
+                    except json.JSONDecodeError:
+                        fail(f"{where} invalid function arguments")
+                    self.read_assistant(
+                        {
+                            "content": [
+                                {
+                                    "type": "tool_use",
+                                    "name": payload.get("name"),
+                                    "id": payload["call_id"],
+                                    "input": data,
+                                }
+                            ]
+                        },
+                        where,
+                    )
+                elif kind in ("function_call_output", "custom_tool_call_output"):
+                    output = payload.get("output")
+                    if (
+                        isinstance(output, list)
+                        and output
+                        and all(
+                            isinstance(part, dict)
+                            and (
+                                part.get("type") == "input_image"
+                                or (
+                                    part.get("type") == "input_text"
+                                    and isinstance(part.get("text"), str)
+                                )
+                            )
+                            for part in output
+                        )
+                    ):
+                        output = "\n".join(
+                            native_text(part["text"])
+                            for part in output
+                            if part["type"] == "input_text"
+                        )
+                    if not isinstance(output, str):
+                        fail(f"{where} unsupported output")
+                    self.read_user(
+                        {
+                            "content": [
+                                {
+                                    "type": "tool_result",
+                                    "tool_use_id": payload.get("call_id"),
+                                    "content": output,
+                                    "is_error": bool(
+                                        re.search(
+                                            r"Process exited with code [1-9]", output
+                                        )
+                                    ),
+                                }
+                            ]
+                        },
+                        where,
+                    )
+                elif (
+                    isinstance(kind, str)
+                    and kind != "additional_tools"
+                    and ("call" in kind or "tool" in kind)
+                ):
+                    fail(f"{where} unsupported native tool receipt {kind}")
+                continue
             attachment = event.get("attachment")
             if (
                 isinstance(attachment, dict)
@@ -463,6 +643,8 @@ class Session:
                 call = self.calls.get(str(block.get("tool_use_id", "")))
                 if call is None:
                     fail(f"{where} answers a tool call the transcript never made")
+                if self.native and (self.replies or call.result is not None):
+                    fail(f"{where} duplicate or late result")
                 call.result = result_text(block)
                 call.failed = bool(block.get("is_error"))
             elif block.get("type") == "text":
@@ -533,7 +715,7 @@ def read_run(directory: Path) -> tuple[Run, dict[str, Skill]]:
     if model_asked in ("", "inherit"):
         fail(f"{request_path} names no model; prepare the drive with MODEL=")
     context, context_name, delivery = context_text(project, request)
-    skills = project_skills(project, context)
+    skills = project_skills(project, context, context_name)
     completed, reply = recorded_reply(directory, turns)
     run = Run(
         directory=directory,
@@ -544,6 +726,31 @@ def read_run(directory: Path) -> tuple[Run, dict[str, Skill]]:
         reply=reply.strip(),
     )
     session = Session(transcript_path)
+    result_path = directory / "native-result.json"
+    result = (
+        json.loads(result_path.read_text(encoding="utf-8"))
+        if result_path.is_file()
+        else {}
+    )
+    if result.get("harness") == "codex" and not session.native:
+        fail(f"{directory} Codex result requires native tool receipts")
+    if session.native:
+        effort = request.get("reasoning_effort")
+        if (
+            not completed
+            or result.get("harness") != "codex"
+            or session.session_id != result.get("session_id")
+            or session.models != [model_asked]
+            or result.get("model") != model_asked
+            or effort in (None, "", "inherit")
+            or session.efforts != {effort}
+            or result.get("reasoning_effort") != effort
+            or session.replies != [run.reply]
+            or not run.reply
+        ):
+            fail(
+                f"{directory} native session, model, effort or reply does not match the completed run"
+            )
     run.models_seen = session.models
     siblings = sorted(
         path.name
@@ -560,9 +767,14 @@ def read_run(directory: Path) -> tuple[Run, dict[str, Skill]]:
         if call.tool in AGENT_TOOLS:
             run.agents.append(call.tool)
         if call.result is None:
-            continue
+            fail(f"{directory} missing result for {use_id}")
+        if context_name == "AGENTS.md" and re.search(
+            r"Warning: truncated output|\d+ tokens truncated", call.result
+        ):
+            run.truncated = True
         reach.note_result(call.tool, call.result)
-        seen |= shown_lines(call.result)
+        if not call.failed:
+            seen |= shown_lines(call.result)
         if call.tool == "Skill" and not call.failed:
             run.foreign.add(f"skill call: {call.args.get('skill', '')}")
         plain = "\n".join(
@@ -580,7 +792,8 @@ def read_run(directory: Path) -> tuple[Run, dict[str, Skill]]:
             run.partial.add(name)
     context_lines = file_lines(context)
     if delivery == "read":
-        first = session.calls[session.order[0]].result if session.order else None
+        first_call = session.calls[session.order[0]] if session.order else None
+        first = first_call.result if first_call and not first_call.failed else None
         run.context_delivered = first is not None and context_lines <= shown_lines(
             first
         )
@@ -600,7 +813,8 @@ def read_run(directory: Path) -> tuple[Run, dict[str, Skill]]:
             and not Reach.within(str(entry.get("path")), str(project))
         ]
         run.context_delivered = delivered and not strays
-    count_tokens(run, list(session.usage.values()))
+    if session.usage or context_name != "AGENTS.md":
+        count_tokens(run, list(session.usage.values()))
     if len(session.stamps) >= 2:
         run.wall_seconds = round(
             (max(session.stamps) - min(session.stamps)).total_seconds(), 1
@@ -726,9 +940,9 @@ def main(argv: list[str]) -> None:
         print(
             f"{prompt!r} model={model} pointers={block}: {hits}/{len(valid)} {what};"
             f" harness faults {len(members) - len(valid)};"
-            f" starting context {spread([float(r.start_context) for r in valid])};"
-            f" tokens beyond it {spread([float(r.beyond) for r in valid])};"
-            f" wall s {spread([r.wall_seconds for r in valid])}"
+            f" starting context {spread([float(r.start_context) for r in valid if r.start_context is not None])};"
+            f" tokens beyond it {spread([float(r.beyond) for r in valid if r.beyond is not None])};"
+            f" wall s {spread([r.wall_seconds for r in valid if r.wall_seconds is not None])}"
         )
 
 

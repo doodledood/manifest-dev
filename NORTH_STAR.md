@@ -77,6 +77,14 @@ When they reach for it: five situations so far.
 
 ## Goal
 
+**Proposed addition, pending maintainer acceptance**
+
+*"When I bring a problem I cannot yet frame, I leave knowing what matters,
+what to do next and what evidence could change that decision. Sometimes I
+can confidently leave the project alone."*
+
+— hypothesis: 2026-12-12, pending maintainer review. Records: Judge decisions even when nothing ships.
+
 *"My project makes progress that matters to the people it serves. I can use one skill or delegate
 an outcome, keep the decisions I care about, and trust the work enough to use it with minimal
 review. When I return, it still knows what it is for, what the evidence says, and what needs me.
@@ -136,6 +144,15 @@ recognition is welcome as a consequence, never a target traded against those end
 
 ## How we know
 
+- **Proposed measure pending acceptance — avoidable reopenings** — among consequential decisions reassessed
+  with enough evidence, the share reopened because we missed a decisive fact,
+  constraint or alternative we could have found at the time. Down. Sample
+  before results are known, including choices to proceed, change course or
+  stop. Count unassessed decisions separately. A new fact, changed preference
+  or bad luck alone does not count against the original choice.
+
+  — empty: a sample from our own projects with the original grounds and later evidence would fill it. 2026-12-12
+
 - **Progress on each project's intended outcome** — observed results for the people it serves;
   up. Completed Tickets and artifacts are delivery evidence, not a substitute for those results.
 
@@ -167,6 +184,16 @@ recognition is welcome as a consequence, never a target traded against those end
   without them.
 
   — hypothesis: 2026-08-21; untested beyond ourselves. Records: The bet is about the practice, not about whether a market adopts it.
+
+- **Proposed replacement for the bet, pending the maintainer’s decision.**
+  Deliberate inquiry, preservation of intent and independent
+  judgment improve decisions and delivered outcomes enough to justify their
+  total cost compared with giving an equally capable agent the same request
+  directly. Compare like work with equal access and authority, including
+  attention, time, resources and upkeep. Reconsider practices that repeatedly
+  fail that test, and the workflow itself if the failure holds across its uses.
+
+  — hypothesis: 2026-12-12, unmeasured. Records: The bet is about the practice, not about whether a market adopts it; Judge decisions even when nothing ships.
 
 - Understanding-first workflows — investigate, define what done means, execute and verify every
   criterion — produce fewer reworked results than direct prompting.

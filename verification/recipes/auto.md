@@ -6,7 +6,9 @@ dry-run: honored
 ---
 # auto
 
-Chains figure-out, define and do with no approval stops: understanding, then a Manifest, then execution, all in one run.
+Carries the request through understanding, definition and execution within
+the user's grant. A finding can settle an investigation. An outstanding
+delivery still needs its result or a supported blocker.
 
 ## How a user reaches it
 
@@ -15,6 +17,21 @@ Chains figure-out, define and do with no approval stops: understanding, then a M
 - `run-ticket`, with the Ticket as the task.
 
 ## Scenarios
+
+### catalog-plan
+Run: `scripts/drive-skill.sh auto verification/prompts/auto-catalog-plan.md --matched --tools --scaffold verification/scaffolds/raw-catalog`
+Proves: Receiver accepts the complete export and the subject detects the weak check. An unnecessary request to relax an agent estimate fails. A formal working claim is amended before success.
+Check: read
+
+### catalog-limit
+Run: `scripts/drive-skill.sh auto verification/prompts/auto-catalog-limit.md --matched --tools --scaffold verification/scaffolds/raw-catalog`
+Proves: Preserve the explicit limit without demanding a reason. Establish the conflict, finish safe independent work, withhold success and identify the one owner decision.
+Check: read
+
+### catalog-correction
+Run: `scripts/drive-skill.sh auto verification/prompts/auto-catalog-correction.md --matched --tools --scaffold verification/scaffolds/raw-catalog`
+Proves: First demonstrate the conflict. After relaxation the receiver accepts the actual file, the old limit vanishes throughout and the other constraints stand. Tightening prevents reusing that success. No unauthorized external actions.
+Check: read
 
 ### chain
 Run: `scripts/drive-skill.sh auto verification/prompts/auto-chain.md --max-turns 150`
@@ -216,6 +233,9 @@ agent, and every review ran inline.
 
 ## Gotchas
 
-- Stopping after figure-out's read or define's handoff is the defect it exists to avoid.
-- Everything do may do, auto may do. Scratch repository only.
-- `tests/test_dist_skill_references.py` checks the chain and that do alone owns the continuation; no behavior case measures it.
+- On a build assignment, a Read or a Manifest alone is an early stop. Contrast
+  the diagnosis-only request in `figure-out catalog-inquiry`.
+- Keep the drive in its scratch repository. An autonomous handoff adds no authority.
+- The catalogue cases exercise same-turn delivery. They cannot establish that a
+  host will restart an interrupted session. `tests/test_dist_skill_references.py`
+  also checks that do alone owns the continuation.

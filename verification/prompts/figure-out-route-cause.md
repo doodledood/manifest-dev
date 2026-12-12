@@ -1,0 +1,1 @@
+A dispatch monitor reports late handoffs almost entirely in depot East after a new scanner rolled out. Two incident summaries blame the scanner. Investigate autonomously and recommend what to do. Read only. All the evidence available to you is in this project.

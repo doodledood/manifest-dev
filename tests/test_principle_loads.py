@@ -772,3 +772,193 @@ def test_the_blind_file_leaves_out_a_faulted_run(tmp_path: Path) -> None:
     assert "fold it into the Friday round-up" in replies and "send it" not in replies
     key = json.loads((tmp_path / "blind.key.json").read_text())
     assert [entry["run"] for entry in key.values()] == [str(sound)]
+
+
+def test_codex_tool_results_are_required_without_inventing_usage(
+    tmp_path: Path,
+) -> None:
+    run = make_run(tmp_path, [], model="probe")
+    proj = project(tmp_path)
+    (proj / ".claude").rename(proj / ".agents")
+    context = CONTEXT.replace(".claude/", ".agents/")
+    (proj / "CLAUDE.md").rename(proj / "AGENTS.md").write_text(context)
+    request = run / "native-request.json"
+    fields = json.loads(request.read_text())
+    fields["context_file"].update(
+        path="AGENTS.md", sha256=hashlib.sha256(context.encode()).hexdigest()
+    )
+    fields["reasoning_effort"] = "max"
+    request.write_text(json.dumps(fields))
+    result_path = run / "native-result.json"
+    result_record = json.loads(result_path.read_text())
+    result_record.update(
+        harness="codex", session_id="subject", model="probe", reasoning_effort="max"
+    )
+    result_path.write_text(json.dumps(result_record))
+    trace = run / "records/host-transcript.jsonl"
+    events: list[dict[str, Any]] = [
+        {
+            "type": "turn_context",
+            "payload": {"cwd": str(proj), "model": "probe", "effort": "max"},
+        }
+    ]
+    for key, name, text in (
+        ("a", "AGENTS.md", context),
+        ("b", ".agents/skills/membership-principles/SKILL.md", BODY),
+    ):
+        events.extend(
+            [
+                {
+                    "type": "response_item",
+                    "payload": {
+                        "type": "function_call",
+                        "name": "exec_command",
+                        "arguments": json.dumps({"cmd": f"cat {name}"}),
+                        "call_id": key,
+                    },
+                },
+                {
+                    "type": "response_item",
+                    "payload": {
+                        "type": "function_call_output",
+                        "call_id": key,
+                        "output": text,
+                    },
+                },
+            ]
+        )
+
+    def record(entries: list[dict[str, Any]]) -> None:
+        rows = [
+            {"type": "session_meta", "payload": {"id": "subject"}},
+            *entries,
+            {
+                "type": "event_msg",
+                "payload": {
+                    "type": "task_complete",
+                    "last_agent_message": result_record["turns"][0]["reply"],
+                },
+            },
+        ]
+        trace.write_text(
+            "\n".join(
+                json.dumps({"timestamp": f"2026-12-11T10:00:{n:02d}Z", **e})
+                for n, e in enumerate(rows)
+            )
+        )
+
+    record(events)
+    row = graded(run)
+    assert not row["faults"]
+    assert row["loaded"] == ["membership-principles"]
+    assert row["processed"] is row["calls"] is None
+    assert row["wall_seconds"] == 6
+    record([{**events[0], "timestamp": None}, *events[1:]])
+    assert "timestamp" in grade(run).stderr
+    trace.write_text(json.dumps(answer(model="probe")))
+    assert "Codex result requires native" in grade(run).stderr
+    record([*events, answer()])
+    assert "mixed transcript" in grade(run).stderr
+    record([*events, *events[1:]])
+    assert "duplicate" in grade(run).stderr
+    for key, value in (("model", "probe-next"), ("effort", "low")):
+        record(
+            [
+                {**events[0], "payload": {**events[0]["payload"], key: value}},
+                *events[1:],
+            ]
+        )
+        assert "does not match" in grade(run).stderr
+    record(events)
+    for key, value in (
+        ("session_id", "other"),
+        ("model", "probe-next"),
+        ("reasoning_effort", "low"),
+    ):
+        result_path.write_text(json.dumps({**result_record, key: value}))
+        assert "does not match" in grade(run).stderr
+    result_path.write_text(json.dumps(result_record))
+    sibling = str(run.parent / SIBLING / "project")
+    args = events[-2]["payload"]["arguments"]
+    events[-2]["payload"]["arguments"] = json.dumps(
+        {"cmd": "cat SKILL.md", "workdir": sibling}
+    )
+    record(events)
+    assert "exposure" in graded(run)["faults"]
+    events[-2]["payload"]["arguments"] = args
+    for event in events[1:]:
+        part = event["payload"]
+        if "arguments" in part:
+            part.update(
+                type="custom_tool_call", name="exec", input=part.pop("arguments")
+            )
+        else:
+            part.update(
+                type="custom_tool_call_output",
+                output=[
+                    {"type": "input_text", "text": "OK"},
+                    {
+                        "type": "input_text",
+                        "text": json.dumps(
+                            {
+                                "chunk_id": "123",
+                                "wall_time_seconds": 1,
+                                "exit_code": 0,
+                                "output": part["output"],
+                            }
+                        ),
+                    },
+                    {"type": "input_image", "image_url": "data:"},
+                ],
+            )
+    record(events)
+    assert graded(run)["loaded"] == ["membership-principles"]
+    wrapper = events[-2]["payload"]["input"]
+    events[-2]["payload"][
+        "input"
+    ] = f'tools.exec_command({{workdir:"{sibling}",cmd:"cat SKILL.md"}})'
+    record(events)
+    assert "exposure" in graded(run)["faults"]
+    events[-2]["payload"]["input"] = wrapper
+    events[-1]["payload"]["output"][0][
+        "text"
+    ] = "Warning: truncated output (original token count: 7200)"
+    record(events)
+    assert "truncated" in graded(run)["faults"]
+    events[-1]["payload"]["output"][0]["text"] = "OK"
+    events[-1]["payload"]["output"][1]["text"] = json.dumps(
+        {"chunk_id": "123", "wall_time_seconds": 1, "exit_code": 1, "output": BODY}
+    )
+    record(events)
+    assert not graded(run)["loaded"]
+    record(events[:-1])
+    assert "missing result" in grade(run).stderr
+
+
+def test_codex_pointer_conditions_only_change_context(tmp_path: Path) -> None:
+    import os
+
+    fixture = REPO_ROOT / "verification/scaffolds/plain-surfaces-real-size/scaffold.sh"
+    snapshots = []
+    for arm in ("shipped", "none", "experimental"):
+        scratch = tmp_path / arm
+        scratch.mkdir()
+        subprocess.run(
+            ["bash", str(fixture)],
+            cwd=scratch,
+            env={**os.environ, "CODEX_POINTERS": arm, "HOME": str(tmp_path)},
+            check=True,
+        )
+        text = (scratch / "AGENTS.md").read_text()
+        assert not (scratch / "CLAUDE.md").exists()
+        assert text.count(".agents/skills/") == (0 if arm == "none" else 9)
+        assert ("changing anything in the project" in text) == (arm == "shipped")
+        assert ("asked only in conversation counts" in text) == (arm == "experimental")
+        snapshots.append(
+            {
+                p.relative_to(scratch): p.read_bytes()
+                for p in scratch.rglob("*")
+                if p.is_file() and ".git" not in p.parts and p.name != "AGENTS.md"
+            }
+        )
+    assert snapshots[0] == snapshots[1] == snapshots[2]

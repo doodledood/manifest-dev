@@ -93,9 +93,17 @@ def test_a_thread_resolved_without_a_fix_is_verified_and_reopened() -> None:
             in text
         ), path
         assert (
-            "| Disposition | Unresolved thread | Thread someone else resolved |" in text
-        )
-        assert "Reopen it, post the reply; keep it pending." in text, path
+            "revisit a thread we resolved when a change or new evidence calls our disposition into question"
+            in text
+        ), path
+        assert "An unchanged fix stays settled." in text, path
+        assert (
+            "| Disposition | Unresolved thread | Resolved thread in scope |" in text
+        ), path
+        assert (
+            "| `needs-our-pushback` | Post the reply; keep it pending. | Reopen it, post the reply; keep it pending. |"
+            in text
+        ), path
     for path in _copies("review-pr-thread-verify/SKILL.md"):
         text = _text(path)
         assert "whether the thread is resolved, and by whom" in text, path
@@ -112,7 +120,13 @@ def test_a_resolved_thread_has_an_end_after_our_pushback() -> None:
     """
     for path in _copies("review-pr/SKILL.md"):
         text = _text(path)
-        assert "Such a resolved thread is verified once per invocation" in text, path
+        assert (
+            "A resolved thread in scope is verified once per invocation" in text
+        ), path
+        assert (
+            "only when a reply, a commit touching its range, or a new resolution arrived after the checkpoint that recorded its disposition"
+            in text
+        ), path
         assert (
             "Someone resolved it again after our pushback, with no fix or reply since: leave it"
             " resolved and post nothing" in text

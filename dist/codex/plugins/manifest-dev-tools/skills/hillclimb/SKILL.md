@@ -9,9 +9,9 @@ Hill-climb the target the arguments name toward the goal they state, in the requ
 with any measure or results from real use they bring. With no target given or inferable, halt with
 usage.
 
-This command holds no loop of its own: it is the same request made to figure-out, define and do,
-whose task files for climbs say what a climb owes. Tell each that this is a hill-climb on the
-target, and pass the request as given. A climb continuing an earlier one names that climb's
+Pass the original request and any contrary observations to figure-out, define
+and do as a hill-climb. Their task files own the loop and its stopping conditions.
+A climb continuing an earlier one names that climb's
 Manifest or record, found through the execution logs that name this target or the record the
 requester points to.
 

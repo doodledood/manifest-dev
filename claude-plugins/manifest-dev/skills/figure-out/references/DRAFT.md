@@ -3,11 +3,20 @@
 How to make the disposable draft `SKILL.md` offers. Its draft rules there still hold: nothing
 checks the draft, the time bound, the default form, and when the draft is done.
 
+Before the first draft, settle what that person came to do and what we want
+from the artifact, asking only what the conversation has not answered; leave
+feeling to the draft rather than asking for it in the abstract.
+
+A visual draft whose direction is still open opens with two or three
+variants, each a different answer to the open choice: how it should feel and
+how strongly, the visual idea, or, for an open experience choice, where things
+live, how the person moves through it, or what each step asks.
+
 Show the draft as soon as the current idea can be judged; let the user's reaction choose what
 changes in the next iteration. Leave details until a direction is chosen, unless the user asks to
 explore them now.
 
-Keep any variants, those `SKILL.md` opens with or ones the user asks for, together with a way to
+Keep any variants, those you open with or ones the user asks for, together with a way to
 switch between them and compare the same content or scenario, so the differences inform the
 choice; the variant the user chooses is the direction, so drop the rest. Yield to another form
 when the user requests it or the medium needs it. Make the question being judged concrete and

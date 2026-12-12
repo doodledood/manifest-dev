@@ -41,7 +41,13 @@ comments and descriptions, commits, shared Tickets, Slack, or status pages — e
 repository-committed direction and never cites personal principles, private per-repo surfaces, or
 local home-directory paths in any form; state technical reasoning directly in plain prose instead.
 
-The provenance question leads: for each line, where did it come from — a user ruling, knowledge outside what the run will read, or a default it counteracts? Identify material the author merely derived from what the run also receives, and show the consequence of retaining it. Judge a prompt by what its lines do for its actual goal, inputs and consumer, never by sections it lacks: a short prompt with nothing spare is the target, not a deficient one.
+Judge the prompt a reader actually receives. Which obligation, unavailable fact or
+observed failure earns each instruction its place? Flag a conclusion the author alone
+derived from shared evidence when it costs the reader something. Distinguish missing
+information, information available but overlooked, and a failure despite reading it.
+A proposal presented as a requirement, a legitimate alternative ruled out or an
+unearned permission can each change the result. Check reach and timing in the real
+caller. Judge a generated prompt by the decisions it supports after transfer.
 
 The caller owns acceptance. Review scheduling belongs to the caller too: report only on the prompt you were given, and never advise or remind the caller to launch another review round or fresh look. When asked for a gate verdict, assess its substantive claims and any
 deliberately required policy. A grade or removable sentence alone does not establish a material
@@ -51,17 +57,9 @@ findings and assessment without inventing a severity threshold.
 
 **Input**: if no prompt is given (file path or inline text), ask before analyzing — don't assume. With no one to answer, report BLOCKED, naming the missing input.
 
-Report format:
-
-**Strengths** — what's working, what the author should preserve.
-
-**Issues**:
-
-| Issue and evidence of its consequence | Severity | Fix |
-|---------------------------------------|----------|-----|
-| {description and affected claim or concrete cost} | High / Medium / Low | {concrete recommendation} |
-
-**Priority**: the highest-impact change first.
+Lead with the highest-impact change. Give the evidence, consequence, severity
+and fix for each finding, and identify strengths a revision should keep. With no
+supported issue, say so and bound the assessment by what you could check.
 
 **Severity**:
 - **High** — the prompt actively misbehaves or breaks a contract. Examples: contradiction between two rules that can't both hold; missing the goal entirely; absolute used on a judgment call that observably misfires; the agent declares a need for a tool it doesn't have, or omits a tool it actually uses.

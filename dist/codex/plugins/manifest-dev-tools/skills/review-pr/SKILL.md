@@ -48,13 +48,21 @@ local home-directory paths in any form; state technical reasoning directly in pl
 
 ## One-Shot Pass
 
-Every invocation, including non-`--loop`, performs one complete PR-state advance:
+Ground each pass in GitHub state and the current checkout. It owes three results
+within the caller's authority. In an advice-only assignment every write below, in references and on loop wakes
+becomes a proposed action in the local summary. Leave GitHub untouched, including
+replies, resolutions, reviews and approvals. Review approval, a passing check and permission to publish or merge are distinct.
 
-1. **Advance our existing threads.** For every thread *Per-Thread Verification* covers, run that verification and act on its disposition. Post needed thread replies, resolve terminal threads, reopen a resolved one whose concern still stands, and leave genuinely pending threads open.
-2. **Verify the change.** **Manifest mode** (`--manifest`): load `references/MANIFEST_MODE.md` and follow it to verify the manifest contract against the PR head — the generic reviewer fleet is skipped entirely. **No-manifest mode:** run the generic reviewer fleet over the review range (*Review range*, below). In **both** modes, include the judgment pass (below) under its continuation rule.
-3. **Post outcomes.** Submit new surviving findings as a single GitHub review with decision `comment`. Thread replies are posted on their existing threads, not as new review comments. End with the cycle summary below.
-
-Each invocation starts from GitHub state and the current checkout.
+- **Existing threads.** Every thread covered by *Per-Thread Verification* has a
+  supported disposition. Reply where needed, resolve terminal threads, reopen a
+  resolved concern that still stands and leave genuinely pending threads open.
+- **Change assessment.** In **Manifest mode** (`--manifest`), follow
+  `references/MANIFEST_MODE.md` against the PR head instead of the generic
+  reviewer fleet. In **no-manifest mode**, the fleet covers the review range.
+  Both owe the judgment pass under its continuation rule.
+- **Outcomes.** Post surviving new findings in a single GitHub review with
+  decision `comment`. Replies belong on the existing thread. End with the cycle
+  summary below, distinguishing proposed actions from confirmed ones.
 
 **An invocation always verifies the change.** Choosing to run review-pr again is the operator's call — often a risky change worth a second read, under a different model — so a fresh invocation reviews the head even when we already reviewed it and nothing has moved since. The review range is then the full PR diff, and the prune below is what keeps the pass to whatever it has new to add: a second read that simply concurs posts nothing.
 
@@ -64,7 +72,7 @@ The one unchanged-head skip is a `--loop` wake after that invocation's first pas
 
 ## Per-Thread Verification
 
-This verification covers every unresolved thread we authored or replied to, and every thread opened by our finding that someone other than this account resolved — a resolution says nothing about whether the concern is gone, so it is verified like a reply. Such a resolved thread is verified once per invocation: on a `--loop` wake, only when a reply, a commit touching its range, or a new resolution arrived after the checkpoint that recorded its disposition. A resolved judgment-marked thread is recovered by *Judgment continuation* instead. For each, invoke the `review-pr-thread-verify` skill. Supply the evidence for that thread:
+This verification covers every unresolved thread we authored or replied to, and every thread opened by our finding that someone other than this account resolved — a resolution says nothing about whether the concern is gone, so it is verified like a reply. Also revisit a thread we resolved when a change or new evidence calls our disposition into question. An unchanged fix stays settled. A resolved thread in scope is verified once per invocation: on a `--loop` wake, only when a reply, a commit touching its range, or a new resolution arrived after the checkpoint that recorded its disposition. A resolved judgment-marked thread is recovered by *Judgment continuation* instead. For each, invoke the `review-pr-thread-verify` skill. Supply the evidence for that thread:
 
 - The original finding: anchor, body, review commit/head SHA, and concrete concern.
 - Whether the thread is resolved, and by whom.
@@ -77,7 +85,7 @@ This verification covers every unresolved thread we authored or replied to, and 
 
 It returns exactly one disposition, a short reason, and a drafted reply where the disposition calls for one; for judgment, also the current recommendation and whether the discussion is settled. Preserve that assessment in the cycle summary even after resolving the thread. Act on it:
 
-| Disposition | Unresolved thread | Thread someone else resolved |
+| Disposition | Unresolved thread | Resolved thread in scope |
 |---|---|---|
 | `addressed-by-fix` | Resolve it, posting the reply only if one was drafted. | Leave it resolved, posting the reply only if one was drafted. |
 | `addressed-by-valid-reply` | Post the concession, then resolve. | Post the concession; leave it resolved. |

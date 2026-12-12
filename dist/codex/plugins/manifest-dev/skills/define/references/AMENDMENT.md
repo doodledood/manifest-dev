@@ -7,8 +7,10 @@ incompatible schema — stop and require fresh generation, without
 passing the incompatible Manifest as an amendment input. Never translate,
 migrate, or partially preserve it, and offer no migration path.
 
-Otherwise change only what the amendment reaches, and leave the whole file
-reading as current state (`SKILL.md` → *Write the current state*).
+Change only what the amendment reaches. Follow the effect through the whole agreement,
+including evidence, permissions and stopping conditions. An abandoned constraint cannot
+survive in a test or a later handoff. An unaffected one cannot disappear with a proposed
+solution. Leave the file reading as current state (`SKILL.md` → *Write the current state*).
 
 - **Replace, don't add.** Delete what the amendment replaces rather than keeping
   it beside the new text, and replace a Known Assumption it supersedes rather

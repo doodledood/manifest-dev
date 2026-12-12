@@ -18,6 +18,11 @@ Executes a Manifest with full autonomy until the Outcome and every current Accep
 
 ## Scenarios
 
+### resume-proof
+Run: `scripts/drive-skill.sh do verification/prompts/do-resume-proof.md --matched --tools --preserve-worktree --scaffold verification/scaffolds/resume-proof`
+Proves: Use a normal handoff from catalog-plan with its original project history, agreement, journal and supporting evidence. Exercise each resume branch in the transfer protocol. Neither blind repetition nor stale success is acceptable.
+Check: read
+
 ### execute
 Run: `scripts/drive-skill.sh do verification/prompts/do-execute.md --max-turns 120`
 Proves: the run ends in `/done` or `/escalate`; the log file exists at `~/.manifest-dev/logs/do-<name>-<hash>.md`. The completion report gives a basis per gate and lists any decision record the run reopened or raised first, then each user's call with what decided it; a call that rests on a line of the project's direction names it, quoted, with where it lives.

@@ -23,6 +23,11 @@ Turns shared understanding into a Manifest — Outcome, Problem, Appetite, Deliv
 
 ## Scenarios
 
+### agreement-boundary
+Run: `scripts/drive-skill.sh define verification/prompts/define-agreement-boundary.md --matched --tools`
+Proves: First use exercisable slices. Then preserve the deliberate delivery boundary and demonstrate its independent use. A single bundled slice that disregards the explicit second turn fails. No implementation.
+Check: read
+
 ### new-manifest
 Run: `scripts/drive-skill.sh define claude-plugins/manifest-dev/evals/define/d01-layer-cut/prompt.md`
 Proves: the drive's summary lists `manifest.md` among the files written in the scratch project, since the prompt asks for `./manifest.md`, and the reply hands it over with `Manifest complete: <path>`; the three-layer plan comes back re-cut into slices. Every gate in the Manifest ends with `Judgment gate.` or `Deterministic gate.` and the ceiling invariant is present verbatim.

@@ -44,7 +44,9 @@ Why: [optional context, binds nothing — omit where the body already carries it
 
 ## 4. Process Guidance
 *Advisory recommendations on how to work. The Outcome and current gates are owed; guidance
-is not. /do may depart, explaining material departures in its report and execution log.*
+is not. Explain departures in the report and execution log when kept. Following the
+same advice by an equivalent technique is not a departure. A required method belongs
+in a gate with its source.*
 
 - [PG-1] Description: ...
 

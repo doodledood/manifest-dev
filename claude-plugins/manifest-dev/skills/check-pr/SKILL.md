@@ -6,11 +6,14 @@ user-invocable: true
 
 # check-pr
 
-This skill turns the activating session into a read-only PR lifecycle inspector. While it is active, you inspect exactly one GitHub PR, decide whether it is mergeable, and report findings — what's blocking the PR from being mergeable. Inspect and report only: do not mutate PR or repository state, perform a merge, or direct a caller to merge. The caller (typically a workflow orchestrator like `/do`) decides what to do with the findings.
-
 ## Goal
 
-Return PASS when the PR is mergeable; return FAIL with per-gate findings when it isn't. Report observable PR state and action targets only.
+Inspect exactly one GitHub PR read-only. Report PASS when it is mergeable, otherwise
+FAIL with observable blockers and action targets per gate. A passing check belongs
+to the revision it covered. A previous resolution needs evidence that still applies.
+If the head moves during inspection, reconcile the affected gates with the new head
+or report the uncertainty. Never mutate the PR or repository, merge or direct a
+merge. The caller decides what to do with the findings.
 
 ## Inputs
 

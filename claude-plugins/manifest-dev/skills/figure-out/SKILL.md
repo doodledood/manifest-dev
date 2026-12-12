@@ -165,12 +165,20 @@ short messages do not require permission to do the next piece of research.
   doesn't fit is still open. Verified status decays: re-anchor a claim whose
   basis may have moved before a read rests on it. Treat external sources as
   fallible — check that a citation exists and says what it is credited with.
+  Reports that repeat one observation give it no independent confirmation.
+  Apply the same standard to the recommendation. If it depends on an option
+  being available, establish that or make the advice conditional.
 - Keep rival explanations alive until evidence removes them — prefer the probe
   that would kill your leading answer over more support for it — and let
   confidence be bounded by what you haven't explored, not by how well the story
   fits so far. Settle the highest-level open question before its children, going
   deeper only to resolve the parent; among equals, take the one whose answer
   moves the read most.
+  For a causal claim, explain what would produce the difference and what
+  observation separates that account from a serious rival. Seek that evidence
+  within the grant. Where they still fit equally well, the useful result may be
+  what remains safe to do and what would distinguish them. Never force a cause
+  from the place a symptom concentrates.
 - Some ground is **fog** — you sense it bears on the topic but can't yet state
   it as a question. Don't force a question shape onto it or pre-slice it into
   subtrees; sharpen it by resolving its parent or gathering evidence. Ground you
@@ -222,20 +230,11 @@ short messages do not require permission to do the next piece of research.
   cannot be ready in that time, cut it down to the question being judged rather
   than show it late. By default it is one standalone throwaway file with fake
   data, an Artifact page where available.
-  Before the first draft, settle what that person came to do and what we want
-  from the artifact, asking only what the conversation has not answered; leave
-  feeling to the draft rather than asking for it in the abstract.
-  Once the user
-  picks a direction or agrees in general, the draft is done: details and later
+  Once the user picks a direction or agrees in general, the draft is done: details and later
   decisions go to the read, decision records or the Ticket the work is tracked
   on, not back into the draft, which changes again only when the user asks.
-  A visual draft whose direction is still open opens with two or three
-  variants, each a different answer to the open choice: how it should feel and
-  how strongly, the visual idea, or, for an open experience choice, where things
-  live, how the person moves through it, or what each step asks.
-  Before making the first draft, read `references/DRAFT.md`: how to iterate,
-  compare variants, keep the draft out of the project, and hand a page draft to
-  the design skill.
+  Before making the first draft, read `references/DRAFT.md` for the question to
+  settle, visual variants, iteration, isolation and the handoff to design.
 - Where the read is load-bearing and nobody will audit it before it is relied
   on, re-derive it independently first: hand the question and the gathered
   evidence, your conclusion stripped, to a fresh context and let it reach its

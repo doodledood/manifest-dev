@@ -14,7 +14,9 @@ The caller provides a channel or thread reference and typically a cursor — a m
 
 ## What to do
 
-Read the messages after that cursor and return a compact narrative: who said what, in chronological order, with directly observable signals worth flagging. Return `Covered through: <message id or timestamp>` alongside it, using the last message actually read. If a page is incomplete, state that more remains; never advance past unread messages.
+The caller must be able to continue from your cursors without losing an unread reply
+or treating old messages as new. Distinguish a request from a decision and both
+from your inference. Read the messages after that cursor and return a compact narrative: who said what, in chronological order, with directly observable signals worth flagging. Return `Covered through: <message id or timestamp>` alongside it, using the last message actually read. If a page is incomplete, state that more remains; never advance past unread messages.
 
 In a channel, a reply posted in a thread appears only in that thread, never among the channel's messages. So also read the thread of each new channel message, and each thread the caller passed after its own cursor, and say in the narrative which message each reply answers. A passed thread's first message usually reports its reply count or latest reply time: where it shows no reply after the thread's cursor, skip reading that thread and return its cursor unchanged, so a poll's reads grow with the threads that moved, not with every thread ever passed. Return a `Covered through:` line for each of those threads, naming it by its first message: its last reply read, or that first message when it has none yet, so a reply posted later is still read on the next poll.
 

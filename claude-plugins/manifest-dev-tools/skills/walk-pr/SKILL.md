@@ -44,7 +44,12 @@ local home-directory paths in any form; state technical reasoning directly in pl
 
 **Reader model.** The reviewer lives in the repo but has zero context on *this PR*. Codebase vocabulary is shared ground; **vocabulary the PR introduces is not** — new types, modes, modules, domain terms need explicit introduction before downstream content uses them.
 
-**Attention contract.** Every mode of this skill serves the same contract: high-level orientation first, one idea active at a time, and depth — rationale, code, diffs, long text — only when the reviewer asks for it. In chat that is the one-SC/one-topic discipline below; in canvas it is a visual map with everything textual behind taps. Whenever a presentation choice arises, the failure to avoid is the text wall: never put more in front of the reviewer than the current idea needs.
+**Attention contract.** A reviewer new to this change should know which
+decision they face, what would change for a user and what evidence could
+reverse their call. Keep one idea active at a time. Let them choose depth,
+including rationale, code and diffs. Carry settled answers through the walk.
+A later change reopens only what it affects. Talking through a response
+does not authorize posting it.
 
 **Open with orientation.** Present a **PR primer** before the change overview: a one-paragraph problem statement in workflow vocabulary, plus — only when load-bearing — a concept glossary (workflow-level definitions, not type signatures), a component sketch, or a reading hint. Then a categorized overview (load-bearing vs scaffolding/data, biggest-signal-first); skip both on trivial diffs.
 

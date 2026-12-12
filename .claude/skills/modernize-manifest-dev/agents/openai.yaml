@@ -1,0 +1,4 @@
+interface:
+  display_name: "Modernize Manifest Dev"
+  short_description: "Evaluate Manifest Dev on a new model"
+  default_prompt: "Use $modernize-manifest-dev to investigate whether a new model changes how Manifest Dev should work."

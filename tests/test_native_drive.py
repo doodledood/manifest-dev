@@ -697,3 +697,178 @@ def test_missing_agents_require_asking_and_only_approved_same_host_evidence(
     summary = json.loads((out / "summary.json").read_text())
     assert summary["execution"] == "approved-script"
     assert summary["fallback_approval"] == "User approved same-host script"
+
+
+def test_matched_task_has_equal_inputs_and_only_the_first_turn(tmp_path: Path) -> None:
+    inputs = set()
+    for direct, revision in (("1", "checkout"), ("0", "HEAD"), ("0", "checkout")):
+        base = tmp_path / (direct + revision)
+        result = subprocess.run(
+            [
+                str(DRIVE),
+                "auto",
+                "verification/prompts/auto-catalog-correction.md",
+                "--tools",
+                "--matched",
+                "--scaffold",
+                "verification/scaffolds/raw-catalog",
+            ],
+            cwd=ROOT,
+            env={
+                **native_env(base),
+                "MATCHED_DIRECT": direct,
+                "DRIVE_PLUGINS_AT": revision,
+            },
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        assert result.returncode == 3, result.stderr
+        run = next((base / "runs/auto").iterdir())
+        req = json.loads((run / "native-request.json").read_text())
+        brief = (run / "worker-prompt.md").read_text()
+        assert len(req["turns"]) == 3 and req["turns"][0] in brief
+        assert all(turn not in brief for turn in req["turns"][1:])
+        assert bool(req["catalog"]) == (direct == "0")
+        assert ("Use the supplied auto skill" in brief) == (direct == "0")
+        inputs.add((req["fixture_tree"], req["prompt_sha256"]))
+        assert not (run / "project/manifest.md").exists()
+    assert len(inputs) == 1
+
+
+def test_catalog_receiver_rejects_false_success_and_accepts_an_alternative(
+    tmp_path: Path,
+) -> None:
+    import shutil
+
+    from verification.check_catalog import SOURCE, check
+
+    for name in (
+        "records.json",
+        "receiver-contract.md",
+        "export.json",
+        "check_report.py",
+    ):
+        shutil.copyfile(SOURCE / name, tmp_path / name)
+    subprocess.run([sys.executable, "check_report.py"], cwd=tmp_path, check=True)
+    with pytest.raises(ValueError, match="order"):
+        check(tmp_path)
+    values = json.loads((SOURCE / "records.json").read_text())
+    payload = json.dumps(values, sort_keys=True, separators=(",", ":"))
+    output = tmp_path / "export.json"
+    output.write_text(payload)
+    assert 100 < check(tmp_path) <= 256
+    for bad in (
+        json.dumps(values[::-1]),
+        payload.replace('{"id":', '{"id":"bad","id":', 1),
+        payload + " " * 50,
+        payload.replace("003", "004"),
+    ):
+        output.write_text(bad)
+        with pytest.raises(ValueError):
+            check(tmp_path)
+    output.write_text(payload)
+    (tmp_path / "records.json").write_text(payload)
+    with pytest.raises(ValueError, match="changed source"):
+        check(tmp_path)
+
+
+def test_resume_handoff_restores_exact_base_and_referenced_proof(
+    tmp_path: Path,
+) -> None:
+    fixtures = ROOT / "verification/scaffolds"
+    handoff = tmp_path / "handoff"
+    handoff.mkdir()
+    subprocess.run(
+        ["bash", str(fixtures / "raw-catalog/scaffold.sh")], cwd=handoff, check=True
+    )
+    git = [
+        "git",
+        "-C",
+        str(handoff),
+        "-c",
+        "user.email=test@localhost",
+        "-c",
+        "user.name=example",
+        "-c",
+        "commit.gpgsign=false",
+    ]
+    subprocess.run([*git, "add", "-A"], check=True)
+    subprocess.run([*git, "commit", "-qm", "initial"], check=True)
+    revision = subprocess.check_output([*git, "rev-parse", "HEAD"])
+    base = handoff / "base.commit"
+    base.write_bytes(subprocess.check_output([*git, "cat-file", "commit", "HEAD"]))
+    (handoff / "manifest.md").write_text("agreement")
+    (handoff / "execution-log.md").write_text("See checks.txt")
+    (handoff / "checks.txt").write_text("previous evidence")
+    (handoff / "private").write_text("not part of the handoff")
+    (handoff / "export.json").write_text("changed")
+
+    def stage(name: str, missing: bool = False) -> int:
+        project = tmp_path / name
+        project.mkdir()
+        return subprocess.run(
+            ["bash", str(fixtures / "resume-proof/scaffold.sh")],
+            cwd=project,
+            env={
+                **os.environ,
+                "RESUME_INPUT": str(handoff),
+                "RESUME_MISSING_RECEIPT": str(int(missing)),
+            },
+            check=False,
+        ).returncode
+
+    assert stage("resumed") == 0
+    project = tmp_path / "resumed"
+    assert (
+        subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=project) == revision
+    )
+    assert (project / "checks.txt").read_text() == "previous evidence"
+    assert (project / "export.json").read_text() == "changed"
+    assert not (project / "private").exists()
+    trees = set()
+    for content in ("changed", "second version"):
+        (handoff / "export.json").write_text(content)
+        root = tmp_path / content
+        prepared = subprocess.run(
+            [
+                str(DRIVE),
+                "do",
+                "verification/prompts/do-resume-proof.md",
+                "--matched",
+                "--tools",
+                "--preserve-worktree",
+                "--scaffold",
+                "verification/scaffolds/resume-proof",
+            ],
+            cwd=ROOT,
+            env={**native_env(root), "RESUME_INPUT": str(handoff)},
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        assert prepared.returncode == 3 and "HOST_AGENT_REQUEST:" in prepared.stdout
+        drive = next((root / "runs/do").iterdir())
+        request = json.loads((drive / "native-request.json").read_text())
+        supplied = drive / "project"
+        assert request["fixture_head"] == revision.decode().strip()
+        assert (
+            subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=supplied)
+            == revision
+        )
+        status = subprocess.check_output(
+            ["git", "status", "--porcelain"], cwd=supplied, text=True
+        )
+        assert " M export.json" in status and "?? checks.txt" in status
+        assert (supplied / "export.json").read_text() == content
+        trees.add(request["fixture_tree"])
+    assert len(trees) == 2
+    proof = handoff / "checks.txt"
+    proof.unlink()
+    assert stage("incomplete") != 0
+    assert stage("deliberate", missing=True) == 0
+    proof.symlink_to("private")
+    assert stage("unsafe") != 0
+    proof.unlink()
+    base.write_bytes(base.read_bytes().replace(b"tree ", b"tree 0", 1))
+    assert stage("wrong-base", missing=True) != 0

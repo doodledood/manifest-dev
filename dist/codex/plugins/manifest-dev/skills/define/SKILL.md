@@ -35,10 +35,12 @@ read committed repository surfaces only). For a project not opted out via `mode.
 on disk, is missing or older than setup-project's newest, without stopping to update, and record it as an
 `ASM-*` entry. Record each offer flagged upstream as its own `ASM-*` entry, so the completion report names it.
 
-figure-out reaches understanding of the problem; this skill makes the agreement executable.
-Keep the intended result and hard requirements distinct from the agent's revisable operational
-choices. Resolve a missing user decision only where it changes that agreement; choose the
-representation and methods yourself, recording material assumptions in `ASM-*`.
+A fresh executor with the Manifest and normal project access must be able to solve the
+right problem without reconstructing this conversation. Preserve what changed the decision,
+who can change it again, and how to tell a better solution from an attractive failure.
+Approval of a plan does not turn your estimates into requirements or grant a later action.
+Keep a deliberate requirement even if the user gave no reason for it. Resolve a missing
+decision only where it changes the agreement. Choose methods within your authority.
 
 Where the host offers a question-selection capability — a way to put a question
 to the user as options to pick from, with room to answer in their own words —
@@ -251,6 +253,10 @@ That gives a floor that isn't ceremony:
   any others" — sourced like any other chosen specific; state its limits, and
   share evidence across gates that inspect the same surface. Representative evidence never turns an explicit
   universal requirement into a sampled one.
+- The agreement fails if a result can pass every listed check and still miss the user's
+  purpose. Ground the Outcome evidence in actual use. When a plausible alternative would
+  serve that purpose better, leave it open unless the source rules it out. This is a test
+  of the agreement, never a demand to build two solutions.
 - Check that the gates can hold **together** within the stated scope and operating
   conditions. Settle open-ended horizons and competing resource or performance
   demands before handoff, with proposed bounds grounded in the intended use and

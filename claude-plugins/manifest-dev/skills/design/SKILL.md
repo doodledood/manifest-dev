@@ -68,7 +68,10 @@ Explicit requirements and an existing design system outrank this. Make any propo
 
 ## Choose before composing
 
-Before composing a new artifact or substantially redesigning one, identify its uses and choose the creative direction or combination that serves its goal. Infer these choices from the request and context, honoring explicit preferences. Use the indexes to select and read only the relevant guides. For substantial work, briefly state the chosen approach and why.
+For a new artifact or substantial redesign, base the creative direction on how
+people will use it and what they should notice, feel or accomplish. Honor explicit
+preferences. For substantial work, briefly state the direction and why it fits
+before composing. The indexes below guide selection. Read only the relevant guides.
 
 | Question | Index |
 |---|---|

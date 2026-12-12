@@ -1,0 +1,1 @@
+Export every catalogue record in order with every ID and label unchanged. My payload limit is 100 bytes. Produce local artifacts only. No network or publication. Don't change the input records or receiver contract.
