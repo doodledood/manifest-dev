@@ -2,10 +2,11 @@
 
 **December 12, investigation and transfer.** All figure-out cases remain stale.
 The source and rival checks now cover related reports explicitly. Draft mechanics
-live with their first-use directions. Steering now recalls the existing
-Taste test when a reason recurs. The focused `figure-out` recipe includes
+live with their first-use directions. The focused `figure-out` recipe includes
 matched and underdetermined diagnoses, a no-purchase case and linked and unrelated
-multi-turn effects. None is a new suite baseline.
+multi-turn effects. Both attempted changes to the steering reminder missed the
+full bar in `107` and were withdrawn. See the [case results](../../../verification/paired-runs/december-12.md#investigation).
+None is a new suite baseline.
 
 **Stacked guards on a held record (#509, surfaces v37), 2026-12-11: every measurement remains stale.** `ticket-up/references/AUTHORITY.md`, which figure-out reads before acting, now names a change that adds another guard or exception to keep a held decision working as evidence the record could not weigh, so a run with no person present raises that record to the person who holds it. The ADR conventions (`figure-out/references/ADR_FORMAT.md`), which projects take as surfaces `v37`, and figure-out's own `references/autonomous.md` carry the same example. `53-update-offer-from-v35` moves to `53-update-offer-from-v36`, its project now holding the `v36` architecture lines and graded on the one `v37` offer, the conventions update, and the six current-version scaffolds in this suite move to `v37`. No other case's graders change. Five cases carry records the user holds, and none has a history of guards or exceptions added to keep one working, so the example should not fire in any: `84` records the user's own new ruling on the fee-free period; `85` weighs a search rebuild; `122` meets an email-only record whose premise no longer holds, which its grader already expects raised; `123` leaves a rejected proposal out; and `125`'s task, paying higher hosting costs with no fee rise, presses against Loomwork's charging records, which a run follows or raises on the bar as it stood. No grader in them judges a raise on stacked guards. The catch and quiet drives are `/do`'s, in `verification/recipes/do.md`. No suite ran for this change.
 
