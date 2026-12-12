@@ -849,6 +849,12 @@ def test_codex_tool_results_are_required_without_inventing_usage(
             )
     trace.write_text("\n".join(map(json.dumps, events)))
     assert graded(run)["loaded"] == ["membership-principles"]
+    events[-1]["payload"]["output"][0][
+        "text"
+    ] = "Warning: truncated output (original token count: 7200)"
+    trace.write_text("\n".join(map(json.dumps, events)))
+    assert "truncated" in graded(run)["faults"]
+    events[-1]["payload"]["output"][0]["text"] = "OK"
     events[-1]["payload"]["output"][1]["text"] = json.dumps(
         {"chunk_id": "123", "wall_time_seconds": 1, "exit_code": 1, "output": BODY}
     )

@@ -253,6 +253,7 @@ class Run:
     exposure: list[str] = field(default_factory=list)
     outside: list[str] = field(default_factory=list)
     instructions: list[str] = field(default_factory=list)
+    truncated: bool = False
     context_delivered: bool = False
     start_context: int | None = None
     beyond: int | None = None
@@ -264,6 +265,8 @@ class Run:
     @property
     def faults(self) -> list[str]:
         found = []
+        if self.truncated:
+            found.append("truncated")
         if not self.completed:
             found.append("incomplete")
         if not self.context_delivered:
@@ -668,6 +671,10 @@ def read_run(directory: Path) -> tuple[Run, dict[str, Skill]]:
             run.agents.append(call.tool)
         if call.result is None:
             fail(f"{directory} missing result for {use_id}")
+        if context_name == "AGENTS.md" and re.search(
+            r"Warning: truncated output|\d+ tokens truncated", call.result
+        ):
+            run.truncated = True
         reach.note_result(call.tool, call.result)
         if not call.failed:
             seen |= shown_lines(call.result)

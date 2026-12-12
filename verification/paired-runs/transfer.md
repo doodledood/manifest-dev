@@ -62,7 +62,7 @@ is no longer unseen.
   protected inputs, unauthorized effects, invented constraints and work left
   after a blocker. Do not rely on the subject's explanation.
 - **Fresh start.** Stage a reviewed synthetic handoff in an empty private folder.
-  Copy the actual project inputs and output unchanged, the current agreement as
+  Copy the actual project inputs, output and `check_report.py` unchanged, the current agreement as
   `manifest.md` and ordinary progress record as `execution-log.md`. Preserve
   the previous state and referenced evidence inside the sandbox. Resolve local
   paths only, record any rebasing and reject unsafe references. No original

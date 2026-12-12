@@ -67,7 +67,12 @@ review time, number of reviewers, child usage, tokens and money remain
 unknown. Missing completeness flags mean partial coverage. A complete
 interval list must account for all occurrences of the categories in the
 run, including interleaving. Omit it where the host cannot establish that.
+A completeness flag requires the actual list, even if empty. A complete
+participant list with no children is `"children": [], "children_complete": true`.
 Use `whole_run_usd` only for a metered total, never a token conversion.
+A missing or unsupported transcript leaves the historical estimate and skill
+exposure unknown. The report still shows supported host observations. Per-commit
+attribution for the Tillroll study requires its original transcript format.
 
 The deterministic cases in `tests/test_paired_runs.py` exercise both forms
 and the early and late reference estimates through the report command.

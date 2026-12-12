@@ -61,7 +61,7 @@ What the original heuristic counted (verification/recipes/auto.md → *Paired co
 - **Closing line**: the last `Cost: wall …` line `/do` wrote to its execution log
   (`do/references/LOG.md` → *The closing line*), read from the newest Markdown file under
   `records/` or at the top of `project/` that holds one, beside the counts the transcript shows for
-  the same run: the agents it started (`Agent` or `Task` tool calls) to check the line's count.
+  the same run. A tool request is not confirmation that a reviewer started.
 """
 
 from __future__ import annotations
@@ -683,7 +683,11 @@ def observed_activity(usage: dict[str, Any]) -> dict[str, Any]:
             raise ValueError("activity outside the run")
         intervals[kind].append((start, stop))
 
-    complete = supported and activity.get("intervals_complete") is True
+    complete = (
+        supported
+        and isinstance(activity.get("intervals"), list)
+        and activity.get("intervals_complete") is True
+    )
 
     def elapsed(spans: list[tuple[int, int]]) -> float | None:
         if not spans and not complete:
@@ -703,7 +707,10 @@ def observed_activity(usage: dict[str, Any]) -> dict[str, Any]:
             raise ValueError("missing child id")
         if children.setdefault(child_id, child) != child:
             raise ValueError("conflicting child id")
-    complete_children = activity.get("children_complete") is True
+    complete_children = (
+        isinstance(activity.get("children"), list)
+        and activity.get("children_complete") is True
+    )
     reviewers = [c for c in children.values() if c.get("role") == "reviewer"]
     roles_known = all(c.get("role") in ("reviewer", "other") for c in children.values())
 
@@ -769,12 +776,7 @@ def comparison_inputs(request: dict[str, Any], usage: dict[str, Any]) -> dict[st
 def grade(run: Path, task: str | None) -> dict[str, Any]:
     records = run / "records"
     transcript = records / "host-transcript.jsonl"
-    if not transcript.is_file():
-        raise ValueError(f"{transcript} is missing: the host has not recorded this run")
-    events = list(_events(transcript))
-    calls, first, last = tool_calls(events)
-    at = phases(calls, first, last, run)
-    model = _model_calls(events)
+    events = list(_events(transcript)) if transcript.is_file() else []
     usage_path = records / "host-usage.json"
     usage = (
         json.loads(usage_path.read_text(encoding="utf-8"))
@@ -782,42 +784,64 @@ def grade(run: Path, task: str | None) -> dict[str, Any]:
         else {}
     )
     request = json.loads((run / "native-request.json").read_text(encoding="utf-8"))
-    review = review_calls(calls, at.build, run / "project")
+    if not events and not usage:
+        raise ValueError("neither a transcript nor usage receipts are available")
+    observed = observed_activity(usage)
     result: dict[str, Any] = {
         "run": run.name,
         "plugins_from": request.get("plugins_from"),
-        "model_requested": usage.get("model_requested"),
-        "model": usage.get("host_meta", {}).get("pickedEffortModel"),
+        "model_requested": usage.get("model_requested", request.get("model")),
+        "model": usage.get("model")
+        or usage.get("host_meta", {}).get("pickedEffortModel"),
         "starting_tokens": starting_tokens(events),
         "tokens": usage.get("tokens"),
         "tool_uses": usage.get("tool_uses"),
         "host_duration_seconds": (
-            round(usage["duration_ms"] / 1000, 1) if "duration_ms" in usage else None
+            round(usage["duration_ms"] / 1000, 1)
+            if usage.get("duration_ms") is not None
+            else None
         ),
         "comparison": comparison_inputs(request, usage),
-        "observed": observed_activity(usage),
-        "reference_estimate_v1": {
-            "review_code_calls": len(review),
-            "dimensions_per_call": [len(dims) for dims in review],
-            "dimension_loads": sum(len(dims) for dims in review),
-            **time_split(calls, at),
-            **{
-                k: (
-                    v
-                    if model
-                    and all(
-                        e.get("message", {}).get("usage")
-                        for e in events
-                        if e.get("type") == "assistant"
-                    )
-                    else None
-                )
-                for k, v in token_split(model, at).items()
-            },
-            "agent_calls": sum(1 for call in calls if call.name in AGENT_TOOLS),
-        },
-        "foreign_skills": foreign_skills(calls, run),
+        "observed": observed,
+        "reference_estimate_v1": None,
+        "foreign_skills": None,
         "self_report": closing_line(run),
+    }
+    # v1 needs the original event protocol. A Codex trace, missing transcript or
+    # mixed schema can still supply measured totals but cannot establish zero reads.
+    legacy = any(
+        e.get("type") in ("assistant", "user") and "timestamp" in e for e in events
+    )
+    if not legacy or any(
+        e.get("type") in ("turn_context", "response_item") for e in events
+    ):
+        if task is not None:
+            raise ValueError("commit attribution needs a timestamped legacy transcript")
+        return result
+    calls, first, last = tool_calls(events)
+    at = phases(calls, first, last, run)
+    model = _model_calls(events)
+    review = review_calls(calls, at.build, run / "project")
+    result["foreign_skills"] = foreign_skills(calls, run)
+    result["reference_estimate_v1"] = {
+        "review_code_calls": len(review),
+        "dimensions_per_call": [len(dims) for dims in review],
+        "dimension_loads": sum(len(dims) for dims in review),
+        **time_split(calls, at),
+        **{
+            k: (
+                v
+                if model
+                and all(
+                    e.get("message", {}).get("usage")
+                    for e in events
+                    if e.get("type") == "assistant"
+                )
+                else None
+            )
+            for k, v in token_split(model, at).items()
+        },
+        "agent_calls": sum(1 for call in calls if call.name in AGENT_TOOLS),
     }
     if task is not None:
         checks = hidden_checks(run / "project")

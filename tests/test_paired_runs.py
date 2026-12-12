@@ -539,6 +539,7 @@ def test_partial_starts_and_inline_work_are_not_inferred_from_tools(
         [],
         activity={
             "intervals": [receipt],
+            "children": [],
             "intervals_complete": True,
             "children_complete": True,
         },
@@ -551,3 +552,38 @@ def test_partial_starts_and_inline_work_are_not_inferred_from_tools(
             [],
             activity={"intervals": [receipt, dict(receipt, end_ms=700000)]},
         )
+
+
+def test_receipts_survive_missing_and_unsupported_transcripts(tmp_path: Path) -> None:
+    _report(
+        tmp_path,
+        [],
+        model="example",
+        tokens=230,
+        activity={
+            "intervals_complete": True,
+            "children_complete": True,
+            "token_scope": "whole_run",
+        },
+    )
+    path = tmp_path / "records/host-transcript.jsonl"
+    for receipt in (
+        None,
+        {
+            "type": "turn_context",
+            "timestamp": "2026-12-01T00:00:01Z",
+            "payload": {"model": "example"},
+        },
+    ):
+        if receipt is None:
+            path.unlink()
+        else:
+            path.write_text(json.dumps(receipt))
+        result = _grade(tmp_path)
+        assert result["reference_estimate_v1"] is None
+        assert result["foreign_skills"] is None
+        assert result["observed"]["reviewer_starts"] is None
+        assert result["observed"]["review_and_repair_seconds"] is None
+        assert result["observed"]["whole_run_tokens"] == 230
+        assert result["host_duration_seconds"] == 600
+        assert result["model"] == "example"
