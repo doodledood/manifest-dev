@@ -188,7 +188,11 @@ project work: it keeps the recipes whose paths it touches and runs them as
 Spend effort where it can change the verdict. Account for each obligation from the
 start, including on resumption. Recover the last supported state from the current
 Manifest, work, log and available receipts. If they disagree, establish which claims
-are affected before relying on them. A changed label, new session or repeated reminder
+are affected before relying on them. Matching hashes identify what was checked.
+They cannot replace missing proof. Where a verdict points to unavailable evidence
+and only a summary remains, recover the evidence, verify that obligation again
+or leave it open. Keep the work whose support still holds.
+A changed label, new session or repeated reminder
 alone calls for no repeat work. An unchanged label alone cannot establish freshness.
 When the completion conditions hold, stop verifying and give the required terminal report.
 
