@@ -184,7 +184,9 @@ def tool_calls(
                 text = json.dumps(arguments, ensure_ascii=False)
                 name = block["name"]
                 field = SHELL_COMMAND.get(name)
-                command = str(arguments.get(field, "")) if field else ""
+                command = arguments.get(field) if field else ""
+                if field and (not isinstance(command, str) or not command.strip()):
+                    raise ValueError(f"invalid {name} shell command")
                 started[block["id"]] = (name, text, command, stamp)
             elif event.get("type") == "user" and block.get("type") == "tool_result":
                 finished[block.get("tool_use_id", "")] = (stamp, _result_text(block))

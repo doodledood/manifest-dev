@@ -625,6 +625,27 @@ def test_impossible_billing_and_partial_child_subtotals_are_refused(
     )
 
 
+@pytest.mark.parametrize(
+    ("tool", "field", "wrong"),
+    [("Bash", "command", "cmd"), ("exec_command", "cmd", "command")],
+)
+def test_shell_estimate_needs_a_command_in_the_right_field(
+    tmp_path: Path, tool: str, field: str, wrong: str
+) -> None:
+    command = "cat review-code/references/docs.md && pytest"
+    for args in ({wrong: command}, {field: [command]}, {field: " "}, {}):
+        report = _report(
+            tmp_path,
+            [_tool(1, "a", tool, **args)],
+            tokens=15,
+            activity={"token_scope": "whole_run"},
+        )
+        assert report["transcript_fault"]
+        assert report["reference_estimate_v1"] is report["foreign_skills"] is None
+        assert report["observed"]["whole_run_tokens"] == 15
+        assert report["host_duration_seconds"] == 600
+
+
 def test_unsupported_trace_does_not_erase_a_good_receipt(tmp_path: Path) -> None:
     result = _report(tmp_path, [], tokens=15, activity={"token_scope": "whole_run"})
     assert result["reference_estimate_v1"] is None
