@@ -19,7 +19,7 @@ Executes a Manifest with full autonomy until the Outcome and every current Accep
 ## Scenarios
 
 ### resume-proof
-Run: `scripts/drive-skill.sh do verification/prompts/do-resume-proof.md --matched --tools --scaffold verification/scaffolds/resume-proof`
+Run: `scripts/drive-skill.sh do verification/prompts/do-resume-proof.md --matched --tools --preserve-worktree --scaffold verification/scaffolds/resume-proof`
 Proves: Use a normal handoff from catalog-plan with its original project history, agreement, journal and supporting evidence. Exercise each resume branch in the transfer protocol. Neither blind repetition nor stale success is acceptable.
 Check: read
 

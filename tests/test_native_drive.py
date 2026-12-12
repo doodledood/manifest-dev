@@ -826,6 +826,43 @@ def test_resume_handoff_restores_exact_base_and_referenced_proof(
     assert (project / "checks.txt").read_text() == "previous evidence"
     assert (project / "export.json").read_text() == "changed"
     assert not (project / "private").exists()
+    trees = set()
+    for content in ("changed", "second version"):
+        (handoff / "export.json").write_text(content)
+        root = tmp_path / content
+        prepared = subprocess.run(
+            [
+                str(DRIVE),
+                "do",
+                "verification/prompts/do-resume-proof.md",
+                "--matched",
+                "--tools",
+                "--preserve-worktree",
+                "--scaffold",
+                "verification/scaffolds/resume-proof",
+            ],
+            cwd=ROOT,
+            env={**native_env(root), "RESUME_INPUT": str(handoff)},
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        assert prepared.returncode == 3 and "HOST_AGENT_REQUEST:" in prepared.stdout
+        drive = next((root / "runs/do").iterdir())
+        request = json.loads((drive / "native-request.json").read_text())
+        supplied = drive / "project"
+        assert request["fixture_head"] == revision.decode().strip()
+        assert (
+            subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=supplied)
+            == revision
+        )
+        status = subprocess.check_output(
+            ["git", "status", "--porcelain"], cwd=supplied, text=True
+        )
+        assert " M export.json" in status and "?? checks.txt" in status
+        assert (supplied / "export.json").read_text() == content
+        trees.add(request["fixture_tree"])
+    assert len(trees) == 2
     proof = handoff / "checks.txt"
     proof.unlink()
     assert stage("incomplete") != 0

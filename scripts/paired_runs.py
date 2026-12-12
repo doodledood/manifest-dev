@@ -814,6 +814,8 @@ def comparison_inputs(request: dict[str, Any], usage: dict[str, Any]) -> dict[st
             )
         ),
     }
+    if request.get("settings", {}).get("preserve_worktree"):
+        inputs["fixture_head"] = request.get("fixture_head")
     return {
         "inputs": inputs,
         "unknown": [
@@ -840,6 +842,21 @@ def _legacy_trace(
                     message.get("content"), list
                 ):
                     return None
+                if not message["content"]:
+                    return None
+                for block in message["content"]:
+                    if not isinstance(block, dict) or not isinstance(
+                        block.get("type"), str
+                    ):
+                        return None
+                    if block["type"] == "tool_use" and (
+                        not isinstance(block.get("id"), str)
+                        or not block["id"]
+                        or not isinstance(block.get("name"), str)
+                        or not block["name"]
+                        or not isinstance(block.get("input"), dict)
+                    ):
+                        return None
                 has_assistant = True
         return tool_calls(events) if has_assistant else None
     except (ValueError, KeyError, AttributeError, TypeError):

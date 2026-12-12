@@ -627,6 +627,14 @@ def test_unsupported_trace_does_not_erase_a_good_receipt(tmp_path: Path) -> None
     result = _report(tmp_path, [], tokens=15, activity={"token_scope": "whole_run"})
     assert result["reference_estimate_v1"] is None
     assert result["foreign_skills"] is None
+    for bad in (None, {"type": "tool_use", "name": "Read", "id": "a", "input": None}):
+        malformed = _assistant(1, {})
+        malformed["message"]["content"] = [bad]
+        row = _report(
+            tmp_path, [malformed], tokens=15, activity={"token_scope": "whole_run"}
+        )
+        assert row["reference_estimate_v1"] is row["foreign_skills"] is None
+        assert row["observed"]["whole_run_tokens"] == 15
     (tmp_path / "records/host-transcript.jsonl").write_text('{"type":')
     result = _grade(tmp_path)
     assert result["observed"]["whole_run_tokens"] == 15

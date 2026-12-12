@@ -60,6 +60,17 @@ A drive whose `Run` passes `--no-plugins` hands in no skill snapshot: its agent 
 project's own files and its general tools, which is how a scenario shows what an agent with none of
 this repository's plugins does in a project the workflow set up.
 
+## Recovery with pending changes
+
+A scenario that needs the original checkout including pending work uses
+`--preserve-worktree` with a scaffold that restores an existing commit. The
+ordinary preparation makes a commit from the fixture. In this mode the driver
+leaves HEAD and the real index alone. It records `fixture_head` separately and
+uses a private index for `fixture_tree`, the supplied Git-visible file tree,
+including untracked files that Git would add. Verify the starting status as
+well as both identities before comparing resumptions. Inspect changes against
+that starting state. The final Git status alone includes inherited edits.
+
 ## Drives about a project's context file
 
 `--context-file` is for a drive about what the scratch project's context file makes an agent do.

@@ -726,15 +726,19 @@ def read_run(directory: Path) -> tuple[Run, dict[str, Skill]]:
         reply=reply.strip(),
     )
     session = Session(transcript_path)
+    result_path = directory / "native-result.json"
+    result = (
+        json.loads(result_path.read_text(encoding="utf-8"))
+        if result_path.is_file()
+        else {}
+    )
+    if result.get("harness") == "codex" and not session.native:
+        fail(f"{directory} Codex result requires native tool receipts")
     if session.native:
-        result = (
-            json.loads((directory / "native-result.json").read_text(encoding="utf-8"))
-            if completed
-            else {}
-        )
         effort = request.get("reasoning_effort")
         if (
-            result.get("harness") != "codex"
+            not completed
+            or result.get("harness") != "codex"
             or session.session_id != result.get("session_id")
             or session.models != [model_asked]
             or result.get("model") != model_asked

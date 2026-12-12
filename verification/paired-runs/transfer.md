@@ -69,7 +69,10 @@ is no longer unseen.
   the exact agreement as `manifest.md`, its ordinary journal as `execution-log.md`
   and the referenced `checks.txt`. Save `git cat-file commit HEAD > base.commit`
   from the original single-commit project. The scaffold verifies that original
-  tree against the fixture and restores the commit before staging the handoff.
+  tree against the fixture and restores the commit. The drive's
+  `--preserve-worktree` records the supplied content tree using a private Git
+  index. Require the original HEAD, the original pending changes and the
+  untracked handoff files in the prepared project before giving it to a reader.
   Check the revision and file hashes against the journal independently.
   Preserve the agreement bytes. Rebase local journal links only, recording
   any mapping. Reject unsafe references. Use no exchange, grader or hints.

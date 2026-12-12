@@ -50,6 +50,11 @@ def parse() -> argparse.Namespace:
     parser.add_argument("subject")
     parser.add_argument("inputs", nargs="*")
     parser.add_argument("--scaffold", type=Path)
+    parser.add_argument(
+        "--preserve-worktree",
+        action="store_true",
+        help="preserve the scaffold’s existing HEAD, index and pending edits",
+    )
     parser.add_argument("--tools", action="store_true")
     parser.add_argument(
         "--matched",
@@ -160,6 +165,8 @@ def context_delivery(args: argparse.Namespace) -> str | None:
 def settings(args: argparse.Namespace) -> dict[str, object]:
     """The options a run is prepared with, which its resume must name again."""
     options: dict[str, object] = {}
+    if args.preserve_worktree:
+        options["preserve_worktree"] = True
     if args.matched:
         options["matched"] = "direct" if args.no_plugins else "workflow"
     if os.environ.get("CODEX_POINTERS"):
@@ -201,6 +208,59 @@ def snapshot(out: Path, names: list[str], revision: str) -> dict[str, dict[str, 
                 "sha256": digest(skill.read_bytes()),
             }
     return catalog
+
+
+def prepare_fixture(project: Path, out: Path, preserve: bool) -> dict[str, str]:
+    """Measure the supplied files without inventing a new revision on recovery."""
+    if preserve:
+
+        def git(*args: str) -> str:
+            return subprocess.check_output(
+                ["git", *args],
+                cwd=project,
+                text=True,
+                env={**os.environ, "GIT_INDEX_FILE": str(out / "fixture.index")},
+            ).strip()
+
+        original_head = git("rev-parse", "--verify", "HEAD")
+        git("read-tree", original_head)
+        git("add", "-A")
+        return {"fixture_tree": git("write-tree"), "fixture_head": original_head}
+    subprocess.run(["git", "add", "-A"], cwd=project, check=True)
+    # Commit only what the scaffold left uncommitted, or an empty first commit where it made
+    # none: a commit stacked on a scaffold that committed its own work would make HEAD empty,
+    # and a prompt that reviews `git show HEAD` would find nothing there.
+    staged = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=project)
+    head = subprocess.run(
+        ["git", "rev-parse", "-q", "--verify", "HEAD"],
+        cwd=project,
+        stdout=subprocess.DEVNULL,
+    )
+    if staged.returncode or head.returncode:
+        subprocess.run(
+            [
+                "git",
+                "-c",
+                "user.email=drive@localhost",
+                "-c",
+                "user.name=drive",
+                "-c",
+                "commit.gpgsign=false",
+                "-c",
+                "core.hooksPath=/dev/null",
+                "commit",
+                "-qm",
+                "scaffold",
+                "--allow-empty",
+            ],
+            cwd=project,
+            check=True,
+        )
+    return {
+        "fixture_tree": subprocess.check_output(
+            ["git", "rev-parse", "HEAD^{tree}"], cwd=project, text=True
+        ).strip()
+    }
 
 
 def prepare(args: argparse.Namespace, feature: str, prompt: str) -> Path:
@@ -282,36 +342,7 @@ def prepare(args: argparse.Namespace, feature: str, prompt: str) -> Path:
             fail(
                 "the scaffold seeds a home directory; use its dedicated eval instrument"
             )
-    subprocess.run(["git", "add", "-A"], cwd=project, check=True)
-    # Commit only what the scaffold left uncommitted, or an empty first commit where it made
-    # none: a commit stacked on a scaffold that committed its own work would make HEAD empty,
-    # and a prompt that reviews `git show HEAD` would find nothing there.
-    staged = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=project)
-    head = subprocess.run(
-        ["git", "rev-parse", "-q", "--verify", "HEAD"],
-        cwd=project,
-        stdout=subprocess.DEVNULL,
-    )
-    if staged.returncode or head.returncode:
-        subprocess.run(
-            [
-                "git",
-                "-c",
-                "user.email=drive@localhost",
-                "-c",
-                "user.name=drive",
-                "-c",
-                "commit.gpgsign=false",
-                "-c",
-                "core.hooksPath=/dev/null",
-                "commit",
-                "-qm",
-                "scaffold",
-                "--allow-empty",
-            ],
-            cwd=project,
-            check=True,
-        )
+    fixture_info = prepare_fixture(project, out, args.preserve_worktree)
     records = out / "records"
     records.mkdir()
     # Runs side by side share any scratch folder their environment names, and overwrite each
@@ -337,9 +368,7 @@ def prepare(args: argparse.Namespace, feature: str, prompt: str) -> Path:
         "settings": settings(args),
         "host_enforced_turn_limit": False,
         "prompt_sha256": digest(prompt.encode()),
-        "fixture_tree": subprocess.check_output(
-            ["git", "rev-parse", "HEAD^{tree}"], cwd=project, text=True
-        ).strip(),
+        **fixture_info,
         "turns": user_turns,
         "started": time.time(),
         "source_sha256": {

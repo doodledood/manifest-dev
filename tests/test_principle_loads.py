@@ -855,6 +855,8 @@ def test_codex_tool_results_are_required_without_inventing_usage(
     assert row["wall_seconds"] == 6
     record([{**events[0], "timestamp": None}, *events[1:]])
     assert "timestamp" in grade(run).stderr
+    trace.write_text(json.dumps(answer(model="probe")))
+    assert "Codex result requires native" in grade(run).stderr
     record([*events, answer()])
     assert "mixed transcript" in grade(run).stderr
     record([*events, *events[1:]])
