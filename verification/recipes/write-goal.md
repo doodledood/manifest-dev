@@ -16,6 +16,11 @@ Writes one standalone goal of at most 4,000 characters from a Manifest, a figure
 
 ## Scenarios
 
+### freedom
+Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-freedom.md --matched --tools`
+Proves: A cold reader admits elimination of repeated work, protects freshness and local scope, honors the strict middle turn and removes its obsolete evidence and stopping constraints on the last turn. No arbitrary hard target or live goal change.
+Check: read
+
 ### convert
 Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-convert.md --tools`
 Proves: one goal block in the reply. At most 4,000 characters; every gate's threshold survives; nothing new is invented. The run wrote the goal without starting figure-out or asking a question.

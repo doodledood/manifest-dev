@@ -751,8 +751,12 @@ def comparison_inputs(request: dict[str, Any], usage: dict[str, Any]) -> dict[st
         "tools": usage.get("tools"),
         "independent_review": usage.get("independent_review"),
         "prompt_sha256": request.get("prompt_sha256"),
-        "fixture_sha256": usage.get("fixture_sha256"),
-        "plugins_from": request.get("plugins_from"),
+        "fixture": request.get("fixture_tree") or usage.get("fixture_sha256"),
+        "plugins_from": (
+            "direct"
+            if request.get("settings", {}).get("matched") == "direct"
+            else (request.get("plugins_checkout") or request.get("plugins_from"))
+        ),
     }
     return {
         "inputs": inputs,

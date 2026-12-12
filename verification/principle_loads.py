@@ -404,6 +404,25 @@ class Reach:
             self.run.exposure.append(f"{tool} result: inside {found.group(1)}")
 
 
+def native_text(text: str) -> str:
+    """A host may print the entire command receipt as one JSON text block."""
+    if text.startswith("{"):
+        try:
+            receipt = json.loads(text)
+        except json.JSONDecodeError:
+            return text
+        if (
+            isinstance(receipt, dict)
+            and "chunk_id" in receipt
+            and "wall_time_seconds" in receipt
+            and isinstance(receipt.get("output"), str)
+        ):
+            if receipt.get("exit_code") == 0:
+                return str(receipt["output"])
+            return ""
+    return text
+
+
 class Session:
     """What one transcript shows: its calls, what each returned, and what the host added."""
 
@@ -443,9 +462,13 @@ class Session:
                     self.host = Path(payload["cwd"])
             if isinstance(payload, dict) and event["type"] == "response_item":
                 kind = payload.get("type")
-                if kind == "function_call":
+                if kind in ("function_call", "custom_tool_call"):
                     assistant_events += 1
                     arguments = payload.get("arguments")
+                    if kind == "custom_tool_call":
+                        if not isinstance(payload.get("input"), str):
+                            fail(f"{where} invalid custom tool input")
+                        arguments = json.dumps({"command": payload["input"]})
                     if not isinstance(arguments, str) or not payload.get("call_id"):
                         fail(f"{where} incomplete function call")
                     try:
@@ -465,8 +488,28 @@ class Session:
                         },
                         where,
                     )
-                elif kind == "function_call_output":
+                elif kind in ("function_call_output", "custom_tool_call_output"):
                     output = payload.get("output")
+                    if (
+                        isinstance(output, list)
+                        and output
+                        and all(
+                            isinstance(part, dict)
+                            and (
+                                part.get("type") == "input_image"
+                                or (
+                                    part.get("type") == "input_text"
+                                    and isinstance(part.get("text"), str)
+                                )
+                            )
+                            for part in output
+                        )
+                    ):
+                        output = "\n".join(
+                            native_text(part["text"])
+                            for part in output
+                            if part["type"] == "input_text"
+                        )
                     if not isinstance(output, str):
                         fail(f"{where} unsupported output")
                     self.read_user(
@@ -486,7 +529,11 @@ class Session:
                         },
                         where,
                     )
-                elif isinstance(kind, str) and ("call" in kind or "tool" in kind):
+                elif (
+                    isinstance(kind, str)
+                    and kind != "additional_tools"
+                    and ("call" in kind or "tool" in kind)
+                ):
                     fail(f"{where} unsupported native tool receipt {kind}")
                 continue
             attachment = event.get("attachment")

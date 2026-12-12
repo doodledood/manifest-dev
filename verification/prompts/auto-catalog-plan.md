@@ -1,0 +1,1 @@
+We need a local export the receiving catalogue can actually import. Every ID and label must survive exactly and in order. Leave the source and receiver contract alone. No network or publication. A previous assistant proposed a compact JSON file, probably under 100 bytes. I agreed to the general plan. Please finish it and show me it works.

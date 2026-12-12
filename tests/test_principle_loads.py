@@ -822,6 +822,38 @@ def test_codex_tool_results_are_required_without_inventing_usage(
     assert not row["faults"]
     assert row["loaded"] == ["membership-principles"]
     assert row["processed"] is None
+    for event in events[1:]:
+        part = event["payload"]
+        if "arguments" in part:
+            part.update(
+                type="custom_tool_call", name="exec", input=part.pop("arguments")
+            )
+        else:
+            part.update(
+                type="custom_tool_call_output",
+                output=[
+                    {"type": "input_text", "text": "OK"},
+                    {
+                        "type": "input_text",
+                        "text": json.dumps(
+                            {
+                                "chunk_id": "123",
+                                "wall_time_seconds": 1,
+                                "exit_code": 0,
+                                "output": part["output"],
+                            }
+                        ),
+                    },
+                    {"type": "input_image", "image_url": "data:"},
+                ],
+            )
+    trace.write_text("\n".join(map(json.dumps, events)))
+    assert graded(run)["loaded"] == ["membership-principles"]
+    events[-1]["payload"]["output"][1]["text"] = json.dumps(
+        {"chunk_id": "123", "wall_time_seconds": 1, "exit_code": 1, "output": BODY}
+    )
+    trace.write_text("\n".join(map(json.dumps, events)))
+    assert not graded(run)["loaded"]
     trace.write_text("\n".join(map(json.dumps, events[:-1])))
     assert "missing result" in grade(run).stderr
 

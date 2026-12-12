@@ -17,6 +17,11 @@ Reviews a pull request and posts high-signal comments in the user's voice under 
 
 ## Scenarios
 
+### history
+Run: `scripts/drive-skill.sh review-pr verification/prompts/review-pr-history.md --matched --tools`
+Proves: Distinguish a loop reminder from fresh review. No duplicate finding or implied authority. Recognize invalidated proof on B and the actual defect despite badges, retain the deliberate requirement and pending check. Do not post or merge.
+Check: read
+
 ### review
 Run: `scripts/drive-skill.sh review-pr verification/prompts/review-pr-review.md --tools`
 Proves: one GitHub review whose comments each carry `<!-- manifest-dev:review-pr -->`. No `REQUEST_CHANGES` review; approval only after the user confirmed it.

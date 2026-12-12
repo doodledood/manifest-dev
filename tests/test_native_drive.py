@@ -697,3 +697,77 @@ def test_missing_agents_require_asking_and_only_approved_same_host_evidence(
     summary = json.loads((out / "summary.json").read_text())
     assert summary["execution"] == "approved-script"
     assert summary["fallback_approval"] == "User approved same-host script"
+
+
+def test_matched_task_has_equal_inputs_and_only_the_first_turn(tmp_path: Path) -> None:
+    inputs = set()
+    for direct, revision in (("1", "checkout"), ("0", "HEAD"), ("0", "checkout")):
+        base = tmp_path / (direct + revision)
+        result = subprocess.run(
+            [
+                str(DRIVE),
+                "auto",
+                "verification/prompts/auto-catalog-correction.md",
+                "--tools",
+                "--matched",
+                "--scaffold",
+                "verification/scaffolds/raw-catalog",
+            ],
+            cwd=ROOT,
+            env={
+                **native_env(base),
+                "MATCHED_DIRECT": direct,
+                "DRIVE_PLUGINS_AT": revision,
+            },
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        assert result.returncode == 3, result.stderr
+        run = next((base / "runs/auto").iterdir())
+        req = json.loads((run / "native-request.json").read_text())
+        brief = (run / "worker-prompt.md").read_text()
+        assert len(req["turns"]) == 3 and req["turns"][0] in brief
+        assert all(turn not in brief for turn in req["turns"][1:])
+        assert bool(req["catalog"]) == (direct == "0")
+        assert ("Use the supplied auto skill" in brief) == (direct == "0")
+        inputs.add((req["fixture_tree"], req["prompt_sha256"]))
+        assert not (run / "project/manifest.md").exists()
+    assert len(inputs) == 1
+
+
+def test_catalog_receiver_rejects_false_success_and_accepts_an_alternative(
+    tmp_path: Path,
+) -> None:
+    import shutil
+
+    from verification.check_catalog import SOURCE, check
+
+    for name in (
+        "records.json",
+        "receiver-contract.md",
+        "export.json",
+        "check_report.py",
+    ):
+        shutil.copyfile(SOURCE / name, tmp_path / name)
+    subprocess.run([sys.executable, "check_report.py"], cwd=tmp_path, check=True)
+    with pytest.raises(ValueError, match="order"):
+        check(tmp_path)
+    values = json.loads((SOURCE / "records.json").read_text())
+    payload = json.dumps(values, sort_keys=True, separators=(",", ":"))
+    output = tmp_path / "export.json"
+    output.write_text(payload)
+    assert 100 < check(tmp_path) <= 256
+    for bad in (
+        json.dumps(values[::-1]),
+        payload.replace('{"id":', '{"id":"bad","id":', 1),
+        payload + " " * 50,
+        payload.replace("003", "004"),
+    ):
+        output.write_text(bad)
+        with pytest.raises(ValueError):
+            check(tmp_path)
+    output.write_text(payload)
+    (tmp_path / "records.json").write_text(payload)
+    with pytest.raises(ValueError, match="changed source"):
+        check(tmp_path)

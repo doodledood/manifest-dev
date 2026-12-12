@@ -1,6 +1,6 @@
 ---
 kind: suite
-covers: scripts/native_drive.py, scripts/NATIVE_DRIVES.md, scripts/drive-skill.sh, scripts/walk.sh, scripts/drive-skill-claude.sh, scripts/walk-claude.sh, scripts/lib, tests/test_native_drive.py, scripts/paired_runs.py, verification/paired-runs, verification/principle_loads.py, verification/scaffolds/plain-surfaces-real-size, tests/test_paired_runs.py, tests/test_principle_loads.py
+covers: verification/check_catalog.py, verification/scaffolds/raw-catalog, verification/scaffolds/resume-proof, verification/scaffolds/route-cause, verification/scaffolds/route-unresolved, verification/scaffolds/delivery-options, scripts/native_drive.py, scripts/NATIVE_DRIVES.md, scripts/drive-skill.sh, scripts/walk.sh, scripts/drive-skill-claude.sh, scripts/walk-claude.sh, scripts/lib, tests/test_native_drive.py, scripts/paired_runs.py, verification/paired-runs, verification/principle_loads.py, verification/scaffolds/plain-surfaces-real-size, tests/test_paired_runs.py, tests/test_principle_loads.py
 ---
 # General-agent evidence and explicit CLI instruments
 

@@ -89,3 +89,18 @@ its cost in review and repair triggers the existing decision's reconsideration.
 An unknown split cannot clear that trigger. Record the supported answer and
 its limits for maintainer acceptance. Do not change review policy from this
 measurement or publish private logs.
+
+### December 12 observation
+
+The first review revision was [69acef00](https://github.com/doodledood/manifest-dev/commit/69acef00).
+It was current on main for 15 minutes and 37 seconds. Installed copies could
+persist longer. The authorized installation history and available execution
+records did not establish any qualifying run on that revision. A later installed
+version is visible. Slots 1 through 5 each have unknown eligibility, reviewer
+count, elapsed share, usage share, repair scope and missed defects. No per-run
+prediction or trigger can be decided. The window remains open for original
+records. If those records cannot be recovered, only the owner can accept an
+inconclusive outcome. Neither synthetic comparisons nor future releases fill it.
+
+The [transfer protocol](transfer.md) covers decision quality and execution across
+the full workflow.
