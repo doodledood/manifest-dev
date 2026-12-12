@@ -112,11 +112,11 @@ reason the next recommendation, and every choice that reason bears on, again
 from it, as if it had been stated first, rather than moving one step from your
 earlier pick or handing their words back.
 
-When Taste capture is active, repeated corrections may reveal a preference
-worth keeping. Before the read, offer the exact wording and scope of any
-such preference that meets `references/TASTE.md`’s test, marking your
-inference as yours. The user decides what carries into later sessions.
-One unexplained correction alone warrants no offer.
+When Taste capture is active, repeated corrections can reveal a preference
+worth keeping. For one that meets the test in `references/TASTE.md`, ask
+before the read whether to save it for later sessions. Show the exact text,
+where it would go and what you inferred. Only an explicit yes permits that
+write. One unexplained correction alone warrants no offer.
 
 Own the investigation's momentum: continue through discoverable questions, with
 brief progress messages when useful. Yield only for what the user must supply —
