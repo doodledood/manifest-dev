@@ -1,7 +1,7 @@
 # ADR: The bet is about the practice, not about whether a market adopts it
 
 ## Status
-Accepted — proposed amendment in 20261212-judge-decisions-even-when-nothing-ships retains the comparison on our own work and the separate rework test
+Accepted — amended by 20261212-judge-decisions-even-when-nothing-ships on the assumed cost of inquiry. The comparison on our own work and the separate rework test still apply.
 
 ## Area
 Positioning

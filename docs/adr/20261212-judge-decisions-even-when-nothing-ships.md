@@ -1,15 +1,13 @@
 # ADR: Judge decisions even when nothing ships
 
 ## Status
-Proposed
+Accepted
 
 ## Area
 Positioning
 
 ## Decided by
-The user chose to include decision quality and reconsider the central bet.
-The replacement wording and record remain proposals for the maintainer to accept.
-Until then, the August bet still applies.
+The user (Aviram) on 2026-12-13.
 
 ## Context
 A person can leave an investigation with a sound reason to abandon the proposed

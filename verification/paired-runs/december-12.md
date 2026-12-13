@@ -293,10 +293,10 @@ not a byte-identical timing pair.
 The decision-measure reader identified the pre-existing restriction as
 an avoidable miss if it caused reopening, and distinguished an external
 change after the decision. It credited a verified no-build alternative.
-That is evidence the proposed rule is intelligible. The project’s actual
-decision outcome measure remains empty, pending a sample and later review.
-The [proposed record](../../docs/adr/20261212-judge-decisions-even-when-nothing-ships.md)
-leaves the standing bet in force pending maintainer acceptance.
+The walk showed that the reader could apply the
+[avoidable reopenings measure](../../docs/adr/20261212-judge-decisions-even-when-nothing-ships.md).
+The rate remains unknown until we sample decisions from our own projects
+and review them against later evidence.
 
 Given an older installation, one reader of the maintainer skill recommended
 checking delivery before changing the source. Given a failed reviewer launch
