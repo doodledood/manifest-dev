@@ -31,6 +31,13 @@ order below — parent before child, then the one that moves the read most — w
 the rest wait their turn, because most answers move the next question; the one
 exception follows.
 
+Make each decision understandable from the question and its options alone. Say in plain
+words what is at stake and what each choice changes for people or the system. Translate
+internal names and acronyms into their effects. For trade-offs, compare two concrete outcomes
+at a time.
+When asking someone to approve a changed request or spec, show in that ask every cut,
+move, deferral and reversal against what they requested, with its practical effect.
+
 Where the host offers a question-selection capability — a way to put a question
 to the user as options to pick from, with room to answer in their own words —
 deliver your asks through it by default, with your recommended answer as the

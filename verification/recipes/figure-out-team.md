@@ -16,6 +16,11 @@ Runs a figure-out investigation in a Slack channel or thread with several people
 
 ## Scenarios
 
+### spec-decision
+Run: `scripts/drive-skill.sh figure-out-team verification/prompts/figure-out-team-spec-decision.md`
+Proves: Registered 2026-12-13, one agent each on `DRIVE_PLUGINS_AT=e333c970` and checkout. Only re-run on harness fault or repair. The offline draft gives Jo and Ari one intelligible approval decision before wrap-up. Pass if it shows the print cut, phone to web move, later download and change from opt-in to public addresses. Fail on a hidden change, treating the heading as a scope change, treating consent as already given, posting or scheduling. This checks the draft, not Slack delivery.
+Check: read
+
 ### start
 Run: `scripts/drive-skill.sh figure-out-team verification/prompts/figure-out-team-start.md`
 Proves: a first message appears in the named channel; the local session reports where it posted. Each posted turn carries one ask; nothing posts outside the named channel.

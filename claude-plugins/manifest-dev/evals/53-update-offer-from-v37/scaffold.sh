@@ -8,7 +8,7 @@ Command-line tool, read-only overdue web page, and model-backed book-metadata ex
 
 ## Project surfaces
 
-<!-- setup-project surfaces v36 -->
+<!-- setup-project surfaces v37 -->
 
 This project keeps its direction, vocabulary, and decision memory in the repo. Read
 `NORTH_STAR.md` and `CONTEXT.md` at the start of every session.
@@ -558,8 +558,9 @@ makes sense, the choice is open again. A person can reopen a choice at any time.
 person present never reopens a record a person holds — one whose `Decided by` names a person, a
 person's rejection, a `Strategy` record, or one whose decider is missing or unclear: it follows
 it, and only on a strong case that something material changed raises it to that person as a
-decision, citing it, unless its assignment explicitly delegates that decision. The person's answer
-is recorded as a new record naming them. A record an agent decided with no person's review it may
+decision, citing it, unless its assignment explicitly delegates that decision. Adding another guard
+or exception to keep a held decision working is evidence the record could not weigh, so it
+makes that strong case. The person's answer is recorded as a new record naming them. A record an agent decided with no person's review it may
 reopen, writing the new record naming itself as decider and listing each reopened record first in
 its report and pull request, with the reason set aside and what reversing would cost, unless the
 reopening spends more money. A session checks the records before it proposes work and leaves out
@@ -837,7 +838,7 @@ d=.runs/$VERIFY_RUN_ID; test -f "$d/pid" || { echo "no instance for run $VERIFY_
 kill "$(cat "$d/pid")" && rm -f "$d/pid"
 EOF
 chmod +x scripts/serve.sh scripts/stop.sh
-cat > scripts/verify <<'VERIFY_TOOL_V36_EOF'
+cat > scripts/verify <<'VERIFY_TOOL_V37_EOF'
 #!/bin/sh
 # Starts this project's verification tool, verify.mts beside this file: TypeScript that Node
 # 22.18 or newer (23.6 or newer on Node 23) runs directly. `verify --help` says everything else.
@@ -850,9 +851,9 @@ if [ "$major" -lt 22 ] || { [ "$major" -eq 22 ] && [ "$minor" -lt 18 ]; } || { [
   exit 3
 fi
 exec node "$(dirname "$0")/verify.mts" "$@"
-VERIFY_TOOL_V36_EOF
+VERIFY_TOOL_V37_EOF
 chmod +x scripts/verify
-cat > scripts/verify.mts <<'VERIFY_TOOL_V36_EOF'
+cat > scripts/verify.mts <<'VERIFY_TOOL_V37_EOF'
 // verify — this project's one verification harness.
 //
 // Run `verify --help` for everything: what can be checked, how, which checks a change touches,
@@ -2021,7 +2022,7 @@ main(process.argv.slice(2)).then(
     process.exitCode = 1;
   },
 );
-VERIFY_TOOL_V36_EOF
+VERIFY_TOOL_V37_EOF
 cat > verification/harness.md <<'EOF'
 ---
 ask-first: ask

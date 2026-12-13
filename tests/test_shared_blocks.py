@@ -22,6 +22,18 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 PLUGINS = REPO_ROOT / "claude-plugins"
 SKILLS = "claude-plugins/manifest-dev/skills"
 
+# The independent entry points ask for the same decision, including at sign-off.
+# See docs/adr/20261213-decision-questions-explain-the-options.md and
+# docs/adr/20261213-sign-off-shows-every-change-to-the-request.md.
+DECISION_ASK = """
+Make each decision understandable from the question and its options alone. Say in plain
+words what is at stake and what each choice changes for people or the system. Translate
+internal names and acronyms into their effects. For trade-offs, compare two concrete outcomes
+at a time.
+When asking someone to approve a changed request or spec, show in that ask every cut,
+move, deferral and reversal against what they requested, with its practical effect.
+"""
+
 USERS_CALL = """
 **The user's call.** A decision is the user's call when two careful people with
 the same evidence could reasonably decide it differently, and the difference
@@ -112,6 +124,11 @@ NO_DIRECTION_BLOCK: dict[str, str] = {
 
 # Each block: its text, a phrase that identifies it, and the files that state it.
 BLOCKS: dict[str, tuple[str, str, frozenset[str]]] = {
+    "decision-ask": (
+        DECISION_ASK,
+        "Make each decision understandable",
+        frozenset({f"{SKILLS}/figure-out/SKILL.md", f"{SKILLS}/define/SKILL.md"}),
+    ),
     "users-call": (
         USERS_CALL,
         "**The user's call.**",
