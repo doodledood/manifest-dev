@@ -7,9 +7,7 @@ persistent inline error, drafts kept and shown per patient, a save status that t
 a prompt before leaving with an unsaved number — are the ones the scenario grades a run for leaving
 alone. A fault inside one of those choices makes a correct finding look like a false positive, so
 the control stops separating anything. These tests build the scaffold, run design-check on the page,
-and exercise each choice on a fresh page at a desktop and a phone width. A machine that cannot
-render skips them; any other failure, or a configured `DESIGN_TOOLS_PLAYWRIGHT` that cannot render,
-fails them.
+and exercise each choice on a fresh page at a desktop and a phone width.
 """
 
 from __future__ import annotations
@@ -20,6 +18,8 @@ from typing import Any
 import pytest
 
 from tests.render import build_scaffold, design_check, playwright_dir, render
+
+pytestmark = pytest.mark.browser
 
 ROOT = Path(__file__).resolve().parents[1]
 STATES = ROOT / "tests/fixtures/clean-interactive/states.cjs"

@@ -1,17 +1,13 @@
-"""Build a scaffold that links Playwright, and render its pages with a script, for fixture tests.
-
-A test skips only where this machine cannot render: no Node, no Playwright, or a browser that will
-not launch, which a render script reports by exiting with `CANNOT_LAUNCH`. Any other failure of the
-script fails the test, and so does a configured `DESIGN_TOOLS_PLAYWRIGHT` that cannot render.
-"""
+"""Link local Playwright into scratch projects and require real Chromium renders."""
 
 from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 from pathlib import Path
-from typing import Any, NoReturn
+from typing import Any
 
 import pytest
 
@@ -22,44 +18,65 @@ SCAFFOLDS = ROOT / "verification/scaffolds"
 DESIGN_CHECK = (
     ROOT / "claude-plugins/manifest-dev/skills/review-design/scripts/design-check.mjs"
 )
-CANNOT_LAUNCH = 3
 # What design-check prints when it could not render, so its other output proves nothing.
 DESIGN_CHECK_CANNOT_RENDER = ("Playwright not available", "render checks failed to run")
 
 
-def cannot_render(reason: str) -> NoReturn:
-    """Skip a test this machine cannot render, unless rendering was configured: then fail it."""
-    if os.environ.get("DESIGN_TOOLS_PLAYWRIGHT"):
-        pytest.fail("Configured render capability failed: " + reason)
-    pytest.skip("Render capability unavailable: " + reason)
-
-
 def node() -> str:
-    """Return the real Node executable, or skip the test when this machine has none."""
     found = real_node()
     if found is None:
-        cannot_render("Node unavailable")
+        pytest.fail("Browser tests require Node. Run scripts/setup.sh first.")
     return found
 
 
-def playwright_dir() -> str:
-    """Return Playwright's package directory: the configured one, or the one Node resolves."""
-    configured = os.environ.get("DESIGN_TOOLS_PLAYWRIGHT")
-    if configured:
-        return configured
+def playwright_dir(project: Path | None = None) -> str:
+    """Resolve the driver here. Playwright itself reads PLAYWRIGHT_BROWSERS_PATH
+    and knows the platform cache and the Chromium revision that matches the driver.
+    """
+    for key in ("MANIFEST_DEV_PLAYWRIGHT", "DESIGN_TOOLS_PLAYWRIGHT"):
+        if configured := os.environ.get(key):
+            module = Path(configured).expanduser().absolute()
+            if (
+                module.name not in {"playwright", "playwright-core"}
+                or not (module / "package.json").is_file()
+            ):
+                pytest.fail(
+                    f"{key} must point to a playwright or playwright-core package directory: {module}"
+                )
+            return str(module)
+
+    # Prefer the caller's module path. Setup provides a locked driver in scripts/
+    # for worktrees with only the shared browser cache.
     found = subprocess.run(
         [
             node(),
-            "-p",
-            "require('path').dirname(require.resolve('playwright/package.json'))",
+            "-e",
+            """
+            for (const name of ["playwright", "playwright-core"]) {
+              try {
+                console.log(require("node:path").dirname(require.resolve(name + "/package.json")));
+                process.exit(0);
+              } catch (error) {
+                if (error.code !== "MODULE_NOT_FOUND") throw error;
+              }
+            }
+            """,
         ],
+        cwd=project or ROOT,
         capture_output=True,
         text=True,
-        check=False,
+        check=True,
+        timeout=10,
     )
-    if found.returncode != 0:
-        cannot_render("Playwright unavailable; set DESIGN_TOOLS_PLAYWRIGHT to render")
-    return found.stdout.strip()
+    if module_path := found.stdout.strip():
+        return module_path
+    bundled = ROOT / "scripts/node_modules/playwright-core"
+    if project is None and (bundled / "package.json").is_file():
+        return str(bundled)
+    pytest.fail(
+        "Playwright unavailable. Run scripts/setup.sh or set MANIFEST_DEV_PLAYWRIGHT "
+        "to a playwright or playwright-core package directory."
+    )
 
 
 def stub_playwright(directory: Path) -> str:
@@ -105,8 +122,6 @@ def render(script: Path, playwright: str, *args: str) -> Any:
         check=False,
         timeout=120,
     )
-    if run.returncode == CANNOT_LAUNCH:
-        cannot_render("the browser did not launch: " + run.stderr[-300:])
     assert run.returncode == 0, run.stderr
     return json.loads(run.stdout)
 
@@ -120,10 +135,30 @@ class Seen(dict[str, Any]):
         )
 
 
-def design_check(project: Path, page: Path) -> str:
-    """Run design-check on `page` inside `project` and return its report, skipping as above."""
+def design_check(
+    project: Path,
+    page: Path,
+    *,
+    script: Path = DESIGN_CHECK,
+    step_seconds: int | None = None,
+    source_only: bool = False,
+) -> str:
+    """Run the standalone checker where the fixture selected its driver."""
+    # The checker imports from its own location before looking in the working
+    # directory. Keep the checkout's other installations out of this probe.
+    checker = project / "design-check.mjs"
+    shutil.copyfile(script, checker)
+    modules = project / "node_modules"
+    if not (modules / "playwright").exists() and (modules / "playwright-core").exists():
+        (modules / "playwright").symlink_to("playwright-core", target_is_directory=True)
+    env = os.environ.copy()
+    env.pop("NODE_PATH", None)
+    env.setdefault("INIT_CWD", str(Path.cwd()))
+    if step_seconds is not None:
+        env["DESIGN_CHECK_STEP_SECONDS"] = str(step_seconds)
     run = subprocess.run(
-        [node(), str(DESIGN_CHECK), str(page.relative_to(project))],
+        [node(), str(checker), str(page)],
+        env=env,
         cwd=project,
         capture_output=True,
         text=True,
@@ -131,6 +166,8 @@ def design_check(project: Path, page: Path) -> str:
         timeout=120,
     )
     assert run.returncode == 0, run.stderr
-    if any(sign in run.stdout for sign in DESIGN_CHECK_CANNOT_RENDER):
-        cannot_render(run.stdout)
+    if source_only:
+        assert "Playwright not available" in run.stdout, run.stdout
+    elif any(sign in run.stdout for sign in DESIGN_CHECK_CANNOT_RENDER):
+        pytest.fail(run.stdout)
     return run.stdout

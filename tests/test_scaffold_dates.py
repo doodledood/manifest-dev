@@ -18,7 +18,13 @@ from pathlib import Path
 
 import pytest
 
-from tests.render import run_scaffold, stub_playwright
+from tests.render import (
+    build_scaffold,
+    playwright_dir,
+    render,
+    run_scaffold,
+    stub_playwright,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 SCAFFOLDS = sorted(
@@ -92,3 +98,19 @@ def test_a_dated_fixture_says_which_day_its_data_stands_on(
         if datetime.date(year, month, day).strftime("%a") != weekday
     ]
     assert wrong == []
+
+
+@pytest.mark.browser
+def test_workshop_dates_survive_the_link_to_the_booking_form(tmp_path: Path) -> None:
+    """A valid date in the source can still be assigned to the wrong workshop by JS."""
+    driver = playwright_dir()
+    build_scaffold("audit-ux-app", tmp_path, driver)
+    states = ROOT / "tests/fixtures/audit-ux-app/states.cjs"
+    seen = render(states, driver, str(tmp_path))
+    dates = list(_shown(seen["catalog"]))
+    workshops = [
+        name for page, _, name in seen["links followed"] if page == "index.html"
+    ]
+    assert dates and len(dates) == len(workshops)
+    for date, workshop in zip(dates, workshops, strict=True):
+        assert list(_shown(seen[f"from link {workshop}"]["summary"])) == [date]

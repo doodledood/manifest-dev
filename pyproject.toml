@@ -58,5 +58,6 @@ target-version = ["py310"]
 # The suite lives in tests/; fixture and scaffold projects elsewhere carry test files of their own
 # that a bare `pytest` must not collect.
 testpaths = ["tests"]
-# Every test is independent of the others, so the suite runs on every CPU (pytest-xdist).
+# tests/conftest.py supplies the default worker count on concurrency-limited hosts.
 addopts = "-n auto"
+markers = ["browser: renders a fixture with Playwright and Chromium"]

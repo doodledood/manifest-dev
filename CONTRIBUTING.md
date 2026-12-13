@@ -90,6 +90,11 @@ Define the agent's specialized capabilities and workflow.
 Create skill directories in `skills/` with `SKILL.md`:
 
 ```markdown
+---
+name: your-skill-name
+description: 'Describe what the skill does and when to use it.'
+---
+
 # Skill Name
 
 Brief description of capabilities this skill provides.
@@ -117,7 +122,7 @@ Add hooks in `hooks/` directory with Python scripts and register in `plugin.json
 
 ### Step 4: Register in Marketplace
 
-Add your plugin to `.claude-plugin/marketplace.json`:
+Add an entry to the `plugins` array in the repository root's `.claude-plugin/marketplace.json`.
 
 ```json
 {
@@ -169,7 +174,7 @@ Before submitting your PR:
 - [ ] License is compatible (MIT preferred)
 - [ ] Code follows existing style
 - [ ] Examples work as documented
-- [ ] `scripts/verify drive property-suite` passes (lint, format, typecheck, tests), with its output shown in the pull request
+- [ ] The [checks for this change](#pull-request-process) pass, with their output shown in the pull request
 
 ## Plugin Quality Guidelines
 
@@ -203,7 +208,20 @@ Before submitting your PR:
 
 ## Pull Request Process
 
-1. **Title**: `plugin: Add [plugin-name]` or `plugin: Update [plugin-name]`
+Run `scripts/verify affected` from the repository root and `scripts/verify drive property-suite`
+for every change. The property suite covers lint, formatting, types and the core tests.
+Documentation changes outside browser surfaces need no Playwright.
+
+Run the other recipes the diff selects too. If it lists `browser-fixtures`, run
+`scripts/verify drive browser-fixtures`. Playwright reuses cached Chromium. If it needs a
+browser, run `scripts/node_modules/.bin/playwright-core install chromium` for the driver
+installed by setup. See the [browser recipe](verification/recipes/browser-fixtures.md) for overrides.
+Ask a maintainer before running a recipe marked `ask-first`.
+
+Push your branch to your fork with `git push -u origin HEAD` and open a pull request
+against this repository's `main` branch on GitHub.
+
+1. **Title**: Name the change, for example `plugin: Add [plugin-name]` or `docs: Explain browser setup`.
 
 2. **Description** should include:
    - What the plugin does

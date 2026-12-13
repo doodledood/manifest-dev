@@ -13,10 +13,12 @@ Set the bar there and no lower. Incidental working detail is fine and not worth 
 ## Development Commands
 
 ```bash
-# While iterating: lint and format (fixing), typecheck, test across every CPU; `scripts/setup.sh` once
-scripts/check.sh --fix        # or one group: scripts/check.sh lint|types|tests
-# The evidence a change rests on: the same checks through the harness
+# While iterating: lint and format (fixing), typecheck, run core tests; `scripts/setup.sh` once
+scripts/check.sh --fix        # or one group: scripts/check.sh lint|types|tests|browser
+# Run the core checks and the other recipes selected by the diff
+scripts/verify affected
 scripts/verify drive property-suite
+scripts/verify drive browser-fixtures  # only when affected, requires Chromium
 
 # Test plugin locally
 /plugin marketplace add /path/to/manifest-dev
@@ -199,7 +201,7 @@ Prefer `cp` and `mv` bash commands over the Write tool when duplicating or movin
 
 ## Before PR
 
-Run `scripts/verify drive property-suite` and show its output in the PR. Bump plugin version if plugin files changed.
+Run `scripts/verify drive property-suite` and the other affected recipes. Show their output in the PR. Bump plugin version if plugin files changed.
 
 ## Taste
 

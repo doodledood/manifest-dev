@@ -1,37 +1,39 @@
 """Regression fixtures for bounded HTML design triage.
 
-Render checks use a locally available Playwright/Chromium installation. Set
-DESIGN_CHECK_NODE_DIR to its package directory and DESIGN_CHECK_CHROMIUM when
-needed. Missing browser capability is an explicit skip, never a passing render.
-DESIGN_CHECK_TEST_SCRIPT permits running these same fixtures against a baseline.
+Render checks use a linked Playwright package. DESIGN_CHECK_NODE_DIR can
+still name a project with its own installation. DESIGN_CHECK_TEST_SCRIPT
+permits running these same fixtures against a baseline.
 """
 
 import os
-import shutil
-import subprocess
 from pathlib import Path
 
 import pytest
 
-ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = Path(
-    os.environ.get(
-        "DESIGN_CHECK_TEST_SCRIPT",
-        str(
-            ROOT
-            / "claude-plugins/manifest-dev/skills/review-design/scripts/design-check.mjs"
-        ),
-    )
-)
+from tests.render import DESIGN_CHECK, design_check, playwright_dir
 
 
 def run_check(
-    tmp_path: Path, css: str, body: str, step_seconds: int | None = None
+    tmp_path: Path,
+    css: str,
+    body: str,
+    step_seconds: int | None = None,
+    *,
+    source_only: bool = False,
 ) -> str:
-    node = shutil.which("node")
-    if node is None:
-        pytest.skip("Node unavailable")
-    assert node is not None
+    modules = tmp_path / "node_modules"
+    if source_only:
+        # Block resolution from ancestor node_modules, even inside a checkout.
+        for name in ("playwright", "playwright-core"):
+            (modules / name).mkdir(parents=True)
+            (modules / name / "package.json").write_text('{"exports": {}}')
+    elif not modules.exists():
+        # Let callers of the original design-check regression suite point at
+        # a project with its own node_modules.
+        directory = os.environ.get("DESIGN_CHECK_NODE_DIR")
+        module = playwright_dir(Path(directory) if directory else None)
+        modules.mkdir()
+        (modules / "playwright").symlink_to(module, target_is_directory=True)
     artifact = tmp_path / "artifact with spaces.html"
     artifact.write_text(
         '<!doctype html><html lang="en"><head><title>Probe</title>'
@@ -41,30 +43,13 @@ def run_check(
         + body
         + "</body></html>"
     )
-    result: subprocess.CompletedProcess[str] = subprocess.run(
-        [node, str(SCRIPT), str(artifact)],
-        cwd=os.environ.get("DESIGN_CHECK_NODE_DIR", str(tmp_path)),
-        capture_output=True,
-        text=True,
-        check=False,
-        timeout=40,
-        env=(
-            {**os.environ, "DESIGN_CHECK_STEP_SECONDS": str(step_seconds)}
-            if step_seconds
-            else None
-        ),
+    return design_check(
+        tmp_path,
+        artifact,
+        script=Path(os.environ.get("DESIGN_CHECK_TEST_SCRIPT", DESIGN_CHECK)),
+        step_seconds=step_seconds,
+        source_only=source_only,
     )
-    assert result.returncode == 0, result.stderr
-    return result.stdout
-
-
-def require_render(output: str) -> None:
-    if "Playwright not available" in output or "render checks failed to run" in output:
-        if os.environ.get("DESIGN_CHECK_NODE_DIR") or os.environ.get(
-            "DESIGN_CHECK_CHROMIUM"
-        ):
-            pytest.fail("Configured render capability failed: " + output)
-        pytest.skip("Render capability unavailable: " + output)
 
 
 # Holds the decision in docs/adr/20260905-design-obligations-follow-the-medium-and-task.md.
@@ -86,7 +71,7 @@ def require_render(output: str) -> None:
 def test_source_syntax_never_certifies_focus_or_motion(
     tmp_path: Path, css: str, body: str
 ) -> None:
-    output = run_check(tmp_path, css, body)
+    output = run_check(tmp_path, css, body, source_only=True)
     assert "OK       focus-visible" not in output
     assert "OK       reduced-motion" not in output
     assert "FINDING  focus-visible" not in output
@@ -117,11 +102,11 @@ def test_source_syntax_never_certifies_focus_or_motion(
         ),
     ],
 )
+@pytest.mark.browser
 def test_unhandled_paint_is_counted_as_skipped(
     tmp_path: Path, css: str, body: str, reason: str
 ) -> None:
     output = run_check(tmp_path, css, body)
-    require_render(output)
     assert "0 measured, 0 below threshold, 1 skipped" in output
     assert "SKIPPED  contrast:" in output
     assert reason in output
@@ -129,34 +114,34 @@ def test_unhandled_paint_is_counted_as_skipped(
 
 
 # Holds the decision in docs/adr/20260905-design-obligations-follow-the-medium-and-task.md.
+@pytest.mark.browser
 def test_mixed_coverage_keeps_measured_and_skipped_separate(tmp_path: Path) -> None:
     output = run_check(
         tmp_path,
         ".faint{color:rgba(0,0,0,.1)}",
         '<p>Readable</p><p class="faint">Faint</p>',
     )
-    require_render(output)
     assert "1 measured, 0 below threshold, 1 skipped" in output
     assert "SKIPPED  contrast:" in output
 
 
+@pytest.mark.browser
 def test_contrast_threshold_is_not_rounded_up(tmp_path: Path) -> None:
     output = run_check(tmp_path, "p{color:rgb(112,120,125)}", "<p>Text</p>")
-    require_render(output)
     assert "4.4952:1 (< 4.5:1)" in output
     assert "1 measured, 1 below threshold, 0 skipped" in output
 
 
+@pytest.mark.browser
 def test_opaque_readable_text_is_actually_measured(tmp_path: Path) -> None:
     output = run_check(tmp_path, "", "<p>Readable</p>")
-    require_render(output)
     assert "1 measured, 0 below threshold, 0 skipped" in output
 
 
 # Holds the decision in docs/adr/20260905-design-obligations-follow-the-medium-and-task.md.
+@pytest.mark.browser
 def test_modern_background_is_unknown_not_transparent(tmp_path: Path) -> None:
     output = run_check(tmp_path, "body{background:oklch(100% 0 0)}", "<p>Text</p>")
-    require_render(output)
     assert "unsupported color syntax" in output
     assert "transparent on both" not in output
 
@@ -174,6 +159,7 @@ def test_figure_note_does_not_require_retired_task_model_field(
         + "<p>"
         + "Context " * 400
         + "</p>",
+        source_only=True,
     )
     assert "NOTE     figures: none on a " in output
     assert "encoding line" not in output
@@ -184,11 +170,13 @@ def test_class_themes_do_not_require_a_media_query(tmp_path: Path) -> None:
         tmp_path,
         ".dark{background:black;color:white}",
         "<button onclick=\"document.body.classList.toggle('dark')\">Theme</button>",
+        source_only=True,
     )
     assert "a defect if both themes are claimed" not in output
 
 
 # Holds the decision in docs/adr/20260905-design-obligations-follow-the-medium-and-task.md.
+@pytest.mark.browser
 def test_targets_are_candidates_and_include_checkboxes(tmp_path: Path) -> None:
     output = run_check(
         tmp_path,
@@ -196,7 +184,6 @@ def test_targets_are_candidates_and_include_checkboxes(tmp_path: Path) -> None:
         '<input type="checkbox" aria-label="One"><input type="checkbox" aria-label="Two">'
         '<p>Read <a href="#">this</a>.</p>',
     )
-    require_render(output)
     assert "target candidate@320: <input>" in output
     assert (
         "review spacing, equivalent, inline, user-agent and essential exceptions"
@@ -206,9 +193,9 @@ def test_targets_are_candidates_and_include_checkboxes(tmp_path: Path) -> None:
     assert "OK       touch targets" not in output
 
 
+@pytest.mark.browser
 def test_320px_overflow_is_not_hidden_by_390px_success(tmp_path: Path) -> None:
     output = run_check(tmp_path, "main{width:350px}", "<main>Text</main>")
-    require_render(output)
     assert "NOTE     overflow@320:" in output
     assert "OK       overflow@390:" in output
 
@@ -237,10 +224,11 @@ RENDER_CHECKS = [
         ("for(;;){}", 1440, 0),
     ],
 )
+@pytest.mark.browser
 def test_unresponsive_page_names_each_check_that_did_not_run(
     tmp_path: Path, script: str, width: int, completed: int
 ) -> None:
-    require_render(run_check(tmp_path, "", "<p>Responsive</p>"))
+    run_check(tmp_path, "", "<p>Responsive</p>")
     output = run_check(tmp_path, "", f"<p>Hello</p><script>{script}</script>", 2)
     assert f"NOTE     page did not respond within 2 s at {width} px" in output
     for check in RENDER_CHECKS[:completed]:

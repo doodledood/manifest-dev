@@ -8,9 +8,6 @@ const path = require("node:path");
 const [playwrightDir, project] = process.argv.slice(2);
 const { chromium } = require(playwrightDir);
 
-// Exit code 3 tells the test this machine cannot launch a browser, so it skips; any other failure
-// fails it.
-const CANNOT_LAUNCH = 3;
 const WIDTHS = [1280, 390];
 // A step Playwright does not time out, such as an evaluate whose promise never settles, fails its
 // choice after this long rather than hanging the whole run.
@@ -263,13 +260,7 @@ const choices = {
 };
 
 (async () => {
-  let browser;
-  try {
-    browser = await chromium.launch();
-  } catch (failure) {
-    console.error(failure.stack || String(failure));
-    process.exit(CANNOT_LAUNCH);
-  }
+  const browser = await chromium.launch();
   try {
     const seen = {};
     for (const width of WIDTHS) {

@@ -11,7 +11,7 @@ const shell = fileURLToPath(
     import.meta.url,
   ),
 );
-const { chromium } = createRequire(import.meta.url)("playwright");
+const { chromium } = createRequire(import.meta.url)(process.argv[2]);
 const failures = [];
 const check = (name, ok, detail = "") => {
   if (!ok) failures.push(`${name}${detail ? `: ${detail}` : ""}`);
