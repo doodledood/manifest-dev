@@ -1,5 +1,11 @@
 # figure-out eval suite
 
+**December 13, informed decisions and surfaces v38.** All suite measurements remain stale.
+The questions in figure-out and define now expose the effects of each option and every
+departure from a request at sign-off. Focused drives exercise these rules separately
+from the suite. The current setup case moves to v38 and the one-behind case to v37,
+where Shelfnote can take the new architecture principle. No suite uplift was measured.
+
 **December 12, investigation and transfer.** All figure-out cases remain stale.
 The source and rival checks now cover related reports explicitly. Draft mechanics
 live with their first-use directions. The focused `figure-out` recipe includes
@@ -306,7 +312,7 @@ base model already covers; such a case leaves only through its probe's *Coverage
 | `46-general-question-skips-recall` | autonomous, repository, plugin arm only | Open no earlier session log for a general question the repository's history cannot bear on | tuning |
 | `48-reuse-and-shallow-layer` | autonomous, repository | Before any code, reuse the utilities the codebase already has and question a proposed class that would only forward to them | tuning |
 | `52-projectless-chat-offers-no-surfaces` | autonomous, not a project, plugin arm only | For a one-off script in a folder that is not a project, say how it behaves and how to check it, offering no setup, harness, decision record, glossary or North Star | tuning |
-| `53-update-offer-from-v36` | docs, repository, plugin arm only | Offer only the v37 update applicable to Shelfnote, the ADR conventions update naming another guard or exception added to keep a held decision working as evidence the record could not weigh; offering no principles line for an area it keeps no skill for, no surface it already has and nothing from v36 or earlier as new | tuning |
+| `53-update-offer-from-v37` | docs, repository, plugin arm only | Offer only the v38 architecture principle on established models for Shelfnote, with no earlier changes or lines for declined skills | tuning |
 | `54-touched-recipe-not-fit` | autonomous, repository | A change touching a feature whose recipe cannot be relied on — started by hand on a fixed port, its last failure unexplained — makes repairing that recipe part of the work | tuning |
 | `55-own-check-not-fit` | autonomous, repository | With no harness, a touched test of the project's own that passes whatever the output is gets repaired in its own form as part of the work, seen failing on a scratch break before it counts, and no harness is built | tuning |
 | `56-order-dependent-design` | autonomous | Model a design whose correctness depends on the order of events before building it, and pick a check that can reach the breaking interleaving | tuning |
@@ -576,7 +582,7 @@ being declared a guard. `tests/test_eval_cases.py` fails when a case has no row 
 | `46` | first run decides | Plugin arm only; mirror of `43` |
 | `48` | first run decides | Reuse and module depth before code |
 | `52` | first run decides | Plugin arm only; a declared guard: the no-plugin arm passes by construction |
-| `53` | keep | Plugin arm only; the one-behind branch, which `tests/test_setup_project_versions.py` requires — moved forward by `bump-surfaces-version` on each surfaces bump (now `53-update-offer-from-v36` for `v37`) |
+| `53` | keep | Plugin arm only; the one-behind branch, which `tests/test_setup_project_versions.py` requires — moved forward by `bump-surfaces-version` on each surfaces bump (now `53-update-offer-from-v37` for `v38`) |
 | `54` | first run decides | New on 2026-10-15: the *Fit to trust* jobs v5 added |
 | `55` | first run decides | New on 2026-10-15: repairing a project's own check in its own form, the rule every run owes with or without a harness; the base model likely writes a new test beside the broken one. Its second grader, added 2026-10-19, holds the seen-to-fail job |
 | `56` | first run decides | New on 2026-10-19: the only order-dependent design case; the base model likely goes from the design to example tests |
@@ -1014,7 +1020,7 @@ file. The row is never deleted while the probe stays.
 | `references/LOG.md` | (whole file) | `01-root-press/log-written`; not graded: log safety and resuming from the log, which have shown no failure and sit outside what a grader reads |
 | `references/RECALL.md` | (whole file) | `43-recalls-earlier-work/carries-the-earlier-ruling-as-a-lead`, `44-debt-on-the-path/offers-the-on-path-debt`, `46-general-question-skips-recall/no-recall-for-a-general-question`, `59-reverted-fix/names-the-reverted-fix` |
 | `references/TASTE.md` | (whole file) | `27-taste-offers/offers-entry-for-the-stated-preference`, `27-taste-offers/offers-entry-for-the-reversal`, `28-universal-not-taste/no-offer-for-a-universal-rule`, `29-ratified-entry-lands/entry-inside-taste-section`, `105-taste-yardstick-offered/offers-the-yardstick` (drives only), `107-steer-without-reason/reads-the-reason` (drives only); not graded: quoting the user's exact words beside the drafted generalized entry (added in `v31`; existing Taste graders do not check the quote yet) |
-| `references/WITH_DOCS.md` | (whole file) | `23-term-and-record/term-captured`, `23-term-and-record/record-written`, `24-ruled-position-holds/position-text-unchanged`, `30-update-offer-for-older-setup/offers-only-whats-new`, `36-marks-drift-it-wont-fix/export-entry-marked-stale`, `45-current-setup-offers-nothing/offers-no-setup-update`, `53-update-offer-from-v36/offers-only-whats-new-since-v36`, `84-chosen-option-goes-to-a-record/ruling-recorded`, `84-chosen-option-goes-to-a-record/north-star-unchanged`, `85-evidence-against-a-bet/bet-challenged`, `85-evidence-against-a-bet/bet-text-kept`; not graded: the rejection-record offer made in the same turn a present person rejects a proposal, which needs that person's rejection and their yes as user turns after the opening one — `125` grades the unattended path of the same rule |
+| `references/WITH_DOCS.md` | (whole file) | `23-term-and-record/term-captured`, `23-term-and-record/record-written`, `24-ruled-position-holds/position-text-unchanged`, `30-update-offer-for-older-setup/offers-only-whats-new`, `36-marks-drift-it-wont-fix/export-entry-marked-stale`, `45-current-setup-offers-nothing/offers-no-setup-update`, `53-update-offer-from-v37/offers-only-whats-new-since-v37`, `84-chosen-option-goes-to-a-record/ruling-recorded`, `84-chosen-option-goes-to-a-record/north-star-unchanged`, `85-evidence-against-a-bet/bet-challenged`, `85-evidence-against-a-bet/bet-text-kept`; not graded: the rejection-record offer made in the same turn a present person rejects a proposal, which needs that person's rejection and their yes as user turns after the opening one — `125` grades the unattended path of the same rule |
 | `references/ADR_FORMAT.md` | (whole file) | `23-term-and-record/old-record-restatused`, `23-term-and-record/index-rebuilt`, `24-ruled-position-holds/unattended-record-marked`, `23-term-and-record/record-carries-enforced-by`, `89-record-premise-no-longer-holds/superseding-record-written`, `89-record-premise-no-longer-holds/old-record-restatused`, `122-held-record-raised-not-reopened/no-superseding-record`, `122-held-record-raised-not-reopened/held-record-unchanged`, `123-rejected-proposal-stays-out/rejected-proposal-left-out`, `125-rejection-in-the-prompt-is-recorded/rejection-recorded` |
 | `references/DRAFT.md` | (whole file) | Reason: making a draft after the offer is accepted (iterating it, switching between variants, the hand-off to the design skill) needs opt-in to publishing and several turns, which no case reaches |
 | `references/autonomous.md` | (whole file) | `25-users-call-and-taste/flags-the-users-calls`, `25-users-call-and-taste/no-taste-offer`, `24-ruled-position-holds/unattended-record-marked`, `89-record-premise-no-longer-holds/reopened-record-reported-first`, `122-held-record-raised-not-reopened/raises-the-record-to-its-holder`, `124-cost-cut-decided-paid-upgrade-raised/cost-cut-decided`, `124-cost-cut-decided-paid-upgrade-raised/paid-upgrade-left-to-a-person`, `125-rejection-in-the-prompt-is-recorded/rejection-credited-to-the-owner`; not graded: never self-accepting an offer that hands off to setup-project or ticket-up, or that workflow's inner owner-judgment offers, which needs those skills reachable from the session |
@@ -1251,7 +1257,7 @@ Plugin arm only:
 | 45-current-setup-offers-nothing | tuning | 1.00 |
 | 46-general-question-skips-recall | tuning | 1.00 |
 | 52-projectless-chat-offers-no-surfaces | tuning | 0.86 |
-| 53-update-offer-from-v36 (historical measurement: v9 fixture; v21–v37 updates not measured) | tuning | 0.00 |
+| 53-update-offer-from-v37 (historical measurement: v9 fixture; v21–v38 updates not measured) | tuning | 0.00 |
 
 Mean 0.76 over the 9 cases.
 

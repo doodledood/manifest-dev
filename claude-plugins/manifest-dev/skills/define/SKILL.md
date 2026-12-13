@@ -42,6 +42,13 @@ Approval of a plan does not turn your estimates into requirements or grant a lat
 Keep a deliberate requirement even if the user gave no reason for it. Resolve a missing
 decision only where it changes the agreement. Choose methods within your authority.
 
+Make each decision understandable from the question and its options alone. Say in plain
+words what is at stake and what each choice changes for people or the system. Translate
+internal names and acronyms into their effects. For trade-offs, compare two concrete outcomes
+at a time.
+When asking someone to approve a changed request or spec, show in that ask every cut,
+move, deferral and reversal against what they requested, with its practical effect.
+
 Where the host offers a question-selection capability — a way to put a question
 to the user as options to pick from, with room to answer in their own words —
 ask through it by default, with your recommended answer as each ask's first
@@ -441,7 +448,7 @@ ambiguity by writing one reading into the gate. No second review follows.
 
 Give a plain-language digest. Open it with what needs the person, set apart from the rest: a
 conflict with a principle, as *The project's direction* above says; then the user's calls, as *The user's call*
-above says; then what is theirs to confirm or veto. First the pain and the intended result for the
+above says; then what is theirs to confirm or veto, including the changes to their request when seeking approval as above. First the pain and the intended result for the
 person the work is for: a line `Task: <a task that person does>`, then a table with a Before row,
 the pain, and an After row, the intended result, each saying, from that person's side, what they
 do and what they get or notice. The pain matters most, being the one thing only the user can

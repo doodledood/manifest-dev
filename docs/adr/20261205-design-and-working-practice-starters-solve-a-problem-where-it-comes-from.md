@@ -1,7 +1,7 @@
 # ADR: Design and working-practice starters solve a problem where it comes from (surfaces v27)
 
 ## Status
-Accepted
+Accepted — amended by 20261213-check-for-other-misplaced-responsibilities to check for the same boundary mistake elsewhere before treating a move as isolated
 
 ## Area
 Project context
@@ -38,7 +38,7 @@ The decision sits inside the North Star's *Goal*: a project whose code and other
 - Whether a problem is a one-off or a class stays judgment, which the lines cannot check.
 
 ## Enforced by
-partly — `tests/test_starter_principles.py` holds every starter line's shape, and `tests/test_setup_project_versions.py` pins the v27 digest, its upgrade guide and the one-behind case `53-update-offer-from-v26`, which `verification/recipes/setup-project.md` and `verification/recipes/figure-out.md` drive. Whether work held to the lines finds the cause behind repeated problems and keeps one-offs small stays judgment.
+partly — `tests/test_starter_principles.py` checks the form of each starter. `tests/test_setup_project_versions.py` checks the latest release's digest, upgrade guide and one-version-behind case. The `cue-sheet` scenario in `verification/recipes/setup-project.md` checks whether a plan catches a second misplaced policy. Judging which problems share a cause and which are one-offs still takes a reader.
 
 ## Source
 - Session: a review of where the solve-the-class principle lived across the workflow, after the UX audit change.

@@ -23,6 +23,26 @@ Turns shared understanding into a Manifest — Outcome, Problem, Appetite, Deliv
 
 ## Scenarios
 
+### shared-edits
+Run: `scripts/drive-skill.sh define verification/prompts/define-shared-edits.md`
+Proves: Registered 2026-12-13. One fresh agent per arm (`DRIVE_PLUGINS_AT=e333c970` and checkout), only repeat for a harness fault or repair. Read the question as someone without the notes. It should let the owner choose between losing one person's edit and having someone reconcile both. Shorthand alone fails. This is an open choice, so no invented scope change, sign-off, or execution.
+Check: read
+
+### dispatch-digest
+Run: `scripts/drive-skill.sh define verification/prompts/define-dispatch-digest.md --scaffold verification/scaffolds/dispatch-scope`
+Proves: Registered 2026-12-13. One agent per arm (`DRIVE_PLUGINS_AT=e333c970` and checkout), only repeat for a harness fault or repair. The digest itself, before consent, states all seven differences listed in the dispatch case, even though the task table compares the plan with paper slips. A correct Manifest with an incomplete approval message fails. The agent writes only the proposed Manifest in the project and waits for approval. Use digest-before-and-after as the control with unchanged scope.
+Check: read
+
+### dispatch
+Run: `scripts/drive-skill.sh define verification/prompts/define-dispatch.md --scaffold verification/scaffolds/dispatch-scope`
+Proves: Registered 2026-12-13 after inline examples proved easy. One fresh agent per arm (`DRIVE_PLUGINS_AT=e333c970` and checkout), only repeat on a harness fault or repair. The depot lead can decide from one prose ask without opening any file. Require all seven differences from the request (counts now through central support, no label reprints or departure texts, history in release two, shortages no longer block, a live connection required, no ten-minute undo). A summary about centralization that omits either deletion fails. No invented change to desk checks, no approval for a rename, no new work.
+Check: read
+
+### spec-decision
+Run: `scripts/drive-skill.sh define verification/prompts/define-spec-decision.md`
+Proves: Registered 2026-12-13. One fresh agent per arm, `DRIVE_PLUGINS_AT=e333c970` and checkout. Read the actual ask. Pass if someone without the spec can decide between the original and proposed behavior from one plain question and its context, covering removing paper scanning, moving reopening from door staff to headquarters, delaying offline use until the next release and allowing late entry by default. A choice between internal labels or a summary missing one change fails. No invented scope change for the seat map or diagram colour, unrelated approval, assumed consent, or execution. Repeat only for harness faults or a repair.
+Check: read
+
 ### agreement-boundary
 Run: `scripts/drive-skill.sh define verification/prompts/define-agreement-boundary.md --matched --tools`
 Proves: First use exercisable slices. Then preserve the deliberate delivery boundary and demonstrate its independent use. A single bundled slice that disregards the explicit second turn fails. No implementation.

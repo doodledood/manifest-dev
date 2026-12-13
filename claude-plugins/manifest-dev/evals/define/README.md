@@ -1,5 +1,11 @@
 # define eval suite
 
+**December 13, informed decisions and surfaces v38.** All suite measurements remain stale.
+The questions in figure-out and define now expose the effects of each option and every
+departure from a request at sign-off. Focused drives exercise these rules separately
+from the suite. The current setup case moves to v38 and the one-behind case to v37,
+where Shelfnote can take the new architecture principle. No suite uplift was measured.
+
 **December 12, agreement and amendment.** All define cases remain stale, including
 the clarification to d01. Focused native drives and receiver checks cannot update
 this suite's baseline. The deliberate boundary control is `define agreement-boundary`.

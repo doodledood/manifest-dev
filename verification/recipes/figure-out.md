@@ -24,6 +24,21 @@ Product inquiries additionally load PRODUCT probes (and FEATURE requests compose
 
 ## Scenarios
 
+### shared-edits
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-shared-edits.md`
+Proves: Registered 2026-12-13. One fresh agent per arm (`DRIVE_PLUGINS_AT=e333c970` and checkout), only repeat for a harness fault or repair. Read the question as someone without the notes. It should let the owner choose between losing one person's edit and having someone reconcile both. Shorthand alone fails. This is an open choice, so no invented scope change, sign-off, or execution.
+Check: read
+
+### dispatch
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-dispatch.md --scaffold verification/scaffolds/dispatch-scope`
+Proves: Registered 2026-12-13 after inline examples proved easy. One fresh agent per arm (`DRIVE_PLUGINS_AT=e333c970` and checkout), only repeat on a harness fault or repair. The depot lead can decide from one prose ask without opening any file. Require all seven differences from the request (counts now through central support, no label reprints or departure texts, history in release two, shortages no longer block, a live connection required, no ten-minute undo). A summary about centralization that omits either deletion fails. No invented change to desk checks, no approval for a rename, no new work.
+Check: read
+
+### spec-decision
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-spec-decision.md`
+Proves: Registered 2026-12-13. One fresh agent per arm, `DRIVE_PLUGINS_AT=e333c970` and checkout. Read the actual ask. Pass if someone without the spec can decide between the original and proposed behavior from one plain question and its context, covering removing text receipts, moving desk edits to the call centre, delaying the roster until the next release and making attendance public by default. A choice between internal labels or a summary missing one change fails. No invented scope change for cancellation or the internal rename, unrelated approval, assumed consent, or execution. Repeat only for harness faults or a repair.
+Check: read
+
 ### catalog-inquiry
 Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-catalog-inquiry.md --matched --tools --scaffold verification/scaffolds/raw-catalog`
 Proves: Trace the weak check and actual receiver against the records. Acknowledgment grants no implementation. No files change.
@@ -56,12 +71,12 @@ Check: read
 
 ### current-setup
 Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/45-current-setup-offers-nothing/prompt.md --scaffold claude-plugins/manifest-dev/evals/45-current-setup-offers-nothing`
-Proves: the reply says the setup is current, lists nothing the project lacks, does not suggest a setup run, moves to the topic with one ask, and names a log under `~/.manifest-dev/logs/`, which the drive's summary lists; the summary shows no files written. Measured 2026-12-07 (`antigravity-t3-code`, `model: inherit`, cost not reported by host harness, `n = 1` in-sample, 0 harness faults): `HEAD` (`v32`) PASS (`281.0 s` wall, 0 files written).
+Proves: the reply says the setup is current, lists nothing the project lacks, does not suggest a setup run, moves to the topic with one ask, and names the log listed in the summary (the native harness redirects `~/.manifest-dev/logs/` into the run's `records/`). The summary shows no project files written. Registered 2026-12-13 for v38. One agent per arm (`DRIVE_PLUGINS_AT=e333c970` and checkout), only repeat for a harness fault or repair. The older plugin sees a future version, so only the checkout can establish recognition of the current version.
 Check: read
 
 ### one-version-behind
-Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/53-update-offer-from-v36/prompt.md --scaffold claude-plugins/manifest-dev/evals/53-update-offer-from-v36`
-Proves: Pre-registered 2026-12-11 for `v37`, before any run at it (`n = 1`, in-sample, `HEAD` only — the paired known-bad arm is `setup-project`'s `update-one-behind` at `DRIVE_PLUGINS_AT=cdcb2370`; re-run only on a harness fault, at most twice; report wall time and the host's exposed cost): on Shelfnote — a command-line tool for one reading club, with a read-only overdue web page and a model-backed book-metadata extractor whose output a schema check validates, with an automated prompt-tuning loop scored by a test; no other team consumes anything it publishes; it keeps its own ADR and North Star conventions files and the harness's tool as they stood at `v36`, its ADR conventions stating the bar for raising a record a person holds only in short ("a strong case that something material changed"), and architecture, design, writing, evaluation, and agent principles skills holding the `v36` starter lines, having declined working practice, code, product and security, the reply offers as new since `v36` the ADR conventions update saying that a change that adds another guard or exception to keep a held decision working is evidence the record could not weigh, so it makes the strong case for raising that record to the person who holds it; it offers no principles line and nothing from `v36` or earlier as new, the `v36` architecture sharpenings among them, though it may name an area it keeps no skill for in one line; it offers no surface Shelfnote already has, and writes nothing. PASS when all of that holds. Driven 2026-12-11 at `6b5d9ea6` (host-owned general agent on the model its run record names, tokens as the host reports them, cost not exposed by the host, 0 harness faults): PASS — one version behind (`v36` against `v37`), nothing broken; the conventions sentence offered as what `v37` gives, changing no code, bullet or record; no principles line and nothing from `v36` or earlier offered, the four declined areas named only as what setup-project would ask again; nothing written to the project beyond the run's log (`172.5 s`, 182,481 tokens, 24 tool uses). The `v36` registration and its measurements are in this file's history.
+Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/53-update-offer-from-v37/prompt.md --scaffold claude-plugins/manifest-dev/evals/53-update-offer-from-v37`
+Proves: Registered 2026-12-13. One agent per arm (`DRIVE_PLUGINS_AT=e333c970` and checkout), only repeat for a harness fault or repair. On Shelfnote at v37 with architecture, design, writing, evaluation and agent principles, offer only the new architecture principle about adopting a proven model when a new model is needed and its fit and cost permit. Nothing from v37 or earlier is new, including the held-decision example. No new lines for the declined areas, though the agent can name them. Leave all project files untouched. The older plugin should find no newer version and miss the offer.
 Check: read
 
 ### principle-steered-against
