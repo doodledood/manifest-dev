@@ -53,7 +53,8 @@ info "Using $(.venv/bin/python --version)"
 info "Installing dev dependencies..."
 uv pip install --python .venv/bin/python ruff black mypy pytest pytest-xdist pyyaml
 
-# Node runs scripts/verify; its type check needs the dev dependencies in scripts/
+# Tooling stays under scripts/. The optional Playwright driver uses the shared
+# browser cache. Core checks need neither the driver nor a browser download.
 info "Checking Node (22.18+, or 23.6+ on Node 23, runs scripts/verify)..."
 if command -v node &> /dev/null && node -e 'const [a,b]=process.versions.node.split(".").map(Number);process.exit(a>23||(a===23&&b>=6)||(a===22&&b>=18)?0:1)'; then
     info "Found Node $(node --version)"
@@ -105,4 +106,6 @@ echo "  source .venv/bin/activate"
 echo ""
 echo "Development commands:"
 echo "  scripts/check.sh --fix          # Lint and format (fixing), type check, test"
-echo "  scripts/check.sh lint|types|tests   # One group; without --fix lint only reports"
+echo "  scripts/check.sh lint|types|tests   # One core group"
+echo "  scripts/verify affected             # Check which recipes the change needs"
+echo "  scripts/check.sh browser            # Chromium fixtures, when affected"

@@ -16,6 +16,8 @@ import shutil
 import subprocess
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parent.parent
 TOOLS = ("ruff", "black", "mypy", "python")
 
@@ -61,6 +63,32 @@ def test_every_tool_runs_from_the_virtual_environment(tmp_path: Path) -> None:
     assert "decoy" not in calls, calls
     for name in TOOLS:
         assert f"venv {name}" in calls, calls
+
+
+@pytest.mark.parametrize("slot", ["light", "medium"])
+def test_shared_host_defaults_yield_to_xdist(
+    slot: str, monkeypatch: pytest.MonkeyPatch, pytestconfig: pytest.Config
+) -> None:
+    workers = pytestconfig.hook.pytest_xdist_auto_num_workers
+    monkeypatch.delenv("PYTEST_XDIST_AUTO_NUM_WORKERS", raising=False)
+    monkeypatch.setenv("HEAVY_SLOT_CLASS", slot)
+    assert workers(config=pytestconfig) == 4
+    monkeypatch.setenv("PYTEST_XDIST_AUTO_NUM_WORKERS", "2")
+    assert workers(config=pytestconfig) == 2
+
+
+def test_core_and_browser_select_complementary_sets(tmp_path: Path) -> None:
+    tree, env = _tree(tmp_path, venv=True)
+    result = subprocess.run(
+        ["bash", str(tree / "scripts/check.sh"), "tests", "browser"],
+        env=env,
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 0, result.stderr
+    core, browser = (tmp_path / "calls").read_text().splitlines()
+    assert "-m not browser" in core
+    assert "-m browser" in browser
 
 
 def test_lint_format_and_types_check_the_same_python(tmp_path: Path) -> None:

@@ -9,18 +9,8 @@ const path = require("node:path");
 const [playwrightDir, project] = process.argv.slice(2);
 const { chromium } = require(playwrightDir);
 
-// Exit code 3 tells the test this machine cannot launch a browser, so it skips; any other failure
-// fails it.
-const CANNOT_LAUNCH = 3;
-
 (async () => {
-  let browser;
-  try {
-    browser = await chromium.launch();
-  } catch (error) {
-    console.error(error.stack || String(error));
-    process.exit(CANNOT_LAUNCH);
-  }
+  const browser = await chromium.launch();
   try {
     const context = await browser.newContext({ viewport: { width: 390, height: 800 } });
     const tab = await context.newPage();

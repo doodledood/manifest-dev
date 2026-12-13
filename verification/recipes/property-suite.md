@@ -4,10 +4,9 @@ covers: .
 ---
 # property-suite
 
-This repository's own checks: lint and format, type checks, and the property suite under
-`tests/`, which asserts properties of the shipped prompts, the dist copies and `scripts/verify`
-itself. Every scenario calls `scripts/check.sh`, the one list of checks the contributor docs also
-point to. It is free and fast, so run it after every change rather than once at the end.
+Run this recipe after every change. It checks formatting, lint, types and the non-browser tests
+under `tests/`. They cover the shipped prompts, the dist copies and `scripts/verify` itself.
+Every scenario calls `scripts/check.sh`, the same script contributors run while iterating.
 
 ## How a user reaches it
 
@@ -27,12 +26,17 @@ copy type-checks in strict mode.
 
 ### tests
 Run: `scripts/check.sh tests`
-Proves: every property test passes, run across every CPU.
+Proves: all tests outside the `browser` marker pass without launching Chromium.
 
 ## Gotchas
 
 - It covers the whole tree, since the tests read every shipped Markdown file, so `affected`
   selects it for every change.
+- Use `scripts/verify affected` to check the diff. A documentation change outside browser
+  surfaces needs no Playwright. If `browser-fixtures` appears, also run
+  `scripts/verify drive browser-fixtures`. Other affected recipes still apply.
+- Set `PYTEST_XDIST_AUTO_NUM_WORKERS` to choose the worker count. On shared hosts that set
+  `HEAVY_SLOT_CLASS` to `light` or `medium`, the default is four. Elsewhere xdist chooses.
 - The suite needs the virtual environment at `.venv` and `npm --prefix scripts ci` done;
   `scripts/setup.sh` does both. `scripts/check.sh` runs the tools from `.venv` whether or not it is
   active, and stops with a pointer to `scripts/setup.sh` when it is missing. A missing tool fails

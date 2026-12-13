@@ -2140,6 +2140,47 @@ def _affected_project(tmp_path: Path) -> dict[str, str]:
     return env
 
 
+@pytest.mark.parametrize(
+    ("path", "browser"),
+    [
+        ("docs/guide.md", False),
+        ("tests/test_check_script.py", False),
+        ("verification/paired-runs/example.md", False),
+        ("claude-plugins/manifest-dev/skills/design/SKILL.md", True),
+        (
+            "claude-plugins/manifest-dev/skills/review-design/scripts/design-check.mjs",
+            True,
+        ),
+        (
+            "claude-plugins/manifest-dev-tools/skills/walk-pr/assets/canvas-reference.html",
+            True,
+        ),
+        ("verification/scaffolds/audit-ux-experience/scaffold.sh", True),
+        ("tests/fixtures/cause-fixtures/measure.cjs", True),
+        ("tests/render.py", True),
+    ],
+)
+def test_repository_selects_browser_fixtures_only_when_affected(
+    tmp_path: Path, path: str, browser: bool
+) -> None:
+    _git(tmp_path, "init", "-q", "-b", "main")
+    _git(tmp_path, "commit", "-q", "--allow-empty", "-m", "base")
+    changed = tmp_path / path
+    changed.parent.mkdir(parents=True)
+    changed.touch()
+    env = {
+        **outer_env(),
+        "VERIFY_ROOT": str(tmp_path),
+        "VERIFY_DATA": str(RECIPES.parent),
+    }
+    result = run_verify("affected", "HEAD", env=env)
+    assert result.returncode == 0, result.stderr
+    assert "property-suite  suite" in result.stdout
+    assert ("browser-fixtures  suite" in result.stdout) == browser, result.stdout
+    if path.startswith("verification/paired-runs/"):
+        assert "model-drives  suite" in result.stdout
+
+
 def test_affected_lists_the_touched_recipes_and_what_nothing_covers(
     tmp_path: Path,
 ) -> None:

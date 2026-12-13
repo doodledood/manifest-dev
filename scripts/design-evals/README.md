@@ -28,7 +28,9 @@ The focused regressions run with:
 DESIGN_TOOLS_TEST_BROWSER=1 node --test tests/fixtures/design-instruments/test-instruments.mjs
 ```
 
-`DESIGN_TOOLS_TEST_IMAGES=1` requires the native Pillow image case. Without `DESIGN_TOOLS_TEST_BROWSER=1`, development browser regressions explicitly skip; a skipped run does not establish browser behavior. The Python property suite also invokes these regressions through `tests/test_design_instruments.py`.
+`DESIGN_TOOLS_TEST_IMAGES=1` requires the native Pillow image case. The direct Node command
+skips browser cases unless you set `DESIGN_TOOLS_TEST_BROWSER=1`. Under pytest,
+`property-suite` runs the core cases and `browser-fixtures` runs the capture cases in Chromium.
 
 ## Evidence and splits
 

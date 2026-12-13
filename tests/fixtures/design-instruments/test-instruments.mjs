@@ -65,7 +65,10 @@ function captured(args) {
 function captureRun(args) {
   return run(args, capture);
 }
-const browser = { skip: process.env.DESIGN_TOOLS_TEST_BROWSER !== "1" };
+// The pytest browser group runs only these cases. Direct Node callers can
+// still opt into the complete set with DESIGN_TOOLS_TEST_BROWSER=1.
+const captures = process.env.DESIGN_TOOLS_TEST_BROWSER;
+const browser = captures === "only" ? { only: true } : { skip: captures !== "1" };
 
 test("edge gap handles a wide semantic target and surfaces endpoint status", () => {
   const entities = {

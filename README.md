@@ -139,10 +139,14 @@ Setup needs Python 3.10+ and Node 22.18+, and Java 11+ only for the ticket proto
 source .venv/bin/activate
 
 scripts/check.sh --fix                # lint and format, typecheck, test while iterating
-scripts/verify drive property-suite   # the same checks through the harness, before a pull request
+scripts/verify affected               # list the recipes the diff needs
+scripts/verify drive property-suite   # core checks on every change, no browser needed
+scripts/verify drive browser-fixtures # when affected, requires Chromium
 ```
 
-Run `python3 scripts/sync_dist.py` after changing plugin components; the test suite fails when a generated copy drifts.
+See the [pull request process](CONTRIBUTING.md#pull-request-process) for the other affected
+recipes and browser setup. Run `python3 scripts/sync_dist.py` after changing plugin components
+to keep generated copies in sync.
 
 ## Contributing
 

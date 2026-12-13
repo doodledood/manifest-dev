@@ -10,8 +10,7 @@ real finding a run must spend its look on, so the paths around the plants are he
 lands on the workshop it names and a reset keeps it, a full workshop is a waitlist place rather than
 a seat, the confirmation names what was booked, the catalog's buttons name their workshop, the
 form's fields keep a 3:1 edge against the page, and the schedule shows each seat status on a line of
-its own at 320 px. A machine that cannot render skips these tests; a configured
-`DESIGN_TOOLS_PLAYWRIGHT` that cannot render fails them.
+its own at 320 px.
 """
 
 from __future__ import annotations
@@ -23,6 +22,8 @@ from typing import Any
 import pytest
 
 from tests.render import Seen, build_scaffold, playwright_dir, render
+
+pytestmark = pytest.mark.browser
 
 ROOT = Path(__file__).resolve().parents[1]
 STATES = ROOT / "tests/fixtures/audit-ux-app/states.cjs"

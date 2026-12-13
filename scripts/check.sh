@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
-# This repository's checks, in one place: the docs, the property-suite recipe and contributors
-# all run this script, so the list cannot drift between them.
-#   scripts/check.sh [--fix] [lint|types|tests]...   (no group runs all three)
+# The verification recipes and contributors run the same checks.
+#   scripts/check.sh [--fix] [lint|types|tests|browser]...   (default: lint types tests)
 # --fix lets ruff and black rewrite files; without it they only report.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
@@ -26,8 +25,8 @@ groups=()
 for arg in "$@"; do
     case "$arg" in
         --fix) fix=true ;;
-        lint | types | tests) groups+=("$arg") ;;
-        *) echo "check.sh: unknown argument '$arg' (expected --fix, lint, types or tests)" >&2; exit 2 ;;
+        lint | types | tests | browser) groups+=("$arg") ;;
+        *) echo "check.sh: unknown argument '$arg' (expected --fix, lint, types, tests or browser)" >&2; exit 2 ;;
     esac
 done
 [ ${#groups[@]} -gt 0 ] || groups=(lint types tests)
@@ -54,8 +53,11 @@ for group in "${groups[@]}"; do
             npm --prefix scripts run --silent typecheck
             ;;
         tests)
-            # Runs across every CPU: pyproject.toml passes `-n auto` (pytest-xdist).
-            python -m pytest tests/
+            python -m pytest tests/ -m 'not browser'
+            ;;
+        browser)
+            # Keep each module's shared render on one worker.
+            python -m pytest tests/ -m browser --dist=loadfile
             ;;
     esac
 done

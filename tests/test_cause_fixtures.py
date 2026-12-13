@@ -6,8 +6,7 @@ fixed-height box that cuts off several things. A drive that grades a run against
 fixture no longer shows misgrades the change it exists to measure, and only a paid drive would
 notice. These tests build each scaffold, render its pages with Playwright's bundled Chromium, and
 assert every planted cut-off — under this machine's system font and under a second font with other
-metrics, so a cut-off that rests on one font's text wrap fails here first. A machine with no
-Playwright skips them; a configured `DESIGN_TOOLS_PLAYWRIGHT` that cannot render fails them.
+metrics, so a cut-off that rests on one font's text wrap fails here first.
 
 Outside its cut-offs, Pantry Day must carry no fault of its own, since a run spends its findings on
 any it meets: its links take the app's link colour, its offline message promises only what the list
@@ -53,6 +52,7 @@ def layout_cause(
 
 
 # Holds docs/adr/20261205-a-ux-audit-names-the-design-causes-behind-its-findings-and-proposes-the-change-at-their-core.md.
+@pytest.mark.browser
 def test_layout_cause_now_panel_cuts_off_all_five(
     layout_cause: dict[str, dict[str, Any]],
 ) -> None:
@@ -85,12 +85,14 @@ def test_layout_cause_now_panel_cuts_off_all_five(
         )
 
 
+@pytest.mark.browser
 def test_layout_cause_links_take_the_app_link_colour(
     layout_cause: dict[str, dict[str, Any]],
 ) -> None:
     assert set(layout_cause["system-ui"]["today link colours"]) == {"rgb(31, 59, 45)"}
 
 
+@pytest.mark.browser
 def test_layout_cause_offline_message_promises_only_what_the_list_does(
     layout_cause: dict[str, dict[str, Any]],
 ) -> None:
@@ -120,6 +122,7 @@ def test_layout_cause_pages_agree_on_where_the_cook_is(tmp_path: Path) -> None:
 
 
 # Holds docs/adr/20261205-a-ux-audit-names-the-design-causes-behind-its-findings-and-proposes-the-change-at-their-core.md.
+@pytest.mark.browser
 def test_rule_causes_harm_card_height_cuts_every_note_short_of_critical(
     tmp_path: Path,
 ) -> None:

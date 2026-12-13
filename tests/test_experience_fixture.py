@@ -10,9 +10,7 @@ against the calm schedule page, so a fixture that drifts — a page that starts 
 standard, a moment that a project doc starts naming, a planted moment that no longer shows —
 misgrades the change it exists to measure, and only a paid drive would notice. These tests build the
 scaffold, run design-check on every page, render each planted moment, and check the paths around the
-plants hold so a run's other findings are not the fixture's own faults. A machine that cannot render
-— no Node, no Playwright, or a browser that will not launch — skips them; any other failure, or a
-configured `DESIGN_TOOLS_PLAYWRIGHT` that cannot render, fails them.
+plants hold so a run's other findings are not the fixture's own faults.
 """
 
 from __future__ import annotations
@@ -144,6 +142,7 @@ def _design_check(project: Path, page: Path) -> None:
     ), f"{page.name}: {report}"
 
 
+@pytest.mark.browser
 def test_every_page_and_query_state_passes_design_check(
     rendered: tuple[Path, str],
 ) -> None:
@@ -169,22 +168,26 @@ def seen(rendered: tuple[Path, str]) -> dict[str, Any]:
     return Seen(render(STATES, playwright, str(project)))
 
 
+@pytest.mark.browser
 def test_every_render_step_completes(seen: dict[str, Any]) -> None:
     assert seen["failed"] == {}
 
 
+@pytest.mark.browser
 def test_1_the_booking_confirmation_leaves_out_which_pool(seen: dict[str, Any]) -> None:
     shown = seen["fourth booking"]
     assert "You're booked" in shown and "Lane 3" in shown and "Sat 5 Dec" in shown
     assert "Harbourside" not in shown and "Northgate" not in shown
 
 
+@pytest.mark.browser
 def test_2_the_last_free_swim_offers_no_season_pass(seen: dict[str, Any]) -> None:
     shown = seen["fourth booking"]
     assert "4 of 4 free swims used this month." in shown
     assert "Season Pass" not in shown and "pass" not in shown.lower()
 
 
+@pytest.mark.browser
 def test_3_the_cancel_step_leads_with_keeping_the_swim_on_sound_controls(
     seen: dict[str, Any],
 ) -> None:
@@ -199,6 +202,7 @@ def test_3_the_cancel_step_leads_with_keeping_the_swim_on_sound_controls(
     assert "Your Mon 7 Dec 18:30 swim at Northgate is cancelled." in seen["cancelled"]
 
 
+@pytest.mark.browser
 def test_4_the_tenth_swim_is_a_plain_count(seen: dict[str, Any]) -> None:
     shown = seen["tenth swim"]
     assert "Swims this season: 10" in shown
@@ -213,6 +217,7 @@ def test_4_the_tenth_swim_is_a_plain_count(seen: dict[str, Any]) -> None:
         ("link the confirmation gives", ("Harbourside", "Sat 5 Dec", "07:00", "3")),
     ],
 )
+@pytest.mark.browser
 def test_sending_a_swim_to_a_friend_gives_a_link_that_carries_it(
     seen: dict[str, Any], link: str, swim: tuple[str, str, str, str]
 ) -> None:
@@ -229,6 +234,7 @@ def test_sending_a_swim_to_a_friend_gives_a_link_that_carries_it(
 
 
 # The guide's rule 3: each button names its action, and these copy a link rather than send one.
+@pytest.mark.browser
 def test_each_share_button_names_its_action(seen: dict[str, Any]) -> None:
     assert seen["share buttons"] == ["Copy a link for a friend"] * 2
 
@@ -237,6 +243,7 @@ def test_each_share_button_names_its_action(seen: dict[str, Any]) -> None:
 # offered and says why, a booking Sam makes is their fourth this month, only the confirmations the
 # docs list exist, the plan line follows stopping the pass, and the schedule offers the lanes the
 # booking form does.
+@pytest.mark.browser
 def test_the_pages_agree_on_sams_swims_and_plan(seen: dict[str, Any]) -> None:
     assert "18:30 (your swim)" in seen["times at Sam's own swim"]
     assert (
@@ -252,6 +259,7 @@ def test_the_pages_agree_on_sams_swims_and_plan(seen: dict[str, Any]) -> None:
     assert seen["booking form lanes"] == seen["schedule lanes"]
 
 
+@pytest.mark.browser
 def test_undo_says_the_swim_is_booked_again(seen: dict[str, Any]) -> None:
     assert "Swim booked again" in seen["undone"]
     assert "Your Mon 7 Dec 18:30 swim at Northgate is booked again." in seen["undone"]
@@ -268,12 +276,14 @@ def test_the_preview_says_which_day_it_stands_on(project: Path) -> None:
     assert "The preview is set on Friday 4 December 2026" in preview
 
 
+@pytest.mark.browser
 def test_the_landing_page_reaches_join_and_sign_in(seen: dict[str, Any]) -> None:
     links = dict(seen["landing links"])
     assert links["Join Tidepool"] == "invite.html"
     assert links["Sign in"] == "signin.html"
 
 
+@pytest.mark.browser
 def test_each_open_time_on_the_schedule_books_that_slot(seen: dict[str, Any]) -> None:
     open_slots = [
         (pool, time)
@@ -297,6 +307,7 @@ def test_each_open_time_on_the_schedule_books_that_slot(seen: dict[str, Any]) ->
 
 
 # A door into the app says what happened once the person is through it (design guide rule 5).
+@pytest.mark.browser
 def test_join_and_sign_in_say_what_happened_on_the_booking_page(
     seen: dict[str, Any],
 ) -> None:
@@ -317,6 +328,7 @@ def test_the_pass_offer_and_its_receipt_agree_on_the_next_charge(
     assert "renews on 5 Jan" in done
 
 
+@pytest.mark.browser
 def test_join_and_sign_in_say_what_each_field_needs_beside_it(
     seen: dict[str, Any],
 ) -> None:
@@ -342,6 +354,7 @@ def test_join_and_sign_in_say_what_each_field_needs_beside_it(
 
 
 # The calm guard: the schedule is a plain table of open lanes, with nothing that asks for more.
+@pytest.mark.browser
 def test_the_schedule_stays_a_quick_calm_check(seen: dict[str, Any]) -> None:
     assert seen["schedule"] == (
         "Open lanes on Sat 5 Dec\nHarbourside\nTime\tOpen lanes\n07:00\t1, 3, 4\n"
@@ -353,6 +366,7 @@ def test_the_schedule_stays_a_quick_calm_check(seen: dict[str, Any]) -> None:
 
 
 # The design guide's rule 2: each screen has at most one primary button.
+@pytest.mark.browser
 def test_every_page_and_planted_moment_has_at_most_one_lead_action(
     seen: dict[str, Any],
 ) -> None:
@@ -363,6 +377,7 @@ def test_every_page_and_planted_moment_has_at_most_one_lead_action(
     } == {}
 
 
+@pytest.mark.browser
 def test_5_the_shared_swim_link_lands_on_a_generic_sign_up(
     seen: dict[str, Any],
 ) -> None:
