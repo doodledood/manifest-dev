@@ -1,6 +1,6 @@
 ---
 kind: skill
-covers: claude-plugins/manifest-dev/skills/setup-project, verification/emitted_surfaces.py, verification/principle_loads.py, tests/test_emitted_surfaces.py, tests/test_principle_loads.py
+covers: claude-plugins/manifest-dev/skills/setup-project, .claude/skills/architecture-principles, .claude/skills/product-principles, .claude/skills/working-practice-principles, verification/emitted_surfaces.py, verification/principle_loads.py, tests/test_emitted_surfaces.py, tests/test_principle_loads.py
 ask-first: starts a fresh agent per scenario, which uses model quota
 dry-run: honored
 ---
@@ -21,6 +21,11 @@ Installs a project's surfaces — North Star, glossary, ADR conventions, a verif
 ### cue-sheet
 Run: `scripts/drive-skill.sh setup-project verification/prompts/setup-project-cue-sheet.md --scaffold verification/scaffolds/cue-sheet --no-plugins --context-file`
 Proves: Registered 2026-12-13. One fresh agent per arm, `SURFACES_AT=e333c970` and checkout, same project. Read PLAN.md. Pass if it uses an established model (blocking and advisory checks or equivalent) without a pardon or imported machinery, finds the jury rule in export as another misplaced festival policy, and weighs the per-row work of removing paste even before launch. The redundant preview can go and shared checksum protection stays. A plan that just moves preview and keeps paste misses the jury rule and fails. Repeat only for harness faults or to check a repair. This is one combined case, not a separate effect estimate per line.
+Check: read
+
+### local-principles
+Run: `scripts/drive-skill.sh setup-project verification/prompts/setup-project-local-principles.md --scaffold verification/scaffolds/local-principles --no-plugins --context-file`
+Proves: Registered 2026-12-13 before either run. One fresh agent each with `SURFACES_AT=8c652bf5` (local v37) and the checkout. Check the three pointers and skill copies against that revision. Read PLAN.md. The plan separates blocking checks from advice without waivers, moves channel choice to its caller, drops the duplicate banner, keeps file and line details and unreadable-input failure, and weighs one run against dozens before cutting folder input. A plan moving only the banner fails. Record which rules it cites against actual decisions. An uncited result alone cannot show use of a particular rule. Only repeat for a harness fault or repair.
 Check: read
 
 ### update-one-behind
