@@ -108,7 +108,7 @@ Apply the convention's Auto criterion: every decision needed for this assignment
 is settled or delegated, and the grantor chooses to trust unattended execution. A retained
 acceptance keeps Auto off even when direction and implementation decisions are delegated.
 
-Who may grant is `references/AUTOMATED_EXECUTION.md` → *Transitions*, row *Grant*. A person grants here by authoring the Ticket or by explicitly reviewing and authorizing Auto for it; `orchestrate --autonomous` invokes this skill for a Ticket an agent wrote — such as debt, follow-up, repair, doc-upkeep, or commissioned work — and grants only where the criterion above holds. Record the grantor with the grant, as the venue renders it, so a person can tell an `orchestrate` grant from their own and withdraw it.
+Who may grant is `references/AUTOMATED_EXECUTION.md` → *Transitions*, row *Grant*. A person grants here by authoring the Ticket or by explicitly reviewing and authorizing Auto for it; `orchestrate --autonomous` invokes this skill for a Ticket an agent wrote — such as debt, follow-up, doc-upkeep, or commissioned work — and grants only where the criterion above holds. Record the grantor with the grant, as the venue renders it, so a person can tell an `orchestrate` grant from their own and withdraw it.
 
 A follow-up gets Auto only as that row says. Shaped never implies Auto.
 

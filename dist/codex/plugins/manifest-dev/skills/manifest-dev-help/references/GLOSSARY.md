@@ -584,10 +584,10 @@ finished Manifest, a direct request, an open question or a follow-up. A Manifest
 Ticket by default. It becomes one Ticket for each Deliverable only when you ask for that.
 
 ### Run Ticket
-<!-- context: 979a935fa02f -->
+<!-- context: 0ec89e3e92fa -->
 Run Ticket receives one exact Ticket and claims or recovers it. A Question Ticket goes to inquiry. Shaped work goes to delivery, using its finite Manifest where one exists. It records progress, authority, and results on the same Ticket.
 
-A later attempt resumes those records. The run returns an answer or ready artifact, and lands only when authorized and told to. It does not choose work from the store.
+A later attempt resumes those records. The run returns an answer or stays with its pull request. It waits for permission to merge. If it cannot finish, it closes the pull request and records why. It does not choose work from the store.
 
 ### Escalation Mark
 <!-- context: 47eef5f47d48 -->

@@ -1,7 +1,7 @@
 # ADR: A landing fixes what it meets — a cross-cut extends the run, and a red base gets one repair Ticket
 
 ## Status
-Accepted; amended by 20261107-automation-writes-beside-what-a-person-wrote-never-over-it: the repair Ticket is named in an orchestrator's pause, a record apart from a person's `Paused:` line, and re-read after it is named, and a person's `Paused:` line stops it like every other Ticket
+Accepted; amended by 20261107-automation-writes-beside-what-a-person-wrote-never-over-it: the repair Ticket is named in an orchestrator's pause, a record apart from a person's `Paused:` line, and re-read after it is named, and a person's `Paused:` line stops it like every other Ticket; amended by 20261214-ticket-runs-stay-with-their-pull-requests: the original Ticket fixes inherited failures, keeping the cross-cut rule
 
 ## Area
 Ticketing
@@ -86,9 +86,8 @@ to an older rule in two places:
   so the effort stays paused until they answer.
 
 ## Enforced by
-partly — `tests/test_ticket_automation_prompts.py` — `test_a_red_base_gets_one_repair_ticket`
-fails, on the source and the Codex copy, if the repair Ticket, its deduplication, its sole right to
-launch during the pause, its grant step or its exception to the base-failure rule leaves the text;
+partly — `tests/test_ticket_automation_prompts.py` — `test_inherited_checks_belong_to_the_existing_run`
+checks that both distributions assign the failed check to the existing run.
 `test_orchestrate_orders_cross_cutting_pairs_and_checks_them_at_landing` fails if the cross-cut
 rule goes back to "fits its Ticket". Judging whether an extension is a project of its own, and
 whether a cause is one a code change can fix, stays judgment.

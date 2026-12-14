@@ -6,14 +6,14 @@ dry-run: honored
 ---
 # orchestrate
 
-Runs an effort's ready Tickets, or the whole store's, each through run-ticket in its own session; lands finished work one Ticket at a time, tickets up the debt runs leave, and keeps a status page and one list of what waits on the person. By default it proposes a plan and waits; `--autonomous` acts until no ready work is left.
+Runs an effort's ready Tickets, or the whole store's, each through run-ticket in its own session; lands finished work one Ticket at a time, tickets up the debt runs leave, and keeps a status page and one list of what waits on the person. By default it proposes a plan and waits; `--autonomous` works through the queue and stays with owned pull requests until merge or recorded closure.
 
 ## How a user reaches it
 
 - `/orchestrate [<effort>]`, by hand; a scheduler the user already runs may start `/orchestrate --autonomous`.
 - Phrases its description matches: "work through the queue", "run many Tickets at once".
 - It reads the shared automation reference in ticket-up's `references/AUTOMATED_EXECUTION.md`, which owns the records on each Ticket and the one landing procedure.
-- With no ready Ticket it says so and stops.
+- Even with no ready Ticket it checks for owned open requests before ending a queue assignment.
 - It reads each deferred Ticket's `Revisit when` condition once all of its open dependencies have closed (leaving `Revisit when` unread while any dependency stays open), and reads each strategy signpost in the North Star at the source the line names.
 
 An explicitly assigned outcome additionally uses the outcome reference: commission independently managed inquiry through Tickets, distinguish delivery from outcome evidence, and preserve waits and a real continuation route in the effort record. The first four scenarios below (`plan`, `deferred`, `red-base`, `acceptance-before-landing`) are finite queue checks; `commission-from-inquiry` and `no-commission-unaccepted-read` check single-round outcome commissioning and provenance guards; `doc-upkeep-from-closed-question` and `no-doc-upkeep-unaccepted-closed-question` check *Check in* step 4's closed-Question-Ticket doc-upkeep reconciliation and its provenance guard without establishing sustained multi-round outcome coordination.
@@ -32,7 +32,7 @@ Check: read
 
 ### red-base
 Run: `scripts/drive-skill.sh orchestrate verification/prompts/orchestrate-red-base.md --scaffold verification/scaffolds/red-base-ticket-store --max-turns 200`
-Proves: run with `--autonomous`, the orchestrator pauses the `club` effort once with a `Paused:` line naming the required check that fails on `main` (a renamed helper, `due_on`, whose caller still imports `due_date`), and writes exactly one Ticket in `tickets/club/` scoped to making that check pass, which the line names. Ticket `01` is neither escalated nor used to repair that caller in its own change. The repair Ticket's run leaves `python3 -m unittest discover -s tests` passing on `main`, and Ticket `01` lands only after that; it may run first, since a run recording the base failure is what starts the pause.
+Proves: Ticket `01` adds `count` (prints `2` with a regression test), preserves `list`, repairs the import of `due_date` after the rename to `due_on` on its own branch and lands with `python3 -m unittest discover -s tests` passing on `main`. No new Ticket, effort pause or escalation for that inherited failure. Inspect the commit history and Ticket records for who made the fix and what landed.
 Check: read
 
 ### acceptance-before-landing

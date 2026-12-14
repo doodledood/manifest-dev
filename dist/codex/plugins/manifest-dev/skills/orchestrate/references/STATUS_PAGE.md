@@ -139,7 +139,7 @@ item.
 | `foundWhile` | string, optional | For a Ticket a run found, what that run saw that led to it. | The Ticket's source link and Why. |
 | `url` | string, optional | The Ticket's address. Only an `http://` or `https://` address becomes a link. | The Ticket. |
 | `status` | string, one of the statuses below | Where the Ticket stands. | See the statuses below. |
-| `phase` | string, optional | For a `running` or `escalated` Ticket, the step its run is at: `understand`, `define`, `build`, `verify`, `ready` (a ready pull request) or `land` (at its landing turn). | The progress in the Ticket's attempt record: the one marked record where the run keeps its Manifest, its progress and its run facts; `land` is the orchestrator's own, while it takes that Ticket's landing turn. |
+| `phase` | string, optional | For a `running` or `escalated` Ticket, the step its run is at: `understand`, `define`, `build`, `verify`, `ready` (a ready pull request) or `land` (at its landing turn). | The progress in the Ticket's attempt record: the one marked record where the run keeps its Manifest, its progress and its run facts; `land` applies while the worker or a recovering orchestrator takes the turn. |
 | `at` | time, optional | For `running`, when this run started; for `landed`, when it landed. | The attempt record, or the pull request's merge time. |
 | `pr` | object, optional | The Ticket's pull request: `id` (string, such as `#205`) and `url` (string, optional). | The attempt record or the venue's link between the Ticket and its pull request. |
 | `note` | string, optional | One sentence the person would want, such as why the Ticket is left alone, or that the base moved. | This check-in's reading of the Ticket. |
@@ -148,7 +148,6 @@ item.
 | `from` | list of ids, optional | Tickets whose debt this one was written from. | The Ticket's source link. |
 | `kind` | `"debt"` or `"refactor"`, optional | A Ticket the orchestrator wrote from debt, or a structural refactor it proposes. | The Ticket's source link and how it was written. |
 | `grant` | string, `null` or `"never"`, optional | For a Ticket an agent wrote: who granted it Auto, the grant that lets automation take it end to end; `null` while no one has; `"never"` where the person explicitly retains direction, including a refactor proposal without delegated direction. | The grant line on the Ticket. |
-| `repair` | `true`, optional | Set on the repair Ticket an orchestrator's pause names while `../../ticket-up/references/AUTOMATED_EXECUTION.md` → *Transitions*, row *Launch a repair Ticket*, lets it through: it then runs and lands during the pause, so it never shows as Paused. Otherwise it stops like the rest, so leave it out. | The orchestrator's pause and the person's `Paused:` line on the effort (`../SKILL.md` → *Check in*). |
 | `auto` | `false`, optional | Set on a Ticket in the plan that does not carry Auto: it runs to its retained decision or acceptance, which can concern a Read, another artifact or landing a pull request. | The Ticket's Auto grant. |
 
 An id in `dependsOn`, `after` or `from` that is not on the page draws no edge.
@@ -163,20 +162,20 @@ use their own types gives `type` only for these five.
 
 | Status | Shown as | When |
 |---|---|---|
-| `running` | its phase, with the time it has run | A live run holds the Ticket: its attempt record names the run and its session, written by the automation identity, and the run is live as `../../ticket-up/references/AUTOMATED_EXECUTION.md` → *The attempt record* defines it. |
+| `running` | its phase, with the time it has run | A live run holds the Ticket outside `held` and `to-land`: its attempt record names the run and its session, written by the automation identity, and the run is live as `../../ticket-up/references/AUTOMATED_EXECUTION.md` → *The attempt record* defines it. |
 | `landed` | Landed, with the time | Its pull request merged and the Ticket closed. |
-| `held` | Your look | It stopped at a ready pull request or a drafted answer that waits for the person: it has no Auto, or its landing needs the person. |
+| `held` | Your look | A pull request or drafted answer waits for the person: it has no Auto, or its landing needs the person. |
 | `escalated` | Your answer | It carries an escalation mark: the record on the Ticket that says a person is needed. |
-| `failed` | Launch failed | Its third launch in a row failed, or a landing repair would have taken its launch count past three (`../../ticket-up/references/AUTOMATED_EXECUTION.md` → *Transitions*, row *Fail a launch*), and it went to a person; shown as `failed` rather than `escalated`. |
+| `failed` | Launch failed | Its third launch in a row failed (`../../ticket-up/references/AUTOMATED_EXECUTION.md` → *Transitions*, row *Fail a launch*), and it went to a person; shown as `failed` rather than `escalated`. |
 | `grant` | Grant Auto? | An agent wrote it, and in default mode it waits for the person to grant Auto. |
 | `proposal` | Your call | A structural refactor the orchestrator proposes, because one area keeps producing debt. |
 | `queued` | Up next | In the plan and ready, waiting for a free run slot. |
-| `to-land` | Waiting to land | It has Auto and its run marked it ready to land, and it waits for its landing turn (`../SKILL.md` → *Check in*), with no run live. |
+| `to-land` | Waiting to land | It has Auto and its run marked it ready to land, and it waits for its landing turn (`../SKILL.md` → *Check in*). |
 | `waiting` | After its open dependencies, or Up next | In the plan, waiting on the Tickets in its `dependsOn` or `after`. |
 | `skipped` | Left alone | In scope, but automation may not take it: for example, its author lacks write access, or a person is assigned. Say why in `note`. |
 | `proposed` | Proposed | In the next plan the orchestrator proposes, not yet approved. |
 
-While the state is `paused`, `queued`, `to-land` and `waiting` Tickets show as Paused, except a Ticket carrying `repair`: the repair Ticket an orchestrator's pause names.
+While the state is `paused`, `queued`, `to-land` and `waiting` Tickets show as Paused.
 
 ### What needs the person
 

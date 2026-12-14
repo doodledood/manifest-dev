@@ -85,7 +85,8 @@ def test_run_ticket_has_exact_input_and_dispatch_boundaries() -> None:
 # Holds the decision in docs/adr/20261018-orchestrate-lands-and-run-ticket-stops-at-a-ready-pull-request.md.
 # Holds the decision in docs/adr/20260812-auto-ticket-completes-after-required-landing.md (as amended).
 # Holds the decision in docs/adr/20260812-ticket-recovery-uses-coherent-pushed-checkpoints.md.
-def test_run_ticket_stops_at_a_ready_pull_request_and_lands_only_when_told() -> None:
+# Holds docs/adr/20261214-ticket-runs-stay-with-their-pull-requests.md.
+def test_run_ticket_keeps_its_pull_request_until_resolved() -> None:
     text = skill_text(SOURCE_SKILLS, "run-ticket")
     body = flat(text)
     convention = convention_text(SOURCE_SKILLS)
@@ -95,11 +96,11 @@ def test_run_ticket_stops_at_a_ready_pull_request_and_lands_only_when_told() -> 
     assert "Discover and reuse the pull request" in text
     assert "Push coherent checkpoints" in text
     assert "Activate the `check-pr` skill" in body
-    # The run ends at a ready pull request, its record marked ready to land.
-    assert "It ends at a ready pull request" in body
-    assert "marked ready to land" in body
-    assert "It lands only when its prompt says to" in body
-    assert "Stop here, unless the prompt says to land." in body
+    assert "A ready pull request is a checkpoint" in body
+    assert "Stay in this thread" in body
+    assert "Stop here, unless" not in body
+    assert "It ends at a ready pull request" not in body
+    assert "row *Close without landing*" in body
     # The completion record follows the pull request, and landing is the shared procedure.
     assert body.index("Then write the completion record") > body.index(
         "create or refresh its one pull request"
@@ -152,34 +153,21 @@ def test_the_one_landing_procedure_refreshes_checks_the_base_and_closes_after_me
     assert "only the deterministic gates re-run" in landing
     assert "unaffected Outcome and judgment-gate evidence stands" in landing
     assert "otherwise it re-runs the Outcome and every gate" in landing
-    # Every way a landing cannot merge leads somewhere; none ends in "reports and stops".
-    assert "reports the current state and stops" not in landing
-    assert (
-        "When the head is not the one the record names, or a required check fails, "
-        "`orchestrate` relaunches the run to repair it" in landing
-    )
-    assert (
-        "When another protection needs what no run can give, or the pull request was closed "
-        "without merging, the lander escalates (*Transitions*, row *Escalate*)"
-        in landing
-    )
-    # A review only a person can give holds the pull request without escalating it.
-    assert (
-        "When the merge waits only on a review the repository requires, the Ticket waits on "
-        "the person's list as a held pull request, with no escalation mark" in landing
-    )
+    assert "the run repairs it in place" in landing
+    assert "commits after the head the record names as new work" in landing
     assert (
         "one still pending a run timeout after the head was pushed counts as failing"
         in landing
     )
-    # A relaunch keeps the cheap re-check: only commits after the recorded head are new work.
-    assert "commits after the head the record names as new work" in landing
-    # A check red on the base too is the base's failure: repairing it per Ticket would loop.
-    assert "is the base's failure, not the Ticket's: nothing is repaired" in landing
     assert (
         "No Ticket keeps a landing turn while nothing works toward its landing."
         in landing
     )
+    assert "recheck authority, head, base, checks and protections" in landing
+    assert "retarget or rebase onto the default branch" in landing
+    assert "missing approval" in landing
+    assert "no escalation mark" in landing
+    assert "row *Close without landing*" in landing
     # A reopened Ticket is new work, and an escalated one is never landed.
     assert (
         "only when the Ticket was not reopened after that merge" in landing
@@ -239,7 +227,10 @@ def test_attempt_record_carries_the_manifest_progress_and_run_facts() -> None:
     ):
         assert part in record
     # The status page shows each run's step, read from this record's progress.
-    assert "The step — `understand`, `define`, `build`, `verify` or `ready`" in record
+    assert (
+        "The step — `understand`, `define`, `build`, `verify`, `ready` or `land`"
+        in record
+    )
     assert (
         "Record in the progress the step the run is at whenever it changes"
         in run_ticket
@@ -284,10 +275,13 @@ def test_a_run_fact_counts_only_when_the_automation_identity_wrote_it() -> None:
     # One writer per fact, and a run that is overtaken stops rather than writes.
     record = flat(section(automation_text(SOURCE_SKILLS), "The attempt record"))
     assert "Each fact has one writer." in record
-    assert "a run under rows *Write an outcome* and *Stand down*" in record
+    assert (
+        "a run under rows *Mark ready*, *Write an outcome* and *Stand down*" in record
+    )
     stand_down = move_row(SOURCE_SKILLS, "Stand down")
     assert "when the run ID in the record is not its own" in stand_down
-    assert "It stops without writing" in stand_down
+    assert "It stops writing" in stand_down
+    assert "If it still owns a pull request, wait" in stand_down
     assert "The first live run on a Ticket wins" in run_ticket
 
 
@@ -301,14 +295,14 @@ def test_a_ticket_without_auto_runs_to_a_ready_pull_request_and_never_lands() ->
     landing = flat(section(automation_text(SOURCE_SKILLS), "Landing"))
 
     assert (
-        "may still be worked by automation, but never completed or landed by it"
+        "for a person to land it or authorize unattended landing through a grant"
         in convention
     )
     assert (
         "only where `AUTOMATED_EXECUTION.md` → *Transitions* calls it dispatchable"
         in (convention)
     )
-    assert "stops at a ready pull request" in convention
+    assert "waits with the ready pull request" in convention
     # Dispatchable needs the author's write access or a person's grant or plan approval;
     # unclaimed comes with *Ready*, so no person is assigned.
     assert (
@@ -323,9 +317,8 @@ def test_a_ticket_without_auto_runs_to_a_ready_pull_request_and_never_lands() ->
 
     assert "- *Ready*: dispatchable, and matching any type filter." in orchestrate
     assert "Row *Land* says which Tickets are landed here." in orchestrate
-    assert (
-        "never an orchestrator on an ungranted Ticket, which only a person lands"
-        in (move_row(SOURCE_SKILLS, "Land"))
+    assert "never an orchestrator on an ungranted Ticket" in (
+        move_row(SOURCE_SKILLS, "Land")
     )
     assert "they never land here" in autonomous
     assert "row *Land* leaves its landing to a person" in run_ticket
@@ -503,7 +496,7 @@ def test_orchestrate_proposes_and_waits_by_default() -> None:
     )
     # A pause only the person can clear no longer keeps an autonomous run checking in.
     # Holds docs/adr/20261109-a-pause-only-a-person-can-clear-ends-the-check-ins.md.
-    assert "held by pauses none of which keeps the check-ins going" in autonomous
+    assert "no run is live and no pause needs further check-ins" in autonomous
 
 
 # Holds the decision in docs/adr/20261018-an-orchestrating-skill-runs-the-queue-and-replaces-the-sweep.md.
@@ -536,7 +529,7 @@ def test_orchestrate_rereads_one_ticket_before_each_launch_merge_close_or_mark_c
         "no run facts naming another launcher's or standalone run still within its timeout"
         in move_row(SOURCE_SKILLS, "Launch")
     )
-    assert "re-reading the Ticket before each merge, close or mark change" in text
+    assert "Re-read the Ticket before each merge, close or mark change" in text
     assert "the first live run on a Ticket wins" in text
     assert text.index("**Re-read that one Ticket**") < text.index(
         "**Start a new agent session**"
@@ -590,16 +583,15 @@ def test_orchestrate_names_its_failure_and_host_paths() -> None:
         SOURCE_SKILLS, "Fail a launch"
     )
     assert (
-        "A landing repair that would take the launch count past three goes to *Escalate* instead"
+        "Before a fourth consecutive repair apply *Waiting and acceptance* as in *Landing*"
         in move_row(SOURCE_SKILLS, "Launch")
     )
     assert "without one it is four hours from the run's start" in record
     assert "A file store gets no parallel runs" in text
     assert "run a batch of one instead" in text
     assert "Hold** a paused effort as row *Hold a paused effort* says" in text
-    assert (
-        "Nothing starts in it — no launch, no landing turn — and live runs finish"
-        in (move_row(SOURCE_SKILLS, "Hold a paused effort"))
+    assert "Nothing starts in it — no launch, no landing turn" in (
+        move_row(SOURCE_SKILLS, "Hold a paused effort")
     )
     assert "say once that two orchestrators landing on it leave a race" in text
     assert "Take it over as that row says, and treat it as yours from then on" in text
@@ -693,7 +685,7 @@ def test_convention_escalation_releases_the_claim_and_marks_the_ticket() -> None
     )
     escalate = move_row(SOURCE_SKILLS, "Escalate")
     assert (
-        "then the automation claim released. It stays open, and keeps Auto when granted"
+        "then clear readiness and release the automation claim. It stays open, and keeps Auto when granted"
         in (escalate)
     )
     assert "unattended dispatch skips a marked Ticket" in flat(text)
@@ -725,7 +717,7 @@ def test_run_ticket_escalation_releases_the_claim_and_marks_the_ticket() -> None
     )
     # Ordering is load-bearing: releasing the claim is itself a dispatch event.
     assert (
-        "Escalated: the escalation record and mark first, then the automation claim released"
+        "Escalated: the escalation record and mark first, then clear readiness and release the automation claim"
         in (move_row(SOURCE_SKILLS, "Escalate"))
     )
     # An escalation mark is a dispatch rule, enforced by dispatchers rather than here.
@@ -744,8 +736,8 @@ def test_orchestrate_excludes_escalated_tickets_where_it_decides() -> None:
     # The ready set tests for the mark, not the recovery branch.
     assert "- *Ready*: dispatchable, and matching any type filter." in text
     assert "**Dispatchable**: ready, not escalated" in states(SOURCE_SKILLS)
-    # Recovery takes only a run that wrote no outcome, and an escalation is one.
-    assert "the last run wrote no outcome" in states(SOURCE_SKILLS)
+    # A failed launch leaves no ready checkpoint. An escalation is an outcome.
+    assert "the last run failed before readiness" in states(SOURCE_SKILLS)
     assert "an escalation" in flat(
         section(automation_text(SOURCE_SKILLS), "The attempt record")
     )
@@ -824,7 +816,7 @@ def test_ticket_execution_skills_ship_on_every_distribution() -> None:
 
         assert "name: run-ticket" in text
         assert "one exact Ticket" in text
-        assert "It ends at a ready pull request" in flat(text)
+        assert "A ready pull request is a checkpoint" in flat(text)
         assert "ESCALATED" in text
         assert "<!-- manifest-dev-run-ticket-escalated -->" in text
 
@@ -866,7 +858,7 @@ def test_ticket_execution_skills_ship_on_every_distribution() -> None:
 def test_a_runs_outcomes_are_defined_once_and_a_drafted_answer_waits_on_the_person() -> (
     None
 ):
-    outcomes = "ready to land, a drafted answer, an escalation, or the close"
+    outcomes = "a drafted answer, an escalation, or the close"
     definition = flat(section(automation_text(SOURCE_SKILLS), "The attempt record"))
     assert (
         f"A run's **outcome** is the record it leaves when it stops: {outcomes}."
@@ -995,8 +987,8 @@ def test_orchestrate_sorts_each_ticket_into_one_category_and_keeps_checking_in()
     )
     order = [
         "*Left alone*",
-        "*Running*",
         "*To land*",
+        "*Running*",
         "*Answered*",
         "*To recover*",
         "*Ready*",
@@ -1022,12 +1014,13 @@ def test_orchestrate_sorts_each_ticket_into_one_category_and_keeps_checking_in()
     )
     # Tickets waiting to land keep the check-ins going.
     assert (
-        "Check in whenever a run or a landing turn ends, and otherwise every ten minutes "
-        "while a run is live, a Ticket in scope waits for a landing turn" in orchestrate
+        "Check in at readiness, on a reply, whenever a run or a landing turn ends, and otherwise every ten minutes "
+        "while a run is live, an owned pull request remains open, a Ticket in scope waits for a landing turn"
+        in orchestrate
     )
     # Collisions are planned around running Tickets too, whoever runs them.
     assert (
-        "each Ticket with a live run — *Running*, or left alone because another"
+        "each Ticket with a live run — *Running*, *To land*, or left alone because another"
         in orchestrate
     )
 
@@ -1041,7 +1034,7 @@ def test_debt_and_grants_are_decided_once_and_a_persons_no_stands() -> None:
     files = flat(ticket_ref(SOURCE_SKILLS, "FILE_STORE.md"))
     convention = flat(convention_text(SOURCE_SKILLS))
 
-    assert "when this orchestrator recorded its landing" in orchestrate
+    assert "when this orchestrator or its worker recorded its landing" in orchestrate
     assert "rows *Grant* and *Withhold*" in orchestrate
     assert (
         "in the default mode before it asks a person, naming that person as asked"
@@ -1076,32 +1069,39 @@ def test_the_pause_line_is_never_erased_and_one_cause_pauses_once() -> None:
     orchestrate = flat(orchestrate_text(SOURCE_SKILLS))
     status_page = flat(orchestrate_text(SOURCE_SKILLS, "STATUS_PAGE.md"))
 
-    assert "**Pause** where row *Pause by an orchestrator* applies" in orchestrate
-    assert "one Ticket for a required check that fails the same way on the base" in (
-        move_row(SOURCE_SKILLS, "Pause by an orchestrator")
+    assert (
+        "**Pause** once per shared outage or other external blocker under row *Pause by an orchestrator*"
+        in orchestrate
+    )
+    assert "two or more Tickets" in move_row(SOURCE_SKILLS, "Pause by an orchestrator")
+    assert "outside the reach of a code change" in move_row(
+        SOURCE_SKILLS, "Pause by an orchestrator"
     )
     # Any orchestrator lifts a pause an orchestrator wrote, so one that outlives its writer ends.
-    assert "An orchestrator's pause keeps the check-ins going" in orchestrate
-    # Only while its cause can clear without the person; then the orchestrator stops and the
-    # next one lifts it (docs/adr/20261109-a-pause-only-a-person-can-clear-ends-the-check-ins.md).
+    assert "Keep checking while an outage may clear on its own" in orchestrate
     assert (
-        "keeps the check-ins going while its cause can clear without the person"
-        in orchestrate
+        "If only a person can resolve it, leave that cause on the list" in orchestrate
     )
     assert (
-        "leave those pauses standing: the next orchestrator checks their causes when it starts"
+        "At start and each check-in test each cause and apply row *Lift a pause*"
         in orchestrate
     )
-    assert "lift it as row *Lift a pause* says" in orchestrate
+    assert "Retire an obsolete orchestrator pause for a code failure" in orchestrate
     lift = move_row(SOURCE_SKILLS, "Lift a pause")
-    assert "An orchestrator's pause whose cause is fixed | Any orchestrator" in lift
+    assert (
+        "whose cause is fixed or no longer qualifies for a pause | Any orchestrator"
+        in lift
+    )
     assert "Only a person removes a person's line" in lift
     assert "or an effort in scope carries an orchestrator's pause" in orchestrate
     assert "Write it only when it is absent or its page no longer opens" in orchestrate
     # A re-read before rewriting a shared body narrows a race and cannot close it, so a person's
     # line was lost when it landed between the re-read and the write. Automation's pause and
     # page link now live apart from what a person writes.
-    assert "so no write of an orchestrator's replaces a person's line" in orchestrate
+    assert (
+        "A person's `Paused:` line stands separately from each orchestrator's pause"
+        in orchestrate
+    )
     assert "so replacing it never replaces a person's `Paused:` line" in status_page
 
 
@@ -1134,72 +1134,71 @@ def test_no_automation_write_replaces_a_persons_pause(root: Path) -> None:
         assert stale not in orchestrate, stale
 
 
-# Holds the decision in docs/adr/20261102-a-landing-fixes-what-it-meets.md: a red base pauses the
-# effort once and gets one repair Ticket, which alone may launch and land during the pause.
+# Holds docs/adr/20261214-ticket-runs-stay-with-their-pull-requests.md.
 @pytest.mark.parametrize("root", [SOURCE_SKILLS, DIST_SKILLS], ids=["source", "codex"])
-def test_a_red_base_gets_one_repair_ticket(root: Path) -> None:
-    orchestrate = flat(orchestrate_text(root))
-    landing = flat(section(automation_text(root), "Landing"))
-    run_ticket = flat(skill_text(root, "run-ticket"))
+def test_inherited_checks_belong_to_the_existing_run(root: Path) -> None:
+    run = flat(skill_text(root, "run-ticket"))
+    shared = automation_text(root)
+    landing = flat(section(shared, "Landing"))
+    assert "fast gate" in run and "*Landing* step 4" in run
+    assert "Fix every required check on this pull request" in landing
+    assert "even when it fails the same way on the target base" in landing
+    assert "re-run the fast gate on the pushed head" in landing
+    assert "the effort not paused |" in move_row(root, "Launch")
+    assert (
+        not {"Launch a repair Ticket", "Write a repair Ticket"} & move_rows(root).keys()
+    )
+    for text in (
+        run,
+        shared,
+        orchestrate_text(root),
+        orchestrate_text(root, "PROPOSE_AND_WAIT.md"),
+        orchestrate_text(root, "AUTONOMOUS.md"),
+        orchestrate_text(root, "STATUS_PAGE.md"),
+        ticket_ref(root, "GITHUB_STORE.md"),
+        ticket_ref(root, "FILE_STORE.md"),
+    ):
+        assert "repair ticket" not in flat(text).lower()
+        assert "stops without merging" not in flat(text)
 
-    # A run never repairs the base inside another Ticket; the repair Ticket is the exception.
-    assert "is the base's failure, not the Ticket's: nothing is repaired" in landing
-    assert (
-        "unless making that check pass is the Ticket's own work, as it is for that repair Ticket"
-        in landing
+
+@pytest.mark.parametrize("root", [SOURCE_SKILLS, DIST_SKILLS], ids=["source", "codex"])
+def test_waits_keep_the_worker_and_only_its_own_pr_can_be_closed(root: Path) -> None:
+    shared = automation_text(root)
+    close = move_row(root, "Close without landing")
+    assert "its own open or draft pull request" in close
+    assert "record the reason on the Ticket" in close
+    assert "confirm closure" in close
+    assert "Ticket stays open" in close
+    assert "row *Escalate* to block redispatch" in close
+    run = flat(skill_text(root, "run-ticket"))
+    assert "On a closed Ticket, check the trusted attempt" in run
+    assert run.index("A request closed without merge") < run.index(
+        "A record marked ready to land"
     )
-    assert "unless making that check pass is the Ticket's own work" in run_ticket
-    # The effort pauses once on the cause.
-    assert "one Ticket for a required check that fails the same way on the base" in (
-        move_row(root, "Pause by an orchestrator")
-    )
-    # One repair Ticket per cause, written in either mode and deduplicated.
-    assert "A code-fixable cause gets one repair Ticket instead" in orchestrate
-    assert "whose pause names no open repair Ticket" in move_row(
-        root, "Write a repair Ticket"
-    )
-    assert "scoped to making that check pass on the base, in either mode" in orchestrate
-    assert "`ticket-up` reuses an open Ticket that already covers it" in orchestrate
-    assert (
-        "close the Ticket `ticket-up` created in this check-in as a duplicate instead"
-        in orchestrate
-    )
-    # Only the repair Ticket an orchestrator's pause names launches or lands while the pause
-    # holds, and never while a person's pause holds — a person's pause stops automation
-    # entirely — nor while a pause for an outage stands, where every run of it would fail
-    # and its third failure would escalate it.
-    assert (
-        "letting through only what row *Launch a repair Ticket* lets through"
-        in orchestrate
-    )
-    assert (
-        "Paused only by orchestrator's pauses, each for a code-fixable cause, with no person's "
-        "`Paused:` line; the Ticket is the repair Ticket a pause names"
-        in move_row(root, "Launch a repair Ticket")
-    )
-    assert "no landing turn — except the repair Ticket" not in orchestrate
-    # Its Auto comes from the mode's grant step, never from the run that found the failure.
-    assert "goes to the mode's grant step like any Ticket an agent wrote" in orchestrate
-    assert "Where row *Write a repair Ticket* applies, write one" in orchestrate
-    assert (
-        "Paused by an orchestrator for a code-fixable cause whose pause names no open repair "
-        "Ticket, while that check still fails the same way on the base"
-        in move_row(root, "Write a repair Ticket")
-    )
-    assert (
-        "it is the pause's one item on the list of what waits on the person"
-        in orchestrate
-    )
-    default = flat(orchestrate_text(root, "PROPOSE_AND_WAIT.md"))
-    assert "except a repair Ticket a pause names, which joins this plan" in default
+    assert "Reconcile a merge or closure before any repair" in run
+    assert "row *Close without landing*" in move_row(root, "Escalate")
+    assert "or an orchestrator landing or recovering it" in move_row(root, "Escalate")
+    assert "ready mark is a checkpoint" in flat(section(shared, "The attempt record"))
+    waiting = flat(section(shared, "Waiting and acceptance"))
+    assert "same thread" in waiting and "owning agent" in waiting
+    assert "approval" in waiting and "step 1" in waiting
+    orch = flat(orchestrate_text(root))
+    assert "including drafts" in orch
+    assert "same session" in orch
+    assert "restore the original coordinator" in orch
+    assert "Give a returning worker the next free slot" in orch
+    assert "Before readiness, resume the interrupted work and verification" in waiting
+    assert "no live owner" in orch
+    assert "Stay with" in flat(orchestrate_text(root, "AUTONOMOUS.md"))
 
 
 # Holds the decision in docs/adr/20261019-every-way-a-landing-cannot-merge-relaunches-or-escalates.md.
-def test_run_ticket_by_hand_says_where_it_stopped() -> None:
+def test_run_ticket_by_hand_rechecks_evidence_and_asks_for_landing_authority() -> None:
     run_ticket = flat(skill_text(SOURCE_SKILLS, "run-ticket"))
 
     assert (
-        "there is nothing to redo only when the pull request's head is the head the record "
+        "There is nothing to redo only when the pull request's head is the head the record "
         "names, the base has not moved, and the recorded evidence still applies"
         in run_ticket
     )
@@ -1208,7 +1207,10 @@ def test_run_ticket_by_hand_says_where_it_stopped() -> None:
         in run_ticket
     )
     assert "unless the Ticket was reopened after that merge" in run_ticket
-    assert "an orchestrator's next check-in" in run_ticket
+    assert (
+        "A hand run takes `--land` or an equivalent trusted instruction" in run_ticket
+    )
+    assert "Without it, ask for that decision" in run_ticket
     assert "the answer waits on them and where it is recorded" in run_ticket
     assert "Where the record names the Manifest by path instead" in run_ticket
 
@@ -1325,8 +1327,8 @@ def test_the_launch_count_has_one_rule(root: Path) -> None:
     record = flat(section(automation_text(root), "The attempt record"))
     launch = flat(section(orchestrate_text(root), "Launch"))
     assert (
-        "when the last launch's run wrote an outcome without repairing a landing. Otherwise — "
-        "the last run ended without an outcome, or the last launch repaired a landing — it is "
+        "when the last launch's run reached readiness or an outcome without repairing a landing. Otherwise — "
+        "the last run failed before readiness, or the last launch repaired a landing — it is "
         "one more than the record shows." in record
     )
     assert "whether the launch repairs a landing" in record
@@ -1637,19 +1639,14 @@ def test_a_held_ticket_is_adopted_only_once_its_holder_stops_checking_in(
     )
     assert "That timeout stands for the holder's absence, not the run's age" in hold
     assert "at a check-in once half the timeout has passed since the start time" in hold
-    assert (
-        "On each Ticket you hold ready to land, Auto or not, refresh the start time"
-        in checkin
-    )
+    assert "Refresh each adopted mark as row *Hold a ready mark* says" in checkin
     assert "until row *Take over* lets you take its Ticket" in sort
     assert "whose timeout has passed" in move_row(root, "Take over")
     assert (
-        "lands at a later orchestrator's landing turn once the person approves"
-        not in (autonomous)
+        "only when the person merges it or an orchestrator works the effort again"
+        not in autonomous
     )
-    assert "a new one adopts it no sooner than a run timeout after this check-in" in (
-        autonomous
-    )
+    assert "while any owned pull request is open" in autonomous
 
 
 # Adoption kept the head, the base and the launch count but not whether the last launch repaired a
@@ -1845,13 +1842,15 @@ def test_each_protocol_file_points_to_the_moves_it_relies_on(root: Path) -> None
 # The four PR #430 findings ticket #431 fixed. Each assertion fails when its fix is reverted.
 @pytest.mark.parametrize("root", [SOURCE_SKILLS, DIST_SKILLS], ids=["source", "codex"])
 def test_a_stopping_orchestrator_refreshes_the_marks_it_holds(root: Path) -> None:
-    """A stop reported "adoptable after the timeout" from a start time up to half a timeout old."""
+    """A holder refreshes orphan marks and stays with its open requests."""
     hold = move_row(root, "Hold a ready mark")
+    assert "no live worker" in hold
     assert "at its last check-in before it stops" in hold
     stop = flat(orchestrate_text(root, "AUTONOMOUS.md"))
-    assert (
-        "Check in a last time, which refreshes the start time on every Ticket you hold ready "
-        "to land (row *Hold a ready mark*)" in stop
+    assert "Check in a last time" in stop
+    assert "while any owned pull request is open" in stop
+    assert "no owned pull request remains open" in flat(
+        orchestrate_text(root, "PROPOSE_AND_WAIT.md")
     )
 
 
@@ -1888,15 +1887,11 @@ def test_orchestrate_checks_a_reused_custom_reference_for_its_required_rows(
 @pytest.mark.parametrize("root", [SOURCE_SKILLS, DIST_SKILLS], ids=["source", "codex"])
 def test_every_venue_names_a_pause_by_one_cause_key(root: Path) -> None:
     """Two orchestrators naming one cause two ways wrote two pauses for it, or lifted the wrong one."""
-    assert (
-        "A cause is named by its **cause key**: the name of a required check as the venue "
-        "reports it, or the host name of a service that is down." in states(root)
-    )
+    assert "Reuse the key for the same incident" in states(root)
+    assert "the service hostname and its incident ID or failure code" in states(root)
     github = flat(ticket_ref(root, "GITHUB_STORE.md"))
     assert (
-        "`<cause>` its cause key (`AUTOMATED_EXECUTION.md` → *Transitions*): the failing "
-        "check's name as GitHub reports it, or the host name of the service that is down"
-        in github
+        "`<cause>` its cause key (`AUTOMATED_EXECUTION.md` → *Transitions*)" in github
     )
     assert (
         "the cause by its cause key (`AUTOMATED_EXECUTION.md` → *Transitions*)"
@@ -2028,18 +2023,15 @@ def test_unattended_run_ticket_told_to_land_requires_grant_and_caps_in_place_rep
         who_acts
     )
     assert (
-        "the run whose prompt says to land (an unattended run only when granted, "
+        "The run instructed to land (an unattended run only when granted, "
         "or a hand run)" in land
     )
     assert (
         "on an unattended landing, also granted; row *Stand down* covers the escalation mark"
         in land
     )
-    assert (
-        "never an orchestrator on an ungranted Ticket, which only a person lands"
-        in land
-    )
-    assert "steps 2–4" in escalate
+    assert "never an orchestrator on an ungranted Ticket" in land
+    assert "confirmed closure under row *Close without landing*" in escalate
     assert "an orchestrator or external launcher launching it" in escalate
     assert (
         "and a landing `run-ticket` before an in-place repair under *Landing*" in record
@@ -2047,7 +2039,7 @@ def test_unattended_run_ticket_told_to_land_requires_grant_and_caps_in_place_rep
     assert (
         "Before each in-place repair a landing `run-ticket` makes in steps 3 or 4, it sets "
         "`repairs a landing: yes` and computes the next launch count per *The attempt record* "
-        "(one on the first landing repair after a non-repair outcome, then one more on each "
-        "consecutive repair); past three consecutive repairs it escalates instead "
-        "(*Transitions*, row *Escalate*)." in landing
+        "(one on the first landing repair after a non-repair checkpoint, then one more on each "
+        "consecutive repair). Before a fourth repair, seek a decision under "
+        "*Waiting and acceptance*." in landing
     )

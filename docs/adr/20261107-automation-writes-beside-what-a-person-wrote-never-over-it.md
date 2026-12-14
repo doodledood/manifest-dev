@@ -1,7 +1,7 @@
 # ADR: Automation writes beside what a person wrote, never over it
 
 ## Status
-Accepted
+Accepted — amended by 20261214-ticket-runs-stay-with-their-pull-requests: the separate pause records keep their owners and lose the special repair path
 
 ## Area
 Ticketing
@@ -77,9 +77,9 @@ partly — `tests/test_ticket_automation_prompts.py` — `test_no_automation_wri
 fails, on the source and the Codex copy, if a venue loses the pause or page-link record or the
 GitHub body edit returns. `test_the_pause_line_is_never_erased_and_one_cause_pauses_once` fails if
 the old re-read claim comes back. `test_a_persons_answer_is_recorded_beside_the_ticket_body` fails
-if answers go back into a Ticket's body. `test_a_red_base_gets_one_repair_ticket` and
-`tests/test_orchestrate_status_page.py` → `test_a_persons_pause_stops_the_repair_ticket_on_the_page`
-fail if the repair Ticket's exception stops yielding to a person's pause.
+if answers go back into a Ticket's body.
+`tests/test_orchestrate_status_page.py` → `test_a_pause_covers_every_waiting_ticket`
+checks that a legacy repair flag cannot make a paused Ticket appear runnable.
 `test_an_orchestrators_pause_is_one_record_per_cause` fails if a venue goes back to one pause
 record per effort. Whether two failures
 share a cause stays judgment.

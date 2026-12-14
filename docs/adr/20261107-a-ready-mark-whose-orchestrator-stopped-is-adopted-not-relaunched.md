@@ -1,7 +1,7 @@
 # ADR: A ready mark whose orchestrator stopped is adopted, not relaunched
 
 ## Status
-Accepted
+Accepted — amended by 20261214-ticket-runs-stay-with-their-pull-requests: adoption requires loss of the worker as well as expiry of the timeout
 
 ## Area
 Ticketing

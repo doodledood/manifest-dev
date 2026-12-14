@@ -9,8 +9,8 @@ no work.
 
 Show the plan, and ask in the same message for every decision that would change it:
 
-- **Grants.** For each Ticket an agent wrote that no grant decision covers yet — such as debt,
-  repair, or doc-upkeep Tickets, follow-ups runs wrote, and Tickets this orchestrator commissioned
+- **Grants.** For each Ticket an agent wrote that no grant decision covers yet — such as debt
+  or doc-upkeep Tickets, follow-ups runs wrote, and Tickets this orchestrator commissioned
   (including inquiry and paired check-back Question Tickets), excluding any Ticket held unsettled
   under `../SKILL.md` → *Check in* — say whether it meets the
   convention's grant criterion, and recommend a grant or not. Before asking, record the withhold `../../ticket-up/references/AUTOMATED_EXECUTION.md` → *Transitions*, row *Withhold*, names, naming the person as asked, so an autonomous orchestrator leaves the grant to them. Never grant on your own in this mode.
@@ -26,8 +26,7 @@ evidence and waits for the person. Approving a plan is not an Auto grant.
 ## Run the plan
 
 Launch only Tickets in the approved plan, in its order, up to `--max-batch` at once. A Ticket that
-becomes ready during the plan but is not in it waits for the next plan, except a repair Ticket a
-pause names, which joins this plan once the person approves it. A plan Ticket whose
+becomes ready during the plan but is not in it waits for the next plan. A plan Ticket whose
 escalation the person answers continues within the plan.
 
 When the person asks for new work during the plan, plan it as `../SKILL.md` → *Planning new work*
@@ -39,6 +38,6 @@ For an assigned outcome, inspect the resulting evidence under `OUTCOME.md` befor
 work. A wait or a satisfied outcome can be the useful next state; another plan is not required.
 
 A plan ends when every Ticket in it is closed, waiting on the person, left alone, or behind one of
-those, and no run is live. Check in a last time, then propose the next plan the same way, with the grants and the list
+those. End it only after all runs finish and no owned pull request remains open. Check in a last time, then propose the next plan the same way, with the grants and the list
 of what waits on the person. No answer means stop: say what waits on the person, and leave the
 page as of that last check-in.

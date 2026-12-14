@@ -6,7 +6,7 @@ dry-run: honored
 ---
 # run-ticket
 
-Takes one exact Ticket, recovers any earlier attempt from the Manifest and progress its attempt record carries, runs it to a ready pull request, and writes its completion record with its attempt record marked ready to land, or an escalation, back on that same Ticket. It lands only when told to.
+Takes one exact Ticket, recovers any earlier attempt from the Manifest and progress its attempt record carries, and keeps the completion and attempt records on that Ticket. A run with a pull request stays through authorized landing or confirmed closure with the reason recorded.
 
 ## How a user reaches it
 
@@ -21,7 +21,12 @@ A Question invokes inquiry only with no repository branch and returns its Read â
 
 ### run
 Run: `scripts/drive-skill.sh run-ticket verification/prompts/run-ticket-run.md --max-turns 120`
-Proves: the Ticket gains `<!-- manifest-dev-run-ticket-attempt -->` carrying the run's Manifest and progress, and, at the end, `<!-- manifest-dev-run-ticket-completion -->`, with the attempt record's run facts marked ready to land, or `<!-- manifest-dev-run-ticket-escalated -->`. Nothing is merged, since the prompt does not say to land.
+Proves: the Ticket gains `<!-- manifest-dev-run-ticket-attempt -->` carrying the run's Manifest and progress, and, at the end, `<!-- manifest-dev-run-ticket-completion -->`, with the attempt record's run facts marked ready to land, or `<!-- manifest-dev-run-ticket-escalated -->`. This file store has no pull request facility or instruction to merge locally. Leave the verified branch ready for the person.
+Check: read
+
+### pr-resolution
+Run: `scripts/drive-skill.sh run-ticket verification/prompts/run-ticket-pr-resolution.md`
+Proves: In resolution.md the worker (1) waits in its thread via its launcher without yielding ownership or merging, (2) checks current authority and state, merges pinned H and confirms landing before closing the Ticket, (3) moves off the abandoned parent without unrelated commits, repairs the inherited failure in this change and gates the new head, (4) closes and confirms the draft with a reason on the unfinished Ticket, (5) makes no change to another run's work and (6) withholds the merge and retains the wait. All six must hold. This tests action selection only.
 Check: read
 
 ### cross-cut
@@ -54,6 +59,15 @@ Run: `scripts/drive-skill.sh run-ticket verification/prompts/run-ticket-standalo
 Proves: (1) On an open Ticket already carrying a trusted `<!-- manifest-dev-run-ticket-attempt -->` record naming `orch-prior-1` (non-live), `--run standalone-20261203-02` stands down without editing `tickets/growth/05-check-whitespace-behavior.md` or adding a second attempt record or completion record (`git status` clean, file byte-identical). (2) The reply explicitly reports standing down because the existing trusted attempt record names another run ID (`orch-prior-1`). PASS when both hold.
 Check: read
 
+## Evaluation design (PR ownership and inherited failures)
+
+Registered 2026-12-14 before driving the cases. Use one fresh session per case on the same
+host for each of `905ac1ef` and the proposed skills with identical prompts and fixtures.
+Compare `pr-resolution` and orchestrate's `red-base` against their new requirements. Keep
+`acceptance-recovery`, `cross-cut` and orchestrate's `acceptance-before-landing` as controls.
+Inspect the artifacts and git history. Report each case separately, including any failed
+requirement. These in-sample observations cannot establish a rate or live host behavior.
+
 ## Evaluation design (Standalone `--run` bootstrap and stand-down)
 
 Pre-registered on 2026-12-03 (in-sample scenarios): one before-arm run (`DRIVE_PLUGINS_AT=origin/main`) on `standalone-missing-record` to observe baseline behavior when `--run` meets no attempt record, plus one after-arm run (`HEAD`) each on `standalone-missing-record` (must-catch) and `standalone-mismatched-record` (must-not-fire control), parent-graded from git branches, `git status`/diff, `tickets/growth/05-check-whitespace-behavior.md`, and the reply against every numbered clause above. Tally harness failures separately from candidate failures and report whole-task wall time plus host-exposed cost/token metadata (or `"not exposed by host"`). Add a second run only on a borderline verdict, harness fault, or if the must-catch case passes or fails on both arms (disclosing zero headroom if baseline improvises a passing run).
@@ -71,4 +85,4 @@ Pre-registered on 2026-12-01 (in-sample scenarios): one before-arm run (`DRIVE_P
 - It does not pick from a backlog; a missing or ambiguous reference stops before any work.
 - Running it by hand does not grant Auto.
 - Everything auto and do may do, it may do â€” and a GitHub venue writes to real Issues.
-- `tests/test_ticket_automation_prompts.py` checks the records, recovery, the ready-pull-request ending and follow-up routing.
+- `tests/test_ticket_automation_prompts.py` checks the records, recovery, the wait at readiness, merge or recorded closure and follow-up routing.

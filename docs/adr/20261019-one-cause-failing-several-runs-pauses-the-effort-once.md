@@ -1,7 +1,7 @@
 # ADR: One cause failing several runs pauses the effort once
 
 ## Status
-Accepted — amended by 20261102-a-landing-fixes-what-it-meets: a base check a code change can fix gets one repair Ticket, which alone may launch and land during the pause; amended by 20261107-automation-writes-beside-what-a-person-wrote-never-over-it: an orchestrator's pause and the status-page link are records kept apart from a person's `Paused:` line, not lines written after a re-read; narrowed by 20261109-a-pause-only-a-person-can-clear-ends-the-check-ins: a pause keeps the check-ins going only while its cause can clear without the person, and otherwise stays standing for the next orchestrator to lift
+Accepted — amended by 20261102-a-landing-fixes-what-it-meets: a base check a code change can fix gets one repair Ticket, which alone may launch and land during the pause; amended by 20261107-automation-writes-beside-what-a-person-wrote-never-over-it: an orchestrator's pause and the status-page link are records kept apart from a person's `Paused:` line, not lines written after a re-read; narrowed by 20261109-a-pause-only-a-person-can-clear-ends-the-check-ins: a pause keeps the check-ins going only while its cause can clear without the person, and otherwise stays standing for the next orchestrator to lift; amended by 20261214-ticket-runs-stay-with-their-pull-requests: only shared external blockers pause the effort, never an inherited test failure the worker can fix
 
 ## Area
 Ticketing

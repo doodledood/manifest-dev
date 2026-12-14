@@ -71,8 +71,8 @@ def consistent(s: State) -> bool:
             and not s["accepted_before_reopen"]
             and not s["revision"]
         )
-    # "A run is **live** until it writes an outcome, while ... its timeout has not passed"
-    if s["live"] and (s["outcome"] != "none" or s["timed_out"]):
+    # Readiness is a checkpoint. The host can confirm a live session even past its timeout.
+    if s["live"] and s["outcome"] not in ("none", "ready"):
         return False
     if s["merged_before_reopen"] and s["outcome"] != "ready":
         return False
@@ -84,7 +84,11 @@ def left_alone(s: State) -> bool:
         s["assignee"] == "person"
         or (not s["author_write"] and not s["auto"] and not answered(s))
         or s["mark"]
-        or (s["owner"] == "foreign" and not s["timed_out"] and not answered(s))
+        or (
+            s["owner"] == "foreign"
+            and (s["live"] or not s["timed_out"])
+            and not answered(s)
+        )
         or s["deps"] == "open"
         or s["signpost"] in ("unmet", "unreadable", "unread_behind_dep")
         or s["held_question_linked"]
@@ -145,11 +149,10 @@ CATEGORIES: list[tuple[str, Callable[[State], bool], list[str]]] = [
             "Ticket reconciles (*Check in* step 4); or passed over by the type filter.",
             "A run that is not yours belongs to another orchestrator until row *Take over* lets "
             "you take its Ticket; leave it alone until then",
-            "| **Take over** | The run facts name another launcher's or standalone run whose "
-            "timeout has passed |",
+            "| **Take over** | Within the same delegated scope, the run facts name another launcher's or standalone run whose "
+            "timeout has passed and whose session is no longer live |",
         ],
     ),
-    ("running", running, ["*Running*: its run facts name a live run."]),
     (
         "to land",
         to_land,
@@ -160,6 +163,7 @@ CATEGORIES: list[tuple[str, Callable[[State], bool], list[str]]] = [
             "passed, and no live run |",
         ],
     ),
+    ("running", running, ["*Running*: its run facts name a live run."]),
     (
         "answered",
         answered,
@@ -174,8 +178,8 @@ CATEGORIES: list[tuple[str, Callable[[State], bool], list[str]]] = [
         to_recover,
         [
             "*To recover*: the state of that name.",
-            "**To recover**: held by automation, no live run, and either the last run wrote no "
-            "outcome, wrote an escalation whose mark is now gone, marked ready a pull request "
+            "**To recover**: held by automation, no live run, and either the last run failed before "
+            "readiness, wrote an escalation whose mark is now gone, marked ready a pull request "
             "that merged before the Ticket was reopened, or closed the Ticket, which was then "
             "reopened, or a trusted revision request is pending.",
             "A Ticket held by automation with no live run whose accepted answer closed it before "
@@ -248,6 +252,8 @@ def test_a_ready_mark_whose_orchestrator_stopped_is_to_land() -> None:
         "type_passes": True,
     }
     assert category(s) == "to land"
+    assert category({**s, "live": True}) == "left alone"
+    assert category({**s, "live": True, "owner": "mine"}) == "to land"
     assert category({**s, "timed_out": False}) == "left alone"
 
 

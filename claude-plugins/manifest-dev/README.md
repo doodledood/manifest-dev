@@ -101,7 +101,7 @@ An **assignment** says what to do now: investigate, review, build, or coordinate
 
 You can delegate visual direction and still retain acceptance of the rendered result. Accepting a version does not accept a materially changed version. Technical delegation also preserves a team's required review. A worker keeps the intent, evidence, and current authority through handoffs and stops dependent work at a retained decision.
 
-**Auto** on a Ticket permits full completion under its grant and repository rules. A Ticket without Auto can still be investigated or prepared up to the retained decision: a Question returns an answer, while implementation can return a ready pull request. Feedback resumes the same job. The flag, a tool, a source message, or a new Ticket never supplies wider authority.
+**Auto** on a Ticket permits full completion under its grant and repository rules. Without Auto, a worker can still investigate a Question or prepare a pull request for a person. It fixes failing checks, including failures on the target branch. It waits in the same thread for any required approval and stays until the pull request merges or closes with the reason recorded on the Ticket. The flag, a tool, a source message, or a new Ticket never supplies wider authority.
 
 Isolated checks can expose instruction defects; reliable sustained project progress, and autonomous business operation in particular, remain to be established through actual use.
 

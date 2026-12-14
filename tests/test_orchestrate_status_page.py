@@ -16,8 +16,6 @@ from typing import Any
 
 import pytest
 
-from tests.prose import flat
-
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "claude-plugins" / "manifest-dev" / "skills" / "orchestrate"
 TEMPLATE = SKILL / "assets" / "status-page.html"
@@ -165,7 +163,7 @@ def test_the_sample_snapshot_is_valid() -> None:
 
 
 def test_an_auto_ticket_waiting_for_its_landing_turn_has_a_status() -> None:
-    # A run marks an Auto Ticket ready and no run is live while it waits for its landing turn;
+    # A run marks an Auto Ticket ready and waits for its landing turn;
     # with no status for that, the orchestrator had none to write and the page refused the snapshot.
     snapshot = sample()
     snapshot["tickets"][0]["status"] = "to-land"
@@ -320,44 +318,12 @@ def status_text(ticket: dict[str, Any], paused: bool) -> str:
     return done.stdout
 
 
-# STATUS_PAGE.md exempted the repair Ticket from showing as Paused, but no snapshot field named it,
-# so the page showed the one Ticket that runs during a pause as Paused.
+# Holds docs/adr/20261214-ticket-runs-stay-with-their-pull-requests.md. Old snapshots must not bypass a pause.
 @pytest.mark.parametrize("status", ["queued", "waiting", "to-land"])
-def test_the_repair_ticket_never_shows_as_paused(status: str) -> None:
-    ticket = {"id": "#9", "title": "Make the base check pass", "status": status}
-    assert status_text(ticket, paused=True) == "Paused"
-    assert status_text({**ticket, "repair": True}, paused=True) != "Paused"
-    assert status_text({**ticket, "repair": True}, paused=False) == status_text(
-        ticket, paused=False
-    )
-
-
-# An orchestrator's pause names a repair Ticket, then a person adds their own `Paused:` line. The
-# repair Ticket ran and landed anyway, because the exception ignored which kind of pause held, and
-# the page showed it running "during the pause". A person's pause stops the repair Ticket too, so
-# the snapshot leaves `repair` off while one holds and the Ticket reads as Paused.
-def test_a_persons_pause_stops_the_repair_ticket_on_the_page() -> None:
-    row = re.search(r"^\| `repair` \| (.*?)$", reference(), re.M)
-    assert row, "STATUS_PAGE.md no longer documents `repair`"
-    assert "row *Launch a repair Ticket*, lets it through" in row.group(1)
-    assert "Otherwise it stops like the rest, so leave it out" in row.group(1)
-    automation = flat(
-        (
-            SKILL.parent / "ticket-up" / "references" / "AUTOMATED_EXECUTION.md"
-        ).read_text(encoding="utf-8")
-    )
-    assert (
-        "| **Launch a repair Ticket** | Paused only by orchestrator's pauses, each for a "
-        "code-fixable cause, with no person's `Paused:` line;" in automation
-    )
-    # Both kinds of pause present: the snapshot carries no `repair`, and the page shows Paused.
-    ticket = {"id": "#9", "title": "Make the base check pass", "status": "queued"}
-    assert status_text(ticket, paused=True) == "Paused"
-
-
-def test_a_repair_flag_is_valid_only_as_true() -> None:
-    snapshot = sample()
-    snapshot["tickets"][0]["repair"] = True
-    assert validate(snapshot)
-    snapshot["tickets"][0]["repair"] = "yes"
-    assert not validate(snapshot)
+def test_a_pause_covers_every_waiting_ticket(status: str) -> None:
+    ticket = {"id": "#9", "title": "Update list", "status": status}
+    assert status_text(ticket, paused=False) != "Paused"
+    for snapshot in (ticket, {**ticket, "repair": True}):
+        assert status_text(snapshot, paused=True) == "Paused"
+    assert "| `repair` |" not in reference()
+    assert "t.repair" not in template()
