@@ -545,6 +545,9 @@ def test_orchestrate_orders_cross_cutting_pairs_and_checks_them_at_landing() -> 
     assert "That includes a cross-cutting pair" in text
     assert "never as a dependency between the Tickets" in text
     assert "checks any cross-cut both ways" in landing
+    assert "every new instance in its stated scope" in landing
+    assert "Update tests that assert the old behavior" in landing
+    assert "Never narrow the rule" in landing
     # Holds docs/adr/20261102-a-landing-fixes-what-it-meets.md: a cross-cut extends the run, and
     # only an extension that is a project of its own, needs a retained decision or is kept out
     # becomes debt.

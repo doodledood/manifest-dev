@@ -369,6 +369,18 @@ ORecordMerge(o) ==
 Stops(r) == ~Named(r) \/ closed \/
             (IF r = Hand THEN Old("handrun") /\ claim = "person" ELSE claim = "person" \/ mark)
 
+\* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "If it still owns a pull request, wait for the owner to resolve the conflict under *Waiting and acceptance*."
+\* A standalone worker holds its place while its writes are suspended, even mid-repair.
+WaitingForOwner(r) == r \in Solos /\ Named(r) /\ prOpen /\ ~merged /\ (mark \/ closed \/ claim # "auto")
+
+\* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "After a trusted continuation clears an escalation, the same live run rechecks ownership, reclaims the Ticket if unclaimed, and confirms the claim before resuming."
+\* Only WAnswer can release a live solo's claim on an open Ticket in this model.
+SResume(s) ==
+  /\ spc[s] = "run" /\ Named(s) /\ LiveRun(s) /\ claim = "none" /\ ~mark /\ ~closed
+  /\ prOpen /\ ~merged /\ claim' = "auto"
+  /\ UNCHANGED <<recs, closed, autoClosed, landedNow, mark, prOpen, merged, red, review, branch,
+                 base, nextC, used, opc, saw, lview, n, rpc, rbase, rlocal, rmerged, bad, evars>>
+
 \* Quote run-ticket/SKILL.md: "There is nothing to redo only when the pull request's head is the head the record names, the base has not moved, and the recorded evidence still applies to the current criteria and actual subject, including relevant external state"
 \* World: these configurations keep acceptance criteria and non-commit subject state fixed.
 \* RWork abstracts successful verification and settlement of mandatory work. Evidence validity
@@ -376,7 +388,7 @@ Stops(r) == ~Named(r) \/ closed \/
 \* native scenario exercises that decision, not this check.
 \* Quote run-ticket/SKILL.md: "A merged pull request with a completion record but an open Ticket needs the landing reference and the close, not a replacement branch; that merge is the observed landing, whoever made it"
 RStart(o) ==
-  /\ prOpen /\ ~landedNow /\ rpc[o] = "start"
+  /\ prOpen /\ ~landedNow /\ rpc[o] = "start" /\ ~WaitingForOwner(o)
   /\ IF Stops(o) THEN /\ rpc' = [rpc EXCEPT ![o] = "stopped"] /\ UNCHANGED <<rbase, rlocal, rmerged, closed, autoClosed, claim>>
      ELSE IF TheRec.ready # None /\ branch = TheRec.head /\ TheRec.base = base
              /\ prOpen /\ ~merged /\ ~red /\ ~review
@@ -399,7 +411,7 @@ RWork(o) ==
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "Fix every required check on this pull request, even when it fails the same way on the target base."
 \* Pre-fix: the run records the inherited failure and finishes without a fix.
 RPrePush(o) ==
-  /\ prOpen /\ ~landedNow /\ rpc[o] = "prepush"
+  /\ prOpen /\ ~landedNow /\ rpc[o] = "prepush" /\ ~WaitingForOwner(o)
   /\ rpc' = [rpc EXCEPT ![o] = IF Stops(o) THEN "stopped" ELSE IF Old("park") /\ red THEN "parked" ELSE "push"]
   /\ UNCHANGED <<recs, claim, closed, autoClosed, landedNow, mark, prOpen, merged, red, review,
                  branch, base, nextC, used, opc, saw, lview, n, rbase, rlocal, rmerged, bad, evars>>
@@ -426,7 +438,7 @@ RPush(o) ==
 \* Quote run-ticket/SKILL.md: "Re-read the record and the Ticket before each write and each push"
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "A ready mark is a checkpoint."
 RWriteReady(o) ==
-  /\ prOpen /\ ~landedNow /\ rpc[o] = "prewrite"
+  /\ prOpen /\ ~landedNow /\ rpc[o] = "prewrite" /\ ~WaitingForOwner(o)
   /\ IF Stops(o)
      THEN rpc' = [rpc EXCEPT ![o] = "stopped"] /\ UNCHANGED recs
      ELSE /\ recs' = [recs EXCEPT ![1] = Rec(RunOf(o), RunOf(o), rlocal[o], rmerged[o], IF o \in Orchs THEN FALSE ELSE TheRec.timedOut)]
@@ -687,8 +699,8 @@ SLaunch(s) ==
 \* Pre-fix: the run exits while it waits on review.
 SLand(s) ==
   /\ spc[s] = "run" /\ rpc[s] = "ready" /\ "sland" \in Env
-  /\ IF closed \/ claim = "person" \/ (mark /\ ~Old("escalated")) \/ ~ReadyValid \/ ~Named(s) \/ Reopened
-     THEN /\ spc' = [spc EXCEPT ![s] = "stopped"]
+  /\ IF closed \/ claim # "auto" \/ (mark /\ ~Old("escalated")) \/ ~ReadyValid \/ ~Named(s) \/ Reopened
+     THEN /\ spc' = [spc EXCEPT ![s] = IF Named(s) /\ prOpen /\ ~merged THEN "run" ELSE "stopped"]
           /\ UNCHANGED <<claim, closed, autoClosed, mark, rpc, srep>>
      ELSE IF merged /\ landedNow
      THEN /\ closed' = TRUE /\ autoClosed' = TRUE /\ claim' = "none"
@@ -719,7 +731,7 @@ SLand(s) ==
 SMerge(s) ==
   /\ spc[s] = "merge"
   /\ IF branch = sview[s] /\ prOpen /\ ~merged /\ ReadyValid /\ Named(s) /\ TheRec.base = base /\ Counts /\ ~red /\ ~review
-        /\ ~closed /\ claim # "person" /\ (~mark \/ Old("escalated"))
+        /\ ~closed /\ claim = "auto" /\ (~mark \/ Old("escalated"))
      THEN /\ merged' = TRUE /\ landedNow' = TRUE /\ closed' = TRUE /\ autoClosed' = TRUE
           /\ claim' = "none" /\ bad' = (bad \/ mark) /\ spc' = [spc EXCEPT ![s] = "stopped"]
           /\ UNCHANGED failing
@@ -731,7 +743,7 @@ SMerge(s) ==
 Next ==
   \/ \E o \in Orchs : ORead(o) \/ OAdopt(o) \/ OClaim(o) \/ OVerify(o) \/ OLaunch(o) \/ OWait(o) \/ OLand(o) \/ OMerge(o)
   \/ \E o \in Orchs : OReconnect(o) \/ OPause(o) \/ OLift(o) \/ OStopForPerson(o) \/ ORecordMerge(o)
-  \/ \E s \in Solos : SReadBootstrap(s) \/ SStandDown(s) \/ SClaim(s) \/ SVerify(s) \/ SLaunch(s) \/ SLand(s) \/ SMerge(s)
+  \/ \E s \in Solos : SReadBootstrap(s) \/ SStandDown(s) \/ SClaim(s) \/ SVerify(s) \/ SLaunch(s) \/ SResume(s) \/ SLand(s) \/ SMerge(s)
   \/ \E r \in Runners : RStart(r) \/ RWork(r) \/ RPrePush(r) \/ RPush(r) \/ RWriteReady(r) \/ RClosed(r) \/ RMerged(r)
   \/ WPush \/ WBase \/ WBase2 \/ WRed \/ WReview \/ WApprove \/ WMark \/ WPrClose \/ WMerge \/ WClaim \/ WClose
   \/ WReopen \/ WCrash
@@ -745,7 +757,7 @@ Fair == /\ \A o \in Orchs :
              /\ WF_vars(OReconnect(o)) /\ WF_vars(OStopForPerson(o)) /\ WF_vars(ORecordMerge(o))
         /\ \A s \in Solos :
              /\ WF_vars(SReadBootstrap(s)) /\ WF_vars(SStandDown(s)) /\ WF_vars(SClaim(s)) /\ WF_vars(SVerify(s))
-             /\ WF_vars(SLaunch(s)) /\ WF_vars(SLand(s)) /\ WF_vars(SMerge(s))
+             /\ WF_vars(SLaunch(s)) /\ WF_vars(SResume(s)) /\ WF_vars(SLand(s)) /\ WF_vars(SMerge(s))
         /\ \A r \in Runners :
              /\ WF_vars(RStart(r)) /\ WF_vars(RWork(r)) /\ WF_vars(RPrePush(r)) /\ WF_vars(RPush(r))
              /\ WF_vars(RWriteReady(r)) /\ WF_vars(RClosed(r)) /\ WF_vars(RMerged(r))
@@ -851,8 +863,8 @@ InheritedLands == <>(closed /\ merged /\ ~red /\ (\A o \in Orchs : n[o] = 1))
 
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "While a pull request is open or draft, stay in the same thread."
 \* A worker waiting for review or a grant cannot exit, even if nobody ever answers.
-KeepsOpenRequest == \A s \in Solos : (Named(s) /\ ReadyValid /\ prOpen /\ ~merged /\ ~closed /\ ~mark /\ claim = "auto")
-                                    => spc[s] # "stopped"
+KeepsOpenRequest == \A s \in Solos : (Named(s) /\ ReadyValid /\ prOpen /\ ~merged)
+                                    => (spc[s] # "stopped" /\ rpc[s] # "stopped")
 
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "Immediately before merging, recheck authority, head, base, checks and protections."
 \* A person can merge independently in WMerge, so check the automated transitions only.

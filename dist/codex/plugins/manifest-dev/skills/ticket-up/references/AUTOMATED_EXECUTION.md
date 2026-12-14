@@ -283,8 +283,10 @@ The lander:
    resolve it within authority or seek the decision it needs. Verify against the new target.
    When the base has moved since the base commit the record names, the run
    merges the base in, reads what landed, and checks any cross-cut both ways: a change that alters
-   how every instance of something must look, beside one that adds an instance. It extends its work
-   to cover the cross-cut, unless that extension is a project of its own, needs a decision a person
+   how every instance of something must look, beside one that adds an instance. Apply the rule
+   to every new instance in its stated scope, even beyond the Ticket's examples or intended
+   audience. Update tests that assert the old behavior. Never narrow the rule to keep them green.
+   It extends its work to cover the cross-cut, unless that extension is a project of its own, needs a decision a person
    retains, or the project's own rules keep it out; then it names the cross-cut as debt in the
    completion record and the pull request's "Debt left" section, which `orchestrate` tickets up
    with the rest of the run's debt. Where the
@@ -342,7 +344,9 @@ no additional authority. Silence, a timeout and a red check are not grounds to c
 If landing truly cannot finish, follow *Transitions*, row *Close without landing*. Keep
 the branch and evidence. For a request already closed, verify the state and record why.
 If a write fails or authority is missing, seek help in this thread and wait for confirmed
-resolution. A stale run never writes through a lost claim.
+resolution. A stale run never writes through a lost claim. After a trusted continuation
+clears an escalation, the same live run rechecks ownership, reclaims the Ticket if unclaimed,
+and confirms the claim before resuming.
 
 Without an outstanding pull request, use the existing escalation record and mark for a
 retained decision that blocks work. Name
