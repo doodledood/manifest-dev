@@ -76,7 +76,6 @@ local home-directory paths in any form; state technical reasoning directly in pl
 | Reference | Loads when | What it adds |
 |---|---|---|
 | `../ticket-up/references/TICKET_CONVENTION.md`, the venue reference, `../ticket-up/references/AUTOMATED_EXECUTION.md` | always, before reading the store | priority, what Auto and its absence allow, every move a Ticket and its effort make and who may make it (*Transitions*), the records on each Ticket, and the one landing procedure |
-| `../ticket-up/references/RANKED_BACKLOG.md` | only when the resolved store config has `Ranked backlog:` covering work in scope | *Reading the order* qualifies the whole reads and ranking at start and check-in. Apply *Close and reopen* on Ticket closure |
 | `references/OUTCOME.md` | the caller assigns a project outcome, in either interaction mode | commissioning inquiry and delivery, outcome evidence, durable waits and continuation |
 | `references/PROPOSE_AND_WAIT.md` | by default | proposing each plan, waiting for approval, asking for grants, and proposing the next plan when one ends |
 | `references/AUTONOMOUS.md` | `--autonomous` | acting at once, granting Auto where the criterion holds, filling slots until no ready work is left |
@@ -87,6 +86,10 @@ local home-directory paths in any form; state technical reasoning directly in pl
 1. **Resolve the store.** Read `tickets/store-config.md`, or where the project's context file says
    the store lives. Resolve the **automation identity** — the account unattended runs claim with
    and write as — and the human escalation recipient. When this session cannot write as that identity, say which account the store config needs and stop before any launch. On another tracker, check its venue reference for the rows `../ticket-up/references/STORE_CONFIG.md` says a reused custom reference must gain, and stop before any launch until each is there.
+   Only when `Ranked backlog:` in store config covers work in scope, load
+   `../ticket-up/references/RANKED_BACKLOG.md`. Use *Reading the order* in place of
+   whole reads for ranking in steps 5–6 and at check-in, and *Close and reopen*
+   on closure. Keep the same plan, approval, status page and check-ins.
 2. **Read the front items.** For each effort in scope, read its front item's destination, its
    priority override, and its standing settings, as the venue reference renders them: a person's
    `Paused:` line, an orchestrator's pause (*Check in*), and the link to the effort's status page. Then read every strategy signpost in the project's North Star
@@ -128,11 +131,13 @@ local home-directory paths in any form; state technical reasoning directly in pl
    logs), and the other adds an instance (a new endpoint). Write this order into the plan, never as
    a dependency between the Tickets.
 8. **Write the plan**: the Tickets to land, then the runs in order, each Ticket that waits on
-   another placed behind it; how many run at once — one, inside this session, on a file store or a
-   host that cannot start sessions; which need a person to land; what is
-   left alone and why; and whether a pause holds. When the target branch requires neither
+   another placed behind it; which need a person to land; what is left alone and why;
+   and whether a pause holds. State how many run at once. For a file store or a host
+   that cannot start sessions, say “one Ticket at a time inside this session”.
+   When the target branch requires neither
    up-to-date branches nor a merge queue, say once that two orchestrators landing on it leave a
    race of seconds between a run's last check and its merge, and that requiring either closes it.
+   Keep the effort's status link current as `references/STATUS_PAGE.md` describes.
    Then follow the mode's reference.
 
 ## Launch
