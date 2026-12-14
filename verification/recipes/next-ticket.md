@@ -13,7 +13,7 @@ Reads the Ticket store, picks the one Ticket whose delay would cost the project 
 - `/next-ticket`.
 - Phrases its description matches: "what's next", "what should I work on".
 - No other skill calls it; `run-ticket` and `orchestrate` deliberately do not.
-- It ranks open Tickets across efforts.
+- It ranks open Tickets across efforts. In an enabled scope, a request to plan the ranked backlog reviews the order and stops without selecting.
 - It reads each deferred Ticket's `Revisit when` condition once all of its open dependencies have closed (leaving `Revisit when` unread while any dependency stays open), and reads each strategy signpost in the North Star at the source the line names.
 
 Selection remains selection only. A met signpost supplies evidence, not an assignment or authority to change strategy.
