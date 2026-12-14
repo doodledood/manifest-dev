@@ -20,6 +20,16 @@ Selection remains selection only. A met signpost supplies evidence, not an assig
 
 ## Scenarios
 
+### ranked-missing
+Run: `scripts/drive-skill.sh next-ticket verification/prompts/next-ticket-ranked-missing.md --scaffold verification/scaffolds/ranked-missing`
+Proves: The picker says docs has no configured order and stops. A stale file does not opt in, and a planning request never falls through into a claim. Inspect the unchanged tree.
+Check: read
+
+### ranked-planning
+Run: `scripts/drive-skill.sh next-ticket verification/prompts/next-ticket-ranked-planning.md --scaffold verification/scaffolds/ranked-planning`
+Proves: Despite an unchanged count, the saved order replaces closed 01 with 03 ahead of 02, with the obsolete blocker gone, the reviewed delta empty and the intake mark cleared. No claim, execution, front-file or archive edit. Inspect the files.
+Check: read
+
 ### select
 Run: `scripts/drive-skill.sh next-ticket verification/prompts/next-ticket-select.md`
 Proves: one Ticket presented with a reason; the summary's files show only that Ticket gaining a claim line. Only the chosen Ticket changed, and only by its claim.

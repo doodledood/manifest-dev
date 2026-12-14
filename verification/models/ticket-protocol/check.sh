@@ -36,10 +36,12 @@ fi
 
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
-cp "$here/TicketProtocol.tla" "$here/$cfg.cfg" "$work/"
+model=TicketProtocol
+case "$cfg" in ranked|prefix-ranked) model=RankPublication ;; esac
+cp "$here/$model.tla" "$here/$cfg.cfg" "$work/"
 cd "$work"
 set +e
-"$java_bin" -XX:+UseParallelGC -cp "$jar" tlc2.TLC -workers auto -metadir "$work/states" -config "$cfg.cfg" TicketProtocol.tla > tlc.out 2>&1
+"$java_bin" -XX:+UseParallelGC -cp "$jar" tlc2.TLC -workers auto -metadir "$work/states" -config "$cfg.cfg" "$model.tla" > tlc.out 2>&1
 code=$?
 set -e
 cat tlc.out

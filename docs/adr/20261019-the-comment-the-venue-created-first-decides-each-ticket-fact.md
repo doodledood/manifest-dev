@@ -1,7 +1,7 @@
 # ADR: The comment the venue created first decides each Ticket fact
 
 ## Status
-Accepted; amended by 20261107-a-ready-mark-whose-orchestrator-stopped-is-adopted-not-relaunched: an orchestrator adopting a ready mark another orchestrator's timed-out run left is the mark's one other writer; amended by 20261107-automation-writes-beside-what-a-person-wrote-never-over-it: answer records each count, in the order created, as an exception to the first-created rule; amended by 20261107-a-grant-counts-only-by-who-set-it: a grant-decision comment counts when its creator and last editor are each the automation identity or a person with write access
+Accepted; amended by 20261107-a-ready-mark-whose-orchestrator-stopped-is-adopted-not-relaunched: an orchestrator adopting a ready mark another orchestrator's timed-out run left is the mark's one other writer; amended by 20261107-automation-writes-beside-what-a-person-wrote-never-over-it: answer records each count, in the order created, as an exception to the first-created rule; amended by 20261107-a-grant-counts-only-by-who-set-it: a grant-decision comment counts when its creator and last editor are each the automation identity or a person with write access; amended by 20261214-projects-can-opt-into-a-ranked-ticket-backlog: separate trusted backlog roots and publication notices each use creation order
 
 ## Area
 Ticketing

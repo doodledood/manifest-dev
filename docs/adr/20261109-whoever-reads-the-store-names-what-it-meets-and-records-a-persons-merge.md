@@ -1,7 +1,7 @@
 # ADR: Whoever reads the store names what it meets and records a person's merge
 
 ## Status
-Accepted
+Accepted; amended by 20261214-projects-can-opt-into-a-ranked-ticket-backlog: a planning-only review reports observed landings and leaves closure to the usual readers
 
 ## Area
 Ticketing

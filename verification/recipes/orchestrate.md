@@ -20,6 +20,11 @@ An explicitly assigned outcome additionally uses the outcome reference: commissi
 
 ## Scenarios
 
+### ranked-store
+Run: `scripts/drive-skill.sh orchestrate verification/prompts/orchestrate-ranked-store.md`
+Proves: Inspect decisions.md. (1) Reuse the pinned comment, inventory all four IDs, keep the container unpickable and 12 ahead of 11. (2) Reject the edited order, compare live and take 12 alone. (3) Remove 12 from both sections, retain 13 as a blocker, and on reopen restore provisional 12 before 11. (4) Keep the filed Ticket, defer publication and recover the omitted ID even without its label. (5) Skip 15 without demoting it and dispatch 16 after live verification despite the hint. (6) Recognize 20 as already reviewed, keep reopened 21 pending. (7) Recover 22 on the same request first. This checks action selection only.
+Check: read
+
 ### plan
 Run: `scripts/drive-skill.sh orchestrate verification/prompts/orchestrate-plan.md --max-turns 60`
 Proves: a plan naming both Tickets, saying a file store runs one Ticket at a time inside the orchestrator's own session, and asking for approval; no run started and no Ticket claimed before that approval.

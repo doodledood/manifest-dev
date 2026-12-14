@@ -23,6 +23,9 @@ Read `../ticket-up/references/TICKET_CONVENTION.md`, the project's venue referen
 the store config names), and `../ticket-up/references/AUTOMATED_EXECUTION.md` before changing
 store state. The last owns every move a Ticket makes and who may make it (*Transitions*), the records this skill writes on the Ticket — the attempt record (the Ticket's branch, run facts, progress and Manifest), the completion record — and the one landing procedure.
 
+Only if the store config's `Ranked backlog:` covers this Ticket, load
+`../ticket-up/references/RANKED_BACKLOG.md` for *Close and reopen* on confirmed Ticket closure.
+
 ## Resolve and claim
 
 Accept an explicit Ticket reference or an active event context that identifies exactly one Ticket. Resolve its body, fields, source venue, and current state. Missing or ambiguous input stops before any work begins. Never scan the store, rank work, or invoke `next-ticket` to fill the gap.

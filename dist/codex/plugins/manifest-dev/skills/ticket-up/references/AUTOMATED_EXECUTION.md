@@ -85,6 +85,8 @@ acceptance* here, and `orchestrate`'s sort and check-in.
   **hand run**, one a person starts by invoking `run-ticket` with a bare reference, writes as
   whatever account its session writes as, which stands in for the automation identity
   (*The automation identity*); told to land, it is the lander.
+- **A backlog maintainer** — a session assigned to keep an enabled order. A planner is a
+  maintainer assigned to review it, acting only on the order and its intake marks.
 - **The environment** — a session that ends, a timeout that passes, a host that cannot start a
   session.
 
@@ -129,6 +131,8 @@ acceptance* here, and `orchestrate`'s sort and check-in.
 
 | Move | From | Who may make it | Then |
 |---|---|---|---|
+| **Update rank** | A configured backlog after intake, a change of evidence, *Close*, *Accept an answer* or *Reopen* | A person or a backlog maintainer authorized for this scope | Reconciled order with new and reopened work provisional, or visible drift pending repair. Ticket actions stand independently |
+| **Confirm rank** | An opted-in order under review | A person or a backlog maintainer they assigned as planner | Reviewed positions settled for the versions examined. Other arrivals remain pending |
 | **Pick** | Ready | A person, or a picker in their name; a picker never writes the claim as the automation identity, and where its session's account is that identity it assigns the person where the venue can name them, and otherwise leaves the Ticket unclaimed | Held by that person |
 | **Release a stale claim** | A claim that looks abandoned | A person, or a session tidying the store for one; a picker only names it and leaves its release to a person | Unclaimed |
 | **Hand run** | Open, whatever its grant or escalation mark; no live run of another named, unless the person says that run is gone; unclaimed, held by automation, or held by the account the run writes as or by the person who started it | A person, by starting the run | The run claims, leaving a claim the person who started it holds in their name, writes its launch facts and is live |
@@ -142,7 +146,7 @@ acceptance* here, and `orchestrate`'s sort and check-in.
 | **Write an outcome** | A live run | The run, re-reading the record first; row *Stand down* says when it stops instead | An answer drafted, escalated, or closed |
 | **Stand down** | A live run, or a landing turn, when the run ID in the record is not its own; when the Ticket is closed; when a person holds the claim other than the identity it writes as or, on a hand run, the person who started it; or, on an unattended run or landing, when the Ticket is escalated | The run, or an orchestrator at its landing turn | It stops writing. If it still owns a pull request, wait for the owner to resolve the conflict under *Waiting and acceptance*. Never touch another session’s pull request |
 | **Land** | Ready to land, the mark naming the run the run facts name, the run facts written by the automation identity and naming the lander's own run (one it launched or took over, or itself when the run is the lander); not reopened after its merge; on an unattended landing, also granted; row *Stand down* covers the escalation mark | The run instructed to land (an unattended run only when granted, or a hand run), at its assigned turn if coordinated, or an orchestrator recovering a ready mark at its turn; never an orchestrator on an ungranted Ticket | Closed once the merge is observed, then the automation claim released. *Landing* is the procedure |
-| **Merge by a person** | An open pull request | A person with write access | A landing, unless the Ticket is reopened after it. On a Ticket not escalated, whichever session meets that landing first, whoever holds the claim — an orchestrator's check-in, a picker's read of the store, a session tidying it, or a hand run — records it and closes the Ticket |
+| **Merge by a person** | An open pull request | A person with write access | A landing, unless the Ticket is reopened after it. On a Ticket not escalated, whichever session meets that landing first, whoever holds the claim — an orchestrator's check-in, a picker's read of the store, a session tidying it, or a hand run — records it and closes the Ticket. A backlog planner only reports the landing |
 | **Close without landing** | Landing is genuinely impossible or the authorized owner has ended the work | The run or its recovering orchestrator, after rechecking ownership, authority and current pull request state | Close only its own open or draft pull request, confirm closure and record the reason on the Ticket with the PR reference. The unfinished Ticket stays open. Use row *Escalate* to block redispatch until trusted continuation. If already merged, reconcile the landing instead. On lost ownership follow row *Stand down* without writing |
 | **Escalate** | A live run meets a blocker only a person can clear; a launch goes here from *Fail a launch*; or a confirmed closure under row *Close without landing* | The run; an orchestrator or external launcher launching it, or an orchestrator landing or recovering it | For an open pull request use *Waiting and acceptance* first. Only row *Close without landing* permits ending unmerged. Escalated: the escalation record and mark first, then clear readiness and release the automation claim. It stays open, and keeps Auto when granted |
 | **Clear the mark** | Escalated | A person, after recording the continuation context; or an orchestrator for them (*Who acts*) | Not escalated, and any automation claim cleared too, so it can be dispatchable again |
@@ -213,6 +217,9 @@ the Ticket, and a run stops. This holds for every marker the
 records here and the venue references use — the attempt, completion and escalation records and the
 grant-decision comment — except the Manifest's continuation comments, which are parts of one record,
 and answer records, each of which counts; both are read in the order they were created.
+For ranked publications the same first-created rule applies within the trusted records
+for each destination and marker. See `RANKED_BACKLOG.md` for the trust and publication
+rules of that separate order. Nothing in it counts as a Ticket fact.
 
 A person's answer that `orchestrate` records from its conversation — a directive, or an answer
 about one Ticket — is an **answer record**: its own comment carrying

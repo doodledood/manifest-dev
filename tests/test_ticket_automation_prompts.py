@@ -1747,6 +1747,7 @@ def word_runs(text: str) -> set[tuple[str, ...]]:
 
 # The protocol files a Ticket run reads, each of which relies on some move.
 PROTOCOL_FILES = (
+    "ticket-up/references/RANKED_BACKLOG.md",
     OUTSIDE,
     "ticket-up/references/TICKET_CONVENTION.md",
     "ticket-up/references/GITHUB_STORE.md",
@@ -2045,4 +2046,55 @@ def test_unattended_run_ticket_told_to_land_requires_grant_and_caps_in_place_rep
         "(one on the first landing repair after a non-repair checkpoint, then one more on each "
         "consecutive repair). Before a fourth repair, seek a decision under "
         "*Waiting and acceptance*." in landing
+    )
+
+
+@pytest.mark.parametrize("root", [SOURCE_SKILLS, DIST_SKILLS], ids=["source", "codex"])
+def test_ranking_is_scoped_and_never_a_required_venue_mapping(root: Path) -> None:
+    guide = "RANKED_BACKLOG.md"
+    for name in ("ticket-up", "next-ticket", "orchestrate", "run-ticket"):
+        skill = skill_text(root, name)
+        hooks = [p for p in skill.split("\n\n") if guide in p]
+        assert len(hooks) == 1 and "Ranked backlog:" in hooks[0]
+        assert "only " in hooks[0].lower()
+        assert (
+            "rank:provisional" not in skill and "New since last planning" not in skill
+        )
+    # A new required mapping row would ask old custom stores to add it on upgrade.
+    for name in ("GITHUB_STORE.md", "FILE_STORE.md"):
+        mapping = section(ticket_ref(root, name), "Mapping")
+        rows = [line for line in mapping.splitlines() if line.startswith("|")]
+        assert rows
+        assert not any(re.match(r"\| (?:Rank|Provisional)", row) for row in rows)
+    assert "`Ranked backlog:` is optional" in ticket_ref(root, "STORE_CONFIG.md")
+    picker = flat(skill_text(root, "next-ticket"))
+    assert "Read every candidate whole" in picker
+    assert picker.index("never selects or tidies") < picker.index(
+        "**Finding the store.**"
+    )
+    assert "without writing" in picker.split("**Finding the store.**")[0]
+    assert "Only an explicit `Ranked backlog:`" in convention_text(root)
+
+
+@pytest.mark.parametrize("root", [SOURCE_SKILLS, DIST_SKILLS], ids=["source", "codex"])
+def test_rank_maintenance_has_no_execution_authority(root: Path) -> None:
+    guide = ticket_ref(root, "RANKED_BACKLOG.md")
+    assert "authorized" in move_row(root, "Update rank")
+    assert "assigned as planner" in move_row(root, "Confirm rank")
+    assert "planner only reports" in move_row(root, "Merge by a person")
+    for name in ("Pick", "Launch", "Land", "Close", "Reopen", "Accept an answer"):
+        assert "rank" not in move_row(root, name).lower()
+    assert "row *Confirm rank*" in section(guide, "Planning")
+    for name in ("Intake", "Close and reopen"):
+        assert "row *Update rank*" in section(guide, name)
+    reading = flat(section(guide, "Reading the order"))
+    assert "rows *Pick* and *Launch*" in reading
+    assert "full live comparison" in reading
+    assert "Read each candidate whole live" in reading
+    assert "Resume interrupted work on its own request" in reading
+    record = flat(section(guide, "The record"))
+    assert "A delayed writer must not reinsert" in record
+    assert "Later, tied or unprovable events stay pending" in record
+    assert "creator and last editor independently" in flat(
+        section(guide, "GitHub publication")
     )

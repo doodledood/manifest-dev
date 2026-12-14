@@ -76,6 +76,7 @@ local home-directory paths in any form; state technical reasoning directly in pl
 | Reference | Loads when | What it adds |
 |---|---|---|
 | `../ticket-up/references/TICKET_CONVENTION.md`, the venue reference, `../ticket-up/references/AUTOMATED_EXECUTION.md` | always, before reading the store | priority, what Auto and its absence allow, every move a Ticket and its effort make and who may make it (*Transitions*), the records on each Ticket, and the one landing procedure |
+| `../ticket-up/references/RANKED_BACKLOG.md` | only when the resolved store config has `Ranked backlog:` covering work in scope | *Reading the order* qualifies the whole reads and ranking at start and check-in. Apply *Close and reopen* on Ticket closure |
 | `references/OUTCOME.md` | the caller assigns a project outcome, in either interaction mode | commissioning inquiry and delivery, outcome evidence, durable waits and continuation |
 | `references/PROPOSE_AND_WAIT.md` | by default | proposing each plan, waiting for approval, asking for grants, and proposing the next plan when one ends |
 | `references/AUTONOMOUS.md` | `--autonomous` | acting at once, granting Auto where the criterion holds, filling slots until no ready work is left |

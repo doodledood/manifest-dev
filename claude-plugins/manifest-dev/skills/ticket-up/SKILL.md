@@ -126,6 +126,9 @@ Read `references/STORE_CONFIG.md` and resolve the venue, reusing existing choice
 its venue reference and render the Tickets through that mapping. Configuration alone creates
 no work; this invocation's authoring assignment supplies the scope.
 
+Only where the store config's `Ranked backlog:` line covers this work, load
+`references/RANKED_BACKLOG.md` before filing and apply *Intake* to the saved result.
+
 ## Report
 
 Present what was authored in a short table: ID, title, kind, type, Auto and its grantor, dependencies, and any `Revisit when` condition, plus where each Ticket landed. In Manifest mode, state whether the default coherent unit or explicit Deliverable split was used. For findings input, name each source and which findings were grouped or deduplicated. Name each item left out under a rejection record, with the record.

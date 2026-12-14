@@ -1,6 +1,6 @@
 ---
 kind: feature
-covers: verification/models, claude-plugins/manifest-dev/skills/ticket-up/references/AUTOMATED_EXECUTION.md, claude-plugins/manifest-dev/skills/ticket-up/references/GITHUB_STORE.md, claude-plugins/manifest-dev/skills/ticket-up/references/FILE_STORE.md, claude-plugins/manifest-dev/skills/ticket-up/references/TICKET_CONVENTION.md, claude-plugins/manifest-dev/skills/orchestrate/SKILL.md, claude-plugins/manifest-dev/skills/orchestrate/references/AUTONOMOUS.md, claude-plugins/manifest-dev/skills/run-ticket/SKILL.md, claude-plugins/manifest-dev/skills/next-ticket/SKILL.md
+covers: verification/models, claude-plugins/manifest-dev/skills/ticket-up/references/RANKED_BACKLOG.md, claude-plugins/manifest-dev/skills/ticket-up/references/AUTOMATED_EXECUTION.md, claude-plugins/manifest-dev/skills/ticket-up/references/GITHUB_STORE.md, claude-plugins/manifest-dev/skills/ticket-up/references/FILE_STORE.md, claude-plugins/manifest-dev/skills/ticket-up/references/TICKET_CONVENTION.md, claude-plugins/manifest-dev/skills/orchestrate/SKILL.md, claude-plugins/manifest-dev/skills/orchestrate/references/AUTONOMOUS.md, claude-plugins/manifest-dev/skills/run-ticket/SKILL.md, claude-plugins/manifest-dev/skills/next-ticket/SKILL.md
 ---
 # ticket-protocol-model
 
@@ -25,6 +25,14 @@ events within its bound. It is a maintainer check: nothing here ships.
 - Each `.cfg` beside the model opens with a comment saying what it explores.
 
 ## Scenarios
+
+### ranked
+Run: `verification/models/ticket-protocol/check.sh ranked`
+Proves: In RankPublication.tla, two reviewers using separate notices cannot overwrite one another's confirmed decisions. This assumes complete, ordered reads of trusted notices and participating writers. It makes no liveness or GitHub consistency claim.
+
+### prefix-ranked
+Run: `verification/models/ticket-protocol/check.sh --expect-violation prefix-ranked`
+Proves: With only a revision check before each edit, TLC finds a lost decision.
 
 ### races
 Run: `verification/models/ticket-protocol/check.sh races`

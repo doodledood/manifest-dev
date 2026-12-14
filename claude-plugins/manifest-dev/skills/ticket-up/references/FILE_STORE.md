@@ -23,5 +23,8 @@ another until it is merged.
 | Ticket context | The whole file, its record sections included |
 | Parallel runs | None. Claims cannot separate runs across working copies, so `orchestrate` runs one Ticket at a time inside its own session |
 
+Only where enabled, `RANKED_BACKLOG.md` maps the separate order file and intake
+line. In that scope exclude the order file from Ticket discovery.
+
 Record the venue in `tickets/store-config.md`, naming files, so `next-ticket` and later runs read
 the same store without re-asking.
