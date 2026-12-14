@@ -121,6 +121,10 @@ The attempt record, the completion record and the one landing procedure are in
 
 ## Priority
 
+Only an explicit `Ranked backlog:` in store config saves the comparison for reuse
+(`RANKED_BACKLOG.md`). List position carries order alone. Membership, readiness and
+authority stay with the live store. The front file may point to the order.
+
 A store may state a different priority rule; that explicit rule wins. Otherwise choose among ready Tickets by **expected project value lost while work waits**, not by a fixed urgency, unblocking, impact, or cheapness ladder.
 
 Compare the strongest candidates in the orderings that actually compete. If A goes first, ask what project value is lost while B waits for the constrained resource A occupies; reverse the comparison for B first. Prefer the ordering with lower expected loss. Count material consequences of delay: ongoing or expiring harm, durable benefit that starts later, downstream work whose earliest useful start actually moves, and information whose later arrival worsens or delays a material decision. These are causes of the same loss, not independent scores to add twice.
@@ -144,5 +148,8 @@ Edges are structural only: B depends on A when B genuinely cannot be done or jud
 Claiming is what keeps two workers off one ticket, and it does that only where the store is a surface both of them read. A hosted tracker is one. Files in a repository are not, once the workers aren't in the same working copy: a claim written in one clone, worktree, or branch doesn't reach the others until it's merged, so two people can hold the same ticket and neither can tell. Parallel workers on a file store need to be sharing a checkout; otherwise the store belongs somewhere all of them can see it.
 
 ## Tidy pass
+
+A ranked planning pass alone reports observations without acting on them
+(`AUTOMATED_EXECUTION.md` → *Transitions*, row *Merge by a person*).
 
 Whoever reads every open ticket in a scope — a picker comparing candidates, an orchestrator sorting its scope, a session asked to tidy — names what it meets on the way: a claim that looks abandoned, a ticket that events made moot, an escalation whose blocker looks resolved, a status that no longer tells the truth, a priority no longer pointing at the effort's goal. An open ticket whose pull request merged is the one it acts on: it records that landing and closes the ticket (`AUTOMATED_EXECUTION.md` → *Transitions*, row *Merge by a person*). A session asked to tidy also makes the fixes it names, releasing a stale claim as row *Release a stale claim* says and removing a moot ticket; a picker or an orchestrator leaves those to a person, in the report or list it already gives. Anyone can tidy; there is no keeper.

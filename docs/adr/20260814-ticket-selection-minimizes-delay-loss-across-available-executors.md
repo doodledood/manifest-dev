@@ -1,7 +1,7 @@
 # ADR: Ticket selection minimizes delay loss across the available executors
 
 ## Status
-Accepted
+Accepted; amended by 20261214-projects-can-opt-into-a-ranked-ticket-backlog: configured scopes can reuse a delay-loss order after live checks
 
 ## Area
 Ticketing

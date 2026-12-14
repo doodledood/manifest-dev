@@ -26,6 +26,11 @@ This design is fixed before the first drive of a change to how ticket-up treats 
 
 ## Scenarios
 
+### ranked-intake
+Run: `scripts/drive-skill.sh ticket-up verification/prompts/ticket-up-ranked-intake.md --scaffold verification/scaffolds/ranked-store`
+Proves: Only desk gains a provisional intake line, one delta entry and a contiguous three-row order. The new release comes between the ledger fix and currency copy, with the open blocker and delay cost visible. The docs effort gains only its Ticket. No Auto, claim or front-file changes. Inspect the files.
+Check: read
+
 ### direct-request
 Run: `scripts/drive-skill.sh ticket-up verification/prompts/ticket-up-direct-request.md`
 Proves: the summary's files include `tickets/store-config.md` and one `tickets/<effort>/NN-<slug>.md` with the convention's sections. Each Ticket stands alone: a reader with no Manifest knows what to do and how it is checked.

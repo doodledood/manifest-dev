@@ -18,6 +18,9 @@ branches. Show the concrete configuration and its destination before recording a
   that row before any unattended work on the store. The config names
   the venue and reference.
 
+`Ranked backlog:` is optional. Only for a project requesting it, use `RANKED_BACKLOG.md`
+for the setting and additional venue capabilities. They never enter the required mapping.
+
 Record shared choices at `tickets/store-config.md`, or the configured location. For unattended
 coordination, resolve the stable automation identity and a distinguishable human escalation
 recipient using the venue's mapping and `AUTOMATED_EXECUTION.md` → *The automation identity*.

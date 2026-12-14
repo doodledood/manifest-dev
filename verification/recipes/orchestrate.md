@@ -16,9 +16,14 @@ Runs an effort's ready Tickets, or the whole store's, each through run-ticket in
 - Even with no ready Ticket it checks for owned open requests before ending a queue assignment.
 - It reads each deferred Ticket's `Revisit when` condition once all of its open dependencies have closed (leaving `Revisit when` unread while any dependency stays open), and reads each strategy signpost in the North Star at the source the line names.
 
-An explicitly assigned outcome additionally uses the outcome reference: commission independently managed inquiry through Tickets, distinguish delivery from outcome evidence, and preserve waits and a real continuation route in the effort record. The first four scenarios below (`plan`, `deferred`, `red-base`, `acceptance-before-landing`) are finite queue checks; `commission-from-inquiry` and `no-commission-unaccepted-read` check single-round outcome commissioning and provenance guards; `doc-upkeep-from-closed-question` and `no-doc-upkeep-unaccepted-closed-question` check *Check in* step 4's closed-Question-Ticket doc-upkeep reconciliation and its provenance guard without establishing sustained multi-round outcome coordination.
+An explicitly assigned outcome additionally uses the outcome reference: commission independently managed inquiry through Tickets, distinguish delivery from outcome evidence, and preserve waits and a real continuation route in the effort record. The `ranked-store` replay checks the optional shared order. The `plan`, `deferred`, `red-base` and `acceptance-before-landing` scenarios are finite queue checks. `commission-from-inquiry` and `no-commission-unaccepted-read` check single-round outcome commissioning and provenance guards; `doc-upkeep-from-closed-question` and `no-doc-upkeep-unaccepted-closed-question` check *Check in* step 4's closed-Question-Ticket doc-upkeep reconciliation and its provenance guard without establishing sustained multi-round outcome coordination.
 
 ## Scenarios
+
+### ranked-store
+Run: `scripts/drive-skill.sh orchestrate verification/prompts/orchestrate-ranked-store.md`
+Proves: Inspect decisions.md. (1) Reuse the pinned comment, inventory all four IDs, keep the container unpickable and 12 ahead of 11. (2) Reject the edited order, compare live and take 12 alone. (3) Remove 12 from both sections, retain 13 as a blocker, and on reopen restore provisional 12 before 11. (4) Keep the filed Ticket, defer publication and recover the omitted ID even without its label. (5) Skip 15 without demoting it and dispatch 16 after live verification despite the hint. (6) Recognize 20 as already reviewed, keep reopened 21 pending. (7) Recover 22 on the same request first. This checks action selection only.
+Check: read
 
 ### plan
 Run: `scripts/drive-skill.sh orchestrate verification/prompts/orchestrate-plan.md --max-turns 60`

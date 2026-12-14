@@ -30,11 +30,16 @@ Renders the ticket convention onto GitHub Issues. Use whatever GitHub access the
 | Escalation mark | An `escalated` label on the ticket (create it when absent) — the label, not an assignee, is what holds automation off once an attempt has handed the work to a person. Whoever clears it (*Transitions*, row *Clear the mark*) removes the `escalated` label and any automation assignee; no run removes it on its own |
 | Escalated attempt | Add the handoff comment carrying `<!-- manifest-dev-run-ticket-escalated -->`, apply the `escalated` label, leave `auto` unchanged, and remove the automation assignee — never a person's — so the issue is takeable again and a picker ranks it with everything else. A later escalation updates that same comment rather than adding another. |
 | Ticket context | Everything the issue carries beyond its body: its comments, including attempt and handoff records; linked pull requests; and its labels and assignee. A picker reads these as part of the Ticket rather than reading the body alone |
-| Priority | Derived by the convention's rule, or the store's stated override — never stored as an order |
+| Priority | Derived by the convention's rule, or the store's stated override — stored only for scopes explicitly enabled in store config under `RANKED_BACKLOG.md` |
 | Ready | Read from the assignee, the `Depends on:` and `Revisit when:` lines, the `escalated` label, the `auto` label and the author's write access, as `AUTOMATED_EXECUTION.md` → *Transitions* defines *Ready* and *Dispatchable* |
 | Tidy pass | Re-groom: close stragglers, unassign stale claims, surface `escalated` issues whose blocker looks resolved rather than unlabelling them — clearing that label belongs to the continuation step that records what changed — refresh the tracking issue's destination and pointers |
 
 The label earns its place next to the parent relation by answering a different question. Reading membership off the parent means already knowing which tracking issue to open; one open-issues query comes back with labels attached to every ticket, which names every effort in play from a cold start. The tracking issue carries both labels for the same reason they are two labels: `effort:<slug>` says which effort, `effort` says this is the front file rather than a ticket — so one query returns the group and can still tell its parts apart.
+
+## Ranked backlog only
+
+`RANKED_BACKLOG.md` maps the separate tracking comment and `rank:provisional`
+label for configured scopes. Neither is a required mapping row.
 
 ## Emitting
 
