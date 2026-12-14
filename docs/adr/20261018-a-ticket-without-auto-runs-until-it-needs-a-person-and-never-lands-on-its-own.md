@@ -1,7 +1,7 @@
 # ADR: A Ticket without Auto runs until it needs a person, and never lands on its own
 
 ## Status
-Accepted; amended by 20261023-assignment-bounds-delegated-decisions-and-retained-acceptance: assignment scope, delegated decisions and retained acceptance
+Accepted; amended by 20261023-assignment-bounds-delegated-decisions-and-retained-acceptance: assignment scope, delegated decisions and retained acceptance; amended by 20261214-ticket-runs-stay-with-their-pull-requests: the worker waits in the same thread with its open request while the person retains landing
 
 ## Area
 Ticketing
@@ -65,8 +65,8 @@ write access label an issue as a Ticket, and the Ticket's author is known on eve
 ## Enforced by
 `tests/test_ticket_automation_prompts.py` — `test_a_ticket_without_auto_runs_to_a_ready_pull_request_and_never_lands` fails if the
 convention, `orchestrate`, `run-ticket` or the landing procedure lets automation land or complete a
-Ticket without Auto, drops the write-access or no-assignee condition, ends such a Ticket anywhere
-but a ready pull request or an escalation, or a venue reference stops saying how to check the
+Ticket without Auto, drops the write-access or no-assignee condition, drops the wait for a person on a ready
+pull request, or a venue reference stops saying how to check the
 author's write access; `test_ticket_up_preserves_auto_authority_boundary` is retargeted to the
 grant path that sits beside the new meaning of absence.
 

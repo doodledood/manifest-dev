@@ -93,15 +93,15 @@ I retain product direction, final acceptance, sending, and spending. Work this r
 
 The coordinator can commission inquiry or delivery, read results, and continue, wait, ask, or finish. Every independently managed job gets a Ticket before dispatch. Related source messages can form one case; routine reasoning needs no separate Tickets. Completed code is delivery evidence. Whether people use it and achieve the intended result is a separate question.
 
-One status page shows progress, evidence waits, and what needs you. A wait names its recommendation, evidence, risk, and next step. Continuation uses an available host wake or a manual resume; manifest-dev adds no scheduler. Missing evidence or access gets a concrete acquisition step or ask.
+**Auto** on a Ticket lets an unattended worker land it within the grant and repository rules. Without Auto, a person must merge or grant that authority. The worker fixes failing checks, including failures on the target branch. For a required review or decision, it waits in the same thread. Answer the coordinator there. It relays your answer to the worker, which stays until the pull request merges or closes with the reason recorded on the Ticket. `--autonomous` skips plan approvals only. It grants no merge rights.
+
+Find `Status page:` on the effort's tracking issue or in `tickets/<effort>/README.md`. The page shows progress, what needs you and why, and the next step. For an outcome wait, check that step for a scheduled wake. If none is available, return to the same conversation with the requested evidence or decision and ask the coordinator to resume the assignment. manifest-dev adds no scheduler.
 
 ## Decide what to delegate
 
 An **assignment** says what to do now: investigate, review, build, or coordinate. **Delegation** says which decisions it may make inside that work. Existing skill defaults remain; you only need to state adjustments. `/setup-project` reads existing instructions and shows the exact shared or personal text before saving new choices. When you accept coordination, it asks which decisions you keep. A run with no person present flags those offers and writes nothing. Shared rules live in the project's context file or a reachable companion; personal rules stay in your private instructions.
 
 You can delegate visual direction and still retain acceptance of the rendered result. Accepting a version does not accept a materially changed version. Technical delegation also preserves a team's required review. A worker keeps the intent, evidence, and current authority through handoffs and stops dependent work at a retained decision.
-
-**Auto** on a Ticket permits full completion under its grant and repository rules. A Ticket without Auto can still be investigated or prepared up to the retained decision: a Question returns an answer, while implementation can return a ready pull request. Feedback resumes the same job. The flag, a tool, a source message, or a new Ticket never supplies wider authority.
 
 Isolated checks can expose instruction defects; reliable sustained project progress, and autonomous business operation in particular, remain to be established through actual use.
 

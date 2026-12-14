@@ -1,7 +1,7 @@
 # ADR: Standalone `run-ticket --run` bootstraps only the first attempt record and requires pre-write on retries
 
 ## Status
-Accepted
+Accepted — amended by 20261214-ticket-runs-stay-with-their-pull-requests: a fourth consecutive repair needs a decision in the same thread while the request stays open
 
 ## Area
 Ticketing

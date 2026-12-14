@@ -8,7 +8,7 @@ A TLA+ model of the Ticket protocol — the attempt record, launches, standalone
 bootstraps and landings, takeovers, the landing
 procedure, the escalation mark, a deferred Ticket's signpost, who set an Auto grant, a person's pick
 and the hand run they start under it, and an effort paused by a person or by an orchestrator for
-each cause, with the repair Ticket's exception — as `orchestrate`, `run-ticket`, `next-ticket` and
+each external cause — as `orchestrate`, `run-ticket`, `next-ticket` and
 ticket-up's `AUTOMATED_EXECUTION.md` → *Transitions* state them, checked by TLC on fixed
 configurations. Example runs show the
 protocol working on the orders of events someone thought of; the model checks every order of
@@ -40,8 +40,7 @@ pushed to the pull request's branch.
 ### landing
 Run: `verification/models/ticket-protocol/check.sh landing`
 Proves: each way a landing cannot merge — a moved head, a moved base, a red check, a review only a
-person can give, a pull request closed without merging — ends in a relaunch, an escalation, a
-pull request held for the person's approval or the landing.
+person can give, a pull request closed without merging — leads to repair, a wait, an escalation after closure or the landing.
 
 ### person
 Run: `verification/models/ticket-protocol/check.sh person`
@@ -69,16 +68,17 @@ someone without authority set, and one the automation identity set with no grant
 ungranted ready pull request waits for a person, whose merge the orchestrator then records and
 closes.
 
+### resolution
+Run: `verification/models/ticket-protocol/check.sh repair && verification/models/ticket-protocol/check.sh review`
+Proves: with a required check already red on the base, one worker repairs it and lands in
+one launch. A standalone landing worker stays with an open request through review or grant
+withdrawal. Approval permits landing only when the current checks and grant allow it.
+
 ### pause
-Run: `verification/models/ticket-protocol/check.sh pause && verification/models/ticket-protocol/check.sh repair && verification/models/ticket-protocol/check.sh pause-person`
-Proves: while a person's `Paused:` line or an orchestrator's pause stands, nothing starts in the
-effort — no launch, at the sort or at the re-read after writing; no adoption, with a second
-orchestrator that may stop; no landing turn — except the repair Ticket an orchestrator's pause
-names, and that only while every pause is for a code-fixable cause and no person's line stands; the
-effort stays paused while any cause an orchestrator paused it for still fails, one pause per cause;
-and once only code-fixable pauses hold it, the repair Ticket lands and its pause lifts. When the
-repair Ticket waits on a review only a person gives, the orchestrator stops checking in and leaves
-the pause standing, and a later orchestrator lifts it once the repair lands.
+Run: `verification/models/ticket-protocol/check.sh pause && verification/models/ticket-protocol/check.sh pause-person`
+Proves: a person's pause or a shared outage prevents new launches, adoptions and landing
+turns. Each cause holds independently. With access blocked and no active attempt, the
+orchestrator can stop checking in. Once access returns a later check-in lifts that pause.
 
 ### handoff
 Run: `verification/models/ticket-protocol/check.sh handoff`
@@ -97,13 +97,13 @@ leaving two attempt records, taking a person's pick, launching while unclaimed, 
 existing attempt record, or leaving a phantom record or leaking/stripping claims on post-write
 stand-down; and two standalone `--run --land` runs racing across grant withdrawal, forged grant,
 escalation, two base moves, push and red check merge only at the recorded head, land only when
-granted, never land while escalated, cap in-place landing repairs at three, and escalate on a
-fourth repair trigger.
+granted, never land while escalated, cap in-place landing repairs at three, and retain the claim while
+waiting for a decision before a fourth repair.
 
 ### prefix
-Run: `f=0; for c in record stall escalated deferred stranded grant dispatch pick handrun repair percause handclose checkins standalone standalone-cap; do verification/models/ticket-protocol/check.sh --expect-violation prefix-$c || f=1; done; exit $f`
+Run: `f=0; for c in park exit record stall escalated deferred stranded grant dispatch pick handrun repair percause handclose checkins standalone standalone-cap; do verification/models/ticket-protocol/check.sh --expect-violation prefix-$c || f=1; done; exit $f`
 Proves: the check can fail. Each prefix configuration restores one old behavior, a rule as it stood
-before a fix, and TLC reports, with its trace: a second attempt record; a landing that stalls; a
+before a fix, and TLC reports, with its trace: a worker abandoning an inherited failure, a worker exiting during review, a second attempt record; a landing that stalls; a
 landing of a Ticket a person marked escalated; a claim of a Ticket whose signpost reads as unmet; a
 ready Ticket stranded once its orchestrator stopped; a landing, and a launch, on a grant state set
 by someone without authority; an orchestrator recovering a Ticket a person picked, once the picker
@@ -129,24 +129,23 @@ reported.
   Tickets row *Pause by an orchestrator* asks for is not checked; nor is withholding or an
   orchestrator's own grant, a stale claim's release, or a person's pause ending the orchestrator's
   work on the effort, which the model treats as the orchestrator starting nothing there.
-- A grant withdrawn between the landing's authority check and its merge is not caught: the model
-  takes the merge as the next call, as the prose does. Likewise a pause that arrives during a
-  landing turn already begun lets that turn finish.
+- Merge transitions recheck current authority, review and checks. The model treats that
+  observation and merge as one step. The host may have a gap between calls. A pause
+  arriving after a turn begins allows that turn to finish. The model represents a closed
+  request and escalation, but does not check the recorded reason or the draft flag.
 - *Dispatchable*'s third branch, a plan a person with write access approved, is not modelled: the
   model's orchestrator plans for itself, so `LaunchesOnlyDispatchable` checks a grant that counts or
-  an author with write access. Nor is a hand run told to land: the model's hand run stops at its
+  an author with write access. Nor is a hand run told to land: the hand run waits at its
   ready mark.
   A stall that needs more than that is not checked here, nor is orchestrator escalation after three
-  failed launches (standalone in-place landing repair escalation past three is checked by
+  failed launches (waiting before a fourth standalone repair is checked by
   `standalone-land` with `"base2"` in `Env` and `prefix-standalone-cap`).
 - `PreFix` names the old behaviors a configuration restores; passing configurations set it to
   `{}`. A new prefix configuration restores one behavior, so another cannot hide its violation.
-- An orchestrator stops at most once, and only in `stopped` and `prefix-stranded`, where the run's
-  timeout then passes, and in `pause-person`, where it stops because every pause left waits on the
-  person and a later orchestrator may start after it; elsewhere orchestrators never stop, so a
-  takeover after a timeout is checked for safety there, and no liveness property needs one.
-  `pause-person` checks no `ReadyResolves`: once every orchestrator has stopped, a ready mark waits
-  for the next one, as the prose intends.
+- `ostop` interrupts the coordinator. A live worker can reconnect to it. Only `crash`
+  loses the worker, and `timeout` alone cannot displace it. In `pause-person` loss of access before dispatch can end
+  check-ins until another orchestrator starts. The model does not guarantee that a person
+  replies or that an interrupted session can be restored by a particular host.
 - A run's re-read and the write after it are taken as one step, since they are adjacent calls. The
   launcher's earlier read and its write are separate steps: that window is the race the first
   created comment settles.

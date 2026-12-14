@@ -600,6 +600,4 @@ def test_orchestrate_commissions_from_reviewed_inquiry_and_keeps_run_ticket_inqu
         in propose
     )
     assert "and Tickets this orchestrator commissioned" in propose
-    assert (
-        "such as debt, follow-up, repair, doc-upkeep, or commissioned work" in ticket_up
-    )
+    assert "such as debt, follow-up, doc-upkeep, or commissioned work" in ticket_up

@@ -249,7 +249,14 @@ def test_recovery_and_exports_keep_acceptance_meaning(plugins: Path) -> None:
     assert "Apply *Recovery boundary*" in landing
     assert "even when head and base are unchanged" in landing
     assert "unsettled mandatory work prevents landing" in landing
-    assert "relaunches the existing Ticket's run" in landing
+    assert (
+        "Resume on this Ticket, retaining supported dispositions and valid evidence."
+        in landing
+    )
+    assert (
+        "resumes the original run for any repair, relaunching only if it is gone"
+        in landing
+    )
     tools = plugins / "manifest-dev-tools/skills"
     handoff = flat((tools / "handoff/SKILL.md").read_text())
     assert "when the receiving session can access them" in handoff

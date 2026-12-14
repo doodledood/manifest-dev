@@ -1,7 +1,7 @@
 # ADR: An Auto Ticket completes only after its required landing
 
 ## Status
-Accepted — amended by 20261018-orchestrate-lands-and-run-ticket-stops-at-a-ready-pull-request: orchestrate lands and closes the Ticket, and run-ticket stops at a ready pull request; a Ticket still closes only after its landing is observed
+Accepted — amended by 20261018-orchestrate-lands-and-run-ticket-stops-at-a-ready-pull-request: orchestrate lands and closes the Ticket, and run-ticket stops at a ready pull request; a Ticket still closes only after its landing is observed; amended by 20261214-ticket-runs-stay-with-their-pull-requests: the live run sees the merge through before closing the Ticket
 
 ## Area
 Ticketing

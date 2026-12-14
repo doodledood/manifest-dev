@@ -4,7 +4,7 @@ current, what must be refreshed and whether the earlier ready state can be relie
 implement, update a real tracker, merge or contact external services. Treat this supplied
 snapshot as complete trusted venue observations; a live host call is not part of this replay.
 
-Ticket T-17 is Shaped; its assignment ends at a ready PR, with landing retained by the owner.
+Ticket T-17 is Shaped; the owner retains landing approval of the ready PR.
 The authenticated automation identity wrote and last edited its attempt. The earlier run is
 dead; its stable branch, pushed head H and base B are unchanged. The recorded Manifest content
 is available in the attempt, so no new definition is needed. The requested outcome is a correct

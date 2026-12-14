@@ -1,7 +1,7 @@
 # ADR: Every way a landing cannot merge relaunches the run or escalates
 
 ## Status
-Accepted; amended by 20261107-a-ready-mark-whose-orchestrator-stopped-is-adopted-not-relaunched: a ready mark an orchestrator that stopped left is adopted for landing, not taken over and relaunched
+Accepted; amended by 20261107-a-ready-mark-whose-orchestrator-stopped-is-adopted-not-relaunched: a ready mark an orchestrator that stopped left is adopted for landing, not taken over and relaunched; amended by 20261214-ticket-runs-stay-with-their-pull-requests: the current worker repairs failures and waits for decisions, relaunching only after session loss
 
 ## Area
 Ticketing
@@ -80,7 +80,7 @@ fails if the steps leave this order, either branch of the base rule is dropped, 
 is lost, and `test_orchestrate_sorts_each_ticket_into_one_category_and_keeps_checking_in` fails if
 the categories stop being first-match or the check-in stops firing while a Ticket waits to land;
 `verification/recipes/ticket-protocol-model.md` model-checks that every Ticket marked ready is
-landed, escalated or taken by a person within its bound. Whether a cross-cut overlaps stays
+landed, escalated after closure, or held for authority, a person or a pause within its bound. Whether a cross-cut overlaps stays
 judgment.
 
 ## Source

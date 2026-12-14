@@ -1,7 +1,7 @@
 # ADR: A pause only a person can clear ends the check-ins
 
 ## Status
-Accepted
+Accepted — amended by 20261214-ticket-runs-stay-with-their-pull-requests: a pause requiring a person ends check-ins only after owned pull requests are resolved
 
 ## Area
 Ticketing

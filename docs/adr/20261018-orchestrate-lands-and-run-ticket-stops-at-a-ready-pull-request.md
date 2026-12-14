@@ -1,7 +1,7 @@
 # ADR: orchestrate lands pull requests, and run-ticket stops at a ready one
 
 ## Status
-Accepted — amended by 20261019-every-way-a-landing-cannot-merge-relaunches-or-escalates: the base is checked before the head, a moved base re-runs only the deterministic gates when the patch is unchanged and no cross-cut overlaps, and every other landing failure relaunches the run or escalates instead of stopping; amended by 20261203-standalone-run-ticket-bootstraps-the-first-attempt-record: an unattended `--run --land` run may land its own ready run when granted, and in-place landing repairs by a landing `run-ticket` escalate past three
+Accepted — amended by 20261019-every-way-a-landing-cannot-merge-relaunches-or-escalates: the base is checked before the head, a moved base re-runs only the deterministic gates when the patch is unchanged and no cross-cut overlaps, and every other landing failure relaunches the run or escalates instead of stopping; amended by 20261203-standalone-run-ticket-bootstraps-the-first-attempt-record: an unattended `--run --land` run may land its own ready run when granted, and in-place landing repairs by a landing `run-ticket` escalate past three; amended by 20261214-ticket-runs-stay-with-their-pull-requests: orchestrate assigns one turn at a time and the live run stays through merge or recorded closure
 
 ## Area
 Ticketing
@@ -59,9 +59,9 @@ re-check. A run sees only its own Ticket; the orchestrator sees all of its runs.
 - A hand run no longer lands by itself.
 
 ## Enforced by
-`tests/test_ticket_automation_prompts.py` — `test_run_ticket_stops_at_a_ready_pull_request_and_lands_only_when_told` fails if
-`run-ticket` stops at anything but a ready pull request with its completion record marked ready to
-land, or lands without being told to; `test_the_one_landing_procedure_refreshes_checks_the_base_and_closes_after_merge`
+`tests/test_ticket_automation_prompts.py` — `test_run_ticket_keeps_its_pull_request_until_resolved`
+checks the worker's continuing responsibility for its pull request.
+`test_the_one_landing_procedure_refreshes_checks_the_base_and_closes_after_merge`
 fails if the landing procedure loses the refresh before merge, the unchanged-base check, the pinned
 head, or closing only after the merge is observed; `test_landing_and_the_attempt_record_each_have_one_owner`
 fails if the landing procedure gains a second home beside the shared automation reference.

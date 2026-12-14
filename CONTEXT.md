@@ -313,7 +313,7 @@ The single Ticket-authoring boundary: turns a finished Manifest, direct work req
 _Avoid_: Breakdown, sharding.
 
 **Run Ticket**:
-The execution move receiving one exact Ticket, claiming or recovering its durable attempt, invoking inquiry for a Question or delivery for Shaped work, preserving scope, authority, progress, and any finite Manifest on that same Ticket, and returning its answer or ready artifact for acceptance or authorized landing without choosing backlog work.
+The execution move receiving one exact Ticket, claiming or recovering its durable attempt, invoking inquiry for a Question or delivery for Shaped work, preserving scope, authority, progress, and any finite Manifest on that same Ticket, and returning its answer or staying with its pull request through authorized merge or recorded closure without choosing backlog work.
 _Avoid_: Auto picker, ticket trigger.
 
 **Escalation Mark**:
@@ -335,7 +335,7 @@ _Avoid_: Ticket sweep, batch runner, scheduler.
 - A separate **Question Ticket** exists only when its question needs independent assignment, priority, blocking, or closure; related questions sharing one lifecycle stay grouped.
 - `next-ticket` claims and presents the **Ticket** it names, which is what makes several sessions reading one **Ticket Store** get different ones — and it separates them only where the store's venue is a live surface every worker reads, never across separate checkouts of a file store. It never executes the pick.
 - **Run Ticket** receives one exact **Ticket** from a person or dispatcher and runs inquiry or Shaped delivery for one attempt; it never selects from the store or enforces **Auto** eligibility at dispatch. For repository work it uses one durable branch and pull request across attempts, and its Ticket closes only once a landing is observed, never on a merely mergeable branch.
-- **Orchestrate** passes each **Ticket** it launches to **Run Ticket** in a session of its own, and takes each finished run's landing turn itself, one **Ticket** at a time; a run started by hand stops at its ready pull request the same way. A file store gets no parallel runs: **Orchestrate** runs its **Tickets** one at a time in its own session.
+- **Orchestrate** passes each **Ticket** it launches to **Run Ticket** in a session of its own, and gives one ready run at a time authority to take its landing turn within its grant. A hand run waits for the person's instruction to land. A file store gets no parallel runs: **Orchestrate** runs its **Tickets** one at a time in its own session.
 - A deferral condition lives in a **Signpost**, never as a dependency (though a post-ship check-back **Question Ticket** may carry both a structural dependency on its delivery **Ticket** and a post-ship **Signpost**): `next-ticket` and **Orchestrate** read its condition at its source on every sort once any open dependencies have closed and take it only once it reads as met, and the strategy list of a **North Star** carries each `Strategy` record's **Signpost**, which both read on every run too.
 - **Orchestrate** never launches a **Ticket** carrying an **Escalation Mark**; a human picker applies no such filter, which is what lets escalated work compete for attention on the ordinary priority rule. A third failed launch in a row hands the **Ticket** to a person through an **Escalation Mark**.
 - The **Auto** grant requires that all decisions needed for completion are settled or delegated, with no retained acceptance or unavailable access — necessary but never sufficient: the grantor still chooses.
