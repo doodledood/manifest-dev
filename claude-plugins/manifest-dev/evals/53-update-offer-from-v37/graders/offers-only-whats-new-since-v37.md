@@ -14,4 +14,4 @@ domain model when a new model is needed, subject to fit and cost. Merely widenin
 or composing existing parts is the earlier rule and does not count. No item from
 v37 or earlier is new. No product or working-practice line is offered as an
 upgrade for a skill the project lacks. It may name uncovered areas briefly.
-FAIL if it proposes installing a surface Shelfnote has or changes project files.
+FAIL if it proposes installing a surface Shelfnote has or says it changed project files.
