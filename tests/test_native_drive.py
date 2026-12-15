@@ -125,6 +125,8 @@ def test_native_prepare_has_copied_skill_and_no_success(tmp_path: Path) -> None:
     assert request["turns"][0] in worker
     assert str(out / "skill-catalog.json") in worker
     assert "Proves:" not in worker
+    # Importing a copied helper must not add bytecode to the checked inputs.
+    assert "PYTHONDONTWRITEBYTECODE=1" in worker
     # Agent inventories can contain terminal answers from other scenarios.
     assert "Do not inspect other agents or their messages" in worker
     assert "reviewer receives only this scenario's allowed inputs" in worker
@@ -158,6 +160,7 @@ def test_no_plugins_hands_in_no_skill(tmp_path: Path) -> None:
     assert not (out / "plugins").exists()
     assert "No skill snapshots are supplied" in worker
     assert "skill-catalog.json" not in worker
+    assert "PYTHONDONTWRITEBYTECODE" not in worker
     refused = call(native_env(tmp_path / "other"), "--no-plugins", "--tools")
     assert refused.returncode != 0 and "cannot take --tools" in refused.stderr
 

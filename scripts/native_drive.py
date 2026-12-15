@@ -384,6 +384,11 @@ def prepare(args: argparse.Namespace, feature: str, prompt: str) -> Path:
         else f"""Available skill snapshots and references: {out / 'skill-catalog.json'}
 Use these copies for any skill the task calls for; scripts inside them are available."""
     )
+    if catalog:
+        skills += (
+            "\nRun Python helpers with PYTHONDONTWRITEBYTECODE=1 so imports leave "
+            "the verified copies unchanged."
+        )
     context = ""
     delivery = context_delivery(args)
     if delivery:
