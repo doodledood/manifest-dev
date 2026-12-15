@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Iterator
+from html.entities import html5
 from pathlib import Path
 
 ROOT = "<!-- manifest-dev-ranked-backlog -->"
@@ -88,11 +89,26 @@ def trailers(data: dict[str, object], names: list[str]) -> str:
         value = supplied[name]
         if (
             not isinstance(value, str)
+            or not value
+            or not value.isprintable()
             or value != value.strip()
-            or not re.fullmatch(r"[^\W_](?:[^\W_]|[ .,'()+/:-])*", value)
-            or re.search(r"(?i)\b(?:www\.|[a-z]+://)", value)
         ):
-            raise ValueError("expected a plain trailer value without links or markup")
+            raise ValueError("expected nonempty printable trailer text without padding")
+        if re.search(r"(?i)(?:\b|_)(?:www\.|[a-z]+://)|@[\w-]|#[0-9]", value):
+            raise ValueError(
+                "keep links, mentions and issue references out of trailers"
+            )
+        # Delimiters can pair across trailer lines. Underscores inside words
+        # and ampersands outside character references remain literal.
+        if (
+            re.search(r"[<\[\\`*~$]|(?<!\w)_|_(?!\w)", value)
+            or re.search(r"&#[xX][0-9a-fA-F]+;", value)
+            or any(
+                entity in html5
+                for entity in re.findall(r"&([A-Za-z][A-Za-z0-9]*;)", value)
+            )
+        ):
+            raise ValueError("keep markup out of trailers")
         lines.append(f"{name}: {value}\n")
     return "\n" + "".join(lines) if lines else ""
 
