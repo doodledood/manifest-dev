@@ -253,6 +253,7 @@ class Venue:
         self.fail = ""
         self.reads = 0
         self.members = [7, 8]
+        self.issue_body = ""
 
     def query(self, query: str, variables: dict[str, Any]) -> dict[str, Any]:
         assert (variables["owner"], variables["name"]) == ("org", "project")
@@ -295,16 +296,14 @@ class Venue:
             nodes = []
             for key in self.members:
                 blockers = [8] if key == 7 else []
-                if self.fail in ("removed", "text"):
+                if self.fail == "removed":
                     blockers = []
                 if self.fail == "edge":
                     blockers = [7]
                 nodes.append(
                     {
                         "number": key,
-                        "body": (
-                            "Depends on: #8" if key == 7 and self.fail == "text" else ""
-                        ),
+                        "body": self.issue_body if key == 7 else "",
                         "repository": {"nameWithOwner": "org/project"},
                         "state": "OPEN",
                         "blockedBy": {
@@ -697,9 +696,31 @@ def test_impossible_part_index_stops_before_staging(venue: Venue) -> None:
     assert not venue.changes
 
 
-def test_body_only_dependency_is_not_a_removed_edge(venue: Venue) -> None:
-    venue.fail = "text"
+@pytest.mark.parametrize("field", ["Depends on: #8", "Depends on: #1, #8\r\n"])
+def test_body_only_dependency_is_not_a_removed_edge(venue: Venue, field: str) -> None:
+    venue.fail = "removed"
+    venue.issue_body = field
     assert venue.cli(plan())[0] == f"github:42/{PIN+2}\n"
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        "Depends on: other/team#8",
+        "Depends on: #8a",
+        "```text\nDepends on: #8\n```",
+        "<!--\nDepends on: #8\n-->",
+        "Depends on: <!-- #8 -->",
+        "> Example:\nDepends on: #8",
+    ],
+)
+def test_only_bare_local_dependencies_count(venue: Venue, body: str) -> None:
+    venue.fail = "removed"
+    venue.issue_body = body
+    venue.cli(plan(), error="live blockers changed")
+    data = plan()
+    data["open"]["#7"] = []
+    assert venue.cli(data)[0].startswith("github:42/")
 
 
 @pytest.mark.parametrize("marker", [ROOT, NOTICE])

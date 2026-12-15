@@ -13,7 +13,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 from typing import Any
 
-from policy import ROOT, separate
+from policy import ROOT, bare_lines, separate
 
 WRITER = "<!-- manifest-dev-rank-writer -->"
 LIMIT = 65536
@@ -290,8 +290,11 @@ class GitHub:
             # A body-only dependency can outlive or precede its native edge.
             blockers = {
                 ref
-                for field in re.findall(r"(?im)^Depends on:[ \t]*(.*)$", item["body"])
-                for ref in re.findall(r"#[1-9][0-9]*", field)
+                for line in bare_lines(item["body"])
+                if line.lower().startswith("depends on:")
+                for ref in re.split(
+                    r"[\s,]+", line.partition(":")[2].partition("<!--")[0]
+                )
                 if ref in live
             }
             for edge in edges["nodes"]:

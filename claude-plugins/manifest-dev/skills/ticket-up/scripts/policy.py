@@ -9,12 +9,12 @@ from pathlib import Path
 ROOT = "<!-- manifest-dev-ranked-backlog -->"
 
 
-def declarations(path: Path) -> Iterator[str]:
-    """Read only bare settings outside Markdown examples and HTML comments."""
+def bare_lines(text: str) -> Iterator[str]:
+    """Exclude Markdown examples, quoted continuations and HTML comment blocks."""
     fence = ""
     closing = ""
     quoted = False
-    for raw in path.read_text(encoding="utf-8").split("\n"):
+    for raw in text.split("\n"):
         if closing:
             if closing in raw.lower():
                 closing = ""
@@ -37,9 +37,7 @@ def declarations(path: Path) -> Iterator[str]:
             continue
         if re.match(r"^(?: {4}|\t)", raw):
             continue
-        if re.match(r"\s*ranked\s+(?:backlog|trailers?)\s*:", raw, re.I):
-            yield raw
-            continue
+        yield raw
         if raw.rfind("<!--") > raw.rfind("-->"):
             closing = "-->"
         elif tag := re.match(
@@ -53,7 +51,9 @@ def declarations(path: Path) -> Iterator[str]:
 def settings(path: Path, scope: str) -> tuple[str, list[str]]:
     orders: dict[str, str] = {}
     names: list[str] = []
-    for raw in declarations(path):
+    for raw in bare_lines(path.read_text(encoding="utf-8")):
+        if not re.match(r"\s*ranked\s+(?:backlog|trailers?)\s*:", raw, re.I):
+            continue
         if raw.startswith("Ranked backlog: "):
             match = re.fullmatch(
                 r"Ranked backlog: (store|effort:[\w.-]+) (github:[1-9][0-9]*(?:/[1-9][0-9]*)?|files|tracker:\S+) *",
