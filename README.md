@@ -51,7 +51,7 @@ It also keeps the project's words, decisions, and checks: a glossary of its term
 
 ## A shared queue
 
-**Work waits as Tickets anyone can pick up.** A Ticket carries all a person or an agent needs to do one piece of work and know it's done. `/ticket-up` writes them, into GitHub Issues, files in the repository, or a tracker you describe; `/next-ticket` picks the one whose wait costs most.
+**Work waits as Tickets anyone can pick up.** A Ticket carries all a person or an agent needs to do one piece of work and know it's done. `/ticket-up` writes them into GitHub Issues, files in the repository, or a tracker you describe. `/next-ticket` chooses what to start by comparing what the project loses while other work waits. You can tell it how much time or budget you have and whether work can resume.
 
 ## Coordinate an outcome or run a queue
 

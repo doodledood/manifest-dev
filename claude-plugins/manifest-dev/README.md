@@ -77,7 +77,7 @@ Two skills write and pick the work:
 | Skill | What it does |
 |-------|--------------|
 | `/ticket-up` | Writes work as Tickets — from a finished Manifest, a direct request, an open question, or findings from other work — into GitHub Issues, files in the repository, or a tracker you describe. A Ticket carries everything a person or an agent needs to do one piece of work and know it's done. |
-| `/next-ticket` | Reads the store, picks the Ticket whose wait costs most, claims it, and says why it leads. |
+| `/next-ticket` | Compares the cost of waiting under any limits you give. Claims one Ticket and explains the pick, or leaves work free if you can't make useful progress and a claim would block someone else. |
 
 ## Coordinate an outcome or run a queue
 
