@@ -5,7 +5,16 @@ description: 'Read the project''s Ticket store, choose the single best Ticket fo
 
 # next-ticket
 
-Find the store and name the one ready ticket whose delay would cost the most.
+Choose the first ticket in the best feasible path toward the project's goal.
+Account for what the choice rules out and what remains useful if work stops.
+
+The caller may tell you how much time, money or token budget remains, what
+carries over after a stop, and any hard deadlines, minimums or required fallback.
+Use those facts to reconsider the top choice, including a saved one. Even if
+the first Ticket fits, compare what else each choice leaves room to do.
+Without stated limits, use the usual delay-loss comparison. Ask about a limit
+only if the answer could change an important pick and is worth the interruption.
+
 A missing observation or a pending decision can explain an empty ready set.
 Neither becomes a ready build because the expensive work is already finished. The store follows the ticket convention (`../ticket-up/references/TICKET_CONVENTION.md` — read it if the convention isn't already in context), and every state a Ticket is in and every move it makes, a pick and its claim among them, is `../ticket-up/references/AUTOMATED_EXECUTION.md` → *Transitions* — read that section too.
 
@@ -63,7 +72,11 @@ This picker allocates a **human-plus-AI session**, not unaided human implementat
 
 Auto is not intrinsic priority. It matters only when project context or configured automation establishes that unattended capacity is actually available soon enough to take that Ticket. In that case, similarly valuable work needing human interaction can beat Auto work the unattended runner can take, but non-Auto never gets a hard preference and an Auto Ticket still wins when its delay loss is larger. Auto alone proves authority, not that a runner exists. Type is never a selection input.
 
-Name the single top Ticket: its title, kind (shaped means build it; question means figure it out first), whether it carries the Auto grant (granted means unattended automation may take it end to end; ungranted means automation may work it at most up to a ready pull request, and a person finishes and lands it), its type when it carries one (and say plainly that it carries none when it doesn't), and a one-line why-this-one grounded in the concrete delay loss or explicit override that put it on top. Never fabricate a numerical score to justify the choice.
+If no ready Ticket can yield useful progress under the caller's limits and
+claiming one would block someone who can, make no pick or claim. Explain why
+the work is ready but best left available.
+
+Otherwise name the single top Ticket: its title, kind (shaped means build it; question means figure it out first), whether it carries the Auto grant (granted means unattended automation may take it end to end; ungranted means automation may work it at most up to a ready pull request, and a person finishes and lands it), its type when it carries one (and say plainly that it carries none when it doesn't), and a one-line why-this-one grounded in the concrete delay loss or explicit override that put it on top. Never fabricate a numerical score to justify the choice.
 
 **Claim it, then present it.** Write the claim as part of naming the pick — a `Claimed by:` line, an assignee, the venue's equivalent — and report it as done rather than asking first. That write is the whole reason two sessions get different Tickets: the readiness rule already treats a claimed Ticket as taken, so a pick that leaves no trace means everyone reading this store names the same one. Claim on every venue, including the ones that cannot carry it far, and say which you just did rather than implying an exclusion the venue cannot provide — on a shared tracker the claim holds against everyone, while on a files store it records intent for the next reader of this checkout and reaches nobody working in another. Write the claim as *Transitions*, row *Pick*, says: a claim written as the store config's automation identity — the account unattended runs claim with — would read as an interrupted unattended attempt, which unattended work then resumes on the Ticket the person is working. Where the row leaves the Ticket unclaimed, say why. Present the complete Ticket, its attached context included — an earlier attempt's record, a correction someone left in a comment, linked work already in flight. That context is part of what the person is picking up, and a picker that hands over the body alone leaves them to discover it by scrolling, or not at all. Offer only to release the claim if this was not the Ticket the user wanted. Do not execute it, invoke `run-ticket`, or choose a workflow on the user's behalf; selection and execution are separate actions.
 
