@@ -264,6 +264,13 @@ That gives a floor that isn't ceremony:
   purpose. Ground the Outcome evidence in actual use. When a plausible alternative would
   serve that purpose better, leave it open unless the source rules it out. This is a test
   of the agreement, never a demand to build two solutions.
+  Before settling on a fix such as a guard, fallback, wrapper or threshold change,
+  look in the project's code and history for earlier fixes that rely on the same
+  assumption, even if each passed. Where one fault keeps recurring, check whether a
+  mechanism already in use would remove its cause while preserving the required behavior.
+  If the choice belongs to the owner, raise it once with the evidence, any decision it
+  would reopen and any added cost or uncertainty. When unattended, put the choice in the
+  digest and stay within the authority granted.
 - Check that the gates can hold **together** within the stated scope and operating
   conditions. Settle open-ended horizons and competing resource or performance
   demands before handoff, with proposed bounds grounded in the intended use and

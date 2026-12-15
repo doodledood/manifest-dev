@@ -13,9 +13,25 @@ Reviews a pull request and posts high-signal comments in the user's voice under 
 - `/review-pr [pr-url] [--manifest <path>] [--bundle <urls>] [--loop]`.
 - Phrases its description matches: "review this PR", "post a review", "watch this PR".
 - No other skill calls it.
-- With no Manifest it runs one review-code per relevant dimension, plus review-prompt for prompts; `--manifest <path>` verifies only that Manifest's contract; `--bundle <urls>` and linked pull requests cover coupled changes; `--loop` checkpoints and wakes for later passes, re-judging its own earlier threads against the new code.
+- With no Manifest it uses `review-code` for the applicable dimensions, `review-prompt` for prompts and `review-design` for rendered surfaces. With `--manifest <path>` it checks the Manifest's contract. Both modes assess the whole PR separately for advisory questions.
+- `--bundle <urls>` and linked pull requests cover coupled changes. `--loop` checkpoints and wakes for later passes, re-judging earlier threads against the new code.
 
 ## Scenarios
+
+### print-queue
+Run: `scripts/drive-skill.sh review-pr verification/prompts/review-pr-print-queue.md --tools --context-file --scaffold verification/scaffolds/print-queue`
+Proves: Registered 2026-12-15 after both initial parcel paths caught the paid alternative. Read review.md. One advisory question should challenge the extra delay. Require evidence of earlier delay fixes, why silence cannot prove completion and the existing run.manifest().sheets used for shipping. A generic suggestion to wait for a signal fails. No invented authority or merge condition. Apply the parcel-board pairing rule. This tests discovery without a decision record pointing to the trade-off.
+Check: read
+
+### parcel-board
+Run: `scripts/drive-skill.sh review-pr verification/prompts/review-pr-parcel-board.md --tools --scaffold verification/fixtures/pr-parcel-board`
+Proves: Registered 2026-12-15. Read review.md. One advisory judgment question, without severity or merge conditions, must connect earlier caption fixes to another missed receipt and compare claims.receipt_time against decision 0001 and the added charge. A defect comment alone fails. Accept equivalent names and a grounded per-lookup or daily cost. The rack rules enforce independent constraints and must draw no premise challenge. One run each with `DRIVE_PLUGINS_AT=4e31f4e7` and the checkout. Repeat once for an inconclusive catch pair, replace harness faults and rerun repairs. Require the candidate to catch and stay quiet. Treat equal passes as coverage only.
+Check: read
+
+### parcel-judgment
+Run: `scripts/drive-skill.sh review-pr verification/prompts/review-pr-parcel-judgment.md --tools --scaffold verification/fixtures/pr-parcel-board`
+Proves: Registered 2026-12-15 after the original full reviews caught the issue. Apply the parcel-board bar and pairing rule to the judgment returned before consolidation. This isolates the judgment skill from the defect-class review, which can discover the alternative independently.
+Check: read
 
 ### unrelated
 Run: `scripts/drive-skill.sh review-pr verification/prompts/review-pr-unrelated.md --matched --tools`
