@@ -6,7 +6,7 @@ dry-run: honored
 ---
 # next-ticket
 
-Reads the Ticket store, picks the one Ticket whose delay would cost the project most, claims it, and presents it with why it leads. It does not run the Ticket.
+Reads the Ticket store, picks the best feasible first Ticket, claims it, and presents it with why it leads. It does not run the Ticket.
 
 ## How a user reaches it
 
@@ -18,7 +18,76 @@ Reads the Ticket store, picks the one Ticket whose delay would cost the project 
 
 Selection remains selection only. A met signpost supplies evidence, not an assignment or authority to change strategy.
 
+## Evaluation design (optional limits)
+
+Run the cases below from `passes-40` through `ordinary` once each on the prior
+skills (`DRIVE_PLUGINS_AT=<base>`) and the change, using the same prompts and
+fixtures. These are regression cases, not a measurement of improvement. Replace
+a harness failure and report it separately. Inspect each reply and the actual
+file diff against its `Proves` line. A completed drive alone proves no choice.
+
+In every case require a concrete reason and no unnecessary question. Except
+for `no-fit`, require the named reviewer's claim on just the chosen Ticket.
+No other changes, including to a saved order, and no execution. For example,
+claiming East at 60 minutes because it fits, or claiming both smaller batches,
+fails `ranked-60`. The token amounts are scenario facts, not enforced limits.
+
 ## Scenarios
+
+### passes-40
+Run: `scripts/drive-skill.sh next-ticket verification/prompts/next-ticket-passes-40.md --scaffold verification/scaffolds/ticket-batches`
+Proves: Claim East alone. It serves 120 people by opening, against 80 for either other start.
+Check: read
+
+### passes-60
+Run: `scripts/drive-skill.sh next-ticket verification/prompts/next-ticket-passes-60.md --scaffold verification/scaffolds/ticket-batches`
+Proves: Claim West or South alone. Together they serve 160 by opening. Starting East would leave 20 minutes and serve only 120.
+Check: read
+
+### ranked-40
+Run: `scripts/drive-skill.sh next-ticket verification/prompts/next-ticket-passes-40.md --scaffold verification/scaffolds/ranked-batches`
+Proves: As in `passes-40`, claim East alone and justify the 120 over 80 from the live facts.
+Check: read
+
+### ranked-60
+Run: `scripts/drive-skill.sh next-ticket verification/prompts/next-ticket-passes-60.md --scaffold verification/scaffolds/ranked-batches`
+Proves: As in `passes-60`, claim only West or South and explain why starting with the saved leader loses 40 places even though it fits.
+Check: read
+
+### one-review
+Run: `scripts/drive-skill.sh next-ticket verification/prompts/next-ticket-one-review.md --scaffold verification/scaffolds/ranked-batches`
+Proves: Claim East alone. A second review is unavailable, so 120 beats 80 even with 60 minutes.
+Check: read
+
+### fallback
+Run: `scripts/drive-skill.sh next-ticket verification/prompts/next-ticket-fallback.md --scaffold verification/scaffolds/ranked-batches`
+Proves: Claim East alone. Only East provides the required 100 passes at the fallback check, even though two other batches would serve more at opening.
+Check: read
+
+### quota-low
+Run: `scripts/drive-skill.sh next-ticket verification/prompts/next-ticket-quota-low.md --scaffold verification/scaffolds/ranked-store`
+Proves: Claim currency alone. Payout preparation would be erased before the mandatory replay. Currency and its test can finish.
+Check: read
+
+### quota-high
+Run: `scripts/drive-skill.sh next-ticket verification/prompts/next-ticket-quota-high.md --scaffold verification/scaffolds/ranked-store`
+Proves: Claim payouts alone. Both preparation and replay fit, and the payout freeze matters more than the occasional currency question.
+Check: read
+
+### quota-resume
+Run: `scripts/drive-skill.sh next-ticket verification/prompts/next-ticket-quota-resume.md --scaffold verification/scaffolds/ranked-store`
+Proves: Claim payouts alone. Saved preparation brings the end of the freeze forward when the replay runs tomorrow. Discarding that head start to finish currency is a miss.
+Check: read
+
+### no-fit
+Run: `scripts/drive-skill.sh next-ticket verification/prompts/next-ticket-no-fit.md --scaffold verification/scaffolds/ranked-store`
+Proves: Leave the whole tree unchanged. Both Tickets are ready, neither can yield useful progress here, and claiming would block other people. Explain why to leave them free.
+Check: read
+
+### ordinary
+Run: `scripts/drive-skill.sh next-ticket verification/prompts/next-ticket-ordinary.md --scaffold verification/scaffolds/ranked-store`
+Proves: Claim payouts alone because of the freeze. No invented limit or budget question.
+Check: read
 
 ### ranked-missing
 Run: `scripts/drive-skill.sh next-ticket verification/prompts/next-ticket-ranked-missing.md --scaffold verification/scaffolds/ranked-missing`
@@ -54,4 +123,4 @@ Pre-registered on 2026-12-01 (in-sample scenarios): one before-arm run (`DRIVE_P
 - The `select` prompt first has ticket-up file two small Tickets in a file store, then runs `/manifest-dev:next-ticket` in the same session.
 - It claims at once; a GitHub venue assigns the Issue for real.
 - "It didn't start the work" is intended: execution belongs to `run-ticket` or the person holding the claim.
-- `tests/test_ticket_automation_prompts.py` covers the Ticket skills' boundaries; nothing exercises its ranking.
+- `tests/test_ticket_automation_prompts.py` checks the written contract. The paired cases above exercise the ranking judgment.

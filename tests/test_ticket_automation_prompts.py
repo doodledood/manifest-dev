@@ -461,6 +461,19 @@ def test_ticket_priority_uses_delay_loss_and_executor_time() -> None:
     )
 
 
+def test_selector_leads_with_the_feasible_path_and_keeps_limits_optional() -> None:
+    # The drives in verification/recipes/next-ticket.md judge the actual choices.
+    body = flat(skill_text(SOURCE_SKILLS, "next-ticket").split("# next-ticket\n", 1)[1])
+    assert body.startswith(
+        "Choose the first ticket in the best feasible path toward the project's goal. "
+        "Account for what the choice rules out and what remains useful if work stops."
+    )
+    assert "Without stated limits, use the usual delay-loss comparison." in body
+    assert "could change an important pick and is worth the interruption" in body
+    assert "Even if the first Ticket fits" in body
+    assert "make no pick or claim" in body
+
+
 # Holds the decision in docs/adr/20260810-next-ticket-claims-the-ticket-it-picks.md.
 def test_selector_presents_without_executing() -> None:
     text = skill_text(SOURCE_SKILLS, "next-ticket")
