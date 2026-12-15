@@ -39,7 +39,8 @@ The label earns its place next to the parent relation by answering a different q
 ## Ranked backlog only
 
 `RANKED_BACKLOG.md` maps the separate tracking comment and `rank:provisional`
-label for configured scopes. Neither is a required mapping row.
+label for configured scopes. For the notice protocol and the one-command
+publisher, see its *GitHub publication* section. Neither is a required mapping row.
 
 ## Emitting
 

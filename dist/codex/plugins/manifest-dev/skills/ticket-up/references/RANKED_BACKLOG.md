@@ -42,6 +42,30 @@ changes. Use the host's verified call and time limits or, where absent, at most
 or incomplete coverage. Leave the last complete edition in place and report the
 gap. An ordinary live pick remains possible only with sufficient evidence.
 
+## Required trailers
+
+Only when the project requires attribution, add one standalone line per field
+beside the scope settings in the trusted config. These names apply to all its
+ranked scopes. For example,
+
+```text
+Ranked backlog: store github:42/9801
+Ranked trailer: Bot-authored
+Ranked trailer: Audit-id
+```
+
+Use letters, digits and single hyphens, starting with a letter. Supply exactly
+those names in the input, for example
+`"trailers": {"Bot-authored": "Planning bot (daily).", "Audit-id": "release-4"}`.
+Use plain values starting with a letter or digit. Spaces and `.,'()+/:-` are
+allowed inside a value. Keep links, mentions, markup and controls out.
+
+Pass `--config tickets/store-config.md` to the offline helper when using trailers.
+Use `--scope effort:club` for an effort. The record ends in a blank line and
+one `Name: value` line per field in declaration order. The same lines end each
+GitHub comment, including parts and writer notices. With no declarations,
+omit `trailers` and keep the ordinary record unchanged.
+
 ## Venue mapping
 
 - **GitHub Issues.** `github:<tracking issue>` locates the comment beginning
@@ -108,6 +132,59 @@ Use SHA-256 of each exact UTF-8 payload. A missing, edited or mixed part
 invalidates the whole. Retire only verified superseded automation parts under
 the same exclusion. Never truncate or publish
 a partial ranking.
+
+### Publish with the helper
+
+Use this command for a dedicated GitHub.com order whose writers all use notices.
+It needs Python 3.10+ and an authenticated `gh` with read and write access. Run
+from the project root. Set `TICKET_UP` to the installed skill directory. Take
+`--repo` and `--actor` from the trusted venue and automation identity, never from
+the plan or a comment. The configured scope supplies the issue and pin. Use
+`--config PATH` for a different trusted config and `--scope effort:club` for a
+direct sub-issue order on that effort's tracking issue. The defaults are
+`tickets/store-config.md` and `store`.
+
+For the first authorized full plan, use `Ranked backlog: store github:42` and
+set `last_full` to `as_of`. With the input from *Publish* in `plan.json`, run
+
+```sh
+python3 "$TICKET_UP/scripts/ranked-backlog.py" publish --repo org/project --actor planner --base new < plan.json
+```
+
+Save the printed pin in place of the unpinned destination. If a root already
+exists, verify ownership and pin it before updating. For an existing pin, read
+the edition **before** reviewing the changes. Keep the output in private scratch
+space for recovery. The revision appears on standard error after `Base:`.
+
+```sh
+reviewed=$(mktemp) && python3 "$TICKET_UP/scripts/ranked-backlog.py" read --repo org/project --actor planner > "$reviewed"
+```
+
+Check the entire prior record belongs to automation, especially on a shared
+account. Have its owner reconcile mixed text or a changed trailer policy before
+adoption. Reapply changes to that edition using fresh evidence. Use the revision
+you reviewed as `REVISION`, even when another edition is now available.
+
+```sh
+python3 "$TICKET_UP/scripts/ranked-backlog.py" publish --repo org/project --actor planner --base "$REVISION" < plan.json
+```
+
+The command renders and checks the input, including an optional exact `record`.
+It checks the signed-in writer, all comment pages, the reviewed root, open
+IDs, native open blockers and in-scope IDs on bare `Depends on:` lines. It edits only its own root and refuses another
+account's last edit, even one with write access. Keep checking text dependencies,
+indirect membership, label history and ranking evidence yourself. When the
+scope differs from the supported inventory, use the venue protocol above.
+The command leaves intake marks in place. Report pending cleanup or reconcile
+them separately under fresh exclusion and the checks in *Planning*.
+
+For a split record the root lists the edition and numbered comment URLs with
+`sha256:` digests. Hash each payload including its final newline, excluding the
+part marker and trailer block. Join payloads after the root marker and append
+the trailer block once. Only a verified root switch retires old parts.
+On failure, use the reported operation and comment IDs to check what reached
+the venue. Unlinked parts do not count. Resolve an uncertain write before
+releasing its notice or retrying. Never roll back over an unverified edit.
 
 ## The record
 
@@ -254,8 +331,9 @@ authority, timeout or persistent drift, stop the update, name what stands and
 what needs reconciliation. Never undo or delay filing or closing for the index.
 The next reader reconciles from live facts even if a write stopped midway.
 
-The helper reads JSON on standard input. Run it from the skill directory
-with `python3 scripts/ranked-backlog.py < input.json`. Supply `open` from the live inventory
+The helper reads JSON on standard input. From the project root, set
+`TICKET_UP` to the installed skill directory. To render offline, run
+`python3 "$TICKET_UP/scripts/ranked-backlog.py" < input.json`. Supply `open` from the live inventory
 (ID to open blocker IDs), `rows` as ordered ID and description pairs and
 `pending` as ID to original date and actor pairs. Add `as_of`, `last_full`
 and `edited` as above. For example, the input for the record shown here is

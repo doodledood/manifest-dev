@@ -1375,8 +1375,8 @@ def test_an_eval_run_whose_plugin_copy_fails_starts_no_suite(
 def drive_scaffold(
     tmp_path: Path, toolbox: Path, body: str, transcript: str = ""
 ) -> subprocess.CompletedProcess[str]:
-    # A drive takes scaffolds from inside the checkout only, so the test's lives there briefly.
-    case = REPO_ROOT / "verification" / "scaffolds" / f"drive-test-{uuid.uuid4().hex}"
+    # The drive needs an in-repo fixture. Other workers inspect every shipped scaffold.
+    case = REPO_ROOT / "verification" / "fixtures" / f"drive-test-{uuid.uuid4().hex}"
     case.mkdir()
     try:
         (case / "scaffold.sh").write_text(body, encoding="utf-8")

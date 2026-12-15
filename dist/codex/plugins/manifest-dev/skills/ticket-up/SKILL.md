@@ -128,6 +128,7 @@ no work; this invocation's authoring assignment supplies the scope.
 
 Only where the store config's `Ranked backlog:` line covers this work, load
 `references/RANKED_BACKLOG.md` before filing and apply *Intake* to the saved result.
+For GitHub publication see *Publish with the helper* there (`scripts/ranked-backlog.py publish`).
 
 ## Report
 
