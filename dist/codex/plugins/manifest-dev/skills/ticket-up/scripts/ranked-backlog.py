@@ -46,7 +46,11 @@ def pair(value: object) -> tuple[str, str]:
 def timestamp(value: object) -> str:
     text = line(value)
     fmt = "%Y-%m-%dT%H:%M:%SZ"
-    if datetime.strptime(text, fmt).strftime(fmt) != text:
+    try:
+        valid = datetime.strptime(text, fmt).strftime(fmt) == text
+    except ValueError:
+        valid = False
+    if not valid:
         raise ValueError("expected a UTC timestamp with seconds")
     return text
 
@@ -90,7 +94,11 @@ def render(data: dict[str, object]) -> str:
         marks = "".join(f" [blocked by {b}]" for b in blockers)
         if key in pending:
             added, actor = pair(pending[key])
-            if date.fromisoformat(added).isoformat() != added:
+            try:
+                valid_date = date.fromisoformat(added).isoformat() == added
+            except ValueError:
+                valid_date = False
+            if not valid_date:
                 raise ValueError("expected an intake date in YYYY-MM-DD form")
             if added > edited[:10]:
                 raise ValueError(f"{key} added after edit")

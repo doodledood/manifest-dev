@@ -149,3 +149,11 @@ def test_one_line_without_forged_markers(text: str) -> None:
 
 def test_duplicate_json_keys_cannot_hide_edges() -> None:
     assert "duplicate" in run('{"open":{"#7":["#8"],"#7":[]}}', invalid=True)
+
+
+def test_bad_dates_do_not_echo_private_input() -> None:
+    for data in (
+        dict(example(), as_of="private-value"),
+        dict(example(), pending={"#8": ["private-value", "intake"]}),
+    ):
+        assert "private-value" not in run(data, invalid=True)
