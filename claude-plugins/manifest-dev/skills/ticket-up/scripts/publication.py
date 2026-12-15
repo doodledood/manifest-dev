@@ -229,17 +229,16 @@ class GitHub:
             )
         return comments
 
-    def trusted(self, comment: Comment) -> bool:
-        for actor in {comment.author, comment.editor} - {self.actor}:
-            result = self.api(
-                "GET", f"repos/{self.repo}/collaborators/{actor}/permission"
-            )
-            if login(result["user"]) != actor:
-                raise ValueError("cannot verify collaborator")
-            if result["permission"] in ("read", "triage", "none"):
-                return False
-            if result["permission"] not in ("write", "maintain", "admin"):
-                raise ValueError("unknown repository permission")
+    def trusted(self, actor: str) -> bool:
+        if actor == self.actor:
+            return True
+        result = self.api("GET", f"repos/{self.repo}/collaborators/{actor}/permission")
+        if login(result["user"]) != actor:
+            raise ValueError("cannot verify collaborator")
+        if result["permission"] in ("read", "triage", "none"):
+            return False
+        if result["permission"] not in ("write", "maintain", "admin"):
+            raise ValueError("unknown repository permission")
         return True
 
     def remove(self, key: int) -> None:
@@ -363,8 +362,14 @@ class Publisher:
 
     def first(self, comments: dict[int, Comment], marker: str) -> Comment | None:
         for item in sorted(comments.values(), key=lambda c: (c.created, c.number)):
-            if item.body.startswith(marker) and self.github.trusted(item):
-                return item
+            if not item.body.startswith(marker) or not self.github.trusted(item.author):
+                continue
+            # A forged marker cannot win. An altered trusted record cannot disappear.
+            if item.editor != item.author and not self.github.trusted(item.editor):
+                raise ValueError(
+                    f"trusted comment {item.number} edited by an untrusted account"
+                )
+            return item
         return None
 
     def owned(self, comment: Comment) -> None:

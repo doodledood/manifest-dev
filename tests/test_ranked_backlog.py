@@ -700,3 +700,18 @@ def test_impossible_part_index_stops_before_staging(venue: Venue) -> None:
 def test_body_only_dependency_is_not_a_removed_edge(venue: Venue) -> None:
     venue.fail = "text"
     assert venue.cli(plan())[0] == f"github:42/{PIN+2}\n"
+
+
+@pytest.mark.parametrize("marker", [ROOT, NOTICE])
+def test_automation_record_with_untrusted_edit_is_not_an_absent_record(
+    venue: Venue, marker: str
+) -> None:
+    venue.comments[13] = comment(
+        13,
+        marker,
+        editor={"login": "stranger"},
+        lastEditedAt=STAMP,
+    )
+    venue.cli(plan(), error="edited")
+    assert 13 in venue.comments
+    assert not any(body.startswith(ROOT) for _, _, body in venue.changes)
