@@ -1,14 +1,15 @@
-"""Render or check an ordered backlog against an independent live inventory.
-
-No network or writes. The caller supplies the judgments and checks venue provenance.
-"""
+"""Render or check JSON offline by default. Read or publish a configured GitHub order explicitly."""
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import sys
 from datetime import date, datetime
+from pathlib import Path
+
+from policy import ROOT, settings, trailers
 
 
 def unique(pairs: list[tuple[str, object]]) -> dict[str, object]:
@@ -112,7 +113,7 @@ def render(data: dict[str, object]) -> str:
         raise ValueError("open membership or pending IDs disagree")
     return "\n".join(
         [
-            "<!-- manifest-dev-ranked-backlog -->",
+            ROOT,
             f"As of: {observed}",
             f"Open issues ranked: {len(seen)}",
             f"Last full re-rank: {full}",
@@ -129,18 +130,68 @@ def render(data: dict[str, object]) -> str:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument(
+        "action", nargs="?", choices=["render", "read", "publish"], default="render"
+    )
+    parser.add_argument(
+        "--config",
+        type=Path,
+        help="trusted store config (required for trailers, defaults to tickets/store-config.md for GitHub)",
+    )
+    parser.add_argument("--scope", default="store", help="store or effort:<slug>")
+    parser.add_argument("--repo", help="confirmed GitHub owner/repository")
+    parser.add_argument(
+        "--actor", help="expected automation login from the trusted project"
+    )
+    parser.add_argument(
+        "--base",
+        help="reviewed revision from read, or new for initial full publication",
+    )
+    args = parser.parse_args()
     try:
+        github = args.action != "render"
+        names: list[str] = []
+        destination = ""
+        if github or args.config:
+            destination, names = settings(
+                args.config or Path("tickets/store-config.md"), args.scope
+            )
+        if github:
+            if not args.repo or not args.actor or not destination.startswith("github:"):
+                raise ValueError(
+                    "GitHub publication needs a configured GitHub scope, --repo and --actor"
+                )
+            from publication import Publisher
+
+            publisher = Publisher(args.repo, args.actor, destination, args.scope, names)
+            if args.action == "read":
+                body, revision = publisher.read()
+                sys.stdout.write(body)
+                print(f"Base: {revision}", file=sys.stderr)
+                return 0
         data = json.load(sys.stdin, object_pairs_hook=unique)
         if not isinstance(data, dict):
             raise ValueError("expected a JSON object")
-        result = render(data)
+        suffix = trailers(data, names)
+        result = render(data) + suffix
         if "record" in data:
             record = data["record"]
             if not isinstance(record, str) or record.removesuffix("\n") != result[:-1]:
-                raise ValueError("record differs from expected order, delta or header")
-        else:
+                raise ValueError(
+                    "record differs from expected order, delta, header or trailers"
+                )
+        if github:
+            print(publisher.publish(result, suffix, args.base, data))
+        elif "record" not in data:
             sys.stdout.write(result)
-    except (KeyError, ValueError) as exc:
+    except (TypeError, AttributeError) as exc:
+        print(
+            f"Cannot verify ranked backlog: malformed input or GitHub response ({type(exc).__name__})",
+            file=sys.stderr,
+        )
+        return 1
+    except (KeyError, ValueError, OSError) as exc:
         print(f"Cannot verify ranked backlog: {exc}", file=sys.stderr)
         return 1
     return 0

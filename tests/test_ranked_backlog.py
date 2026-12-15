@@ -2,9 +2,13 @@
 
 from __future__ import annotations
 
+import hashlib
+import io
 import json
+import runpy
 import subprocess
 import sys
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from typing import Any
 
@@ -22,9 +26,9 @@ def example() -> dict[str, Any]:
     return data
 
 
-def run(data: dict[str, Any] | str, *, invalid: bool = False) -> str:
+def run(data: dict[str, Any] | str, *args: str, invalid: bool = False) -> str:
     result = subprocess.run(
-        [sys.executable, str(SCRIPT)],
+        [sys.executable, str(SCRIPT), *args],
         input=data if isinstance(data, str) else json.dumps(data),
         capture_output=True,
         text=True,
@@ -151,9 +155,548 @@ def test_duplicate_json_keys_cannot_hide_edges() -> None:
     assert "duplicate" in run('{"open":{"#7":["#8"],"#7":[]}}', invalid=True)
 
 
+def test_required_trailers_round_trip(tmp_path: Path) -> None:
+    config = tmp_path / "store-config.md"
+    config.write_text(
+        "Ranked backlog: store github:42\nRanked trailer: Bot-authored\nRanked trailer: Reviewed-by\n"
+    )
+    data = dict(
+        example(),
+        trailers={
+            "Reviewed-by": "Planning team",
+            "Bot-authored": "Planner (daily, v1.2).",
+        },
+    )
+    expected = (
+        run(example())
+        + "\nBot-authored: Planner (daily, v1.2).\nReviewed-by: Planning team\n"
+    )
+    assert run(data, "--config", str(config)) == expected
+    assert not run(dict(data, record=expected), "--config", str(config))
+    for damaged in (
+        expected.replace("Planning team", "Other"),
+        expected + "Extra: text\n",
+        run(example()),
+    ):
+        run(dict(data, record=damaged), "--config", str(config), invalid=True)
+    run(data, invalid=True)
+    run(example(), "--config", str(config), invalid=True)
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        "@someone",
+        "one\nAnother: value",
+        "one\rforged",
+        "<!-- manifest-dev-rank-writer -->",
+        "[link](here)",
+        "**bold**",
+        "a ~strike~",
+        "`code`",
+        "See https://host",
+        "www.example.com",
+        "one\u202etwo",
+        "abc\tdef",
+        "   ",
+        "extra ",
+        "#42",
+        7,
+        None,
+    ],
+)
+def test_rejects_injected_trailers(tmp_path: Path, bad: object) -> None:
+    config = tmp_path / "store-config.md"
+    config.write_text("Ranked backlog: store files\nRanked trailer: Reviewed-by\n")
+    run(
+        dict(example(), trailers={"Reviewed-by": bad}),
+        "--config",
+        str(config),
+        invalid=True,
+    )
+
+
+# Exercise the full command with a fake at the gh process boundary. The fake retains
+# remote state between commands, including writes whose responses the client loses.
+ROOT = "<!-- manifest-dev-ranked-backlog -->"
+NOTICE = "<!-- manifest-dev-rank-writer -->"
+PART = "<!-- manifest-dev-ranked-backlog-part:"
+BASE = "repos/org/project/issues/"
+URL = "https://github.com/org/project/issues/42#issuecomment-"
+STAMP = "2026-12-14T08:00:00Z"
+PIN = 7_000_000_001
+TRAILER = "Bot-authored: Planning bot (daily).\nAudit-id: release-4\n"
+
+
+def comment(key: int, body: str, **changes: Any) -> dict[str, Any]:
+    return dict(
+        {
+            "body": body,
+            "url": URL + str(key),
+            "fullDatabaseId": str(key),
+            "author": {"login": "planner"},
+            "editor": None,
+            "lastEditedAt": None,
+            "createdAt": STAMP,
+            "updatedAt": STAMP,
+            "isMinimized": False,
+        },
+        **changes,
+    )
+
+
+class Venue:
+    def __init__(self) -> None:
+        self.comments: dict[int, dict[str, Any]] = {}
+        self.changes: list[tuple[str, int, str]] = []
+        self.next_id = PIN
+        self.fail = ""
+        self.reads = 0
+        self.members = [7, 8]
+
+    def query(self, query: str, variables: dict[str, Any]) -> dict[str, Any]:
+        assert (variables["owner"], variables["name"]) == ("org", "project")
+        repo: dict[str, Any] = {
+            "nameWithOwner": "org/project",
+            "viewerPermission": "WRITE",
+        }
+        if self.fail == "wrong repo":
+            repo["nameWithOwner"] = "other/repo"
+        parent = repo
+        if "issue" in variables:
+            assert variables["issue"] == 42
+            parent = repo["issue"] = {
+                "number": 24 if self.fail == "wrong issue" else 42
+            }
+        if "page: comments" in query:
+            assert all(
+                field in query
+                for field in (
+                    "editor",
+                    "lastEditedAt",
+                    "author",
+                    "fullDatabaseId",
+                    "updatedAt",
+                    "createdAt",
+                    "body",
+                    "url",
+                    "pageInfo",
+                )
+            )
+            if not variables["cursor"]:
+                self.reads += 1
+                if self.fail == "race" and self.reads == 3:
+                    self.comments[PIN]["body"] += "another edit"
+                if self.fail == "earlier notice" and self.reads == 3:
+                    self.comments[2] = comment(2, NOTICE)
+            nodes = list(self.comments.values())
+        else:
+            assert "page: issues(states:[OPEN]" in query or "page: subIssues" in query
+            nodes = []
+            for key in self.members:
+                blockers = [8] if key == 7 else []
+                if self.fail in ("removed", "text"):
+                    blockers = []
+                if self.fail == "edge":
+                    blockers = [7]
+                nodes.append(
+                    {
+                        "number": key,
+                        "body": (
+                            "Depends on: #8" if key == 7 and self.fail == "text" else ""
+                        ),
+                        "repository": {"nameWithOwner": "org/project"},
+                        "state": "OPEN",
+                        "blockedBy": {
+                            "totalCount": len(blockers),
+                            "nodes": [
+                                {
+                                    "number": n,
+                                    "state": "OPEN",
+                                    "repository": {"nameWithOwner": "org/project"},
+                                }
+                                for n in blockers
+                            ],
+                        },
+                    }
+                )
+        start = int(variables["cursor"] or 0)
+        end = start + 2
+        parent["page"] = {
+            "nodes": nodes[start:end],
+            "totalCount": len(nodes) + (self.fail == "incomplete"),
+            "pageInfo": {"hasNextPage": end < len(nodes), "endCursor": str(end)},
+        }
+        return {"data": {"viewer": {"login": "planner"}, "repository": repo}}
+
+    def gh(
+        self, args: list[str], *, input: bytes, **kwargs: Any
+    ) -> subprocess.CompletedProcess[bytes]:
+        assert args[:5] == ["gh", "api", "--hostname", "github.com", "--method"]
+        method, path = args[5:7]
+        request = json.loads(input) if input else {}
+        result: Any
+        if path == "graphql":
+            assert method == "POST"
+            result = self.query(**request)
+        elif method == "GET":
+            user = path.split("/")[-2]
+            assert path == f"repos/org/project/collaborators/{user}/permission"
+            result = {
+                "user": {"login": user},
+                "permission": "read" if user == "stranger" else "write",
+            }
+        elif method == "DELETE":
+            key = int(path.split("/")[-1])
+            assert path == BASE + f"comments/{key}"
+            self.changes.append((method, key, self.comments.pop(key)["body"]))
+            result = None
+        else:
+            body = request["body"]
+            assert len(body) < 65536
+            if method == "POST":
+                assert path == BASE + "42/comments"
+                self.next_id += 1
+                key = self.next_id
+                self.comments[key] = comment(key, body)
+            else:
+                assert method == "PATCH" and path == BASE + f"comments/{PIN}"
+                key = PIN
+                self.comments[key].update(
+                    body=body,
+                    editor={"login": "planner"},
+                    updatedAt=STAMP,
+                    lastEditedAt=STAMP,
+                )
+            self.changes.append((method, key, body))
+            if self.fail == "lost response" and body.startswith(ROOT):
+                raise subprocess.CalledProcessError(1, args, stderr=b"private token")
+            if (self.fail == "bad part" and body.startswith(PART)) or (
+                self.fail == "bad root" and body.startswith(ROOT)
+            ):
+                self.comments[key]["body"] += "damage"
+            result = {
+                "id": key,
+                "html_url": URL + str(key),
+                "body": body,
+                "user": {"login": "planner"},
+            }
+        return subprocess.CompletedProcess(args, 0, json.dumps(result).encode())
+
+    def cli(
+        self,
+        data: dict[str, Any] | None = None,
+        base: str = "new",
+        *,
+        scope: str = "store",
+        error: str = "",
+    ) -> tuple[str, str]:
+        args = ["read"] if data is None else ["publish", "--base", base]
+        args.extend(["--repo", "org/project", "--actor", "planner", "--scope", scope])
+        stdout, stderr = io.StringIO(), io.StringIO()
+        with pytest.MonkeyPatch.context() as patch:
+            patch.setattr(sys, "argv", [str(SCRIPT), *args])
+            patch.setattr(sys, "stdin", io.StringIO(json.dumps(data)))
+            patch.setattr(subprocess, "run", self.gh)
+            patch.syspath_prepend(str(SCRIPT.parent))
+            with (
+                redirect_stdout(stdout),
+                redirect_stderr(stderr),
+                pytest.raises(SystemExit) as exc,
+            ):
+                runpy.run_path(str(SCRIPT), run_name="__main__")
+        out, err = stdout.getvalue(), stderr.getvalue()
+        assert exc.value.code == int(bool(error)), err
+        if error:
+            assert not out and error in err, err
+            assert "Traceback" not in err and "private token" not in err
+        return out, err.removeprefix("Base: ").strip()
+
+
+@pytest.fixture
+def venue(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Venue:
+    monkeypatch.chdir(tmp_path)
+    Path("tickets").mkdir()
+    configure()
+    return Venue()
+
+
+def configure(
+    pin: int | None = None, *, trailers: bool = False, scope: str = "store"
+) -> None:
+    destination = "github:42" + (f"/{pin}" if pin else "")
+    fields = (
+        "Ranked trailer: Bot-authored\nRanked trailer: Audit-id\n" if trailers else ""
+    )
+    Path("tickets/store-config.md").write_text(
+        f"Ranked backlog: {scope} {destination}\n" + fields
+    )
+
+
+def plan() -> dict[str, Any]:
+    data = example()
+    data["last_full"] = data["as_of"]
+    return data
+
+
+def existing(venue: Venue) -> str:
+    configure(PIN)
+    venue.comments[PIN] = comment(PIN, run(example()))
+    return venue.cli()[1]
+
+
+def test_create_then_publish_reviewed_record(venue: Venue) -> None:
+    configure(trailers=True)
+    data = dict(
+        plan(),
+        trailers={"Bot-authored": "Planning bot (daily).", "Audit-id": "release-4"},
+    )
+    data["record"] = run(plan()) + "\n" + TRAILER
+    assert venue.cli(data)[0] == f"github:42/{PIN+2}\n"
+    assert [(m, i) for m, i, _ in venue.changes] == [
+        ("POST", PIN + 1),
+        ("POST", PIN + 2),
+        ("DELETE", PIN + 1),
+    ]
+    assert all(body.endswith("\n" + TRAILER) for _, _, body in venue.changes)
+    assert venue.comments[PIN + 2]["body"] == data["record"]
+    venue.cli(data, error="existing root")
+    configure(PIN + 2, trailers=True)
+    record, revision = venue.cli()
+    assert record == data["record"] and len(revision) == 64
+    data["record"] += "Unknown: extra"
+    venue.cli(data, revision, error="differs")
+    assert len(venue.changes) == 3
+
+
+def test_update_and_reject_stale_plan(venue: Venue) -> None:
+    rev = existing(venue)
+    expected = run(plan())
+    assert venue.cli(plan(), rev)[0] == f"github:42/{PIN}\n"
+    assert venue.cli()[0] == expected
+    assert venue.changes[1] == ("PATCH", PIN, expected)
+    venue.cli(plan(), rev, error="stale")
+    assert len(venue.changes) == 3
+
+
+@pytest.mark.parametrize(
+    "setting",
+    [
+        "",
+        "Ranked trailer: Bot-authored",
+        "> Ranked backlog: store github:42",
+        "> Example:\nRanked backlog: store github:42",
+        "<pre>\nRanked backlog: store github:42\n</pre>",
+        "<blockquote>\nRanked backlog: store github:42\n</blockquote>",
+        "Ranked backlog: store github:42\nRanked trailer: Field <!-- required -->",
+        "Ranked backlog: store github:42\nRanked backlog: store github:43 <!-- also -->",
+        "    Ranked backlog: store github:42",
+        "```text\nRanked backlog: store github:42\n```",
+        "<!--\nRanked backlog: store github:42\n-->",
+        "Ranked backlog: store files",
+        "Ranked backlog: effort:other github:42",
+        "Ranked backlog: store github:42\nRanked backlog: effort:desk github:43",
+        "Ranked backlog: store github:42\nRanked backlog: store github:43",
+        "Ranked backlog: store github:42\nRanked trailer: @inject",
+        "Ranked backlog: store github:42\nRanked trailer: Audit\nRanked trailer: audit",
+    ],
+)
+def test_configuration_stops_before_network(venue: Venue, setting: str) -> None:
+    Path("tickets/store-config.md").write_text(setting + "\n")
+    venue.cli(plan(), error="Cannot verify")
+    assert not venue.reads and not venue.changes
+
+
+@pytest.mark.parametrize("fault", ["wrong repo", "wrong issue", "incomplete"])
+def test_uncertain_target(venue: Venue, fault: str) -> None:
+    venue.fail = fault
+    venue.cli(plan(), error="Cannot verify")
+    assert not venue.changes
+
+
+def test_earliest_trusted_root_and_creator_editor_checks(venue: Venue) -> None:
+    old = run(example())
+    rev = existing(venue)
+    venue.comments[1] = comment(1, old, author={"login": "stranger"})
+    assert venue.cli()[1] == rev
+    venue.comments[2] = comment(2, old, author={"login": "colleague"})
+    venue.cli(plan(), rev, error="pin")
+    del venue.comments[2]
+    changes: dict[str, Any]
+    for changes in (
+        {"editor": {"login": "stranger"}, "lastEditedAt": STAMP},
+        {"editor": {"login": "colleague"}, "lastEditedAt": STAMP},
+        {"lastEditedAt": STAMP},
+        {"editor": {}},
+        {"author": None},
+        {"url": URL.replace("42", "43") + str(PIN)},
+        {"body": old.replace(ROOT, "")},
+        {"body": old + "Human note\n"},
+    ):
+        venue.comments[PIN] = dict(comment(PIN, old), **changes)
+        venue.cli(plan(), rev, error="Cannot verify")
+    assert not venue.changes
+
+
+@pytest.mark.parametrize(
+    "problem", ["edge", "race", "earlier notice", "membership", "removed"]
+)
+def test_recheck_before_switch_preserves_foreign_work(
+    venue: Venue, problem: str
+) -> None:
+    rev = existing(venue)
+    venue.reads = 0
+    if problem == "membership":
+        venue.members.append(9)
+    venue.fail = problem
+    venue.cli(plan(), rev, error="Cannot verify")
+    assert [m for m, _, _ in venue.changes] == ["POST", "DELETE"]
+    assert all(i == PIN + 1 and b.startswith(NOTICE) for _, i, b in venue.changes)
+    if problem == "earlier notice":
+        assert venue.comments[2]["body"] == NOTICE
+
+
+@pytest.mark.parametrize("fault", ["lost response", "bad root"])
+def test_uncertain_write_keeps_notice(venue: Venue, fault: str) -> None:
+    rev = existing(venue)
+    venue.fail = fault
+    venue.cli(plan(), rev, error="Keep notice")
+    assert venue.comments[PIN + 1]["body"].startswith(NOTICE)
+    assert [m for m, _, _ in venue.changes] == ["POST", "PATCH"]
+
+
+def test_oversized_order_verified_before_and_after_switch(venue: Venue) -> None:
+    configure(PIN, trailers=True)
+    prior = run(example()) + "\n" + TRAILER
+    venue.comments[PIN] = comment(PIN, prior)
+    rev = venue.cli()[1]
+    data = plan()
+    data["rows"][0][1] = "Plan: " + "é" * 34000
+    data["trailers"] = {
+        "Bot-authored": "Planning bot (daily).",
+        "Audit-id": "release-4",
+    }
+    venue.fail = "bad part"
+    venue.cli(data, rev, error="continuation")
+    assert venue.comments[PIN]["body"] == prior
+    assert not any(m == "PATCH" for m, _, _ in venue.changes)
+    venue.fail = ""
+    venue.changes.clear()
+    venue.cli(data, rev)
+    assert [m for m, _, _ in venue.changes] == [
+        "POST",
+        "POST",
+        "POST",
+        "PATCH",
+        "DELETE",
+    ]
+    assert all(b.endswith("\n" + TRAILER) for _, _, b in venue.changes)
+    root = venue.comments[PIN]["body"]
+    chunks = []
+    for i, (_, key, body) in enumerate(venue.changes[1:3], 1):
+        header, payload = body.removesuffix("\n" + TRAILER).split("\n", 1)
+        assert header.startswith(PART) and header.endswith(f" {i}/2 -->")
+        assert payload.endswith("\n")
+        assert (
+            f"{i}. {URL}{key} sha256:{hashlib.sha256(payload.encode()).hexdigest()}"
+            in root
+        )
+        chunks.append(payload)
+    expected = run(data, "--config", "tickets/store-config.md")
+    assert ROOT + "\n" + "".join(chunks) + "\n" + TRAILER == expected == venue.cli()[0]
+    venue.comments[key].update(editor={"login": "planner"}, lastEditedAt=STAMP)
+    venue.cli(error="invalid continuation")
+    del venue.comments[key]
+    venue.cli(error="missing continuation")
+
+
+def test_first_plan_needs_complete_review_and_matching_pin(venue: Venue) -> None:
+    venue.cli(example(), error="initial full plan")
+    configure(PIN)
+    venue.cli(plan(), error="pin")
+    assert not venue.changes
+
+
+def test_effort_uses_its_own_scope(venue: Venue) -> None:
+    configure(scope="effort:desk")
+    venue.cli(plan(), error="no unique")
+    assert not venue.reads
+    assert venue.cli(plan(), scope="effort:desk")[0] == f"github:42/{PIN+2}\n"
+
+
+def test_read_rejects_missing_or_unsafe_stored_trailers(venue: Venue) -> None:
+    configure(PIN, trailers=True)
+    old = run(example())
+    for tail in [
+        "",
+        "\n" + TRAILER.replace("bot", "@bot"),
+        "\n" + TRAILER.replace("Audit-id", "Bot-authored"),
+    ]:
+        venue.comments[PIN] = comment(PIN, old + tail)
+        venue.cli(error="trailer")
+    assert not venue.changes
+
+
+def test_empty_order_and_size_boundary(venue: Venue) -> None:
+    data = dict(plan(), pending={}, rows=[], open={})
+    venue.members = []
+    venue.cli(data)
+    configure(PIN + 2)
+    assert venue.cli()[0] == run(data)
+
+
+@pytest.mark.parametrize("length", [65535, 65536])
+def test_comment_limit_and_cleanup_of_superseded_parts(
+    venue: Venue, length: int
+) -> None:
+    rev = existing(venue)
+    data = dict(plan(), pending={})
+    data["rows"][1][1] += "x" * (length - len(run(data)))
+    venue.cli(data, rev)
+    saved, rev = venue.cli()
+    assert len(saved) == length
+    assert ("Edition:" in venue.comments[PIN]["body"]) == (length == 65536)
+    assert len(venue.comments) == (3 if length == 65536 else 1)
+    venue.cli(plan(), rev)
+    assert list(venue.comments) == [PIN] and venue.cli()[0] == run(plan())
+
+
+def test_oversized_single_line_rejected_before_writing(venue: Venue) -> None:
+    data = plan()
+    data["rows"][1][1] += "x" * 65536
+    venue.cli(data, error="single line")
+    assert not venue.changes
+
+
 def test_bad_dates_do_not_echo_private_input() -> None:
     for data in (
         dict(example(), as_of="private-value"),
         dict(example(), pending={"#8": ["private-value", "intake"]}),
     ):
         assert "private-value" not in run(data, invalid=True)
+
+
+def test_mixed_readback_and_wrong_delta_cannot_be_overwritten(venue: Venue) -> None:
+    rev = existing(venue)
+    body = venue.comments[PIN]["body"]
+    for mixed in (
+        body.replace("- #8", "- #123 Owner note\n- #8"),
+        body.replace("provisional #1", "provisional #2"),
+        body.replace("2. #7", "2. #8"),
+    ):
+        venue.comments[PIN]["body"] = mixed
+        venue.cli(error="backlog")
+        venue.cli(plan(), rev, error="backlog")
+    assert not venue.changes
+
+
+def test_impossible_part_index_stops_before_staging(venue: Venue) -> None:
+    configure(trailers=True)
+    data = dict(plan(), trailers={"Bot-authored": "x" * 65235, "Audit-id": "release"})
+    venue.cli(data, error="index")
+    assert not venue.changes
+
+
+def test_body_only_dependency_is_not_a_removed_edge(venue: Venue) -> None:
+    venue.fail = "text"
+    assert venue.cli(plan())[0] == f"github:42/{PIN+2}\n"
