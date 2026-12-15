@@ -184,21 +184,57 @@ def test_required_trailers_round_trip(tmp_path: Path) -> None:
 
 
 @pytest.mark.parametrize(
+    "value",
+    [
+        "“R&D; QA!” — 工程チーム (東京) – München",
+        "🚀 Cafe\u0301 · Δοκιμή",
+        "C# @ noon: release_bot",
+        "Ⅳ. O'Neil, Sr. (+1)/QA:  v2-3",
+    ],
+)
+def test_plain_trailer_text_is_preserved(tmp_path: Path, value: str) -> None:
+    config = tmp_path / "store-config.md"
+    config.write_text("Ranked backlog: store files\nRanked trailer: Reviewed-by\n")
+    data = dict(example(), trailers={"Reviewed-by": value})
+    expected = run(example()) + f"\nReviewed-by: {value}\n"
+    assert run(data, "--config", str(config)) == expected
+    assert not run(dict(data, record=expected), "--config", str(config))
+
+
+@pytest.mark.parametrize(
     "bad",
     [
         "@someone",
+        "Team · @someone",
+        "Project#42",
         "one\nAnother: value",
         "one\rforged",
+        "one\u2028two",
+        "one\u2029two",
+        "one\x00two",
+        "one\x7ftwo",
+        "one\u200btwo",
         "<!-- manifest-dev-rank-writer -->",
+        "A <b>team</b>",
+        "A &amp; B",
+        "A &#x40;bot",
+        "A &#64;bot",
         "[link](here)",
         "**bold**",
+        "_emphasis_",
+        "a $formula$",
+        "a trailing\\",
         "a ~strike~",
         "`code`",
         "See https://host",
         "www.example.com",
+        "Docs · WWW.example.com",
+        "Docs — FTPS://example.com",
         "one\u202etwo",
         "abc\tdef",
+        "",
         "   ",
+        " extra",
         "extra ",
         "#42",
         7,
@@ -468,6 +504,25 @@ def test_create_then_publish_reviewed_record(venue: Venue) -> None:
     assert len(venue.changes) == 3
 
 
+def test_publish_unicode_trailers_over_an_existing_record(venue: Venue) -> None:
+    configure(PIN, trailers=True)
+    prior = run(example()) + "\n" + TRAILER
+    venue.comments[PIN] = comment(PIN, prior)
+    old, revision = venue.cli()
+    assert old == prior
+
+    data = dict(
+        plan(),
+        trailers={"Bot-authored": "TrueElo · Product Lead", "Audit-id": "release-4"},
+    )
+    suffix = "\nBot-authored: TrueElo · Product Lead\nAudit-id: release-4\n"
+    expected = run(plan()) + suffix
+    assert run(data, "--config", "tickets/store-config.md") == expected
+    assert venue.cli(data, revision)[0] == f"github:42/{PIN}\n"
+    assert all(body.endswith(suffix) for _, _, body in venue.changes)
+    assert venue.cli()[0] == expected
+
+
 def test_update_and_reject_stale_plan(venue: Venue) -> None:
     rev = existing(venue)
     expected = run(plan())
@@ -629,6 +684,10 @@ def test_read_rejects_missing_or_unsafe_stored_trailers(venue: Venue) -> None:
     for tail in [
         "",
         "\n" + TRAILER.replace("bot", "@bot"),
+        "\n" + TRAILER.replace("bot", "· **bot**"),
+        "\n" + TRAILER.replace("bot", "· www.example.com"),
+        "\n" + TRAILER.replace("bot", "·\u2028bot"),
+        "\n" + TRAILER.replace("release-4", "release-4 "),
         "\n" + TRAILER.replace("Audit-id", "Bot-authored"),
     ]:
         venue.comments[PIN] = comment(PIN, old + tail)

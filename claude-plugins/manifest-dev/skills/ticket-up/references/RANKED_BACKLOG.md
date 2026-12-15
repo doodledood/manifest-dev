@@ -54,11 +54,24 @@ Ranked trailer: Bot-authored
 Ranked trailer: Audit-id
 ```
 
-Use letters, digits and single hyphens, starting with a letter. Supply exactly
-those names in the input, for example
-`"trailers": {"Bot-authored": "Planning bot (daily).", "Audit-id": "release-4"}`.
-Use plain values starting with a letter or digit. Spaces and `.,'()+/:-` are
-allowed inside a value. Keep links, mentions, markup and controls out.
+Use ASCII letters and digits in field names, with single hyphens between
+groups. Start with a letter. Supply exactly those names, for example
+`"trailers": {"Bot-authored": "Atlas · R&D — Zürich", "Audit-id": "release-4"}`.
+
+Give each value one nonempty line of printable Unicode. Letters, marks,
+numbers, punctuation and symbols can come first. Only ordinary spaces are
+allowed as whitespace, and only inside the value. Keep out controls and
+invisible format characters. The helper preserves the text exactly.
+
+Keep links, mentions and markup out. The helper checks the same rules on
+input and readback.
+
+- It rejects `www.` and letter-only schemes such as `https://` at a word
+  boundary or after `_`, ignoring case.
+- Do not put a letter, number, underscore or hyphen after `@`, or an ASCII digit after `#`.
+  Literal punctuation such as `C# @ noon!` is fine.
+- Omit HTML character references and markup delimiters (backtick, `\`, `<`, `[`,
+  `*`, `~`, `$`). Use underscores only within words, as in `release_bot`.
 
 Pass `--config tickets/store-config.md` to the offline helper when using trailers.
 Use `--scope effort:club` for an effort. The record ends in a blank line and
