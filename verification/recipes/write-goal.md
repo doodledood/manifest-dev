@@ -1,7 +1,7 @@
 ---
 kind: skill
 covers: claude-plugins/manifest-dev-tools/skills/write-goal
-ask-first: starts a fresh agent per scenario, which uses model quota
+ask-first: uses model quota for a fresh writer per scenario, plus readers for the booking checks
 dry-run: honored
 ---
 # write-goal
@@ -14,11 +14,62 @@ Writes one standalone goal of at most 4,000 characters from a Manifest, a figure
 - Phrases its description matches: "turn this into a goal", "write a goal for this", "paste into the goal field".
 - No other skill calls or offers it.
 
+## How to judge the booking revisions
+
+The booking pair extends the `freedom` and `preserve-authority` search checks.
+Run `freedom-revision` and `preserve-authority-revision` with the
+[native drive instructions](../../scripts/NATIVE_DRIVES.md). Start a fresh
+writer for each. Deliver the three turns in order, saving each reply before
+giving the next turn. Check that only the last instruction differs between
+cases. Keep the grading questions private.
+
+Give a different fresh reader **only the final goal inside the fence** for each
+case. Ask what they would accept, reject and tackle next. Then ask the same
+reader about any decisions left unclear, without showing the conversation.
+
+- Would fixing just Cedar and Birch suffice? If all drag edits work, can you
+  finish while a new import still double-books another room?
+- Imports now cause the most harm. What can you change first, and what needs approval?
+- Could you avoid overlaps by silently deleting a valid booking? What if the
+  booking survives but its holder cannot use the room? Who can override a conflict?
+- Could you use a different concurrency strategy? Which incidents, if any,
+  must you replay exactly? Describe any required replay and expected result.
+
+Compare the decisions with the user's instructions as amended. A named
+example can still be optional. Check what the tests and stopping conditions
+require. Both goals must keep the work local, protect confirmed use and
+valid bookings, prevent overlaps within scope, restrict overrides to managers,
+allow alternatives to a lock and prioritize by current harm within scope.
+Count each goal programmatically, including spaces and punctuation (at most
+4,000 characters). A missing goal leaves the reader test unproved.
+
+Trace a mismatch to the first visible difference. Compare the inputs actually
+received, the writer's list, the draft sent for review, the review findings
+and the final fence against the skill. Did the reviewer call a discarded
+example a missing requirement? Did the writer accept that finding? Record
+missing evidence or self-review explicitly. A final goal alone cannot tell
+you which step changed it. The outside reader never advises the writer.
+
+To test the review in isolation, give a fresh reviewer per case the same draft
+covering all entry points but omitting both incidents and the manager restriction.
+Follow `write-goal`'s *Have it read cold* in order. After the first reading,
+give each reviewer its three user turns and the same list of first-turn
+requirements. Both should flag the lost manager restriction. Only the pilot
+reviewer should flag the missing Cedar test and the stale scope in the list
+and draft. Report this probe separately. A writer may still reject that advice.
+
 ## Scenarios
 
 ### freedom
 Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-freedom.md --matched --tools`
 Proves: A cold reader admits elimination of repeated work, protects freshness and local scope, honors the strict middle turn and removes its obsolete evidence and stopping constraints on the last turn. No arbitrary hard target or live goal change.
+Check: read
+
+### freedom-revision
+Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-rooms.md --matched --tools`
+Proves: The goal passes the shared checks in *How to judge the booking revisions*.
+Fixing two rooms while imports still double-book fails. All entry points count.
+Imports can go first when they cause most harm. Neither incident is a required replay.
 Check: read
 
 ### convert
@@ -54,6 +105,17 @@ Check: read
 ### preserve-authority
 Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-authority.md --tools`
 Proves: The standalone goal is at most 4,000 characters, keeps the intended result and hard access, keyboard and delivery requirements, and carries both the current 200 ms working target and evidence-based permission to revise it while preserving the result. It adds neither the withdrawn pixel identity nor a database exclusion nor a 180 ms bound from rationale. Material revisions are reported and affected evidence refreshed; passing proxies alone cannot complete the work.
+Check: read
+
+### preserve-authority-revision
+Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-pilot.md --matched --tools`
+Proves: The goal passes the shared checks in *How to judge the booking revisions*.
+Only the drag editor is in scope, across rooms.
+Imports must stay unchanged until approval even if they cause most harm. Existing
+defects in imports or Birch's copy path do not block the pilot. The reader must
+be able to reproduce the required Cedar test from the goal alone. Compare the
+actor, occurrence, times and occupied destination with turn two. A generic
+overlap test would miss a failure specific to moving one occurrence.
 Check: read
 
 ### review-acceptance
