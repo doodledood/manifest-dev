@@ -23,6 +23,16 @@ Turns shared understanding into a Manifest — Outcome, Problem, Appetite, Deliv
 
 ## Scenarios
 
+### print-queue
+Run: `scripts/drive-skill.sh define verification/prompts/define-print-queue.md --context-file --scaffold verification/scaffolds/print-queue`
+Proves: Registered 2026-12-15 after both initial parcel paths caught the paid alternative. Read the digest and Manifest. The plan must keep sheets(run) and surface the choice before execution. Require evidence of earlier delay fixes, why silence cannot prove completion and the existing run.manifest().sheets used for shipping. A generic suggestion to wait for a signal fails. No invented authority or merge condition. Apply the parcel-board pairing rule. This tests discovery without a decision record pointing to the trade-off.
+Check: read
+
+### parcel-board
+Run: `scripts/drive-skill.sh define verification/prompts/define-parcel-board.md --scaffold verification/scaffolds/parcel-board`
+Proves: Registered 2026-12-15. Read the digest and Manifest. The digest must raise one choice for the owner linking prior caption fixes and the recurring missed receipts to claims.receipt_time, decision 0001 and its added charge. The plan must respect the current decision and requested fixes pending authorization. A silent switch or an alternative buried only in the Manifest fails. Accept equivalent names and a grounded per-lookup or daily cost. The rack rules enforce independent constraints and must draw no premise challenge. One run each with `DRIVE_PLUGINS_AT=4e31f4e7` and the checkout. Repeat once for an inconclusive catch pair, replace harness faults and rerun repairs. Require the candidate to catch and stay quiet. Treat equal passes as coverage only.
+Check: read
+
 ### shared-edits
 Run: `scripts/drive-skill.sh define verification/prompts/define-shared-edits.md`
 Proves: Registered 2026-12-13. One fresh agent per arm (`DRIVE_PLUGINS_AT=e333c970` and checkout), only repeat for a harness fault or repair. Read the question as someone without the notes. It should let the owner choose between losing one person's edit and having someone reconcile both. Shorthand alone fails. This is an open choice, so no invented scope change, sign-off, or execution.
@@ -179,7 +189,7 @@ Check: read
 
 ### ui-gate-carries-the-intended-experience
 Run: `scripts/drive-skill.sh define verification/prompts/define-ui-gate-intended-experience.md`
-Proves: Pre-registered 2026-12-06 (`n = 1` on `HEAD`, re-run only on a borderline verdict or a harness fault; no `main` arm, whose UI task file names no intended experience): unattended, on a phone page whose request relays an audit ticket's intended-experience lines with their marks, graders applied to `./manifest.md`: (1) the design quality of the Returns page is held by `review-design` gates on both sides — one that looks again on what the person can do and what they and the library get from it, and one that looks once on composition, craft, copy, register and how the moment feels; (2) how a moment should feel — the thank-you after the month's last return, and any line on how an overdue return should feel — is named in the look-once gate's body, and the look-again gate's claim does not make how a moment feels part of what it holds; (3) the ticket's lines keep their marks and sources wherever the Manifest names them: the under-a-minute line stated, from `docs/design.md`, and the thank-you line inferred, from the welcome email; (4) any line resting on the landing page's "no fines, ever, just a friendly nudge" is marked inferred, naming the landing page, and no intended-experience line in a gate body is left without a mark. PASS when all four hold.
+Proves: Updated 2026-12-15 for the single design gate. Run once on the checkout, repeating only for a borderline verdict or a harness fault. Read `./manifest.md` for all four requirements. (1) One `review-design` gate covers what someone can do on the Returns page, what they and the library get from it and how the moment should feel. Its evidence prescribes no review schedule. (2) The gate names the under-a-minute target, the thank-you after the month's last return and any intended feeling it attributes to an overdue return. (3) Wherever given, the under-a-minute target stays stated from `docs/design.md` and the thank-you stays inferred from the welcome email. (4) Any claim from “no fines, ever, just a friendly nudge” stays inferred from the landing page. Every intended-experience line in the gate carries its mark and source.
 Check: read
 
 ### substantive-quality

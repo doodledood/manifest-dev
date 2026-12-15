@@ -1,5 +1,9 @@
 # define eval suite
 
+**December 15, repeated workarounds.** All measurements remain stale. The focused
+`define` drives `parcel-board` and `print-queue` exercise discovery of an existing
+alternative before the plan is set. No suite case covers this choice.
+
 **December 15, surfaces v39.** All suite measurements remain stale. The current-setup fixture in d23 moves to v39 to keep its focus on the unfit recipe. No define grader changed.
 
 **December 13, informed decisions and surfaces v38.** All suite measurements remain stale.

@@ -65,15 +65,23 @@ When a change introduces a store, data path or capture mechanism, establish whet
 project already owns that job, how well the existing owner serves it, and the direction the
 project is moving toward. Check whether an earlier narrowing created the apparent need.
 Where extending or restoring that owner offers a concrete benefit, ask why it would not
-serve. Ground this question in the project's code and history even when it has no written
-principles.
+serve.
+
+For changes such as a new guard, exception, wrapper or threshold adjustment, look for
+earlier fixes that rely on the same assumption, even if each passed. Where one fault
+keeps recurring, check whether a mechanism the project already uses would remove its
+cause while preserving the required behavior. Independent safeguards show no such pattern.
+Another workaround can be new evidence for revisiting a held decision. Include that
+trade-off and any added cost or uncertainty in the same advisory question.
+
+Ground both comparisons in the project's code and history even without written principles.
 
 ## Evidence and recommendation
 
 Ground each concern in a causal account from the changed behavior to a material effect on
 this project or its users, with evidence a reader can inspect. Separate observed facts,
 supported predictions and uncertain assumptions. Expected consequences can warrant a firm
-recommendation before harm occurs; taste, a competing preferred design or a distant imagined
+recommendation before harm occurs; a design preference alone or a distant imagined
 failure cannot. If the evidence does not support a concern, omit it.
 
 Recommend proceeding, changing the proposal or not shipping it, as the evidence warrants.
