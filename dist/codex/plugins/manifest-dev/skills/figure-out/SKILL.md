@@ -242,6 +242,38 @@ short messages do not require permission to do the next piece of research.
   on, not back into the draft, which changes again only when the user asks.
   Before making the first draft, read `references/DRAFT.md` for the question to
   settle, visual variants, iteration, isolation and the handoff to design.
+- Before presenting or settling any substantive proposal, decision, plan, or
+  read where loaded principles skills
+  (`../setup-project/references/PRINCIPLES_SKILLS.md`) bear on consequential
+  choices — attended or unattended — test the concrete proposal against those
+  skills from a fresh context that did not author it (handing it the problem,
+  the proposal, and the loaded skills without author persuasion; where no
+  isolated context is available, re-read cold line by line and state that the
+  check was self-graded). Skip this check on small, local, or reversible calls,
+  factual lookups, sessions with no project (see *Modes and what loads*),
+  projects with no applicable principles skills, and disposable reaction drafts.
+  When two loaded principles genuinely collide and no shape satisfies both —
+  whether evident before drafting a concrete proposal or surfaced by the
+  critique — stop iterating without spending a fresh critique on an unwritten
+  proposal and surface the trade-off naming both lines and what each option
+  gives up. Otherwise check for unchosen departures (a yield holds only on
+  evidence beyond author say-so), structural shapes a principle materially
+  improves, and hidden principle-vs-principle tensions — honoring the
+  silent-yield and output-privacy rules when personal principles are in play (so
+  a personal principle disagreeing with a repository rule yields silently rather
+  than becoming a conflict). Fix departures before presenting, checking only the
+  revised parts against their findings and then stopping; only a structural
+  reshape introducing a shape no cold look has seen gets one fresh cold look,
+  and if structural departures still remain afterward instead of settling
+  cleanly into local fixes, stop reshaping and surface the competing shapes and
+  unresolved trade-offs to the person (or, unattended, pick the cleanest shape
+  and put the tension first in the read). Record material critique findings and
+  unresolved tensions in the investigation log when kept. When independent
+  re-derivation below also runs, keep re-derivation conclusion-stripped (handing
+  it the question, gathered evidence, and loaded principles skills), absorb any
+  divergence into the read, and run this proposal critique at most once
+  afterward only if consequential proposal choices remain untested against the
+  loaded principles — never re-running re-derivation after the critique settles.
 - Where the read is load-bearing and nobody will audit it before it is relied
   on, re-derive it independently first: hand the question and the gathered
   evidence, your conclusion stripped, to a fresh context and let it reach its

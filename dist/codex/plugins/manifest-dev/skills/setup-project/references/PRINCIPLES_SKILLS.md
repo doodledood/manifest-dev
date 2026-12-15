@@ -55,11 +55,16 @@ not apply — ask them first whether the principle has moved or this is an excep
 line as it would read if it moved, unless they already said which, and change it only on their
 yes. With nobody to ask, keep to the line and report the conflict first.
 
-Before calling <area> work done, check it against these principles from a fresh start — a new
-session, or a reviewer who did not do the work. Fix what departs unless the person chose the
-departure, and check only each fix and what it touches rather than re-sweeping the whole change.
-Name each departure kept, with the principle and why. Whenever you cite a principle from this
-skill, name the specific choice it changed, and cite only skills you read in this session.
+Before presenting a substantive proposal, decision, plan or design where these principles bear on
+consequential choices — and before calling <area> work done — check it against these principles
+from a fresh start (a new session, or a reviewer who did not do the work; skip small, local or
+reversible calls and disposable reaction drafts). Fix what departs unless the person chose the
+departure, and check only each fix and what it touches rather than re-sweeping the whole change;
+only a structural reshape that introduces a shape no fresh check has seen gets one fresh check,
+and if structural departures remain afterward — or two principles genuinely collide — stop and
+surface the competing shapes or trade-off, naming the lines involved. Name each departure kept, with the principle and why.
+Whenever you cite a principle from this skill, name the specific choice it changed, and cite only
+skills you read in this session.
 ```
 
 Keep the description on one physical line. Plain descriptive bold handles aid scanning and
@@ -260,9 +265,12 @@ and the departing text named, never grade it
 Low because it concerns naming, structure or style, and count it against acceptance under the
 caller's policy. After the findings, list only each principle the work touches that bears on the
 calls this review judges (omitting untouched lines), and where it stands — followed, naming where
-the change shows it; yield shown, with the evidence; departure chosen, by whom and where; departs,
-with the finding; or not judgeable, for a line the work under review cannot show either way, such
-as how its author works — and leave the list out where no loaded principles skill covers the work.
+the change shows it; yield shown, with the evidence; departure chosen, by whom and where; trade-off,
+naming both principles and the basis when two genuinely pull against each other on the same call
+and no change satisfies both;
+departs, with the finding; or not judgeable, for a line the work under review cannot show either
+way, such as how its author works — and leave the list out where no loaded principles skill covers
+the work.
 On local, non-shared reviews only, when no project principles skill covers an area the change
 touches, load the user's matching `personal-<area>-principles` skill from the user context file or
 user skills directory, hold the work to it on the same terms (labeled `personal`), and drop any
@@ -309,12 +317,17 @@ repository commits — never ask whether a line here moved against a repository 
 this skill or any local path in pull request reviews, PR descriptions, commits, shared issues or tickets, or
 other shared outputs; state technical reasoning in plain prose instead.
 
-Before calling <area> work done locally, check it against these principles from a fresh start — a
-new session, or a reviewer who did not do the work. Fix what departs unless I chose the departure
-or a repository rule takes another line, and check only each fix and what it touches rather than
-re-sweeping the whole change. Name each departure kept, with the principle and why. Whenever you
-cite a principle from this skill locally, name the specific choice it changed, and cite only skills
-you read in this session.
+Before presenting a substantive proposal, decision, plan or design locally where these principles
+bear on consequential choices — and before calling <area> work done locally — check it against
+these principles from a fresh start (a new session, or a reviewer who did not do the work; skip
+small, local or reversible calls and disposable reaction drafts). Fix what departs unless I chose
+the departure or a repository rule takes another line, and check only each fix and what it touches
+rather than re-sweeping the whole change; only a structural reshape that introduces a shape no
+fresh check has seen gets one fresh check, and if structural departures remain afterward — or two
+personal principles genuinely collide — stop and surface the competing shapes or trade-off, naming
+the lines involved (a repository rule always wins silently). Name each departure kept, with the principle and why.
+Whenever you cite a principle from this skill locally, name the specific choice it changed, and
+cite only skills you read in this session.
 ```
 
 Keep `description` on one physical line, and set `vN` in `<!-- starter-principles vN -->` to the

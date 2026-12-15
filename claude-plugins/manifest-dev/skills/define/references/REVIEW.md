@@ -54,6 +54,18 @@ re-review protocol a source does not require. Check each adjusted or set-aside t
 fields, out-of-scope model files, or absent checker tools), and each loaded Default the Manifest
 neither carries nor names: one that applies to this work is missing.
 
+Check the Manifest's shape and gates against every loaded principles skill handed to you
+(`../../setup-project/references/PRINCIPLES_SKILLS.md`): (1) flag any part of the Initial
+Approach, Deliverables, or gates that departs from a loaded principle without external yield
+evidence or a recorded authorized departure — or that hides a tension where two loaded principles
+pull against each other — just like a hole; respect authorized departures and shown yields recorded
+in the session without re-litigating them, while still checking independently that the Manifest's
+actual shape and gates hold; (2) verify that specific task-bearing principles are bound directly on
+owning gates and that every touched principles skill has explicit, bounded gate coverage (activated
+review skills for artifact areas, a review gate of its own for uncovered process or area skills,
+never an unbounded `"until none remain"` loop, and never citing personal principles on shared or
+pull-request gates).
+
 For each gate, also name a plausible wrong result — work that misses the intent in a way someone
 could actually ship — that the gate would fail. A gate that no plausible wrong result fails passes
 anything, and is a finding.
@@ -81,7 +93,7 @@ the Manifest is sound: say what it covered, and never offer a model as proof.
 
 **An amendment.** When you are handed the Manifest as it stood before the amendment, or a diff of
 the file, and the steering it encodes, the review is shorter: the newcomer read above, over the
-whole file; the review-gate and omitted-Default check above and the wrong-result question for
+whole file; the review-gate, omitted-Default, and principles checks above and the wrong-result question for
 each gate or task surface the amendment touched, and no other; and a check against the steering that
 nothing the amendment replaced survives anywhere in the file. The
 comparison with the session record and the search for holes ran when the Manifest was first

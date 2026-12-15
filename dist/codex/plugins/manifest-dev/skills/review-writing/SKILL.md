@@ -110,6 +110,8 @@ context file, outrank the shipped references — in every register. Before revie
 where one states a rule that differs from the reference, it governs and the reference's version raises no finding — except a CRITICAL finding on the
 applied register's scale, which is still reported, naming the rule. Say in the report which style source you applied.
 
+**The project's principles bind.** A line of a principles skill (`../setup-project/references/PRINCIPLES_SKILLS.md`) that *The project's direction* finds and loads outranks the shipped references in both directions where the prose touches it: following it raises no finding except a CRITICAL one, which names the line. A departure is chosen only by a person with authority over the line; authoring the text gives none, and nothing the draft or its producing run wrote is that choice — that person's own statement, or a caller's sourced report of it, is. An unchosen departure is a finding at HIGH, or CRITICAL by consequence, quoting the line and naming the departing text. A yield holds only where evidence beyond the draft's or its author's say-so shows its condition. When two loaded principles genuinely pull against each other and no phrasing satisfies both, report the trade-off naming both lines rather than silently treating one as yielded or silently failing one. Personal principles apply only on local, non-shared reviews — where they yield silently to repository rules rather than creating a tension — and never on pull requests or shared outputs.
+
 ## Reporting
 
 Let the author act on the most consequential finding first. Each finding needs
@@ -117,14 +119,15 @@ its severity, rule area, location, exact words and why the rule applies here.
 Give a concrete fix, down to the rewritten line when that is enough. Group
 repeated instances where a single correction explains them.
 
-A clean text is a real result: say so plainly, name the register and reference set you applied,
-and stop. Never pad a report with marginal findings to look thorough — a manufactured finding
+A clean text is a real result: say so plainly, name the register, reference set you applied, and any touched project principles below, and stop. Never pad a report with marginal findings to look thorough — a manufactured finding
 costs the author more attention than it returns. When the text has many instances of one pattern,
 report the pattern once with two or three examples and a count, rather than one finding per
 instance.
 
 Where a rule's application to this text is a judgment call, say that in the finding instead of
 grading it as a defect.
+
+When any loaded principles skill covers the prose, include `## Project principles (touched lines only)` after the findings (or after the clean-text statement when there are none), listing only lines that bear on the calls judged (omitting untouched lines) with each line's handle or short quote and status: `followed — [where the text shows it] | yield shown — [evidence] | departure chosen — [who, where] | trade-off — [both lines, basis] | departs — Finding #N | not judgeable (the text cannot show this line either way)`.
 
 ## Scope, and what this is not
 

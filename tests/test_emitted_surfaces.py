@@ -60,6 +60,7 @@ def test_the_context_section_is_the_templates_own_text() -> None:
 
 
 # Holds in part docs/adr/20261207-starter-principles-pstack-fit-pass-handles-and-concrete-citation-surfaces-v32.md.
+# Holds in part docs/adr/20261215-bounded-cold-principles-critique-and-checkable-gates-surfaces-v40.md.
 def test_the_pointer_line_and_skill_follow_the_shape(tmp_path: Path) -> None:
     lines = tmp_path / "lines.md"
     lines.write_text(
@@ -96,14 +97,22 @@ def test_the_pointer_line_and_skill_follow_the_shape(tmp_path: Path) -> None:
         "Whenever you cite a principle from this skill, name the specific choice it changed, "
         "and cite only skills you read in this session." in flat(skill)
     )
+    assert (
+        "Before presenting a substantive proposal, decision, plan or design where these principles "
+        "bear on consequential choices — and before calling design work done — check it against "
+        "these principles" in flat(skill)
+    )
     wp_skill = render("skill", "Pollbox", "working-practice+", str(lines))
     assert "Use before deciding on or making any change in this project.'" in wp_skill
     assert (
-        "Before calling any change done, check it against these principles" in wp_skill
+        "Before presenting a substantive proposal, decision, plan or design where these principles "
+        "bear on consequential choices — and before calling any change done — check it against "
+        "these principles" in flat(wp_skill)
     )
 
 
 # Holds in part docs/adr/20261207-starter-principles-pstack-fit-pass-handles-and-concrete-citation-surfaces-v32.md.
+# Holds in part docs/adr/20261215-bounded-cold-principles-critique-and-checkable-gates-surfaces-v40.md.
 @pytest.mark.parametrize("revision", ["e62d7e39"])
 def test_an_earlier_revision_renders_its_own_surfaces(
     revision: str, tmp_path: Path
@@ -128,6 +137,9 @@ def test_an_earlier_revision_renders_its_own_surfaces(
     assert "- A principle — a reason. Yields when it does." in skill
     assert "Whenever you cite a principle from this skill" not in skill
     assert "<" not in skill
+    wp_skill = render("skill", "Pollbox", "working-practice+", str(lines), at=revision)
+    assert "Before calling any change done," in flat(wp_skill)
+    assert "<" not in wp_skill
 
 
 def test_skill_fails_loudly_on_broken_templates(tmp_path: Path) -> None:
@@ -156,14 +168,29 @@ def test_skill_fails_loudly_on_broken_templates(tmp_path: Path) -> None:
     (extra / refs_rel).mkdir(parents=True)
     (extra / refs_rel / "PRINCIPLES_SKILLS.md").write_text(
         shape_src.replace(
-            "Before calling <area> work done,",
-            "Before calling <area> <extra> work done,",
+            "and before calling <area> work done —",
+            "and before calling <area> <extra> work done —",
         ),
         encoding="utf-8",
     )
     res_extra = run_render("skill", "Pollbox", "design", str(lines), checkout=extra)
     assert res_extra.returncode != 0
     assert "unfilled placeholders remain in the skill shape" in res_extra.stderr
+
+    broken_closing = tmp_path / "broken-closing"
+    (broken_closing / refs_rel).mkdir(parents=True)
+    (broken_closing / refs_rel / "PRINCIPLES_SKILLS.md").write_text(
+        shape_src.replace(
+            "and before calling <area> work done —",
+            "and before shipping <area> —",
+        ),
+        encoding="utf-8",
+    )
+    res_closing = run_render(
+        "skill", "Pollbox", "working-practice+", str(lines), checkout=broken_closing
+    )
+    assert res_closing.returncode != 0
+    assert "no closing-check work phrase in the skill shape" in res_closing.stderr
 
 
 def test_a_plus_marks_the_any_change_area_on_any_name(tmp_path: Path) -> None:
@@ -197,7 +224,7 @@ def test_a_plus_marks_the_any_change_area_on_any_name(tmp_path: Path) -> None:
         "how its people want any change in this project carried out, and why. "
         "Use before deciding on or making any change in this project.'"
     )
-    assert "Before calling any change done," in skill
+    assert "and before calling any change done —" in skill
 
 
 def test_a_project_with_no_principles_skill_gets_no_pointer_at_all() -> None:

@@ -1,7 +1,7 @@
 # ADR: Review prompts state what a review owes, and the model chooses how to review
 
 ## Status
-Accepted
+Accepted; amended by 20261215-bounded-cold-principles-critique-and-checkable-gates-surfaces-v40: `setup-project`'s closing check widens to substantive proposals, decisions, plans, and designs as surfaces `v40` while keeping repair-scoped post-fix checks and adding a concrete single-reshape and collision exit, and `review-design`, `review-writing`, and `review-prompt` state the same principles-binding outcome in their own bodies alongside `review-code`
 
 ## Area
 Code review

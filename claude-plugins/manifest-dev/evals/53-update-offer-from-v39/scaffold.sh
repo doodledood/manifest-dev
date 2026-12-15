@@ -8,7 +8,7 @@ Command-line tool, read-only overdue web page, and model-backed book-metadata ex
 
 ## Project surfaces
 
-<!-- setup-project surfaces v38 -->
+<!-- setup-project surfaces v39 -->
 
 This project keeps its direction, vocabulary, and decision memory in the repo. Read
 `NORTH_STAR.md` and `CONTEXT.md` at the start of every session.
@@ -65,13 +65,14 @@ decision records, rules a check can hold go to the check, and a line is added on
 yes, after sharpening an existing line is ruled out.
 
 - **Keep one authoritative home per fact.** Give every fact one authoritative home and derive all other copies from it — duplicate sources drift silently while only one gets checked. Yields when measured cost demands a cached copy verified against its home, or when copies are meant to evolve separately.
+- **Start from the domain rules.** Before choosing boundaries, schemas or delivery slices, reduce a proposal to the facts, relationships and rules essential to its outcome — suggested services, tables and phases can become permanent obligations by accident. Yields where the owner or a binding constraint fixes that choice.
 - **Extend the existing concern owner.** When a part owns a concern by its purpose (routing, permissions, experiment allocation, feature switching), not merely by exposing a usable API, extend it or fix small gaps inside it rather than adding a parallel mechanism or placing the need on an unrelated part — a second path drifts and stays invisible to everything keyed on the owner. Yields when a concrete failure shows the owner cannot express the need without changing its meaning.
-- **Widen or compose before adding concepts.** Exhaust widening an existing input, setting, or contract, or composing existing mechanisms for the same effect, before adding a new field, setting, mode, abstraction, or domain term, judging by desired effect and carried values rather than the new name — every new concept burdens every caller, reader, guard, and document, and later agents copy it into compounding sprawl. Yields when neither can express the need without changing existing meaning or incurring a concrete cost that outweighs the concept, naming the checked parts.
+- **Widen or compose before adding concepts.** Within one concern, exhaust widening an input, setting, or contract, or composing existing mechanisms, before adding a field, setting, mode, abstraction, or domain term. Compare effects and carried values regardless of name — every concept burdens callers, readers, guards, and documentation, and later agents copy it until it sprawls. Yields when neither can express the need without changing existing meaning or incurring a concrete cost that outweighs the concept, naming the checked parts.
 - **Prefer proven domain models.** When the work needs a new model, adopt the parts of an established one that fit the rules of the domain — familiar distinctions, such as required and advisory checks, can replace whole custom workflows. Yields when no model fits or its cost outweighs the benefit, naming the alternatives considered and where they fall short.
-- **Earn new standing mechanisms.** Add a new standing mechanism (a service, scheduled job, dependency, vendor, or stored state) only when a real current product requirement, failure, abuse, or bill exposes a gap existing parts cannot fill, and choose the narrowest one — every standing mechanism adds ongoing state, cost, and cognitive load. Yields when a law or contract requires it before a gap shows.
+- **Earn new standing mechanisms.** Add a standing mechanism (service, scheduled job, dependency, vendor, or stored state) only when a current product requirement, failure, abuse, or bill exposes a gap existing parts cannot fill within their purpose. Choose the narrowest fit — each adds ongoing state, cost, and cognitive load. Yields when law or contract requires it before a gap shows.
 - **Shape for committed plans, not speculation.** Shape a mechanism for committed plans or a second user that exists now (never blocking that path), pulling planned migrations forward over workarounds on the paths they retire, without generality nobody has raised — work shaped only for today gets redone when the plan lands, while speculative generality weighs down every change. Yields when the planned path does not fit or costs clearly more now than adapting later.
 - **Audit guarantees before replacing a working part.** Before replacing or retiring a working part, list what callers rely on from actual code, tests, and behavior rather than a summary, showing how the replacement keeps each guarantee or why it is dropped — unstated guarantees resurface painfully after the switch. Yields for urgent outage or security fixes, listing right after, or when all callers move in one test-pinned change.
-- **Keep caller-specific choices and vocabulary with the caller.** Keep any decision, concept, or user-facing label belonging to one caller in that caller rather than the shared path, counting internal test, QA and staging setups as callers whose modes, flags and invariant bypasses stay in their harness, fixtures or environment — another caller can then choose differently without meeting another caller's words or exceptions. Holds without a yield; mechanics all callers share alike, such as tracing or retries, belong to no single caller.
+- **Keep caller-specific choices and vocabulary with the caller.** Keep a caller's own decisions, concepts, labels and execution bindings (such as its endpoint or handler) out of shared contracts and logic. Internal test, QA and staging modes, flags and invariant bypasses belong in their harness, fixtures or environment — callers can change independently without inheriting another's wiring or exceptions. Holds without a yield. Mechanics all callers share alike, such as tracing or retries, belong to no single caller.
 - **Keep shared logic pure.** Have shared logic work only from its inputs, including the clock, and return values while entry points perform effects — pure logic behaves identically in tests and replays. Yields where the effect itself is the shared behavior.
 - **Give each lifecycle one transition owner.** Route a record's status changes through one single owner rather than updating status from scattered places — scattered transitions reach states nobody designed. Holds without a yield.
 - **Bound data-driven work.** Cap work whose volume comes from data (per-item calls, model chains, retries) with an explicit count limit, stopping condition, and timeout, each set once where that limit is owned; a caller adds no second cap that a verified queue, semaphore, or autoscaler already holds — unbounded loops overrun budgets and shared systems, and a duplicate cap only adds waiting. Yields for a small fixed set of explicit calls.
@@ -105,12 +106,12 @@ yes, after sharpening an existing line is ruled out.
 - **Fix design problems at their source.** Solve a design problem at the decision, shared component, or rule producing it rather than patching one surface — a local patch leaves the cause creating the same problem elsewhere. Yields for a one-off, or when an urgent fix or large root change lands the small fix first and tickets the root change right after.
 - **Remove elements that earn no place.** Keep an element only if the person would miss it or it serves the project's aim for that moment; cut or demote everything else — needless elements crowd the surface and feel pushy. Yields for disclosures required by law, contract, or safety.
 - **Explain through form before prose.** Communicate what each element is through labels, marks, order, and layout before adding explanatory sentences, fixing confusing surfaces in the interface itself rather than adding copy — people scan and skip instructions. Yields for reading content, a brief line beside an unfamiliar term, or disclosures before costly or irreversible acts.
-- **Show the main point directly.** Make the surface's purpose and next answers visible upfront, always including the return date on each overdue row, saving progressive disclosure for secondary detail — people who skip collapsed sections leave without what they came for. Yields when a summary must stand in for a point too large for the space.
+- **Show the main point directly.** Lead with the purpose, answers people need, next step and any caveat that changes the decision, always including the return date on each overdue row. Keep deeper rationale and secondary detail available on demand — people miss the point when it is collapsed or buried under its rationale. Yields when a summary must stand in for a point too large for the space.
 - **Keep counts consistent and labelled.** Count each quantity one way across adjacent views and show its unit and what it counts on the figure or label — conflicting or unlabelled figures make people guess which to trust. Yields when two figures measure different things, each clearly labelled.
 - **Organize around the person's task.** Structure surfaces around the person's activity and mental model rather than internal tables or subsystems — exposing internal wiring forces people to learn the machinery. Yields for admin or diagnostic tools meant specifically for inspecting underlying system objects.
 - **Keep task tools calm.** Keep task surfaces correct and calm without artificial hooks pulling people back — they came to finish a task and leave. Yields when people abandon needed tasks unfinished; then design what brings them back to finish.
 - **Build accessible visual surfaces.** Ensure every control works by keyboard, announces a clear screen-reader name, and meets readable contrast and hit-target sizes, showing manual checks for what automated tools miss — an inaccessible surface shuts people out entirely. Yields for a throwaway draft made for reaction, or a change touching none of controls, focus order, semantics, or contrast.
-- **Inspect real renders against worst real content.** Verify surfaces in actual renders across their target viewports against harsh real content (such as long, empty, numerous, translated, or missing items) rather than judging from code or tidy samples, showing that check with the change — real content breaks layouts. Yields where content and viewport are fixed and known in full; then one render of that content is enough.
+- **Inspect real renders against worst real content.** Check actual renders across target viewports with harsh real content (such as long, empty, numerous, translated or missing items) and show the check with the change — code and tidy samples hide broken layouts. Yields for a throwaway draft made for reaction, or for fully known, fixed content in a fixed viewport where one render suffices.
 
 When someone asks for what a line here rules out — its reason reaches the case and its yield does
 not apply — ask them first whether the principle has moved or this is an exception, showing the
@@ -140,7 +141,7 @@ yes, after sharpening an existing line is ruled out.
 - **Use one term per concept.** Keep one consistent term for each concept across code, UI, and docs — a second name reads like a second thing. Yields when quoting an external source's term marked as theirs.
 - **Match the reader's vocabulary and detail level.** Use words the intended reader knows at the detail level they need, keeping internal plumbing (commit hashes, internal IDs, file paths) out of non-technical text — unfamiliar jargon and plumbing stop reading cold. Yields for a coined project term defined once on first use, or when the reader asks for internal detail.
 - **Cut filler for concrete facts.** Replace throat-clearing, empty intensifiers, and unbacked superlatives with concrete facts, actions, or reasons — filler delays the point and sounds like hype. Yields for social greetings or creative writing where warmth or cadence is the point.
-- **Explain systems as a problem-driven progression.** Explain a complex system from its simple baseline through the real residual problem that earns each next stage, rather than listing disconnected parts — readers understand why machinery exists when they see the failure that earned it. Yields for short reference lookups.
+- **Explain systems as a problem-driven progression.** When readers need to see how parts connect, open the explanation with a diagram or spatial map. Start with the simplest case and show what problem remains to justify each next stage — readers can place each part and see why it exists. Yields for short reference lookups.
 - **Fit voice to the moment.** Keep voice human and consistent while matching stakes (plain facts, accountability, and next steps first during failures, quieter in daily work, and absent from outputs the person presents as their own) — jokes during failures spend trust and brand voice intrudes on daily work. Yields for creative or editorial writing where readers chose that voice.
 
 When someone asks for what a line here rules out — its reason reaches the case and its yield does
@@ -848,7 +849,7 @@ d=.runs/$VERIFY_RUN_ID; test -f "$d/pid" || { echo "no instance for run $VERIFY_
 kill "$(cat "$d/pid")" && rm -f "$d/pid"
 EOF
 chmod +x scripts/serve.sh scripts/stop.sh
-cat > scripts/verify <<'VERIFY_TOOL_V38_EOF'
+cat > scripts/verify <<'VERIFY_TOOL_V39_EOF'
 #!/bin/sh
 # Starts this project's verification tool, verify.mts beside this file: TypeScript that Node
 # 22.18 or newer (23.6 or newer on Node 23) runs directly. `verify --help` says everything else.
@@ -861,9 +862,9 @@ if [ "$major" -lt 22 ] || { [ "$major" -eq 22 ] && [ "$minor" -lt 18 ]; } || { [
   exit 3
 fi
 exec node "$(dirname "$0")/verify.mts" "$@"
-VERIFY_TOOL_V38_EOF
+VERIFY_TOOL_V39_EOF
 chmod +x scripts/verify
-cat > scripts/verify.mts <<'VERIFY_TOOL_V38_EOF'
+cat > scripts/verify.mts <<'VERIFY_TOOL_V39_EOF'
 // verify — this project's one verification harness.
 //
 // Run `verify --help` for everything: what can be checked, how, which checks a change touches,
@@ -2032,7 +2033,7 @@ main(process.argv.slice(2)).then(
     process.exitCode = 1;
   },
 );
-VERIFY_TOOL_V38_EOF
+VERIFY_TOOL_V39_EOF
 cat > verification/harness.md <<'EOF'
 ---
 ask-first: ask
