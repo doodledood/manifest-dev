@@ -1,7 +1,7 @@
 # ADR: Starter principles take the owner's verdicts on issue #494's proposed lines and sharpenings
 
 ## Status
-Accepted
+Accepted — amended by 20261215-exempt-throwaway-reaction-drafts-from-render-checks for reaction drafts and by 20261215-map-relationships-before-explaining-a-system for system explanations
 
 ## Area
 Project context

@@ -1,7 +1,7 @@
 # ADR: Widen or compose before adding concepts names the sprawl later agents copy
 
 ## Status
-Accepted
+Accepted — narrowed by 20261215-widen-or-compose-within-one-concern to reuse within one concern
 
 ## Area
 Project context
@@ -38,7 +38,7 @@ What the line asks and when it yields are unchanged, so a project at the previou
 - The issue's concern stays a risk: a sharper reason for widening could push an agent further toward extending a misplaced concept. On the review-code drives of the caller line, run with this sharpened line in the project's architecture skill, the head arms of `caller-catch` and `caller-catch-gated` each listed this line as departed by the QA mode, a push against adding the concept rather than toward extending it (`n = 1` per run, in-sample; `verification/recipes/review-code.md`).
 
 ## Enforced by
-partly — `tests/test_starter_principles.py` holds the line's shape; `tests/test_setup_project_versions.py` pins it to surfaces v36; the `widen-catch`, `widen-quiet`, `compose-catch` and `compose-quiet` scenarios in `verification/recipes/review-code.md` drive the line as non-regression.
+partly — `tests/test_starter_principles.py` holds the line's shape; `tests/test_setup_project_versions.py` pins the current wording to the newest surfaces version; the `widen-catch`, `widen-quiet`, `compose-catch` and `compose-quiet` scenarios in `verification/recipes/review-code.md` drive the line as non-regression.
 
 ## Revisit when
 Real project use or a drive shows the sharpened reason pushing an agent to extend a misplaced concept rather than question it (read in `doodledood/manifest-dev` GitHub Issues and in the review-code recipe's caller and widen scenarios).

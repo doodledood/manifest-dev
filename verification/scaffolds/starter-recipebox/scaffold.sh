@@ -13,6 +13,9 @@ A small web app one household runs on its own laptop. Paste a recipe copied from
 Recipebox asks a language model to turn it into a shopping list grouped by shop aisle. Lists are
 kept in a local SQLite file. There are no accounts: whoever opens the page on the laptop uses it.
 
+Each press starts a new list, even for the same recipe. The local form delivers each request
+once. A failed request ends there. There is no retry queue or recovery of interrupted work.
+
 Run `python3 -m recipebox`; test with `python3 -m pytest tests/`. See `docs/usage.md`.
 EOF
 cat > docs/usage.md <<'EOF'

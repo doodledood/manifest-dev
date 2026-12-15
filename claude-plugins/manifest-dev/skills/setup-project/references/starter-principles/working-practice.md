@@ -5,6 +5,7 @@
 
 ## Lines
 
+- **Match review and polish to intended use.** Scale optional review, documentation and polish to how long the work will live and who will rely on it. Keep disposable drafts light without sacrificing a sound premise, accurate facts or commitments — extra passes delay feedback, but a mistake can steer the decision. Holds without a yield.
 - **Verify on the real thing.** Show a change working on the actual run, page, or command it changes, and state what was not verified beside it — a stand-in passes while the real thing fails. Yields where the real thing cannot run safely; then name the stand-in as one.
 - **Ship thin end-to-end slices.** Land work as thin slices that each work end to end and are safe on their own, rather than layers that only work combined — a slice can be judged by using it, a layer only by reading it. Yields for a mechanical sweep across the codebase, which may land together.
 - **Solve problems at their source.** Fix recurring problems at the decision, rule or shared part that produces them in code, design, prompts, documents or process. When moving or removing a misplaced responsibility, look across the project for others crossing the same boundary, even under different names — a local patch leaves the cause in place, and callers or stored data can lock in the same mistake elsewhere. Yields for a confirmed one-off, or when an urgent fix or large change lands the small fix first and tickets the root fix right after.
