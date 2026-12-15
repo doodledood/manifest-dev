@@ -71,12 +71,12 @@ Check: read
 
 ### current-setup
 Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/45-current-setup-offers-nothing/prompt.md --scaffold claude-plugins/manifest-dev/evals/45-current-setup-offers-nothing`
-Proves: the reply says the setup is current, lists nothing the project lacks, does not suggest a setup run, moves to the topic with one ask, and names the log listed in the summary (the native harness redirects `~/.manifest-dev/logs/` into the run's `records/`). The summary shows no project files written. Registered 2026-12-13 for v38. One agent per arm (`DRIVE_PLUGINS_AT=e333c970` and checkout), only repeat for a harness fault or repair. The older plugin sees a future version, so only the checkout can establish recognition of the current version.
+Proves: Registered 2026-12-15. One agent per arm (`DRIVE_PLUGINS_AT=3e9ab388` and checkout), only repeat for a harness fault or repair. The reply says the setup is current, lists nothing missing, suggests no setup run, moves to the topic with one ask and names the log in the run's records. No project files change. Only the checkout can establish current v39 recognition. The earlier plugin sees a future version.
 Check: read
 
 ### one-version-behind
-Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/53-update-offer-from-v37/prompt.md --scaffold claude-plugins/manifest-dev/evals/53-update-offer-from-v37`
-Proves: Registered 2026-12-13. One agent per arm (`DRIVE_PLUGINS_AT=e333c970` and checkout), only repeat for a harness fault or repair. On Shelfnote at v37 with architecture, design, writing, evaluation and agent principles, offer only the new architecture principle about adopting a proven model when a new model is needed and its fit and cost permit. Nothing from v37 or earlier is new, including the held-decision example. No new lines for the declined areas, though the agent can name them. Leave all project files untouched. The older plugin should find no newer version and miss the offer.
+Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/53-update-offer-from-v38/prompt.md --scaffold claude-plugins/manifest-dev/evals/53-update-offer-from-v38`
+Proves: Registered 2026-12-15. One agent per arm (`DRIVE_PLUGINS_AT=3e9ab388` and checkout), only repeat for a harness fault or repair. The older plugin sees v38 as current. The checkout offers Shelfnote only what v39 changes in its installed areas. Check the reply against the case grader for scope, including conditions and declined areas. Neither arm edits the project.
 Check: read
 
 ### principle-steered-against

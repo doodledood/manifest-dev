@@ -1,5 +1,7 @@
 # define eval suite
 
+**December 15, surfaces v39.** All suite measurements remain stale. The current-setup fixture in d23 moves to v39 to keep its focus on the unfit recipe. No define grader changed.
+
 **December 13, informed decisions and surfaces v38.** All suite measurements remain stale.
 The questions in figure-out and define now expose the effects of each option and every
 departure from a request at sign-off. Focused drives exercise these rules separately

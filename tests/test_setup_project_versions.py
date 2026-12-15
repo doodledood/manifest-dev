@@ -161,6 +161,15 @@ def test_every_version_says_what_projects_gain() -> None:
 # Holds in part docs/adr/20261206-evaluation-and-agent-starter-principles-widen-surfaces-v31.md.
 # Holds in part docs/adr/20261207-starter-principles-pstack-fit-pass-handles-and-concrete-citation-surfaces-v32.md.
 # Holds in part docs/adr/20261211-rejected-standalone-starter-lines-for-test-modes-and-stacked-guards.md.
+# Holds in part docs/adr/20261215-start-architecture-from-domain-rules.md.
+# Holds in part docs/adr/20261215-scale-optional-review-and-polish-to-intended-use.md.
+# Holds in part docs/adr/20261215-widen-or-compose-within-one-concern.md.
+# Holds in part docs/adr/20261215-judge-standing-mechanisms-by-the-existing-owners-purpose.md.
+# Holds in part docs/adr/20261215-keep-execution-bindings-with-the-caller.md.
+# Holds in part docs/adr/20261215-settle-repair-scope-before-minimizing-the-diff.md.
+# Holds in part docs/adr/20261215-exempt-throwaway-reaction-drafts-from-render-checks.md.
+# Holds in part docs/adr/20261215-lead-with-the-answer-and-decisive-caveats.md.
+# Holds in part docs/adr/20261215-map-relationships-before-explaining-a-system.md.
 def test_latest_version_matches_what_setup_project_emits() -> None:
     latest_number, _, latest_digest = versions()[-1]
     current = emitted_digest()

@@ -1,7 +1,7 @@
 # ADR: Count the work a cut shifts to users, including before launch
 
 ## Status
-Accepted
+Accepted — narrowed by 20261215-scale-optional-review-and-polish-to-intended-use only for the statement that all other eight proposals stay out
 
 ## Area
 Project context

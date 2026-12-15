@@ -1,7 +1,7 @@
 # ADR: Rejected: starter-principles proposals already covered by existing lines
 
 ## Status
-Accepted — narrowed by 20261213-count-the-work-a-cut-shifts-to-users only for effort shifted to users by a cut, including before launch. The full consumer survey stays rejected
+Accepted — narrowed by 20261213-count-the-work-a-cut-shifts-to-users only for effort shifted to users by a cut, including before launch. The full consumer survey stays rejected. Narrowed by 20261215-scale-optional-review-and-polish-to-intended-use only for the unattached low-ceremony clause
 
 ## Area
 Project context
