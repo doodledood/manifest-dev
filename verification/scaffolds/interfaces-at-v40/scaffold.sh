@@ -23,7 +23,7 @@ accepted() {
       "the project holds personal data" \
       "content from outside reaches a query, shell, template, browser, or model" \
       "the project holds credentials or secrets" ;;
-    working-practice) render accepted working-practice ;;
+    working-practice) render accepted working-practice "the project has a surface a person sees" ;;
     *) echo "scaffold: no conditions named for the $1 area" >&2; return 1 ;;
   esac
 }
@@ -52,6 +52,7 @@ DOC
 } > CLAUDE.md
 mkdir -p docs/adr docs/api tests
 render conventions > docs/adr/CONVENTIONS.md
+git -C "$checkout" show "$pinned:docs/NORTH_STAR_CONVENTIONS.md" > docs/NORTH_STAR_CONVENTIONS.md
 cat > docs/adr/README.md <<'DOC'
 # Architecture Decision Records
 
