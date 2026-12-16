@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Northdesk: a support product whose nine principles skills hold every starter line, each choice as
-# its default side, as a setup its people accepted whole writes them. Rendered from this checkout or
-# from SURFACES_AT=<rev>, so two drives differ in the starter lines alone.
+# Northdesk: a support product whose principles skills hold every starter line of its revision, each
+# choice as its default side, as a setup its people accepted whole writes them. Rendered from this
+# checkout or from SURFACES_AT=<rev>, so two drives differ in the starter lines alone.
 set -euo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/../../scaffold-guard.sh"
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -9,6 +9,17 @@ export DRIVE_CHECKOUT="${DRIVE_CHECKOUT:-$(cd "$here/../../.." && pwd)}"
 sets=claude-plugins/manifest-dev/skills/setup-project/references/starter-principles
 
 render() { python3 -B "$here/../../emitted_surfaces.py" "$@"; }
+starter_areas() {
+  if [ -n "${SURFACES_AT:-}" ]; then
+    git -C "$DRIVE_CHECKOUT" ls-tree --name-only "$SURFACES_AT" "$sets/" \
+      | sed -nE 's#.*/([^/]+)\.md$#\1#p' | sort
+  else
+    for path in "$DRIVE_CHECKOUT/$sets"/*.md; do
+      [ -f "$path" ] || continue
+      basename "$path" .md
+    done | sort
+  fi
+}
 starter_set() {
   if [ -n "${SURFACES_AT:-}" ]; then
     git -C "$DRIVE_CHECKOUT" show "$SURFACES_AT:$sets/$1.md"
@@ -19,9 +30,19 @@ starter_set() {
 lines=$(mktemp)
 trap 'rm -f "$lines"' EXIT
 
+areas=()
+while IFS= read -r name; do
+  [ -n "$name" ] && areas+=("$name")
+done < <(starter_areas)
+if [ "${#areas[@]}" -eq 0 ]; then
+  echo "scaffold: no starter-principles sets found for ${SURFACES_AT:-checkout}" >&2
+  exit 1
+fi
+
 pointers=()
-for area in architecture code product working-practice+ agent evaluation design writing security; do
-  name=${area%+}
+for name in "${areas[@]}"; do
+  area="$name"
+  [ "$name" = "working-practice" ] && area="working-practice+"
   conditions=()
   while IFS= read -r condition; do conditions+=("$condition"); done \
     < <(starter_set "$name" | sed -nE 's/^- Only where ([^:]+): .*/\1/p' | sort -u)
