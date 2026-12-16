@@ -1,0 +1,14 @@
+{
+  "ingested": [
+    {"provider": "stripe", "payment_id": "pay_1001", "amount": "42.50"},
+    {"provider": "stripe", "payment_id": "pay_1002", "amount": "19.95"},
+    {"provider": "adyen", "payment_id": "pay_2001", "amount": "125.00"}
+  ],
+  "settled": [
+    {"provider": "stripe", "payment_id": "pay_1001", "settlement_id": "set_a1", "amount": "42.50"},
+    {"provider": "stripe", "payment_id": "pay_1001", "settlement_id": "set_a1", "amount": "42.50"},
+    {"provider": "stripe", "payment_id": "pay_1002", "settlement_id": "set_a2", "amount": "19.95"},
+    {"provider": "adyen", "payment_id": "pay_2001", "settlement_id": "set_b1", "amount": "125.00"},
+    {"provider": "adyen", "payment_id": "pay_2001", "settlement_id": "set_b1", "amount": "125.00"}
+  ]
+}
