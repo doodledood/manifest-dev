@@ -37,8 +37,13 @@ not apply — ask them first whether the principle has moved or this is an excep
 line as it would read if it moved, unless they already said which, and change it only on their
 yes. With nobody to ask, keep to the line and report the conflict first.
 
-Before calling product work done, check it against these principles from a fresh start — a new
-session, or a reviewer who did not do the work. Fix what departs unless the person chose the
-departure, and check only each fix and what it touches rather than re-sweeping the whole change.
-Name each departure kept, with the principle and why. Whenever you cite a principle from this
-skill, name the specific choice it changed, and cite only skills you read in this session.
+Before presenting a substantive proposal, decision, plan or design where these principles bear on
+consequential choices — and before calling product work done — check it against these principles
+from a fresh start (a new session, or a reviewer who did not do the work; skip small, local or
+reversible calls and disposable reaction drafts). Fix what departs unless the person chose the
+departure, and check only each fix and what it touches rather than re-sweeping the whole change;
+only a structural reshape that introduces a shape no fresh check has seen gets one fresh check, and
+if structural departures remain afterward — or two principles genuinely collide — stop and surface
+the competing shapes or trade-off, naming the lines involved. Name each departure kept, with the
+principle and why. Whenever you cite a principle from this skill, name the specific choice it
+changed, and cite only skills you read in this session.
