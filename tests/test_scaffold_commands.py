@@ -11,6 +11,7 @@ from __future__ import annotations
 import os
 import re
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -27,6 +28,16 @@ SCAFFOLDS = sorted(
 # A README lists its commands as an indented block, one command per line.
 README_COMMAND = re.compile(r"^ {4}(\S.*)$", re.MULTILINE)
 LIMIT_SECONDS = 60
+# Scaffolds that take text from the files this repository ships, so an edit to a shipped line can
+# break them. The ones left out need a browser driver, a package or a staged handoff to build.
+NEEDS_MORE = ("link_playwright", "jinja2", "RESUME_INPUT")
+READS_SHIPPED_FILES = sorted(
+    p
+    for p in (ROOT / "verification/scaffolds").glob("*/scaffold.sh")
+    if p not in SCAFFOLDS
+    and re.search(r"DRIVE_CHECKOUT|emitted_surfaces", text := p.read_text("utf-8"))
+    and not any(need in text for need in NEEDS_MORE)
+)
 
 
 @pytest.mark.parametrize(
@@ -62,6 +73,32 @@ def test_each_readme_command_runs_in_the_scaffolded_project(script: Path) -> Non
                 check=False,
             )
             assert ran.returncode == 0, f"{command}\n{ran.stderr}"
+
+
+@pytest.mark.parametrize("script", READS_SHIPPED_FILES, ids=lambda p: p.parent.name)
+def test_each_scaffold_that_reads_shipped_files_builds(
+    script: Path, tmp_path: Path
+) -> None:
+    """A reworded starter line broke one such scaffold unnoticed until a drive needed it."""
+    work, home = tmp_path / "work", tmp_path / "home"
+    work.mkdir()
+    home.mkdir()
+    subprocess.run(["git", "init", "-q", str(work)], check=True)
+    built = subprocess.run(
+        ["bash", str(script)],
+        cwd=work,
+        env={
+            **os.environ,
+            "HOME": str(home),
+            "DRIVE_CHECKOUT": str(ROOT),
+            "PATH": f"{Path(sys.executable).parent}{os.pathsep}{os.environ['PATH']}",
+        },
+        capture_output=True,
+        text=True,
+        timeout=LIMIT_SECONDS,
+        check=False,
+    )
+    assert built.returncode == 0, built.stderr or "the scaffold failed without a reason"
 
 
 def test_red_base_scaffold_reaches_its_intended_failure(tmp_path: Path) -> None:
