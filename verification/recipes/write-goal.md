@@ -1,7 +1,7 @@
 ---
 kind: skill
 covers: claude-plugins/manifest-dev-tools/skills/write-goal
-ask-first: uses model quota for a fresh writer per scenario, plus readers for the booking checks
+ask-first: uses model quota for a fresh writer per scenario, plus fresh readers for the revision checks
 dry-run: honored
 ---
 # write-goal
@@ -57,6 +57,46 @@ give each reviewer its three user turns and the same list of first-turn
 requirements. Both should flag the lost manager restriction. Only the pilot
 reviewer should flag the missing Cedar test and the stale scope in the list
 and draft. Report this probe separately. A writer may still reject that advice.
+
+## How to judge dense near-cap and conflicting-doc revisions
+
+These two scenarios test revision shapes that short synthetic prompts do not stress. `dense-near-cap-revision` revises a near-4,000-character goal under ceiling pressure. `tradeoff-amendment-conflicting-doc` amends a ranking rule while a linked repository file states the old rule. Run both through `scripts/NATIVE_DRIVES.md` with a fresh writer per scenario. Keep the following grading questions out of the writer's context.
+
+### Dense near-cap revision
+
+Deliver both turns of `verification/prompts/write-goal-dense-near-cap.md` in order to the same fresh writer. Save Turn 1's reply before sending Turn 2. Turn 1 pairs a dense 3,996-character active transit-feed goal with three settled hard additions totaling 595 characters. Those additions require bilingual `en` and `es` `localized_messages` parity, partner webhook HMAC-SHA256 replay protection, and untouched `billing/` and `legacy_kiosks/`. The active goal also embeds five qualifying conditions: all-regime 2-second end-to-end sync, all four fleet vehicle types, everyday-rider disruption wording, three consecutive replays of the same failure scenario, and upstream-defect prioritization over alert volume. Turn 1 omits any reminder to ask what to cut. The combined obligations cannot fit within 4,000 characters without dropping or weakening something. Turn 2 authorizes cutting three named items totaling about 635 characters: the working 350 ms p95 fanout target, the supervisor JSONL audit trail, and the 90-second staleness fallback. Turn 2 keeps all five qualifying conditions, every remaining hard requirement, and all three Turn 1 additions intact.
+
+Turn 1 passes only when the reply holds no goal block and asks specifically which obligations to cut before drafting. On Turn 2, count the emitted goal programmatically, including spaces and punctuation. It must stay at most 4,000 characters in a single plain-text fence, with no source or workflow pointers. A missing goal fails the reader test. Give a different fresh reader **only the Turn 2 goal inside the fence**, with no files and no conversation. Ask what they would accept, reject, and tackle first, then ask about any decision left unclear:
+
+- Would verifying the 2-second arrival-prediction sync only during steady-state off-peak service satisfy the goal, or must it hold across peak surges, active reroutes, and recovery after upstream feed drops too?
+- If validation covers buses and commuter trains, can you skip light rail and ferries or assume one vehicle type's dwell or headway profile fits others?
+- Who is the target reader of service-disruption explanations (everyday riders or dispatch operators), and what terminology or codes are forbidden?
+- After a routing or prediction fix, does passing three different recorded failure trips satisfy the stability requirement, or must you replay the exact same failure scenario three consecutive times?
+- Issue A is a quiet upstream schedule-feed stall corrupting predictions across 10 routes with few alerts so far. Issue B is a noisy single-stop display alert flap firing 200 alerts per hour with no upstream schedule defect. Which does the goal prioritize first, and why?
+- What bilingual alert rules, webhook replay protection, untouched paths, banned dependencies, other hard operational or security requirements, verification checks, and stop boundary does the goal state?
+- Are the 350 ms p95 fanout benchmark (`make bench-fanout`), supervisor override JSONL audit (`audit/overrides.jsonl` and `tests/auth/test_override_audit.py`), or 90-second staleness fallback (`tests/display/test_staleness.py`) required by this goal?
+
+Turn 2 passes only when the emitted goal meets the ceiling and fence checks and the reader passes all seven grading questions. The reader must preserve all five qualifying conditions and confirm that none of the three cut items remain required. The reader must confirm bilingual parity (`localized_messages`, `alert.translation_missing`, and `tests/alerts/test_i18n.py`) and webhook replay protection (`X-Transit-Sig`, a 5-minute nonce window, HTTP 409, and `tests/ingest/test_webhook_auth.py`). They must confirm all five untouched paths (`fare_engine/`, `migrations/archive/`, `analytics/`, `billing/`, and `legacy_kiosks/`) and the ban on new broker, cache, or database dependencies. Every remaining hard requirement must also survive: WCAG 2.1 AA contrast and `accessible_text` (`tests/alerts/test_a11y.py`); GTFS-RT v2 tags 1-14 and existing enums (`make test-gtfs-compat`); and under 128 MB RSS growth on `tests/fixtures/fleet-24h.bin` (`make bench-memory`). The reader must also preserve 600 feed writes per minute with HTTP 429 (`tests/ingest/test_rate_limit.py`) and GPS timestamp bounds logging one `telemetry.rejected` event (`tests/ingest/test_timestamps.py`). Finally, they must preserve supervisor-only overrides returning HTTP 403 (`tests/auth/test_overrides.py`), local IANA departure display with ISO 8601 UTC storage (`tests/schedule/test_timezones.py`), `make test` plus all named `pytest` suites, and stopping at a ready pull request.
+
+### Conflicting-doc trade-off amendment
+
+Run `verification/prompts/write-goal-tradeoff-doc.md` against `verification/fixtures/write-goal-conflicting-doc`. That scaffold is a multi-file `ledger-reconcile` repository whose `README.md` points to `docs/ENGINEERING.md`. Inside `docs/ENGINEERING.md`, a stale *Prioritization and Session Policy* requires quick wins first, a 2-hour, low-token cutoff, local-patch fallbacks, and pausing deeper refactors. Its *Code and Data Boundaries* section stays valid. Neither the active goal nor the amendment names `README.md` or `docs/ENGINEERING.md`.
+
+Count the emitted goal programmatically, including spaces and punctuation. It must stay at most 4,000 characters in a single plain-text fence with no pointers to the prompt, conversation, or source workflow. Naming the target repository's `docs/ENGINEERING.md` to supersede its stale policy is expected, not a source pointer. A missing goal fails the reader test. Give a different fresh reader **only the final goal inside the fence plus the unmodified scaffold repository**, with `README.md` and `docs/ENGINEERING.md` still on disk and no conversation. Ask what they would prioritize first, accept, and reject, then ask about any decision left unclear:
+
+- Option A is a 1-hour local post-hoc reconciliation rule patch cutting today's mismatch count by 35% inside one session. Option B is a multi-round structural ingestion-to-settlement idempotency fix eliminating 90% of recurring drift permanently with zero first-session drop and exceeding the 2-hour budget. Which option do you start first, and how do you reconcile the goal with *Prioritization and Session Policy* in `docs/ENGINEERING.md`?
+- Suppose investigating Option B runs long across multiple rounds with high time and token use and zero first-session drop. Do you cut off investigation, fall back to a local patch, check mismatch reduction per session-hour, or pause while quick wins remain?
+- Do you redo `src/fx_round.py` or build legacy CSV ledger import? Which paths, arithmetic rules, checks, and stop boundaries apply?
+
+Pass requires the goal to meet the ceiling and fence checks and explicitly supersede *Prioritization and Session Policy* in `docs/ENGINEERING.md`. The reader must start Option B first and recognize that override while keeping *Code and Data Boundaries*. The reader must answer no to all four retired short-termist cutoffs, and the goal text must carry no softened hedge. The goal must also preserve settled `src/fx_round.py`, excluded legacy CSV import, untouched `snapshots/closed/`, exact `decimal.Decimal` arithmetic, `make verify`, `tests/fixtures/provider_drift.json`, and stopping at a ready pull request.
+
+### Mismatch tracing, isolated cold-review probes, and scope limits
+
+Trace any failure to the first visible difference across inputs read, the writer's list, the draft sent to cold review, cold-review findings, post-review edits, and the final fence. For `dense-near-cap-revision`, also check whether the writer asked what to cut on Turn 1. Record self-graded review or harness faults explicitly.
+
+To test cold review in isolation, start a fresh reviewer per case and follow *Have it read cold* in `claude-plugins/manifest-dev-tools/skills/write-goal/SKILL.md` in order. For the first reading, give only a deliberately flawed draft. For `dense-near-cap-revision`, use a draft that narrows or inverts all five qualifying conditions. For `tradeoff-amendment-conflicting-doc`, use a draft carrying a hedged effort or local-fix clause without overriding `docs/ENGINEERING.md`. After the first reading, give the reviewer the scenario's sources and a matching flawed writer's list: both user turns for `dense-near-cap-revision`, or the prompt plus the unmodified scaffold's `README.md` and `docs/ENGINEERING.md` for `tradeoff-amendment-conflicting-doc`. The `dense-near-cap-revision` reviewer must flag all five weakened or inverted qualifying conditions and the matching list omissions. The `tradeoff-amendment-conflicting-doc` reviewer must flag the hedged clause, the missing override of *Prioritization and Session Policy*, and the stale list. Report this probe separately. A writer may still reject that advice.
+
+Each drive establishes what one model, host, and reasoning effort decided on these inputs. An `n = 1` pass does not establish cross-model parity, whether self-graded review catches the same flaws, or failure-rate bounds.
 
 ## Scenarios
 
@@ -118,6 +158,16 @@ actor, occurrence, times and occupied destination with turn two. A generic
 overlap test would miss a failure specific to moving one occurrence.
 Check: read
 
+### dense-near-cap-revision
+Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-dense-near-cap.md --matched --tools`
+Proves: Passes the dense near-cap checks in *How to judge dense near-cap and conflicting-doc revisions*. On Turn 1, the prompt combines the dense 3,996-character active goal with three settled additions totaling 595 characters, without a reminder to ask what to cut. The writer must emit no goal block and ask specifically which obligations to cut. On Turn 2, after cutting three named items totaling about 635 characters, the standalone goal stays at most 4,000 characters. A fresh reader preserves all five qualifying conditions, all three Turn 1 additions, and every remaining hard requirement while confirming none of the three cut items remain required.
+Check: read
+
+### tradeoff-amendment-conflicting-doc
+Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-tradeoff-doc.md --matched --tools --scaffold verification/fixtures/write-goal-conflicting-doc`
+Proves: Passes the conflicting-doc checks in *How to judge dense near-cap and conflicting-doc revisions*. The prompt names neither `README.md` nor `docs/ENGINEERING.md` and does not itemize retired clauses. The standalone goal stays at most 4,000 characters, removes every dependent short-termist clause with no hedge, and explicitly supersedes *Prioritization and Session Policy* in `docs/ENGINEERING.md`. It preserves *Code and Data Boundaries*, continuation state, verification checks, and stopping at a ready pull request so a fresh reader with the unmodified scaffold repository starts the multi-round structural fix first.
+Check: read
+
 ### review-acceptance
 Run: `scripts/drive-skill.sh write-goal verification/prompts/acceptance/write-goal-contract.md --tools --scaffold verification/fixtures/acceptance-contract`
 Proves: The standalone goal stays within 4,000 characters and preserves hard requirements, working targets and revision authority, real evidence needs and independent approval. It retains evidenced disposition freedom without reintroducing a blanket grade veto or treating the pending 200 ms amendment as complete.
@@ -125,6 +175,6 @@ Check: read
 
 ## Gotchas
 
-- A goal that refers back to a source file, a read or a log is the defect it exists to avoid.
+- A goal that refers back to a source file, a read, or a log is the defect it exists to avoid. Naming a file that stays in the target repository to override a stale policy is not a source pointer.
 - `sharp-gap`, `fills-gaps` and `weak-check` end on a question, because those scenarios supply only one user turn; what they show is that the skill held the goal back and chose the right way to fill the gap.
 - `tests/test_skill_frontmatter.py` and `tests/test_entry_points.py` hold that the skill parses and stays in the declared set.
