@@ -1,0 +1,3 @@
+use the figure-out skill with --autonomous for this.
+
+I run a weekly local-events email digest for our town (~800 subscribers). Readers say it feels stale because the same recurring farmers market and big concerts always sit at the top, so people skim past and miss small one-off pottery classes, bird walks, and repair cafes they later wish they'd seen. Folks on a forum suggested treating it like a social feed and building a ranking algorithm to boost clicks and engagement. I want readers to quietly stumble onto small local events they'll actually show up to. I'm away for the afternoon — figure out what matters here and what we should test next before we build anything.
