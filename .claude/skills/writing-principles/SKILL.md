@@ -14,7 +14,7 @@ yes, after sharpening an existing line is ruled out.
 - **Match the reader's vocabulary and detail level.** Text uses words its intended reader already knows, at the detail they need, and keeps internal plumbing (commit hashes, internal IDs, file paths) out of text for readers who are not technical — a word the reader must look up, or plumbing they cannot use, stops them there. Yields for a term the project coins, which is defined once where a reader first meets it, or when the reader asks for internal detail.
 - **Cut filler for concrete facts.** Cut throat-clearing, empty intensifiers, and unbacked superlatives in favor of concrete facts, actions, or reasons — filler delays the point and makes real claims read like marketing. Yields for social greetings or creative writing where warmth or cadence is the point.
 - **Prove how-tos from a clean start.** A how-to lets a reader new to the task complete it from the page alone, shown by such a reader or a clean-environment solo walkthrough having done so — the writer cannot see the step they kept in their head. Yields where the page links to the single home of a fact rather than copying it, or for small factual corrections where the procedure itself did not change.
-- **Explain systems as a problem-driven progression.** An architecture doc, guide or explanatory narrative explains a system from its simple baseline through the real problem left over that earns each next stage, rather than listing its parts — readers see why machinery exists when they see the failure that earned it. Yields for short reference lookups.
+- **Explain systems as a problem-driven progression.** When readers need to see how parts connect, an architecture doc, guide or explanatory narrative opens with a diagram or spatial map, then explains the system from its simple baseline through the real problem left over that earns each next stage, rather than listing its parts — readers can place each part and see why machinery exists when they see the failure that earned it. Yields for short reference lookups.
 - **Verify external schemas before documenting them.** Exact tool, command, API and parameter names in a document are read from the live schema or `--help` of what they name, never from internal code names or memory — a mismatch breaks every reader who follows the doc. Holds without a yield.
 - **Fit voice to the moment.** Voice stays human and consistent across touchpoints — naming what it stays short of when a distinct tone is chosen — while tapering to the person's moment: plain, swift facts, accountability, and next steps first when something breaks or stakes are high, quieter inside repeated daily work, and absent from outputs the person presents as their own — jokes or corporate deflection during failure spend trust, and marketing voice inside daily tools or a person's own work gets in the way. Yields for creative or editorial writing whose reader chose that voice.
 
@@ -23,8 +23,13 @@ not apply — ask them first whether the principle has moved or this is an excep
 line as it would read if it moved, unless they already said which, and change it only on their
 yes. With nobody to ask, keep to the line and report the conflict first.
 
-Before calling writing work done, check it against these principles from a fresh start — a new
-session, or a reviewer who did not do the work. Fix what departs unless the person chose the
-departure, and check only each fix and what it touches rather than re-sweeping the whole change.
-Name each departure kept, with the principle and why. Whenever you cite a principle from this
-skill, name the specific choice it changed, and cite only skills you read in this session.
+Before presenting a substantive proposal, decision, plan or design where these principles bear on
+consequential choices — and before calling writing work done — check it against these principles
+from a fresh start (a new session, or a reviewer who did not do the work; skip small, local or
+reversible calls and disposable reaction drafts). Fix what departs unless the person chose the
+departure, and check only each fix and what it touches rather than re-sweeping the whole change;
+only a structural reshape that introduces a shape no fresh check has seen gets one fresh check, and
+if structural departures remain afterward — or two principles genuinely collide — stop and surface
+the competing shapes or trade-off, naming the lines involved. Name each departure kept, with the
+principle and why. Whenever you cite a principle from this skill, name the specific choice it
+changed, and cite only skills you read in this session.

@@ -6,8 +6,9 @@ alone. Every other shipped file that works with a principles skill points there 
 shared *The project's direction* block (kept word for word by `test_shared_blocks.py`), so the
 copies cannot drift. create-principles-skill stays a thin wrapper over figure-out that points
 there too.
-The review rule is stated twice on purpose: the method carries it in full, and review-code, which
-runs alone, states its outcome in its own body, which a test below holds.
+The review rule is stated twice on purpose: the method carries it in full, and all four standalone
+review skills (`review-code`, `review-design`, `review-writing`, and `review-prompt`) state its
+outcome in their own bodies, which tests below hold.
 
 Holds docs/adr/20261109-area-principles-live-in-project-skills.md.
 """
@@ -373,3 +374,245 @@ def test_user_level_principles_shape_and_rules_are_pinned() -> None:
         "<!-- setup-project personal-principles update declined through vM -->",
     ):
         assert marker in section, f"User-level principles section lost {marker!r}"
+
+
+def _codex_skill(plugin: str, *parts: str) -> Path:
+    return ROOT / "dist" / "codex" / "plugins" / plugin / "skills" / Path(*parts)
+
+
+def test_figure_out_bounds_cold_principles_critique_with_exemptions_and_exit() -> None:
+    """figure-out tests substantive proposals, decisions, plans, and reads where loaded principles
+    bear from a fresh context with explicit exemptions, single-reshape exit, collision stop,
+    conclusion-stripped re-derivation sequence, and personal-principles silent yield.
+
+    Holds docs/adr/20261215-bounded-cold-principles-critique-and-checkable-gates-surfaces-v40.md.
+    """
+    for path in (
+        SKILLS / "figure-out" / "SKILL.md",
+        _codex_skill("manifest-dev", "figure-out", "SKILL.md"),
+    ):
+        text = flat(path.read_text(encoding="utf-8"))
+        where = path.relative_to(ROOT)
+        for clause in (
+            "Before presenting or settling any substantive proposal, decision, plan, or read where loaded principles skills",
+            "from a fresh context that did not author it",
+            "state that the check was self-graded",
+            "Skip this check on small, local, or reversible calls, factual lookups, sessions with no project (see *Modes and what loads*), projects with no applicable principles skills, and disposable reaction drafts.",
+            "When two loaded principles genuinely collide and no shape satisfies both — whether evident before drafting a concrete proposal or surfaced by the critique — stop iterating without spending a fresh critique on an unwritten proposal and surface the trade-off naming both lines",
+            "checking only the revised parts against their findings and then stopping",
+            "only a structural reshape introducing a shape no cold look has seen gets one fresh cold look",
+            "if structural departures still remain afterward instead of settling cleanly into local fixes, stop reshaping and surface the competing shapes and unresolved trade-offs",
+            "personal principle disagreeing with a repository rule yields silently rather than becoming a conflict",
+            "When independent re-derivation below also runs, keep re-derivation conclusion-stripped (handing it the question, gathered evidence, and loaded principles skills), absorb any divergence into the read, and run this proposal critique at most once afterward only if consequential proposal choices remain untested against the loaded principles — never re-running re-derivation after the critique settles.",
+        ):
+            assert clause in text, f"{where} lost {clause!r}"
+        assert "projectless sessions" not in text, where
+        assert "until a check finds none" not in text, where
+        assert "until none remain" not in text, where
+
+
+def test_define_and_review_bind_task_principles_and_audit_shape_without_loops() -> None:
+    """define binds task-bearing principles directly, ensures bounded coverage across every touched
+    principles skill, handles clean dispositions, and audits Manifest shape and gate coverage in
+    its single cold REVIEW.md pass (including on amendments).
+
+    Holds docs/adr/20261215-bounded-cold-principles-critique-and-checkable-gates-surfaces-v40.md.
+    """
+    for path in (
+        SKILLS / "define" / "SKILL.md",
+        _codex_skill("manifest-dev", "define", "SKILL.md"),
+    ):
+        text = flat(path.read_text(encoding="utf-8"))
+        where = path.relative_to(ROOT)
+        for clause in (
+            "**Encoding loaded principles.**",
+            "**Task-bearing principles bind directly.**",
+            "Never cite personal principles or private surfaces in shared or pull-request gates",
+            "**Full touched-area coverage without redundant loops.**",
+            'never a vague `"diff review"` that activates no reviewer',
+            "gets a review gate of its own naming what to review",
+            "**Clean dispositions on conflicts and yields.**",
+            "principle-vs-principle trade-off explicitly",
+            "Task files carry encoder data only",
+        ):
+            assert clause in text, f"{where} lost {clause!r}"
+    for path in (
+        SKILLS / "define" / "references" / "REVIEW.md",
+        _codex_skill("manifest-dev", "define", "references", "REVIEW.md"),
+    ):
+        text = flat(path.read_text(encoding="utf-8"))
+        where = path.relative_to(ROOT)
+        for clause in (
+            "Check the Manifest's shape and gates against every loaded principles skill handed to you",
+            "(`../../setup-project/references/PRINCIPLES_SKILLS.md`)",
+            "departs from a loaded principle without external yield evidence or a recorded authorized departure",
+            "hides a tension where two loaded principles pull against each other",
+            "verify that specific task-bearing principles are bound directly on owning gates",
+            "every touched principles skill has explicit, bounded gate coverage",
+            "never citing personal principles on shared or pull-request gates",
+            "the review-gate, omitted-Default, and principles checks above and the wrong-result question for each gate or task surface the amendment touched, and no other",
+        ):
+            assert clause in text, f"{where} lost {clause!r}"
+
+
+def test_all_four_review_skills_bind_principles_and_report_touched_lines() -> None:
+    """All four review skills carry explicit principles-binding outcomes and the touched-lines
+    status block (including trade-off and not-judgeable gloss), while review-prompt stays
+    standalone on its 3-tier scale and clean reviews still keep the touched-lines block.
+
+    Holds docs/adr/20261215-bounded-cold-principles-critique-and-checkable-gates-surfaces-v40.md.
+    """
+    review_specs = (
+        (
+            SKILLS / "review-code" / "SKILL.md",
+            _codex_skill("manifest-dev", "review-code", "SKILL.md"),
+            "../setup-project/references/PRINCIPLES_SKILLS.md",
+            "finding at High, or Critical by consequence",
+            "A yield holds only where evidence beyond the work's or its author's say-so shows its condition.",
+            "on the same call and no change satisfies both, report the trade-off naming both lines rather than silently treating one as yielded or silently failing one.",
+            None,
+            None,
+        ),
+        (
+            SKILLS / "review-design" / "SKILL.md",
+            _codex_skill("manifest-dev", "review-design", "SKILL.md"),
+            "../setup-project/references/PRINCIPLES_SKILLS.md",
+            "finding at High, or Critical by consequence",
+            "A yield holds only where evidence beyond the artifact's or its author's say-so shows its condition.",
+            "and no shape satisfies both, report the trade-off naming both lines rather than silently treating one as yielded or silently failing one.",
+            "not judgeable (the render cannot show this line either way)",
+            "after the findings (or after the clean-artifact statement when there are none)",
+        ),
+        (
+            SKILLS / "review-writing" / "SKILL.md",
+            _codex_skill("manifest-dev", "review-writing", "SKILL.md"),
+            "../setup-project/references/PRINCIPLES_SKILLS.md",
+            "finding at HIGH, or CRITICAL by consequence",
+            "A yield holds only where evidence beyond the draft's or its author's say-so shows its condition.",
+            "and no phrasing satisfies both, report the trade-off naming both lines rather than silently treating one as yielded or silently failing one.",
+            "not judgeable (the text cannot show this line either way)",
+            "after the findings (or after the clean-text statement when there are none)",
+        ),
+        (
+            ROOT
+            / "claude-plugins"
+            / "manifest-dev-tools"
+            / "skills"
+            / "review-prompt"
+            / "SKILL.md",
+            _codex_skill("manifest-dev-tools", "review-prompt", "SKILL.md"),
+            None,
+            "finding at High on the scale below",
+            "A yield holds only where evidence beyond the prompt's or its author's say-so shows its condition.",
+            "and no shape satisfies both, report the trade-off naming both lines rather than silently treating one as yielded or silently failing one.",
+            "not judgeable (the prompt cannot show this line either way)",
+            "after the findings (or after the clean-prompt statement when there are none)",
+        ),
+    )
+    for (
+        src,
+        codex,
+        method_ref,
+        severity_clause,
+        yield_clause,
+        tradeoff_clause,
+        not_judgeable_clause,
+        clean_result_clause,
+    ) in review_specs:
+        for path in (src, codex):
+            raw = path.read_text(encoding="utf-8")
+            text = flat(raw)
+            where = path.relative_to(ROOT)
+            assert "**The project's principles bind.**" in raw, where
+            # Slice the exact binding paragraph so clauses cannot accidentally match elsewhere.
+            bind_tail = raw.split("**The project's principles bind.**", 1)[1]
+            bind_para = flat(bind_tail.split("\n\n", 1)[0].split("\n- **", 1)[0])
+            for clause in (
+                "A line of a principles skill",
+                "in both directions",
+                "A departure is chosen only by a person with authority over the line",
+                severity_clause,
+                yield_clause,
+                tradeoff_clause,
+            ):
+                assert clause in bind_para, f"{where} binding paragraph lost {clause!r}"
+            assert (
+                "authoring the " in bind_para.lower()
+                and "gives no" in bind_para.lower()
+            ), f"{where} binding paragraph lost authoring-gives-no-authority clause"
+            assert "## Project principles (touched lines only)" in raw, where
+            touched_tail = raw.split("## Project principles (touched lines only)", 1)[1]
+            touched_block = flat(touched_tail.split("\n\n", 1)[0])
+            assert "trade-off — [both lines, basis]" in touched_block, where
+            if method_ref is not None:
+                assert method_ref in bind_para, where
+            else:
+                # review-prompt lives in manifest-dev-tools: no cross-plugin path, 3-tier scale only.
+                assert "PRINCIPLES_SKILLS.md" not in text, where
+                assert "Critical" not in text and "CRITICAL" not in text, where
+            if not_judgeable_clause is not None:
+                assert (
+                    "Personal principles apply only on local, non-shared reviews — where they yield silently to repository rules rather than creating a tension — and never on pull requests or shared outputs."
+                    in bind_para
+                ), where
+                assert not_judgeable_clause in touched_block, where
+                assert "omitting untouched lines" in touched_block, where
+            if clean_result_clause is not None:
+                assert clean_result_clause in text, where
+
+
+def test_do_blocks_author_self_waiver_on_principles() -> None:
+    """do explicitly states that authoring gives no authority over a project principle or an
+    applicable local personal principle, that run say-so never shows a yield, and that hard
+    collisions escalate rather than self-amending without source authorization.
+
+    Holds docs/adr/20261215-bounded-cold-principles-critique-and-checkable-gates-surfaces-v40.md.
+    """
+    for path in (
+        SKILLS / "do" / "SKILL.md",
+        _codex_skill("manifest-dev", "do", "SKILL.md"),
+    ):
+        text = flat(path.read_text(encoding="utf-8"))
+        where = path.relative_to(ROOT)
+        for clause in (
+            "Authoring the change gives no authority over a project principle",
+            "or an applicable local personal principle where no repository rule conflicts",
+            "this run's own say-so does not show a yield",
+            "repair an unchosen principle departure, prove its yield from evidence beyond this run's assertion, cite a departure a person with authority chose, amend a conflicting working claim (*Amendments*), or surface a blocker and escalate when two hard obligations genuinely collide without source authorization.",
+        ):
+            assert clause in text, f"{where} lost {clause!r}"
+
+
+def test_v40_principles_skill_shapes_check_substantive_proposals_with_bounded_exit() -> (
+    None
+):
+    """Both project (*The shape*) and user-level (*User-level shape*) emitted templates check
+    substantive proposals before presenting while exempting small calls and disposable reaction
+    drafts and bounding reshape and collision exits.
+
+    Holds docs/adr/20261215-bounded-cold-principles-critique-and-checkable-gates-surfaces-v40.md.
+    """
+    for path in (
+        METHOD,
+        _codex_skill("manifest-dev", "setup-project", "references", METHOD_NAME),
+    ):
+        raw = path.read_text(encoding="utf-8")
+        where = path.relative_to(ROOT)
+        shape = flat(raw.split("## The shape", 1)[1].split("## ", 1)[0])
+        user_shape = flat(raw.split("## User-level principles skills", 1)[1])
+        for section_name, section_text in (
+            ("The shape", shape),
+            ("User-level shape", user_shape),
+        ):
+            for clause in (
+                "Before presenting a substantive proposal, decision, plan or design",
+                "skip small, local or reversible calls and disposable reaction drafts",
+                "check only each fix and what it touches rather than re-sweeping the whole change",
+                "only a structural reshape that introduces a shape no fresh check has seen gets one fresh check",
+                "stop and surface the competing shapes or trade-off, naming the lines involved",
+            ):
+                assert (
+                    clause in section_text
+                ), f"{where} ({section_name}) lost {clause!r}"
+        assert "(a repository rule always wins silently)" in user_shape, where
+        assert "trade-off, naming both principles and the basis" in flat(raw), where

@@ -1,7 +1,7 @@
 # ADR: User-level principles skills use a `personal-` prefix, fall back per area, yield silently to repositories, and stay out of shared outputs
 
 ## Status
-Accepted; amended by 20261211-personal-and-private-direction-loads-only-where-that-setup-exists: the per-area fallback and silent yield of decision 3 live in `setup-project`'s `PRIVATE_SURFACES.md` → *Personal and private direction*, loaded by a trigger in the shared block, rather than in the block itself; the output-channel sentence of decision 4 stays in the block
+Accepted; amended by 20261211-personal-and-private-direction-loads-only-where-that-setup-exists: the per-area fallback and silent yield of decision 3 live in `setup-project`'s `PRIVATE_SURFACES.md` → *Personal and private direction*, loaded by a trigger in the shared block, rather than in the block itself; the output-channel sentence of decision 4 stays in the block; amended by 20261215-bounded-cold-principles-critique-and-checkable-gates-surfaces-v40: `*User-level shape*` widens the local closing fresh-start check to substantive proposals, decisions, plans, and designs with the same small-call, disposable-draft, reshape, and collision bounds while keeping silent repo-wins yield and output-channel privacy intact
 
 ## Area
 Project context

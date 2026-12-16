@@ -233,7 +233,13 @@ full. An evaluator cannot lower a bar; a justified working-claim change follows 
 
 A summary claim is not evidence. Check each finding against the artifact, its source obligation and
 concrete impact, and record it with your disposition and its support. Reject a false, inapplicable,
-resolved or unsupported finding without amending the claim or seeking reviewer agreement. Lack of
+resolved or unsupported finding without amending the claim or seeking reviewer agreement. Authoring
+the change gives no authority over a project principle — or an applicable local personal principle
+where no repository rule conflicts (`../setup-project/references/PRINCIPLES_SKILLS.md`) — and this
+run's own say-so does not show a yield: repair an unchosen principle departure, prove its yield
+from evidence beyond this run's assertion, cite a departure a person with authority chose, amend a
+conflicting working claim (*Amendments*), or surface a blocker and escalate when two hard
+obligations genuinely collide without source authorization. Lack of
 confirmation alone refutes nothing: material uncertainty and necessary missing evidence remain
 unresolved, and a real failure remains owed. A finding that exposes a missing claim is repaired
 through amendment, since absence of a criterion is not a dismissal. If a working claim misstates

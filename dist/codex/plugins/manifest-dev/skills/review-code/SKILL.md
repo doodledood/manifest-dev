@@ -68,7 +68,9 @@ would stop the change shipping.
   or a caller's sourced report of it, is. An unchosen departure is a finding at High, or Critical by
   consequence, whichever dimension reports it, quoting the line and naming the departing code. A
   yield holds only where evidence beyond the work's or its author's say-so shows its condition. The
-  report gives each touched principle's status.
+  report gives each touched principle's status. When two loaded principles genuinely pull against
+  each other on the same call and no change satisfies both, report the trade-off naming both lines
+  rather than silently treating one as yielded or silently failing one.
 - **The project's own rules govern.** Where a rule the user stated or a convention the project
   documents — not a pattern its code merely repeats — differs from a dimension's default, a change
   following it raises no finding except a Critical one, and the report names the rule.
@@ -139,7 +141,7 @@ requirement, or a check that did not run.
 - **Recommended fix**
 
 ## Project principles (touched lines only)
-- [handle or short quote]: followed — [where the change shows it] | yield shown — [evidence] | departure chosen — [who, where] | departs — Finding #N | not judgeable (the work cannot show this line either way)
+- [handle or short quote]: followed — [where the change shows it] | yield shown — [evidence] | departure chosen — [who, where] | trade-off — [both lines, basis] | departs — Finding #N | not judgeable (the work cannot show this line either way)
 
 ## Pre-existing (only when asked)
 - [title] — `file:line` — [the issue, with its trigger or cost] — [recommended fix]

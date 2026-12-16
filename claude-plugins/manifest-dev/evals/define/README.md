@@ -1,5 +1,7 @@
 # define eval suite
 
+**December 15, principle-anchored workflows and surfaces v40.** All suite measurements remain stale. `define/SKILL.md` now binds task-bearing principles directly on owning gates, requires explicit bounded gate coverage across every touched principles skill (never `"diff review"` or unbounded re-sweeps), and names four clean dispositions including principle-vs-principle trade-offs; `define/references/REVIEW.md` audits Manifest shape and gate coverage against loaded principles inside its single cold review. The current-setup fixture in `d23-unfit-recipe-repaired-first` moves to v40. Focused native drives cover multi-area encoding, cold `REVIEW.md` auditing, and non-looping controls separately; no full suite ran for this change.
+
 **December 15, repeated workarounds.** All measurements remain stale. The focused
 `define` drives `parcel-board` and `print-queue` exercise discovery of an existing
 alternative before the plan is set. No suite case covers this choice.

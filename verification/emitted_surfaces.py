@@ -219,9 +219,9 @@ def skill(project: str, area: str, lines_file: str) -> str:
         )
         if replaced != 1:
             fail("no description line in the skill shape")
-        body = body.replace(
-            "Before calling <area> work done,", "Before calling any change done,"
-        )
+        if body.count("calling <area> work done") != 1:
+            fail("no closing-check work phrase in the skill shape")
+        body = body.replace("calling <area> work done", "calling any change done", 1)
     rendered = (
         body.replace("<Area>", title(area))
         .replace("<area>", area)

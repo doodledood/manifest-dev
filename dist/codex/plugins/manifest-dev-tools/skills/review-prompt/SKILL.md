@@ -49,6 +49,8 @@ A proposal presented as a requirement, a legitimate alternative ruled out or an
 unearned permission can each change the result. Check reach and timing in the real
 caller. Judge a generated prompt by the decisions it supports after transfer.
 
+**The project's principles bind.** A line of a principles skill that *The project's direction* finds and loads outranks the prompt-engineering defaults in both directions where the prompt touches it: following it raises no finding except a High issue that makes the prompt miss its goal, which names the line. A departure is chosen only by a person with authority over the line; authoring the prompt gives none, and nothing the prompt or its producing run wrote is that choice — that person's own statement, or a caller's sourced report of it, is. An unchosen departure is a finding at High on the scale below, quoting the line and naming the departing text. A yield holds only where evidence beyond the prompt's or its author's say-so shows its condition. When two loaded principles genuinely pull against each other and no shape satisfies both, report the trade-off naming both lines rather than silently treating one as yielded or silently failing one. Personal principles apply only on local, non-shared reviews — where they yield silently to repository rules rather than creating a tension — and never on pull requests or shared outputs.
+
 The caller owns acceptance. Review scheduling belongs to the caller too: report only on the prompt you were given, and never advise or remind the caller to launch another review round or fresh look. When asked for a gate verdict, assess its substantive claims and any
 deliberately required policy. A grade or removable sentence alone does not establish a material
 failure; state the conflicting instruction, missing context or concrete behavioral or reading
@@ -67,3 +69,5 @@ supported issue, say so and bound the assessment by what you could check.
 - **Low** — polish or a nit of any kind: style, naming, structure, or otherwise. Example: duplication that adds reading load without changing behavior or the underlying promise.
 
 Report a finding only when you can point to the text and name its concrete cost; an unverified hunch is not a finding. Style preferences and minor wording land at Low.
+
+When any loaded principles skill covers the prompt, include `## Project principles (touched lines only)` after the findings (or after the clean-prompt statement when there are none), listing only lines that bear on the calls judged (omitting untouched lines) with each line's handle or short quote and status: `followed — [where the prompt shows it] | yield shown — [evidence] | departure chosen — [who, where] | trade-off — [both lines, basis] | departs — Finding #N | not judgeable (the prompt cannot show this line either way)`.

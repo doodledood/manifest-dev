@@ -44,3 +44,4 @@ says how an update reads and offers them, and when it records the newest.
 - v37 — `changes/v37.md`: the ADR conventions name a change that adds another guard or exception to keep a held decision working as evidence the record could not weigh, so it makes the strong case for raising that record to the person who holds it.
 - v38 — `changes/v38.md`: proven domain models, other responsibilities crossing the same boundary, and work a cut shifts to users.
 - v39 — `changes/v39.md`: domain rules before mechanisms, reuse within a concern, caller wiring, repair scope before diff size, disposable drafts, visible answers and maps of system relationships.
+- v40 — `changes/v40.md`: principles skills' closing check covers substantive proposals, decisions, plans and designs before presenting them, keeping small calls and disposable reaction drafts exempt and bounding post-fix and reshape checks.

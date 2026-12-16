@@ -316,20 +316,38 @@ each one set aside or weakened where it would normally apply, is named in an `AS
 so a reader can tell a Default set aside on purpose from one lost; a Default clearly
 inapplicable to this work is omitted without an entry. The context file's outcome rules —
 naming, structure, architecture — also constrain the shape the Manifest specifies,
-not only which Defaults it drops. The principles skills *The project's direction* loads constrain
-that shape too and outrank a conflicting Default, and a principle the result must not depart from
-becomes a gate citing the skill as its source. Each review skill carrying *The project's direction*
-holds artifact-level principles on its existing gates; an area principles skill those gates do not
-cover — such as process principles on how measurements or work are run — gets a review gate of its
-own. A conflict with a principle left unresolved for an unattended
-caller is encoded on the principle's side, with what was asked in an `(auto)` `ASM-*`; a departure
-the user chose is encoded as asked, its `ASM-*` naming the principle and why
-(`../setup-project/references/PRINCIPLES_SKILLS.md` → *Using one*). Taste
-entries stay weighed per call, as above. Per-repo for
-multi-repo manifests. State what must be true for the artifact's actual users, operators,
+not only which Defaults it drops.
+
+**Encoding loaded principles.** The principles skills *The project's direction* loads constrain the
+Manifest's shape too and outrank a conflicting Default (`../setup-project/references/PRINCIPLES_SKILLS.md`
+→ *Using one*):
+- **Task-bearing principles bind directly.** Any principle that directly constrains this task's
+  architecture, boundaries, or risky calls becomes a `hard` claim (or cited `hard` obligation on an
+  owning gate) naming the skill as its source, so `/do` builds to it from the start rather than
+  meeting it only at late review. Never cite personal principles or private surfaces in shared or
+  pull-request gates; personal principles apply only on local non-shared work for uncovered areas
+  and yield silently to repository rules.
+- **Full touched-area coverage without redundant loops.** Every touched principles skill has
+  explicit gate coverage: artifact-level skills ride activated review skills (`review-code`,
+  `review-design`, `review-writing`, or `review-prompt` when installed — never a vague
+  `"diff review"` that activates no reviewer), and an area principles skill those gates do not cover — such as process principles
+  on how measurements or work are run — gets a review gate of its own naming what to review (never
+  an unbounded re-sweep such as `"until none remain"`, letting `/do`'s own review-completion rule
+  end it).
+- **Clean dispositions on conflicts and yields.** Principle gates are satisfied by following the
+  line, showing its yield on evidence beyond author say-so, recording a departure a person with
+  authority chose (in an `ASM-*` naming the principle and why), or settling a genuine
+  principle-vs-principle trade-off explicitly (first seeking a shape satisfying both; otherwise
+  asking an attended user which governs, or unattended encoding the stronger or more specific line
+  with the tension surfaced first in the digest and an `(auto)` `ASM-*`). A conflict between a
+  request and a principle left unresolved for an unattended caller is encoded on the principle's
+  side, with what was asked in an `(auto)` `ASM-*`.
+
+Taste entries stay weighed per call, as above. Per-repo for multi-repo manifests.
+State what must be true for the artifact's actual users, operators,
 readers and maintainers over its useful life. Keep the task files' applicable review coverage;
 several concerns may share a claim and its Evidence when they judge the same result. A review
-dimension is not a reason for a separate gate. These carry encoder data only —
+dimension is not a reason for a separate gate. Task files carry encoder data only —
 figure-out's own probe files are a separate set this skill never reads, and any
 `tasks/**/references/*.md` is gate-evaluation lookup data, not loaded here.
 A disposable draft made only to get a person's reaction loads no task file — no
