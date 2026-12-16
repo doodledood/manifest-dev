@@ -260,6 +260,8 @@ PART = "<!-- manifest-dev-ranked-backlog-part:"
 BASE = "repos/org/project/issues/"
 URL = "https://github.com/org/project/issues/42#issuecomment-"
 STAMP = "2026-12-14T08:00:00Z"
+EDITED = "2026-12-14T08:02:00Z"
+SKEWED = "2026-12-14T08:02:01Z"
 PIN = 7_000_000_001
 TRAILER = "Bot-authored: Planning bot (daily).\nAudit-id: release-4\n"
 
@@ -276,6 +278,7 @@ def comment(key: int, body: str, **changes: Any) -> dict[str, Any]:
             "createdAt": STAMP,
             "updatedAt": STAMP,
             "isMinimized": False,
+            "userContentEdits": {"totalCount": 0, "nodes": []},
         },
         **changes,
     )
@@ -290,6 +293,36 @@ class Venue:
         self.reads = 0
         self.members = [7, 8]
         self.issue_body = ""
+        self.updated = EDITED
+
+    def edit(self, body: str, actor: str = "planner") -> None:
+        root = self.comments[PIN]
+        history = root["userContentEdits"]
+        if not history["totalCount"]:
+            # GitHub adds the original revision on the first edit.
+            history["nodes"].append(
+                {
+                    "id": "original",
+                    "editedAt": STAMP,
+                    "editor": root["author"],
+                    "deletedAt": None,
+                }
+            )
+            history["totalCount"] = 1
+        history["totalCount"] += 1
+        latest = {
+            "id": f"edit-{history['totalCount']}",
+            "editedAt": EDITED,
+            "editor": {"login": actor},
+            "deletedAt": None,
+        }
+        history["nodes"] = [latest, history["nodes"][0]]
+        root.update(
+            body=body,
+            editor={"login": actor},
+            updatedAt=self.updated,
+            lastEditedAt=EDITED,
+        )
 
     def query(self, query: str, variables: dict[str, Any]) -> dict[str, Any]:
         assert (variables["owner"], variables["name"]) == ("org", "project")
@@ -318,6 +351,9 @@ class Venue:
                     "body",
                     "url",
                     "pageInfo",
+                    "userContentEdits(first:2)",
+                    "editedAt",
+                    "deletedAt",
                 )
             )
             if not variables["cursor"]:
@@ -326,6 +362,12 @@ class Venue:
                     self.comments[PIN]["body"] += "another edit"
                 if self.fail == "earlier notice" and self.reads == 3:
                     self.comments[2] = comment(2, NOTICE)
+                if self.fail == "late restore" and self.reads == 5:
+                    saved = self.comments[PIN]["body"]
+                    self.edit("foreign update", "colleague")
+                    self.edit(saved)
+                if self.fail == "late change" and self.reads == 4:
+                    self.edit("foreign update", "colleague")
             nodes = list(self.comments.values())
         else:
             assert "page: issues(states:[OPEN]" in query or "page: subIssues" in query
@@ -397,12 +439,14 @@ class Venue:
             else:
                 assert method == "PATCH" and path == BASE + f"comments/{PIN}"
                 key = PIN
-                self.comments[key].update(
-                    body=body,
-                    editor={"login": "planner"},
-                    updatedAt=STAMP,
-                    lastEditedAt=STAMP,
-                )
+                if self.fail == "intervening edit":
+                    self.edit("foreign update", "colleague")
+                self.edit(body)
+                if self.fail == "restored":
+                    self.edit("foreign update", "colleague")
+                    self.edit(body)
+                if self.fail == "foreign readback":
+                    self.edit(body, "colleague")
             self.changes.append((method, key, body))
             if self.fail == "lost response" and body.startswith(ROOT):
                 raise subprocess.CalledProcessError(1, args, stderr=b"private token")
@@ -412,6 +456,11 @@ class Venue:
                 self.comments[key]["body"] += "damage"
             result = {
                 "id": key,
+                "updated_at": (
+                    STAMP
+                    if self.fail == "wrong receipt"
+                    else self.comments[key]["updatedAt"]
+                ),
                 "html_url": URL + str(key),
                 "body": body,
                 "user": {"login": "planner"},
@@ -531,6 +580,144 @@ def test_update_and_reject_stale_plan(venue: Venue) -> None:
     assert venue.changes[1] == ("PATCH", PIN, expected)
     venue.cli(plan(), rev, error="stale")
     assert len(venue.changes) == 3
+
+
+@pytest.mark.parametrize("updated", [SKEWED, "2026-12-14T08:01:59Z", EDITED])
+def test_owned_edit_readback(venue: Venue, updated: str) -> None:
+    rev = existing(venue)
+    venue.updated = updated
+    assert venue.cli(plan(), rev)[0] == f"github:42/{PIN}\n"
+    assert venue.cli()[0] == run(plan())
+    assert [method for method, _, _ in venue.changes] == ["POST", "PATCH", "DELETE"]
+    assert set(venue.comments) == {PIN}
+
+    # A second edit in the same second must follow the reviewed edit ID.
+    _, revision = venue.cli()
+    data = plan()
+    data["rows"][0][1] = "New plan: Updated evidence"
+    assert venue.cli(data, revision)[0] == f"github:42/{PIN}\n"
+    assert venue.cli()[0] == run(data)
+
+
+def test_same_record_needs_no_new_edit(venue: Venue) -> None:
+    rev = existing(venue)
+    venue.updated = SKEWED
+    venue.cli(plan(), rev)
+    _, revision = venue.cli()
+    venue.changes.clear()
+    assert venue.cli(plan(), revision)[0] == f"github:42/{PIN}\n"
+    assert venue.cli()[1] == revision
+    assert [method for method, _, _ in venue.changes] == ["POST", "DELETE"]
+
+    venue.reads = 0
+    venue.fail = "late change"
+    venue.updated = EDITED
+    venue.cli(plan(), revision, error="changed")
+    assert venue.comments[PIN]["body"] == "foreign update"
+    assert set(venue.comments) == {PIN}
+
+
+@pytest.mark.parametrize("actor", ["stranger", "colleague"])
+def test_skew_cannot_authorize_another_editor(venue: Venue, actor: str) -> None:
+    rev = existing(venue)
+    venue.updated = SKEWED
+    venue.edit(run(example()), actor)
+    venue.cli(error="unverifiable")
+    venue.cli(plan(), rev, error="unverifiable")
+    assert not venue.changes
+
+
+@pytest.mark.parametrize("count", [2, 0, False])
+def test_missing_editor_cannot_hide_same_second_change(
+    venue: Venue, count: int
+) -> None:
+    existing(venue)
+    venue.edit(run(example()))
+    root = venue.comments[PIN]
+    root.update(editor=None, lastEditedAt=None, updatedAt=STAMP)
+    root["userContentEdits"]["totalCount"] = count
+    if count is False:
+        root["userContentEdits"]["nodes"] = []
+    venue.cli(error="unverifiable")
+    assert not venue.changes
+
+
+@pytest.mark.parametrize(
+    "fault",
+    [
+        "missing",
+        "foreign",
+        "wrong time",
+        "deleted",
+        "no id",
+        "incomplete",
+        "old edit",
+        "invalid date",
+    ],
+)
+def test_skew_requires_matching_latest_edit(venue: Venue, fault: str) -> None:
+    existing(venue)
+    venue.updated = SKEWED
+    venue.edit(run(example()))
+    root = venue.comments[PIN]
+    history = root["userContentEdits"]
+    latest = history["nodes"][0]
+    if fault == "missing":
+        root["userContentEdits"] = None
+    elif fault == "foreign":
+        latest["editor"] = {"login": "colleague"}
+    elif fault == "wrong time":
+        latest["editedAt"] = SKEWED
+    elif fault == "deleted":
+        latest["deletedAt"] = SKEWED
+    elif fault == "no id":
+        latest["id"] = ""
+    elif fault == "incomplete":
+        history["nodes"].pop()
+    elif fault == "old edit":
+        root["lastEditedAt"] = latest["editedAt"] = "2026-12-14T07:59:59Z"
+    else:
+        root["lastEditedAt"] = latest["editedAt"] = "2026-12-32T08:02:00Z"
+    venue.cli(error="Cannot verify")
+    assert not venue.changes
+
+
+@pytest.mark.parametrize("updated", [SKEWED, EDITED])
+def test_restored_bytes_are_a_stale_review(venue: Venue, updated: str) -> None:
+    existing(venue)
+    venue.updated = updated
+    old = run(example())
+    venue.edit(old)
+    _, rev = venue.cli()
+    venue.edit("another record", "colleague")
+    venue.edit(old)
+    venue.cli(plan(), rev, error="stale")
+    assert not venue.changes
+
+
+@pytest.mark.parametrize(
+    "fault",
+    [
+        "intervening edit",
+        "restored",
+        "late restore",
+        "foreign readback",
+        "wrong receipt",
+    ],
+)
+@pytest.mark.parametrize("updated", [SKEWED, EDITED])
+def test_uncertain_revision_keeps_writer_notice(
+    venue: Venue, fault: str, updated: str
+) -> None:
+    existing(venue)
+    venue.updated = updated
+    venue.edit(run(example()))
+    _, rev = venue.cli()
+    venue.reads = 0
+    venue.fail = fault
+    venue.cli(plan(), rev, error="Keep notice")
+    assert [method for method, _, _ in venue.changes] == ["POST", "PATCH"]
+    assert venue.comments[PIN + 1]["body"].startswith(NOTICE)
 
 
 @pytest.mark.parametrize(

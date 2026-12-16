@@ -1,13 +1,25 @@
-"""Project opt-in and the plain trailer block shared by all record operations."""
+"""Project opt-in, timestamps and plain trailers shared by record operations."""
 
 from __future__ import annotations
 
 import re
 from collections.abc import Iterator
+from datetime import datetime
 from html.entities import html5
 from pathlib import Path
 
 ROOT = "<!-- manifest-dev-ranked-backlog -->"
+
+
+def timestamp(value: object) -> str:
+    fmt = "%Y-%m-%dT%H:%M:%SZ"
+    if isinstance(value, str):
+        try:
+            if datetime.strptime(value, fmt).strftime(fmt) == value:
+                return value
+        except ValueError:
+            pass
+    raise ValueError("expected a UTC timestamp with seconds")
 
 
 def bare_lines(text: str) -> Iterator[str]:
