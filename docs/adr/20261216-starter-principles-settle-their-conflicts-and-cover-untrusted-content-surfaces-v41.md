@@ -38,10 +38,11 @@ Setup offers nine sets of starter principles, and a project can accept all of th
   a right result for its route.
 
 Eight fresh readers decided 20 short cases, four with the old lines and four with the new. The
-intended answers were written first. With the new lines all four readers met them on 19 cases. On
-the other, about using a scheduler when a job queue is already planned, two of the four still named
-a line they could not satisfy, so that edit was dropped and that conflict stays. The cases that
-still apply are kept as `starter-lines-decide`, with its results. With the old lines, all four held
+intended answers were written first. With the new lines all four readers chose the intended action
+on 19 cases, though on the one-off script all four still named **Show the bug failing before the
+fix** as a line they did not satisfy. On the other, about using a scheduler when a job queue is
+already planned, all four brought the queue in early and two named a line they could not satisfy,
+so that edit was dropped and that conflict stays. The cases that still apply are kept as `starter-lines-decide`, with its results. With the old lines, all four held
 their own model calls for approval, all four asked for a regression test on a one-off script, and
 three of the four read a chat user's own request as forbidden.
 
