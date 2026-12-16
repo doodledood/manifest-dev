@@ -171,6 +171,7 @@ def test_every_version_says_what_projects_gain() -> None:
 # Holds in part docs/adr/20261215-lead-with-the-answer-and-decisive-caveats.md.
 # Holds in part docs/adr/20261215-map-relationships-before-explaining-a-system.md.
 # Holds in part docs/adr/20261215-bounded-cold-principles-critique-and-checkable-gates-surfaces-v40.md.
+# Holds in part docs/adr/20261216-starter-principles-settle-their-conflicts-and-cover-untrusted-content-surfaces-v41.md.
 def test_latest_version_matches_what_setup_project_emits() -> None:
     latest_number, _, latest_digest = versions()[-1]
     current = emitted_digest()

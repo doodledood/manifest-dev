@@ -80,6 +80,12 @@ SPEND_LINE = (
     "spends more money waits for a named person",
     "one that spends less is not held for that reason alone",
 )
+# The shipped starter line also keeps the ruling's limit: only billing beyond a run's own model use
+# waits (docs/adr/20261216-starter-principles-settle-their-conflicts-and-cover-untrusted-content-surfaces-v41.md).
+STARTER_SPEND_LINE = (
+    "adds to what the project or its owner is billed beyond the run's own model use waits for a named person",
+    "one that spends less is not held for that reason alone",
+)
 
 # Each surface, and the clause groups each must hold, every group inside one unit.
 GROUPS: dict[str, tuple[tuple[str, ...], ...]] = {
@@ -233,7 +239,7 @@ GROUPS: dict[str, tuple[tuple[str, ...], ...]] = {
     ),
     "CONTEXT.md": ((*SHORT, *MEANS_SHORT, "checked before proposing"),),
     f"{SKILLS}/setup-project/references/starter-principles/working-practice.md": (
-        SPEND_LINE,
+        STARTER_SPEND_LINE,
     ),
     ".claude/skills/working-practice-principles/SKILL.md": (SPEND_LINE,),
     # Each audit offers the rejection record after its read-only pass.

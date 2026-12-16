@@ -1,7 +1,7 @@
 # ADR: Scale optional review and polish to intended use
 
 ## Status
-Accepted
+Accepted — amended by 20261216-starter-principles-settle-their-conflicts-and-cover-untrusted-content-surfaces-v41 for work used once and then thrown away
 
 ## Area
 Project context

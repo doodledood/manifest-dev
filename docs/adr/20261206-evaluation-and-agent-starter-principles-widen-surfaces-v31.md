@@ -1,7 +1,7 @@
 # ADR: Evaluation and agent starter principles widen for scoring isolation, sample power, evaluator versioning, clean aborts, and model switches (surfaces v31)
 
 ## Status
-Accepted
+Accepted — amended by 20261216-starter-principles-settle-their-conflicts-and-cover-untrusted-content-surfaces-v41 for the run-count exception and for trying a new model without old workarounds
 
 ## Area
 Project context
