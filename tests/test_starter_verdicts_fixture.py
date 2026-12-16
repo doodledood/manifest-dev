@@ -42,6 +42,8 @@ LATER_LINES = (
     "Reports end at the destination",
     "Verify external schemas before documenting them",
     "Keep caller-specific choices and vocabulary with the caller",
+    "Check interfaces at their source",
+    "Score the result, not the route",
 )
 
 

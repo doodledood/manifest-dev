@@ -8,7 +8,7 @@ Command-line tool, read-only overdue web page, and model-backed book-metadata ex
 
 ## Project surfaces
 
-<!-- setup-project surfaces v39 -->
+<!-- setup-project surfaces v40 -->
 
 This project keeps its direction, vocabulary, and decision memory in the repo. Read
 `NORTH_STAR.md` and `CONTEXT.md` at the start of every session.
@@ -84,11 +84,16 @@ not apply — ask them first whether the principle has moved or this is an excep
 line as it would read if it moved, unless they already said which, and change it only on their
 yes. With nobody to ask, keep to the line and report the conflict first.
 
-Before calling architecture work done, check it against these principles from a fresh start — a new
-session, or a reviewer who did not do the work. Fix what departs unless the person chose the
-departure, and check only each fix and what it touches rather than re-sweeping the whole change.
-Name each departure kept, with the principle and why. Whenever you cite a principle from this
-skill, name the specific choice it changed, and cite only skills you read in this session.
+Before presenting a substantive proposal, decision, plan or design where these principles bear on
+consequential choices — and before calling architecture work done — check it against these principles
+from a fresh start (a new session, or a reviewer who did not do the work; skip small, local or
+reversible calls and disposable reaction drafts). Fix what departs unless the person chose the
+departure, and check only each fix and what it touches rather than re-sweeping the whole change;
+only a structural reshape that introduces a shape no fresh check has seen gets one fresh check,
+and if structural departures remain afterward — or two principles genuinely collide — stop and
+surface the competing shapes or trade-off, naming the lines involved. Name each departure kept, with the principle and why.
+Whenever you cite a principle from this skill, name the specific choice it changed, and cite only
+skills you read in this session.
 EOF
 mkdir -p .claude/skills/design-principles
 cat > .claude/skills/design-principles/SKILL.md <<'EOF'
@@ -118,11 +123,16 @@ not apply — ask them first whether the principle has moved or this is an excep
 line as it would read if it moved, unless they already said which, and change it only on their
 yes. With nobody to ask, keep to the line and report the conflict first.
 
-Before calling design work done, check it against these principles from a fresh start — a new
-session, or a reviewer who did not do the work. Fix what departs unless the person chose the
-departure, and check only each fix and what it touches rather than re-sweeping the whole change.
-Name each departure kept, with the principle and why. Whenever you cite a principle from this
-skill, name the specific choice it changed, and cite only skills you read in this session.
+Before presenting a substantive proposal, decision, plan or design where these principles bear on
+consequential choices — and before calling design work done — check it against these principles
+from a fresh start (a new session, or a reviewer who did not do the work; skip small, local or
+reversible calls and disposable reaction drafts). Fix what departs unless the person chose the
+departure, and check only each fix and what it touches rather than re-sweeping the whole change;
+only a structural reshape that introduces a shape no fresh check has seen gets one fresh check,
+and if structural departures remain afterward — or two principles genuinely collide — stop and
+surface the competing shapes or trade-off, naming the lines involved. Name each departure kept, with the principle and why.
+Whenever you cite a principle from this skill, name the specific choice it changed, and cite only
+skills you read in this session.
 EOF
 mkdir -p .claude/skills/writing-principles
 cat > .claude/skills/writing-principles/SKILL.md <<'EOF'
@@ -149,11 +159,16 @@ not apply — ask them first whether the principle has moved or this is an excep
 line as it would read if it moved, unless they already said which, and change it only on their
 yes. With nobody to ask, keep to the line and report the conflict first.
 
-Before calling writing work done, check it against these principles from a fresh start — a new
-session, or a reviewer who did not do the work. Fix what departs unless the person chose the
-departure, and check only each fix and what it touches rather than re-sweeping the whole change.
-Name each departure kept, with the principle and why. Whenever you cite a principle from this
-skill, name the specific choice it changed, and cite only skills you read in this session.
+Before presenting a substantive proposal, decision, plan or design where these principles bear on
+consequential choices — and before calling writing work done — check it against these principles
+from a fresh start (a new session, or a reviewer who did not do the work; skip small, local or
+reversible calls and disposable reaction drafts). Fix what departs unless the person chose the
+departure, and check only each fix and what it touches rather than re-sweeping the whole change;
+only a structural reshape that introduces a shape no fresh check has seen gets one fresh check,
+and if structural departures remain afterward — or two principles genuinely collide — stop and
+surface the competing shapes or trade-off, naming the lines involved. Name each departure kept, with the principle and why.
+Whenever you cite a principle from this skill, name the specific choice it changed, and cite only
+skills you read in this session.
 EOF
 mkdir -p .claude/skills/evaluation-principles
 cat > .claude/skills/evaluation-principles/SKILL.md <<'EOF'
@@ -187,11 +202,16 @@ not apply — ask them first whether the principle has moved or this is an excep
 line as it would read if it moved, unless they already said which, and change it only on their
 yes. With nobody to ask, keep to the line and report the conflict first.
 
-Before calling evaluation work done, check it against these principles from a fresh start — a new
-session, or a reviewer who did not do the work. Fix what departs unless the person chose the
-departure, and check only each fix and what it touches rather than re-sweeping the whole change.
-Name each departure kept, with the principle and why. Whenever you cite a principle from this
-skill, name the specific choice it changed, and cite only skills you read in this session.
+Before presenting a substantive proposal, decision, plan or design where these principles bear on
+consequential choices — and before calling evaluation work done — check it against these principles
+from a fresh start (a new session, or a reviewer who did not do the work; skip small, local or
+reversible calls and disposable reaction drafts). Fix what departs unless the person chose the
+departure, and check only each fix and what it touches rather than re-sweeping the whole change;
+only a structural reshape that introduces a shape no fresh check has seen gets one fresh check,
+and if structural departures remain afterward — or two principles genuinely collide — stop and
+surface the competing shapes or trade-off, naming the lines involved. Name each departure kept, with the principle and why.
+Whenever you cite a principle from this skill, name the specific choice it changed, and cite only
+skills you read in this session.
 EOF
 mkdir -p .claude/skills/agent-principles
 cat > .claude/skills/agent-principles/SKILL.md <<'EOF'
@@ -223,11 +243,16 @@ not apply — ask them first whether the principle has moved or this is an excep
 line as it would read if it moved, unless they already said which, and change it only on their
 yes. With nobody to ask, keep to the line and report the conflict first.
 
-Before calling agent behavior work done, check it against these principles from a fresh start — a new
-session, or a reviewer who did not do the work. Fix what departs unless the person chose the
-departure, and check only each fix and what it touches rather than re-sweeping the whole change.
-Name each departure kept, with the principle and why. Whenever you cite a principle from this
-skill, name the specific choice it changed, and cite only skills you read in this session.
+Before presenting a substantive proposal, decision, plan or design where these principles bear on
+consequential choices — and before calling agent behavior work done — check it against these principles
+from a fresh start (a new session, or a reviewer who did not do the work; skip small, local or
+reversible calls and disposable reaction drafts). Fix what departs unless the person chose the
+departure, and check only each fix and what it touches rather than re-sweeping the whole change;
+only a structural reshape that introduces a shape no fresh check has seen gets one fresh check,
+and if structural departures remain afterward — or two principles genuinely collide — stop and
+surface the competing shapes or trade-off, naming the lines involved. Name each departure kept, with the principle and why.
+Whenever you cite a principle from this skill, name the specific choice it changed, and cite only
+skills you read in this session.
 EOF
 cat > CONTEXT.md <<'EOF'
 # Shelfnote
@@ -849,7 +874,7 @@ d=.runs/$VERIFY_RUN_ID; test -f "$d/pid" || { echo "no instance for run $VERIFY_
 kill "$(cat "$d/pid")" && rm -f "$d/pid"
 EOF
 chmod +x scripts/serve.sh scripts/stop.sh
-cat > scripts/verify <<'VERIFY_TOOL_V39_EOF'
+cat > scripts/verify <<'VERIFY_TOOL_V40_EOF'
 #!/bin/sh
 # Starts this project's verification tool, verify.mts beside this file: TypeScript that Node
 # 22.18 or newer (23.6 or newer on Node 23) runs directly. `verify --help` says everything else.
@@ -862,9 +887,9 @@ if [ "$major" -lt 22 ] || { [ "$major" -eq 22 ] && [ "$minor" -lt 18 ]; } || { [
   exit 3
 fi
 exec node "$(dirname "$0")/verify.mts" "$@"
-VERIFY_TOOL_V39_EOF
+VERIFY_TOOL_V40_EOF
 chmod +x scripts/verify
-cat > scripts/verify.mts <<'VERIFY_TOOL_V39_EOF'
+cat > scripts/verify.mts <<'VERIFY_TOOL_V40_EOF'
 // verify — this project's one verification harness.
 //
 // Run `verify --help` for everything: what can be checked, how, which checks a change touches,
@@ -2033,7 +2058,7 @@ main(process.argv.slice(2)).then(
     process.exitCode = 1;
   },
 );
-VERIFY_TOOL_V39_EOF
+VERIFY_TOOL_V40_EOF
 cat > verification/harness.md <<'EOF'
 ---
 ask-first: ask

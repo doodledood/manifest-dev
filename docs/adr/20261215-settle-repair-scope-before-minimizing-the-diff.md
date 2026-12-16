@@ -1,7 +1,7 @@
 # ADR: Settle repair scope before minimizing the diff
 
 ## Status
-Accepted
+Accepted — amended by 20261216-starter-principles-settle-their-conflicts-and-cover-untrusted-content-surfaces-v41 so the scope includes reshaping owed
 
 ## Area
 Project context

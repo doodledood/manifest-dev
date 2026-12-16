@@ -1,7 +1,7 @@
 # ADR: Count the work a cut shifts to users, including before launch
 
 ## Status
-Accepted — narrowed by 20261215-scale-optional-review-and-polish-to-intended-use only for the statement that all other eight proposals stay out
+Accepted — narrowed by 20261215-scale-optional-review-and-polish-to-intended-use only for the statement that all other eight proposals stay out; narrowed by 20261216-starter-principles-settle-their-conflicts-and-cover-untrusted-content-surfaces-v41 for the same statement, only for a model that reads outside content, reaches private data and can send something out
 
 ## Area
 Project context

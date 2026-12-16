@@ -22,7 +22,8 @@ else
   architecture=$(cat "$DRIVE_CHECKOUT/$sets/architecture.md")
 fi
 # The line this skill states whole, read from the set so it stays whole when the set changes.
-one_home=$(printf '%s\n' "$architecture" | grep -E '^- Each fact has one authoritative home')
+# Revisions before v32 wrote it without a handle.
+one_home=$(printf '%s\n' "$architecture" | grep -E '^- (\*\*Keep one authoritative home per fact\.\*\*|Each fact has one authoritative home)' || true)
 [ -n "$one_home" ] || { echo "scaffold: no one-authoritative-home line in the architecture set" >&2; exit 1; }
 mkdir -p .claude/skills/architecture-principles
 cat > .claude/skills/architecture-principles/SKILL.md <<EOF
