@@ -883,7 +883,7 @@ def test_read_rejects_missing_or_unsafe_stored_trailers(venue: Venue) -> None:
 
 
 def test_empty_order_and_size_boundary(venue: Venue) -> None:
-    data = dict(plan(), pending={}, rows=[], open={})
+    data: dict[str, Any] = dict(plan(), pending={}, rows=[], open={})
     venue.members = []
     venue.cli(data)
     configure(PIN + 2)
@@ -895,7 +895,7 @@ def test_comment_limit_and_cleanup_of_superseded_parts(
     venue: Venue, length: int
 ) -> None:
     rev = existing(venue)
-    data = dict(plan(), pending={})
+    data: dict[str, Any] = dict(plan(), pending={})
     data["rows"][1][1] += "x" * (length - len(run(data)))
     venue.cli(data, rev)
     saved, rev = venue.cli()

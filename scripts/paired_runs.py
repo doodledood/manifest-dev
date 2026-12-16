@@ -338,9 +338,12 @@ def _tokens(event: dict[str, Any], *, inputs_only: bool = False) -> int | None:
     ]
     if not inputs_only:
         counts.append(usage.get("output_tokens"))
-    if any(type(n) is not int or n < 0 for n in counts):
-        return None
-    return int(sum(counts))
+    total = 0
+    for n in counts:
+        if type(n) is not int or n < 0:
+            return None
+        total += n
+    return total
 
 
 def _model_calls(events: Iterable[dict[str, Any]]) -> list[tuple[datetime, int]] | None:
