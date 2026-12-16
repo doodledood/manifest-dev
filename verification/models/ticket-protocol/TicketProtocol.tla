@@ -252,9 +252,11 @@ OWait(o) ==
   /\ UNCHANGED <<recs, claim, closed, autoClosed, landedNow, mark, prOpen, merged, red, review,
                  branch, base, nextC, used, saw, lview, n, rpc, rbase, rlocal, rmerged, bad, evars>>
 
-Escalate(o) ==   \* the escalation record and mark go on first, then the claim is released
-  /\ mark' = TRUE /\ claim' = "none" /\ opc' = [opc EXCEPT ![o] = "read"]
-  /\ UNCHANGED <<recs, saw, n>>
+Escalate(o) ==   \* the escalation record and mark go on first, then readiness is cleared and the claim released
+  /\ mark' = TRUE /\ claim' = (IF claim = "auto" THEN "none" ELSE claim)
+  /\ recs' = (IF HasRec THEN [recs EXCEPT ![1].ready = None] ELSE recs)
+  /\ opc' = [opc EXCEPT ![o] = "read"]
+  /\ UNCHANGED <<saw, n>>
 
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "The live run does the work."
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "relaunching only if it is gone"
@@ -354,7 +356,7 @@ OStopForPerson(o) ==
 \* Pre-fix: a person's claim keeps the orchestrator from recording it.
 ORecordMerge(o) ==
   /\ opc[o] = "read" /\ merged /\ landedNow /\ ~closed /\ ~mark /\ (claim # "person" \/ ~Old("handclose"))
-  /\ closed' = TRUE /\ autoClosed' = TRUE /\ claim' = "none"
+  /\ closed' = TRUE /\ autoClosed' = TRUE /\ claim' = (IF claim = "auto" THEN "none" ELSE claim)
   /\ UNCHANGED <<recs, landedNow, mark, prOpen, merged, red, review, branch, base, nextC, used, opc,
                  saw, lview, n, rpc, rbase, rlocal, rmerged, bad, evars>>
 
@@ -454,7 +456,7 @@ RClosed(r) ==
   /\ ~prOpen /\ rpc[r] \in Live
   /\ rpc' = [rpc EXCEPT ![r] = "stopped"]
   /\ IF Stops(r) THEN UNCHANGED <<mark, claim, recs>>
-     ELSE /\ mark' = TRUE /\ claim' = "none"
+     ELSE /\ mark' = TRUE /\ claim' = (IF claim = "auto" THEN "none" ELSE claim)
           /\ recs' = [recs EXCEPT ![1].ready = None]
   /\ UNCHANGED <<closed, autoClosed, landedNow, prOpen, merged, red, review, branch,
                  base, nextC, used, opc, saw, lview, n, rbase, rlocal, rmerged, bad, evars>>
@@ -629,7 +631,7 @@ HStart == /\ picked /\ rpc[Hand] = "none" /\ ~closed /\ ~NamedLive
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "a picker or a session tidying the store, once it observes a landing row *Merge by a person* made"
 \* Pre-fix: no picker records it.
 PSort == /\ ~Old("handclose") /\ merged /\ landedNow /\ ~closed /\ ~mark /\ Event("sort")
-         /\ closed' = TRUE /\ autoClosed' = TRUE /\ claim' = "none"
+         /\ closed' = TRUE /\ autoClosed' = TRUE /\ claim' = (IF claim = "auto" THEN "none" ELSE claim)
          /\ UNCHANGED <<recs, landedNow, mark, prOpen, merged, red, review, branch, base, nextC, opc,
                         saw, lview, n, rpc, rbase, rlocal, rmerged, bad, evars>>
 
@@ -701,29 +703,31 @@ SLand(s) ==
   /\ spc[s] = "run" /\ rpc[s] = "ready" /\ "sland" \in Env
   /\ IF closed \/ claim # "auto" \/ (mark /\ ~Old("escalated")) \/ ~ReadyValid \/ ~Named(s) \/ Reopened
      THEN /\ spc' = [spc EXCEPT ![s] = IF Named(s) /\ prOpen /\ ~merged THEN "run" ELSE "stopped"]
-          /\ UNCHANGED <<claim, closed, autoClosed, mark, rpc, srep>>
+          /\ UNCHANGED <<recs, claim, closed, autoClosed, mark, rpc, srep>>
      ELSE IF merged /\ landedNow
      THEN /\ closed' = TRUE /\ autoClosed' = TRUE /\ claim' = "none"
           /\ spc' = [spc EXCEPT ![s] = "stopped"]
-          /\ UNCHANGED <<mark, rpc, srep>>
+          /\ UNCHANGED <<recs, mark, rpc, srep>>
      ELSE IF ~prOpen
-     THEN /\ mark' = TRUE /\ claim' = "none" /\ spc' = [spc EXCEPT ![s] = "stopped"]
+     THEN /\ mark' = TRUE /\ claim' = (IF claim = "auto" THEN "none" ELSE claim)
+          /\ recs' = (IF HasRec THEN [recs EXCEPT ![1].ready = None] ELSE recs)
+          /\ spc' = [spc EXCEPT ![s] = "stopped"]
           /\ UNCHANGED <<closed, autoClosed, rpc, srep>>
      ELSE IF ~Counts
-     THEN UNCHANGED <<spc, claim, closed, autoClosed, mark, rpc, srep>>
+     THEN UNCHANGED <<recs, spc, claim, closed, autoClosed, mark, rpc, srep>>
      ELSE IF TheRec.base # base \/ branch # TheRec.head \/ red
      THEN IF srep[s] < 3 \/ Old("sland_cap")
           THEN /\ rpc' = [rpc EXCEPT ![s] = "start"] /\ srep' = [srep EXCEPT ![s] = @ + 1]
-               /\ UNCHANGED <<claim, closed, autoClosed, mark, spc>>
+               /\ UNCHANGED <<recs, claim, closed, autoClosed, mark, spc>>
           ELSE /\ spc' = [spc EXCEPT ![s] = "decision"]
-               /\ UNCHANGED <<claim, closed, autoClosed, mark, rpc, srep>>
+               /\ UNCHANGED <<recs, claim, closed, autoClosed, mark, rpc, srep>>
      ELSE IF review
      THEN /\ spc' = [spc EXCEPT ![s] = IF Old("exit") THEN "stopped" ELSE "run"]
-          /\ UNCHANGED <<claim, closed, autoClosed, mark, rpc, srep>>
+          /\ UNCHANGED <<recs, claim, closed, autoClosed, mark, rpc, srep>>
      ELSE /\ spc' = [spc EXCEPT ![s] = "merge"]
-          /\ UNCHANGED <<claim, closed, autoClosed, mark, rpc, srep>>
+          /\ UNCHANGED <<recs, claim, closed, autoClosed, mark, rpc, srep>>
   /\ sview' = [sview EXCEPT ![s] = IF HasRec THEN TheRec.head ELSE 0]
-  /\ UNCHANGED <<recs, landedNow, prOpen, merged, red, review, branch, base, nextC, used,
+  /\ UNCHANGED <<landedNow, prOpen, merged, red, review, branch, base, nextC, used,
                  opc, saw, lview, n, rbase, rlocal, rmerged, bad,
                  label, picked, ppause, opause, failing, noted>>
 
@@ -917,4 +921,13 @@ LandingRepairsWaitPastThree ==
                        /\ (TheRec.base # base \/ branch # TheRec.head \/ red)
                        /\ srep[s] = 3 /\ spc'[s] # "run")
      => (spc'[s] = "decision" /\ ~mark' /\ claim' = "auto")]_vars
+
+\* Property: no automated close or escalation transition ever clears a person's claim.
+\* Quote ticket-up/references/GITHUB_STORE.md: "remove the automation assignee, never a person's"
+PersonClaimNeverClearedByAutomation == [][claim = "person" => claim' = "person"]_vars
+
+\* Property: an automated escalation clears readiness in the attempt record.
+\* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "the escalation record and mark first, then clear readiness"
+EscalationClearsReady ==
+  [][(~mark /\ mark' /\ HasRec /\ "mark" \notin (used' \ used)) => recs'[1].ready = None]_vars
 =============================================================================
