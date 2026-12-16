@@ -6,10 +6,10 @@ import argparse
 import json
 import re
 import sys
-from datetime import date, datetime
+from datetime import date
 from pathlib import Path
 
-from policy import ROOT, settings, trailers
+from policy import ROOT, settings, timestamp, trailers
 
 
 def unique(pairs: list[tuple[str, object]]) -> dict[str, object]:
@@ -42,18 +42,6 @@ def pair(value: object) -> tuple[str, str]:
     if not isinstance(value, list) or len(value) != 2:
         raise ValueError("expected a pair")
     return line(value[0]), line(value[1])
-
-
-def timestamp(value: object) -> str:
-    text = line(value)
-    fmt = "%Y-%m-%dT%H:%M:%SZ"
-    try:
-        valid = datetime.strptime(text, fmt).strftime(fmt) == text
-    except ValueError:
-        valid = False
-    if not valid:
-        raise ValueError("expected a UTC timestamp with seconds")
-    return text
 
 
 def render(data: dict[str, object]) -> str:

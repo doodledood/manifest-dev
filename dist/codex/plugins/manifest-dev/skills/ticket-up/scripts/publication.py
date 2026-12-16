@@ -13,7 +13,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 from typing import Any
 
-from policy import ROOT, bare_lines, separate
+from policy import ROOT, bare_lines, separate, timestamp
 
 WRITER = "<!-- manifest-dev-rank-writer -->"
 LIMIT = 65536
@@ -22,7 +22,10 @@ COMMENTS = """
     page: comments(first:100, after:$cursor) {
       totalCount pageInfo { hasNextPage endCursor }
       nodes { fullDatabaseId url body createdAt updatedAt lastEditedAt isMinimized
-              author { login } editor { login } }
+              author { login } editor { login }
+              userContentEdits(first:2) {
+                totalCount nodes { id editedAt deletedAt editor { login } }
+              } }
     }
   }
 """
@@ -69,10 +72,23 @@ class Comment:
     created: str
     updated: str
     edited: str | None
+    # Newest edit first, then its predecessor if it was also an edit.
+    edits: tuple[str, ...]
 
     @property
     def revision(self) -> str:
         return digest(json.dumps(vars(self), sort_keys=True))
+
+    def follows(self, base: Comment | None) -> bool:
+        """The root must be new or one edit past the reviewed version."""
+        if base is None:
+            return self.edited is None
+        return (
+            self.created == base.created
+            and bool(self.edits)
+            and self.edits[1:] == base.edits[:1]
+            and self.edits[0] not in base.edits
+        )
 
 
 def login(actor: Any) -> str:
@@ -88,6 +104,37 @@ def number(value: Any) -> int:
     if not re.fullmatch(r"[1-9][0-9]*", str(value)):
         raise ValueError("invalid GitHub ID")
     return int(value)
+
+
+def root_edits(node: dict[str, Any], actor: str) -> tuple[str, ...]:
+    """Bind the comment to GitHub's latest edit, independently of object updates."""
+    history = node["userContentEdits"]
+    total, nodes = history["totalCount"], history["nodes"]
+    if (
+        type(total) is not int
+        or total < 2
+        or not isinstance(nodes, list)
+        or len(nodes) != 2
+    ):
+        raise ValueError("incomplete backlog edit history")
+    latest, prior = nodes
+    ids = (latest["id"], prior["id"])
+    if (
+        not all(isinstance(key, str) and key for key in ids)
+        or ids[0] == ids[1]
+        or latest["deletedAt"] is not None
+        or prior["deletedAt"] is not None
+        or latest["editedAt"] != node["lastEditedAt"]
+        or not node["createdAt"] <= timestamp(prior["editedAt"]) <= latest["editedAt"]
+        or login(latest["editor"]) != actor
+    ):
+        raise ValueError("unverifiable backlog edit")
+    # GitHub records the original version alongside the first actual edit.
+    if total == 2:
+        if prior["editedAt"] != node["createdAt"] or login(prior["editor"]) != actor:
+            raise ValueError("unexpected original backlog revision")
+        return ids[:1]
+    return ids
 
 
 class GitHub:
@@ -203,29 +250,37 @@ class GitHub:
                 (ROOT, WRITER, "<!-- manifest-dev-ranked-backlog-part:")
             ):
                 continue
-            created, updated, edited = (
-                node["createdAt"],
-                node["updatedAt"],
-                node["lastEditedAt"],
+            created = timestamp(node["createdAt"])
+            updated = timestamp(node["updatedAt"])
+            edited = (
+                timestamp(node["lastEditedAt"])
+                if node["lastEditedAt"] is not None
+                else None
             )
             author = login(node["author"])
             editor = login(node["editor"]) if node["editor"] is not None else None
+            owned_root = body.startswith(ROOT) and author == editor == self.actor
+            history = node["userContentEdits"]
             if (
-                not isinstance(created, str)
-                or not isinstance(updated, str)
-                or not all(
-                    re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", dt)
-                    for dt in [created, updated]
-                )
-                or updated < created
-                or (edited is not None and edited != updated)
+                updated < created
+                or (edited is not None and edited < created)
+                or (edited is not None and edited != updated and not owned_root)
                 or node["isMinimized"] is not False
-                or (editor is None and (edited is not None or updated != created))
-                or (editor is not None and not edited)
+                or (editor is None) != (edited is None)
+                or (
+                    edited is None
+                    and (
+                        updated != created
+                        or type(history["totalCount"]) is not int
+                        or history["totalCount"] != 0
+                        or history["nodes"] != []
+                    )
+                )
             ):
                 raise ValueError(f"unverifiable comment revision {key}")
+            edits = root_edits(node, self.actor) if owned_root else ()
             comments[key] = Comment(
-                key, body, author, editor or author, created, updated, edited
+                key, body, author, editor or author, created, updated, edited, edits
             )
         return comments
 
@@ -244,7 +299,7 @@ class GitHub:
     def remove(self, key: int) -> None:
         self.api("DELETE", f"repos/{self.repo}/issues/comments/{key}")
 
-    def write(self, body: str, pin: int | None = None) -> int:
+    def write(self, body: str, pin: int | None = None) -> tuple[int, str]:
         if len(body) >= LIMIT:
             raise ValueError("comment too long")
         path = f"repos/{self.repo}/issues/"
@@ -258,7 +313,7 @@ class GitHub:
             or login(saved["user"]) != self.actor
         ):
             raise ValueError("unexpected GitHub write response")
-        return key
+        return key, saved["updated_at"]
 
     def verify_inventory(self, scope: str, live: dict[str, list[str]]) -> None:
         if scope == "store":
@@ -460,7 +515,7 @@ class Publisher:
             if any(new[i] < old[i] for i in (1, 3, 4)):
                 raise ValueError("cannot move publication timestamps backwards")
         print(f"Writer operation {operation}", file=sys.stderr)
-        writer = gh.write(notice)
+        writer, _ = gh.write(notice)
         print(f"Writer notice {writer}", file=sys.stderr)
 
         def own_notice(comments: dict[int, Comment]) -> Comment:
@@ -490,7 +545,7 @@ class Publisher:
                 links = []
                 for i, payload in enumerate(parts, 1):
                     uncertain = True
-                    key = gh.write(
+                    key, _ = gh.write(
                         part_header(operation, i, len(parts)) + payload + suffix
                     )
                     uncertain = False
@@ -502,28 +557,34 @@ class Publisher:
                 gh.verify_inventory(self.scope, data["open"])
             current = exclusive()
             reviewed(current)
-            old_parts = (
-                self.unpack(current[self.pin].body, current)[1] if self.pin else []
-            )
+            base = current[self.pin] if self.pin else None
+            old_parts = self.unpack(base.body, current)[1] if base else []
             if self.unpack(body, current)[0] != record:
                 raise ValueError("staged content differs from input")
-            uncertain = True
-            key = gh.write(body, self.pin)
-            print(f"Verify github:{gh.issue}/{key}", file=sys.stderr)
-            saved = exclusive()
-            root = self.first(saved, ROOT)
-            if not root or root.number != key or root.body != body:
-                raise ValueError("root readback mismatch")
-            self.owned(root)
-            if self.unpack(root.body, saved)[0] != record:
-                raise ValueError("edition readback mismatch")
-            for part in old_parts:
-                if saved.get(part.number) != part:
-                    raise ValueError("superseded part changed during publication")
-                gh.remove(part.number)
-            uncertain = False
-            return f"github:{gh.issue}/{key}"
-        finally:
+            root: Comment | None
+            if base and base.body == body:
+                root = base
+            else:
+                uncertain = True
+                key, updated = gh.write(body, self.pin)
+                print(f"Verify github:{gh.issue}/{key}", file=sys.stderr)
+                saved = exclusive()
+                root = self.first(saved, ROOT)
+                if not root or root.number != key or root.body != body:
+                    raise ValueError("root readback mismatch")
+                self.owned(root)
+                if root.updated != updated or not root.follows(base):
+                    raise ValueError("unexpected root revision after publication")
+                if self.unpack(root.body, saved)[0] != record:
+                    raise ValueError("edition readback mismatch")
+                for part in old_parts:
+                    if saved.get(part.number) != part:
+                        raise ValueError("superseded part changed during publication")
+                    gh.remove(part.number)
+            final = exclusive()
+            if self.first(final, ROOT) != root or self.unpack(body, final)[0] != record:
+                raise ValueError("edition changed before writer release")
+        except BaseException:
             if uncertain:
                 print(
                     f"Publication uncertain. Keep notice {writer} until reconciled.",
@@ -532,3 +593,6 @@ class Publisher:
             else:
                 own_notice(gh.comments())
                 gh.remove(writer)
+            raise
+        gh.remove(writer)
+        return f"github:{gh.issue}/{root.number}"
