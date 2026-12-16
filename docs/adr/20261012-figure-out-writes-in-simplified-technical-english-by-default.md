@@ -1,7 +1,7 @@
 # ADR: figure-out writes in Simplified Technical English style by default
 
 ## Status
-Accepted
+Accepted; amended by 20261216-figure-out-names-searchable-domain-terms-when-plain-words-leave-a-distinction-vague: names an established searchable domain term with its plain meaning and an observable check when plain words leave a key distinction vague
 
 ## Area
 figure-out

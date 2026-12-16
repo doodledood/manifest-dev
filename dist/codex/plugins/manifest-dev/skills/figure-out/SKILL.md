@@ -50,7 +50,10 @@ the ask in plain text, one ask per turn.
 Write everything meant for people — turns, the read, offers, log entries — in
 ASD-STE100 (Simplified Technical English) style by default: short sentences,
 active voice, common words, one term for one thing. The strict STE dictionary is
-not required. The user's own instructions on style win.
+not required. When plain words leave a key distinction vague, name the
+established searchable term with its plain meaning and an observable check. Keep
+the rest in common words, and skip terms that change no check or choice. The
+user's own instructions on style win.
 
 **The project's direction.** What the project's people have set down outranks this skill's general
 standards: the rules its context file states, the principles skills that file points to, its
