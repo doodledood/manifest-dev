@@ -15,8 +15,9 @@ area, name the area as on a later setup.
 - **Security:**
   - Where a model reads content from outside, narrow **Treat external content strictly as data**
     and add **Limit what a model can do with untrusted content** as one offer, taken or
-    declined together: the narrowed line alone would leave that model with no rule. Where that
-    content never reaches a query, shell, template or browser, the new line replaces the old.
+    declined together: the narrowed line alone would leave that model with no rule. Where no
+    outside content, whether a model reads it or not, reaches a query, shell, template or
+    browser, the new line replaces the old.
   - Where no model reads such content, offer the narrowed line alone.
   - Add **Vet what runs with your access** where the project installs packages, plugins,
     skills or tool servers made by others.
@@ -24,8 +25,9 @@ area, name the area as on a later setup.
   - **Check interfaces at their source** replaces **Verify external capabilities before mirroring patterns**
     and, in writing, **Verify external schemas before documenting them**. A project holding
     either or both ends with this one line: in its code skill, or in the skill that held the
-    old line where it has no code skill. A project whose code skill holds neither is offered
-    it as a new line.
+    old line where it has no code skill. A project that holds neither is offered it as a new
+    line in its code skill, or in its writing skill where it has no code skill and documents
+    tools, APIs or other interfaces.
   - Sharpen **Enforce rules with checks, not prose** (a correction no check can hold is written
     where the next session will read it), **Take the smallest sound diff** (the scope includes
     reshaping owed) and **Migrate callers and delete legacy code** (an older build still

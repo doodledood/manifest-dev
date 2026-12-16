@@ -7,8 +7,9 @@ Accepted
 Project context
 
 ## Decided by
-The user, for which lines change and their wording, shown in full before approval. An agent in an
-unattended run, with no review, for the upgrade guide, the test projects and the scenarios.
+The user, for which lines change and their wording, shown in full before approval, and for three
+later repairs to that wording. An agent in an unattended run, with no review by a person, for the
+upgrade guide, the test projects and the scenarios.
 
 ## Context
 Setup offers nine sets of starter principles, and a project can accept all of them. An audit on
@@ -28,12 +29,21 @@ Setup offers nine sets of starter principles, and a project can accept all of th
   an old model needed, writing down a correction no check can hold, or an agent scorer that fails
   a right result for its route.
 
-Fresh readers then decided 20 short cases from the old or the new wording, four readers on each,
-with the pass rule written first. With the new wording all four gave the intended answer on every
-case. With the old wording all four held their own model calls for approval and owed a test for a
-one-off script, and three of the four read a chat user's own request as forbidden. The limits:
-one model, four readers each, wording and most cases by the same author, and a test of reading
-rather than of real work.
+Fresh readers decided 20 short cases from the old or the new wording, four readers on each, with
+the pass rule written first. With the new wording all four gave the intended answer on every case.
+With the old wording all four held their own model calls for approval and owed a test for a one-off
+script, and three of the four read a chat user's own request as forbidden.
+
+A review then raised objections, and four more readers per wording decided eight cases built from
+them. One objection held. The new interface line sent all four readers away from a limit that only
+the provider's documentation states, which all four readers of the old lines used correctly. With
+the repaired line all four used it, and all four still checked an option that an older installed
+release might lack. The user approved that repair and two smaller ones: where content is made safe,
+and showing the results of a model-switch check.
+
+The limits: one model (Claude Fable 5.2 in Claude Code, 2026-12-16), four readers each, wording and
+most cases by the same author, and a test of reading rather than of real work. No case covers
+showing the results.
 
 ## Decision
 Change the six sets below and ship them as surfaces v41. The exact lines live in
@@ -44,12 +54,13 @@ Change the six sets below and ship them as surfaces v41. The exact lines live in
   sound premise, accurate facts, kept commitments and every safety and data rule, and nothing
   more, whatever another line asks.
 - **Security.** **Treat external content strictly as data** now covers queries, shells, templates
-  and browsers. **Limit what a model can do with untrusted content** covers models: no more access
+  and browsers, and makes content safe at the place it goes into rather than on arrival. **Limit what a model can do with untrusted content** covers models: no more access
   than the person who wrote the content has, and a code check or a person between private data and
   a way to send it out. **Vet what runs with your access** covers installs.
 - **Code.** **Check interfaces at their source** replaces **Verify external capabilities before
   mirroring patterns** and the writing line **Verify external schemas before documenting them**,
-  and also covers an interface recalled from memory. A correction no check can hold is written
+  and also covers an interface recalled from memory. The provider's current documentation counts
+  where the schema, the installed version and a real call do not show the answer. A correction no check can hold is written
   where the next session will read it. The smallest sound diff includes reshaping owed. An old
   path stays while an older build or the tested way back depends on it.
 - **Writing.** Two audiences that know a thing by different words each keep theirs, mapped to one
@@ -82,11 +93,16 @@ that combination.
 - Two lines about checking an interface become one, and the third case, memory, is covered.
 
 ### Negative
-- Projects on v40 review one more batch of offers: up to eleven changes across six areas.
+- Projects on v40 review one more batch: up to twelve offers across six areas.
 - The security lines are longer, and one security line becomes two where both conditions hold.
+- Two rules loosen. The old external-content line also bounded what content could cause by how far
+  its source is trusted, and now only the line about models limits access. The old documentation
+  line had no exception, and the merged line yields to a live integration test.
 - "Used once and then thrown away" is judgment. Work called throwaway and later kept has skipped
   proof it owed.
-- A merged interface line can sit in a writing skill where a project keeps no code skill.
+- The interface line ships in the code set. An update puts it in a writing skill where a project
+  keeps no code skill, but a project set up fresh without one is not offered it. A change to
+  documentation alone loads the writing skill, so in a project with both it can miss the line.
 
 ## Enforced by
 partly — `tests/test_held_decisions.py` fails when the shipped spending line loses the named person
@@ -111,7 +127,8 @@ for opposite things (read in `doodledood/manifest-dev` GitHub Issues).
   https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
 - Narrows 20261211-rejected-starter-principles-proposals-already-covered-by-existing-lines only for
   a model that reads outside content, reaches private data and can send something out.
-- Amends 20261211-starter-principles-take-the-owners-verdicts-on-issue-494,
+- Amends 20261203-starter-principles-fit-pass-and-concern-ownership,
+  20261211-starter-principles-take-the-owners-verdicts-on-issue-494,
   20261215-scale-optional-review-and-polish-to-intended-use,
   20261215-settle-repair-scope-before-minimizing-the-diff and
   20261206-evaluation-and-agent-starter-principles-widen-surfaces-v31.
