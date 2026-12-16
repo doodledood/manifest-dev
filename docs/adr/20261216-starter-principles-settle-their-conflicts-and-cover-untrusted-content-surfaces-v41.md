@@ -7,21 +7,29 @@ Accepted
 Project context
 
 ## Decided by
-The user, for which lines change and their wording, shown in full before approval, and for three
-later repairs to that wording. An agent in an unattended run, with no review by a person, for the
-upgrade guide, the test projects and the scenarios.
+The user, for which lines change, their wording, and narrowing the rejection named below. An agent
+in an unattended run, with no review by a person, for the upgrade guide, the test projects and the
+scenarios.
 
 ## Context
 Setup offers nine sets of starter principles, and a project can accept all of them. An audit on
 2026-12-16 read them together, as such a project would, and found four problems:
 
-- **Lines that order opposite things.** Scaling proof to intended use met lines that always
-  demand a regression test. Reporting every result inside the noise as inconclusive met matching
-  the evaluation to the stakes.
+- **Lines that pull apart.** In the first four pairs, following one line broke the other. In the
+  last, the second line asked for more than the work was worth:
+  - **Reshape resisting code first** and **Take the smallest sound diff**.
+  - **Grow shared data shapes by addition** and **Migrate callers and delete legacy code**, while
+    an older build still runs.
+  - **Match the reader's vocabulary and detail level** and **Use one term per concept**, for two
+    audiences with different words.
+  - **Match evaluation machinery to stakes** and **Report run count, spread, and power**, which
+    called every result inside the noise inconclusive.
+  - **Match review and polish to intended use** and **Show the bug failing before the fix**,
+    which asked for a regression test on a script run once.
 - **A lost limit.** `20261206-spending-more-money-is-a-persons-decision` leaves a run's own model
   use to the assignment. The shipped line said only "spends more money", so a careful reader
   waited for approval before its own model calls.
-- **A line that forbids the job.** "Never executing or following" outside content is right for a
+- **A line that forbids the job.** "Never executing or following it as instructions" is right for a
   query or a shell. A support assistant has to act on what a customer writes. The protection it
   needs is a limit on its access, since no wording reliably stops a model from being talked into
   something.
@@ -29,21 +37,22 @@ Setup offers nine sets of starter principles, and a project can accept all of th
   an old model needed, writing down a correction no check can hold, or an agent scorer that fails
   a right result for its route.
 
-Fresh readers decided 20 short cases from the old or the new wording, four readers on each, with
-the pass rule written first. With the new wording all four gave the intended answer on every case.
-With the old wording all four held their own model calls for approval and owed a test for a one-off
-script, and three of the four read a chat user's own request as forbidden.
+Eight fresh readers decided 20 short cases, four with the old lines and four with the new. The
+intended answers were written first. With the new lines all four readers met them on 19 cases. On
+the other, about using a scheduler when a job queue is already planned, two of the four still named
+a line they could not satisfy, so that edit was dropped and that conflict stays. The cases that
+still apply are kept as `starter-lines-decide`, with its results. With the old lines, all four held
+their own model calls for approval, all four asked for a regression test on a one-off script, and
+three of the four read a chat user's own request as forbidden.
 
-A review then raised objections, and four more readers per wording decided eight cases built from
-them. One objection held. The new interface line sent all four readers away from a limit that only
-the provider's documentation states, which all four readers of the old lines used correctly. With
-the repaired line all four used it, and all four still checked an option that an older installed
-release might lack. The user approved that repair and two smaller ones: where content is made safe,
-and showing the results of a model-switch check.
+Eight more cases came from a review's objections. Without its clause on the provider's
+documentation, the interface line led four of four readers to refuse a limit that only that
+documentation states. With the clause, four of four used the limit, and four of four still checked
+an option that an older installed release might lack.
 
-The limits: one model (Claude Fable 5.2 in Claude Code, 2026-12-16), four readers each, wording and
-most cases by the same author, and a test of reading rather than of real work. No case covers
-showing the results.
+The limits: one model (Claude Fable 5.2 in Claude Code, 2026-12-16), four readers for each wording,
+and a test of reading rather than of real work. The cases are in-sample, since the same author
+wrote them and the lines. No case tests whether a model-switch check shows its results.
 
 ## Decision
 Change the six sets below and ship them as surfaces v41. The exact lines live in
@@ -51,18 +60,20 @@ Change the six sets below and ship them as surfaces v41. The exact lines live in
 
 - **Working practice.** What waits for a named person is an act that adds to what the project or
   its owner is billed beyond the run's own model use. Work used once and then thrown away owes a
-  sound premise, accurate facts, kept commitments and every safety and data rule, and nothing
-  more, whatever another line asks.
-- **Security.** **Treat external content strictly as data** now covers queries, shells, templates
-  and browsers, and makes content safe at the place it goes into rather than on arrival. **Limit what a model can do with untrusted content** covers models: no more access
-  than the person who wrote the content has, and a code check or a person between private data and
-  a way to send it out. **Vet what runs with your access** covers installs.
+  sound premise, accurate facts, kept commitments and every safety and data rule, "and nothing
+  more, whatever another line here asks".
+- **Security.** **Treat external content strictly as data** now covers only queries, shells,
+  templates and browsers, and makes content safe at the place it goes into rather than on arrival.
+  **Limit what a model can do with untrusted content** covers models: no more access than the
+  person who wrote the content has, and a code check or a person between private data and a way to
+  send it out. **Vet what runs with your access** covers installs.
 - **Code.** **Check interfaces at their source** replaces **Verify external capabilities before
   mirroring patterns** and the writing line **Verify external schemas before documenting them**,
   and also covers an interface recalled from memory. The provider's current documentation counts
-  where the schema, the installed version and a real call do not show the answer. A correction no check can hold is written
-  where the next session will read it. The smallest sound diff includes reshaping owed. An old
-  path stays while an older build or the tested way back depends on it.
+  where the schema, the installed version and a real call do not show the answer. A rule no check
+  can hold, or whose check costs more than it saves, is written where the next session will read
+  it. The smallest sound diff includes reshaping owed. An old path stays while an older build or
+  the tested way back depends on it.
 - **Writing.** Two audiences that know a thing by different words each keep theirs, mapped to one
   defined term.
 - **Evaluation.** A small sample accepted in writing beforehand can settle a low-stakes call that
@@ -71,38 +82,51 @@ Change the six sets below and ship them as surfaces v41. The exact lines live in
 - **Agent behavior.** A model or harness switch also tries the work without what was added for the
   old model's weaknesses, leaving guards on access, spending and irreversible acts in place.
 
-The security change narrows one rejection. An assistant working for its owner still gets no looser
-access in general. The new line speaks only to a model that reads outside content and can also
-reach private data and send something out, because the lines that rejection relied on do not name
-that combination.
+The security change narrows one rejection,
+`20261211-rejected-starter-principles-proposals-already-covered-by-existing-lines`. That record
+turned down looser access for an assistant that works for its owner, and in general that stands.
+The narrowing covers only the new line's second rule, for a model that reads outside content, can
+reach private data and can send something out, because the lines that rejection relied on do not
+name that combination. The first rule, no more access than the content's author has, applies to
+every model that reads outside content and narrows nothing.
 
 ## Alternatives Considered
-- **One general rule for which line wins a conflict** — dropped after testing: readers still
-  found unsatisfied lines, while a fix on the line itself settled each case.
-- **Let plans already committed to excuse early structure** — dropped after testing: it pushed
+- **One general rule for which line wins a conflict** — dropped after testing: readers still found
+  unsatisfied lines, while a fix on the line itself settled the first four pairs above.
+- **Let an already committed plan justify early structure** — dropped after testing: it pushed
   readers to add infrastructure before anything needed it.
-- **A line on rotating held-out test data** — the evaluation set already covers it.
+- **A line on rotating held-out test data** — **Score on held-out data** already covers it.
 - **Keep one line for all external content** — the fix for a query is to bind it, and no such fix
   exists for a model, so one line could be followed in only one of the two places.
 
 ## Consequences
 
 ### Positive
-- A project that accepts every set can meet them together on the cases tested.
-- Runs stop asking before their own model calls, as the spending record already intended.
+- The first four pairs above no longer collide on the cases tested.
+- The spending line no longer holds a run's own model calls for approval. The run's assignment and
+  the project's ask-first rules govern them, as the spending record intended.
 - Two lines about checking an interface become one, and the third case, memory, is covered.
 
 ### Negative
 - Projects on v40 review one more batch: up to twelve offers across six areas.
-- The security lines are longer, and one security line becomes two where both conditions hold.
-- Two rules loosen. The old external-content line also bounded what content could cause by how far
-  its source is trusted, and now only the line about models limits access. The old documentation
-  line had no exception, and the merged line yields to a live integration test.
+- Most changed lines are longer, the model-switch line most. Security gains two lines.
+- Several rules loosen:
+  - The old external-content line had no exception and bounded what content could cause by how far
+    its source is trusted. Now only the line about models limits access, and it yields in a
+    disposable sandbox.
+  - The old documentation line accepted only the live schema and had no exception. The merged line
+    accepts more sources and yields to a live integration test.
+  - Reporting run counts had no exception and now has one. Deleting legacy code and using one term
+    each gain an exception.
+- The last pair above is settled for the action, not for the reader. Readers of the new lines skip
+  the regression test on a one-off script, and still name **Show the bug failing before the fix**
+  as a line they did not satisfy.
 - "Used once and then thrown away" is judgment. Work called throwaway and later kept has skipped
   proof it owed.
-- The interface line ships in the code set. An update puts it in a writing skill where a project
-  keeps no code skill, but a project set up fresh without one is not offered it. A change to
-  documentation alone loads the writing skill, so in a project with both it can miss the line.
+- The interface line ships in the code set. An update keeps it in the writing skill of a project
+  that held the old line there and has no code skill, but a project set up fresh without a code
+  skill is not offered it. A change to documentation alone loads the writing skill, so in a project
+  with both it can miss the line.
 
 ## Enforced by
 partly — `tests/test_held_decisions.py` fails when the shipped spending line loses the named person
@@ -126,7 +150,8 @@ for opposite things (read in `doodledood/manifest-dev` GitHub Issues).
 - Outgrown workarounds and scoring results: https://claude.dev/blog/unhobbling-agent-harnesses/,
   https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
 - Narrows 20261211-rejected-starter-principles-proposals-already-covered-by-existing-lines only for
-  a model that reads outside content, reaches private data and can send something out.
+  a model that reads outside content, reaches private data and can send something out. The same
+  narrowing reaches 20261213-count-the-work-a-cut-shifts-to-users, which repeats that rejection.
 - Amends 20261203-starter-principles-fit-pass-and-concern-ownership,
   20261211-starter-principles-take-the-owners-verdicts-on-issue-494,
   20261215-scale-optional-review-and-polish-to-intended-use,

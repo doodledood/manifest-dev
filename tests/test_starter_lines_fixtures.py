@@ -69,9 +69,9 @@ def build(name: str, directory: Path, revision: str | None = None) -> Path:
 def held_lines(project: Path) -> dict[str, set[str]]:
     return {
         skill.parent.name.removesuffix("-principles"): {
-            found[0]
+            line.removeprefix("- ")
             for line in skill.read_text(encoding="utf-8").splitlines()
-            if line.startswith("- ") and (found := LINE.search(line))
+            if line.startswith("- ") and LINE.search(line)
         }
         for skill in (project / ".claude/skills").glob("*/SKILL.md")
     }
