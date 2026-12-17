@@ -28,9 +28,19 @@ scheduler. Which Tickets unattended work may touch is decided where the run is s
 
 ## The automation identity
 
-The store config names one account that unattended runs claim with and write as, and a human
-escalation recipient. The two must be distinguishable. A session that cannot write as the
-configured identity says so and starts nothing unattended.
+The store config names one account that unattended runs write as (and claim with in default `venue`
+claim mode), a human escalation recipient, and an optional standalone `Automation claims:` line
+(`venue` by default, or `attempt-record-only`). In default `venue` mode, the automation identity
+and human escalation recipient must be distinguishable. Set `Automation claims: attempt-record-only`
+where automation shares an account with a human or where venue assignees and claims stay human-only:
+unattended runs never write or clear venue claims, any venue claim counts as a human pause, and
+automation ownership lives in the deciding attempt record (*Transitions* → *States*). Fail closed
+and start nothing unattended — naming the conflicting config line and the exact setting needed
+(`Automation claims: attempt-record-only` for a shared account, or distinct accounts for `venue`
+mode) — when the automation identity or human escalation recipient is missing, when they match
+without `Automation claims: attempt-record-only`, when `Automation claims: venue` is paired with a
+shared account, when `Automation claims:` carries an unrecognized or conflicting value, or when the
+session cannot write as the configured identity.
 
 This section is the one rule for which writes on a Ticket count; every other file points here.
 
@@ -53,7 +63,22 @@ venue has permissions, write access to the repository.
   set it while the deciding grant decision records a grant: `orchestrate --autonomous`'s own, or a
   person's that `ticket-up` wrote for them. A grant state anyone else set, or one the automation
   identity set with no grant decided, grants nothing, and the Ticket reads as ungranted. The venue
-  reference says how its store reads who set it.
+  reference says how its store reads who set it. Whenever the account that set the grant state is
+  the configured automation identity — including on a shared account under
+  `Automation claims: attempt-record-only` — the automation-identity condition governs: it counts
+  only while the deciding grant decision records a grant, never from a bare grant label or
+  grantorless line alone.
+
+Under `Automation claims: attempt-record-only` (unless store config explicitly records a dedicated
+non-human automation account), bare authorship by the automation identity — and links inside a
+Ticket's own body — never establish that a Ticket is agent-written or automation-authored. Treat a
+Ticket as agent-written or automation-authored there only when this orchestrator session created it
+via `ticket-up` in the current check-in, or when a trusted completion record or coordination record
+records that automation created it (`debt gathered: <Ticket IDs>`, follow-up links on a source
+completion record, `ticketed: <Ticket ID>`, `commissioned (<run-id>): <Ticket IDs>`, or directly
+commissioned active-job links on the coordination record — never a Ticket marked `(reused
+human-authored)`); otherwise treat it as human-authored (never auto-judging its grant, holding it
+under *Question-linked hold*, or closing it as an automation-authored duplicate or obsolete Ticket).
 
 ## Transitions
 
@@ -100,8 +125,20 @@ acceptance* here, and `orchestrate`'s sort and check-in.
   A granted Question Ticket reopened after closing via row *Close* with no newer draft written
   since that reopen is likewise new work, and that earlier close no longer counts as a settled
   answer.
-- The claim: **unclaimed**; **held by automation**, when the automation identity holds it; or
-  **held by a person**, when any other account holds it.
+- The claim, governed by the store config's `Automation claims:` mode (*The automation identity*):
+  - In default `venue` mode: **unclaimed** when no venue claim stands; **held by automation** when
+    the automation identity alone holds the venue claim; **held by a person** when any other
+    account holds a venue claim (including alongside the automation identity).
+  - Under `Automation claims: attempt-record-only`: **held by a person** whenever any venue claim
+    or assignee stands (including a shared account); with no venue claim, **held by automation**
+    when the deciding trusted attempt record carries an active or unfinished attempt for its
+    current run ID — a live run, a failed launch, an unclosed ready mark not reopened after its
+    merge, an unclosed drafted answer not reopened after its acceptance, or a pending trusted
+    revision request; otherwise **unclaimed** (no trusted attempt record, or the current run ID
+    ended in an escalation, a close, a merge before reopen, or an accepted answer before reopen,
+    with no pending trusted revision request). Unattended moves never add or remove venue claims or
+    assignees in this mode: recording a terminal outcome (escalation, close, observed landing, or
+    accepted answer) releases automation ownership without touching venue claims.
 - **Escalated**: it carries the escalation mark.
 - **Granted**: it carries an Auto grant that counts under *The automation identity*; otherwise
   **ungranted**. It is **judged** once a grant decision covers it: a grant, or a recorded withhold,
@@ -133,18 +170,18 @@ acceptance* here, and `orchestrate`'s sort and check-in.
 |---|---|---|---|
 | **Update rank** | A configured backlog after intake, a change of evidence, *Close*, *Accept an answer* or *Reopen* | A person or a backlog maintainer authorized for this scope | Reconciled order with new and reopened work provisional, or visible drift pending repair. Ticket actions stand independently |
 | **Confirm rank** | An opted-in order under review | A person or a backlog maintainer they assigned as planner | Reviewed positions settled for the versions examined. Other arrivals remain pending |
-| **Pick** | Ready | A person, or a picker in their name; a picker never writes the claim as the automation identity, and where its session's account is that identity it assigns the person where the venue can name them, and otherwise leaves the Ticket unclaimed | Held by that person |
+| **Pick** | Ready | A person, or a picker in their name; in default `venue` claim mode, a picker never writes the claim as the automation identity, and where its session's account is that identity it assigns the person where the venue can name them, and otherwise leaves the Ticket unclaimed (under `Automation claims: attempt-record-only`, any venue claim is held by a person, so a picker claims in the person's own account even when shared with automation, never a separate non-human automation account) | Held by that person |
 | **Release a stale claim** | A claim that looks abandoned | A person, or a session tidying the store for one; a picker only names it and leaves its release to a person | Unclaimed |
-| **Hand run** | Open, whatever its grant or escalation mark; no live run of another named, unless the person says that run is gone; unclaimed, held by automation, or held by the account the run writes as or by the person who started it | A person, by starting the run | The run claims, leaving a claim the person who started it holds in their name, writes its launch facts and is live |
-| **Launch** | Open, not escalated, no person holding the claim, every Ticket it depends on closed and any deferred condition read as met; and dispatchable, to recover, or ready to land and sent back by *Landing* steps 3 or 4. No live run, no run facts naming another launcher's or standalone run still within its timeout, and the effort not paused | An orchestrator or an external launcher, re-reading the Ticket before it writes and after | Held by automation; the run facts name the new run, which is live, and carry the launch count *The attempt record* defines. Before a fourth consecutive repair apply *Waiting and acceptance* as in *Landing* |
-| **Bootstrap an unattended run** | Open, unescalated, unclaimed or held by automation, with no trusted attempt record yet | The run started with `--run <run ID>` writing as the verified automation identity, checking the Ticket before and after creating its record | Held by automation; one trusted attempt record created naming that run ID, launch count one, `repairs a landing: no`, and start time (plus session if named), making the run live once the post-write read confirms the Ticket stays open, unescalated, held by automation, and its comment is first. If the post-write read sees an earlier trusted attempt record, the run removes only its own non-first comment (leaving the automation claim intact) and stands down; if its own comment is first yet a post-write stop now holds (closed, escalated, or not held by automation), it deletes that just-created comment, drops any automation claim it applied when no other attempt record remains (never a person's), and stands down |
+| **Hand run** | Open, whatever its grant or escalation mark; no live run of another named, unless the person says that run is gone; unclaimed, held by automation, or held by the account the run writes as or by the person who started it | A person, by starting the run | The run claims, leaving a claim the person who started it holds in their name, writes its launch facts and is live (in `attempt-record-only` mode, claiming an unassigned Ticket in the starter's own name where the venue can name them — never a separate non-human automation account) |
+| **Launch** | Open, not escalated, no person holding the claim, every Ticket it depends on closed and any deferred condition read as met; and dispatchable, to recover, or ready to land and sent back by *Landing* steps 3 or 4. No live run, no run facts naming another launcher's or standalone run still within its timeout, and the effort not paused | An orchestrator or an external launcher, re-reading the Ticket before it writes and after | Held by automation (applying a venue claim only in default `venue` mode; under `attempt-record-only`, venue claims stay untouched); the run facts name the new run, which is live, and carry the launch count *The attempt record* defines. On any post-write stop (another run won, your comment is not first, or the Ticket is closed, escalated, paused, or no longer held by automation), stand down without starting a session — removing only a non-first or brand-new first comment you just created (never an existing record) and, in `venue` mode, clearing only an automation claim this launch added when no other record stands. Before a fourth consecutive repair apply *Waiting and acceptance* as in *Landing* |
+| **Bootstrap an unattended run** | Open, unescalated, unclaimed or held by automation, with no trusted attempt record yet | The run started with `--run <run ID>` writing as the verified automation identity, checking the Ticket before and after creating its record | Held by automation; one trusted attempt record created naming that run ID, launch count one, `repairs a landing: no`, and start time (plus session if named), making the run live once the post-write read confirms the Ticket stays open, unescalated, held by automation, and its comment is first (in `attempt-record-only` mode, never adding or removing any venue claim or assignee, even transiently). If the post-write read sees an earlier trusted attempt record, the run removes only its own non-first comment (leaving the automation claim intact) and stands down; if its own comment is first yet a post-write stop now holds (closed, escalated, or not held by automation), it deletes that just-created comment, drops any automation claim it applied when no other attempt record remains (never a person's), and stands down |
 | **Fail a launch** | A live run | The environment: the host cannot start the session, or the run loses its session before a ready mark or outcome (*The attempt record*) | A failed launch, so to recover. The third failed launch in a row goes to *Escalate* instead. For an owned request the launcher keeps the wait until recovery or confirmed resolution |
 | **Take over** | Within the same delegated scope, the run facts name another launcher's or standalone run whose timeout has passed and whose session is no longer live | An orchestrator or an external launcher | The run facts name a run of its own with a fresh start time, so its timeout runs from the takeover; it then launches the Ticket to recover it, or (for an orchestrator) adopts the ready mark under row *Adopt a ready mark*. An open Ticket with a non-live drafted answer awaiting acceptance does not wait for that timeout; leave its run facts and drafting run ID intact while holding it or completing row *Accept an answer* |
 | **Adopt a ready mark** | Ready to land, the timeout of the run that wrote the mark passed, and no live run | An orchestrator | The run facts and the mark name a run of its own; it keeps the head and base commits the mark names, the launch count and whether the last launch repaired a landing, and starts no run. An adoption is not a launch: the launch count still reads the last launch |
 | **Hold a ready mark** | Ready to land, no live worker, held by the orchestrator that adopted it: at a check-in once half the timeout has passed since the start time, and at its last check-in before it stops or before it runs a batch in its own session, whenever the start time was written | That orchestrator | The start time rewritten. That timeout stands for the holder's absence, not the run's age, so no other orchestrator adopts the mark while its holder checks in |
 | **Mark ready** | Verified work in a live attempt | The run after checking row *Stand down* | Record completion evidence and the ready mark. Keep the claim and session live through landing or a wait |
 | **Write an outcome** | A live run | The run, re-reading the record first; row *Stand down* says when it stops instead | An answer drafted, escalated, or closed |
-| **Stand down** | A live run, or a landing turn, when the run ID in the record is not its own; when the Ticket is closed; when a person holds the claim other than the identity it writes as or, on a hand run, the person who started it; or, on an unattended run or landing, when the Ticket is escalated | The run, or an orchestrator at its landing turn | It stops writing. If it still owns a pull request, wait for the owner to resolve the conflict under *Waiting and acceptance*. Never touch another session’s pull request |
+| **Stand down** | A live run, or a landing turn, when the run ID in the record is not its own; when the Ticket is closed; when a person holds the claim (except, on a hand run, the account the run writes as or the person who started it); or, on an unattended run or landing, when the Ticket is escalated | The run, or an orchestrator at its landing turn | It stops writing. If it still owns a pull request, wait for the owner to resolve the conflict under *Waiting and acceptance*. Never touch another session’s pull request |
 | **Land** | Ready to land, the mark naming the run the run facts name, the run facts written by the automation identity and naming the lander's own run (one it launched or took over, or itself when the run is the lander); not reopened after its merge; on an unattended landing, also granted; row *Stand down* covers the escalation mark | The run instructed to land (an unattended run only when granted, or a hand run), at its assigned turn if coordinated, or an orchestrator recovering a ready mark at its turn; never an orchestrator on an ungranted Ticket | Closed once the merge is observed, then the automation claim released. *Landing* is the procedure |
 | **Merge by a person** | An open pull request | A person with write access | A landing, unless the Ticket is reopened after it. On a Ticket not escalated, whichever session meets that landing first, whoever holds the claim — an orchestrator's check-in, a picker's read of the store, a session tidying it, or a hand run — records it and closes the Ticket. A backlog planner only reports the landing |
 | **Close without landing** | Landing is genuinely impossible or the authorized owner has ended the work | The run or its recovering orchestrator, after rechecking ownership, authority and current pull request state | Close only its own open or draft pull request, confirm closure and record the reason on the Ticket with the PR reference. The unfinished Ticket stays open. Use row *Escalate* to block redispatch until trusted continuation. If already merged, reconcile the landing instead. On lost ownership follow row *Stand down* without writing |
@@ -171,7 +208,7 @@ adds a second one. It holds:
 | Part | Contents | Written by, and when |
 |---|---|---|
 | Branch | The canonical Ticket, its one stable branch, and the recovery purpose | The run, before substantial work |
-| Run facts | The run ID; the session that runs it, where the host names one; when it started; whether the launch repairs a landing; the launch count, defined below | The launcher — `orchestrate`, an external launcher under row *Launch*, or `run-ticket` itself on a hand run or under row *Bootstrap an unattended run* — just before the run starts, and a landing `run-ticket` before an in-place repair under *Landing*. Where the host names the session only once the run has started, the run records its own session on its first write instead |
+| Run facts | The run ID; the session that runs it, where the host names one; when it started; whether the launch repairs a landing; the launch count, defined below | The launcher — `orchestrate`, an external launcher under row *Launch*, or `run-ticket` itself on a hand run or under row *Bootstrap an unattended run* — just before the run starts, and a landing `run-ticket` before an in-place repair under *Landing*; a live run resuming after a cleared escalation also refreshes run facts under *Waiting and acceptance*. Where the host names the session only once the run has started, the run records its own session on its first write instead |
 | | The base commit the Outcome and gates last passed against; whether it is ready to land, naming the head commit and the run ID that marked it, or the drafted answer for a Question Ticket, naming the same | The run, at each pushed checkpoint, at readiness and when it finishes |
 | Assignment and authority | The assigned activity, current authority source and limits, retained decisions, and any accepted artifact/version; a wait carries its resolving condition and continuation | The run, from trusted applicable instructions at start, on steering and on resumption |
 | Progress | The step — `understand`, `define`, `build`, `verify`, `ready` or `land` — and the compact continuation state named below | The run, when its step changes and at each pushed checkpoint |
@@ -195,7 +232,10 @@ repairs; *Transitions*, row *Fail a launch*, says when that row sends the Ticket
 
 Each fact has one writer. The ready mark and the drafted answer name the run that wrote them, and
 count only while the run facts name that run; a mark that names no run counts as naming the run
-the run facts name. That binding decides sorting and landing: a relaunched
+the run facts name. An escalation record and a close record likewise name the run ID they closed or
+escalated (a legacy escalation or close record naming no run ID counts for the current run only
+when written at or after that run's start time), so a prior attempt's outcome never masks a later
+crashed run as unclaimed. That binding decides sorting and landing: a relaunched
 run reads an earlier run's mark as where the work stands. The ready mark has one other writer: an orchestrator adopting it
 (*Transitions*, row *Adopt a ready mark*), so a ready pull request whose orchestrator stopped still
 lands under *Landing* and is never relaunched merely to change hands, while a holder that still
@@ -244,7 +284,7 @@ updated in place by a later attempt:
 - what changed, or the question's answer;
 - evidence that the definition of done holds, with the gate evidence and the head commit;
 - branch, commit, pull-request, deployed-artifact or recorded-answer references that exist;
-- follow-up Ticket links, or a clear statement that none were warranted;
+- follow-up Ticket links (marking any reused or folded human-authored Ticket `(reused human-authored)`), or a clear statement that none were warranted;
 - the issues fixed on the way, and the debt `/done` named, one line each, so they outlive the
   runner even where no pull request carries them;
 - the flagged offers, agent-decided records and drafted Taste entries `/done` named, each with
@@ -254,11 +294,14 @@ updated in place by a later attempt:
 - the run's material decisions, each reopened decision record first, then each record a person holds that the run raised to them, with its case, then each rejection record the run could not write, with its exact text, then the user's calls, each with the alternative not taken and
   what decided it.
 
-The lander adds the landing reference. `orchestrate` adds a line once it has gathered the debt,
-reconciled a settled inquiry Read (`commissioned (<run-id>):` with Ticket IDs or
-`commissioned (<run-id>): none — <reason>`, keyed to the settled answer's run ID), or resolved each
-no-branch proposed project-doc update (`applied`, `ticketed: <Ticket ID>`, or
-`declined — <person>`), so each happens once.
+The lander — or a session closing a Ticket under row *Close* or row *Accept an answer* — records
+the close line naming the run ID (with the landing reference or close mode) in the completion
+record. `orchestrate` adds a line once it has gathered the debt (`debt gathered: <Ticket IDs>` or
+`debt gathered: none`), reconciled a settled inquiry Read (`commissioned (<run-id>):` with Ticket
+IDs or `commissioned (<run-id>): none — <reason>`, keyed to the settled answer's run ID), or
+resolved each no-branch proposed project-doc update (`applied`, `ticketed: <Ticket ID>`, or
+`declined — <person>`), marking any reused human-authored Ticket `(reused human-authored)` so each
+happens once without marking reused human work as automation-created.
 
 ## Landing
 
@@ -327,8 +370,9 @@ The lander:
    the merged state. It never force-pushes a shared branch, bypasses protection, or merges work
    the Ticket does not authorize. A non-repository Ticket's landing is observed at its durable
    place instead.
-6. **Records and closes.** It adds the landing reference to the completion record, closes the
-   Ticket, and then releases the automation claim (*Transitions*, row *Close*). A Ticket closes only after its landing is observed, so a dependent never starts on work
+6. **Records and closes.** It records the close line naming the run ID and landing reference in the
+   completion record, closes the Ticket, and then releases the automation claim (*Transitions*, row
+   *Close*). A Ticket closes only after its landing is observed, so a dependent never starts on work
    that is not on the target branch.
 
 A Question Ticket has nothing to land. It closes as *Transitions*, rows *Close* and *Accept an
@@ -351,9 +395,14 @@ no additional authority. Silence, a timeout and a red check are not grounds to c
 If landing truly cannot finish, follow *Transitions*, row *Close without landing*. Keep
 the branch and evidence. For a request already closed, verify the state and record why.
 If a write fails or authority is missing, seek help in this thread and wait for confirmed
-resolution. A stale run never writes through a lost claim. After a trusted continuation
-clears an escalation, the same live run rechecks ownership, reclaims the Ticket if unclaimed,
-and confirms the claim before resuming.
+resolution. A stale run never writes through a lost claim. After a trusted continuation clears an escalation, the same live run rechecks ownership, reclaims
+the Ticket if unclaimed in default `venue` claim mode — or, under `attempt-record-only`, refreshes
+the attempt record's run facts with a fresh run ID (preserving any prior orchestrator ID prefix,
+such as extending the prior run ID with a fresh suffix), fresh start time, `launch count: 1`, and
+`repairs a landing: no` without touching venue claims, confirming post-write that the Ticket stays
+open, unescalated, names that new run ID, and is held by automation (or, on a hand run, under the
+starter's allowed claim per row *Stand down*) so the prior escalation record naming the old run ID
+no longer marks the attempt ended — and confirms ownership before resuming.
 
 Without an outstanding pull request, use the existing escalation record and mark for a
 retained decision that blocks work. Name

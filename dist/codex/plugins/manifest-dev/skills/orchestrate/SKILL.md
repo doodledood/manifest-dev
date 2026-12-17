@@ -84,8 +84,12 @@ local home-directory paths in any form; state technical reasoning directly in pl
 ## Start
 
 1. **Resolve the store.** Read `tickets/store-config.md`, or where the project's context file says
-   the store lives. Resolve the **automation identity** — the account unattended runs claim with
-   and write as — and the human escalation recipient. When this session cannot write as that identity, say which account the store config needs and stop before any launch. On another tracker, check its venue reference for the rows `../ticket-up/references/STORE_CONFIG.md` says a reused custom reference must gain, and stop before any launch until each is there.
+   the store lives. Resolve the **automation identity** — the account unattended runs write as (and
+   claim with in default `venue` claim mode) — the human escalation recipient, and any
+   `Automation claims:` setting (`../ticket-up/references/AUTOMATED_EXECUTION.md` → *The automation
+   identity*). When this session cannot write as that identity, or the claim-mode configuration
+   fails *The automation identity*'s check, say what the store config needs and stop before any
+   launch. On another tracker, check its venue reference for the rows `../ticket-up/references/STORE_CONFIG.md` says a reused custom reference must gain, and stop before any launch until each is there.
    Only when `Ranked backlog:` in store config covers work in scope, load
    `../ticket-up/references/RANKED_BACKLOG.md`. Use *Reading the order* in place of
    whole reads for ranking in steps 5–6 and at check-in, and *Close and reopen*
@@ -145,15 +149,17 @@ local home-directory paths in any form; state technical reasoning directly in pl
 For each free slot, take the next Ticket in the plan:
 
 1. **Re-read that one Ticket**, and skip it unless `../ticket-up/references/AUTOMATED_EXECUTION.md` → *Transitions*, row *Launch*, still lets you launch it. When its Auto grant was withdrawn, it is a Ticket without Auto from then on.
-2. **Claim it and write the launch facts** as the automation identity, in place of the launch facts
-   the record held, leaving the base commit and ready mark for the run to read: a new run ID, the
-   start time, the session where the host names it before the run starts and none otherwise,
-   whether this launch repairs a landing (*Landing* steps 3 and 4), and the launch count
-   (`../ticket-up/references/AUTOMATED_EXECUTION.md` → *The attempt record* defines both). Create
-   the attempt record when the Ticket has none.
-3. **Re-read the Ticket after writing.** Skip it when its run facts name another run, or when two
-   comments carry the attempt record's marker and yours is not the first: remove yours and stand
-   down (`../ticket-up/references/AUTOMATED_EXECUTION.md` → *The attempt record*).
+2. **Write the launch facts (and claim it only in default `venue` claim mode)** as the automation
+   identity, in place of the launch facts the record held, leaving the base commit and ready mark
+   for the run to read: a new run ID, the start time, the session where the host names it before
+   the run starts and none otherwise, whether this launch repairs a landing (*Landing* steps 3 and
+   4), and the launch count (`../ticket-up/references/AUTOMATED_EXECUTION.md` → *The attempt
+   record* defines both). Under `Automation claims: attempt-record-only`, never add or remove a
+   venue claim or assignee. Create the attempt record when the Ticket has none.
+3. **Re-read the Ticket after writing.** Follow row *Launch* and
+   `../ticket-up/references/AUTOMATED_EXECUTION.md` → *The attempt record* on any post-write
+   conflict or stop — removing only a losing or brand-new comment and standing down without touching
+   a person's claim or any venue claim in `attempt-record-only` mode.
 4. **Start a new agent session** in this project, by whatever means the host offers for starting
    one, with `Invoke the run-ticket skill with: "<canonical Ticket reference> --run <run ID>"`.
    Where the host names the session only after it starts, leave it to the run, which records its
@@ -184,18 +190,20 @@ whose cause can clear without the person (*Lift*, below), waiting in whatever wa
    when this orchestrator or its worker recorded its landing, or when its landing reference is older than the run
    timeout and no orchestrator gathered it. Check each item against the current code, group what
    still stands by area, skip what an open Ticket already covers, and write the rest as Tickets
-   through `ticket-up`, each linked to its source. Then add the gathered line.
+   through `ticket-up`, each linked to its source. Then add the gathered line naming the created
+   debt Ticket IDs (or `none`).
    - **Trusted acceptances and outcome Reads:** On efforts without a person's `Paused:` line (row *Hold a paused effort*), under an outcome assignment reconcile open in-scope trusted acceptances and settled inquiry or check-back Reads through `references/OUTCOME.md` first, then complete any newly arrived trusted `<!-- manifest-dev-person-answer -->` acceptance eligible for direct closure under *Start* step 5, before doc-upkeep, judging grants, or filling slots.
    - **Closed Question Ticket doc-upkeep:** On efforts without a person's `Paused:` line, for each closed Question Ticket in scope that this orchestrator launched or accepted, owns on an active coordination record, or whose close is older than the run timeout with no live owning coordinator, inspect each proposed project-doc update in its automation-written completion record lacking a handled line (`applied`, `ticketed: <Ticket ID>`, or `declined — <person>`). Act unattended only on a **settled answer** — granted, currently closed via `../ticket-up/references/AUTOMATED_EXECUTION.md` → *The automation identity* and *Transitions*, row *Close*, and not reopened after that close, or carrying a trusted `<!-- manifest-dev-person-answer -->` record accepting its current draft (verified under *The automation identity* and the venue reference) and not reopened after that acceptance. Never act unattended on a direct venue close lacking a trusted answer record (except recording `declined — <person>` on unhandled doc updates when a trusted `<!-- manifest-dev-person-answer -->` decline record matching the current `<run-id>` and draft version with no subsequent reopen stands): leave docs, Tickets, and handled lines untouched and surface that Ticket once on the person's attention list to confirm or decline in conversation. Never edit tracked project docs directly in this working tree or push directly to a base branch. Re-read the completion record before and after each edit, preserving unrelated lines, and handle each update independently:
      - Reflected on the current target branch (fetched from remote when present; never trusting uncommitted edits or an unmerged local branch) → record `applied`.
      - Declined by a person (in conversation or a trusted `<!-- manifest-dev-person-answer -->` decline record matching the current `<run-id>` and draft version with no subsequent reopen) → record `declined — <person>`.
-     - Covered by explicit delegation and project doc conventions (never creating opt-in `docs/PRODUCT_REALITY.md` unattended; respecting `NORTH_STAR.md`'s update asymmetry, where evidence may lower a state while position changes require an authorized ruling and owner-retained ends/principles wait on a person) → reuse a trusted open covering Ticket (automation-authored or by an author with write access per the venue reference, and never one held unsettled or omitted under *Question-linked hold* for another source Question Ticket) or file one via `ticket-up` linked to the source Question Ticket with target-branch idempotency in its Definition of done, then record `ticketed: <Ticket ID>`. If a pre-edit or post-write re-read shows another handled line (`applied`, `declined — <person>`, or `ticketed: <other>`) already stands, keep it and close any Ticket created in this check-in not named there via row *Close*; if an unrelated edit dropped your line, re-check once and re-add only if still unmarked.
+     - Covered by explicit delegation and project doc conventions (never creating opt-in `docs/PRODUCT_REALITY.md` unattended; respecting `NORTH_STAR.md`'s update asymmetry, where evidence may lower a state while position changes require an authorized ruling and owner-retained ends/principles wait on a person) → reuse a trusted open covering Ticket (automation-authored or by an author with write access per the venue reference, and never one held unsettled or omitted under *Question-linked hold* for another source Question Ticket) or file one via `ticket-up` linked to the source Question Ticket with target-branch idempotency in its Definition of done, then record `ticketed: <Ticket ID>` (adding `(reused human-authored)` when reusing an existing human-authored Ticket). If a pre-edit or post-write re-read shows another handled line (`applied`, `declined — <person>`, or `ticketed: <other>`) already stands, keep it and close any Ticket created in this check-in not named there via row *Close*; if an unrelated edit dropped your line, re-check once and re-add only if still unmarked.
      - Otherwise → keep that update on the person's attention list with no handled line while it waits (even if sibling updates were ticketed).
    - **Question-linked hold:** Any open, unclaimed, unjudged, unescalated, automation-authored doc-upkeep or Read-commissioned Ticket without an attempt record or open pull request linked back to a Question Ticket — never a completion-record follow-up, conversation-requested quick Ticket, person-authorized Ticket, or human-authored Ticket — stays *Left alone* (out of planning, grants, and all dispatch) until its source Question Ticket's marker settles (`ticketed:` here, or `commissioned (<run-id>):` reconciled across both records under `references/OUTCOME.md`):
      - Named by the settled marker → release it.
      - Omitted by a settled marker covering that update or run (`applied`, `declined — <person>`, `ticketed: <other>`, or `commissioned (<run-id>): <other|none>`) → on an effort without a person's `Paused:` line, re-read the Ticket and effort's `Paused:` line first to confirm it stays open, unclaimed, unjudged, unescalated, unpaused, without an attempt record or open pull request, not reopened after a duplicate or obsolete close, and not named by another settled Question Ticket marker in scope, then close it via row *Close* as duplicate or obsolete when either the marker names no Ticket or every Ticket it names is still open or closed with observed landing/completion (or, for doc-upkeep, the update is already on the target branch); if it carries an escalation mark, attempt record, or open pull request, if a person reopened it after a duplicate or obsolete close, or if a named Ticket closed without landing/completion, leave it open and surface it on the person's attention list.
      - Still unmarked past the run timeout with no live owning coordinator → surface it on the person's attention list.
-   - **Grant step:** On efforts without a person's `Paused:` line, every Ticket an agent wrote — one the automation identity authored, or a follow-up linked to the Ticket whose run found it — that is not judged and not held above goes to the mode's grant step (`../ticket-up/references/AUTOMATED_EXECUTION.md` → *Transitions*, rows *Grant* and *Withhold*). Where a Ticket carries two grant decisions, `../ticket-up/references/AUTOMATED_EXECUTION.md` → *The attempt record* says which decides.
+     - Under `Automation claims: attempt-record-only`, apply `../ticket-up/references/AUTOMATED_EXECUTION.md` → *The automation identity*'s agent-origin rule before holding or closing a Ticket here.
+   - **Grant step:** On efforts without a person's `Paused:` line, every Ticket an agent wrote — one a dedicated non-human automation identity authored, or, under `Automation claims: attempt-record-only` without a dedicated automation identity, a Ticket whose automation creation is established under `../ticket-up/references/AUTOMATED_EXECUTION.md` → *The automation identity* (such as a follow-up or debt Ticket named in its source Ticket's trusted completion record, a directly commissioned Ticket on the coordination record, or a Ticket created in this check-in; never bare authorship alone and never a Ticket marked `(reused human-authored)`) — that is not judged and not held above goes to the mode's grant step (`../ticket-up/references/AUTOMATED_EXECUTION.md` → *Transitions*, rows *Grant* and *Withhold*). Where a Ticket carries two grant decisions, `../ticket-up/references/AUTOMATED_EXECUTION.md` → *The attempt record* says which decides.
 5. **Name a debt hotspot.** When debt in one area has come from three or more runs — count the
    source Tickets that area's debt Tickets link to — propose a structural refactor of that area to
    the person, with the count, unless the current assignment and delegation cover that

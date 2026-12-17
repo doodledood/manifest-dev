@@ -42,7 +42,9 @@ case or cause can belong to one job. Internal reasoning and routine coordination
 Commission a Question Ticket through `run-ticket` for focused inquiry — claiming coordinator
 ownership and linking every Question Ticket (newly created or pre-existing) on the coordination
 record before launching it so a crash after a granted close via row *Close* leaves it linked for
-recovery. `run-ticket` stays strictly inquiry-only and returns the Read on that same Ticket
+recovery. Record directly commissioned automation-created Tickets on the coordination record (and
+mark any linked pre-existing human-authored Ticket `(reused human-authored)`). `run-ticket` stays
+strictly inquiry-only and returns the Read on that same Ticket
 without spawning delivery or granting Auto.
 
 When an inquiry or post-ship check-back Question Ticket (on an effort without a person's
@@ -99,8 +101,9 @@ resolve any disagreement on `"commissioned (<run-id>):"` for that run ID in favo
      for another source Question Ticket), invoke `ticket-up` for the resulting Ticket(s) (a Shaped delivery Ticket plus any paired deferred
      check-back Question Ticket, or a follow-up Question Ticket for a new bottleneck) linked back
      to the source Question Ticket, confirm reused Tickets remain open, and write the links,
-     moot-candidate notes, and `"commissioned (<run-id>): <Ticket IDs>"` to the coordination
-     record first. If re-reading shows another live coordinator took over, skip the completion
+     moot-candidate notes, and `"commissioned (<run-id>): <Ticket IDs>"` (marking any reused
+     human-authored Ticket `(reused human-authored)` so it is never treated as automation-created)
+     to the coordination record first. If re-reading shows another live coordinator took over, skip the completion
      record, leave newly created Tickets open and unjudged (held *Left alone* under `../SKILL.md`
      → *Check in*), and stand down. Otherwise reconcile the completion record (preserving any
      competing line for `<run-id>` and syncing the coordination record to match; if an unrelated
@@ -115,7 +118,11 @@ resolve any disagreement on `"commissioned (<run-id>):"` for that run ID in favo
    reused; leaving any reused human-authored Ticket's grant state untouched) through the mode's
    grant rules (`AUTONOMOUS.md` or `PROPOSE_AND_WAIT.md`), and name open Tickets made moot as
    superseded candidates on the attention list without dispatching them
-   (`../../ticket-up/references/TICKET_CONVENTION.md` → *Tidy pass*).
+   (`../../ticket-up/references/TICKET_CONVENTION.md` → *Tidy pass*). Under
+   `Automation claims: attempt-record-only`, apply
+   `../../ticket-up/references/AUTOMATED_EXECUTION.md` → *The automation identity*'s agent-origin
+   rule (leaving any Ticket marked `(reused human-authored)` untouched) before treating a Ticket as
+   automation-authored for duplicate cleanup or agent-written grant judging.
 
 Closed Question Tickets carrying proposed project-doc updates in their completion records are
 handled durably and idempotently under `../SKILL.md` → *Check in*. Shaped work may go through a

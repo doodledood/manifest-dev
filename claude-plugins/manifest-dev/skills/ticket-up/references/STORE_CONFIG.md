@@ -22,10 +22,18 @@ branches. Show the concrete configuration and its destination before recording a
 for the setting and additional venue capabilities. They never enter the required mapping.
 
 Record shared choices at `tickets/store-config.md`, or the configured location. For unattended
-coordination, resolve the stable automation identity and a distinguishable human escalation
-recipient using the venue's mapping and `AUTOMATED_EXECUTION.md` → *The automation identity*.
-Check whether this session can use that identity; record unavailable access as a prerequisite,
-not an implied grant. Keep credentials and personal restrictions in existing private mechanisms.
+coordination, resolve the stable automation identity, the human escalation recipient, and the claim
+mode using the venue's mapping and `AUTOMATED_EXECUTION.md` → *The automation identity*. In default
+`venue` claim mode (omitted, or `Automation claims: venue`), the two accounts must be
+distinguishable and automation claims with its venue identity. When automation shares an account
+with a human or when venue assignees and claims stay human-only, write
+`Automation claims: attempt-record-only` as its own line in the store config — never a
+required mapping row in a custom venue reference. Where `Automation claims: attempt-record-only` is
+paired with a dedicated non-human automation account (distinct from any human account), record that
+the automation identity is dedicated on the same config; otherwise unattended work treats it as
+shared. Check whether this session can use that identity;
+record unavailable access as a prerequisite, not an implied grant. Keep credentials and personal
+restrictions in existing private mechanisms.
 
 Resolving configuration creates no Tickets, claims, sessions or operating assignment. A caller
 that is authoring Tickets continues with the chosen venue mapping. Before first outward-facing
