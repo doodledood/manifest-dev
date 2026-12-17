@@ -264,7 +264,7 @@ the entry itself does not explain.
 ```markdown
 ## Project surfaces
 
-<!-- setup-project surfaces v43 -->
+<!-- setup-project surfaces v44 -->
 
 This project keeps its direction, vocabulary, and decision memory in the repo — shared
 ground for every contributor and agent, regardless of tooling. Read `NORTH_STAR.md` and
@@ -307,7 +307,10 @@ keeps none.>
 - **Verification** — `<command>`: how this project checks that its work still does its job.
   Run it before saying a change works, when reproducing a reported problem, and when a change
   touches something one of its recipes covers (`<command> list` shows them); a change that
-  needs a check no recipe has adds one. Every check this project keeps is a recipe, the checks it
+  needs a check no recipe has — or cannot directly observe what it changes — extends the
+  harness with reusable checks or model-readable views (keeping generated captures
+  uncommitted), deletes throwaway scripts, and keeps checks it meets sound and clean without
+  weakening coverage. Every check this project keeps is a recipe, the checks it
   runs across the whole tree among them: call their commands directly while iterating, and drive the recipe for the
   evidence a change rests on. Recipes without the ask-first mark are free: run them as often as
   they help.
@@ -318,8 +321,12 @@ keeps none.>
   project verifies its own way, emit this form of the bullet instead:>
 - **Verification** — how this project checks that its work still does its job: <each command or
   step, with what it covers>. Run them before saying a change works and when reproducing a reported
-  problem; a change that needs a check none of them has adds one in the same form, and a change
-  that finds one of them broken, flaky or slow repairs it. This project verifies its own way by
+  problem; a change that needs a check none of them has — or cannot directly observe what it
+  changes — extends them in the same form with reusable checks or model-readable views (naming
+  what a view or summary still cannot prove and keeping generated captures uncommitted), deletes
+  throwaway scripts, and repairs or cleans up broken, flaky, slow, or obsolete checks it meets
+  without weakening coverage or editing frozen scoring suites (unless an overhaul is a project
+  of its own or project rules keep unrelated edits out). This project verifies its own way by
   choice: add no separate verification tool to it.
 ```
 

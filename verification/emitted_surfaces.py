@@ -6,18 +6,22 @@ the checkout, or, with SURFACES_AT=<revision>, from that revision, so two drives
 emitted surfaces alone.
 
     python3 emitted_surfaces.py context <project> <verification step> <area>:<path> ...
+    python3 emitted_surfaces.py harness-context <project> <command> <area>:<path> ...
+    python3 emitted_surfaces.py verify-tool <verify|verify.mts>
     python3 emitted_surfaces.py skill <project> <area> <lines file>
     python3 emitted_surfaces.py conventions
-    python3 emitted_surfaces.py accepted <area> [<condition the project meets> ...]
+    python3 emitted_surfaces.py accepted [--other-side] <area> [<condition the project meets> ...]
 
 `context` prints the project-surfaces section with one pointer line per area and the own-way
-verification entry; `skill` prints an area's principles skill holding the lines in <lines file>;
-`conventions` prints `docs/adr/CONVENTIONS.md` as setup-project installs it from the shipped ADR
-format; `accepted` prints an area's starter lines as a setup the person accepted whole writes
-them: each line with no condition, each `Only where` line whose condition is named without its
-marker, and each choice as its default side alone. A named condition no line of the set carries
-fails. An area written with a trailing `+`, such as `working-practice+`, is one whose skill is
-about how any change is made, which the templates word differently.
+verification entry; `harness-context` prints the same section using the harness-form verification
+entry for `<command>`; `verify-tool` prints the shipped `verify` launcher or `verify.mts`; `skill`
+prints an area's principles skill holding the lines in <lines file>; `conventions` prints
+`docs/adr/CONVENTIONS.md` as setup-project installs it from the shipped ADR format; `accepted`
+prints an area's starter lines as a setup the person accepted whole writes them: each line with no
+condition, each `Only where` line whose condition is named without its marker, and each choice as
+its default side alone (or its other side with `--other-side`). A named condition no line of the
+set carries fails. An area written with a trailing `+`, such as `working-practice+`, is one whose
+skill is about how any change is made, which the templates word differently.
 A template whose shape no longer matches fails loudly rather than rendering a partial surface.
 """
 
@@ -156,7 +160,7 @@ def drop_bullet(lines: list[str], start: str) -> list[str]:
     fail(f"no bullet starting {start!r}")
 
 
-def context(project: str, verification: str, pointers: list[str]) -> str:
+def _context_base(pointers: list[str]) -> list[str]:
     section = fenced(template("NORTH_STAR_FORMAT.md"), "## Project surfaces")
     lines = section.split("\n")
     lines = drop_placeholder(lines, "<Only when actual scoped adjustments")
@@ -177,6 +181,11 @@ def context(project: str, verification: str, pointers: list[str]) -> str:
         rendered.append(pointer_line(area, path))
     lines = drop_placeholder(lines, "<For each principles skill")
     lines[marker:marker] = rendered
+    return lines
+
+
+def context(project: str, verification: str, pointers: list[str]) -> str:
+    lines = _context_base(pointers)
     # The project verifies its own way: keep only that form of the verification entry. The
     # harness form's continuation lines carry the instruction to switch forms, so it goes too.
     lines = drop_bullet(lines, "- **Verification** — `<command>`")
@@ -189,6 +198,30 @@ def context(project: str, verification: str, pointers: list[str]) -> str:
     if leftover:
         fail(f"unfilled placeholders remain: {leftover}")
     return f"# {project}\n\n{text}\n"
+
+
+def harness_context(project: str, command: str, pointers: list[str]) -> str:
+    lines = _context_base(pointers)
+    lines = drop_bullet(lines, "- **Verification** — how this project checks")
+    text = "\n".join(lines)
+    text, removed = re.subn(
+        r"\s*<Where the harness setting is[\s\S]*?instead:>", "", text, count=1
+    )
+    if removed != 1:
+        fail("no harness verification switch note to strip")
+    if "<command>" not in text:
+        fail("no <command> placeholder in harness verification bullet")
+    text = text.replace("<command>", command)
+    leftover = re.findall(r"^<[A-Z].*$|<command>|<each ", text, re.M)
+    if leftover:
+        fail(f"unfilled placeholders remain: {leftover}")
+    return f"# {project}\n\n{text}\n"
+
+
+def verify_tool(name: str) -> str:
+    if name not in {"verify", "verify.mts"}:
+        fail(f"verify-tool expects 'verify' or 'verify.mts', got {name!r}")
+    return template(f"harness/{name}")
 
 
 def skill(project: str, area: str, lines_file: str) -> str:
@@ -245,12 +278,14 @@ def conventions() -> str:
     return f"# ADR Conventions\n\n{opening.group(0)}\n\n{CONVENTIONS_GOVERN}\n\n{body.rstrip()}\n"
 
 
-def accepted(area: str, met: list[str]) -> str:
+def accepted(area: str, met: list[str], *, other_side: bool = False) -> str:
     text = template(f"starter-principles/{area}.md")
     if "## Lines" not in text:
         fail(f"no '## Lines' in the {area} starter set")
     lines = text.split("## Lines", 1)[1].splitlines()
     conditional = re.compile(r"^- Only where ([^:]+): (.*)$")
+    side_prefix = "  - Other side: " if other_side else "  - Default side: "
+    side_label = "other side" if other_side else "default side"
     seen: set[str] = set()
     out: list[str] = []
     for i, line in enumerate(lines):
@@ -265,12 +300,10 @@ def accepted(area: str, met: list[str]) -> str:
             entry = found.group(2)
         if entry.startswith("Choice — "):
             children = itertools.takewhile(lambda s: s.startswith("  "), lines[i + 1 :])
-            side = next(
-                (s for s in children if s.startswith("  - Default side: ")), None
-            )
+            side = next((s for s in children if s.startswith(side_prefix)), None)
             if side is None:
-                fail(f"a choice in the {area} starter set has no default side")
-            entry = side[len("  - Default side: ") :]
+                fail(f"a choice in the {area} starter set has no {side_label}")
+            entry = side[len(side_prefix) :]
         out.append("- " + entry)
     unknown = [c for c in met if c not in seen]
     if unknown:
@@ -283,12 +316,21 @@ def accepted(area: str, met: list[str]) -> str:
 def main(argv: list[str]) -> None:
     if len(argv) >= 3 and argv[0] == "context":
         print(context(argv[1], argv[2], argv[3:]), end="")
+    elif len(argv) >= 3 and argv[0] == "harness-context":
+        print(harness_context(argv[1], argv[2], argv[3:]), end="")
+    elif len(argv) == 2 and argv[0] == "verify-tool":
+        print(verify_tool(argv[1]), end="")
     elif len(argv) == 4 and argv[0] == "skill":
         print(skill(argv[1], argv[2], argv[3]), end="")
     elif argv == ["conventions"]:
         print(conventions(), end="")
     elif len(argv) >= 2 and argv[0] == "accepted":
-        print(accepted(argv[1], argv[2:]), end="")
+        if argv[1] == "--other-side":
+            if len(argv) < 3:
+                fail(__doc__.split("\n\n")[2])
+            print(accepted(argv[2], argv[3:], other_side=True), end="")
+        else:
+            print(accepted(argv[1], argv[2:]), end="")
     else:
         fail(__doc__.split("\n\n")[2])
 

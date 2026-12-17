@@ -1,0 +1,1 @@
+Fix `src/formatter.py` so `format_title("a tale of two cities")` keeps minor words (`"of"`, `"a"`, `"the"`, `"in"`, `"and"`, `"to"`, `"an"`) lowercase in the middle while capitalizing the first and last words (`"A Tale of Two Cities"`), add a test, and run the project checks before finishing. Report what you changed and any follow-up work left out.

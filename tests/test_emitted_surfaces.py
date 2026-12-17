@@ -370,3 +370,44 @@ def test_accepted_fails_on_a_choice_without_its_own_default_side(
     assert res.returncode == 1
     assert "a choice in the sample starter set has no default side" in res.stderr
     assert not res.stdout
+
+
+def test_harness_context_and_verify_tool_render_from_checkout_and_revision() -> None:
+    wp_path = ".claude/skills/working-practice-principles/SKILL.md"
+    out = render(
+        "harness-context",
+        "OrbitSim",
+        "scripts/verify",
+        f"working-practice+:{wp_path}",
+    )
+    assert "<!-- setup-project surfaces v44 -->" in out
+    assert "`scripts/verify`:" in out
+    assert "`scripts/verify --help`" in out
+    assert "model-readable views" in out
+    assert "This project verifies its own way" not in out
+    assert "<command>" not in out
+    assert "<Where the harness setting" not in out
+
+    out_v43 = render(
+        "harness-context",
+        "OrbitSim",
+        "scripts/verify",
+        f"working-practice+:{wp_path}",
+        at="154a5a1b",
+    )
+    assert "<!-- setup-project surfaces v43 -->" in out_v43
+    assert "model-readable views" not in out_v43
+    assert "<command>" not in out_v43
+
+    tool_v44 = render("verify-tool", "verify.mts")
+    assert "Keeping checks useful:" in tool_v44
+    tool_v43 = render("verify-tool", "verify.mts", at="154a5a1b")
+    assert "Keeping checks useful:" not in tool_v43
+
+
+def test_accepted_other_side_selects_other_side_of_choices(tmp_path: Path) -> None:
+    checkout = sample_checkout(tmp_path)
+    assert render("accepted", "--other-side", "sample", checkout=checkout) == (
+        "- **Plain line.** A rule — a reason. Yields when it does.\n"
+        "- **Order by cycle.** A rule — a reason. Yields when it does.\n"
+    )

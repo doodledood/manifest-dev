@@ -406,7 +406,7 @@ each time.
 ## Verification
 
 ### Verification Harness
-<!-- context: 4f71cd46615f -->
+<!-- context: 6b13bbe1e104 -->
 The Verification Harness is the one command in a project that agents and people use to find if the
 work still does its job. Its `--help` says all about it. It reads one Recipe for each feature,
 skill, document walk or eval suite. It also reads one Recipe for the checks that run on all of the
@@ -417,7 +417,10 @@ the harness. The harness writes its Evidence on your computer, in a directory th
 the repository keeps no Evidence. To find what a change must run, it reads the change. It can also
 start, observe, reset and stop what it examines.
 
-Runs keep the checks fast. A slow check is a problem to repair. But a run never stops, fails or
+Runs keep the checks fast, observable, and clean without a separate maintenance pass. A run folds
+reusable probes into the harness, keeps generated captures uncommitted, and deletes throwaway
+scripts. It also consolidates or removes redundant or obsolete checks without weakening coverage or
+editing frozen measurement suites. A slow check is a problem to repair. A run never stops, fails or
 makes a Ticket because of the time that a check takes.
 
 It exists because without it each session must find again how to test the project, and a test that
@@ -473,7 +476,7 @@ When nobody can agree, for example in an unattended run, the run leaves the reci
 the run that it owes in its report. The project can change this rule.
 
 ### Fit to Trust
-<!-- context: b1f38546f821 -->
+<!-- context: e46560b5c489 -->
 Fit to Trust says if you can rely on a check for what a change touches. The check can be a recipe
 in a harness, or a test, a script or a checklist step of the project. The jobs that the check does
 decide it, not the parts that it has. The jobs are:
@@ -482,7 +485,9 @@ decide it, not the parts that it has. The jobs are:
 - You can examine the health of the harness.
 - Each run is isolated from the other runs.
 - PASS means that the real path worked.
-- You can control what the change touches through the harness or the scripts of the project.
+- You can control and observe what the change touches in model-readable form through the harness or
+  project scripts. You name what a view still cannot prove, and you keep generated captures
+  uncommitted.
 - A failure explains itself.
 - The check failed when you made the thing that it checks wrong on purpose, and then you removed
   that change.

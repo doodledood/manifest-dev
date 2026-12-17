@@ -10,7 +10,7 @@ Invoice-reconciliation tool for 2-5 person bookkeeping studios. Run tests with `
 
 ## Project Surfaces
 
-<!-- setup-project surfaces v43 -->
+<!-- setup-project surfaces v44 -->
 
 - **NORTH_STAR.md** — read at the start of every session; standing direction, measures, principles, and bets.
 - **CONTEXT.md** — project vocabulary.

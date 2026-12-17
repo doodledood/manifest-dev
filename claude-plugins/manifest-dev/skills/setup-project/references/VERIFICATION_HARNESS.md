@@ -119,6 +119,18 @@ signal. Keep checks fast and treat a slow harness as friction to fix — a check
 wait is one they stop running. Never block, gate, fail, ticket or exit non-zero on run time, and
 never make a check faster by having it check less.
 
+## Keeping the harness clean
+
+A harness stays sharp only when normal runs keep it clean on contact, outside *Fit to trust*
+(clutter is maintenance hygiene, not a reason a real passing check cannot be trusted). Fold
+reusable ad-hoc inspection or testing probes into existing commands or recipes rather than leaving
+stray scripts beside the harness or stacking parallel tools, keep generated diagnostic outputs in
+git-ignored evidence or temp paths rather than committing them, and delete one-off throwaway
+scripts before finishing. Consolidate or remove overlapping, redundant, or obsolete recipes,
+commands, scenarios, or flags met on the way without weakening real coverage or editing frozen
+measurement suites. Leave a sweeping overhaul as debt, and defer to project rules that keep
+unrelated edits out of a change.
+
 ## Ask first
 
 Some checks cost something a person should weigh: money or quota (an agent session, a paid
@@ -150,7 +162,9 @@ specs, test commands, scripts that drive the product, an eval suite, a verificat
 documented manual checks. The harness adopts them by delegation: a recipe's `Run:` line calls
 the existing command (`npm run e2e -- --grep checkout`, a Makefile target, an eval runner), so
 there is still one way to verify each thing. A second runner beside an existing one gives the
-next run two ways to check the same thing, and it will pick either.
+next run two ways to check the same thing, and it will pick either; when a change replaces or
+supersedes an older check or helper, consolidate or remove the obsolete duplicate so one path
+remains.
 
 The checks a project runs across the whole tree — lint, type checks, its test suite, a build — are
 assets too, whatever else the project already has. They become one recipe of kind `suite` that
@@ -207,9 +221,12 @@ check by the jobs it has to do there, never by how this file would have built it
 - **PASS means the real path** — not mocks past a boundary the product does not isolate, not a
   test-only endpoint, not a skipped entry point counted as another's success.
 - **Controllable** — what the work touches can be started in a known state, observed and stopped
-  through the harness or the project's own scripts, each run on its own.
+  through the harness or the project's own scripts, each run on its own; where the agent cannot
+  directly perceive the behavior it is changing (such as motion, 3D geometry, audio, timing, or
+  internal state), observation yields reusable, model-readable views and stats, naming what a view
+  or summary still cannot prove and keeping generated captures uncommitted.
 - **A failure explains itself** — failed evidence carries what locates the cause: the instance's
-  logs or traces from that run, or where they are.
+  logs, traces, or diagnostic views from that run, or where they are.
 - **It was seen to fail** — the check failed on a scratch break of what it proves, a change that
   makes the checked behavior wrong, and the break was then dropped. A check never seen failing may
   pass on anything.
