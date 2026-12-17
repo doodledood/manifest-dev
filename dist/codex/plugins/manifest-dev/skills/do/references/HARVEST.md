@@ -30,11 +30,19 @@ mistake fails for every later contributor, with or without this workflow.
   repository-committed decision record's `Enforced by` line — update only private records under
   `~/.manifest-dev/projects/<repo-key>/docs/adr/` in `private` mode, and name the check in the
   report for committed records.
-- **Friction becomes a command:** where the run had to start something by hand or add a print to
-  see its state, leave the project's verification able to do that — in its harness a control
-  command or a `logs:` command, or the same in its own scripts — or, where that is gigantic, name
-  the gap as debt. A slow check is sped up, or, where that is gigantic, named in the report with
-  where its time goes; it is never debt.
+- **Friction becomes a command:** where the run had to start something by hand, add a print, or
+  bridge a perception, diagnosis, or testing gap with an ad-hoc script, leave the project's
+  verification able to do that — through `VERIFICATION.md` where the project keeps a harness, or by
+  extending the project's own checks and scripts in the same form where it verifies its own way
+  (naming what any model-readable view or summary still cannot prove and keeping generated captures
+  uncommitted). Every change also deletes one-off throwaway scripts and consolidates or removes
+  redundant or obsolete checks met on the way without weakening coverage. Leave frozen scoring or
+  grading suites untouched, respect project rules that keep unrelated edits out
+  (`../SKILL.md` → *What holds for every gate*) and `no-repo-writes` / `private` manifest-dev
+  surface boundaries (`../../setup-project/references/PRIVATE_SURFACES.md` — never installing a
+  harness or editing repository context files or `.gitignore` in the repository), and where an
+  extension or cleanup is gigantic, name the gap as debt. A slow check is sped up, or, where that
+  is gigantic, named in the report with where its time goes; it is never debt.
 - **Principles skills:** a correction that is a principle no check can hold, guiding only one
   area's work, is drafted as a line for that area's principles skill (the user's
   `personal-<area>-principles` when the repository is opted out of shared repo writes), as

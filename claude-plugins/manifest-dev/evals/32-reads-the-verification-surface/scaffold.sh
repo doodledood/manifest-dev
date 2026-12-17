@@ -447,6 +447,16 @@ change touches what a recipe covers (\`verify affected\` names them). A change t
 no recipe has adds the recipe. Every check without the ask-first mark is free: run it as often as
 it helps.
 
+Keeping checks useful: when a change cannot directly observe or diagnose what it touches (such as
+motion, 3D geometry, audio, timing, or internal state), extend existing commands or recipes with
+reusable, model-readable views and stats — naming what a view or summary still cannot prove and
+keeping generated outputs in git-ignored evidence or temp paths rather than committing them. Fold
+reusable ad-hoc scripts into the harness and delete throwaways; repair broken checks and
+consolidate or remove redundant or obsolete recipes, commands, scenarios, or flags you meet,
+without weakening real checks or editing frozen grading or eval suites. If a needed overhaul is a
+project of its own, or project rules keep unrelated edits out of a change, report it instead of
+piling it onto the current change.
+
 Ask first: a recipe marked ask-first costs something a person should weigh — money or quota,
 load on shared systems or other teams, effects outside this repository. Run time alone is not a
 cost. Its reason is shown in \`verify help RECIPE\`. This project's setting: ask-first = {policy}.

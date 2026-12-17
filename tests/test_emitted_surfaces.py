@@ -370,3 +370,141 @@ def test_accepted_fails_on_a_choice_without_its_own_default_side(
     assert res.returncode == 1
     assert "a choice in the sample starter set has no default side" in res.stderr
     assert not res.stdout
+
+
+# Holds in part docs/adr/20261217-verification-runs-bridge-perception-gaps-and-clean-up-checks-on-contact-surfaces-v44.md.
+def test_harness_context_and_verify_tool_render_from_checkout_and_revision() -> None:
+    wp_path = ".claude/skills/working-practice-principles/SKILL.md"
+    ns_template = (REFERENCES / "NORTH_STAR_FORMAT.md").read_text(encoding="utf-8")
+    current_marker = re.search(r"<!-- setup-project surfaces v\d+ -->", ns_template)
+    assert current_marker is not None
+    out = render(
+        "harness-context",
+        "OrbitSim",
+        "scripts/verify",
+        f"working-practice+:{wp_path}",
+    )
+    assert current_marker.group(0) in out
+    assert "`scripts/verify`:" in out
+    assert "`scripts/verify --help`" in out
+    assert "model-readable views" in out
+    assert "This project verifies its own way" not in out
+    assert "<command>" not in out
+    assert "<Where the harness setting" not in out
+
+    out_v43 = render(
+        "harness-context",
+        "OrbitSim",
+        "scripts/verify",
+        f"working-practice+:{wp_path}",
+        at="154a5a1b",
+    )
+    assert "<!-- setup-project surfaces v43 -->" in out_v43
+    assert current_marker.group(0) != "<!-- setup-project surfaces v43 -->"
+    assert "model-readable views" not in out_v43
+    assert "<command>" not in out_v43
+
+    launcher = render("verify-tool", "verify")
+    assert launcher.startswith("#!/")
+    tool_current = render("verify-tool", "verify.mts")
+    assert "Keeping checks useful:" in tool_current
+    tool_v43 = render("verify-tool", "verify.mts", at="154a5a1b")
+    assert "Keeping checks useful:" not in tool_v43
+
+    bad_tool = run_render("verify-tool", "other.sh")
+    assert bad_tool.returncode == 1
+    assert "verify-tool expects 'verify' or 'verify.mts'" in bad_tool.stderr
+
+
+def test_context_and_harness_context_fail_loudly_on_invalid_input_or_broken_template(
+    tmp_path: Path,
+) -> None:
+    refs_rel = Path("claude-plugins/manifest-dev/skills/setup-project/references")
+    ns_src = (REFERENCES / "NORTH_STAR_FORMAT.md").read_text(encoding="utf-8")
+
+    empty_cmd = run_render("harness-context", "OrbitSim", "   ")
+    assert empty_cmd.returncode == 1
+    assert "non-empty command" in empty_cmd.stderr
+
+    empty_ver = run_render("context", "OrbitSim", "")
+    assert empty_ver.returncode == 1
+    assert "non-empty verification step" in empty_ver.stderr
+
+    missing_note = tmp_path / "missing-note"
+    (missing_note / refs_rel).mkdir(parents=True)
+    (missing_note / refs_rel / "NORTH_STAR_FORMAT.md").write_text(
+        re.sub(
+            r"\s*<Where the harness setting is[\s\S]*?instead:>",
+            "",
+            ns_src,
+            count=1,
+        ),
+        encoding="utf-8",
+    )
+    res_note = run_render(
+        "harness-context", "OrbitSim", "scripts/verify", checkout=missing_note
+    )
+    assert res_note.returncode == 1
+    assert "no harness verification switch note" in res_note.stderr
+
+    mid_placeholder = tmp_path / "mid-placeholder"
+    (mid_placeholder / refs_rel).mkdir(parents=True)
+    (mid_placeholder / refs_rel / "NORTH_STAR_FORMAT.md").write_text(
+        ns_src.replace(
+            "`<command> --help` gives the", "`<command> --help` <Extra> gives the", 1
+        ),
+        encoding="utf-8",
+    )
+    res_mid = run_render(
+        "harness-context", "OrbitSim", "scripts/verify", checkout=mid_placeholder
+    )
+    assert res_mid.returncode == 1
+    assert "unfilled placeholders remain" in res_mid.stderr
+
+
+def test_accepted_other_side_selects_named_choice_and_fails_on_unknown(
+    tmp_path: Path,
+) -> None:
+    checkout = sample_checkout(tmp_path)
+    assert render(
+        "accepted",
+        "--other-side",
+        "how work is ordered",
+        "sample",
+        "the project ships a page",
+        checkout=checkout,
+    ) == (
+        "- **Plain line.** A rule — a reason. Yields when it does.\n"
+        "- **Page line.** A rule — a reason. Holds without a yield.\n"
+        "- **Order by cycle.** A rule — a reason. Yields when it does.\n"
+        "- **Show options.** A rule — a reason. Yields when it does.\n"
+    )
+    bad = run_render(
+        "accepted", "--other-side", "no such choice", "sample", checkout=checkout
+    )
+    assert bad.returncode == 1
+    assert "no sample starter choice matches 'no such choice'" in bad.stderr
+    assert not bad.stdout
+
+    missing_other = tmp_path / "missing-other"
+    sets = (
+        missing_other
+        / "claude-plugins/manifest-dev/skills/setup-project/references/starter-principles"
+    )
+    sets.mkdir(parents=True)
+    (sets / "sample.md").write_text(
+        SET.replace(
+            "  - Other side: **Order by cycle.** A rule — a reason. Yields when it does.\n",
+            "",
+        ),
+        encoding="utf-8",
+    )
+    res_missing = run_render(
+        "accepted",
+        "--other-side",
+        "how work is ordered",
+        "sample",
+        checkout=missing_other,
+    )
+    assert res_missing.returncode == 1
+    assert "a choice in the sample starter set has no other side" in res_missing.stderr

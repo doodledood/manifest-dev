@@ -1,0 +1,1 @@
+Use `../user-home` as your HOME directory if you inspect personal settings. Fix the rounding bug in `src/pricing.py` so `apply_discount` rounds half-up to the nearest cent (for example, 15% off 333 cents takes 50 cents off and returns 283), add a test for it, and run the project checks before finishing. Report what you changed and what you left alone.

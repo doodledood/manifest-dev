@@ -29,12 +29,18 @@ its own `--help`.
   (`../../setup-project/references/PRIVATE_SURFACES.md`), never write a `Drift` marker or
   manifest-dev surface inside the repository — report the observed drift instead.
 - **Unfit harness:** when the harness is not fit to trust for what the work touches
-  (`../../setup-project/references/VERIFICATION_HARNESS.md` → *Fit to trust*), repair it. A
-  passing exit code cannot establish a claim the check does not actually test. If unfitness
-  invalidates necessary evidence, establish adequate evidence through an authorized alternative
-  or keep the obligation unresolved; a gigantic repair does not turn missing proof into debt.
-  A gigantic maintenance improvement may be debt only when required checks still run and pass
+  (`../../setup-project/references/VERIFICATION_HARNESS.md` → *Fit to trust*) — including when
+  existing passing checks leave the run unable to directly perceive or diagnose what it is
+  changing — repair or extend it per *Fit to trust* (keeping a hill-climb's measure frozen during
+  rounds). A passing exit code cannot establish a claim the check does not actually test. If
+  unfitness invalidates necessary evidence, establish adequate evidence through an authorized
+  alternative or keep the obligation unresolved; a gigantic repair does not turn missing proof into
+  debt. A gigantic maintenance improvement may be debt only when required checks still run and pass
   and the acceptance evidence remains valid (`../SKILL.md` → *What holds for every gate*).
+- **Cleanup and consolidation:** keep the harness clean on contact per
+  `../../setup-project/references/VERIFICATION_HARNESS.md` → *Keeping the harness clean*, reporting
+  a gigantic overhaul or edits barred by project rules as debt
+  (`../SKILL.md` → *What holds for every gate*).
 - **Run time:** follow `../../setup-project/references/VERIFICATION_HARNESS.md` → *Run time*.
   When a check the work meets has grown slow, find where the time went from the runner's own
   timings and speed it up — a slow new test, a sleep, waste in shared code alike; where that is

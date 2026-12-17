@@ -191,9 +191,13 @@ That gives a floor that isn't ceremony:
   never the run's. Building is the choice's; keeping sound is every run's: in any form, a check the
   work meets that is broken, drifting or not fit to trust (`../setup-project/references/VERIFICATION_HARNESS.md`
   → *Fit to trust*) is repaired in its own form, ahead of the work that relies on it.
-  - **Harness:** where it lacks what the work needs, or a recipe the work touches is drifting or not
-    fit to trust, cut building or repairing it, scoped to what the change touches, as the first Deliverable, ahead of
-    any preparatory slice; unattended runs build it too. A Manifest that touches anything a recipe
+  - **Harness:** where it lacks what the work needs, cannot directly observe or diagnose what the
+    work changes, or a recipe the work touches is drifting or not fit to trust, cut building or
+    repairing it, scoped to what the change touches, as the first Deliverable, ahead of
+    any preparatory slice; unattended runs build it too (general harness clutter stays outside
+    Deliverable-1 gating and is cleaned up on contact during execution; never cut Deliverable 1 to
+    edit a frozen scoring, grading, or measurement suite — build diagnostic views in separate local
+    checks and name the scorer's opacity as a gap). A Manifest that touches anything a recipe
     covers, or a path one should cover but does not, carries a gate that each touched recipe is
     added or updated and run, and what it found reported. A recipe marked ask-first is run only where
     the project's setting or the user allows — a user who approves a Manifest whose gate runs it has
@@ -204,8 +208,10 @@ That gives a floor that isn't ceremony:
     private `~/.manifest-dev/projects/<repo-key>/VERIFICATION.md` when present in `private` mode and
     the repository has no commands of its own) —
     and no gate or Deliverable builds a harness the project did not choose. A touched check of
-    theirs that fails *Fit to trust* is repaired in its own form, cut as the first Deliverable like a
-    harness repair. Where none of them can check what the work touches, the first Deliverable adds
+    theirs that fails *Fit to trust* (including leaving the run unable to observe what it changes)
+    is repaired in its own form, cut as the first Deliverable like a
+    harness repair (never editing a frozen scoring, grading, or measurement suite; build diagnostic
+    views in separate local checks and name the scorer's opacity as a gap). Where none of them can check what the work touches, the first Deliverable adds
     that check in the project's own form. With no bullet, no harness on disk, and no out-of-repo
     `mode.md` (`no-repo-writes` or `private`), record the harness as a recommendation the report carries, as an `ASM-*`,
     never as work. In `no-repo-writes` or `private` mode, never cut an in-repo harness or manifest-dev

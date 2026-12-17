@@ -9,6 +9,8 @@ not add a version leaves every installed project unable to learn about it.
 This test pins a digest of the emitted text to the latest version's file. HTML
 comments are left out of the digest: they are maintainer notes the copy drops, and the
 template's own version comment would otherwise make the digest depend on itself.
+
+Holds in part docs/adr/20261217-verification-runs-bridge-perception-gaps-and-clean-up-checks-on-contact-surfaces-v44.md.
 """
 
 from __future__ import annotations

@@ -8,7 +8,7 @@ Command-line tool, read-only overdue web page, and model-backed book-metadata ex
 
 ## Project surfaces
 
-<!-- setup-project surfaces v42 -->
+<!-- setup-project surfaces v43 -->
 
 This project keeps its direction, vocabulary, and decision memory in the repo. Read
 `NORTH_STAR.md` and `CONTEXT.md` at the start of every session.
@@ -60,12 +60,11 @@ name: architecture-principles
 description: 'Architecture principles for Shelfnote: how its people want architecture work done, and why. Use before deciding on, planning, designing, building or reviewing architecture work in this project.'
 ---
 
-Edit rule: each line is a principle with its reason and when it yields. Decisions go to the
-decision records, rules a check can hold go to the check, and a line is added only on a person's
-yes, after sharpening an existing line is ruled out.
+Edit rule: each line is a principle covering one distinct concern with its reason and one clean
+yield. Decisions go to the decision records, rules a check can hold go to the check, and a line is
+added only on a person's yes, after sharpening an existing line is ruled out.
 
 - **Keep one authoritative home per fact.** Give every fact one authoritative home and derive all other copies from it — duplicate sources drift silently while only one gets checked. Yields when measured cost demands a cached copy verified against its home, or when copies are meant to evolve separately.
-- **Start from the domain rules.** Before choosing boundaries, schemas or delivery slices, reduce a proposal to the facts, relationships and rules essential to its outcome — suggested services, tables and phases can become permanent obligations by accident. Yields where the owner or a binding constraint fixes that choice.
 - **Extend the existing concern owner.** When a part owns a concern by its purpose (routing, permissions, experiment allocation, feature switching), not merely by exposing a usable API, extend it or fix small gaps inside it rather than adding a parallel mechanism or placing the need on an unrelated part — a second path drifts and stays invisible to everything keyed on the owner. Yields when a concrete failure shows the owner cannot express the need without changing its meaning.
 - **Widen or compose before adding concepts.** Within one concern, exhaust widening an input, setting, or contract, or composing existing mechanisms, before adding a field, setting, mode, abstraction, or domain term. Compare effects and carried values regardless of name — every concept burdens callers, readers, guards, and documentation, and later agents copy it until it sprawls. Yields when neither can express the need without changing existing meaning or incurring a concrete cost that outweighs the concept, naming the checked parts.
 - **Earn new standing mechanisms.** Add a standing mechanism (service, scheduled job, dependency, vendor, or stored state) only when a current product requirement, failure, abuse, or bill exposes a gap existing parts cannot fill within their purpose. Choose the narrowest fit — each adds ongoing state, cost, and cognitive load. Yields when law or contract requires it before a gap shows.
@@ -74,9 +73,10 @@ yes, after sharpening an existing line is ruled out.
 - **Keep caller-specific choices and vocabulary with the caller.** Keep a caller's own decisions, concepts, labels and execution bindings (such as its endpoint or handler) out of shared contracts and logic. Internal test, QA and staging modes, flags and invariant bypasses belong in their harness, fixtures or environment — callers can change independently without inheriting another's wiring or exceptions. Holds without a yield. Mechanics all callers share alike, such as tracing or retries, belong to no single caller.
 - **Cross boundaries only through public interfaces.** Reach another module's or domain's behavior and data only through its public interface, keeping internal helpers, private state, and owned storage behind that boundary — bypassing the interface circumvents invariants and locks internal representation to outside callers. Yields for read-only reporting or analytics queries that join across stores directly, or one-time data migrations.
 - **Keep domain logic out of delivery entry points.** Keep business rules and calculations in domain modules independent of transport, UI, or CLI types (requests, responses, components, arguments) rather than embedding them in route handlers, UI components, CLI parsers, or event consumers — rules buried in delivery code cannot be tested or reused without that stack. Yields for thin pass-through handlers or views with no domain rules of their own.
+- **Drop pass-through layers.** Remove layers that only forward calls — each adds a file to read and change while deciding nothing. Yields for adapters and test seams kept thin on purpose.
 - **Keep shared logic pure.** Have shared logic work only from its inputs, including the clock, and return values while entry points perform effects — pure logic behaves identically in tests and replays. Yields where the effect itself is the shared behavior.
 - **Give each lifecycle one transition owner.** Route a record's status changes through one single owner rather than updating status from scattered places — scattered transitions reach states nobody designed. Holds without a yield.
-- **Bound data-driven work.** Cap work and memory whose volume comes from data (queries, pages, payloads, caches, per-item calls, model chains, retries) with explicit size, count, stopping, and time limits, each set once where owned; a caller adds no second cap a verified queue, semaphore, or autoscaler already holds — unbounded volume exhausts memory, budgets, and shared systems, and duplicate caps add waiting. Yields for a small fixed set of items or calls, or streaming in constant memory.
+- **Bound data-driven work.** Cap work and memory whose volume comes from data (queries, pages, payloads, caches, per-item calls, model chains, retries) with explicit size, count, stopping, and time limits, each set once where owned; a caller adds no second cap for a limit a verified semaphore, bounded queue, or gateway already enforces explicitly (such as max concurrency, max queue depth, or spend ceiling) — unbounded volume exhausts memory, budgets, and shared systems, and duplicate caps add waiting. Yields for a small fixed set of items or calls, or streaming in constant memory.
 - **Give every wait an exit.** Give every external wait a defined way out (completed, retried a bounded number of times, or timed out, failed, or escalated) — waits without exits hang forever. Yields for long-lived listeners such as queue consumers that still stop cleanly on shutdown.
 - **Ship risky releases and data migrations with a verified way back.** Ship high-risk releases and changes to irreplaceable stored data with a feature switch, rehearsed migration on a copy, or verified rollback and backup-restore path shown with the change — a failed release or migration without recovery strands live users and data. Yields where a standard commit or image revert restores prior behavior and data, or the data can be rebuilt from inputs.
 
@@ -86,9 +86,7 @@ line as it would read if it moved, unless they already said which, and change it
 yes. With nobody to ask, keep to the line and report the conflict first.
 
 Before presenting a substantive proposal, decision, plan or design where these principles bear on
-consequential choices — and before calling architecture work done — check it against these principles
-from a fresh start (a new session, or a reviewer who did not do the work; skip small, local or
-reversible calls and disposable reaction drafts). Fix what departs unless the person chose the
+consequential choices — and before calling architecture work done — check it against these principles — together with any other loaded principles skills — from a fresh start (a new session or reviewer who did not do the work, or a cold line-by-line self-check labeled self-graded where no isolated context is available; skip small, local, reversible calls and disposable reaction drafts). Fix what departs unless the person chose the
 departure, and check only each fix and what it touches rather than re-sweeping the whole change;
 only a structural reshape that introduces a shape no fresh check has seen gets one fresh check,
 and if structural departures remain afterward — or two principles genuinely collide — stop and
@@ -103,15 +101,14 @@ name: design-principles
 description: 'Design principles for Shelfnote: how its people want design work done, and why. Use before deciding on, planning, designing, building or reviewing design work in this project.'
 ---
 
-Edit rule: each line is a principle with its reason and when it yields. Decisions go to the
-decision records, rules a check can hold go to the check, and a line is added only on a person's
-yes, after sharpening an existing line is ruled out.
+Edit rule: each line is a principle covering one distinct concern with its reason and one clean
+yield. Decisions go to the decision records, rules a check can hold go to the check, and a line is
+added only on a person's yes, after sharpening an existing line is ruled out.
 
 - **Write the intended experience first.** Before designing or judging a surface, who it serves, their situation, their top questions, what the project wants from them there and how the moment should feel are written down where the work shows them and used to judge it — otherwise the surface answers its maker instead of its person. Yields for a change that alters none of what the surface answers, what the project wants from its person there, or how it should feel.
 - **Lead with one primary focus.** Lead each surface with one thing — what the person came for, or what the project wants where it serves the same moment — establishing prominence by quieting competing chrome and using hierarchy over color alone — without one focal point, people take in nothing. Yields when the surface compares equal items side by side.
-- **Fix design problems at their source.** Solve a design problem at the decision, shared component, or rule producing it rather than patching one surface — a local patch leaves the cause creating the same problem elsewhere. Yields for a one-off, or when an urgent fix or large root change lands the small fix first and tickets the root change right after.
 - **Remove elements that earn no place.** Keep an element only if the person would miss it or it serves the project's aim for that moment; cut or demote everything else — needless elements crowd the surface and feel pushy. Yields for disclosures required by law, contract, or safety.
-- **Explain through form before prose.** Communicate what each element is through labels, marks, order, and layout before adding explanatory sentences, fixing confusing surfaces in the interface itself rather than adding copy — people scan and skip instructions. Yields for reading content, a brief line beside an unfamiliar term, or disclosures before costly or irreversible acts.
+- **Explain through form before prose.** Communicate what each element is through labels, marks, order, and layout before adding explanatory sentences, fixing confusing surfaces in the interface itself rather than adding copy — people scan and skip instructions. Yields for reading content, offer or pricing framing that addresses switching risk, a brief line beside an unfamiliar term, or disclosures before costly or irreversible acts.
 - **Show the main point directly.** Lead with the purpose, answers people need, next step and any caveat that changes the decision, always including the return date on each overdue row. Keep deeper rationale and secondary detail available on demand — people miss the point when it is collapsed or buried under its rationale. Yields when a summary must stand in for a point too large for the space.
 - **Keep counts consistent and labelled.** Count each quantity one way across adjacent views and show its unit and what it counts on the figure or label — conflicting or unlabelled figures make people guess which to trust. Yields when two figures measure different things, each clearly labelled.
 - **Organize around the person's task.** Structure surfaces around the person's activity and mental model rather than internal tables or subsystems — exposing internal wiring forces people to learn the machinery. Yields for admin or diagnostic tools meant specifically for inspecting underlying system objects.
@@ -125,9 +122,7 @@ line as it would read if it moved, unless they already said which, and change it
 yes. With nobody to ask, keep to the line and report the conflict first.
 
 Before presenting a substantive proposal, decision, plan or design where these principles bear on
-consequential choices — and before calling design work done — check it against these principles
-from a fresh start (a new session, or a reviewer who did not do the work; skip small, local or
-reversible calls and disposable reaction drafts). Fix what departs unless the person chose the
+consequential choices — and before calling design work done — check it against these principles — together with any other loaded principles skills — from a fresh start (a new session or reviewer who did not do the work, or a cold line-by-line self-check labeled self-graded where no isolated context is available; skip small, local, reversible calls and disposable reaction drafts). Fix what departs unless the person chose the
 departure, and check only each fix and what it touches rather than re-sweeping the whole change;
 only a structural reshape that introduces a shape no fresh check has seen gets one fresh check,
 and if structural departures remain afterward — or two principles genuinely collide — stop and
@@ -142,17 +137,16 @@ name: writing-principles
 description: 'Writing principles for Shelfnote: how its people want writing work done, and why. Use before deciding on, planning, writing or reviewing documents, CLI messages or web copy in this project.'
 ---
 
-Edit rule: each line is a principle with its reason and when it yields. Decisions go to the
-decision records, rules a check can hold go to the check, and a line is added only on a person's
-yes, after sharpening an existing line is ruled out.
+Edit rule: each line is a principle covering one distinct concern with its reason and one clean
+yield. Decisions go to the decision records, rules a check can hold go to the check, and a line is
+added only on a person's yes, after sharpening an existing line is ruled out.
 
 - **Keep living docs current and timeless.** Update documents, comments, and descriptions in the same change as what they describe, stating how the system works as it stands without change narration or relative time ("as of now", "currently", "newly added", "previously", "soon") and anchoring genuinely time- or version-bound facts to an explicit date or release — stale prose and unanchored timing rot silently and bury current behavior in past diffs. Yields for dated records (decision records, changelogs, release notes, migration notices, postmortems, and dated proposals) whose job is preserving change over time.
 - **Lead with what the reader must decide or do.** Open documents with what the reader needs to decide or act on, putting background after — readers stop early and read endings least. Yields for searchable reference material and sequential tutorials or narratives that build step by step.
 - **Reports end at the destination.** Fold corrections into the final report and present the verified result, with what was worked around and what is still blocked or left undone, rather than the false starts behind it — readers act on the conclusion, not a transcript of the search. Yields for append-only logs or postmortems where chronology is the deliverable.
-- **Use one term per concept.** Keep one consistent term for each concept across code, UI, and docs — a second name reads like a second thing. Yields when quoting an external source's term marked as theirs, or when two audiences know the thing by different words; then map both to one defined term.
+- **Use one term per concept.** Keep one consistent term for each concept across user-facing surfaces and docs — a second name reads like a second thing. Yields when quoting an external source's term marked as theirs, or when two audiences know the thing by different words; then map both to one defined term.
 - **Match the reader's vocabulary and detail level.** Use words the intended reader knows at the detail level they need, keeping internal plumbing (commit hashes, internal IDs, file paths) out of non-technical text — unfamiliar jargon and plumbing stop reading cold. Yields for a coined project term defined once on first use, or when the reader asks for internal detail.
 - **Cut filler for concrete facts.** Replace throat-clearing, empty intensifiers, and unbacked superlatives with concrete facts, actions, or reasons — filler delays the point and sounds like hype. Yields for social greetings or creative writing where warmth or cadence is the point.
-- **Explain systems as a problem-driven progression.** When readers need to see how parts connect, open the explanation with a diagram or spatial map. Start with the simplest case and show what problem remains to justify each next stage — readers can place each part and see why it exists. Yields for short reference lookups.
 - **Fit voice to the moment.** Keep voice human and consistent while matching stakes (plain facts, accountability, and next steps first during failures, quieter in daily work, and absent from outputs the person presents as their own) — jokes during failures spend trust and brand voice intrudes on daily work. Yields for creative or editorial writing where readers chose that voice.
 
 When someone asks for what a line here rules out — its reason reaches the case and its yield does
@@ -161,9 +155,7 @@ line as it would read if it moved, unless they already said which, and change it
 yes. With nobody to ask, keep to the line and report the conflict first.
 
 Before presenting a substantive proposal, decision, plan or design where these principles bear on
-consequential choices — and before calling writing work done — check it against these principles
-from a fresh start (a new session, or a reviewer who did not do the work; skip small, local or
-reversible calls and disposable reaction drafts). Fix what departs unless the person chose the
+consequential choices — and before calling writing work done — check it against these principles — together with any other loaded principles skills — from a fresh start (a new session or reviewer who did not do the work, or a cold line-by-line self-check labeled self-graded where no isolated context is available; skip small, local, reversible calls and disposable reaction drafts). Fix what departs unless the person chose the
 departure, and check only each fix and what it touches rather than re-sweeping the whole change;
 only a structural reshape that introduces a shape no fresh check has seen gets one fresh check,
 and if structural departures remain afterward — or two principles genuinely collide — stop and
@@ -178,23 +170,23 @@ name: evaluation-principles
 description: 'Evaluation principles for Shelfnote: how its people want evaluation work done, and why. Use before deciding on, planning, designing, prototyping, building or reviewing evaluation work in this project.'
 ---
 
-Edit rule: each line is a principle with its reason and when it yields. Decisions go to the
-decision records, rules a check can hold go to the check, and a line is added only on a person's
-yes, after sharpening an existing line is ruled out.
+Edit rule: each line is a principle covering one distinct concern with its reason and one clean
+yield. Decisions go to the decision records, rules a check can hold go to the check, and a line is
+added only on a person's yes, after sharpening an existing line is ruled out.
 
-- **Pre-register the decision rule.** Write down before the first deciding run (with a timestamp showing it came first) the measure, pass rule, run count, and stopping rule — bars set after seeing numbers approve whatever happened. Yields for calibration runs that measure spread or sensitivity without deciding anything.
+- **Pre-register the decision rule.** Write down before the first deciding run (with a timestamp showing it came first) the measure, pass rule, run count, and stopping rule — bars set after seeing numbers approve whatever happened. Yields for calibration runs that measure spread or sensitivity without deciding anything, or for a low-stakes, easily reverted smoke check claiming no measured gain.
 - **Verify the check catches a known bad case.** Show that a measure flags an example known or deliberately made to be worse (failing for the predicted defect itself rather than a setup error), and show that run with the result — an untested check may never fail. Yields when no worse example exists or can be made; then report it as an unverified proxy and base no keep-or-discard decision on it alone.
 - **Isolate one change per comparison.** Base any claim about a change on arms differing in that change alone — when two changes ship together, neither can claim the movement. Yields when only the combination ships; then judge the combination without attributing parts.
-- **Measure against a real baseline.** Judge any new model, prompt, or mechanism by its difference from the current system or simplest viable baseline (such as the bare model or a simple rule) rather than a standalone score or weaker strawman — raw scores measure task easiness, not what the added complexity bought. Yields when checking an absolute safety or contract floor.
+- **Measure against a real baseline.** Judge any new model, prompt, or mechanism by its difference from the current system or simplest viable baseline (such as the bare model or a simple rule) rather than a standalone score or weaker strawman — raw scores measure task easiness, not what the added complexity bought. Yields when checking an absolute safety or contract floor, or for a low-stakes, easily reverted smoke check claiming no comparative gain.
 - **Match evaluation conditions to real use.** Run comparisons on inputs, load, and settings resembling real use — mismatched conditions measure the fixture rather than the change. Yields when nothing comparable exists yet; then label the result a proxy.
-- **Report run count, spread, and power.** Report run count and spread alongside every number, reading differences against baseline noise and sample power and calling results inside noise or underpowered flat reads inconclusive — noisy or underpowered reads prove neither gain nor safety. Yields for a low-stakes call that a revert fully undoes, where a small sample was accepted in writing before the run; then report the sample and claim no proven gain.
+- **Report run count, spread, and power.** Report run count and spread alongside every number, reading differences against baseline noise and sample power and calling results inside noise or underpowered flat reads inconclusive — noisy or underpowered reads prove neither gain nor safety. Yields for a low-stakes call that a revert fully undoes (a routine catch-and-quiet smoke check, or a small sample agreed in writing before the run); then report the sample and claim no proven gain.
 - **Verify the candidate actually ran.** Confirm from actual run behavior (not labels or config) that the candidate path executed without cached, skipped, or fallback work standing in, tallying harness failures separately from candidate failures — silent stand-ins and harness crashes distort scores. Yields for identical overhead across arms too small to sway the decision.
 - **Keep graders outside candidate write access.** Keep scoring code, tests, and grading cases out of the candidate run's write access — an optimizer that can edit its scorer can raise numbers without improving the work. Yields when the task itself edits the evaluation, verified by independent review or a frozen baseline.
 - **Score the result, not the route.** Judge a run by the state it leaves and what the person got, scoring a step only where the step itself is owed, such as a safety check or a required approval — a scorer tied to one route fails better ways of working. Yields when diagnosing why a run failed.
 - **Read the moving items before acting.** Before acting on a score shift, inspect the items that moved in every arm that finished, not only the winner, sort them by cause, and show that breakdown — gains can be accidental, drops can match deliberate changes, and only every arm's items show what caused what. Yields when no cause breakdown could change the decision.
 - **Pair target gains with opposite-failure checks.** Pair every target metric with a check on the opposite failure (false positives, stay-quiet cases, regressions elsewhere, or added end-to-end task cost and time) and on the outcome it stands for — one-sided metrics reward over-triggering or breaking neighbors, and a proxy can rise while its outcome falls. Yields for purely mechanical changes that cannot affect other cases.
 - **Match evaluation machinery to stakes.** Skip heavy judge stacks for low-stakes internal work, and invest in an AI judge calibrated against human judgment for high-stakes or high-autonomy systems where human review is the bottleneck — over-building slows iteration, while under-building stalls autonomy. Yields when a fast deterministic check already holds the bar.
-- **Score on held-out data.** Never judge a change solely on the data used to tune it; score on a named held-out set — in-sample scores measure recall rather than generalization. Yields when no held-out data exists yet; then label the score in-sample.
+- **Score on held-out data.** Never judge a change solely on the data used to tune it; score on a named held-out set — in-sample scores measure recall rather than generalization. Yields when no held-out data exists yet, or for a low-stakes, easily reverted smoke check; then label the score in-sample.
 - **Pin subject, judge, and setting versions.** Record exact versions and settings of both the measured subject and the evaluator, model, or harness scoring it, marking results stale when either moves — stale numbers and unrecorded settings mislead later decisions. Holds without a yield.
 
 When someone asks for what a line here rules out — its reason reaches the case and its yield does
@@ -203,9 +195,7 @@ line as it would read if it moved, unless they already said which, and change it
 yes. With nobody to ask, keep to the line and report the conflict first.
 
 Before presenting a substantive proposal, decision, plan or design where these principles bear on
-consequential choices — and before calling evaluation work done — check it against these principles
-from a fresh start (a new session, or a reviewer who did not do the work; skip small, local or
-reversible calls and disposable reaction drafts). Fix what departs unless the person chose the
+consequential choices — and before calling evaluation work done — check it against these principles — together with any other loaded principles skills — from a fresh start (a new session or reviewer who did not do the work, or a cold line-by-line self-check labeled self-graded where no isolated context is available; skip small, local, reversible calls and disposable reaction drafts). Fix what departs unless the person chose the
 departure, and check only each fix and what it touches rather than re-sweeping the whole change;
 only a structural reshape that introduces a shape no fresh check has seen gets one fresh check,
 and if structural departures remain afterward — or two principles genuinely collide — stop and
@@ -220,9 +210,9 @@ name: agent-principles
 description: 'Agent behavior principles for Shelfnote: how its people want agent behavior work done, and why. Use before deciding on, planning, designing, prototyping, building or reviewing agent behavior work in this project.'
 ---
 
-Edit rule: each line is a principle with its reason and when it yields. Decisions go to the
-decision records, rules a check can hold go to the check, and a line is added only on a person's
-yes, after sharpening an existing line is ruled out.
+Edit rule: each line is a principle covering one distinct concern with its reason and one clean
+yield. Decisions go to the decision records, rules a check can hold go to the check, and a line is
+added only on a person's yes, after sharpening an existing line is ruled out.
 
 - **Fix the layer that failed.** When model output is wrong, diagnose whether the fault lies in missing data, missing code safeguards, context, or instructions, and fix that layer, naming it — prompt patches over wiring faults cost every run and cure nothing. Holds without a yield, since the layer named may be instructions.
 - **Edit and reconcile instructions in place.** Read any edit or new instruction alongside everything else the model receives (including examples) and rewrite, merge, or remove conflicting or overlapping rules where they stand instead of piling on extra rules or louder emphasis — competing instructions split attention and make models pick unpredictably. Yields when you cannot edit the conflicting text (such as vendor instructions); then name the explicit override.
@@ -241,9 +231,7 @@ line as it would read if it moved, unless they already said which, and change it
 yes. With nobody to ask, keep to the line and report the conflict first.
 
 Before presenting a substantive proposal, decision, plan or design where these principles bear on
-consequential choices — and before calling agent behavior work done — check it against these principles
-from a fresh start (a new session, or a reviewer who did not do the work; skip small, local or
-reversible calls and disposable reaction drafts). Fix what departs unless the person chose the
+consequential choices — and before calling agent behavior work done — check it against these principles — together with any other loaded principles skills — from a fresh start (a new session or reviewer who did not do the work, or a cold line-by-line self-check labeled self-graded where no isolated context is available; skip small, local, reversible calls and disposable reaction drafts). Fix what departs unless the person chose the
 departure, and check only each fix and what it touches rather than re-sweeping the whole change;
 only a structural reshape that introduces a shape no fresh check has seen gets one fresh check,
 and if structural departures remain afterward — or two principles genuinely collide — stop and
@@ -871,7 +859,7 @@ d=.runs/$VERIFY_RUN_ID; test -f "$d/pid" || { echo "no instance for run $VERIFY_
 kill "$(cat "$d/pid")" && rm -f "$d/pid"
 EOF
 chmod +x scripts/serve.sh scripts/stop.sh
-cat > scripts/verify <<'VERIFY_TOOL_V42_EOF'
+cat > scripts/verify <<'VERIFY_TOOL_V43_EOF'
 #!/bin/sh
 # Starts this project's verification tool, verify.mts beside this file: TypeScript that Node
 # 22.18 or newer (23.6 or newer on Node 23) runs directly. `verify --help` says everything else.
@@ -884,9 +872,9 @@ if [ "$major" -lt 22 ] || { [ "$major" -eq 22 ] && [ "$minor" -lt 18 ]; } || { [
   exit 3
 fi
 exec node "$(dirname "$0")/verify.mts" "$@"
-VERIFY_TOOL_V42_EOF
+VERIFY_TOOL_V43_EOF
 chmod +x scripts/verify
-cat > scripts/verify.mts <<'VERIFY_TOOL_V42_EOF'
+cat > scripts/verify.mts <<'VERIFY_TOOL_V43_EOF'
 // verify — this project's one verification harness.
 //
 // Run `verify --help` for everything: what can be checked, how, which checks a change touches,
@@ -2055,7 +2043,7 @@ main(process.argv.slice(2)).then(
     process.exitCode = 1;
   },
 );
-VERIFY_TOOL_V42_EOF
+VERIFY_TOOL_V43_EOF
 cat > verification/harness.md <<'EOF'
 ---
 ask-first: ask
