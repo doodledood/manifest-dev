@@ -76,12 +76,9 @@ MEANS_FULL = (
 MEANS_SHORT = (
     "A held record binds its reason and the trade-off it settled, not a specific it names only as one way to meet them: a run may change that specific while the reason holds, naming the record and the reason it kept, unless a person plainly chose it; a rejection or a `Strategy` record binds whole.",
 )
-SPEND_LINE = (
-    "spends more money waits for a named person",
-    "one that spends less is not held for that reason alone",
-)
-# The shipped starter line also keeps the ruling's limit: only billing beyond a run's own model use
-# waits (docs/adr/20261216-starter-principles-settle-their-conflicts-and-cover-untrusted-content-surfaces-v41.md).
+# Both the shipped starter line and this repository's working-practice skill keep the ruling's limit:
+# only billing beyond a run's own model use waits
+# (docs/adr/20261216-starter-principles-settle-their-conflicts-and-cover-untrusted-content-surfaces-v41.md).
 STARTER_SPEND_LINE = (
     "adds to what the project or its owner is billed beyond the run's own model use waits for a named person",
     "one that spends less is not held for that reason alone",
@@ -241,7 +238,7 @@ GROUPS: dict[str, tuple[tuple[str, ...], ...]] = {
     f"{SKILLS}/setup-project/references/starter-principles/working-practice.md": (
         STARTER_SPEND_LINE,
     ),
-    ".claude/skills/working-practice-principles/SKILL.md": (SPEND_LINE,),
+    ".claude/skills/working-practice-principles/SKILL.md": (STARTER_SPEND_LINE,),
     # Each audit offers the rejection record after its read-only pass.
     **dict.fromkeys(
         (
