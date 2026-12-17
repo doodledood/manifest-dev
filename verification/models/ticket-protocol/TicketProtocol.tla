@@ -397,14 +397,6 @@ Stops(r) == ~Named(r) \/ closed \/
 \* A standalone worker holds its place while its writes are suspended, even mid-repair.
 WaitingForOwner(r) == r \in Solos /\ Named(r) /\ prOpen /\ ~merged /\ (mark \/ closed \/ ~HeldByAuto)
 
-\* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "Escalated: the escalation record and mark first, then clear readiness and release the automation claim."
-SEscalate(s) ==
-  /\ Event("sescalate") /\ spc[s] = "run" /\ Named(s) /\ LiveRun(s) /\ prOpen /\ ~merged /\ ~mark /\ ~closed /\ HeldByAuto
-  /\ mark' = TRUE /\ claim' = (IF claim = "auto" THEN "none" ELSE claim)
-  /\ recs' = [recs EXCEPT ![1] = [@ EXCEPT !.ready = None, !.ended = TRUE]]
-  /\ UNCHANGED <<closed, autoClosed, landedNow, prOpen, merged, red, review, branch, base, nextC,
-                 opc, saw, lview, n, rpc, rbase, rlocal, rmerged, bad, evars>>
-
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "After a trusted continuation clears an escalation, the same live run rechecks ownership, reclaims the Ticket if unclaimed in default `venue` claim mode — or, under `attempt-record-only`, refreshes the attempt record's run facts with a fresh run ID"
 \* WAnswer clears an escalation mark raised by WMark or SEscalate.
 SResume(s) ==
@@ -733,6 +725,14 @@ SLaunch(s) ==
   /\ UNCHANGED <<recs, claim, closed, autoClosed, landedNow, mark, prOpen, merged, red, review,
                  branch, base, nextC, used, opc, saw, lview, n, rbase, rlocal, rmerged, bad,
                  label, picked, ppause, opause, failing, noted, sview, srep>>
+
+\* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "Escalated: the escalation record and mark first, then clear readiness and release the automation claim."
+SEscalate(s) ==
+  /\ Event("sescalate") /\ spc[s] = "run" /\ Named(s) /\ LiveRun(s) /\ prOpen /\ ~merged /\ ~mark /\ ~closed /\ HeldByAuto
+  /\ mark' = TRUE /\ claim' = (IF claim = "auto" THEN "none" ELSE claim)
+  /\ recs' = [recs EXCEPT ![1] = [@ EXCEPT !.ready = None, !.ended = TRUE]]
+  /\ UNCHANGED <<closed, autoClosed, landedNow, prOpen, merged, red, review, branch, base, nextC,
+                 opc, saw, lview, n, rpc, rbase, rlocal, rmerged, bad, evars>>
 
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "The run instructed to land (an unattended run only when granted, or a hand run)"
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "Before each in-place repair a landing `run-ticket` makes in steps 3 or 4, it sets `repairs a landing: yes` and computes the next launch count per *The attempt record*"
