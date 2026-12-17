@@ -594,7 +594,8 @@ WCond == /\ Event("cond") /\ Signpost \in {"unmet", "unreadable"}
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "Not escalated, and any automation claim cleared too"
 \* Quote ticket-up/references/GITHUB_STORE.md: "removes the `escalated` label and any automation assignee"
 WAnswer == /\ mark /\ mark' = FALSE /\ prOpen' = (prOpen \/ ~merged) /\ claim' = (IF claim = "auto" THEN "none" ELSE claim)
-           /\ UNCHANGED <<recs, closed, autoClosed, landedNow, merged, red, review, branch, base, nextC,
+           /\ recs' = IF ~prOpen /\ ~merged /\ HasRec THEN [recs EXCEPT ![1].ready = None] ELSE recs
+           /\ UNCHANGED <<closed, autoClosed, landedNow, merged, red, review, branch, base, nextC,
                           used, opc, saw, lview, n, rpc, rbase, rlocal, rmerged, bad, evars>>
 
 \* World: a person adds a `Paused:` line to the effort's front item.
