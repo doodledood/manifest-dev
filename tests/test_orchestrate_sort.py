@@ -44,6 +44,7 @@ DOMAIN: dict[str, list[object]] = {
     "live": [True, False],
     "timed_out": [True, False],
     "outcome": ["none", "ready", "answer", "escalation", "close"],
+    "outcome_run": ["current", "prior"],
     "merged_before_reopen": [True, False],
     "accepted_before_reopen": [True, False],
     "revision": [True, False],
@@ -56,13 +57,17 @@ DOMAIN: dict[str, list[object]] = {
 
 def effective_claim(s: State) -> str:
     """Unified claim state from AUTOMATED_EXECUTION.md → *Transitions* → *States*."""
-    if s["claim_mode"] == "venue":
+    mode = s["claim_mode"]
+    if mode == "venue":
         return str(s["assignee"])
-    if s["assignee"] == "person":
+    if mode != "attempt-record-only":
+        raise ValueError(f"unknown claim_mode: {mode!r}")
+    if s["assignee"] != "none":
         return "person"
     if s["owner"] != "none" and (
         s["live"]
         or s["outcome"] == "none"
+        or (s["outcome"] in ("escalation", "close") and s["outcome_run"] == "prior")
         or (s["outcome"] == "ready" and not s["merged_before_reopen"])
         or (s["outcome"] == "answer" and not s["accepted_before_reopen"])
         or s["revision"]
@@ -75,6 +80,13 @@ def consistent(s: State) -> bool:
     # Under attempt-record-only, any venue assignee (including a shared account) is held by a
     # person; there is no venue-level automation assignee.
     if s["claim_mode"] == "attempt-record-only" and s["assignee"] == "auto":
+        return False
+    if s["outcome_run"] == "prior" and (
+        s["owner"] == "none"
+        or s["outcome"] not in ("escalation", "close")
+        or s["live"]
+        or s["mark"]
+    ):
         return False
     if s["signpost"] == "unread_behind_dep" and s["deps"] == "closed":
         return False
@@ -130,6 +142,7 @@ def to_land(s: State) -> bool:
         s["outcome"] == "ready"
         and s["owner"] in ("mine", "foreign")
         and not s["merged_before_reopen"]
+        and not s["revision"]
     )
 
 
@@ -274,6 +287,7 @@ def _venue_state(**overrides: object) -> State:
         "live": False,
         "timed_out": False,
         "outcome": "none",
+        "outcome_run": "current",
         "merged_before_reopen": False,
         "accepted_before_reopen": False,
         "revision": False,
@@ -377,7 +391,7 @@ def test_a_non_live_foreign_drafted_answer_does_not_wait_for_timeout() -> None:
 
 # Holds docs/adr/20261217-attempt-record-only-claim-mode-for-shared-account-stores.md.
 def test_attempt_record_only_human_pause_and_failed_launch_recovery() -> None:
-    """Any venue assignee (shared account included) pauses work; unassigned crashed run recovers."""
+    """Any venue assignee (shared account included) pauses work; unassigned attempts sort across all categories."""
     paused = _noassign_state(assignee="person", auto=True)
     assert effective_claim(paused) == "person"
     assert category(paused) == "left alone"
@@ -386,8 +400,41 @@ def test_attempt_record_only_human_pause_and_failed_launch_recovery() -> None:
     assert effective_claim(crashed) == "auto"
     assert category(crashed) == "to recover"
 
-    # A human assignee over a crashed attempt still pauses unattended work.
+    # A human assignee over a crashed or live attempt still pauses unattended work.
     assert category({**crashed, "assignee": "person"}) == "left alone"
+
+    # Live run, unclosed ready mark (own & timed-out foreign), drafted answer, foreign failed
+    # launch, and brand-new unassigned Tickets sort cleanly under attempt-record-only.
+    running_own = _noassign_state(auto=True, owner="mine", live=True, outcome="none")
+    assert effective_claim(running_own) == "auto"
+    assert category(running_own) == "running"
+    assert category({**running_own, "assignee": "person"}) == "left alone"
+
+    ready_own = _noassign_state(auto=True, owner="mine", outcome="ready")
+    assert effective_claim(ready_own) == "auto"
+    assert category(ready_own) == "to land"
+
+    ready_foreign_timed_out = _noassign_state(
+        auto=True, owner="foreign", timed_out=True, outcome="ready"
+    )
+    assert category(ready_foreign_timed_out) == "to land"
+    assert category({**ready_foreign_timed_out, "timed_out": False}) == "left alone"
+
+    answered_own = _noassign_state(owner="mine", outcome="answer")
+    assert effective_claim(answered_own) == "auto"
+    assert category(answered_own) == "answered"
+
+    foreign_crashed = _noassign_state(
+        auto=True, owner="foreign", timed_out=True, live=False, outcome="none"
+    )
+    assert effective_claim(foreign_crashed) == "auto"
+    assert category(foreign_crashed) == "to recover"
+    assert category({**foreign_crashed, "timed_out": False}) == "left alone"
+
+    brand_new = _noassign_state(owner="none", author_write=True)
+    assert effective_claim(brand_new) == "none"
+    assert category(brand_new) == "ready"
+    assert category({**brand_new, "author_write": False, "auto": False}) == "left alone"
 
 
 # Holds docs/adr/20261217-attempt-record-only-claim-mode-for-shared-account-stores.md.
@@ -409,7 +456,7 @@ def test_attempt_record_only_pending_revision_and_cleared_escalation() -> None:
 
 # Holds docs/adr/20261217-attempt-record-only-claim-mode-for-shared-account-stores.md.
 def test_attempt_record_only_reopened_tickets_and_superseded_escalation() -> None:
-    """Reopened Tickets become *Ready* (new work); a later crashed run recovers instead of looking unclaimed."""
+    """Reopened Tickets become *Ready* (new work); a prior run's escalation or close never masks a later crashed run."""
     reopened_merge = _noassign_state(
         auto=True, owner="mine", outcome="ready", merged_before_reopen=True
     )
@@ -426,10 +473,25 @@ def test_attempt_record_only_reopened_tickets_and_superseded_escalation() -> Non
     assert effective_claim(reopened_answer) == "none"
     assert category(reopened_answer) == "ready"
 
-    # After a prior run escalated, a fresh relaunch that crashed before writing an outcome has
-    # current-run outcome "none" (run-ID binding prevents the older escalation from masking it).
-    crashed_after_escalation = _noassign_state(
-        auto=True, owner="mine", live=False, outcome="none", mark=False
+    # Run-ID binding: an escalation or close record naming a *prior* run ID never marks a newer
+    # crashed run as unclaimed — it stays held by automation (*To recover*) rather than *Ready*.
+    prior_escalation = _noassign_state(
+        auto=True,
+        owner="mine",
+        live=False,
+        outcome="escalation",
+        outcome_run="prior",
+        mark=False,
     )
-    assert effective_claim(crashed_after_escalation) == "auto"
-    assert category(crashed_after_escalation) == "to recover"
+    assert effective_claim(prior_escalation) == "auto"
+    assert category(prior_escalation) == "to recover"
+
+    prior_close = _noassign_state(
+        auto=True,
+        owner="mine",
+        live=False,
+        outcome="close",
+        outcome_run="prior",
+    )
+    assert effective_claim(prior_close) == "auto"
+    assert category(prior_close) == "to recover"

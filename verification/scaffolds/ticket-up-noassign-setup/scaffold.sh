@@ -34,4 +34,5 @@ git config user.email 'sam@tinycli.example'
 git config commit.gpgsign false
 git config core.hooksPath /dev/null
 git add -A
-git commit -qm 'Initial tinycli repository'
+GIT_AUTHOR_DATE='2026-12-17T08:00:00Z' GIT_COMMITTER_DATE='2026-12-17T08:00:00Z' \
+  git commit -qm 'Initial tinycli repository'

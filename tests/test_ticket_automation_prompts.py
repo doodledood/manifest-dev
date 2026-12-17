@@ -2126,7 +2126,10 @@ def test_attempt_record_only_claim_mode_config_and_fail_closed_rules(
     # records when a distinct automation identity is dedicated, and never adds a required custom row.
     assert "Automation claims: attempt-record-only" in store_config
     assert "never a required mapping row in a custom venue reference" in store_config
-    assert "record that the automation identity is dedicated on the same config" in store_config
+    assert (
+        "record that the automation identity is dedicated on the same config"
+        in store_config
+    )
     for venue in ("GITHUB_STORE.md", "FILE_STORE.md"):
         mapping = section(ticket_ref(root, venue), "Mapping")
         rows = [line for line in mapping.splitlines() if line.startswith("|")]
@@ -2173,7 +2176,9 @@ def test_attempt_record_only_claim_mode_config_and_fail_closed_rules(
         "when a trusted completion record or coordination record records that automation "
         "created it" in identity
     )
-    assert "directly commissioned active-job links on the coordination record" in identity
+    assert (
+        "directly commissioned active-job links on the coordination record" in identity
+    )
     assert "never a Ticket marked `(reused human-authored)`" in identity
     assert (
         "never auto-judging its grant, holding it under *Question-linked hold*, or closing "
@@ -2216,7 +2221,10 @@ def test_attempt_record_only_states_and_run_id_outcome_binding(root: Path) -> No
     assert "never masks a later crashed run as unclaimed" in record
     assert "also refreshes run facts under *Waiting and acceptance*" in record
     assert "records the close line naming the run ID" in completion
-    assert "marking any reused or folded human-authored Ticket `(reused human-authored)`" in completion
+    assert (
+        "marking any reused or folded human-authored Ticket `(reused human-authored)`"
+        in completion
+    )
     assert "debt gathered: <Ticket IDs>" in completion
     assert "- the run ID this escalation ends;" in run
     assert "the close line naming this run ID in the completion record" in run
@@ -2250,8 +2258,15 @@ def test_attempt_record_only_unattended_moves_leave_venue_claims_untouched(
     # and Launch stands down on any post-write stop while deleting only newly created comments.
     assert "under `attempt-record-only`, venue claims stay untouched" in launch
     assert "On any post-write stop" in launch
-    assert "removing only a non-first or brand-new first comment you just created" in launch
+    assert (
+        "removing only a non-first or brand-new first comment you just created"
+        in launch
+    )
     assert "(never an existing record)" in launch
+    assert (
+        "clearing only an automation claim this launch added when no other record stands"
+        in launch
+    )
     assert (
         "in `attempt-record-only` mode, never adding or removing any venue claim or "
         "assignee, even transiently" in bootstrap
@@ -2271,24 +2286,41 @@ def test_attempt_record_only_unattended_moves_leave_venue_claims_untouched(
         "`attempt-record-only`, refreshes the attempt record's run facts with a fresh run ID "
         "(preserving any prior orchestrator ID prefix" in waiting
     )
-    assert "held by automation (or, on a hand run, under the starter's allowed claim per row *Stand down*)" in waiting
+    assert (
+        "held by automation (or, on a hand run, under the starter's allowed claim per row *Stand down*)"
+        in waiting
+    )
 
     # Venue references and convention reflect attempt-record-only cleanly.
+    github_raw = ticket_ref(root, "GITHUB_STORE.md")
+    github_rows = {
+        line.split("|")[1].strip(): flat(line)
+        for line in section(github_raw, "Mapping").splitlines()
+        if line.startswith("|") and len(line.split("|")) >= 3
+    }
     assert (
-        "in default (`venue`) claim mode, unassigned and open means takeable" in github
+        "in default (`venue`) claim mode, unassigned and open means takeable"
+        in github_rows["Claimed"]
     )
-    assert "Under `Automation claims: attempt-record-only`, any assignee" in github
+    assert (
+        "Under `Automation claims: attempt-record-only`, any assignee"
+        in github_rows["Claimed"]
+    )
     assert (
         "the deciding attempt record (under `Automation claims: attempt-record-only`)"
-        in github
+        in github_rows["Ready"]
     )
     assert (
         "under `Automation claims: attempt-record-only`, leave assignees untouched"
-        in github
+        in github_rows["Done / roll-off"]
     )
     assert (
         "under `Automation claims: attempt-record-only`, leaves assignees untouched"
-        in github
+        in github_rows["Escalation mark"]
+    )
+    assert (
+        "under `Automation claims: attempt-record-only`, leave assignees untouched"
+        in github_rows["Escalated attempt"]
     )
     assert "In default (`venue`) claim mode, the two must be distinguishable" in github
     assert "They must be distinguishable." not in github
@@ -2309,7 +2341,10 @@ def test_attempt_record_only_unattended_moves_leave_venue_claims_untouched(
 
     # run-ticket reads claim mode, fails closed, never assigns/unassigns in attempt-record-only,
     # and resumes matching records only while held by automation under *Transitions* -> *States*.
-    assert "claim mode, failing closed on any invalid or conflicting claim-mode setting" in run
+    assert (
+        "claim mode, failing closed on any invalid or conflicting claim-mode setting"
+        in run
+    )
     assert (
         "held by automation under `../ticket-up/references/AUTOMATED_EXECUTION.md` → "
         "*Transitions* → *States* (never merely unassigned once that run ID already ended)"
@@ -2321,11 +2356,18 @@ def test_attempt_record_only_unattended_moves_leave_venue_claims_untouched(
     # IDs and reused human-authored tags, and protects human-authored Tickets.
     assert "Automation claims:" in orch
     assert (
+        "or the claim-mode configuration fails *The automation identity*'s check, say "
+        "what the store config needs and stop before any launch" in orch
+    )
+    assert (
         "Under `Automation claims: attempt-record-only`, never add or remove a venue claim "
         "or assignee." in orch
     )
     assert "naming the created debt Ticket IDs (or `none`)" in orch
-    assert "adding `(reused human-authored)` when reusing an existing human-authored Ticket" in orch
+    assert (
+        "adding `(reused human-authored)` when reusing an existing human-authored Ticket"
+        in orch
+    )
     assert "never a Ticket marked `(reused human-authored)`" in orch
     assert (
         "Under `Automation claims: attempt-record-only`, apply "
@@ -2341,9 +2383,7 @@ def test_attempt_record_only_unattended_moves_leave_venue_claims_untouched(
         "marking any reused human-authored Ticket `(reused human-authored)` so it is never "
         "treated as automation-created" in outcome
     )
-    assert (
-        "leaving any Ticket marked `(reused human-authored)` untouched" in outcome
-    )
+    assert "leaving any Ticket marked `(reused human-authored)` untouched" in outcome
     assert (
         "apply `../../ticket-up/references/AUTOMATED_EXECUTION.md` → *The automation "
         "identity*'s agent-origin rule (leaving any Ticket marked `(reused human-authored)` "

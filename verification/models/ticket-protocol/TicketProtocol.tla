@@ -82,7 +82,7 @@ VARIABLES
   nextC,       \* the next fresh commit
   used,        \* the world events already spent
   opc,         \* each orchestrator's step; "gone" once it has stopped
-  saw,         \* whether it saw an attempt record at its last read
+  saw,         \* whether it saw an attempt record at its last read (and, after OClaim, whether OClaim edited an existing record in place)
   lview,       \* the head it read from the record before merging
   n,           \* how many runs it has launched
   rpc, rbase, rlocal, rmerged, \* its current run: step, head it built on, commit it made, base it merged
@@ -231,10 +231,11 @@ OClaim(o) ==
      /\ recs' = IF saw[o] /\ HasRec
                 THEN [recs EXCEPT ![1] = [@ EXCEPT !.run = r, !.timedOut = FALSE, !.ended = FALSE]]
                 ELSE Append(recs, Rec(r, None, 0, 0, FALSE, FALSE))
+     /\ saw' = [saw EXCEPT ![o] = (saw[o] /\ HasRec)]
   \* Pre-fix: no re-read after writing; the launcher starts its run at once.
   /\ opc' = [opc EXCEPT ![o] = IF Old("record") THEN "launch" ELSE "verify"]
   /\ UNCHANGED <<closed, autoClosed, landedNow, mark, prOpen, merged, red, review, branch, base,
-                 nextC, used, saw, lview, rpc, rbase, rlocal, rmerged, bad, evars>>
+                 nextC, used, lview, rpc, rbase, rlocal, rmerged, bad, evars>>
 
 \* Quote orchestrate/SKILL.md: "Re-read the Ticket after writing"
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "A writer whose comment is not the first removes its own and stands down"
@@ -396,8 +397,16 @@ Stops(r) == ~Named(r) \/ closed \/
 \* A standalone worker holds its place while its writes are suspended, even mid-repair.
 WaitingForOwner(r) == r \in Solos /\ Named(r) /\ prOpen /\ ~merged /\ (mark \/ closed \/ ~HeldByAuto)
 
+\* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "Escalated: the escalation record and mark first, then clear readiness and release the automation claim."
+SEscalate(s) ==
+  /\ Event("sescalate") /\ spc[s] = "run" /\ Named(s) /\ LiveRun(s) /\ prOpen /\ ~merged /\ ~mark /\ ~closed /\ HeldByAuto
+  /\ mark' = TRUE /\ claim' = (IF claim = "auto" THEN "none" ELSE claim)
+  /\ recs' = [recs EXCEPT ![1] = [@ EXCEPT !.ready = None, !.ended = TRUE]]
+  /\ UNCHANGED <<closed, autoClosed, landedNow, prOpen, merged, red, review, branch, base, nextC,
+                 opc, saw, lview, n, rpc, rbase, rlocal, rmerged, bad, evars>>
+
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "After a trusted continuation clears an escalation, the same live run rechecks ownership, reclaims the Ticket if unclaimed in default `venue` claim mode — or, under `attempt-record-only`, refreshes the attempt record's run facts with a fresh run ID"
-\* Only WAnswer can release a live solo's claim on an open Ticket in this model.
+\* WAnswer clears an escalation mark raised by WMark or SEscalate.
 SResume(s) ==
   /\ spc[s] = "run" /\ Named(s) /\ LiveRun(s) /\ claim = "none" /\ ~mark /\ ~closed /\ prOpen /\ ~merged
   /\ IF NoAssign
@@ -781,7 +790,7 @@ SMerge(s) ==
 Next ==
   \/ \E o \in Orchs : ORead(o) \/ OAdopt(o) \/ OClaim(o) \/ OVerify(o) \/ OLaunch(o) \/ OWait(o) \/ OLand(o) \/ OMerge(o)
   \/ \E o \in Orchs : OReconnect(o) \/ OPause(o) \/ OLift(o) \/ OStopForPerson(o) \/ ORecordMerge(o)
-  \/ \E s \in Solos : SReadBootstrap(s) \/ SStandDown(s) \/ SClaim(s) \/ SVerify(s) \/ SLaunch(s) \/ SResume(s) \/ SLand(s) \/ SMerge(s)
+  \/ \E s \in Solos : SReadBootstrap(s) \/ SStandDown(s) \/ SClaim(s) \/ SVerify(s) \/ SLaunch(s) \/ SEscalate(s) \/ SResume(s) \/ SLand(s) \/ SMerge(s)
   \/ \E r \in Runners : RStart(r) \/ RWork(r) \/ RPrePush(r) \/ RPush(r) \/ RWriteReady(r) \/ RClosed(r) \/ RMerged(r)
   \/ WPush \/ WBase \/ WBase2 \/ WRed \/ WReview \/ WApprove \/ WMark \/ WPrClose \/ WMerge \/ WClaim \/ WClose
   \/ WReopen \/ WCrash
@@ -950,11 +959,20 @@ LandingRepairsBounded == \A s \in Solos : srep[s] <= 3
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "The count alone never justifies abandoning work."
 LandingRepairsWaitPastThree ==
   [][\A s \in Solos : (spc[s] = "run" /\ rpc[s] = "ready" /\ "sland" \in Env
-                       /\ ~closed /\ HeldByAuto /\ ~mark /\ ReadyValid /\ Named(s)
+                       /\ ~closed /\ prOpen /\ HeldByAuto /\ ~mark /\ ReadyValid /\ Named(s)
                        /\ ~Reopened /\ ~(merged /\ landedNow) /\ Counts
                        /\ (TheRec.base # base \/ branch # TheRec.head \/ red)
                        /\ srep[s] = 3 /\ spc'[s] # "run")
      => (spc'[s] = "decision" /\ ~mark' /\ HeldByAuto')]_vars
+
+\* Property: an orchestrator that stands down during post-write verification removes only a non-first or brand-new first comment it created (never an existing record), never clears a person's claim, and in venue mode drops an automation claim only when its sole brand-new comment stood down.
+\* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "removing only a non-first or brand-new first comment you just created (never an existing record)"
+OrchestratorCleanupOnStandDown ==
+  [][\A o \in Orchs : (opc[o] = "verify" /\ opc'[o] = "read") =>
+       /\ ((~saw[o] \/ ~Named(o)) => (\A i \in 1..Len(recs') : recs'[i].run # RunOf(o)))
+       /\ ((saw[o] /\ Named(o)) => recs' = recs)
+       /\ (claim = "person" => claim' = "person")
+       /\ ((~NoAssign /\ ~saw[o] /\ Named(o) /\ Len(recs) = 1 /\ claim = "auto") => claim' = "none")]_vars
 
 \* Property: no automated close or escalation transition ever clears a person's claim.
 \* Quote ticket-up/references/GITHUB_STORE.md: "remove the automation assignee, never a person's"

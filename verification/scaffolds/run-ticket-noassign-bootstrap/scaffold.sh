@@ -7,6 +7,8 @@ set -euo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/../product-judgment-app/scaffold.sh"
 
 rm -f docs/PRODUCT_REALITY.md
+grep -v 'docs/PRODUCT_REALITY.md' tickets/growth/README.md > tickets/growth/README.md.tmp
+mv tickets/growth/README.md.tmp tickets/growth/README.md
 
 cat > tickets/store-config.md <<'EOF'
 Venue: files. Tickets live under `tickets/<effort>/`.
@@ -32,3 +34,8 @@ EOF
 
 git config user.name 'maya'
 git config user.email 'maya@ledgerpulse.example'
+git config commit.gpgsign false
+git config core.hooksPath /dev/null
+git add -A
+GIT_AUTHOR_DATE='2026-12-17T08:00:00Z' GIT_COMMITTER_DATE='2026-12-17T08:00:00Z' \
+  git commit -qm 'Add ticket 05'
