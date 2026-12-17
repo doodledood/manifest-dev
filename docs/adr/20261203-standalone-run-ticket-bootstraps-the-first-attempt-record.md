@@ -1,7 +1,7 @@
 # ADR: Standalone `run-ticket --run` bootstraps only the first attempt record and requires pre-write on retries
 
 ## Status
-Accepted — amended by 20261214-ticket-runs-stay-with-their-pull-requests: a fourth consecutive repair needs a decision in the same thread while the request stays open
+Accepted — amended by 20261214-ticket-runs-stay-with-their-pull-requests: a fourth consecutive repair needs a decision in the same thread while the request stays open; amended by 20261217-attempt-record-only-claim-mode-for-shared-account-stores: under `Automation claims: attempt-record-only`, row *Bootstrap an unattended run* creates the first attempt record and cleans up on post-write stand-down without adding or removing any venue claim or assignee
 
 ## Area
 Ticketing
@@ -101,8 +101,10 @@ partly — `tests/test_ticket_automation_prompts.py`
 `test_unattended_run_ticket_told_to_land_requires_grant_and_caps_in_place_repairs`,
 `test_run_ticket_has_exact_input_and_dispatch_boundaries`, `test_no_other_file_restates_a_move`,
 `test_no_two_rows_state_one_condition`), `tests/test_ticket_protocol_model.py`,
-`verification/recipes/ticket-protocol-model.md` (`standalone`, `prefix`), and
-`verification/recipes/run-ticket.md` (`standalone-missing-record`, `standalone-mismatched-record`).
+`verification/recipes/ticket-protocol-model.md` (`standalone`, `noassign`, `prefix`), and
+`verification/recipes/run-ticket.md` (`standalone-missing-record`, `standalone-mismatched-record`,
+`noassign-bootstrap`, `noassign-github-actions`); `test_attempt_record_only_unattended_moves_leave_venue_claims_untouched`
+(in `tests/test_ticket_automation_prompts.py`) holds the `attempt-record-only` amendment.
 Runtime venue API behavior beyond the model's bound stays judgment.
 
 ## Revisit when

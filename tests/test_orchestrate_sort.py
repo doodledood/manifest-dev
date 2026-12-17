@@ -12,8 +12,9 @@ check fails when one of them leaves the skill, so the transcription changes with
 totality check then enumerates every consistent abstract state of an open Ticket and fails on any
 that fits no category, printing the states.
 
-Holds docs/adr/20261107-a-ready-mark-whose-orchestrator-stopped-is-adopted-not-relaunched.md
-and docs/adr/20261130-post-ship-outcome-checks-use-deferred-question-tickets.md.
+Holds docs/adr/20261107-a-ready-mark-whose-orchestrator-stopped-is-adopted-not-relaunched.md,
+docs/adr/20261130-post-ship-outcome-checks-use-deferred-question-tickets.md, and
+docs/adr/20261217-attempt-record-only-claim-mode-for-shared-account-stores.md.
 """
 
 import itertools
@@ -29,10 +30,12 @@ AUTOMATED_EXECUTION = SKILLS / "ticket-up" / "references" / "AUTOMATED_EXECUTION
 
 State = dict[str, object]
 
-# The facts the sort reads about one open Ticket. `owner` is whose run the run facts name (none: no
-# attempt record); `outcome` is what that run left, a close included, since a closed Ticket a person
-# reopened is open again.
+# The facts the sort reads about one open Ticket. `claim_mode` selects `venue` (default) or
+# `attempt-record-only` (shared-account / human-only venue claims). `owner` is whose run the run
+# facts name (none: no attempt record); `outcome` is what that current run left, a close included,
+# since a closed Ticket a person reopened is open again.
 DOMAIN: dict[str, list[object]] = {
+    "claim_mode": ["venue", "attempt-record-only"],
     "assignee": ["none", "person", "auto"],
     "author_write": [True, False],
     "auto": [True, False],
@@ -51,11 +54,32 @@ DOMAIN: dict[str, list[object]] = {
 }
 
 
+def effective_claim(s: State) -> str:
+    """Unified claim state from AUTOMATED_EXECUTION.md → *Transitions* → *States*."""
+    if s["claim_mode"] == "venue":
+        return str(s["assignee"])
+    if s["assignee"] == "person":
+        return "person"
+    if s["owner"] != "none" and (
+        s["live"]
+        or s["outcome"] == "none"
+        or (s["outcome"] == "ready" and not s["merged_before_reopen"])
+        or (s["outcome"] == "answer" and not s["accepted_before_reopen"])
+        or s["revision"]
+    ):
+        return "auto"
+    return "none"
+
+
 def consistent(s: State) -> bool:
+    # Under attempt-record-only, any venue assignee (including a shared account) is held by a
+    # person; there is no venue-level automation assignee.
+    if s["claim_mode"] == "attempt-record-only" and s["assignee"] == "auto":
+        return False
     if s["signpost"] == "unread_behind_dep" and s["deps"] == "closed":
         return False
     if s["held_question_linked"] and (
-        s["assignee"] != "none"
+        effective_claim(s) != "none"
         or s["auto"]
         or s["mark"]
         or s["owner"] != "none"
@@ -81,7 +105,7 @@ def consistent(s: State) -> bool:
 
 def left_alone(s: State) -> bool:
     return bool(
-        s["assignee"] == "person"
+        effective_claim(s) == "person"
         or (not s["author_write"] and not s["auto"] and not answered(s))
         or s["mark"]
         or (
@@ -118,7 +142,7 @@ def answered(s: State) -> bool:
 
 
 def to_recover(s: State) -> bool:
-    return s["assignee"] == "auto" and bool(
+    return effective_claim(s) == "auto" and bool(
         s["outcome"] == "none"
         or (s["outcome"] == "escalation" and not s["mark"])
         or (s["outcome"] == "ready" and s["merged_before_reopen"])
@@ -130,7 +154,7 @@ def to_recover(s: State) -> bool:
 
 def ready(s: State) -> bool:
     # "A Ticket whose open dependencies are all planned joins the plan behind them."
-    return s["assignee"] == "none" and bool(s["auto"] or s["author_write"])
+    return effective_claim(s) == "none" and bool(s["auto"] or s["author_write"])
 
 
 # Each category, in the skill's order, with the sentences its conditions encode: the sort's own,
@@ -147,6 +171,13 @@ CATEGORIES: list[tuple[str, Callable[[State], bool], list[str]]] = [
             "behind an open dependency; ungranted, its author without write access (unless a "
             "drafted answer is awaiting acceptance); held unsettled while its source Question "
             "Ticket reconciles (*Check in* step 4); or passed over by the type filter.",
+            "Under `Automation claims: attempt-record-only`: **held by a person** whenever any "
+            "venue claim or assignee stands (including a shared account); with no venue claim, "
+            "**held by automation** when the deciding trusted attempt record carries an active "
+            "or unfinished attempt for its current run ID — a live run, a failed launch, an "
+            "unclosed ready mark not reopened after its merge, an unclosed drafted answer not "
+            "reopened after its acceptance, or a pending trusted revision request; otherwise "
+            "**unclaimed**",
             "A run that is not yours belongs to another orchestrator until row *Take over* lets "
             "you take its Ticket; leave it alone until then",
             "| **Take over** | Within the same delegated scope, the run facts name another launcher's or standalone run whose "
@@ -232,17 +263,17 @@ def test_every_ticket_state_fits_a_category() -> None:
     )
 
 
-def test_a_ready_mark_whose_orchestrator_stopped_is_to_land() -> None:
-    """The case that was stranded: another orchestrator's run marked ready, then it stopped."""
-    s: State = {
-        "assignee": "auto",
+def _venue_state(**overrides: object) -> State:
+    base: State = {
+        "claim_mode": "venue",
+        "assignee": "none",
         "author_write": True,
-        "auto": True,
+        "auto": False,
         "mark": False,
-        "owner": "foreign",
+        "owner": "none",
         "live": False,
-        "timed_out": True,
-        "outcome": "ready",
+        "timed_out": False,
+        "outcome": "none",
         "merged_before_reopen": False,
         "accepted_before_reopen": False,
         "revision": False,
@@ -251,6 +282,22 @@ def test_a_ready_mark_whose_orchestrator_stopped_is_to_land() -> None:
         "held_question_linked": False,
         "type_passes": True,
     }
+    return {**base, **overrides}
+
+
+def _noassign_state(**overrides: object) -> State:
+    return _venue_state(claim_mode="attempt-record-only", **overrides)
+
+
+def test_a_ready_mark_whose_orchestrator_stopped_is_to_land() -> None:
+    """The case that was stranded: another orchestrator's run marked ready, then it stopped."""
+    s = _venue_state(
+        assignee="auto",
+        auto=True,
+        owner="foreign",
+        timed_out=True,
+        outcome="ready",
+    )
     assert category(s) == "to land"
     assert category({**s, "live": True}) == "left alone"
     assert category({**s, "live": True, "owner": "mine"}) == "to land"
@@ -259,23 +306,7 @@ def test_a_ready_mark_whose_orchestrator_stopped_is_to_land() -> None:
 
 def test_a_ticket_its_own_run_closed_is_recovered_once_reopened() -> None:
     """A Question Ticket its Auto run closed, which a person then reopened."""
-    s: State = {
-        "assignee": "auto",
-        "author_write": True,
-        "auto": True,
-        "mark": False,
-        "owner": "mine",
-        "live": False,
-        "timed_out": False,
-        "outcome": "close",
-        "merged_before_reopen": False,
-        "accepted_before_reopen": False,
-        "revision": False,
-        "deps": "closed",
-        "signpost": "none",
-        "held_question_linked": False,
-        "type_passes": True,
-    }
+    s = _venue_state(assignee="auto", auto=True, owner="mine", outcome="close")
     # The claim outlived the close: the run stopped between the two writes.
     assert category(s) == "to recover"
     # Released with the close, as the convention's *Closing* says, it is ready work.
@@ -285,23 +316,7 @@ def test_a_ticket_its_own_run_closed_is_recovered_once_reopened() -> None:
 # Holds the decision in docs/adr/20261130-post-ship-outcome-checks-use-deferred-question-tickets.md.
 def test_a_deferred_ticket_behind_planned_dependencies_stays_left_alone() -> None:
     """A paired check-back Question Ticket behind a planned delivery Ticket stays left alone."""
-    s: State = {
-        "assignee": "none",
-        "author_write": True,
-        "auto": False,
-        "mark": False,
-        "owner": "none",
-        "live": False,
-        "timed_out": False,
-        "outcome": "none",
-        "merged_before_reopen": False,
-        "accepted_before_reopen": False,
-        "revision": False,
-        "deps": "planned",
-        "signpost": "unread_behind_dep",
-        "held_question_linked": False,
-        "type_passes": True,
-    }
+    s = _venue_state(deps="planned", signpost="unread_behind_dep")
     assert category(s) == "left alone"
     assert category({**s, "deps": "closed", "signpost": "met"}) == "ready"
 
@@ -309,23 +324,11 @@ def test_a_deferred_ticket_behind_planned_dependencies_stays_left_alone() -> Non
 # Holds the decision in docs/adr/20261130-post-ship-outcome-checks-use-deferred-question-tickets.md.
 def test_a_question_ticket_reopened_after_its_accepted_answer_is_new_work() -> None:
     """An ungranted Question Ticket closed via Accept an answer, then reopened, is not *Answered*."""
-    s: State = {
-        "assignee": "none",
-        "author_write": True,
-        "auto": False,
-        "mark": False,
-        "owner": "mine",
-        "live": False,
-        "timed_out": False,
-        "outcome": "answer",
-        "merged_before_reopen": False,
-        "accepted_before_reopen": True,
-        "revision": False,
-        "deps": "closed",
-        "signpost": "none",
-        "held_question_linked": False,
-        "type_passes": True,
-    }
+    s = _venue_state(
+        owner="mine",
+        outcome="answer",
+        accepted_before_reopen=True,
+    )
     assert category(s) == "ready"
     assert category({**s, "assignee": "auto"}) == "to recover"
     assert category({**s, "accepted_before_reopen": False}) == "answered"
@@ -334,23 +337,7 @@ def test_a_question_ticket_reopened_after_its_accepted_answer_is_new_work() -> N
 # Holds the decision in docs/adr/20261130-post-ship-outcome-checks-use-deferred-question-tickets.md.
 def test_an_unsettled_question_linked_ticket_stays_left_alone() -> None:
     """An uncommitted automation-authored Ticket linked to a Question Ticket stays left alone."""
-    s: State = {
-        "assignee": "none",
-        "author_write": True,
-        "auto": False,
-        "mark": False,
-        "owner": "none",
-        "live": False,
-        "timed_out": False,
-        "outcome": "none",
-        "merged_before_reopen": False,
-        "accepted_before_reopen": False,
-        "revision": False,
-        "deps": "closed",
-        "signpost": "none",
-        "held_question_linked": True,
-        "type_passes": True,
-    }
+    s = _venue_state(held_question_linked=True)
     assert category(s) == "left alone"
     assert category({**s, "held_question_linked": False}) == "ready"
 
@@ -358,23 +345,12 @@ def test_an_unsettled_question_linked_ticket_stays_left_alone() -> None:
 # Holds the decision in docs/adr/20261130-post-ship-outcome-checks-use-deferred-question-tickets.md.
 def test_an_external_author_ticket_with_a_drafted_answer_sorts_answered() -> None:
     """An external-author Question Ticket that drafted an answer sorts *Answered*, not *Left alone*."""
-    s: State = {
-        "assignee": "auto",
-        "author_write": False,
-        "auto": False,
-        "mark": False,
-        "owner": "mine",
-        "live": False,
-        "timed_out": False,
-        "outcome": "answer",
-        "merged_before_reopen": False,
-        "accepted_before_reopen": False,
-        "revision": False,
-        "deps": "closed",
-        "signpost": "none",
-        "held_question_linked": False,
-        "type_passes": True,
-    }
+    s = _venue_state(
+        assignee="auto",
+        author_write=False,
+        owner="mine",
+        outcome="answer",
+    )
     assert category(s) == "answered"
     assert category({**s, "revision": True}) == "left alone"
     assert category({**s, "accepted_before_reopen": True}) == "left alone"
@@ -387,25 +363,73 @@ def test_an_external_author_ticket_with_a_drafted_answer_sorts_answered() -> Non
 # Holds the decision in docs/adr/20261130-post-ship-outcome-checks-use-deferred-question-tickets.md.
 def test_a_non_live_foreign_drafted_answer_does_not_wait_for_timeout() -> None:
     """A foreign non-live drafted answer sorts *Answered* immediately; live/ready/revision stay *Left alone*."""
-    s: State = {
-        "assignee": "auto",
-        "author_write": True,
-        "auto": False,
-        "mark": False,
-        "owner": "foreign",
-        "live": False,
-        "timed_out": False,
-        "outcome": "answer",
-        "merged_before_reopen": False,
-        "accepted_before_reopen": False,
-        "revision": False,
-        "deps": "closed",
-        "signpost": "none",
-        "held_question_linked": False,
-        "type_passes": True,
-    }
+    s = _venue_state(
+        assignee="auto",
+        owner="foreign",
+        outcome="answer",
+    )
     assert category(s) == "answered"
     assert category({**s, "revision": True}) == "left alone"
     assert category({**s, "accepted_before_reopen": True}) == "left alone"
     assert category({**s, "outcome": "ready"}) == "left alone"
     assert category({**s, "outcome": "none", "live": True}) == "left alone"
+
+
+# Holds docs/adr/20261217-attempt-record-only-claim-mode-for-shared-account-stores.md.
+def test_attempt_record_only_human_pause_and_failed_launch_recovery() -> None:
+    """Any venue assignee (shared account included) pauses work; unassigned crashed run recovers."""
+    paused = _noassign_state(assignee="person", auto=True)
+    assert effective_claim(paused) == "person"
+    assert category(paused) == "left alone"
+
+    crashed = _noassign_state(auto=True, owner="mine", live=False, outcome="none")
+    assert effective_claim(crashed) == "auto"
+    assert category(crashed) == "to recover"
+
+    # A human assignee over a crashed attempt still pauses unattended work.
+    assert category({**crashed, "assignee": "person"}) == "left alone"
+
+
+# Holds docs/adr/20261217-attempt-record-only-claim-mode-for-shared-account-stores.md.
+def test_attempt_record_only_pending_revision_and_cleared_escalation() -> None:
+    """Pending revision sorts *To recover*; cleared escalation with no venue claim sorts *Ready*."""
+    revision = _noassign_state(
+        owner="mine", outcome="answer", revision=True, accepted_before_reopen=False
+    )
+    assert effective_claim(revision) == "auto"
+    assert category(revision) == "to recover"
+
+    escalated = _noassign_state(owner="mine", outcome="escalation", mark=True)
+    assert category(escalated) == "left alone"
+
+    cleared = _noassign_state(owner="mine", outcome="escalation", mark=False)
+    assert effective_claim(cleared) == "none"
+    assert category(cleared) == "ready"
+
+
+# Holds docs/adr/20261217-attempt-record-only-claim-mode-for-shared-account-stores.md.
+def test_attempt_record_only_reopened_tickets_and_superseded_escalation() -> None:
+    """Reopened Tickets become *Ready* (new work); a later crashed run recovers instead of looking unclaimed."""
+    reopened_merge = _noassign_state(
+        auto=True, owner="mine", outcome="ready", merged_before_reopen=True
+    )
+    assert effective_claim(reopened_merge) == "none"
+    assert category(reopened_merge) == "ready"
+
+    reopened_close = _noassign_state(auto=True, owner="mine", outcome="close")
+    assert effective_claim(reopened_close) == "none"
+    assert category(reopened_close) == "ready"
+
+    reopened_answer = _noassign_state(
+        owner="mine", outcome="answer", accepted_before_reopen=True
+    )
+    assert effective_claim(reopened_answer) == "none"
+    assert category(reopened_answer) == "ready"
+
+    # After a prior run escalated, a fresh relaunch that crashed before writing an outcome has
+    # current-run outcome "none" (run-ID binding prevents the older escalation from masking it).
+    crashed_after_escalation = _noassign_state(
+        auto=True, owner="mine", live=False, outcome="none", mark=False
+    )
+    assert effective_claim(crashed_after_escalation) == "auto"
+    assert category(crashed_after_escalation) == "to recover"

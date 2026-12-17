@@ -108,8 +108,12 @@ escalation, two base moves, push and red check merge only at the recorded head, 
 granted, never land while escalated, cap in-place landing repairs at three, and retain the claim while
 waiting for a decision before a fourth repair.
 
+### noassign
+Run: `verification/models/ticket-protocol/check.sh noassign && verification/models/ticket-protocol/check.sh noassign-land && verification/models/ticket-protocol/check.sh noassign-person`
+Proves: under `Automation claims: attempt-record-only`, orchestrators and standalone unattended `--run` runs race each other and human events (pick, hand run, mark, close, reopen, person merge, unmerged pull request closure, human claim, crash, timeout, grant withdrawal, forged grant, two base moves, push and red check) without ever writing or clearing a venue claim (not even transiently), standing down whenever a person holds a venue claim, keeping one attempt record, merging only at the recorded head, capping standalone landing repairs at three, and returning escalated or reopened Tickets cleanly to `Ready`.
+
 ### prefix
-Run: `f=0; for c in park exit record stall escalated deferred stranded grant dispatch pick handrun repair percause handclose checkins standalone standalone-cap; do verification/models/ticket-protocol/check.sh --expect-violation prefix-$c || f=1; done; exit $f`
+Run: `f=0; for c in park exit record stall escalated deferred stranded grant dispatch pick handrun repair percause handclose checkins standalone standalone-cap noassign-assign noassign-standdown; do verification/models/ticket-protocol/check.sh --expect-violation prefix-$c || f=1; done; exit $f`
 Proves: the check can fail. Each prefix configuration restores one old behavior, a rule as it stood
 before a fix, and TLC reports, with its trace: a worker abandoning an inherited failure, a worker exiting during review, a second attempt record; a landing that stalls; a
 landing of a Ticket a person marked escalated; a claim of a Ticket whose signpost reads as unmet; a
@@ -120,9 +124,11 @@ repair Ticket starting under a person's `Paused:` line; an effort unpaused while
 persists, once it carried one pause rather than one per cause; a person's merge left unrecorded
 while they hold the claim; an orchestrator checking in without end on a pause only the person
 can clear; a standalone unattended `--run` run leaving two attempt records once it skips its
-post-write re-read; and a standalone landing run exceeding three in-place landing repairs once the
-cap is removed. The scenario fails when any is not
-reported.
+post-write re-read; a standalone landing run exceeding three in-place landing repairs once the
+cap is removed; an unattended launch or bootstrap writing an automation venue claim in
+`attempt-record-only` mode; and an unattended run continuing to push or mark ready past a
+shared-account human pause once row *Stand down* exempts the session's account on unattended runs.
+The scenario fails when any is not reported.
 
 ## Gotchas
 

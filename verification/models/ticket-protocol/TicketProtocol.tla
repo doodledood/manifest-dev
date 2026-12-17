@@ -46,9 +46,12 @@
    orchestrator's landing turn, which a person's claim keeps it from, and no picker records it;
    "checkins", an orchestrator keeps checking in on a pause only the person can clear;
    "standalone", a standalone unattended `--run` run creates its initial attempt record without
-   re-reading after writing; and "sland_cap", a standalone landing run repairs in place without
+   re-reading after writing; "sland_cap", a standalone landing run repairs in place without
    capping at three; "park", a worker stops on an inherited failure; "exit", a worker exits
-   while awaiting a review. Each prefix configuration restores one, and the
+   while awaiting a review; "noassign_assign", a launcher or standalone bootstrap still writes an
+   automation venue claim in `attempt-record-only` mode; and "noassign_standdown", row *Stand down*
+   exempts the session's account on unattended runs in `attempt-record-only` mode so a shared-account
+   human pause fails to stop work. Each prefix configuration restores one, and the
    `prefix` scenario of verification/recipes/ticket-protocol-model.md expects TLC to report the
    violation each causes. *)
 EXTENDS Integers, Sequences
@@ -104,7 +107,7 @@ vars == <<recs, claim, closed, autoClosed, landedNow, mark, prOpen, merged, red,
 \* Quote run-ticket/SKILL.md: "`--run <run-id>` means this run was started unattended"
 Runners == Orchs \cup {Hand} \cup Solos
 
-Rec(r, rdy, h, b, t) == [run |-> r, ready |-> rdy, head |-> h, base |-> b, timedOut |-> t]
+Rec(r, rdy, h, b, t, end) == [run |-> r, ready |-> rdy, head |-> h, base |-> b, timedOut |-> t, ended |-> end]
 HasRec == Len(recs) > 0
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "Where two comments on a Ticket carry the same marker, the comment the venue created first decides"
 TheRec == recs[1]
@@ -116,6 +119,10 @@ Owner(o) == HasRec /\ TheRec.run[1] = o
 Reopened == merged /\ ~landedNow     \* reopened after its pull request merged
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "The ready mark and the drafted answer name the run that wrote them, and count only while the run facts name that run"
 ReadyValid == HasRec /\ TheRec.ready # None /\ TheRec.ready = TheRec.run
+NoAssign == "noassign" \in Env
+\* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "Under `Automation claims: attempt-record-only`: **held by a person** whenever any venue claim or assignee stands (including a shared account); with no venue claim, **held by automation** when the deciding trusted attempt record carries an active or unfinished attempt for its current run ID"
+HeldByAuto == IF NoAssign THEN claim = "none" /\ HasRec /\ ~TheRec.ended /\ ~(ReadyValid /\ Reopened) ELSE claim = "auto"
+Unclaimed == IF NoAssign THEN claim = "none" /\ (~HasRec \/ TheRec.ended \/ (ReadyValid /\ Reopened)) ELSE claim = "none"
 \* How the signpost's condition reads at its source now.
 CondReads == IF "cond" \in used THEN "met" ELSE Signpost
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "It counts when a person with authority to grant set it, or when the automation identity set it while the deciding grant decision records a grant"
@@ -171,12 +178,12 @@ ToLand(o) == ReadyValid /\ ~Reopened /\ (Owner(o) \/ ~Old("stranded"))
 
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "**To recover**: held by automation, no live run, and either the last run failed before readiness"
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "marked ready a pull request that merged before the Ticket was reopened"
-ToRecover == claim = "auto" /\ (~HasRec \/ ~ReadyValid \/ Reopened)
+ToRecover == HeldByAuto /\ (~HasRec \/ ~ReadyValid \/ Reopened)
 
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "**Ready**: open, unclaimed, every Ticket it depends on closed"
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "**Dispatchable**: ready, not escalated"
 \* Quote orchestrate/SKILL.md: "*Ready*: dispatchable, and matching any type filter."
-Ready == claim = "none"
+Ready == Unclaimed
 
 \* Quote orchestrate/SKILL.md: "Read every Ticket in scope whole"
 \* Quote orchestrate/SKILL.md: "from then on it sorts as below like one of yours (*Taking over*)"
@@ -206,20 +213,24 @@ OAdopt(o) ==
   /\ UNCHANGED <<claim, closed, autoClosed, landedNow, mark, prOpen, merged, red, review, branch, base,
                  nextC, used, saw, lview, rpc, rbase, rlocal, rmerged, bad, evars>>
 
-\* Quote orchestrate/SKILL.md: "Claim it and write the launch facts"
+\* Quote orchestrate/SKILL.md: "Write the launch facts (and claim it only in default `venue` claim mode)"
 \* Quote orchestrate/SKILL.md: "Create the attempt record when the Ticket has none."
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "The run facts name a run of its own with a fresh start time, so its timeout runs from the takeover"
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "A comment edit replaces the whole comment, so the last writer wins"
+\* Pre-fix: under `noassign_assign`, a launcher still writes an automation venue claim in `attempt-record-only` mode.
 OClaim(o) ==
   /\ opc[o] = "claim"
   /\ LET r == <<o, n[o] + 1>> IN
-     \* An assignee a person set stays: the automation identity is added beside it.
-     /\ claim' = (IF claim = "person" THEN "person" ELSE "auto") /\ n' = [n EXCEPT ![o] = @ + 1]
+     \* An assignee a person set stays: in `venue` mode the automation identity is added beside it;
+     \* in `attempt-record-only` mode venue claims stay untouched.
+     /\ claim' = IF NoAssign /\ ~Old("noassign_assign") THEN claim
+                 ELSE (IF claim = "person" THEN "person" ELSE "auto")
+     /\ n' = [n EXCEPT ![o] = @ + 1]
      \* Pre-fix and fixed alike, the launcher acts on what it read: a record it saw is edited in
      \* place, and with none seen it creates one. The fix adds the re-read in OVerify.
      /\ recs' = IF saw[o] /\ HasRec
-                THEN [recs EXCEPT ![1] = [@ EXCEPT !.run = r, !.timedOut = FALSE]]
-                ELSE Append(recs, Rec(r, None, 0, 0, FALSE))
+                THEN [recs EXCEPT ![1] = [@ EXCEPT !.run = r, !.timedOut = FALSE, !.ended = FALSE]]
+                ELSE Append(recs, Rec(r, None, 0, 0, FALSE, FALSE))
   \* Pre-fix: no re-read after writing; the launcher starts its run at once.
   /\ opc' = [opc EXCEPT ![o] = IF Old("record") THEN "launch" ELSE "verify"]
   /\ UNCHANGED <<closed, autoClosed, landedNow, mark, prOpen, merged, red, review, branch, base,
@@ -228,14 +239,17 @@ OClaim(o) ==
 \* Quote orchestrate/SKILL.md: "Re-read the Ticket after writing"
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "A writer whose comment is not the first removes its own and stands down"
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "An orchestrator or an external launcher, re-reading the Ticket before it writes and after"
+\* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "removing only a non-first or brand-new first comment you just created (never an existing record)"
 OVerify(o) ==
   /\ opc[o] = "verify"
-  /\ IF Named(o) /\ ~closed /\ ~mark /\ claim = "auto" /\ ~Held
-     THEN /\ opc' = [opc EXCEPT ![o] = "launch"] /\ UNCHANGED recs
-     ELSE /\ recs' = IF HasRec /\ TheRec.run = RunOf(o) THEN recs
+  /\ IF Named(o) /\ ~closed /\ ~mark /\ HeldByAuto /\ ~Held
+     THEN /\ opc' = [opc EXCEPT ![o] = "launch"] /\ UNCHANGED <<recs, claim>>
+     ELSE /\ recs' = IF saw[o] /\ Named(o) THEN recs
                      ELSE SelectSeq(recs, LAMBDA x : x.run # RunOf(o))
+          /\ claim' = IF ~NoAssign /\ ~saw[o] /\ Named(o) /\ Len(recs) = 1 /\ claim = "auto"
+                      THEN "none" ELSE claim
           /\ opc' = [opc EXCEPT ![o] = "read"]
-  /\ UNCHANGED <<claim, closed, autoClosed, landedNow, mark, prOpen, merged, red, review, branch,
+  /\ UNCHANGED <<closed, autoClosed, landedNow, mark, prOpen, merged, red, review, branch,
                  base, nextC, used, saw, lview, n, rpc, rbase, rlocal, rmerged, bad, evars>>
 
 \* Quote orchestrate/SKILL.md: "Start a new agent session"
@@ -254,7 +268,7 @@ OWait(o) ==
 
 Escalate(o) ==   \* the escalation record and mark go on first, then readiness is cleared and the claim released
   /\ mark' = TRUE /\ claim' = (IF claim = "auto" THEN "none" ELSE claim)
-  /\ recs' = (IF HasRec THEN [recs EXCEPT ![1].ready = None] ELSE recs)
+  /\ recs' = (IF HasRec THEN [recs EXCEPT ![1] = [@ EXCEPT !.ready = None, !.ended = TRUE]] ELSE recs)
   /\ opc' = [opc EXCEPT ![o] = "read"]
   /\ UNCHANGED <<saw, n>>
 
@@ -267,7 +281,7 @@ RepairInPlace(o) ==
   /\ UNCHANGED <<recs, claim, mark, n>>
 
 \* The landing turn, ticket-up/references/AUTOMATED_EXECUTION.md *Landing* steps 1 to 4.
-\* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "when the Ticket is closed; when a person holds the claim other than the identity it writes as or, on a hand run, the person who started it; or, on an unattended run or landing, when the Ticket is escalated"
+\* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "when the Ticket is closed; when a person holds the claim (except, on a hand run, the account the run writes as or the person who started it); or, on an unattended run or landing, when the Ticket is escalated"
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "A merged pull request counts as the Ticket's landing only when the Ticket was not reopened after that merge"
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "When the base has moved since the base commit the record names, the run merges the base in"
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "When the head has changed or a required check fails, the run repairs it in place."
@@ -278,11 +292,13 @@ RepairInPlace(o) ==
 OLand(o) ==
   /\ opc[o] = "land"
   \* Pre-fix: the lander does not look for the escalation mark.
-  /\ IF closed \/ claim = "person" \/ (mark /\ ~Old("escalated")) \/ ~ReadyValid \/ ~Owner(o) \/ Reopened
+  /\ IF closed \/ claim = "person" \/ (mark /\ ~Old("escalated")) \/ ~ReadyValid \/ ~Owner(o) \/ Reopened \/ (NoAssign /\ ~HeldByAuto)
      THEN opc' = [opc EXCEPT ![o] = "read"] /\ UNCHANGED <<recs, claim, mark, saw, n, closed, autoClosed, landedNow>>
      ELSE IF merged /\ landedNow   \* a person merged it since the Ticket was opened
-     THEN /\ closed' = TRUE /\ autoClosed' = TRUE /\ claim' = "none" /\ opc' = [opc EXCEPT ![o] = "read"]
-          /\ UNCHANGED <<recs, mark, saw, n, landedNow>>
+     THEN /\ closed' = TRUE /\ autoClosed' = TRUE /\ claim' = (IF claim = "auto" THEN "none" ELSE claim)
+          /\ recs' = (IF HasRec THEN [recs EXCEPT ![1].ended = TRUE] ELSE recs)
+          /\ opc' = [opc EXCEPT ![o] = "read"]
+          /\ UNCHANGED <<mark, saw, n, landedNow>>
      ELSE IF ~prOpen
      THEN Escalate(o) /\ UNCHANGED <<closed, autoClosed, landedNow>>
      ELSE IF ~Counts   \* ungranted: it waits for a person to land it; the turn passes
@@ -310,12 +326,14 @@ OLand(o) ==
 OMerge(o) ==
   /\ opc[o] = "merge"
   /\ IF branch = lview[o] /\ prOpen /\ ~merged /\ ReadyValid /\ Named(o) /\ TheRec.base = base /\ Counts /\ ~red /\ ~review
-        /\ ~closed /\ claim # "person" /\ (~mark \/ Old("escalated"))   \* Pre-fix: the mark is not looked for
+        /\ ~closed /\ claim # "person" /\ (~NoAssign \/ HeldByAuto) /\ (~mark \/ Old("escalated"))   \* Pre-fix: the mark is not looked for
      THEN /\ merged' = TRUE /\ landedNow' = TRUE /\ closed' = TRUE /\ autoClosed' = TRUE
-          /\ claim' = "none" /\ bad' = (bad \/ mark) /\ opc' = [opc EXCEPT ![o] = "read"]
+          /\ claim' = (IF claim = "auto" THEN "none" ELSE claim)
+          /\ recs' = (IF HasRec THEN [recs EXCEPT ![1].ended = TRUE] ELSE recs)
+          /\ bad' = (bad \/ mark) /\ opc' = [opc EXCEPT ![o] = "read"]
           /\ UNCHANGED failing
-     ELSE /\ opc' = [opc EXCEPT ![o] = "land"] /\ UNCHANGED <<merged, landedNow, closed, autoClosed, claim, bad, failing>>
-  /\ UNCHANGED <<recs, mark, prOpen, red, review, branch, base, nextC, used, saw, lview, n,
+     ELSE /\ opc' = [opc EXCEPT ![o] = "land"] /\ UNCHANGED <<recs, merged, landedNow, closed, autoClosed, claim, bad, failing>>
+  /\ UNCHANGED <<mark, prOpen, red, review, branch, base, nextC, used, saw, lview, n,
                  rpc, rbase, rlocal, rmerged, label, picked, ppause, opause, noted, svars>>
 
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "An effort with two or more Tickets blocked by the same cause outside the reach of a code change"
@@ -357,31 +375,41 @@ OStopForPerson(o) ==
 ORecordMerge(o) ==
   /\ opc[o] = "read" /\ merged /\ landedNow /\ ~closed /\ ~mark /\ (claim # "person" \/ ~Old("handclose"))
   /\ closed' = TRUE /\ autoClosed' = TRUE /\ claim' = (IF claim = "auto" THEN "none" ELSE claim)
-  /\ UNCHANGED <<recs, landedNow, mark, prOpen, merged, red, review, branch, base, nextC, used, opc,
+  /\ recs' = (IF HasRec THEN [recs EXCEPT ![1].ended = TRUE] ELSE recs)
+  /\ UNCHANGED <<landedNow, mark, prOpen, merged, red, review, branch, base, nextC, used, opc,
                  saw, lview, n, rpc, rbase, rlocal, rmerged, bad, evars>>
 
 ---------------------------------------------------------------------------------------------
 (* The current run of runner r — an orchestrator's, the hand run, or a standalone unattended run — whose run ID is RunOf(r) *)
 
-\* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "when the Ticket is closed; when a person holds the claim other than the identity it writes as or, on a hand run, the person who started it; or, on an unattended run or landing, when the Ticket is escalated"
+\* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "when the Ticket is closed; when a person holds the claim (except, on a hand run, the account the run writes as or the person who started it); or, on an unattended run or landing, when the Ticket is escalated"
 \* Quote run-ticket/SKILL.md: "stand down where `../ticket-up/references/AUTOMATED_EXECUTION.md` → *Transitions*, row *Stand down*, says"
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "when the run ID in the record is not its own"
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "| **Hand run** | Open, whatever its grant or escalation mark"
-\* Pre-fix: a hand run stands down on any person's claim, its starter's included.
+\* Pre-fix: a hand run stands down on any person's claim, its starter's included (`handrun`);
+\* under `noassign_standdown`, an unattended run on a shared account ignores a person's claim.
 Stops(r) == ~Named(r) \/ closed \/
-            (IF r = Hand THEN Old("handrun") /\ claim = "person" ELSE claim = "person" \/ mark)
+            (IF r = Hand THEN Old("handrun") /\ claim = "person"
+             ELSE (claim = "person" /\ ~(NoAssign /\ Old("noassign_standdown"))) \/ mark)
 
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "If it still owns a pull request, wait for the owner to resolve the conflict under *Waiting and acceptance*."
 \* A standalone worker holds its place while its writes are suspended, even mid-repair.
-WaitingForOwner(r) == r \in Solos /\ Named(r) /\ prOpen /\ ~merged /\ (mark \/ closed \/ claim # "auto")
+WaitingForOwner(r) == r \in Solos /\ Named(r) /\ prOpen /\ ~merged /\ (mark \/ closed \/ ~HeldByAuto)
 
-\* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "After a trusted continuation clears an escalation, the same live run rechecks ownership, reclaims the Ticket if unclaimed, and confirms the claim before resuming."
+\* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "After a trusted continuation clears an escalation, the same live run rechecks ownership, reclaims the Ticket if unclaimed in default `venue` claim mode — or, under `attempt-record-only`, refreshes the attempt record's run facts with a fresh run ID"
 \* Only WAnswer can release a live solo's claim on an open Ticket in this model.
 SResume(s) ==
-  /\ spc[s] = "run" /\ Named(s) /\ LiveRun(s) /\ claim = "none" /\ ~mark /\ ~closed
-  /\ prOpen /\ ~merged /\ claim' = "auto"
-  /\ UNCHANGED <<recs, closed, autoClosed, landedNow, mark, prOpen, merged, red, review, branch,
-                 base, nextC, used, opc, saw, lview, n, rpc, rbase, rlocal, rmerged, bad, evars>>
+  /\ spc[s] = "run" /\ Named(s) /\ LiveRun(s) /\ claim = "none" /\ ~mark /\ ~closed /\ prOpen /\ ~merged
+  /\ IF NoAssign
+     THEN /\ TheRec.ended /\ n[s] < MaxRuns
+          /\ LET r == <<s, n[s] + 1>> IN
+             /\ n' = [n EXCEPT ![s] = @ + 1]
+             /\ recs' = [recs EXCEPT ![1] = [@ EXCEPT !.run = r, !.ready = None, !.timedOut = FALSE, !.ended = FALSE]]
+             /\ rpc' = IF rpc[s] = "ready" THEN [rpc EXCEPT ![s] = "start"] ELSE rpc
+             /\ UNCHANGED claim
+     ELSE /\ claim' = "auto" /\ UNCHANGED <<n, recs, rpc>>
+  /\ UNCHANGED <<closed, autoClosed, landedNow, mark, prOpen, merged, red, review, branch,
+                 base, nextC, used, opc, saw, lview, rbase, rlocal, rmerged, bad, evars>>
 
 \* Quote run-ticket/SKILL.md: "There is nothing to redo only when the pull request's head is the head the record names, the base has not moved, and the recorded evidence still applies to the current criteria and actual subject, including relevant external state"
 \* World: these configurations keep acceptance criteria and non-commit subject state fixed.
@@ -443,7 +471,7 @@ RWriteReady(o) ==
   /\ prOpen /\ ~landedNow /\ rpc[o] = "prewrite" /\ ~WaitingForOwner(o)
   /\ IF Stops(o)
      THEN rpc' = [rpc EXCEPT ![o] = "stopped"] /\ UNCHANGED recs
-     ELSE /\ recs' = [recs EXCEPT ![1] = Rec(RunOf(o), RunOf(o), rlocal[o], rmerged[o], IF o \in Orchs THEN FALSE ELSE TheRec.timedOut)]
+     ELSE /\ recs' = [recs EXCEPT ![1] = Rec(RunOf(o), RunOf(o), rlocal[o], rmerged[o], IF o \in Orchs THEN FALSE ELSE TheRec.timedOut, FALSE)]
           /\ rpc' = [rpc EXCEPT ![o] = "ready"]
   /\ UNCHANGED <<claim, closed, autoClosed, landedNow, mark, prOpen, merged, red, review, branch,
                  base, nextC, used, opc, saw, lview, n, rbase, rlocal, rmerged, bad, evars>>
@@ -457,7 +485,7 @@ RClosed(r) ==
   /\ rpc' = [rpc EXCEPT ![r] = "stopped"]
   /\ IF Stops(r) THEN UNCHANGED <<mark, claim, recs>>
      ELSE /\ mark' = TRUE /\ claim' = (IF claim = "auto" THEN "none" ELSE claim)
-          /\ recs' = [recs EXCEPT ![1].ready = None]
+          /\ recs' = [recs EXCEPT ![1] = [@ EXCEPT !.ready = None, !.ended = TRUE]]
   /\ UNCHANGED <<closed, autoClosed, landedNow, prOpen, merged, red, review, branch,
                  base, nextC, used, opc, saw, lview, n, rbase, rlocal, rmerged, bad, evars>>
 
@@ -466,10 +494,11 @@ RClosed(r) ==
 RMerged(r) ==
   /\ landedNow /\ rpc[r] \in Live
   /\ IF Stops(r)
-     THEN /\ rpc' = [rpc EXCEPT ![r] = "stopped"] /\ UNCHANGED <<closed, autoClosed, claim>>
+     THEN /\ rpc' = [rpc EXCEPT ![r] = "stopped"] /\ UNCHANGED <<recs, closed, autoClosed, claim>>
      ELSE /\ rpc' = [rpc EXCEPT ![r] = "done"] /\ closed' = TRUE /\ autoClosed' = TRUE
           /\ claim' = IF claim = "auto" THEN "none" ELSE claim
-  /\ UNCHANGED <<recs, landedNow, mark, prOpen, merged, red, review, branch,
+          /\ recs' = (IF HasRec THEN [recs EXCEPT ![1].ended = TRUE] ELSE recs)
+  /\ UNCHANGED <<landedNow, mark, prOpen, merged, red, review, branch,
                  base, nextC, used, opc, saw, lview, n, rbase, rlocal, rmerged, bad, evars>>
 
 (* The world: each event at most once, when its configuration allows it *)
@@ -604,7 +633,7 @@ WWithdraw == /\ Event("withdraw") /\ label # "none" /\ label' = "none"
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "a picker never writes the claim as the automation identity"
 \* Quote next-ticket/SKILL.md: "a claim written as the store config's automation identity — the account unattended runs claim with — would read as an interrupted unattended attempt, which unattended work then resumes on the Ticket the person is working"
 \* Pre-fix: the picker writes its claim as the session's account, which is the automation identity.
-PPick == /\ Event("pick") /\ ~closed /\ claim = "none"
+PPick == /\ Event("pick") /\ ~closed /\ Unclaimed
          /\ claim' = (IF Old("pick") THEN "auto" ELSE "person") /\ picked' = TRUE
          /\ UNCHANGED <<recs, closed, autoClosed, landedNow, mark, prOpen, merged, red, review, branch,
                         base, nextC, opc, saw, lview, n, rpc, rbase, rlocal, rmerged, bad,
@@ -617,9 +646,9 @@ PPick == /\ Event("pick") /\ ~closed /\ claim = "none"
 HStart == /\ picked /\ rpc[Hand] = "none" /\ ~closed /\ ~NamedLive
           /\ LET r == <<Hand, n[Hand] + 1>> IN
              /\ n' = [n EXCEPT ![Hand] = @ + 1]
-             /\ recs' = IF HasRec THEN [recs EXCEPT ![1] = [@ EXCEPT !.run = r, !.timedOut = FALSE]]
-                         ELSE Append(recs, Rec(r, None, 0, 0, FALSE))
-          /\ claim' = IF claim = "none" THEN "auto" ELSE claim
+             /\ recs' = IF HasRec THEN [recs EXCEPT ![1] = [@ EXCEPT !.run = r, !.timedOut = FALSE, !.ended = FALSE]]
+                         ELSE Append(recs, Rec(r, None, 0, 0, FALSE, FALSE))
+          /\ claim' = IF claim = "none" THEN (IF NoAssign THEN "person" ELSE "auto") ELSE claim
           /\ rpc' = [rpc EXCEPT ![Hand] = "start"]
           /\ UNCHANGED <<closed, autoClosed, landedNow, mark, prOpen, merged, red, review, branch,
                          base, nextC, used, opc, saw, lview, rbase, rlocal, rmerged, bad, evars>>
@@ -632,7 +661,8 @@ HStart == /\ picked /\ rpc[Hand] = "none" /\ ~closed /\ ~NamedLive
 \* Pre-fix: no picker records it.
 PSort == /\ ~Old("handclose") /\ merged /\ landedNow /\ ~closed /\ ~mark /\ Event("sort")
          /\ closed' = TRUE /\ autoClosed' = TRUE /\ claim' = (IF claim = "auto" THEN "none" ELSE claim)
-         /\ UNCHANGED <<recs, landedNow, mark, prOpen, merged, red, review, branch, base, nextC, opc,
+         /\ recs' = (IF HasRec THEN [recs EXCEPT ![1].ended = TRUE] ELSE recs)
+         /\ UNCHANGED <<landedNow, mark, prOpen, merged, red, review, branch, base, nextC, opc,
                         saw, lview, n, rpc, rbase, rlocal, rmerged, bad, evars>>
 
 \* World: a scheduler or a person starts the next orchestrator once another has stopped.
@@ -661,14 +691,15 @@ SStandDown(s) ==
                  branch, base, nextC, used, opc, saw, lview, n, rpc, rbase, rlocal, rmerged, bad,
                  label, picked, ppause, opause, failing, noted, sview, srep>>
 
-\* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "Held by automation; one trusted attempt record created naming that run ID, launch count one, `repairs a landing: no`, and start time (plus session if named), making the run live once the post-write read confirms the Ticket stays open, unescalated, held by automation, and its comment is first."
-\* Pre-fix: no post-write re-read after creating the attempt record.
+\* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "Held by automation; one trusted attempt record created naming that run ID, launch count one, `repairs a landing: no`, and start time (plus session if named), making the run live once the post-write read confirms the Ticket stays open, unescalated, held by automation, and its comment is first (in `attempt-record-only` mode, never adding or removing any venue claim or assignee, even transiently)."
+\* Pre-fix: no post-write re-read after creating the attempt record (`standalone`); under `noassign_assign`, bootstrap still writes an automation venue claim in `attempt-record-only` mode.
 SClaim(s) ==
   /\ spc[s] = "claim"
   /\ LET r == <<s, n[s] + 1>> IN
-     /\ claim' = (IF claim = "person" THEN "person" ELSE "auto")
+     /\ claim' = IF NoAssign /\ ~Old("noassign_assign") THEN claim
+                 ELSE (IF claim = "person" THEN "person" ELSE "auto")
      /\ n' = [n EXCEPT ![s] = @ + 1]
-     /\ recs' = Append(recs, Rec(r, None, 0, 0, FALSE))
+     /\ recs' = Append(recs, Rec(r, None, 0, 0, FALSE, FALSE))
   /\ spc' = [spc EXCEPT ![s] = IF Old("standalone") THEN "launch" ELSE "verify"]
   /\ UNCHANGED <<closed, autoClosed, landedNow, mark, prOpen, merged, red, review, branch, base,
                  nextC, used, opc, saw, lview, rpc, rbase, rlocal, rmerged, bad,
@@ -677,16 +708,16 @@ SClaim(s) ==
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "If the post-write read sees an earlier trusted attempt record, the run removes only its own non-first comment (leaving the automation claim intact) and stands down; if its own comment is first yet a post-write stop now holds (closed, escalated, or not held by automation), it deletes that just-created comment, drops any automation claim it applied when no other attempt record remains (never a person's), and stands down"
 SVerify(s) ==
   /\ spc[s] = "verify"
-  /\ IF Named(s) /\ ~closed /\ ~mark /\ claim = "auto"
+  /\ IF Named(s) /\ ~closed /\ ~mark /\ HeldByAuto
      THEN /\ spc' = [spc EXCEPT ![s] = "launch"] /\ UNCHANGED <<recs, claim>>
      ELSE /\ recs' = SelectSeq(recs, LAMBDA x : x.run # RunOf(s))
-          /\ claim' = IF Named(s) /\ Len(recs) = 1 /\ claim = "auto" THEN "none" ELSE claim
+          /\ claim' = IF ~NoAssign /\ Named(s) /\ Len(recs) = 1 /\ claim = "auto" THEN "none" ELSE claim
           /\ spc' = [spc EXCEPT ![s] = "stopped"]
   /\ UNCHANGED <<closed, autoClosed, landedNow, mark, prOpen, merged, red, review, branch, base,
                  nextC, used, opc, saw, lview, n, rpc, rbase, rlocal, rmerged, bad,
                  label, picked, ppause, opause, failing, noted, sview, srep>>
 
-\* Quote run-ticket/SKILL.md: "On an unattended `--run` run with no trusted attempt record yet, claim the Ticket and establish the first attempt record under `../ticket-up/references/AUTOMATED_EXECUTION.md` → *Transitions*, row *Bootstrap an unattended run*, before starting work."
+\* Quote run-ticket/SKILL.md: "On an unattended `--run` run with no trusted attempt record yet, establish the first attempt record (applying the venue claim only in default `venue` mode, never under `attempt-record-only`) under `../ticket-up/references/AUTOMATED_EXECUTION.md` → *Transitions*, row *Bootstrap an unattended run*, before starting work."
 SLaunch(s) ==
   /\ spc[s] = "launch"
   /\ rpc' = [rpc EXCEPT ![s] = "start"] /\ spc' = [spc EXCEPT ![s] = "run"]
@@ -701,16 +732,17 @@ SLaunch(s) ==
 \* Pre-fix: the run exits while it waits on review.
 SLand(s) ==
   /\ spc[s] = "run" /\ rpc[s] = "ready" /\ "sland" \in Env
-  /\ IF closed \/ claim # "auto" \/ (mark /\ ~Old("escalated")) \/ ~ReadyValid \/ ~Named(s) \/ Reopened
+  /\ IF closed \/ ~HeldByAuto \/ (mark /\ ~Old("escalated")) \/ ~ReadyValid \/ ~Named(s) \/ Reopened
      THEN /\ spc' = [spc EXCEPT ![s] = IF Named(s) /\ prOpen /\ ~merged THEN "run" ELSE "stopped"]
           /\ UNCHANGED <<recs, claim, closed, autoClosed, mark, rpc, srep>>
      ELSE IF merged /\ landedNow
-     THEN /\ closed' = TRUE /\ autoClosed' = TRUE /\ claim' = "none"
+     THEN /\ closed' = TRUE /\ autoClosed' = TRUE /\ claim' = (IF claim = "auto" THEN "none" ELSE claim)
+          /\ recs' = (IF HasRec THEN [recs EXCEPT ![1].ended = TRUE] ELSE recs)
           /\ spc' = [spc EXCEPT ![s] = "stopped"]
-          /\ UNCHANGED <<recs, mark, rpc, srep>>
+          /\ UNCHANGED <<mark, rpc, srep>>
      ELSE IF ~prOpen
      THEN /\ mark' = TRUE /\ claim' = (IF claim = "auto" THEN "none" ELSE claim)
-          /\ recs' = (IF HasRec THEN [recs EXCEPT ![1].ready = None] ELSE recs)
+          /\ recs' = (IF HasRec THEN [recs EXCEPT ![1] = [@ EXCEPT !.ready = None, !.ended = TRUE]] ELSE recs)
           /\ spc' = [spc EXCEPT ![s] = "stopped"]
           /\ UNCHANGED <<closed, autoClosed, rpc, srep>>
      ELSE IF ~Counts
@@ -735,13 +767,15 @@ SLand(s) ==
 SMerge(s) ==
   /\ spc[s] = "merge"
   /\ IF branch = sview[s] /\ prOpen /\ ~merged /\ ReadyValid /\ Named(s) /\ TheRec.base = base /\ Counts /\ ~red /\ ~review
-        /\ ~closed /\ claim = "auto" /\ (~mark \/ Old("escalated"))
+        /\ ~closed /\ HeldByAuto /\ (~mark \/ Old("escalated"))
      THEN /\ merged' = TRUE /\ landedNow' = TRUE /\ closed' = TRUE /\ autoClosed' = TRUE
-          /\ claim' = "none" /\ bad' = (bad \/ mark) /\ spc' = [spc EXCEPT ![s] = "stopped"]
+          /\ claim' = (IF claim = "auto" THEN "none" ELSE claim)
+          /\ recs' = (IF HasRec THEN [recs EXCEPT ![1].ended = TRUE] ELSE recs)
+          /\ bad' = (bad \/ mark) /\ spc' = [spc EXCEPT ![s] = "stopped"]
           /\ UNCHANGED failing
      ELSE /\ spc' = [spc EXCEPT ![s] = "run"]
-          /\ UNCHANGED <<merged, landedNow, closed, autoClosed, claim, bad, failing>>
-  /\ UNCHANGED <<recs, mark, prOpen, red, review, branch, base, nextC, used, opc, saw, lview, n,
+          /\ UNCHANGED <<recs, merged, landedNow, closed, autoClosed, claim, bad, failing>>
+  /\ UNCHANGED <<mark, prOpen, red, review, branch, base, nextC, used, opc, saw, lview, n,
                  rpc, rbase, rlocal, rmerged, label, picked, ppause, opause, noted, sview, srep>>
 
 Next ==
@@ -837,7 +871,7 @@ LandsOnlyGranted == [][(\A o \in Orchs : (opc[o] = "land" /\ opc'[o] = "merge") 
 \* Property: an orchestrator launches an unclaimed Ticket only when it is dispatchable: its grant
 \* counts, or its author has write access.
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "either granted, written by an author with write access to the repository"
-LaunchesOnlyDispatchable == [][\A o \in Orchs : (opc[o] = "read" /\ opc'[o] = "claim" /\ claim = "none") => (Granted \/ Writer)]_vars
+LaunchesOnlyDispatchable == [][\A o \in Orchs : (opc[o] = "read" /\ opc'[o] = "claim" /\ Unclaimed) => (Granted \/ Writer)]_vars
 
 \* Property: no orchestrator or standalone unattended run launches, bootstraps, adopts or lands a Ticket a person picked.
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "**To recover**: held by automation, no live run"
@@ -892,8 +926,8 @@ LiftedOnceFixed == []((opause \ failing # {} /\ \E o \in Orchs : opc[o] \notin {
 \* Holds docs/adr/20261203-standalone-run-ticket-bootstraps-the-first-attempt-record.md for the standalone properties below.
 \* Property: no orchestrator or standalone unattended run transitions from verify to launch while the Ticket is not held by automation.
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "making the run live once the post-write read confirms the Ticket stays open, unescalated, held by automation, and its comment is first"
-UnattendedLaunchesHeld == [][(\A o \in Orchs : (opc[o] = "verify" /\ opc'[o] = "launch") => claim = "auto")
-                          /\ (\A s \in Solos : (spc[s] = "verify" /\ spc'[s] = "launch") => claim = "auto")]_vars
+UnattendedLaunchesHeld == [][(\A o \in Orchs : (opc[o] = "verify" /\ opc'[o] = "launch") => HeldByAuto)
+                          /\ (\A s \in Solos : (spc[s] = "verify" /\ spc'[s] = "launch") => HeldByAuto)]_vars
 
 \* Property: a standalone unattended run that starts when a trusted attempt record already exists stands down without altering the record or the claim.
 \* Quote run-ticket/SKILL.md: "On an unattended `--run` run whose existing trusted record names another run ID, stand down without writing (row *Stand down*)"
@@ -912,15 +946,15 @@ StandaloneCleanupOnStandDown ==
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "Before a fourth repair, seek a decision under *Waiting and acceptance*."
 LandingRepairsBounded == \A s \in Solos : srep[s] <= 3
 
-\* Property: a fourth consecutive repair needs a decision while the worker retains the claim.
+\* Property: a fourth consecutive repair needs a decision while the worker retains automation ownership.
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "The count alone never justifies abandoning work."
 LandingRepairsWaitPastThree ==
   [][\A s \in Solos : (spc[s] = "run" /\ rpc[s] = "ready" /\ "sland" \in Env
-                       /\ ~closed /\ claim # "person" /\ ~mark /\ ReadyValid /\ Named(s)
+                       /\ ~closed /\ HeldByAuto /\ ~mark /\ ReadyValid /\ Named(s)
                        /\ ~Reopened /\ ~(merged /\ landedNow) /\ Counts
                        /\ (TheRec.base # base \/ branch # TheRec.head \/ red)
                        /\ srep[s] = 3 /\ spc'[s] # "run")
-     => (spc'[s] = "decision" /\ ~mark' /\ claim' = "auto")]_vars
+     => (spc'[s] = "decision" /\ ~mark' /\ HeldByAuto')]_vars
 
 \* Property: no automated close or escalation transition ever clears a person's claim.
 \* Quote ticket-up/references/GITHUB_STORE.md: "remove the automation assignee, never a person's"
@@ -930,4 +964,21 @@ PersonClaimNeverClearedByAutomation == [][claim = "person" => claim' = "person"]
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "the escalation record and mark first, then clear readiness"
 EscalationClearsReady ==
   [][(~mark /\ mark' /\ HasRec /\ "mark" \notin (used' \ used)) => recs'[1].ready = None]_vars
+
+\* Holds docs/adr/20261217-attempt-record-only-claim-mode-for-shared-account-stores.md for the attempt-record-only properties below.
+\* Property: under attempt-record-only mode, automation never writes an automation venue claim.
+\* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "Unattended moves never add or remove venue claims or assignees in this mode"
+NoAssignNeverSetsAutoClaim == NoAssign => claim # "auto"
+
+\* Property: under attempt-record-only mode, no unattended action ever mutates the venue claim; only a human claim, pick, or hand run may set it.
+\* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "in `attempt-record-only` mode, never adding or removing any venue claim or assignee, even transiently"
+NoAssignNeverMutatesAssignee ==
+  [][(NoAssign /\ claim' # claim) =>
+       (claim = "none" /\ claim' = "person"
+        /\ (("claim" \in (used' \ used)) \/ ("pick" \in (used' \ used)) \/ (rpc[Hand] = "none" /\ rpc'[Hand] = "start")))]_vars
+
+\* Property: once a person holds the claim on a Ticket, no unattended run pushes commits or marks it ready.
+\* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "when a person holds the claim (except, on a hand run, the account the run writes as or the person who started it)"
+UnattendedStandsDownOnPersonClaim ==
+  [][\A r \in Orchs \cup Solos : (claim = "person" /\ rpc[r] \in {"prepush", "prewrite"} /\ rpc'[r] \in {"push", "ready"}) => FALSE]_vars
 =============================================================================

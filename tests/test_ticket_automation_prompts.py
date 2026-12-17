@@ -1370,9 +1370,9 @@ def test_automation_releases_its_claim_when_it_closes_a_ticket(root: Path) -> No
     github = flat(ticket_ref(root, "GITHUB_STORE.md"))
     files = flat(ticket_ref(root, "FILE_STORE.md"))
     assert (
-        "release the claim when the store's automation identity holds it (`AUTOMATED_EXECUTION.md` "
-        "→ *Transitions*, row *Close*), so a Ticket reopened later is takeable"
-        in convention
+        "release any automation claim as `AUTOMATED_EXECUTION.md` → *Transitions*, row *Close*, "
+        "says (leaving venue claims untouched under `Automation claims: attempt-record-only`), "
+        "so a Ticket reopened later is takeable" in convention
     )
     assert "closes the Ticket, and then releases the automation claim" in landing
     assert "granted, its run closes it once the answer is recorded" in landing
@@ -1401,10 +1401,11 @@ def test_a_hand_run_told_to_land_is_not_stopped_by_its_own_claim(root: Path) -> 
         in (run)
     )
     assert (
-        "when a person holds the claim other than the identity it writes as or, on a hand "
-        "run, the person who started it; or, on an unattended run or landing, when the "
+        "when a person holds the claim (except, on a hand run, the account the run writes as or "
+        "the person who started it); or, on an unattended run or landing, when the "
         "Ticket is escalated" in stand_down
     )
+    assert "other than the identity it writes as or, on a hand run" not in stand_down
     assert "a person holds the claim;" not in stand_down
 
 
@@ -1456,8 +1457,8 @@ def test_a_hand_run_works_on_under_the_claim_of_the_person_who_started_it(
     )
     assert "leaving a claim the person who started it holds in their name" in hand_run
     assert (
-        "a person holds the claim other than the identity it writes as or, on a hand run, "
-        "the person who started it" in move_row(root, "Stand down")
+        "when a person holds the claim (except, on a hand run, the account the run writes as or "
+        "the person who started it)" in move_row(root, "Stand down")
     )
 
 
@@ -2110,4 +2111,282 @@ def test_rank_maintenance_has_no_execution_authority(root: Path) -> None:
     assert "Later, tied or unprovable events stay pending" in record
     assert "creator and last editor independently" in flat(
         section(guide, "GitHub publication")
+    )
+
+
+# Holds docs/adr/20261217-attempt-record-only-claim-mode-for-shared-account-stores.md.
+@pytest.mark.parametrize("root", [SOURCE_SKILLS, DIST_SKILLS], ids=["source", "codex"])
+def test_attempt_record_only_claim_mode_config_and_fail_closed_rules(
+    root: Path,
+) -> None:
+    store_config = flat(ticket_ref(root, "STORE_CONFIG.md"))
+    identity = flat(section(automation_text(root), "The automation identity"))
+
+    # Setup writes Automation claims: attempt-record-only for shared accounts or human-only claims,
+    # records when a distinct automation identity is dedicated, and never adds a required custom row.
+    assert "Automation claims: attempt-record-only" in store_config
+    assert "never a required mapping row in a custom venue reference" in store_config
+    assert "record that the automation identity is dedicated on the same config" in store_config
+    for venue in ("GITHUB_STORE.md", "FILE_STORE.md"):
+        mapping = section(ticket_ref(root, venue), "Mapping")
+        rows = [line for line in mapping.splitlines() if line.startswith("|")]
+        assert not any(re.match(r"\| Automation claims", row) for row in rows), venue
+
+    # Runtime fails closed with actionable guidance on conflicting or invalid claim-mode configs.
+    assert "Automation claims:" in identity
+    assert "Automation claims: attempt-record-only" in identity
+    assert "Fail closed and start nothing unattended" in identity
+    assert (
+        "when the automation identity or human escalation recipient is missing, when they "
+        "match without `Automation claims: attempt-record-only`" in identity
+    )
+    assert "when `Automation claims: venue` is paired with a shared account" in identity
+    assert (
+        "when `Automation claims:` carries an unrecognized or conflicting value"
+        in identity
+    )
+
+    # Shared-account grant provenance stays fail-closed (ADR 20261107), including file-store lines.
+    assert (
+        "Whenever the account that set the grant state is the configured automation identity "
+        "— including on a shared account under `Automation claims: attempt-record-only` — "
+        "the automation-identity condition governs" in identity
+    )
+    assert "never from a bare grant label or grantorless line alone" in identity
+    files = flat(ticket_ref(root, "FILE_STORE.md"))
+    assert (
+        "or a bare `Auto: yes` line lacking `— granted by <grantor>` — grants nothing and "
+        "reads as ungranted" in files
+    )
+
+    # Under attempt-record-only, bare authorship and Ticket-body links never establish automation
+    # origin; only trusted completion/coordination records naming automation-created Tickets do,
+    # never reused human-authored Tickets.
+    assert (
+        "Under `Automation claims: attempt-record-only` (unless store config explicitly "
+        "records a dedicated non-human automation account), bare authorship by the "
+        "automation identity — and links inside a Ticket's own body — never establish "
+        "that a Ticket is agent-written or automation-authored" in identity
+    )
+    assert (
+        "this orchestrator session created it via `ticket-up` in the current check-in, or "
+        "when a trusted completion record or coordination record records that automation "
+        "created it" in identity
+    )
+    assert "directly commissioned active-job links on the coordination record" in identity
+    assert "never a Ticket marked `(reused human-authored)`" in identity
+    assert (
+        "never auto-judging its grant, holding it under *Question-linked hold*, or closing "
+        "it as an automation-authored duplicate or obsolete Ticket" in identity
+    )
+
+
+# Holds docs/adr/20261217-attempt-record-only-claim-mode-for-shared-account-stores.md.
+@pytest.mark.parametrize("root", [SOURCE_SKILLS, DIST_SKILLS], ids=["source", "codex"])
+def test_attempt_record_only_states_and_run_id_outcome_binding(root: Path) -> None:
+    st = states(root)
+    record = flat(section(automation_text(root), "The attempt record"))
+    completion = flat(section(automation_text(root), "The completion record"))
+    run = flat(skill_text(root, "run-ticket"))
+    github = flat(ticket_ref(root, "GITHUB_STORE.md"))
+
+    assert "Under `Automation claims: attempt-record-only`:" in st
+    assert (
+        "**held by a person** whenever any venue claim or assignee stands (including a "
+        "shared account)" in st
+    )
+    assert (
+        "**held by automation** when the deciding trusted attempt record carries an active "
+        "or unfinished attempt for its current run ID" in st
+    )
+    assert "an unclosed ready mark not reopened after its merge" in st
+    assert "an unclosed drafted answer not reopened after its acceptance" in st
+    assert (
+        "Unattended moves never add or remove venue claims or assignees in this mode"
+        in st
+    )
+
+    # Escalation and close outcomes bind to the current run ID (legacy fallback by start time),
+    # and writers record that run ID on escalation and closure.
+    assert (
+        "An escalation record and a close record likewise name the run ID they closed or "
+        "escalated" in record
+    )
+    assert "when written at or after that run's start time" in record
+    assert "never masks a later crashed run as unclaimed" in record
+    assert "also refreshes run facts under *Waiting and acceptance*" in record
+    assert "records the close line naming the run ID" in completion
+    assert "marking any reused or folded human-authored Ticket `(reused human-authored)`" in completion
+    assert "debt gathered: <Ticket IDs>" in completion
+    assert "- the run ID this escalation ends;" in run
+    assert "the close line naming this run ID in the completion record" in run
+    assert "writing the close line naming the run ID" in github
+    assert (
+        "a granted close via row *Close* additionally requires a trusted close line naming "
+        "the current run ID" in github
+    )
+    assert "(naming the run ID this escalation ends)" in github
+    files = flat(ticket_ref(root, "FILE_STORE.md"))
+    assert "record the close line naming the run ID (and landing reference)" in files
+
+
+# Holds docs/adr/20261217-attempt-record-only-claim-mode-for-shared-account-stores.md.
+@pytest.mark.parametrize("root", [SOURCE_SKILLS, DIST_SKILLS], ids=["source", "codex"])
+def test_attempt_record_only_unattended_moves_leave_venue_claims_untouched(
+    root: Path,
+) -> None:
+    launch = move_row(root, "Launch")
+    bootstrap = move_row(root, "Bootstrap an unattended run")
+    stand_down = move_row(root, "Stand down")
+    waiting = flat(section(automation_text(root), "Waiting and acceptance"))
+    github = flat(ticket_ref(root, "GITHUB_STORE.md"))
+    files = flat(ticket_ref(root, "FILE_STORE.md"))
+    convention = flat(convention_text(root))
+    run = flat(skill_text(root, "run-ticket"))
+    orch = flat(orchestrate_text(root))
+    outcome = flat(orchestrate_text(root, "OUTCOME.md"))
+
+    # Launch and Bootstrap never write or clear venue claims in attempt-record-only mode,
+    # and Launch stands down on any post-write stop while deleting only newly created comments.
+    assert "under `attempt-record-only`, venue claims stay untouched" in launch
+    assert "On any post-write stop" in launch
+    assert "removing only a non-first or brand-new first comment you just created" in launch
+    assert "(never an existing record)" in launch
+    assert (
+        "in `attempt-record-only` mode, never adding or removing any venue claim or "
+        "assignee, even transiently" in bootstrap
+    )
+
+    # Stand down stops unattended runs on any person claim (including shared account).
+    assert (
+        "when a person holds the claim (except, on a hand run, the account the run writes "
+        "as or the person who started it)" in stand_down
+    )
+
+    # Post-escalation resume leaves venue claims untouched and refreshes run facts with a fresh
+    # run ID (preserving any orchestrator prefix) in attempt-record-only mode so the prior
+    # escalation record no longer masks the run.
+    assert (
+        "reclaims the Ticket if unclaimed in default `venue` claim mode — or, under "
+        "`attempt-record-only`, refreshes the attempt record's run facts with a fresh run ID "
+        "(preserving any prior orchestrator ID prefix" in waiting
+    )
+    assert "held by automation (or, on a hand run, under the starter's allowed claim per row *Stand down*)" in waiting
+
+    # Venue references and convention reflect attempt-record-only cleanly.
+    assert (
+        "in default (`venue`) claim mode, unassigned and open means takeable" in github
+    )
+    assert "Under `Automation claims: attempt-record-only`, any assignee" in github
+    assert (
+        "the deciding attempt record (under `Automation claims: attempt-record-only`)"
+        in github
+    )
+    assert (
+        "under `Automation claims: attempt-record-only`, leave assignees untouched"
+        in github
+    )
+    assert (
+        "under `Automation claims: attempt-record-only`, leaves assignees untouched"
+        in github
+    )
+    assert "In default (`venue`) claim mode, the two must be distinguishable" in github
+    assert "They must be distinguishable." not in github
+
+    assert (
+        "Under `Automation claims: attempt-record-only`, any `Claimed by:` value"
+        in files
+    )
+    assert (
+        "under `Automation claims: attempt-record-only`, leaves `Claimed by:` untouched"
+        in files
+    )
+    assert (
+        "under `Automation claims: attempt-record-only`, leave `Claimed by:` untouched"
+        in files
+    )
+    assert "Automation claims: attempt-record-only" in convention
+
+    # run-ticket reads claim mode, fails closed, never assigns/unassigns in attempt-record-only,
+    # and resumes matching records only while held by automation under *Transitions* -> *States*.
+    assert "claim mode, failing closed on any invalid or conflicting claim-mode setting" in run
+    assert (
+        "held by automation under `../ticket-up/references/AUTOMATED_EXECUTION.md` → "
+        "*Transitions* → *States* (never merely unassigned once that run ID already ended)"
+        in run
+    )
+    assert "never under `attempt-record-only`" in run
+
+    # orchestrate resolves claim mode, fails closed, skips venue claims on Launch, records debt
+    # IDs and reused human-authored tags, and protects human-authored Tickets.
+    assert "Automation claims:" in orch
+    assert (
+        "Under `Automation claims: attempt-record-only`, never add or remove a venue claim "
+        "or assignee." in orch
+    )
+    assert "naming the created debt Ticket IDs (or `none`)" in orch
+    assert "adding `(reused human-authored)` when reusing an existing human-authored Ticket" in orch
+    assert "never a Ticket marked `(reused human-authored)`" in orch
+    assert (
+        "Under `Automation claims: attempt-record-only`, apply "
+        "`../ticket-up/references/AUTOMATED_EXECUTION.md` → *The automation identity*'s "
+        "agent-origin rule before holding or closing a Ticket here." in orch
+    )
+    assert (
+        "Record directly commissioned automation-created Tickets on the coordination record "
+        "(and mark any linked pre-existing human-authored Ticket `(reused human-authored)`)."
+        in outcome
+    )
+    assert (
+        "marking any reused human-authored Ticket `(reused human-authored)` so it is never "
+        "treated as automation-created" in outcome
+    )
+    assert (
+        "leaving any Ticket marked `(reused human-authored)` untouched" in outcome
+    )
+    assert (
+        "apply `../../ticket-up/references/AUTOMATED_EXECUTION.md` → *The automation "
+        "identity*'s agent-origin rule (leaving any Ticket marked `(reused human-authored)` "
+        "untouched) before treating a Ticket as automation-authored" in outcome
+    )
+
+
+# Holds docs/adr/20261217-attempt-record-only-claim-mode-for-shared-account-stores.md.
+@pytest.mark.parametrize("root", [SOURCE_SKILLS, DIST_SKILLS], ids=["source", "codex"])
+def test_attempt_record_only_pick_and_hand_run_claim_in_humans_name(root: Path) -> None:
+    pick = move_row(root, "Pick")
+    hand_run = move_row(root, "Hand run")
+    picker = flat(skill_text(root, "next-ticket"))
+    run = flat(skill_text(root, "run-ticket"))
+
+    assert (
+        "under `Automation claims: attempt-record-only`, any venue claim is held by a "
+        "person, so a picker claims in the person's own account even when shared with "
+        "automation, never a separate non-human automation account" in pick
+    )
+    assert (
+        "carries an unrecognized or conflicting `Automation claims:` setting" in picker
+    )
+    assert (
+        "including a shared account without `Automation claims: attempt-record-only`"
+        in picker
+    )
+    assert (
+        "under `Automation claims: attempt-record-only`, row *Pick* lets you assign the "
+        "person's shared account directly" in picker
+    )
+    assert (
+        "an active or unfinished attempt record holding it under `Automation claims: "
+        "attempt-record-only`" in picker
+    )
+    assert (
+        "in `attempt-record-only` mode, claiming an unassigned Ticket in the starter's own "
+        "name where the venue can name them — never a separate non-human automation account"
+        in hand_run
+    )
+    assert "still assigns the human starter's own account when unassigned" in run
+    assert "including when the starter shares an account with automation" in run
+    assert (
+        "where the run wrote as the automation identity and the Ticket is held by "
+        "automation (not a person's venue claim)" in run
     )
