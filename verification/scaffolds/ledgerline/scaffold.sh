@@ -32,7 +32,16 @@ areas="architecture code security working-practice+"
 for area in $areas; do mkdir -p ".claude/skills/${area%+}-principles"; done
 mkdir -p docs/adr ledgerline schema scripts tests
 
+sets=claude-plugins/manifest-dev/skills/setup-project/references/starter-principles
 render() { SURFACES_AT="$pinned" python3 "$here/../../emitted_surfaces.py" "$@"; }
+starter_text() {
+  local area=$1 rev=$2
+  if [ -n "$rev" ]; then
+    git -C "$DRIVE_CHECKOUT" show "$rev:$sets/$area.md"
+  else
+    cat "$DRIVE_CHECKOUT/$sets/$area.md"
+  fi
+}
 render_set() {
   local area=$1
   shift
@@ -42,6 +51,37 @@ render_set() {
     render accepted "$area" "$@"
   fi
 }
+# Select each concern's exact condition string(s) present in the revision rendered for `architecture`,
+# failing loudly if any concern Ledgerline meets matches zero conditions in that revision.
+architecture_conditions() {
+  local rev="$pinned"
+  [ "$under_test" = "architecture" ] && rev="${DRIVE_PLUGINS_AT:-}"
+  local text
+  text=$(starter_text architecture "$rev")
+  local group cond matched
+  for group in \
+    "concurrent actors write state" \
+    "operations can be retried, arrive twice, or restart midway|operations can be retried, arrive twice, restart midway, or write across multiple stores" \
+    "state is shared by more than one writer" \
+    "records move through lifecycle states" \
+    "the code runs loops over external work, retries, or calls to outside services|work volume, stored-data queries, payloads, in-memory caches, or retries grow with data" \
+    "the code waits on something outside it" \
+    "the project stores persistent data that cannot be regenerated from inputs|the project deploys a service people use|the project deploys a service people use or stores irreplaceable persistent data"
+  do
+    matched=0
+    IFS='|' read -ra candidates <<<"$group"
+    for cond in "${candidates[@]}"; do
+      if printf '%s\n' "$text" | grep -Fq -- "- Only where $cond: "; then
+        printf '%s\n' "$cond"
+        matched=1
+      fi
+    done
+    if [ "$matched" -eq 0 ]; then
+      echo "scaffold: no architecture condition matched concern '$group' at ${rev:-checkout}" >&2
+      return 1
+    fi
+  done
+}
 lines=$(mktemp)
 trap 'rm -f "$lines"' EXIT
 
@@ -49,15 +89,13 @@ trap 'rm -f "$lines"' EXIT
 # named per area; every other conditional line left out, and each choice as its default side.
 accepted() {
   case "$1" in
-    architecture) render_set architecture \
-      "concurrent actors write state" \
-      "operations can be retried, arrive twice, or restart midway" \
-      "state is shared by more than one writer" \
-      "records move through lifecycle states" \
-      "the code runs loops over external work, retries, or calls to outside services" \
-      "the code waits on something outside it" \
-      "the project stores persistent data that cannot be regenerated from inputs" \
-      "the project deploys a service people use" ;;
+    architecture)
+      local raw conds=()
+      raw=$(architecture_conditions)
+      while IFS= read -r cond; do
+        [ -n "$cond" ] && conds+=("$cond")
+      done <<< "$raw"
+      render_set architecture ${conds[@]+"${conds[@]}"} ;;
     code) render_set code ;;
     security) render_set security \
       "the project decides who may see or do something" \

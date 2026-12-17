@@ -1,7 +1,7 @@
 # ADR: Rejected: starter-principles proposals already covered by existing lines
 
 ## Status
-Accepted — narrowed by 20261213-count-the-work-a-cut-shifts-to-users only for effort shifted to users by a cut, including before launch. The full consumer survey stays rejected. Narrowed by 20261215-scale-optional-review-and-polish-to-intended-use only for the unattached low-ceremony clause. Narrowed by 20261216-starter-principles-settle-their-conflicts-and-cover-untrusted-content-surfaces-v41 only for a model that reads outside content, reaches private data and can send something out
+Accepted — narrowed by 20261213-count-the-work-a-cut-shifts-to-users only for effort shifted to users by a cut, including before launch. The full consumer survey stays rejected. Narrowed by 20261215-scale-optional-review-and-polish-to-intended-use only for the unattached low-ceremony clause. Narrowed by 20261216-starter-principles-settle-their-conflicts-and-cover-untrusted-content-surfaces-v41 only for a model that reads outside content, reaches private data and can send something out. Narrowed by 20261217-starter-principles-attention-budget-and-new-areas-surfaces-v42 only for folding exact settings into Pin subject, judge, and setting versions after cutting Keep raw outputs and settings
 
 ## Area
 Project context

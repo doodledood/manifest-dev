@@ -111,6 +111,26 @@ def test_the_arms_differ_in_the_set_under_test_alone(name: str, tmp_path: Path) 
     for area in (pinned, "code", "security"):
         assert skill(head, area) == skill(calibration, area), area
     assert "Only where" not in skill(head, tested)
+    if tested == "architecture":
+        head_arch = skill(head, "architecture")
+        cal_arch = skill(calibration, "architecture")
+        for handle in (
+            "**Separate before serializing.**",
+            "**Make operations idempotent and crash-safe.**",
+            "**Check and commit shared state atomically.**",
+            "**Give each lifecycle one transition owner.**",
+            "**Bound data-driven work.**",
+            "**Give every wait an exit.**",
+        ):
+            assert handle in head_arch, f"missing {handle} in head architecture skill"
+            assert (
+                handle in cal_arch
+            ), f"missing {handle} in calibration architecture skill"
+        assert (
+            "**Ship risky releases and data migrations with a verified way back.**"
+            in head_arch
+        )
+        assert "**Ship high-risk changes with a tested way back.**" in cal_arch
 
 
 def test_the_change_under_review_sits_on_its_branch(tmp_path: Path) -> None:

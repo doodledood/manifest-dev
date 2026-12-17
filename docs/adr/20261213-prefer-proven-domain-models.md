@@ -1,7 +1,7 @@
 # ADR: Prefer a proven domain model once existing parts fall short
 
 ## Status
-Accepted
+Superseded by 20261217-starter-principles-attention-budget-and-new-areas-surfaces-v42
 
 ## Area
 Project context
