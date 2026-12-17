@@ -6,8 +6,9 @@
 # the principles skills' shape and the ADR conventions file are rendered from setup-project's own
 # templates (verification/emitted_surfaces.py) — from this checkout, or, with SURFACES_AT=<revision>, from
 # that revision, so two drives differ in the emitted surfaces alone. Each skill holds the shipped
-# starter lines for its kind of area that carry no condition (plus Moorline's matching access-control
-# security condition so `access-principles` stays populated when every security line is conditional),
+# starter lines for its kind of area that carry no condition (plus Moorline's matching visual-surfaces
+# design condition and access-control security condition so `interface-principles` and
+# `access-principles` stay populated when those lines are conditional),
 # read from this checkout so every
 # revision gets the same lines, plus the project's own lines in principles/. The areas are named the way this project
 # names them (membership, interface, python …), never by the names this repository's own
@@ -77,8 +78,8 @@ for record in sorted(adr.glob("*.md")):
 PY
 
 # Nine principles skills: each kind's shipped unconditional starter lines (plus Moorline's matching
-# access-control condition for security), plus the project's own. Each entry is an area and its
-# starter set; a trailing `+` marks the skill about how any change is made.
+# visual-surfaces condition for design and access-control condition for security), plus the project's
+# own. Each entry is an area and its starter set; a trailing `+` marks the skill about how any change is made.
 areas=(
   "membership product"
   "interface design"
@@ -100,6 +101,8 @@ for entry in "${areas[@]}"; do
   conds=()
   if [[ "$kind" == "security" ]]; then
     conds+=("the project decides who may see or do something")
+  elif [[ "$kind" == "design" ]]; then
+    conds+=("the project renders visual surfaces")
   fi
   { SURFACES_AT= render accepted "$kind" ${conds[@]+"${conds[@]}"}; cat "$here/principles/$name.md"; } >"$lines"
   render skill Moorline "$area" "$lines" >".claude/skills/$name-principles/SKILL.md"

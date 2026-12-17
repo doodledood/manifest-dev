@@ -1,7 +1,7 @@
 # ADR: Anchor workflows and plain chats on project principles through bounded cold critique and checkable gates (surfaces v40)
 
 ## Status
-Accepted
+Accepted — amended by 20261217-starter-principles-coherence-triggers-and-method-cleanup-surfaces-v43: tightens the exemption in `figure-out/SKILL.md` and `PRINCIPLES_SKILLS.md` from `small, local, or reversible calls` to `small, local, reversible calls`, and adds joint multi-skill and `self-graded` fallback wording to `*The shape*` and `*User-level shape*` in surfaces v43
 
 ## Area
 Project context

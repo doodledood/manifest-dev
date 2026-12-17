@@ -2,7 +2,17 @@
 # A shared booking calendar, its clients and a guide for new organizers.
 set -euo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/../../scaffold-guard.sh"
-render="$(dirname "${BASH_SOURCE[0]}")/../../emitted_surfaces.py"
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+checkout="${DRIVE_CHECKOUT:-$(cd "$here/../../.." && pwd)}"
+render="$here/../../emitted_surfaces.py"
+sets="claude-plugins/manifest-dev/skills/setup-project/references/starter-principles"
+starter_text() {
+  if [ -n "${SURFACES_AT:-}" ]; then
+    git -C "$checkout" show "$SURFACES_AT:$sets/$1.md"
+  else
+    cat "$checkout/$sets/$1.md"
+  fi
+}
 cat > CLAUDE.md <<'DOC'
 # Rooms
 
@@ -12,8 +22,11 @@ for area in architecture code working-practice design writing; do
   skill=".claude/skills/$area-principles"
   mkdir -p "$skill"
   set -- "$area"
-  if [[ $area == writing ]]; then
+  if [[ $area == writing ]] && grep -Fq -- "- Only where the project writes architecture docs, guides, or explanatory narratives: " <<<"$(starter_text writing)"; then
     set -- "$area" "the project writes architecture docs, guides, or explanatory narratives"
+  fi
+  if [[ $area == design ]] && grep -Fq -- "- Only where the project renders visual surfaces: " <<<"$(starter_text design)"; then
+    set -- "$area" "the project renders visual surfaces"
   fi
   python3 -B "$render" accepted "$@" > lines.md
   kind=$area

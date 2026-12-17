@@ -385,7 +385,8 @@ def test_figure_out_bounds_cold_principles_critique_with_exemptions_and_exit() -
     bear from a fresh context with explicit exemptions, single-reshape exit, collision stop,
     conclusion-stripped re-derivation sequence, and personal-principles silent yield.
 
-    Holds docs/adr/20261215-bounded-cold-principles-critique-and-checkable-gates-surfaces-v40.md.
+    Holds docs/adr/20261215-bounded-cold-principles-critique-and-checkable-gates-surfaces-v40.md
+    and docs/adr/20261217-starter-principles-coherence-triggers-and-method-cleanup-surfaces-v43.md.
     """
     for path in (
         SKILLS / "figure-out" / "SKILL.md",
@@ -397,7 +398,7 @@ def test_figure_out_bounds_cold_principles_critique_with_exemptions_and_exit() -
             "Before presenting or settling any substantive proposal, decision, plan, or read where loaded principles skills",
             "from a fresh context that did not author it",
             "state that the check was self-graded",
-            "Skip this check on small, local, or reversible calls, factual lookups, sessions with no project (see *Modes and what loads*), projects with no applicable principles skills, and disposable reaction drafts.",
+            "Skip this check on small, local, reversible calls, factual lookups, sessions with no project (see *Modes and what loads*), projects with no applicable principles skills, and disposable reaction drafts.",
             "When two loaded principles genuinely collide and no shape satisfies both — whether evident before drafting a concrete proposal or surfaced by the critique — stop iterating without spending a fresh critique on an unwritten proposal and surface the trade-off naming both lines",
             "checking only the revised parts against their findings and then stopping",
             "only a structural reshape introducing a shape no cold look has seen gets one fresh cold look",
@@ -590,7 +591,8 @@ def test_v40_principles_skill_shapes_check_substantive_proposals_with_bounded_ex
     substantive proposals before presenting while exempting small calls and disposable reaction
     drafts and bounding reshape and collision exits.
 
-    Holds docs/adr/20261215-bounded-cold-principles-critique-and-checkable-gates-surfaces-v40.md.
+    Holds docs/adr/20261215-bounded-cold-principles-critique-and-checkable-gates-surfaces-v40.md
+    and docs/adr/20261217-starter-principles-coherence-triggers-and-method-cleanup-surfaces-v43.md.
     """
     for path in (
         METHOD,
@@ -605,8 +607,11 @@ def test_v40_principles_skill_shapes_check_substantive_proposals_with_bounded_ex
             ("User-level shape", user_shape),
         ):
             for clause in (
+                "covering one distinct concern with its reason and one clean yield",
                 "Before presenting a substantive proposal, decision, plan or design",
-                "skip small, local or reversible calls and disposable reaction drafts",
+                "together with any other loaded principles skills",
+                "cold line-by-line self-check labeled self-graded where no isolated context is available",
+                "skip small, local, reversible calls and disposable reaction drafts",
                 "check only each fix and what it touches rather than re-sweeping the whole change",
                 "only a structural reshape that introduces a shape no fresh check has seen gets one fresh check",
                 "stop and surface the competing shapes or trade-off, naming the lines involved",
@@ -615,4 +620,9 @@ def test_v40_principles_skill_shapes_check_substantive_proposals_with_bounded_ex
                     clause in section_text
                 ), f"{where} ({section_name}) lost {clause!r}"
         assert "(a repository rule always wins silently)" in user_shape, where
-        assert "trade-off, naming both principles and the basis" in flat(raw), where
+        raw_flat = flat(raw)
+        assert "trade-off, naming both principles and the basis" in raw_flat, where
+        assert (
+            "Offer one large area at a time, or up to two small areas totaling at most about fifteen lines"
+            in raw_flat
+        ), where

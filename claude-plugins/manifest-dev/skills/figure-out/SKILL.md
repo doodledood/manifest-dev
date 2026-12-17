@@ -252,7 +252,7 @@ short messages do not require permission to do the next piece of research.
   skills from a fresh context that did not author it (handing it the problem,
   the proposal, and the loaded skills without author persuasion; where no
   isolated context is available, re-read cold line by line and state that the
-  check was self-graded). Skip this check on small, local, or reversible calls,
+  check was self-graded). Skip this check on small, local, reversible calls,
   factual lookups, sessions with no project (see *Modes and what loads*),
   projects with no applicable principles skills, and disposable reaction drafts.
   When two loaded principles genuinely collide and no shape satisfies both —
