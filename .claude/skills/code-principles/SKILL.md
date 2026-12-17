@@ -3,20 +3,28 @@ name: code-principles
 description: 'Code principles for manifest-dev: how its maintainer wants the repository code — tests, scripts, the verify tool and the code skills ship — written and changed, and why. Use before deciding on, planning, designing, building or reviewing code in this project.'
 ---
 
-Edit rule: each line is a principle with its reason and when it yields. Decisions go to the
-decision records, rules a check can hold go to the check, and a line is added only on a person's
-yes, after sharpening an existing line is ruled out.
+Edit rule: each line is a principle covering one distinct concern with its reason and one clean
+yield. Decisions go to the decision records, rules a check can hold go to the check, and a line is
+added only on a person's yes, after sharpening an existing line is ruled out.
 
+- **Fix root causes across every caller.** Repair a defect where every caller passes and fix its sibling sites in the same change, never silencing an impossible or illegitimate state with a downstream guard, retry, or fallback — symptom guards hide corrupt state and leave siblings broken. Yields when the fix is urgent, the sweep is large, or closing the class is genuinely out of reach; then land the instance fix first and name the class fix or design that would close it right after.
+- **Take the smallest sound diff.** Settle the design and scope first (including any root cause, sibling fixes, and type reshaping callers need to get the next change right), and among designs that close the class, take the one with the fewest moving parts and smallest diff — smaller, simpler diffs cost less to review, maintain, and revert. Yields when the smallest route makes an already-named next change harder.
+- **Migrate callers and delete legacy code.** When replacing or narrowing an API or behavior, migrate callers and delete everything left unused (code, compatibility shims, flags, redundant defensive checks, obsolete tests, and stale docs or mentions) in the same change — leftovers mislead later sessions and add maintenance cost. Yields when outside callers, an older build still running, or the tested way back depends on it, someone explicitly asks to keep it, or the migration exceeds one safe slice (with tracked follow-up).
 - **Prefer small duplication over mode-flag helpers.** Prefer small duplication over coupling callers that change for different reasons behind shared helpers steered by mode flags — a wrong abstraction grows branches and breaks one caller when another changes. Yields when the duplicated logic encodes one domain rule or invariant that must stay identical everywhere.
-- **Keep shared logic pure.** Shared logic works only from what it is handed, the clock included, and hands back what it makes, while effects happen at the entry point that asked for them — such code behaves identically in tests and replays, where an effect would fire for no one. Yields where the effect is itself the behavior being shared.
-- **Keep state narrow.** Hold mutable state in the narrowest scope its lifetime needs (return values over mutating caller-owned inputs or module-level state, and locals over long-lived fields) — wide mutable state hides data flow and couples unrelated calls. Yields where in-place mutation is the interface's contract or measured allocation cost demands it.
-- **Let the type checker hold.** Narrow, parse, or remodel rather than bypassing the type checker with unsafe casts or catch-all defaults that hide unhandled variants — silencing the compiler turns compile-time guarantees into runtime failures. Yields where an untyped boundary requires one validated cast wrapping an external contract.
+- **Parse once at the boundary.** Validate and convert external data (configuration at startup or command entry, requests, external API replies, stored rows, files, model replies, user input) once at entry so internal code trusts the converted form without redundant re-validation or defensive nil checks — scattered reads and checks drift apart and fail late on cold paths. Yields for free text whose raw content is the point.
 - **Check interfaces at their source.** Before building on, copying or documenting an API, option or limit, confirm it in the live schema, the installed version or a real call, or in the provider's current documentation where those do not show it, not from memory, a sibling provider or internal code names — assumed interfaces drop options silently or fail at runtime. Yields when a live integration test already pins it.
+- **Model the domain in data structures.** Shape types and data structures (sum types, state machines, tables) so impossible states cannot be expressed and coupled flags or scattered phase conditionals collapse into one definition — guards against impossible states get forgotten across branches. Yields when the language cannot express the limit; then enforce it in one constructor.
+- **Keep state narrow.** Hold mutable state in the narrowest scope its lifetime needs (return values over mutating caller-owned inputs or module-level state, and locals over long-lived fields) — wide mutable state hides data flow and couples unrelated calls. Yields where in-place mutation is the interface's contract or measured allocation cost demands it.
+- **Keep shared logic pure.** Have shared logic work only from its inputs, including the clock, and return values while entry points perform effects — pure logic behaves identically in tests and replays. Yields where the effect itself is the shared behavior.
+- **Let the type checker hold.** Narrow, parse, or remodel rather than bypassing the type checker with unsafe casts or catch-all defaults that hide unhandled variants — silencing the compiler turns compile-time guarantees into runtime failures. Yields where an untyped boundary requires one validated cast wrapping an external contract.
+- **Fail visibly, never invent defaults.** Report a failure or missing value where it happens rather than masking it as success, zero, empty, or a plausible default — swallowed errors corrupt downstream checks silently. Yields where degraded operation is explicitly wanted; then the fallback signals itself as degraded and keeps the original failure readable.
 - **Match surrounding conventions or replace everywhere.** Follow the existing pattern in surrounding code unless replacing it everywhere — two ways of doing one thing double what every reader must learn. Yields when replacing every site exceeds one safe slice (with tracked follow-up) or for isolated legacy code slated for removal.
+- **Enforce rules with checks, not prose.** Hold any recurring invariant with a type, required argument, lint, or diagnostic test rather than a comment or rule people must remember — memory-enforced rules break quietly. Yields when no check can hold it, or maintaining one costs more than the mistakes it catches (such as a solo local surface); then write it where the next session will read it.
 - **Test observable behavior, not internals.** Assert caller-observable outcomes through the interface its callers use so a test fails when behavior breaks and survives when only internals change — a test that still passes once the behavior is gone proves nothing, and tests coupled to internals break on refactors. Yields for a unit that has no caller-facing interface yet, which is tested at its own edge.
 - **Write concrete, falsifiable test expectations.** Test with concrete inputs and literal requirement-derived expected values (never deriving expectations the way the code derives them or asserting a fixture against itself) — a self-referential test repeats the code's mistakes. Yields where an independent reference implementation serves as the oracle.
 - **Run real collaborators; double only outside boundaries.** Test against real internal modules and in-process stores where practical rather than mocking internal collaborators, reserving test doubles for outside boundaries (external services, OS or I/O edges, clocks, randomness, or injected faults) — mocked internals prove the mock's assumptions instead of the system and break on refactors. Yields where the real collaborator is too slow for that test tier (paired with a test on the real path) or cannot run in the test environment (stated as unverified).
 - **Show the bug failing before the fix.** A bug fix comes with a test seen to fail on the code before the fix for the predicted defect itself (not a setup or syntax error), and that failing run is shown with the change — the failing run is the evidence that the cause was understood. Yields when no automated test can reproduce the bug; then it is reproduced in a real run, and that run is shown.
+- **Never weaken a check to pass.** Never reach green by removing, skipping, or loosening a check or test — a green check that hides a failure is worse than a red one. Yields when the check itself is wrong or tautological; then update or remove it and state why.
 
 When someone asks for what a line here rules out — its reason reaches the case and its yield does
 not apply — ask them first whether the principle has moved or this is an exception, showing the
@@ -24,12 +32,14 @@ line as it would read if it moved, unless they already said which, and change it
 yes. With nobody to ask, keep to the line and report the conflict first.
 
 Before presenting a substantive proposal, decision, plan or design where these principles bear on
-consequential choices — and before calling code work done — check it against these principles from
-a fresh start (a new session, or a reviewer who did not do the work; skip small, local or
-reversible calls and disposable reaction drafts). Fix what departs unless the person chose the
-departure, and check only each fix and what it touches rather than re-sweeping the whole change;
-only a structural reshape that introduces a shape no fresh check has seen gets one fresh check, and
-if structural departures remain afterward — or two principles genuinely collide — stop and surface
-the competing shapes or trade-off, naming the lines involved. Name each departure kept, with the
-principle and why. Whenever you cite a principle from this skill, name the specific choice it
-changed, and cite only skills you read in this session.
+consequential choices — and before calling code work done — check it against these principles —
+together with any other loaded principles skills — from a fresh start (a new session or reviewer
+who did not do the work, or a cold line-by-line self-check labeled self-graded where no isolated
+context is available; skip small, local, reversible calls and disposable reaction drafts). Fix
+what departs unless the person chose the departure, and check only each fix and what it touches
+rather than re-sweeping the whole change; only a structural reshape that introduces a shape no
+fresh check has seen gets one fresh check, and if structural departures remain afterward — or two
+principles genuinely collide — stop and surface the competing shapes or trade-off, naming the
+lines involved. Name each departure kept, with the principle and why. Whenever you cite a
+principle from this skill, name the specific choice it changed, and cite only skills you read in
+this session.

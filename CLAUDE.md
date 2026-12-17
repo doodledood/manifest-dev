@@ -46,7 +46,7 @@ input-bound evidence helpers. If the host has no general agents, warn and ask wh
 same-host script fallback needs explicit approval, never an automatic provider switch. The
 retained Claude CLI adapters and the Claude-native plugin-eval suite are separate explicit
 instruments; individual drives do not prove native plugin registration or suite uplift.
-Drives and walks run through their recipes (`scripts/verify drive|walk <recipe>`, ask-first). A
+Drives and walks run through their recipes (`scripts/verify drive|walk <recipe>`); driving the behavior cases a prompt change touches is already agreed (see *Project Surfaces* → *Verification*), while full eval suites and other ask-first recipes wait for explicit agreement. A
 suite runs from the repository root with
 `scripts/evals/run_eval.sh <name> <out-json> --tag <figure-out|define> --ablation with-without --scaffold`
 and the judge model and cost ceiling each README names; it keeps running after the shell that
@@ -70,7 +70,7 @@ Read before building plugins:
 
 ## Project Surfaces
 
-<!-- setup-project surfaces v42 -->
+<!-- setup-project surfaces v43 -->
 
 This project keeps its direction, vocabulary, and decision memory in the repo — shared ground for every contributor and agent, regardless of tooling.
 
@@ -91,8 +91,8 @@ This project keeps its direction, vocabulary, and decision memory in the repo �
 - **Code work** — load the `code-principles` skill (`.claude/skills/code-principles/SKILL.md`) before deciding on, planning, designing, building or reviewing the repository's code — its tests, scripts, the verify tool, or code a skill ships.
 - **Evaluation work** — load the `evaluation-principles` skill (`.claude/skills/evaluation-principles/SKILL.md`) before deciding on, planning, running, reading or reviewing a measurement — a behavior drive, an eval suite, a design-instrument experiment, a hill-climb, or any choice between versions on a measured result.
 - **Writing work** — load the `writing-principles` skill (`.claude/skills/writing-principles/SKILL.md`) before deciding on, planning, writing or reviewing text people read — a README, a guide, a decision record, the site, or a pull request description.
-- **Security work** — load the `security-principles` skill (`.claude/skills/security-principles/SKILL.md`) before deciding on, planning, designing, building or reviewing a skill, script, workflow or asset that handles outside content, decides whether a run may act, logs or posts what a run saw, holds credentials or secrets, or grants permissions to services, jobs or credentials.
-- **Strategy work** — load the `strategy-principles` skill (`.claude/skills/strategy-principles/SKILL.md`) before deciding on, planning, reviewing or revisiting a strategic bet, positioning choice, or hard-to-reverse direction in this project.
+- **Security work** — load the `security-principles` skill (`.claude/skills/security-principles/SKILL.md`) before deciding on, planning, designing, building or reviewing a skill, script, workflow or asset that handles outside content, decides whether a run may act, logs or posts what a run saw, holds credentials or secrets, grants permissions to services, jobs or credentials, or installs packages, plugins, skills, or tool servers made by others.
+- **Strategy work** — load the `strategy-principles` skill (`.claude/skills/strategy-principles/SKILL.md`) before scoping a new initiative or capability, or deciding on, planning, reviewing or revisiting a strategic bet, positioning choice, or hard-to-reverse direction in this project.
 - **Any work** — load the `working-practice-principles` skill (`.claude/skills/working-practice-principles/SKILL.md`) before deciding on or changing anything in this project.
 
 ## Repository Structure
@@ -202,57 +202,21 @@ Prefer `cp` and `mv` bash commands over the Write tool when duplicating or movin
 
 ## Before PR
 
-Run `scripts/verify drive property-suite` and the other affected recipes. Show their output in the PR. Bump plugin version if plugin files changed.
+Run `scripts/verify drive property-suite` and the other affected recipes. Show their output in the PR. Bump plugin version if plugin files changed. Nothing merges until everything passes; a check or test that cannot run is a harness failure to fix, not a reason to skip.
 
 ## Taste
 
 Ratified steering preferences for this repo. Each states the preference, why it holds, and when it should yield — weigh them rather than obey them.
 
 - **Default manifests here to no `check-pr` lifecycle gate.** Pull requests in this repo run no CI and have a single maintainer as the only reviewer, so CI, review-thread and mergeability criteria spend verification effort on nothing. The gate that the pull request shows the change working still applies: the maintainer reads it before merging. Include the lifecycle gate once a pull request carries required status checks, or a reviewer whose approval gates the merge.
-- **Prototype renderings ship as Artifacts where the harness offers them.** When a session renders a disposable draft for reaction — figure-out's prototyping, or any render-to-react flow — publish it as an Artifact page rather than loose .md/.html files: in remote and web sessions loose files are hard to open, and a page the user can actually look at is the whole point of rendering. Yield to a plain file when the session has no Artifact capability, or when the user asks for the file itself.
 - **Every change to this repository ships through a pull request, opened without asking.** The maintainer reads each change there before merging, so asking whether to open one spends a turn on a settled answer. Yield when the user says to push the branch only, or when the work changes no file in the repository.
 
-## Coding Conventions
-
-### Solution design
-
-In any domain — code, process, tooling, docs, prompts — prefer the design that prevents a class of problems over the quick one that merely works today. And treat every problem you touch as one you should not meet again: leave the system so that class of problem cannot return, or costs less when it does. At any size of change, also make the next change — by anyone, human or agent — easier to get right, in proportion to how often that area changes; sound existing structure needs no redesign. This is an investment, not polish: time spent up front making code harder to get wrong is repaid as speed on every later change.
-
-- Be ambitious; you are not human (my rule, 2026-10-30). A "make it faster" ask aims at about 100x, not +20%, and starts by asking what would make that possible; a rewrite or new architecture is fair game when it serves the goal. Estimate in agent time, minutes or hours rather than human weeks, and never scope down, phase out or defer work for a human-speed estimate. State the target and the assumption it rests on, so it can be challenged.
-- The cheapest class of bugs to prevent is the code never written — before designing, ask whether the requirement itself is needed, and say so when it isn't. That includes what you propose yourself: an extra mode, rival path, or option earns a place in the build only when the next decision needs it; otherwise name it as a later addition.
-- Design so a class of bugs cannot occur, whether or not one has occurred yet: illegal states unrepresentable, the invariant enforced where it cannot be bypassed, one source of truth instead of two that can disagree. This is the default for new code as much as for a fix — the design that closes the class beats the patch that handles the instance in front of you.
-- Among designs that close the class, take the one with the fewest moving parts and the least hidden coupling. Reshaping a widely used type earns its churn when ordinary callers could otherwise get the next change wrong — which is usually why the bug happened; when every caller already passes through one owning operation, enforcing the invariant there is enough. Machinery heavier than the burden it removes is over-engineering, not design — unless the user asks to optimize for a different priority.
-- Fail loud. No fallback, catch-and-continue, or default value that masks a failure unless degraded operation is explicitly wanted — silent wrong behavior costs more than a crash.
-- A bug fix closes its class across the whole codebase by default, not only where the bug surfaced: if a loose string should have been a strict type, the type changes everywhere that value flows, and every sibling instance gets the same structural fix rather than its own patch. The wider diff is the point, not scope creep. Once the class is closed, delete what it made redundant — defensive checks and tests that only guarded the now-impossible state — but validation of untyped input (configuration at startup or command entry, API payloads, external API replies, database rows, user input) moves to the boundary where that input enters rather than disappearing. When the fix is urgent or the sweep is large, land the instance fix first and close the class in the change right after — sequenced, not dropped.
-- When closing the class is genuinely out of reach, fix the instance and name the design that would close it — don't ship the patch as if it settled the matter.
-- A rule that lives as a sentence someone must remember is a check waiting to be written — when a convention can be enforced by a type, lint, test, or CI gate, propose the enforcement. Price it like any machinery: worth building where failure is expensive or the surface is shared, not on a solo surface already verified locally; when no check can hold a rule, or maintaining one costs more than the mistakes it catches, write it where the next session will read it.
-- A new dependency is a recurring cost, not a one-time one — prefer the standard library or what the repo already uses, and justify any addition.
-- Favor locality: keep what changes together in one place, so a change, a fix, or a check is made once rather than at every site. Work that has to be repeated across many sites points to a missing seam — close it when the work already passes through those sites or a bug class runs through it, and propose it separately otherwise. Clean the touched area enough for a durable fix either way.
-- Unused is off. When a change removes or narrows something, delete what it leaves unused — code, config, flags, tests, docs, and mentions of the removed concept — rather than keeping or explaining it; keep an old path only while outside callers, an older build still running, or the tested way back still depends on it, and keep an unused part only when the user explicitly asks for it. Leftovers mislead the next session about what is live.
-
-### What counts as verified
-
-- Evidence ranks: unit/integration tests > a written verification script > manual checking. Prefer targeted checks to full-suite reruns, and exhaust the automated options before asking the user to verify by hand.
-- Code with existing test files gets its tests added or updated there, covering the layers the change actually touches — unit and integration where both apply.
-- For e2e or integration work, write the verification script inline when feasible.
-- Say plainly what you did not verify.
-
-### Every pull request leaves the repository better
-
-Each pull request must move the repository to a better place (my rule, 2026-10-28, for every repository, bot and coding session).
-
-- Fix the debt on the pull request itself: what the work leaves behind or its review finds, not flagged for later. Pre-existing issues the work runs into get fixed there too, related or not. Only a gigantic one, a project of its own, stays out: ticket or report it with the reason.
-- Nothing merges until everything passes, tests included. A test that cannot run is a failure of the app or its harness: fix the harness.
-- Fix failures for real. Never reach green by removing, skipping or loosening a test, unless the test is useless or tautological; then say so in the description.
+## Operational Conventions
 
 ### Git and pull requests
 
 - Conventional commits: `feat:`, `fix:`, `chore:`, `docs:`, `refactor:`, `test:`. Branches `feature/*`, `fix/*` unless the project says otherwise.
-- Ship work as vertical slices (my rule, 2026-10-31). A ticket lands as small PRs off main, each a thin end-to-end slice — one feature stage through every layer it touches, handler + service + entity + tests — that is safe to land on its own. Vertical PRs, not layer PRs that carry no logic of their own and only make sense combined.
-  - Don't over-split: each PR is a meaningful slice a reviewer can understand on its own, and a simple feature stays one PR rather than a pile of tiny ones. Aim for the fewest PRs that each land safely on their own.
-  - Unfinished UI stays unreachable from the app's navigation or behind a flag. The final PR only wires the feature in so users can see it.
-  - Stack PRs only when slices truly depend on each other, as deep as those dependencies need; otherwise each slice branches off main.
-  - Small mechanical changes (renames, config, migrations, boilerplate) ride along with the logic that needs them; a sweeping mechanical refactor can still earn its own PR for reviewability. A PR's debt and the non-gigantic pre-existing issues it runs into are within its scope (see above).
+- Stack PRs only when slices truly depend on each other, as deep as those dependencies need; otherwise branch each slice off `main`.
 - Open PRs substantially complete. The title names the real scope — the workflow and modules touched, not the immediate symptom. The description leads with what the change does and why it needed this design — the cross-module flow, the non-obvious decisions, the invariants preserved — not a file-by-file list.
 
 ### Browser automation
