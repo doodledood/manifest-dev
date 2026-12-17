@@ -1,7 +1,7 @@
 # ADR: Map relationships before explaining a system
 
 ## Status
-Accepted
+Superseded by 20261217-starter-principles-coherence-triggers-and-method-cleanup-surfaces-v43
 
 ## Area
 Project context
@@ -35,9 +35,7 @@ Readers can locate each part before learning what problem it solves.
 A useful map must stay accurate as relationships change.
 
 ## Enforced by
-partly — `tests/test_starter_principles.py::test_every_starter_set_keeps_the_shape_setup_reads`
-checks form and `tests/test_setup_project_versions.py::test_latest_version_matches_what_setup_project_emits`
-pins the version. The `rooms-guide` case in `verification/recipes/setup-project.md` needs human or agent judgment.
+none — superseded by 20261217-starter-principles-coherence-triggers-and-method-cleanup-surfaces-v43.
 
 ## Source
 - https://github.com/doodledood/manifest-dev/issues/536

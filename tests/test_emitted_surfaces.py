@@ -61,6 +61,7 @@ def test_the_context_section_is_the_templates_own_text() -> None:
 
 # Holds in part docs/adr/20261207-starter-principles-pstack-fit-pass-handles-and-concrete-citation-surfaces-v32.md.
 # Holds in part docs/adr/20261215-bounded-cold-principles-critique-and-checkable-gates-surfaces-v40.md.
+# Holds in part docs/adr/20261217-starter-principles-coherence-triggers-and-method-cleanup-surfaces-v43.md.
 def test_the_pointer_line_and_skill_follow_the_shape(tmp_path: Path) -> None:
     lines = tmp_path / "lines.md"
     lines.write_text(
@@ -109,6 +110,15 @@ def test_the_pointer_line_and_skill_follow_the_shape(tmp_path: Path) -> None:
         "bear on consequential choices — and before calling any change done — check it against "
         "these principles" in flat(wp_skill)
     )
+    for rendered in (skill, wp_skill):
+        rendered_flat = flat(rendered)
+        for clause in (
+            "covering one distinct concern with its reason and one clean yield",
+            "together with any other loaded principles skills",
+            "self-graded",
+            "small, local, reversible calls",
+        ):
+            assert clause in rendered_flat, f"missing v43 clause {clause!r}"
 
 
 # Holds in part docs/adr/20261207-starter-principles-pstack-fit-pass-handles-and-concrete-citation-surfaces-v32.md.

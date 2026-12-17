@@ -1,7 +1,7 @@
 # ADR: Starter principles settle their conflicts and cover untrusted content, installs and outgrown workarounds (surfaces v41)
 
 ## Status
-Accepted
+Accepted — amended by 20261217-starter-principles-coherence-triggers-and-method-cleanup-surfaces-v43: reconciles low-stakes smoke checks in `evaluation.md`, scopes **Use one term per concept** to user-facing surfaces and docs in `writing.md`, and makes **Vet what runs with your access** reachable through `security.md` `Offered when` in surfaces v43
 
 ## Area
 Project context

@@ -55,8 +55,9 @@ A principles skill is a project skill named `<area>-principles` — or a portabl
   that area's skill (or the user's `personal-<area>-principles` skill when user-scoped or in a
   `no-repo-writes`/`private` repo), creating the skill and its pointer line on a yes when none
   exists. Its gate and timing are `TASTE.md`'s. A cross-cutting personal lean still goes to Taste,
-  and a rule nearly every session needs still goes to the project context file (never edited in
-  `no-repo-writes`/`private` mode).
+  a rule for how any change is decided on or carried out goes to `working-practice-principles`,
+  and only the few rules even read-only sessions need stay in the project context file (never edited
+  in `no-repo-writes`/`private` mode).
 - **A principle steered against** — the user steers against a principle this session loaded:
   ask, as the method says, whether it moved or this is an exception, before the next question
   (never raising this ask when a personal principle yielded silently to a repository-committed rule).

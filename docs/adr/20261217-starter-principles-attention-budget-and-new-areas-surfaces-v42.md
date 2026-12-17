@@ -1,7 +1,7 @@
 # ADR: Starter principles add strategy, commercial, and operations sets and trim attention load across existing sets (surfaces v42)
 
 ## Status
-Accepted
+Accepted — amended by 20261217-starter-principles-coherence-triggers-and-method-cleanup-surfaces-v43: moves **Isolate core paths from peripheral dependency failures** to `architecture.md`, removes `autoscaler` and unqualified `queue` from **Bound data-driven work** and **Shed excess load explicitly**, gates visual-only `design.md` lines behind `the project renders visual surfaces`, reconciles switching-risk framing and low-N live qualitative bets, and retires five generic lines in surfaces v43
 
 ## Area
 Project context

@@ -1,7 +1,7 @@
 # ADR: A starter line is held only where one line states all of it, and a stricter fit is offered again
 
 ## Status
-Accepted; amended by 20261203-architecture-starter-broadens-to-composing-existing-mechanisms: broadens the architecture starter line in place to cover both widening existing inputs/settings/contracts and composing existing mechanisms (surfaces v25); amended by 20261203-starter-principles-fit-pass-and-concern-ownership: removes the optional-field widening parenthetical and misplaced review-argument clause from `architecture.md`'s widen/compose line as part of the three-line split in surfaces v26
+Accepted; amended by 20261203-architecture-starter-broadens-to-composing-existing-mechanisms: broadens the architecture starter line in place to cover both widening existing inputs/settings/contracts and composing existing mechanisms (surfaces v25); amended by 20261203-starter-principles-fit-pass-and-concern-ownership: removes the optional-field widening parenthetical and misplaced review-argument clause from `architecture.md`'s widen/compose line as part of the three-line split in surfaces v26; amended by 20261217-starter-principles-coherence-triggers-and-method-cleanup-surfaces-v43: clarifies fit-pass offer presentation so a multi-part lacked starter line is offered as a sharpening only when both stay one distinct concern with one clean yield, without widening held/lacked coverage, in surfaces v43
 
 ## Area
 Project context

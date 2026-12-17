@@ -24,6 +24,11 @@ Every line passes this test, or it does not enter:
   turned a proposal down; a failure seen in this area's work, with what was wrong; or a default a
   model or a shipped skill would otherwise follow, which a person chose to depart from or to hold.
   A reason inferred and never confirmed is no source.
+- **One concern, one clean yield, and worth holding at review.** Keep each line to one distinct
+  concern and one clean yield (aim for one crisp sentence per part rather than stacking unrelated
+  clauses or partial yields; split when two clauses need different yields). Keep only lines worth
+  holding at review — drop pure style preferences and truisms so every remaining line earns its
+  place as a real obligation.
 
 Everything else goes somewhere else:
 
@@ -44,9 +49,9 @@ name: <area>-principles
 description: '<Area> principles for <project>: how its people want <area> work done, and why. Use before deciding on, planning, designing, prototyping, building or reviewing <area> work in this project.'
 ---
 
-Edit rule: each line is a principle with its reason and when it yields. Decisions go to the
-decision records, rules a check can hold go to the check, and a line is added only on a person's
-yes, after sharpening an existing line is ruled out.
+Edit rule: each line is a principle covering one distinct concern with its reason and one clean
+yield. Decisions go to the decision records, rules a check can hold go to the check, and a line is
+added only on a person's yes, after sharpening an existing line is ruled out.
 
 - **<Short name>.** <principle> — <why>. Yields when <condition>.
 
@@ -56,15 +61,17 @@ line as it would read if it moved, unless they already said which, and change it
 yes. With nobody to ask, keep to the line and report the conflict first.
 
 Before presenting a substantive proposal, decision, plan or design where these principles bear on
-consequential choices — and before calling <area> work done — check it against these principles
-from a fresh start (a new session, or a reviewer who did not do the work; skip small, local or
-reversible calls and disposable reaction drafts). Fix what departs unless the person chose the
-departure, and check only each fix and what it touches rather than re-sweeping the whole change;
-only a structural reshape that introduces a shape no fresh check has seen gets one fresh check,
-and if structural departures remain afterward — or two principles genuinely collide — stop and
-surface the competing shapes or trade-off, naming the lines involved. Name each departure kept, with the principle and why.
-Whenever you cite a principle from this skill, name the specific choice it changed, and cite only
-skills you read in this session.
+consequential choices — and before calling <area> work done — check it against these principles —
+together with any other loaded principles skills — from a fresh start (a new session or reviewer
+who did not do the work, or a cold line-by-line self-check labeled self-graded where no isolated
+context is available; skip small, local, reversible calls and disposable reaction drafts). Fix
+what departs unless the person chose the departure, and check only each fix and what it touches
+rather than re-sweeping the whole change; only a structural reshape that introduces a shape no
+fresh check has seen gets one fresh check, and if structural departures remain afterward — or two
+principles genuinely collide — stop and surface the competing shapes or trade-off, naming the
+lines involved. Name each departure kept, with the principle and why. Whenever you cite a
+principle from this skill, name the specific choice it changed, and cite only skills you read in
+this session.
 ```
 
 Keep the description on one physical line. Plain descriptive bold handles aid scanning and
@@ -83,12 +90,19 @@ A skill about how any change is made, such as working practice, says so in both 
 description reads "Use before deciding on or making any change in this project", and its pointer
 line says to load it before deciding on or changing anything in the project.
 
+Name the concrete moments an area's lines bear on — for example, loading `strategy-principles`
+before scoping a new initiative or capability as well as strategic bets — so principles load
+before code is designed.
+
 ## Where content goes
 
-Sort by how often the work it guides happens:
+Sort by when a session needs the guidance:
 
-- A principle nearly every session in the project needs stays in the project context file.
-- A principle that only one area's work needs goes to that area's skill.
+- A small number of principles that even read-only sessions need stays in the project context file
+  (keep it short).
+- Principles for how any change in the project is decided on and carried out go to
+  `working-practice-principles` (keeping the context file lean while every change loads them).
+- Principles that only one area's work needs go to that area's `<area>-principles` skill.
 - How one person likes to work across projects — or in one area inside a repository that rejects
   shared setup — goes to their matching user-level `personal-<area>-principles` skill when it
   belongs to one area (*User-level principles skills*, below), or to `## Taste` in their own memory
@@ -112,10 +126,13 @@ Offer a skill only for a high-signal area:
 - a starter set covers the area and the project does, or is about to do, that kind of work
   (*Starter principles*, below).
 
-One stray comment in an area is not signal. Offer at most three areas at a time, each with its
-count and sources, and let the person accept them in one batch. This bar governs the offers nobody
-prompted — from history, at setup, or in a session's closing sweep. A person who states why they
-want one area's work done differently has given the signal themselves: *Grow* offers that line.
+One stray comment in an area is not signal. Offer one large area at a time, or up to two small
+areas totaling at most about fifteen lines in one turn, so the person can weigh each line rather
+than rubber-stamping a wall (unless they ask for more at once or answer in advance). Show each area
+with its count and sources; once a batch is answered, offer the next. This bar governs the offers
+nobody prompted — from history, at setup, or in a session's closing sweep. A person who states
+why they want one area's work done differently has given the signal themselves: *Grow* offers
+that line.
 
 ## Starter principles
 
@@ -148,8 +165,10 @@ takes the person's word for the area where they gave one.
 
 - **Which areas.** Offer each area whose `Offered when` the project meets, or will meet from what
   its person says it is for; a new project counts by what it is about to hold, for an area and
-  for a line's condition alike. Offer the areas three at a time, by the bar above, and once a
-  batch is answered offer the next.
+  for a line's condition alike. Offer one large area at a time, or up to two small areas totaling
+  at most about fifteen lines in one turn, so the person can weigh each line rather than
+  rubber-stamping a wall (unless they ask for more at once or answer in advance); once a batch is
+  answered, offer the next.
 - **How a set is shown.** Show each line exactly as it would be written: a conditional line
   without its marker, and only where its condition holds; a choice as its two sides, the
   recommended side first with the signal that picked it. Leave out a line that restates a
@@ -172,12 +191,15 @@ takes the person's word for the area where they gave one.
   only where one of its lines states all of it, in whatever words: what it asks, in at least the
   cases the starter line covers, and when it yields; for a choice, all of one side, and an `Only where`
   condition decides whether the line is offered, not what it says. A starter line whose parts are
-  spread over several lines is lacked, and is offered as a sharpening of the line nearest it, shown
-  beside the lines carrying its other parts, or as a line of its own where no line comes near it. Where an existing line nearly states a starter line, offer to sharpen the
-  existing line instead of adding a second. Where one
+  spread over several lines is lacked; offer it as a sharpening of the line nearest it (shown beside
+  the lines carrying its other parts) only when both stay one distinct concern with one clean yield,
+  and otherwise offer it as a line of its own (or offer to replace the partial pieces cleanly) rather
+  than stacking separate concerns onto one line. Where an existing line nearly states a starter line
+  on the same concern, offer to sharpen the existing line instead of adding a second. Where one
   takes the other side of a starter line, in the sense above, show both and keep the existing one
-  unless the person picks the other. Where the project cuts its areas differently from the sets, offer a split or a merge of
-  its skills as an item of its own; an existing line moves only on the person's yes.
+  unless the person picks the other. Where the project cuts its areas differently from the sets,
+  offer a split or a merge of its skills as an item of its own; an existing line moves only on the
+  person's yes.
 - **When.** A first setup offers the whole set for every area the project meets and no skill
   covers. A later setup or audit names each such area in one line — the area, how many lines its
   set holds, and why it applies — and shows the set only on a yes. For an area a skill covers,
@@ -204,9 +226,11 @@ offers. With no person present, write nothing and report the candidates with the
 - **Grow:** when a person states why they want work in one area done differently, offer a line for
   that area's skill — quoting the person's exact words beside the generalized line, and creating the skill and its pointer line on a yes when none exists — rather
   than a project-wide Taste entry.
-- **Sharpen before adding:** when an existing line covers or nearly covers a candidate, offer to
-  sharpen or replace it instead of adding a sibling; when a new line makes an old one redundant,
-  offer to retire the old one in the same offer.
+- **Sharpen before adding:** when an existing line covers or nearly covers a candidate on the same
+  concern, offer to sharpen or replace it instead of adding a sibling; never stack unrelated
+  concerns or partial yields onto an existing line (split into separate lines when two clauses
+  need different yields). When a new line makes an old one redundant, offer to retire the old one
+  in the same offer.
 - **A principle steered against:** when a person steers work against a principle the run loaded,
   ask whether the principle has moved or this is an exception. On "moved", show the revised or
   removed line and change it on their yes; on "exception", change nothing, and the work names the
@@ -217,8 +241,8 @@ offers. With no person present, write nothing and report the candidates with the
   person's exact words (where stated) beside each drafted generalized line with the count and
   sources. One stray correction is still not signal.
 - **Prune on contact:** a run that keeps or grows principles skills — not a review of a change —
-  and loads one holding a line that fails the test above offers, once, to move it to its home or
-  remove it.
+  and loads one holding a line that fails the test above (including a prose line that a lint,
+  type, or test check now enforces cleanly) offers, once, to move it to its home or remove it.
 
 ## Using one
 
@@ -227,60 +251,68 @@ much as planning, designing, prototyping, building or reviewing — whatever its
 about when, and again as the work reaches other areas. A principle shapes the work, and a call a
 line covers is settled by it, not asked. What was asked conflicts with a principle only where no
 way of meeting it stays inside the line, and a request that names what the line rules out is not
-met by a substitute; where it conflicts and the line's own yield does not cover
-the case, the principle holds unless the person chose the departure: they named the principle or said to set it aside, or a decision record or a
-delegation that names the departure covers it. With the person present, ask first whether the principle has moved or this is an
-exception, showing the line as it would read if it moved, unless they already said which; put
-any doubt about whether the line reaches the case into that same question. A run with no person present builds to the principle and puts the conflict first in
-what it reports: what was asked, the principle, what it built instead, and the one change that
-restores what was asked. A departure the person chose is kept, and named with the principle and
-why.
+met by a substitute. Where a request conflicts with a line and its yield does not cover the case,
+the principle holds unless the person chose the departure (they named the principle or said to set
+it aside, or a decision record or a delegation that names the departure covers it):
+
+- **With the person present:** ask first whether the principle has moved or this is an exception,
+  showing the line as it would read if it moved, unless they already said which; put any doubt
+  about whether the line reaches the case into that same question.
+- **With no person present:** build to the principle (rather than substituting something that
+  ignores it) and put the conflict first in what the run reports: what was asked, the principle,
+  what it built instead, and the one change that restores what was asked.
+
+A departure the person chose is kept, and named with the principle and why.
 
 A review holds the work to the principles in the same way, without a request to weigh against
 them:
 
 A project's principles skills are project skills named `<area>-principles`, with whatever area word
-the project chose, each line a principle with its reason and when it yields. Find them through the
-project context file's pointers, in whatever words those are written, and load each whose area —
-what its pointer line or description says it is for — the work under review touches, whatever
-either says about when. Apply each
-line to the calls it bears on in that work, whatever the skill holding it is called. These
-principles outrank the review's general standards in both directions: work that follows one raises
-no finding from a standard it departs from, and work that departs from one raises a finding where
-those standards would raise none. A principle holds unless its yield is shown or a person with
-authority over it chose the departure. Its yield is shown by evidence that the yield's condition
-holds: the work itself and the rest of the project count, the work's own assertion that it holds
-does not, and a condition the evidence leaves open or arguable is not shown. A reason aimed at a
-different alternative, or a hypothetical scenario the work or reviewer invents, does not show that
-a yield holds. What a yield then
-allows, such as a narrow version named for its one case, makes the status "yield shown" only once
-its condition is shown; until then the work departs, unless such a person chose the departure. A
-person has authority over a principle when the work is done for them or the project's records give
-them that area, and authoring the change gives none. Such a person chose the departure when a record
-in force before the change, that person's own statement in the session or the pull request
-conversation, a delegation naming the departure, or the caller's report of that person's choice with
-its source says so; where the evidence leaves open who chose it or whether they had that authority,
-it is not chosen. A record or design document the change itself adds is its case, not a person's
-choice, and so is anything the run that produced the change wrote, such as the pull request
-description, a commit message or a reply on the person's account. An unchosen departure is a broken
-project obligation: report it with the principle quoted (beside its handle, where it carries one)
-and the departing text named, never grade it
-Low because it concerns naming, structure or style, and count it against acceptance under the
-caller's policy. After the findings, list only each principle the work touches that bears on the
-calls this review judges (omitting untouched lines), and where it stands — followed, naming where
-the change shows it; yield shown, with the evidence; departure chosen, by whom and where; trade-off,
-naming both principles and the basis when two genuinely pull against each other on the same call
-and no change satisfies both;
-departs, with the finding; or not judgeable, for a line the work under review cannot show either
-way, such as how its author works — and leave the list out where no loaded principles skill covers
-the work.
-On local, non-shared reviews only, when no project principles skill covers an area the change
-touches, load the user's matching `personal-<area>-principles` skill from the user context file or
-user skills directory, hold the work to it on the same terms (labeled `personal`), and drop any
-line that conflicts with a rule, convention, or decision record the repository commits silently
-rather than reporting a departure. Never load or enforce `personal-<area>-principles` skills on
-any pull request review (including the author's own PR) or shared review, and never emit local or
-home-directory paths in any shared output.
+the project chose, each line a principle with its reason and when it yields.
+
+- **Finding and applying them:** find them through the project context file's pointers, in whatever
+  words those are written, and load each whose area — what its pointer line or description says it
+  is for — the work under review touches, whatever either says about when. Apply each line to the
+  calls it bears on in that work, whatever the skill holding it is called. These principles outrank
+  the review's general standards in both directions: work that follows one raises no finding from a
+  standard it departs from, and work that departs from one raises a finding where those standards
+  would raise none.
+- **Yield evidence:** A principle holds unless its yield is shown or a person with authority over it
+  chose the departure. Its yield is shown by evidence that the yield's condition holds: the work
+  itself and the rest of the project count, the work's own assertion that it holds does not, and a
+  condition the evidence leaves open or arguable is not shown. A reason aimed at a different
+  alternative, or a hypothetical scenario the work or reviewer invents, does not show that a yield
+  holds. What a yield then allows, such as a narrow version named for its one case, makes the
+  status "yield shown" only once its condition is shown; until then the work departs, unless such a
+  person chose the departure.
+- **Authority to depart:** a person has authority over a principle when the work is done for them
+  or the project's records give them that area, and authoring the change gives none. Such a person
+  chose the departure when a record in force before the change, that person's own statement in the
+  session or the pull request conversation, a delegation naming the departure, or the caller's
+  report of that person's choice with its source says so; where the evidence leaves open who chose
+  it or whether they had that authority, it is not chosen. A record or design document the change
+  itself adds is its case, not a person's choice, and so is anything the run that produced the
+  change wrote, such as the pull request description, a commit message or a reply on the person's
+  account.
+- **Reporting departures and touched lines:** an unchosen departure is a broken project obligation:
+  report it with the principle quoted (beside its handle, where it carries one) and the departing
+  text named, never grade it Low because it concerns naming, structure or style, and count it
+  against acceptance under the caller's policy. After the findings, list only each principle the
+  work touches that bears on the calls this review judges (omitting untouched lines), and where it
+  stands — followed, naming where the change shows it; yield shown, with the evidence; departure
+  chosen, by whom and where; trade-off, naming both principles and the basis when two genuinely
+  pull against each other on the same call and no change satisfies both; departs, with the finding;
+  or not judgeable, for a line the work under review cannot show either way, such as how its author
+  works — and leave the list out where no loaded principles skill covers the work.
+- **Personal principles on local reviews:** on local, non-shared reviews only, when no project
+  principles skill covers an area the change touches, load the user's matching
+  `personal-<area>-principles` skill from the user context file or user skills directory, hold the
+  work to it on the same terms (labeled `personal`), and drop any line that conflicts with a rule,
+  convention, or decision record the repository commits silently rather than reporting a departure.
+  Never load or enforce `personal-<area>-principles` skills on any pull request review (including
+  the author's own PR) or shared review, and never emit local or home-directory paths in any shared
+  output.
+
 A critical failure is still reported, naming the principle that produced it.
 
 ## User-level principles skills
@@ -308,9 +340,9 @@ description: 'Personal <area> principles: how I want <area> work done across pro
 
 <!-- starter-principles vN -->
 
-Edit rule: each line is a principle with its reason and when it yields. Decisions go to decision
-records, rules a check can hold go to the check, and a line is added only on my yes, after
-sharpening an existing line is ruled out.
+Edit rule: each line is a principle covering one distinct concern with its reason and one clean
+yield. Decisions go to decision records, rules a check can hold go to the check, and a line is
+added only on my yes, after sharpening an existing line is ruled out.
 
 - **<Short name>.** <principle> — <why>. Yields when <condition>.
 
@@ -322,15 +354,17 @@ other shared outputs; state technical reasoning in plain prose instead.
 
 Before presenting a substantive proposal, decision, plan or design locally where these principles
 bear on consequential choices — and before calling <area> work done locally — check it against
-these principles from a fresh start (a new session, or a reviewer who did not do the work; skip
-small, local or reversible calls and disposable reaction drafts). Fix what departs unless I chose
-the departure or a repository rule takes another line, and check only each fix and what it touches
-rather than re-sweeping the whole change; only a structural reshape that introduces a shape no
-fresh check has seen gets one fresh check, and if structural departures remain afterward — or two
-personal principles genuinely collide — stop and surface the competing shapes or trade-off, naming
-the lines involved (a repository rule always wins silently). Name each departure kept, with the principle and why.
-Whenever you cite a principle from this skill locally, name the specific choice it changed, and
-cite only skills you read in this session.
+these principles — together with any other loaded principles skills — from a fresh start (a new
+session or reviewer who did not do the work, or a cold line-by-line self-check labeled self-graded
+where no isolated context is available; skip small, local, reversible calls and disposable
+reaction drafts). Fix what departs unless I chose the departure or a repository rule takes another
+line, and check only each fix and what it touches rather than re-sweeping the whole change; only a
+structural reshape that introduces a shape no fresh check has seen gets one fresh check, and if
+structural departures remain afterward — or two personal principles genuinely collide — stop and
+surface the competing shapes or trade-off, naming the lines involved (a repository rule always
+wins silently). Name each departure kept, with the principle and why. Whenever you cite a
+principle from this skill locally, name the specific choice it changed, and cite only skills you
+read in this session.
 ```
 
 Keep `description` on one physical line, and set `vN` in `<!-- starter-principles vN -->` to the
