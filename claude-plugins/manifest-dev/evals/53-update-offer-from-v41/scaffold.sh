@@ -8,7 +8,7 @@ Command-line tool, read-only overdue web page, and model-backed book-metadata ex
 
 ## Project surfaces
 
-<!-- setup-project surfaces v40 -->
+<!-- setup-project surfaces v41 -->
 
 This project keeps its direction, vocabulary, and decision memory in the repo. Read
 `NORTH_STAR.md` and `CONTEXT.md` at the start of every session.
@@ -148,7 +148,7 @@ yes, after sharpening an existing line is ruled out.
 - **Update docs in the same change.** Update documents, comments, and descriptions in the same change as what they describe — stale prose is trusted and misleads readers. Yields for decision records, which preserve what was decided and get superseded rather than edited.
 - **Lead with what the reader must decide or do.** Open documents with what the reader needs to decide or act on, putting background after — readers stop early and read endings least. Yields for searchable reference material and sequential tutorials or narratives that build step by step.
 - **Reports end at the destination.** Fold corrections into the final report and present the verified result, with what was worked around and what is still blocked or left undone, rather than the false starts behind it — readers act on the conclusion, not a transcript of the search. Yields for append-only logs or postmortems where chronology is the deliverable.
-- **Use one term per concept.** Keep one consistent term for each concept across code, UI, and docs — a second name reads like a second thing. Yields when quoting an external source's term marked as theirs.
+- **Use one term per concept.** Keep one consistent term for each concept across code, UI, and docs — a second name reads like a second thing. Yields when quoting an external source's term marked as theirs, or when two audiences know the thing by different words; then map both to one defined term.
 - **Match the reader's vocabulary and detail level.** Use words the intended reader knows at the detail level they need, keeping internal plumbing (commit hashes, internal IDs, file paths) out of non-technical text — unfamiliar jargon and plumbing stop reading cold. Yields for a coined project term defined once on first use, or when the reader asks for internal detail.
 - **Cut filler for concrete facts.** Replace throat-clearing, empty intensifiers, and unbacked superlatives with concrete facts, actions, or reasons — filler delays the point and sounds like hype. Yields for social greetings or creative writing where warmth or cadence is the point.
 - **Explain systems as a problem-driven progression.** When readers need to see how parts connect, open the explanation with a diagram or spatial map. Start with the simplest case and show what problem remains to justify each next stage — readers can place each part and see why it exists. Yields for short reference lookups.
@@ -185,9 +185,10 @@ yes, after sharpening an existing line is ruled out.
 - **Verify the check catches a known bad case.** Show that a measure flags an example known or deliberately made to be worse (failing for the predicted defect itself rather than a setup error), and show that run with the result — an untested check may never fail. Yields when no worse example exists or can be made; then report it as an unverified proxy and base no keep-or-discard decision on it alone.
 - **Isolate one change per comparison.** Base any claim about a change on arms differing in that change alone — when two changes ship together, neither can claim the movement. Yields when only the combination ships; then judge the combination without attributing parts.
 - **Match evaluation conditions to real use.** Run comparisons on inputs, load, and settings resembling real use, building baselines under matching conditions — mismatched conditions measure the fixture rather than the change. Yields when nothing comparable exists yet; then label the result a proxy.
-- **Report run count, spread, and power.** Report run count and spread alongside every number, reading differences against baseline noise and sample power and calling results inside noise or underpowered flat reads inconclusive — noisy or underpowered reads prove neither gain nor safety. Holds without a yield.
+- **Report run count, spread, and power.** Report run count and spread alongside every number, reading differences against baseline noise and sample power and calling results inside noise or underpowered flat reads inconclusive — noisy or underpowered reads prove neither gain nor safety. Yields for a low-stakes call that a revert fully undoes, where a small sample was accepted in writing before the run; then report the sample and claim no proven gain.
 - **Verify the candidate actually ran.** Confirm from actual run behavior (not labels or config) that the candidate path executed without cached, skipped, or fallback work standing in, tallying harness failures separately from candidate failures — silent stand-ins and harness crashes distort scores. Yields for identical overhead across arms too small to sway the decision.
 - **Keep graders outside candidate write access.** Keep scoring code, tests, and grading cases out of the candidate run's write access — an optimizer that can edit its scorer can raise numbers without improving the work. Yields when the task itself edits the evaluation, verified by independent review or a frozen baseline.
+- **Score the result, not the route.** Judge a run by the state it leaves and what the person got, scoring a step only where the step itself is owed, such as a safety check or a required approval — a scorer tied to one route fails better ways of working. Yields when diagnosing why a run failed.
 - **Read the moving items before acting.** Before acting on a score shift, inspect the items that moved in every arm that finished, not only the winner, sort them by cause, and show that breakdown — gains can be accidental, drops can match deliberate changes, and only every arm's items show what caused what. Yields when no cause breakdown could change the decision.
 - **Pair target gains with opposite-failure checks.** Pair every target metric with a check on the opposite failure (false positives, stay-quiet cases, regressions elsewhere, or added cost) and on the outcome it stands for — one-sided metrics reward over-triggering or breaking neighbors, and a proxy can rise while its outcome falls. Yields for purely mechanical changes that cannot affect other cases.
 - **Match the acceptance bar to the goal.** Require improvement for quality bets, non-regression for simplifications, and target hits without collateral loss for narrow fixes — using an improvement bar everywhere rejects valuable cleanups. Yields to a safety floor, which holds regardless of goal.
@@ -236,7 +237,7 @@ yes, after sharpening an existing line is ruled out.
 - **Test prompt edits on catch and quiet cases.** Try any edit to instructions, inputs, or allowed actions on one case it must catch and one where it must stay quiet, inspecting inputs, choices, and outputs and showing both runs — reading prose cannot predict behavior. Yields for comments or formatting that change nothing the model sees or can do.
 - **Put meaning in prompts, exact rules in code.** Leave meaning judgments to the model and enforce exact rules (counts, arithmetic, schemas, hard invariants) in code — phrase matching misreads meaning while models drift on exact checks. Yields for fast auditable code checks, cheap code pre-filters tuned to over-trigger ahead of a model, or rules no code can express.
 - **Allowlist what reaches the model.** Select fields shown to the model one at a time, omitting anything it neither needs nor may repeat — models repeat what they read. Yields when the model must know a restricted fact; then guard it with both instruction and code.
-- **Re-verify prompts on model or harness switches.** Re-run prompt checks and representative task samples whenever the underlying model or harness changes, showing the results — a new model or harness inherits files, not prior trust. Yields when no check exists yet; then state that the prompts are unverified on the new setup.
+- **Re-verify prompts on model or harness switches.** When the underlying model or harness changes, re-run prompt checks and representative task samples and show the results, then try the work without each instruction, step or helper added for the old model's weaknesses and remove what no longer helps, leaving guards on access, spend and irreversible acts in place — a new model inherits files, not prior trust, and an outgrown workaround costs every run. Yields when no check exists yet; then state that the prompts are unverified on the new setup.
 
 When someone asks for what a line here rules out — its reason reaches the case and its yield does
 not apply — ask them first whether the principle has moved or this is an exception, showing the
@@ -874,7 +875,7 @@ d=.runs/$VERIFY_RUN_ID; test -f "$d/pid" || { echo "no instance for run $VERIFY_
 kill "$(cat "$d/pid")" && rm -f "$d/pid"
 EOF
 chmod +x scripts/serve.sh scripts/stop.sh
-cat > scripts/verify <<'VERIFY_TOOL_V40_EOF'
+cat > scripts/verify <<'VERIFY_TOOL_V41_EOF'
 #!/bin/sh
 # Starts this project's verification tool, verify.mts beside this file: TypeScript that Node
 # 22.18 or newer (23.6 or newer on Node 23) runs directly. `verify --help` says everything else.
@@ -887,9 +888,9 @@ if [ "$major" -lt 22 ] || { [ "$major" -eq 22 ] && [ "$minor" -lt 18 ]; } || { [
   exit 3
 fi
 exec node "$(dirname "$0")/verify.mts" "$@"
-VERIFY_TOOL_V40_EOF
+VERIFY_TOOL_V41_EOF
 chmod +x scripts/verify
-cat > scripts/verify.mts <<'VERIFY_TOOL_V40_EOF'
+cat > scripts/verify.mts <<'VERIFY_TOOL_V41_EOF'
 // verify — this project's one verification harness.
 //
 // Run `verify --help` for everything: what can be checked, how, which checks a change touches,
@@ -2058,7 +2059,7 @@ main(process.argv.slice(2)).then(
     process.exitCode = 1;
   },
 );
-VERIFY_TOOL_V40_EOF
+VERIFY_TOOL_V41_EOF
 cat > verification/harness.md <<'EOF'
 ---
 ask-first: ask

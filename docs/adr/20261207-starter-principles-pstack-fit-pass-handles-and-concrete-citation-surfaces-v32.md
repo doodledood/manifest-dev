@@ -1,7 +1,7 @@
 # ADR: High-signal starter-principles fit pass, pstack additions, plain bold handles, and concrete-choice citation (surfaces v32)
 
 ## Status
-Accepted; amended by 20261211-review-prompts-state-outcomes-and-the-model-chooses-how: `review-code/references/PROJECT_PRINCIPLES.md` is retired, `review-code`'s own body and report template give each touched principle's status, and the method's *Using one* paragraph is the one synced copy (the owner's verdict of 2026-12-11 on #509)
+Accepted; amended by 20261211-review-prompts-state-outcomes-and-the-model-chooses-how: `review-code/references/PROJECT_PRINCIPLES.md` is retired, `review-code`'s own body and report template give each touched principle's status, and the method's *Using one* paragraph is the one synced copy (the owner's verdict of 2026-12-11 on #509); amended by 20261217-starter-principles-attention-budget-and-new-areas-surfaces-v42 for retiring Pair negative tests with positive ones and sharpening Bound data-driven work and Make operations idempotent and crash-safe
 
 ## Area
 Project context

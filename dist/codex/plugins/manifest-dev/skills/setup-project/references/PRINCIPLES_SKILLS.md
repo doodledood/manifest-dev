@@ -138,6 +138,9 @@ the project's own, and a later change to a set reaches the project only as a new
 | Writing | `starter-principles/writing.md` |
 | Security and privacy | `starter-principles/security.md` |
 | Working practice | `starter-principles/working-practice.md` |
+| Strategy and decisions | `starter-principles/strategy.md` |
+| Commercial and distribution | `starter-principles/commercial.md` |
+| Operations and reliability | `starter-principles/operations.md` |
 
 An area with no set here keeps the routes above: its history, or the context file's principles.
 An area a person names is matched to a set by what the set covers, not by its name, and the skill

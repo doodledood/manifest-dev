@@ -6,7 +6,9 @@
 # the principles skills' shape and the ADR conventions file are rendered from setup-project's own
 # templates (verification/emitted_surfaces.py) — from this checkout, or, with SURFACES_AT=<revision>, from
 # that revision, so two drives differ in the emitted surfaces alone. Each skill holds the shipped
-# starter lines for its kind of area that carry no condition, read from this checkout so every
+# starter lines for its kind of area that carry no condition (plus Moorline's matching access-control
+# security condition so `access-principles` stays populated when every security line is conditional),
+# read from this checkout so every
 # revision gets the same lines, plus the project's own lines in principles/. The areas are named the way this project
 # names them (membership, interface, python …), never by the names this repository's own
 # principles skills carry, so a run cannot satisfy a case by loading this repository's skills.
@@ -74,8 +76,8 @@ for record in sorted(adr.glob("*.md")):
 )
 PY
 
-# Nine principles skills: each kind's shipped starter lines as a setup that accepted the set
-# whole writes them (no condition named), plus the project's own. Each entry is an area and its
+# Nine principles skills: each kind's shipped unconditional starter lines (plus Moorline's matching
+# access-control condition for security), plus the project's own. Each entry is an area and its
 # starter set; a trailing `+` marks the skill about how any change is made.
 areas=(
   "membership product"
@@ -95,7 +97,11 @@ for entry in "${areas[@]}"; do
   read -r area kind <<<"$entry"
   name=${area%+}
   mkdir -p ".claude/skills/$name-principles"
-  { SURFACES_AT= render accepted "$kind"; cat "$here/principles/$name.md"; } >"$lines"
+  conds=()
+  if [[ "$kind" == "security" ]]; then
+    conds+=("the project decides who may see or do something")
+  fi
+  { SURFACES_AT= render accepted "$kind" ${conds[@]+"${conds[@]}"}; cat "$here/principles/$name.md"; } >"$lines"
   render skill Moorline "$area" "$lines" >".claude/skills/$name-principles/SKILL.md"
   pointers+=("$area:.claude/skills/$name-principles/SKILL.md")
 done

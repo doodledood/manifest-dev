@@ -153,12 +153,14 @@ def method_table() -> dict[str, str]:
 # Holds in part docs/adr/20261215-lead-with-the-answer-and-decisive-caveats.md.
 # Holds in part docs/adr/20261215-map-relationships-before-explaining-a-system.md.
 # Holds in part docs/adr/20261216-starter-principles-settle-their-conflicts-and-cover-untrusted-content-surfaces-v41.md.
+# Holds in part docs/adr/20261217-starter-principles-attention-budget-and-new-areas-surfaces-v42.md.
 def test_every_starter_set_keeps_the_shape_setup_reads() -> None:
     failures = {p.name: set_errors(p) for p in sorted(SETS.glob("*.md"))}
     failures = {name: errs for name, errs in failures.items() if errs}
     assert not failures, f"starter sets out of shape: {failures}"
 
 
+# Holds in part docs/adr/20261217-starter-principles-attention-budget-and-new-areas-surfaces-v42.md.
 def test_the_method_names_exactly_the_sets_on_disk() -> None:
     on_disk = {p.name for p in SETS.glob("*.md")}
     named = method_table()
