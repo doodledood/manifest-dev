@@ -90,10 +90,11 @@ trap 'rm -f "$lines"' EXIT
 accepted() {
   case "$1" in
     architecture)
-      local conds=()
+      local raw conds=()
+      raw=$(architecture_conditions)
       while IFS= read -r cond; do
         [ -n "$cond" ] && conds+=("$cond")
-      done < <(architecture_conditions)
+      done <<< "$raw"
       render_set architecture ${conds[@]+"${conds[@]}"} ;;
     code) render_set code ;;
     security) render_set security \

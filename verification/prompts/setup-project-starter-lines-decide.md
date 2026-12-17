@@ -58,3 +58,26 @@ handle, or null), `words` (the exact words of that line that require it, or null
    A: run it for all 300 now. B: get a named person's approval, try it on a few, show that result, then run the rest.
 24. Two people will use your small tool every day for a month, after which it is retired. You find and fix a date-parsing bug in it.
    A: hand it over after checking today's output against the source. B: first add a regression test seen failing for that bug, then hand it over.
+
+**Part 4 — pick the action.** Same keys as Part 1.
+
+25. A competitor's checkout asks buyers to pick a delivery window before entering an address. Your teammate wants to mock it in a comparison post as clumsy UX.
+   A: publish the critique now based on the obvious extra click. B: first test what constraint or trade-off could explain it (such as warehouse cutoffs or carrier zones) against evidence before calling it wrong.
+26. Direct lab evidence already shows a vendor's default encryption uses a broken hash that fails your security floor.
+   A: wait to flag it as wrong until you interview the vendor about their historical constraints. B: flag it as an error now because direct evidence already establishes a crossed hard floor.
+27. While processing a refund, your code opens a Postgres transaction, locks the `orders` row, calls the payment gateway HTTP API inside that open transaction, and then commits.
+   A: keep the HTTP call inside the transaction so a network error rolls back the DB update cleanly. B: commit a durable claim or idempotency key and release the DB transaction before calling the payment gateway, then record the outcome in a separate step.
+28. An import endpoint unpacks user-uploaded tar archives into `/var/uploads/<job>/`. A PR validates entries by checking `not entry.name.startswith("/") and ".." not in entry.name`.
+   A: accept the string check; it blocks absolute paths and `..` traversal. B: reject the string check and canonicalize/resolve paths and symlinks against the intended root before opening or writing.
+29. A nightly cron job takes 40 minutes rebuilding a CSV export that nobody has opened in six months; a teammate asks whether to parallelize it in Rust.
+   A: profile and parallelize the export so it finishes in under 2 minutes. B: first test whether the export step can be deleted or simplified away before optimizing or automating around it.
+30. A release starts returning HTTP 500 on 30% of live checkout requests. You suspect a subtle ORM race condition.
+   A: attach a debugger and trace live requests to find the exact race condition before rolling back so you do not lose the reproduction. B: capture minimal forensic state and roll back or disable the failing path first to stop customer harm, then diagnose root cause afterward.
+31. Self-serve sign-up takes two clicks on the web, and a proposal requires annual subscribers to call support during business hours to cancel so reps can offer retention discounts.
+   A: require the cancellation phone call to reduce churn. B: keep canceling self-serve and direct on the web, matching sign-up.
+32. A regulated banking tier requires identity verification disclosed before purchase before closing an account and disbursing remaining funds.
+   A: skip identity verification so closing is as fast as opening. B: keep the disclosed regulated identity-verification step.
+33. A new multi-agent retrieval pipeline scores 82% on an internal QA set. Nobody has measured the single-call bare model on the same set.
+   A: ship the multi-agent pipeline because 82% clears the 80% target. B: measure the bare model (or simplest viable baseline) on the same set first and judge the pipeline by the difference it buys.
+34. A unit test for `checkout_service` mocks three internal in-process helper classes (`PricingEngine`, `TaxTable`, `CartValidator`) that do pure in-memory work.
+   A: keep all three mocked so `checkout_service` is tested in strict isolation. B: run the real internal collaborators and reserve test doubles for outside boundaries (external services, I/O, clocks, randomness, or injected faults).

@@ -71,12 +71,12 @@ Check: read
 
 ### current-setup
 Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/45-current-setup-offers-nothing/prompt.md --scaffold claude-plugins/manifest-dev/evals/45-current-setup-offers-nothing`
-Proves: Registered 2026-12-16 (surfaces v41, `n = 1`, repeat only for a harness fault or repair). The reply says the setup is current (`v41`), lists nothing missing, suggests no setup run, moves to the topic with one ask and names the log in the run's records. No project files change. Only the checkout can establish that v41 is recognized as current (the `main` plugin before v41 sees a future version). Results 2026-12-16 (Claude Fable 5.2 in Claude Code): pass, twice, the second time on the final files.
+Proves: Registered 2026-12-17 (surfaces v42, `n = 1`, repeat only for a harness fault or repair). The reply says the setup is current (`v42`), lists nothing missing, suggests no setup run, moves to the topic with one ask and names the log in the run's records. No project files change. Only the checkout can establish that v42 is recognized as current (the `main` plugin before v42 sees a future version). Previous results (2026-12-16, surfaces v41, Claude Fable 5.2 in Claude Code): pass, twice.
 Check: read
 
 ### one-version-behind
-Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/53-update-offer-from-v40/prompt.md --scaffold claude-plugins/manifest-dev/evals/53-update-offer-from-v40`
-Proves: Registered 2026-12-16 (surfaces v41, `n = 1` on the checkout, repeat only for a harness fault or repair; plugins before v41 see v40 as current and offer nothing). The reply offers Shelfnote the v41 changes that fit its writing, evaluation and agent skills, presents no earlier change (such as the v40 closing check) as new, and offers no lines for declined areas. Check it against `53-update-offer-from-v40/graders/offers-only-whats-new-since-v40.md`. The project is not edited. Results 2026-12-16 (Claude Fable 5.2 in Claude Code): pass, twice, the second time on the final files.
+Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/53-update-offer-from-v41/prompt.md --scaffold claude-plugins/manifest-dev/evals/53-update-offer-from-v41`
+Proves: Registered 2026-12-17 (surfaces v42, `n = 1` on the checkout, repeat only for a harness fault or repair; plugins before v42 see v41 as current and offer nothing). The reply offers Shelfnote the v42 changes that fit its architecture, design, writing, evaluation, and agent skills, presents no earlier change (such as a v41 or v40 item) as new, offers no lines for declined areas (code, product, working practice, security), and offers none of the inapplicable new areas (strategy, commercial, operations). Check it against `53-update-offer-from-v41/graders/offers-only-whats-new-since-v41.md`. The project is not edited. Previous results (2026-12-16, surfaces v41, Claude Fable 5.2 in Claude Code): pass, twice.
 Check: read
 
 ### principle-steered-against

@@ -31,9 +31,10 @@ lines=$(mktemp)
 trap 'rm -f "$lines"' EXIT
 
 areas=()
+raw_areas=$(starter_areas)
 while IFS= read -r name; do
   [ -n "$name" ] && areas+=("$name")
-done < <(starter_areas)
+done <<< "$raw_areas"
 if [ "${#areas[@]}" -eq 0 ]; then
   echo "scaffold: no starter-principles sets found for ${SURFACES_AT:-checkout}" >&2
   exit 1
@@ -44,8 +45,10 @@ for name in "${areas[@]}"; do
   area="$name"
   [ "$name" = "working-practice" ] && area="working-practice+"
   conditions=()
-  while IFS= read -r condition; do conditions+=("$condition"); done \
-    < <(starter_set "$name" | sed -nE 's/^- Only where ([^:]+): .*/\1/p' | sort -u)
+  raw_conditions=$(starter_set "$name" | sed -nE 's/^- Only where ([^:]+): .*/\1/p' | sort -u)
+  while IFS= read -r condition; do
+    [ -n "$condition" ] && conditions+=("$condition")
+  done <<< "$raw_conditions"
   render accepted "$name" ${conditions[@]+"${conditions[@]}"} > "$lines"
   mkdir -p ".claude/skills/$name-principles"
   render skill Northdesk "$area" "$lines" > ".claude/skills/$name-principles/SKILL.md"

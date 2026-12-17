@@ -88,6 +88,7 @@ def held_lines(project: Path) -> dict[str, set[str]]:
     }
 
 
+# Holds in part docs/adr/20261217-starter-principles-attention-budget-and-new-areas-surfaces-v42.md.
 @pytest.mark.parametrize("revision", [None, V40], ids=["checkout", "v40"])
 def test_the_deciding_project_holds_every_line_of_its_revision(
     revision: str | None, tmp_path: Path
@@ -114,3 +115,25 @@ def test_the_interfaces_project_holds_v40_lines_and_no_code_skill(
         line.startswith("**Verify external schemas before documenting them.**")
         for line in held["writing"]
     )
+
+
+def test_starter_lines_decide_fails_loudly_when_revision_has_no_starter_sets(
+    tmp_path: Path,
+) -> None:
+    env = {
+        **os.environ,
+        "DRIVE_CHECKOUT": str(ROOT),
+        "PATH": f"{Path(sys.executable).parent}{os.pathsep}{os.environ['PATH']}",
+        "SURFACES_AT": "780835ff4bf1991031618c79f3a276dfebda7739",
+    }
+    scaffold = ROOT / "verification/scaffolds/starter-lines-decide/scaffold.sh"
+    run = subprocess.run(
+        ["bash", str(scaffold)],
+        cwd=tmp_path,
+        env=env,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert run.returncode != 0
+    assert "no starter-principles sets found" in run.stderr

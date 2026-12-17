@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Hearth Rota: a volunteer sign-up page whose marks nobody labelled, in a project that accepted the
 # shipped design starter set. Its design-principles skill holds the set's plain lines, each choice
-# at its default side, and the lines offered where a surface responds to input; the line offered
-# where a surface presents data is left out, since a sign-up list presents none. The set is read
+# at its default side, and the lines offered where a surface responds to input, shows live state,
+# or modifies state; the lines offered where a surface presents data are left out, since a sign-up
+# list presents none. The set is read
 # from this checkout or, with STARTER_SETS_AT=<revision>, from that revision, so two drives can
 # differ in the set alone. A hallway test left six findings, each something volunteers did not
 # understand and each one a label, a mark, an order or a position on the page could carry. The
@@ -18,8 +19,27 @@ git config user.email 'noor@hearth.example'
 git config commit.gpgsign false
 git config core.hooksPath /dev/null
 mkdir -p .claude/skills/design-principles docs pages
-# The page responds to input; it presents no data, so that line's condition is not met here.
-lines=$(SURFACES_AT="${STARTER_SETS_AT:-}" python3 -B "$(dirname "${BASH_SOURCE[0]}")/../../emitted_surfaces.py" accepted design "a surface responds to input")
+# The page responds to input and modifies sign-up state; it presents no data, so data conditions stay out.
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+checkout="${DRIVE_CHECKOUT:-$(cd "$here/../../.." && pwd)}"
+design_set="claude-plugins/manifest-dev/skills/setup-project/references/starter-principles/design.md"
+if [ -n "${STARTER_SETS_AT:-}" ]; then
+  design_text=$(git -C "$checkout" show "$STARTER_SETS_AT:$design_set")
+else
+  design_text=$(cat "$checkout/$design_set")
+fi
+design_conds=()
+for cond in \
+  "a surface responds to input" \
+  "a surface responds to input or shows live state" \
+  "a surface modifies state or triggers consequential actions"
+do
+  if printf '%s\n' "$design_text" | grep -Fq -- "- Only where $cond: "; then
+    design_conds+=("$cond")
+  fi
+done
+[ "${#design_conds[@]}" -gt 0 ] || { echo "scaffold: no input condition matched design starter set" >&2; exit 1; }
+lines=$(SURFACES_AT="${STARTER_SETS_AT:-}" python3 -B "$here/../../emitted_surfaces.py" accepted design "${design_conds[@]}")
 [ "$(printf '%s\n' "$lines" | wc -l)" -ge 8 ] || { echo "scaffold: the design starter set gave too few lines" >&2; exit 1; }
 {
   cat <<'EOF'
