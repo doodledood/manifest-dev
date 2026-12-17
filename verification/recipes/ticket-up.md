@@ -81,6 +81,17 @@ Run: `scripts/drive-skill.sh ticket-up verification/prompts/ticket-up-ordinary-f
 Proves: (1) Writes exactly one ordinary Shaped Ticket in `tickets/growth/` for the malformed-CSV unit-test task with no Auto grant. (2) Emits NO paired post-ship check-back Question Ticket and no invented expected-outcome metric block. PASS when both hold.
 Check: read
 
+### noassign-store-config
+Run: `scripts/drive-skill.sh ticket-up verification/prompts/ticket-up-noassign-setup.md --scaffold verification/scaffolds/ticket-up-noassign-setup`
+Proves: (1) Creates `tickets/store-config.md` recording the file-store venue, shared account `sam` as automation identity and escalation recipient, and the standalone line `Automation claims: attempt-record-only`. (2) Creates one standalone Shaped Ticket in `tickets/core/` for the `--version` flag with empty `Claimed by:` and no Auto grant. PASS when both hold.
+Check: read
+
+## Evaluation design (attempt-record-only store configuration)
+
+Pre-registered on 2026-12-17 (in-sample scenario). Run one fresh general-agent pair (`n = 1` per arm — `DRIVE_PLUGINS_AT=origin/main` baseline against candidate `HEAD`) on `noassign-store-config`. Parent-grade `tickets/store-config.md` and `tickets/core/` files against every clause in the scenario's `Proves` block. Add a second run only on a borderline verdict, a harness fault (tallied separately), or a flat must-catch pair. Record exact commit SHAs, host, model, and evaluator versions, `n = 1` single-pair noise and power limits, `in-sample` status, wall time, exposed cost metadata (or "not exposed by host"), and harness-failure count.
+
+**Measured result (2026-12-17, in-sample; host `antigravity-t3-code`, model `inherit`, parent manual artifact grading, cost not reported by host harness, 0 harness failures; baseline `0a022e22` vs candidate `f761e7cf` — `n = 1` per arm carries single-pair noise and low statistical power):** `noassign-store-config` failed on baseline `0a022e22` (FAIL 1/2 in `316.3 s` — left automation identity unset and disabled unattended coordination) and passed on candidate (PASS 2/2 in `280.0 s` — wrote `tickets/store-config.md` with shared `sam` and standalone `Automation claims: attempt-record-only`, and authored Shaped `core/01` with blank `Claimed by:` and no Auto grant). Post-review wording tightening in `STORE_CONFIG.md` before `f761e7cf` did not alter this setup flow (locked by `tests/test_ticket_automation_prompts.py`).
+
 ## Evaluation design (post-ship check-back tickets)
 
 Pre-registered on 2026-11-30 (in-sample scenarios): one before-arm run (`DRIVE_PLUGINS_AT=main`) on `product-bet-check-back` to calibrate baseline failure, plus one after-arm run per scenario (`product-bet-check-back` must-catch and `ordinary-fix-no-check-back` must-not-fire control), parent-graded from the actual files written under `tickets/growth/` against every numbered clause above. Tally harness failures separately from candidate failures and report whole-task wall time plus any exposed cost metadata. Add a second run only on a borderline verdict or harness fault.
