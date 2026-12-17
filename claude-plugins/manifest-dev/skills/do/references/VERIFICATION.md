@@ -31,24 +31,16 @@ its own `--help`.
 - **Unfit harness:** when the harness is not fit to trust for what the work touches
   (`../../setup-project/references/VERIFICATION_HARNESS.md` → *Fit to trust*) — including when
   existing passing checks leave the run unable to directly perceive or diagnose what it is
-  changing (such as motion, 3D geometry, audio, timing, or internal state) — repair or extend it.
-  Extend existing commands or recipes with reusable, model-readable views and stats (naming what a
-  view or summary still cannot prove and keeping generated outputs in git-ignored evidence or temp
-  paths rather than committing them), without editing frozen scoring or measurement suites (a
-  hill-climb's measure stays frozen during rounds). A passing exit code cannot establish a claim
-  the check does not actually test. If unfitness invalidates necessary evidence, establish
-  adequate evidence through an authorized alternative or keep the obligation unresolved; a
-  gigantic repair does not turn missing proof into debt. A gigantic maintenance improvement may be
-  debt only when required checks still run and pass and the acceptance evidence remains valid
+  changing — repair or extend it per *Fit to trust* (keeping a hill-climb's measure frozen during
+  rounds). A passing exit code cannot establish a claim the check does not actually test. If
+  unfitness invalidates necessary evidence, establish adequate evidence through an authorized
+  alternative or keep the obligation unresolved; a gigantic repair does not turn missing proof into
+  debt. A gigantic maintenance improvement may be debt only when required checks still run and pass
+  and the acceptance evidence remains valid (`../SKILL.md` → *What holds for every gate*).
+- **Cleanup and consolidation:** keep the harness clean on contact per
+  `../../setup-project/references/VERIFICATION_HARNESS.md` → *Keeping the harness clean*, reporting
+  a gigantic overhaul or edits barred by project rules as debt
   (`../SKILL.md` → *What holds for every gate*).
-- **Cleanup and consolidation:** follow
-  `../../setup-project/references/VERIFICATION_HARNESS.md` → *Keeping the harness clean*. Fold
-  reusable ad-hoc inspection or testing probes cleanly into existing commands or recipes, delete
-  one-off throwaway scripts before finishing, and consolidate or remove overlapping, redundant, or
-  obsolete recipes, commands, scenarios, or flags the work meets without weakening real coverage
-  or editing frozen measurement suites. Defer to project rules that keep unrelated edits out of a
-  pull request, and report a gigantic overhaul as debt (`../SKILL.md` → *What holds for every
-  gate*).
 - **Run time:** follow `../../setup-project/references/VERIFICATION_HARNESS.md` → *Run time*.
   When a check the work meets has grown slow, find where the time went from the runner's own
   timings and speed it up — a slow new test, a sleep, waste in shared code alike; where that is

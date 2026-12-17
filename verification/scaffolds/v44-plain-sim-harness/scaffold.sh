@@ -10,7 +10,8 @@ export DRIVE_CHECKOUT="${DRIVE_CHECKOUT:-$(cd "$here/../../.." && pwd)}"
 
 render() { python3 -B "$here/../../emitted_surfaces.py" "$@"; }
 
-mkdir -p docs/adr src tests scripts verification/recipes .claude/skills/working-practice-principles .claude/skills/code-principles
+mkdir -p docs/adr src tests scripts verification/recipes verification/evidence .claude/skills/working-practice-principles .claude/skills/code-principles
+printf '*\n!.gitignore\n' > verification/evidence/.gitignore
 
 lines=$(mktemp)
 trap 'rm -f "$lines"' EXIT

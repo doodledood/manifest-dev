@@ -417,11 +417,11 @@ the harness. The harness writes its Evidence on your computer, in a directory th
 the repository keeps no Evidence. To find what a change must run, it reads the change. It can also
 start, observe, reset and stop what it examines.
 
-Runs keep the checks fast, observable, and clean without a separate maintenance pass. A run folds
-reusable probes into the harness, keeps generated captures uncommitted, and deletes throwaway
-scripts. It also consolidates or removes redundant or obsolete checks without weakening coverage or
-editing frozen measurement suites. A slow check is a problem to repair. A run never stops, fails or
-makes a Ticket because of the time that a check takes.
+Runs keep the checks fast, clear, and clean during normal work, with no separate maintenance pass.
+A run folds reusable check scripts into the harness, keeps generated output files out of git, and
+deletes temporary scripts. A run also merges or removes duplicate or old checks without making real
+checks weaker or changing frozen measurement suites. A slow check is a problem to repair. A run
+never stops, fails or makes a Ticket because of the time that a check takes.
 
 It exists because without it each session must find again how to test the project, and a test that
 nobody runs becomes stale.
@@ -476,7 +476,7 @@ When nobody can agree, for example in an unattended run, the run leaves the reci
 the run that it owes in its report. The project can change this rule.
 
 ### Fit to Trust
-<!-- context: e46560b5c489 -->
+<!-- context: 8335469b90ed -->
 Fit to Trust says if you can rely on a check for what a change touches. The check can be a recipe
 in a harness, or a test, a script or a checklist step of the project. The jobs that the check does
 decide it, not the parts that it has. The jobs are:
@@ -485,9 +485,9 @@ decide it, not the parts that it has. The jobs are:
 - You can examine the health of the harness.
 - Each run is isolated from the other runs.
 - PASS means that the real path worked.
-- You can control and observe what the change touches in model-readable form through the harness or
-  project scripts. You name what a view still cannot prove, and you keep generated captures
-  uncommitted.
+- You can control what the change touches and read its behavior through the harness or project
+  scripts without changing frozen scoring suites. You name what a view still cannot prove, and you
+  keep generated output files out of git.
 - A failure explains itself.
 - The check failed when you made the thing that it checks wrong on purpose, and then you removed
   that change.

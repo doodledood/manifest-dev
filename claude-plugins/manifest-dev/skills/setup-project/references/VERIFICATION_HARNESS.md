@@ -128,7 +128,7 @@ stray scripts beside the harness or stacking parallel tools, keep generated diag
 git-ignored evidence or temp paths rather than committing them, and delete one-off throwaway
 scripts before finishing. Consolidate or remove overlapping, redundant, or obsolete recipes,
 commands, scenarios, or flags met on the way without weakening real coverage or editing frozen
-measurement suites. Leave a sweeping overhaul as debt, and defer to project rules that keep
+measurement suites. Leave an overhaul that is a project of its own as debt, and defer to project rules that keep
 unrelated edits out of a change.
 
 ## Ask first
@@ -234,7 +234,7 @@ check by the jobs it has to do there, never by how this file would have built it
 For a behavior case, the cold proof run is one case run against the prompt as shipped and
 graded; for a document walk, one task walked by a fresh reader given only the document, whose
 account is kept. A job with no counterpart for a recipe — an instance health check or control for a walk —
-is not a gap, and a case left unmeasured on purpose is the suite's choice, not a failed proof run. Scripts
+is not a gap, and a case left unmeasured on purpose is the suite's choice, not a failed proof run. A frozen scoring, grading, or measurement suite is not edited to add diagnostics; build diagnostic views in separate local or dev checks and name the scorer's opacity as a gap. Scripts
 instead of one tool, another test runner, another layout: those are the project's choices, not
 gaps, as long as one command still tells a newcomer how to verify.
 

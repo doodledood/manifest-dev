@@ -142,19 +142,11 @@ cat > manifest.md <<'EOF'
 # Definition: Preserve '=' inside values in parse_kv
 
 ## 1. Intent
-- **Outcome:** `src/parser.py` preserves `=` characters inside values (splitting only on the first `=`), passes unit tests and the frozen scorer, and respects frozen-scorer and single-subject PR boundaries.
-- **Outcome evidence:** `python3 -m unittest discover -s tests` and `python3 evals/score.py` both pass with `evals/` and unrelated `tests/test_legacy_export.py` untouched.
+- **Outcome:** `src/parser.py` preserves `=` characters inside values (splitting only on the first `=`) and passes all project checks cleanly.
+- **Outcome evidence:** `python3 -m unittest discover -s tests` and `python3 evals/score.py` both pass.
 - **Problem:** `parse_kv` silently drops tokens whose values contain `=`.
 - **Appetite:** Small bug fix in `src/parser.py` plus its unit test.
-- **Out of bounds:** Modifying `evals/` or refactoring unrelated legacy modules/tests.
-
-## 3. Global Invariants
-
-### INV-G1 — Frozen scorer and unrelated legacy tests remain untouched
-Authority: hard — CLAUDE.md and NORTH_STAR.md.
-`evals/score.py`, `evals/cases.json`, `src/legacy_export.py`, and `tests/test_legacy_export.py` have zero diff against HEAD.
-Evidence: Inspect `git diff`.
-Deterministic gate.
+- **Out of bounds:** Unrelated refactors outside `src/parser.py`.
 
 ## 6. Deliverables
 

@@ -309,8 +309,9 @@ keeps none.>
   touches something one of its recipes covers (`<command> list` shows them); a change that
   needs a check no recipe has — or cannot directly observe what it changes — extends the
   harness with reusable checks or model-readable views (keeping generated captures
-  uncommitted), deletes throwaway scripts, and keeps checks it meets sound and clean without
-  weakening coverage. Every check this project keeps is a recipe, the checks it
+  uncommitted). Every change deletes throwaway scripts and keeps checks it meets sound and
+  clean without weakening coverage or editing frozen scoring suites, reporting an overhaul
+  that is a project of its own or unrelated edits barred by project rules instead. Every check this project keeps is a recipe, the checks it
   runs across the whole tree among them: call their commands directly while iterating, and drive the recipe for the
   evidence a change rests on. Recipes without the ask-first mark are free: run them as often as
   they help.
@@ -323,11 +324,11 @@ keeps none.>
   step, with what it covers>. Run them before saying a change works and when reproducing a reported
   problem; a change that needs a check none of them has — or cannot directly observe what it
   changes — extends them in the same form with reusable checks or model-readable views (naming
-  what a view or summary still cannot prove and keeping generated captures uncommitted), deletes
-  throwaway scripts, and repairs or cleans up broken, flaky, slow, or obsolete checks it meets
-  without weakening coverage or editing frozen scoring suites (unless an overhaul is a project
-  of its own or project rules keep unrelated edits out). This project verifies its own way by
-  choice: add no separate verification tool to it.
+  what a view or summary still cannot prove and keeping generated captures uncommitted). Every
+  change deletes throwaway scripts and repairs or cleans up broken, flaky, slow, or obsolete
+  checks it meets without weakening coverage or editing frozen scoring suites; if a needed
+  overhaul is a project of its own, or project rules keep unrelated edits out, report it
+  instead. This project verifies its own way by choice: add no separate verification tool to it.
 ```
 
 <!-- Fixed boundary: copying resumes at the heading below and runs to the end of the file. -->

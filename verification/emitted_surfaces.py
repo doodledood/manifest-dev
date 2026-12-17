@@ -10,7 +10,7 @@ emitted surfaces alone.
     python3 emitted_surfaces.py verify-tool <verify|verify.mts>
     python3 emitted_surfaces.py skill <project> <area> <lines file>
     python3 emitted_surfaces.py conventions
-    python3 emitted_surfaces.py accepted [--other-side] <area> [<condition the project meets> ...]
+    python3 emitted_surfaces.py accepted [--other-side <choice>]... <area> [<condition the project meets> ...]
 
 `context` prints the project-surfaces section with one pointer line per area and the own-way
 verification entry; `harness-context` prints the same section using the harness-form verification
@@ -19,8 +19,9 @@ prints an area's principles skill holding the lines in <lines file>; `convention
 `docs/adr/CONVENTIONS.md` as setup-project installs it from the shipped ADR format; `accepted`
 prints an area's starter lines as a setup the person accepted whole writes them: each line with no
 condition, each `Only where` line whose condition is named without its marker, and each choice as
-its default side alone (or its other side with `--other-side`). A named condition no line of the
-set carries fails. An area written with a trailing `+`, such as `working-practice+`, is one whose
+its default side alone (or its other side for each choice named with `--other-side <choice>`). A
+named condition or `--other-side` choice no line of the set carries fails. An area written with a
+trailing `+`, such as `working-practice+`, is one whose
 skill is about how any change is made, which the templates word differently.
 A template whose shape no longer matches fails loudly rather than rendering a partial surface.
 """
@@ -184,23 +185,33 @@ def _context_base(pointers: list[str]) -> list[str]:
     return lines
 
 
+def _assert_no_template_placeholders(text: str) -> None:
+    stripped = re.sub(r"<!--[\s\S]*?-->", "", text)
+    leftover = re.findall(r"<[A-Za-z][^>]*>", stripped)
+    if leftover:
+        fail(f"unfilled placeholders remain: {leftover}")
+
+
 def context(project: str, verification: str, pointers: list[str]) -> str:
+    if not verification.strip():
+        fail("context requires a non-empty verification step")
     lines = _context_base(pointers)
     # The project verifies its own way: keep only that form of the verification entry. The
     # harness form's continuation lines carry the instruction to switch forms, so it goes too.
     lines = drop_bullet(lines, "- **Verification** — `<command>`")
-    text, filled = re.subn(
-        r"<each command or\s+step, with what it covers>", verification, "\n".join(lines)
-    )
+    raw = "\n".join(lines)
+    placeholder_re = r"<each command or\s+step, with what it covers>"
+    template_only, filled = re.subn(placeholder_re, "VERIFICATION_SENTINEL", raw)
     if filled != 1:
         fail("no own-way verification placeholder to fill")
-    leftover = re.findall(r"^<[A-Z].*$|<command>|<each ", text, re.M)
-    if leftover:
-        fail(f"unfilled placeholders remain: {leftover}")
+    _assert_no_template_placeholders(template_only)
+    text = re.sub(placeholder_re, lambda _: verification, raw, count=1)
     return f"# {project}\n\n{text}\n"
 
 
 def harness_context(project: str, command: str, pointers: list[str]) -> str:
+    if not command.strip():
+        fail("harness-context requires a non-empty command")
     lines = _context_base(pointers)
     lines = drop_bullet(lines, "- **Verification** — how this project checks")
     text = "\n".join(lines)
@@ -211,10 +222,8 @@ def harness_context(project: str, command: str, pointers: list[str]) -> str:
         fail("no harness verification switch note to strip")
     if "<command>" not in text:
         fail("no <command> placeholder in harness verification bullet")
+    _assert_no_template_placeholders(text.replace("<command>", "COMMAND_SENTINEL"))
     text = text.replace("<command>", command)
-    leftover = re.findall(r"^<[A-Z].*$|<command>|<each ", text, re.M)
-    if leftover:
-        fail(f"unfilled placeholders remain: {leftover}")
     return f"# {project}\n\n{text}\n"
 
 
@@ -278,14 +287,15 @@ def conventions() -> str:
     return f"# ADR Conventions\n\n{opening.group(0)}\n\n{CONVENTIONS_GOVERN}\n\n{body.rstrip()}\n"
 
 
-def accepted(area: str, met: list[str], *, other_side: bool = False) -> str:
+def accepted(area: str, met: list[str], *, other_sides: list[str] | None = None) -> str:
     text = template(f"starter-principles/{area}.md")
     if "## Lines" not in text:
         fail(f"no '## Lines' in the {area} starter set")
     lines = text.split("## Lines", 1)[1].splitlines()
     conditional = re.compile(r"^- Only where ([^:]+): (.*)$")
-    side_prefix = "  - Other side: " if other_side else "  - Default side: "
-    side_label = "other side" if other_side else "default side"
+    choice_topic = re.compile(r"^Choice — ([^.]+)\.")
+    requested_other = set(other_sides or [])
+    matched_other: set[str] = set()
     seen: set[str] = set()
     out: list[str] = []
     for i, line in enumerate(lines):
@@ -299,6 +309,13 @@ def accepted(area: str, met: list[str], *, other_side: bool = False) -> str:
                 continue
             entry = found.group(2)
         if entry.startswith("Choice — "):
+            topic_match = choice_topic.match(entry)
+            topic = topic_match.group(1) if topic_match else ""
+            use_other = topic in requested_other
+            if use_other:
+                matched_other.add(topic)
+            side_prefix = "  - Other side: " if use_other else "  - Default side: "
+            side_label = "other side" if use_other else "default side"
             children = itertools.takewhile(lambda s: s.startswith("  "), lines[i + 1 :])
             side = next((s for s in children if s.startswith(side_prefix)), None)
             if side is None:
@@ -308,6 +325,9 @@ def accepted(area: str, met: list[str], *, other_side: bool = False) -> str:
     unknown = [c for c in met if c not in seen]
     if unknown:
         fail(f"no {area} starter line has the condition {unknown[0]!r}")
+    unknown_choices = [c for c in (other_sides or []) if c not in matched_other]
+    if unknown_choices:
+        fail(f"no {area} starter choice matches {unknown_choices[0]!r}")
     if not out:
         fail(f"the {area} starter set gave no lines")
     return "\n".join(out) + "\n"
@@ -325,12 +345,16 @@ def main(argv: list[str]) -> None:
     elif argv == ["conventions"]:
         print(conventions(), end="")
     elif len(argv) >= 2 and argv[0] == "accepted":
-        if argv[1] == "--other-side":
-            if len(argv) < 3:
+        other_sides: list[str] = []
+        idx = 1
+        while idx < len(argv) and argv[idx] == "--other-side":
+            if idx + 1 >= len(argv):
                 fail(__doc__.split("\n\n")[2])
-            print(accepted(argv[2], argv[3:], other_side=True), end="")
-        else:
-            print(accepted(argv[1], argv[2:]), end="")
+            other_sides.append(argv[idx + 1])
+            idx += 2
+        if idx >= len(argv):
+            fail(__doc__.split("\n\n")[2])
+        print(accepted(argv[idx], argv[idx + 1 :], other_sides=other_sides), end="")
     else:
         fail(__doc__.split("\n\n")[2])
 

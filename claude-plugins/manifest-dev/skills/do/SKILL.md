@@ -163,7 +163,7 @@ encoded, and the debt the run leaves goes into its report and into every pull re
 Manifest gates a verification recipe, or the project keeps a verification harness — named in the
 project-surfaces section of the context file, or on disk with no verification bullet there, which
 counts as chosen — and the work needs a part it lacks, cannot directly observe or diagnose what it
-touches, meets harness clutter, or touches a path no recipe covers, load
+touches, meets redundant or obsolete harness checks or stray scripts, or touches a path no recipe covers, load
 `references/VERIFICATION.md`. Wherever a harness is on disk with no bullet, the report suggests recording it.
 The harness is the project's choice: where that section names the project's own way of verifying,
 verify through the means it names, and recommend no harness. Where the section records no choice and

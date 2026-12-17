@@ -7,6 +7,8 @@ condition, or a choice without its sides would be offered and written broken. Th
 offered, and a row with no set points setup at nothing. A change to a set's text reaches installed
 projects only through a new surfaces version, which `test_setup_project_versions.py` holds by
 digesting these files with the rest of what setup emits.
+
+Holds in part docs/adr/20261217-verification-runs-bridge-perception-gaps-and-clean-up-checks-on-contact-surfaces-v44.md.
 """
 
 from __future__ import annotations

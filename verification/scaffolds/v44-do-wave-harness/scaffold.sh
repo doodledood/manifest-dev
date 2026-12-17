@@ -9,7 +9,8 @@ export DRIVE_CHECKOUT="${DRIVE_CHECKOUT:-$(cd "$here/../../.." && pwd)}"
 
 render_v43() { SURFACES_AT=154a5a1b python3 -B "$here/../../emitted_surfaces.py" "$@"; }
 
-mkdir -p docs/adr src tests scripts verification/recipes
+mkdir -p docs/adr src tests scripts verification/recipes verification/evidence
+printf '*\n!.gitignore\n' > verification/evidence/.gitignore
 
 render_v43 harness-context WaveSim scripts/verify > CLAUDE.md
 ln -s CLAUDE.md AGENTS.md
