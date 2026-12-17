@@ -121,8 +121,8 @@ Reopened == merged /\ ~landedNow     \* reopened after its pull request merged
 ReadyValid == HasRec /\ TheRec.ready # None /\ TheRec.ready = TheRec.run
 NoAssign == "noassign" \in Env
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "Under `Automation claims: attempt-record-only`: **held by a person** whenever any venue claim or assignee stands (including a shared account); with no venue claim, **held by automation** when the deciding trusted attempt record carries an active or unfinished attempt for its current run ID"
-HeldByAuto == IF NoAssign THEN claim = "none" /\ HasRec /\ ~TheRec.ended /\ ~(ReadyValid /\ Reopened) ELSE claim = "auto"
-Unclaimed == IF NoAssign THEN claim = "none" /\ (~HasRec \/ TheRec.ended \/ (ReadyValid /\ Reopened)) ELSE claim = "none"
+HeldByAuto == IF NoAssign THEN (IF HasRec THEN claim = "none" /\ ~TheRec.ended /\ ~(ReadyValid /\ Reopened) ELSE FALSE) ELSE claim = "auto"
+Unclaimed == IF NoAssign THEN (claim = "none" /\ (IF HasRec THEN TheRec.ended \/ (ReadyValid /\ Reopened) ELSE TRUE)) ELSE claim = "none"
 \* How the signpost's condition reads at its source now.
 CondReads == IF "cond" \in used THEN "met" ELSE Signpost
 \* Quote ticket-up/references/AUTOMATED_EXECUTION.md: "It counts when a person with authority to grant set it, or when the automation identity set it while the deciding grant decision records a grant"
@@ -567,6 +567,8 @@ WCrash == /\ Event("crash") /\ \E r \in Runners : LiveRun(r) /\ rpc' = [rpc EXCE
 WTimeout == /\ Event("timeout") /\ HasRec /\ ~NamedLive
             /\ ({"ostop", "ostart"} \cap Env # {} => \E o \in Orchs : opc[o] = "gone")
             /\ ~(ReadyValid /\ TheRec.run[1] \in Orchs /\ opc[TheRec.run[1]] # "gone")
+            /\ ~(TheRec.run[1] \in Orchs /\ opc[TheRec.run[1]] \in {"verify", "launch"})
+            /\ ~(TheRec.run[1] \in Solos /\ spc[TheRec.run[1]] \in {"verify", "launch"})
             /\ recs' = [recs EXCEPT ![1].timedOut = TRUE]
             /\ UNCHANGED <<claim, closed, autoClosed, landedNow, mark, prOpen, merged, red, review,
                            branch, base, nextC, opc, saw, lview, n, rpc, rbase, rlocal, rmerged, bad, evars>>
