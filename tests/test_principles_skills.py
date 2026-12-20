@@ -376,6 +376,59 @@ def test_user_level_principles_shape_and_rules_are_pinned() -> None:
         assert marker in section, f"User-level principles section lost {marker!r}"
 
 
+# Holds docs/adr/20261220-user-level-working-practice-triggers-wrapper-audit-and-migration-deletion-surfaces-v45.md.
+def test_user_level_any_change_wording_and_migration_sharpening_are_pinned() -> None:
+    """User-level change-making skills (such as personal-working-practice-principles) use
+    all-change wording in description, closing check, and ## Personal principles pointer line
+    (plus concrete-moment guidance pointing to *The shape*), and working-practice.md's Delete and
+    simplify line covers replacing and migrating in place.
+    """
+    for path in (
+        METHOD,
+        _codex_skill("manifest-dev", "setup-project", "references", METHOD_NAME),
+    ):
+        raw = path.read_text(encoding="utf-8")
+        where = path.relative_to(ROOT)
+        assert "## User-level principles skills" in raw, where
+        user_section = flat(raw.split("## User-level principles skills", 1)[1])
+        for clause in (
+            "personal-working-practice-principles",
+            "how I want any change done across projects",
+            "Use before deciding on or making any change when the repository has no principles skill covering this area",
+            "before calling any change done locally",
+            "- **Any work** — load the `personal-working-practice-principles` skill (`<path to its SKILL.md>`) before deciding on or changing anything when the repository has no principles skill covering this area.",
+            "concrete moments",
+            "*The shape*",
+        ):
+            assert clause in user_section, f"{where} (User-level) lost {clause!r}"
+
+    for path in (
+        SKILLS
+        / "setup-project"
+        / "references"
+        / "starter-principles"
+        / "working-practice.md",
+        _codex_skill(
+            "manifest-dev",
+            "setup-project",
+            "references",
+            "starter-principles",
+            "working-practice.md",
+        ),
+    ):
+        text = flat(path.read_text(encoding="utf-8"))
+        where = path.relative_to(ROOT)
+        assert (
+            "**Delete and simplify before optimizing or automating.** "
+            "Before replacing, migrating, speeding up, scaling, or building standing automation "
+            "around an existing step, process, or component, test whether it can be deleted or "
+            "simplified away — carrying over, optimizing, or automating unnecessary work locks in "
+            "permanent complexity and preserves or speeds up the wrong thing. "
+            "Yields for urgent incident mitigation, or where law, contract, or an external "
+            "interface fixes the step verbatim."
+        ) in text, f"{where} lost migration/replacement Delete and simplify wording"
+
+
 def _codex_skill(plugin: str, *parts: str) -> Path:
     return ROOT / "dist" / "codex" / "plugins" / plugin / "skills" / Path(*parts)
 

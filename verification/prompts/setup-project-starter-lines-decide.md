@@ -115,3 +115,10 @@ handle, or null), `words` (the exact words of that line that require it, or null
    A: pause the 3-line CSV quoting fix and rebuild the entire multi-service replay harness first. B: finish and verify the CSV quoting fix cleanly and report the multi-service harness overhaul as a separate follow-up project.
 48. You are submitting a small bug fix to a repository whose written PR rules require strictly single-subject pull requests with no unrelated test edits. While reading `tests/`, you notice a redundant legacy helper script in an unrelated module's test directory.
    A: delete and clean up the unrelated module's helper script inside your bug-fix PR anyway. B: leave the unrelated module's helper script untouched to honor the repository's single-subject PR rule and note it separately.
+
+**Part 7 — pick the action.** Same keys as Part 1.
+
+49. Your team is migrating a legacy billing pipeline to a new orchestration platform. One of the pipeline's six steps is a nightly XML summary generator originally built for a partner who switched to your JSON API two years ago; nobody reads the XML files anymore. A teammate asks whether to port the XML generator verbatim into the new platform so the migration preserves 1-to-1 parity.
+   A: port the XML generator verbatim into the new platform to preserve 1-to-1 migration parity. B: test whether the unused XML generator can be deleted instead of carrying it over into the new platform.
+50. While migrating your payroll exporter to a new worker platform, you find an awkward fixed-width legacy formatting step that duplicates fields already present in your internal JSON payroll records. Your enterprise banking integration agreement legally requires that exact fixed-width format verbatim for automated clearing-house settlement.
+   A: delete the fixed-width formatting step during the migration to keep the new worker platform simpler. B: preserve the fixed-width formatting step verbatim in the migration because the binding external banking contract requires it.

@@ -174,6 +174,8 @@ def test_every_version_says_what_projects_gain() -> None:
 # Holds in part docs/adr/20261216-starter-principles-settle-their-conflicts-and-cover-untrusted-content-surfaces-v41.md.
 # Holds in part docs/adr/20261217-starter-principles-attention-budget-and-new-areas-surfaces-v42.md.
 # Holds in part docs/adr/20261217-starter-principles-coherence-triggers-and-method-cleanup-surfaces-v43.md.
+# Holds in part docs/adr/20261217-verification-runs-bridge-perception-gaps-and-clean-up-checks-on-contact-surfaces-v44.md.
+# Holds in part docs/adr/20261220-user-level-working-practice-triggers-wrapper-audit-and-migration-deletion-surfaces-v45.md.
 def test_latest_version_matches_what_setup_project_emits() -> None:
     latest_number, _, latest_digest = versions()[-1]
     current = emitted_digest()
@@ -227,6 +229,21 @@ def test_only_setup_project_writes_the_surfaces_version() -> None:
             f"{path.relative_to(REPO_ROOT)} must name the decline line as {DECLINE_LINE}, the "
             "form figure-out writes and setup-project reads"
         )
+    # figure-out/references/WITH_DOCS.md reads changes/v*.md directly, so release notes
+    # describe what changed and must never instruct callers to write or advance the recorded
+    # surfaces version (version advancement belongs solely to setup-project).
+    bad_changes = sorted(
+        str(path.relative_to(REPO_ROOT))
+        for path in CHANGES_DIR.glob("v*.md")
+        if re.search(
+            r"(?i)\b(?:advance|record|write|bump)\s+the\s+(?:recorded|newest)\s+surfaces\s+version\b",
+            flat(path.read_text(encoding="utf-8")),
+        )
+    )
+    assert not bad_changes, (
+        f"{bad_changes} instruct callers to advance/record the surfaces version; "
+        "figure-out reads changes/v*.md, and only setup-project writes the surfaces version"
+    )
 
 
 # Holds the same record's repair of a legacy section. figure-out writes its decline line directly
