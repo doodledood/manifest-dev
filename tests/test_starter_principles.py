@@ -155,6 +155,7 @@ def method_table() -> dict[str, str]:
 # Holds in part docs/adr/20261216-starter-principles-settle-their-conflicts-and-cover-untrusted-content-surfaces-v41.md.
 # Holds in part docs/adr/20261217-starter-principles-attention-budget-and-new-areas-surfaces-v42.md.
 # Holds in part docs/adr/20261217-starter-principles-coherence-triggers-and-method-cleanup-surfaces-v43.md.
+# Holds in part docs/adr/20261220-user-level-working-practice-triggers-wrapper-audit-and-migration-deletion-surfaces-v45.md.
 def test_every_starter_set_keeps_the_shape_setup_reads() -> None:
     failures = {p.name: set_errors(p) for p in sorted(SETS.glob("*.md"))}
     failures = {name: errs for name, errs in failures.items() if errs}

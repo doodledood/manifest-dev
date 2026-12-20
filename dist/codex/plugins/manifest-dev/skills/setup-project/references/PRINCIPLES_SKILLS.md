@@ -370,6 +370,11 @@ read in this session.
 Keep `description` on one physical line, and set `vN` in `<!-- starter-principles vN -->` to the
 newest surfaces version in `CHANGES.md`.
 
+A user-level skill about how any change is made (such as `personal-working-practice-principles`)
+says so in its frontmatter and closing check rather than naming `<area> work`: its `description`
+reads `'Personal <area> principles: how I want any change done across projects, and why. Use before deciding on or making any change when the repository has no principles skill covering this area.'`,
+and its closing check reads `before calling any change done locally`.
+
 **Where user skills live across hosts.** Store one canonical copy in the active host's native user
 skills directory so every host's discovery and sync semantics hold:
 
@@ -407,6 +412,17 @@ commits, shared issues or tickets, or other shared outputs.
 
 - **<Area> work** — load the `personal-<area>-principles` skill (`<path to its SKILL.md>`) before deciding on, planning, designing, building or reviewing it.
 ```
+
+For a user-level skill about how any change is made (such as
+`personal-working-practice-principles`), write its pointer line as:
+
+```markdown
+- **Any work** — load the `personal-working-practice-principles` skill (`<path to its SKILL.md>`) before deciding on or changing anything when the repository has no principles skill covering this area.
+```
+
+(substituting the skill's own `personal-<area>-principles` name when the area is named
+differently). For every other area, name the concrete moments its lines bear on before code is
+designed, as *The shape* above says.
 
 **Precedence, composition, and privacy.** Direction ranks in strict order: explicit session or
 assignment instruction > repository-committed direction (context file, project principles skills,

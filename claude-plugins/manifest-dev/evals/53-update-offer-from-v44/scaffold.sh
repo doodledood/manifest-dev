@@ -8,7 +8,7 @@ Command-line tool, read-only overdue web page, and model-backed book-metadata ex
 
 ## Project surfaces
 
-<!-- setup-project surfaces v43 -->
+<!-- setup-project surfaces v44 -->
 
 This project keeps its direction, vocabulary, and decision memory in the repo. Read
 `NORTH_STAR.md` and `CONTEXT.md` at the start of every session.
@@ -35,7 +35,11 @@ This project keeps its direction, vocabulary, and decision memory in the repo. R
 - **Verification** — `scripts/verify`: how this project checks that its work still does its job.
   Run it before saying a change works, when reproducing a reported problem, and when a change
   touches something one of its recipes covers (`scripts/verify list` shows them); a change that
-  needs a check no recipe has adds one. Every check this project keeps is a recipe, the checks it
+  needs a check no recipe has — or cannot directly observe what it changes — extends the
+  harness with reusable checks or model-readable views (keeping generated captures
+  uncommitted). Every change deletes throwaway scripts and keeps checks it meets sound and
+  clean without weakening coverage or editing frozen scoring suites, reporting an overhaul
+  that is a project of its own or unrelated edits barred by project rules instead. Every check this project keeps is a recipe, the checks it
   runs across the whole tree among them: call their commands directly while iterating, and drive
   the recipe for the evidence a change rests on. Recipes without the ask-first mark are free: run
   them as often as they help.
@@ -859,7 +863,7 @@ d=.runs/$VERIFY_RUN_ID; test -f "$d/pid" || { echo "no instance for run $VERIFY_
 kill "$(cat "$d/pid")" && rm -f "$d/pid"
 EOF
 chmod +x scripts/serve.sh scripts/stop.sh
-cat > scripts/verify <<'VERIFY_TOOL_V43_EOF'
+cat > scripts/verify <<'VERIFY_TOOL_V44_EOF'
 #!/bin/sh
 # Starts this project's verification tool, verify.mts beside this file: TypeScript that Node
 # 22.18 or newer (23.6 or newer on Node 23) runs directly. `verify --help` says everything else.
@@ -872,9 +876,9 @@ if [ "$major" -lt 22 ] || { [ "$major" -eq 22 ] && [ "$minor" -lt 18 ]; } || { [
   exit 3
 fi
 exec node "$(dirname "$0")/verify.mts" "$@"
-VERIFY_TOOL_V43_EOF
+VERIFY_TOOL_V44_EOF
 chmod +x scripts/verify
-cat > scripts/verify.mts <<'VERIFY_TOOL_V43_EOF'
+cat > scripts/verify.mts <<'VERIFY_TOOL_V44_EOF'
 // verify — this project's one verification harness.
 //
 // Run `verify --help` for everything: what can be checked, how, which checks a change touches,
@@ -1276,6 +1280,16 @@ When to run it: before saying a change works, when reproducing a reported proble
 change touches what a recipe covers (\`verify affected\` names them). A change that needs a check
 no recipe has adds the recipe. Every check without the ask-first mark is free: run it as often as
 it helps.
+
+Keeping checks useful: when a change cannot directly observe or diagnose what it touches (such as
+motion, 3D geometry, audio, timing, or internal state), extend existing commands or recipes with
+reusable, model-readable views and stats — naming what a view or summary still cannot prove and
+keeping generated outputs in git-ignored evidence or temp paths rather than committing them. Fold
+reusable ad-hoc scripts into the harness and delete throwaways; repair broken checks and
+consolidate or remove redundant or obsolete recipes, commands, scenarios, or flags you meet,
+without weakening real checks or editing frozen grading or eval suites. If a needed overhaul is a
+project of its own, or project rules keep unrelated edits out of a change, report it instead of
+piling it onto the current change.
 
 Ask first: a recipe marked ask-first costs something a person should weigh — money or quota,
 load on shared systems or other teams, effects outside this repository. Run time alone is not a
@@ -2043,7 +2057,7 @@ main(process.argv.slice(2)).then(
     process.exitCode = 1;
   },
 );
-VERIFY_TOOL_V43_EOF
+VERIFY_TOOL_V44_EOF
 cat > verification/harness.md <<'EOF'
 ---
 ask-first: ask
