@@ -229,6 +229,21 @@ def test_only_setup_project_writes_the_surfaces_version() -> None:
             f"{path.relative_to(REPO_ROOT)} must name the decline line as {DECLINE_LINE}, the "
             "form figure-out writes and setup-project reads"
         )
+    # figure-out/references/WITH_DOCS.md reads changes/v*.md directly, so release notes
+    # describe what changed and must never instruct callers to write or advance the recorded
+    # surfaces version (version advancement belongs solely to setup-project).
+    bad_changes = sorted(
+        str(path.relative_to(REPO_ROOT))
+        for path in CHANGES_DIR.glob("v*.md")
+        if re.search(
+            r"(?i)\b(?:advance|record|write|bump)\s+the\s+(?:recorded|newest)\s+surfaces\s+version\b",
+            flat(path.read_text(encoding="utf-8")),
+        )
+    )
+    assert not bad_changes, (
+        f"{bad_changes} instruct callers to advance/record the surfaces version; "
+        "figure-out reads changes/v*.md, and only setup-project writes the surfaces version"
+    )
 
 
 # Holds the same record's repair of a legacy section. figure-out writes its decline line directly

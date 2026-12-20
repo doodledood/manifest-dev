@@ -260,9 +260,10 @@ def test_entry_points_support_user_and_private_modes_and_respect_existing_mode()
 
 # Holds docs/adr/20261220-user-level-working-practice-triggers-wrapper-audit-and-migration-deletion-surfaces-v45.md.
 def test_user_level_update_audits_drifted_wrappers_and_pointers() -> None:
-    """setup-project --user audits installed personal-<area>-principles frontmatter descriptions,
-    closing checks, and already-wired ## Personal principles pointers against *User-level
-    principles skills* without overwriting customized user principle lines.
+    """setup-project --user audits installed personal-<area>-principles wrappers (frontmatter
+    description, Edit rule:, Scope and deference:, closing check) and already-wired ## Personal
+    principles header and pointer lines against *User-level principles skills* without overwriting
+    customized user principle lines.
     """
     codex_core = ROOT / "dist" / "codex" / "plugins" / "manifest-dev" / "skills"
     for base in (CORE, codex_core):
@@ -273,8 +274,10 @@ def test_user_level_update_audits_drifted_wrappers_and_pointers() -> None:
         user_update = flat(section(update_raw, "User-level principles update"))
         for clause in (
             "frontmatter `description`",
+            "`Edit rule:`",
+            "`Scope and deference:`",
             "closing check",
-            "already-wired `## Personal principles` pointer line",
+            "already-wired `## Personal principles` header and pointer line",
             "`PRINCIPLES_SKILLS.md` → *User-level principles skills*",
             "personal-working-practice-principles",
             "in-place repairs",

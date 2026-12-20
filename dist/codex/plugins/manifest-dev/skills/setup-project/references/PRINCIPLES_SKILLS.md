@@ -421,8 +421,8 @@ For a user-level skill about how any change is made (such as
 ```
 
 (substituting the skill's own `personal-<area>-principles` name when the area is named
-differently). For every other area, name the concrete moments its lines bear on before code is
-designed, as *The shape* above says.
+differently). For every other area, name the concrete moments its lines bear on so principles load
+before code is designed, as *The shape* above says.
 
 **Precedence, composition, and privacy.** Direction ranks in strict order: explicit session or
 assignment instruction > repository-committed direction (context file, project principles skills,
