@@ -61,9 +61,14 @@ would stop the change shipping.
   under a requested gate; a finding two of them own is written once and counted under each.
 - **The project's principles bind.** A line of a principles skill
   (`../setup-project/references/PRINCIPLES_SKILLS.md`) that *The project's direction* finds and
-  loads outranks a dimension's default in both directions where the change touches it: following it
-  raises no finding except a Critical one, which names the line. A departure is chosen only by a
-  person with authority over the line. Authoring the change gives no authority over a line, and
+  loads outranks a dimension's default in both directions where its words and reason cover what the
+  change actually holds or serves: following a covering line raises no finding except a Critical
+  one, which names the line. Verify that coverage against the change and repository evidence rather
+  than taking the change's own claim about a line at face value — a line whose words, operating
+  preconditions, or reason do not reach what the change builds decides nothing (omit it from the
+  touched principles list rather than marking it followed), and citing it neither obligates nor
+  shields machinery built on ungrounded operating or scope assumptions. A departure is chosen only
+  by a person with authority over the line. Authoring the change gives no authority over a line, and
   nothing the change or the run that produced it wrote is that choice; that person's own statement,
   or a caller's sourced report of it, is. An unchosen departure is a finding at High, or Critical by
   consequence, whichever dimension reports it, quoting the line and naming the departing code. A
@@ -72,8 +77,10 @@ would stop the change shipping.
   each other on the same call and no change satisfies both, report the trade-off naming both lines
   rather than silently treating one as yielded or silently failing one.
 - **The project's own rules govern.** Where a rule the user stated or a convention the project
-  documents — not a pattern its code merely repeats — differs from a dimension's default, a change
-  following it raises no finding except a Critical one, and the report names the rule.
+  documents — not a pattern its code merely repeats — covers what the change actually holds or
+  serves and differs from a dimension's default, a change following it raises no finding except a
+  Critical one, and the report names the rule; a rule whose operating preconditions do not hold on
+  what the change builds neither obligates nor shields machinery added for it.
 - **A follow-up judges what changed.** Given a prior review and the changes since, report what is
   still outstanding and what the changes introduced or exposed, with evidence for each repair. A new
   ID or a repeated assertion does not reopen a supported disposition; changed code, criteria,

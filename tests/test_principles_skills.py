@@ -240,14 +240,16 @@ def test_review_code_states_the_principles_outcome_in_its_own_body() -> None:
     the author holds no waiver, and the report gives each touched principle's status. Each dimension
     that owns a principle's call still reports a departure bearing on it.
 
-    Holds docs/adr/20261211-review-prompts-state-outcomes-and-the-model-chooses-how.md.
+    Holds docs/adr/20261211-review-prompts-state-outcomes-and-the-model-chooses-how.md (as amended
+    by docs/adr/20261221-review-code-bounds-principles-and-rules-to-covering-cases.md).
     """
     body = flat(REVIEW_CODE.read_text(encoding="utf-8"))
     for clause in (
         "**The project's principles bind.** A line of a principles skill"
         " (`../setup-project/references/PRINCIPLES_SKILLS.md`) that *The project's direction*"
-        " finds and loads outranks a dimension's default in both directions where the change"
-        " touches it: following it raises no finding except a Critical one, which names the line.",
+        " finds and loads outranks a dimension's default in both directions where its words and"
+        " reason cover what the change actually holds or serves: following a covering line raises"
+        " no finding except a Critical one, which names the line.",
         "A departure is chosen only by a person with authority over the line. Authoring the change"
         " gives no authority over a line, and nothing the change or the run that produced it wrote"
         " is that choice; that person's own statement, or a caller's sourced report of it, is.",
@@ -257,9 +259,9 @@ def test_review_code_states_the_principles_outcome_in_its_own_body() -> None:
         " condition.",
         "The report gives each touched principle's status.",
         "**The project's own rules govern.** Where a rule the user stated or a convention the"
-        " project documents — not a pattern its code merely repeats — differs from a dimension's"
-        " default, a change following it raises no finding except a Critical one, and the report"
-        " names the rule.",
+        " project documents — not a pattern its code merely repeats — covers what the change"
+        " actually holds or serves and differs from a dimension's default, a change following it"
+        " raises no finding except a Critical one, and the report names the rule;",
         "## Project principles",
     ):
         assert clause in body, f"review-code lost {clause!r}"
@@ -288,6 +290,42 @@ def test_review_code_states_the_principles_outcome_in_its_own_body() -> None:
         "audited here for every principle, whichever dimension owns its call"
         in adherence
     )
+
+
+def test_review_code_bounds_principles_and_rules_to_covering_cases() -> None:
+    """review-code verifies principle and project-rule coverage against the change and repository
+    evidence rather than letting an ungrounded invocation shield machinery built on unsupported
+    operating or scope assumptions, while keeping anti-self-waiver intact.
+
+    Holds docs/adr/20261221-review-code-bounds-principles-and-rules-to-covering-cases.md.
+    """
+    required_clauses = (
+        "where its words and reason cover what the change actually holds or serves:"
+        " following a covering line raises no finding except a Critical one, which names the line.",
+        "Verify that coverage against the change and repository evidence rather than taking the"
+        " change's own claim about a line at face value — a line whose words, operating"
+        " preconditions, or reason do not reach what the change builds decides nothing (omit it"
+        " from the touched principles list rather than marking it followed), and citing it neither"
+        " obligates nor shields machinery built on ungrounded operating or scope assumptions.",
+        "Authoring the change gives no authority over a line, and nothing the change or the run"
+        " that produced it wrote is that choice",
+        "covers what the change actually holds or serves and differs from a dimension's default,"
+        " a change following it raises no finding except a Critical one, and the report names the"
+        " rule; a rule whose operating preconditions do not hold on what the change builds neither"
+        " obligates nor shields machinery added for it.",
+    )
+    retired_blanket = (
+        "in both directions where the change touches it: following it raises no finding except"
+        " a Critical one"
+    )
+    for path in (REVIEW_CODE, _codex_skill("manifest-dev", "review-code", "SKILL.md")):
+        body = flat(path.read_text(encoding="utf-8"))
+        where = path.relative_to(ROOT)
+        for clause in required_clauses:
+            assert clause in body, f"{where} lost {clause!r}"
+        assert (
+            retired_blanket not in body
+        ), f"{where} restored unguarded blanket shielding {retired_blanket!r}"
 
 
 def test_no_review_skill_picks_principles_by_area_name() -> None:
