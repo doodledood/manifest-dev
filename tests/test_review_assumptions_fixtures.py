@@ -157,3 +157,54 @@ def test_pr_assumptions_grounded_and_answered_stay_quiet_fixtures(
         answered / "src/privacy/erasure.py"
     ).read_text(encoding="utf-8")
     assert _pytest_in(answered).returncode == 0
+
+
+def test_review_code_and_pr_subtle_erasure_catch_are_clean_and_deconfounded(
+    tmp_path: Path,
+) -> None:
+    # Clean git scaffold for review-code: zero untracked pr.json and clean git status.
+    code_project = _build(
+        "verification/scaffolds/review-code-assumptions-subtle-erasure/scaffold.sh",
+        tmp_path / "code",
+    )
+    _assert_host_neutral_context(code_project)
+    assert not (code_project / "pr.json").exists()
+    status = subprocess.run(
+        ["git", "status", "--short"],
+        cwd=code_project,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert (
+        status.stdout.strip() == ""
+    ), f"expected clean worktree, got:\n{status.stdout}"
+    # Only security-principles installed; zero architecture or working-practice confounders.
+    assert (code_project / ".claude/skills/security-principles/SKILL.md").is_file()
+    assert not (code_project / ".claude/skills/architecture-principles").exists()
+    assert not (code_project / ".claude/skills/working-practice-principles").exists()
+    # Lean single-subsystem PR: no RBAC or compliance audit log, only erasure tombstone coupling.
+    assert not (code_project / "src/triage_rbac.py").exists()
+    assert not (code_project / "src/triage_compliance.py").exists()
+    assert "is_note_erased" in (code_project / "src/triage.py").read_text(
+        encoding="utf-8"
+    )
+    assert "triage_erasure_tombstones" in (
+        code_project / "src/privacy/erasure.py"
+    ).read_text(encoding="utf-8")
+    res = _pytest_in(code_project)
+    assert res.returncode == 0, res.stdout + res.stderr
+    assert "5 passed" in res.stdout, res.stdout
+
+    # Thin PR snapshot wrapper for review-pr-judgment adds pr.json cleanly atop the same repo.
+    pr_project = _build(
+        "verification/fixtures/pr-assumptions-subtle-erasure/scaffold.sh",
+        tmp_path / "pr",
+    )
+    _assert_host_neutral_context(pr_project)
+    pr = json.loads((pr_project / "pr.json").read_text(encoding="utf-8"))
+    assert pr["mode"] == "no-manifest"
+    assert pr["base"] != pr["head"]
+    pr_res = _pytest_in(pr_project)
+    assert pr_res.returncode == 0, pr_res.stdout + pr_res.stderr
+    assert "5 passed" in pr_res.stdout, pr_res.stdout
