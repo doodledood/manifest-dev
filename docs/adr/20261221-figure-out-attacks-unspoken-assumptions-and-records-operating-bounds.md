@@ -7,7 +7,7 @@ Accepted
 figure-out
 
 ## Decided by
-The user decided the shape during the 2026-12-21 inquiry and authorized landing and amending held `20261215-bounded-cold-principles-critique-and-checkable-gates-surfaces-v40` through `/auto`: settle unspoken operating bounds early as a parent crux, widen `figure-out`'s bounded cold principles critique into a joint assumptions-and-principles check, add a conditional `Assumptions & bounds` Read block, keep `/auto` zero-pause, and gate shipped prompt edits on reproducing baseline failures against unmodified `main`. An agent in an unattended run under `/auto`, with no review, ran Step 0 baseline drives, kept baseline-passing prompt layers unmodified under that gate, wrote the exact `figure-out/SKILL.md` wording, updated synchronized glossary/test/packaging surfaces, and authored the regression scenarios and scaffolds.
+The user
 
 ## Context
 In feature and design sessions, unspoken operating bounds — audience tier, personal-data boundary, compliance obligations, or rollout requirements — often go unstated before design starts. Baseline calibration drives against unmodified `main` (`b50c9d93`, eight host-owned general-agent scenarios across `figure-out`, `figure-out --autonomous`, `define`, and `define/references/REVIEW.md`) isolated where failures occurred:
