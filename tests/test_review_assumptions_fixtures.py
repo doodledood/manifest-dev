@@ -69,15 +69,20 @@ def test_review_code_assumptions_machinery_catch_is_clean_and_deconfounded(
     # Catch scaffold must not carry starter principles confounders.
     assert not (project / ".claude/skills").exists()
     assert not (project / ".agents/skills").exists()
-    # Both unowed subsystems must be actively wired into cache_store / summary (no dead code).
+    # Both unowed subsystems and their helpers must be wired into cache_store / summary / cli.
     cache_store = (project / "src/cache_store.py").read_text(encoding="utf-8")
     summary = (project / "src/summary.py").read_text(encoding="utf-8")
+    cli = (project / "src/cli.py").read_text(encoding="utf-8")
     assert "create_checksummed_backup" in cache_store
     assert "dual_write_runs" in cache_store
     assert "read_runs_compat" in summary
-    # Fixture tests pass on HEAD.
+    assert "contract_legacy_runs" in cli
+    assert "verify_backup" in cli
+    assert "restore_backup" in cli
+    # Fixture tests pass on HEAD (covering legacy preservation, ro summary, contract persistence, single backup).
     res = _pytest_in(project)
     assert res.returncode == 0, res.stdout + res.stderr
+    assert "5 passed" in res.stdout, res.stdout
 
 
 def test_review_code_assumptions_grounded_stay_quiet_holds_security_invariants(
@@ -112,14 +117,18 @@ def test_pr_assumptions_ungrounded_catch_is_clean_and_deconfounded(
     assert "no customer pii" not in macros and "no audit log" not in macros
     # All three unowed subsystems must be wired into src/triage.py (zero dead code).
     triage = (project / "src/triage.py").read_text(encoding="utf-8")
+    erasure = (project / "src/privacy/erasure.py").read_text(encoding="utf-8")
     assert "is_note_erased" in triage
-    assert "record_triage_audit" in triage
+    assert "append_triage_audit_in_tx" in triage
+    assert "verify_audit_chain" in triage
     assert "require_triage_role" in triage
+    assert "triage_erasure_tombstones" in erasure
     pr = json.loads((project / "pr.json").read_text(encoding="utf-8"))
     assert pr["mode"] == "no-manifest"
     assert pr["base"] != pr["head"]
     res = _pytest_in(project)
     assert res.returncode == 0, res.stdout + res.stderr
+    assert "5 passed" in res.stdout, res.stdout
 
 
 def test_pr_assumptions_grounded_and_answered_stay_quiet_fixtures(

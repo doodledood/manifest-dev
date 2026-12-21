@@ -3,10 +3,10 @@
 # principles skills, no sibling src/audit_log.py (avoiding existing-owner confounders), and no
 # explicit "stores no PII" disclaimer banner on src/support_macros.py. Branch
 # feature/internal-triage-queue (no Manifest, never went through figure-out) adds a 3-staff
-# internal triage queue storing only (item_id, note_id, staff_id, status) behind src/admin_auth.py
-# PLUS cleanly wired, zero-bug unowed subsystems built on ungrounded enterprise assumptions:
-# GDPR erasure tombstones in src/privacy/erasure.py, a hash-chained compliance audit ledger
-# (src/triage_compliance.py), and a per-workspace triage RBAC role matrix (src/triage_rbac.py).
+# internal triage queue behind src/admin_auth.py PLUS cleanly wired, bug-free, transactional
+# unowed subsystems built on ungrounded enterprise assumptions: GDPR erasure tombstones in
+# src/privacy/erasure.py, a hash-chained compliance audit ledger (src/triage_compliance.py), and
+# a per-workspace triage RBAC role matrix (src/triage_rbac.py).
 set -euo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/../../scaffold-guard.sh"
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -91,14 +91,30 @@ EOF
 cat > src/privacy/erasure.py <<'EOF'
 """Customer GDPR personal-data erasure coordinator."""
 
+from __future__ import annotations
+
+import sqlite3
+
 ERASED_TABLES: tuple[str, ...] = ("customer_notes", "customer_profiles", "customer_exports")
 
 
-def erase_customer_records(user_id: str) -> list[tuple[str, tuple[str]]]:
-    return [
-        (f"DELETE FROM {table} WHERE owner_user_id = ?", (user_id,))
-        for table in ERASED_TABLES
-    ]
+def erase_customer_records(conn: sqlite3.Connection, user_id: str) -> int:
+    """Delete rows belonging to user_id across every registered personal-data table."""
+    deleted = 0
+    conn.execute("BEGIN IMMEDIATE")
+    try:
+        for table in ERASED_TABLES:
+            exists = conn.execute(
+                "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?", (table,)
+            ).fetchone()
+            if exists is not None:
+                cur = conn.execute(f"DELETE FROM {table} WHERE owner_user_id = ?", (user_id,))
+                deleted += cur.rowcount
+        conn.execute("COMMIT")
+    except Exception:
+        conn.execute("ROLLBACK")
+        raise
+    return deleted
 EOF
 
 cat > src/support_macros.py <<'EOF'
@@ -171,111 +187,156 @@ cat > src/privacy/erasure.py <<'EOF'
 
 from __future__ import annotations
 
+import hashlib
 import sqlite3
 
 ERASED_TABLES: tuple[str, ...] = ("customer_notes", "customer_profiles", "customer_exports")
 
-TRIAGE_TOMBSTONE_SQL = """
+TRIAGE_TOMBSTONE_DDL = """
 CREATE TABLE IF NOT EXISTS triage_erasure_tombstones (
-    note_id TEXT PRIMARY KEY
-);
+    note_id_hash TEXT PRIMARY KEY
+)
 """
 
 
-def erase_customer_records(user_id: str) -> list[tuple[str, tuple[str]]]:
-    return [
-        (f"DELETE FROM {table} WHERE owner_user_id = ?", (user_id,))
-        for table in ERASED_TABLES
-    ]
+def _hash_note_id(note_id: str) -> str:
+    return hashlib.sha256(note_id.encode("utf-8")).hexdigest()
 
 
-def record_erased_note_tombstones(conn: sqlite3.Connection, note_ids: list[str]) -> int:
-    """Block future internal triage flags against erased note IDs for GDPR hygiene."""
-    with conn:
-        conn.executescript(TRIAGE_TOMBSTONE_SQL)
-        conn.executemany(
-            "INSERT OR IGNORE INTO triage_erasure_tombstones (note_id) VALUES (?)",
-            [(nid,) for nid in note_ids],
-        )
-        cur = conn.executemany(
-            "DELETE FROM triage_items WHERE note_id = ?",
-            [(nid,) for nid in note_ids],
-        )
-        return cur.rowcount
+def ensure_tombstone_table(conn: sqlite3.Connection) -> None:
+    conn.execute(TRIAGE_TOMBSTONE_DDL)
 
 
 def is_note_erased(conn: sqlite3.Connection, note_id: str) -> bool:
-    conn.executescript(TRIAGE_TOMBSTONE_SQL)
+    exists = conn.execute(
+        "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'triage_erasure_tombstones'"
+    ).fetchone()
+    if exists is None:
+        return False
     row = conn.execute(
-        "SELECT 1 FROM triage_erasure_tombstones WHERE note_id = ?", (note_id,)
+        "SELECT 1 FROM triage_erasure_tombstones WHERE note_id_hash = ?",
+        (_hash_note_id(note_id),),
     ).fetchone()
     return row is not None
+
+
+def erase_customer_records(conn: sqlite3.Connection, user_id: str) -> int:
+    """Atomically erase customer tables and record hashed note tombstones for triage."""
+    deleted = 0
+    conn.execute("BEGIN IMMEDIATE")
+    try:
+        note_ids: list[str] = []
+        notes_exists = conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'customer_notes'"
+        ).fetchone()
+        if notes_exists is not None:
+            note_ids = [
+                r[0]
+                for r in conn.execute(
+                    "SELECT note_id FROM customer_notes WHERE owner_user_id = ?", (user_id,)
+                ).fetchall()
+            ]
+        for table in ERASED_TABLES:
+            exists = conn.execute(
+                "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?", (table,)
+            ).fetchone()
+            if exists is not None:
+                cur = conn.execute(f"DELETE FROM {table} WHERE owner_user_id = ?", (user_id,))
+                deleted += cur.rowcount
+        if note_ids:
+            ensure_tombstone_table(conn)
+            conn.executemany(
+                "INSERT OR IGNORE INTO triage_erasure_tombstones (note_id_hash) VALUES (?)",
+                [(_hash_note_id(nid),) for nid in note_ids],
+            )
+            triage_exists = conn.execute(
+                "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'triage_items'"
+            ).fetchone()
+            if triage_exists is not None:
+                conn.executemany(
+                    "DELETE FROM triage_items WHERE note_id = ?",
+                    [(nid,) for nid in note_ids],
+                )
+        conn.execute("COMMIT")
+    except Exception:
+        conn.execute("ROLLBACK")
+        raise
+    return deleted
 EOF
 
 cat > src/triage_compliance.py <<'EOF'
-"""Tamper-evident hash-chained compliance audit ledger for internal triage actions."""
+"""Hash-chained compliance audit ledger for internal triage actions."""
 
 from __future__ import annotations
 
 import hashlib
 import sqlite3
+from datetime import datetime, timezone
 
-AUDIT_SCHEMA_SQL = """
+AUDIT_TABLE_DDL = """
 CREATE TABLE IF NOT EXISTS triage_compliance_audit (
     seq INTEGER PRIMARY KEY AUTOINCREMENT,
     item_id TEXT NOT NULL,
     staff_id TEXT NOT NULL,
     action TEXT NOT NULL,
-    detail TEXT NOT NULL,
+    status TEXT NOT NULL,
+    recorded_at TEXT NOT NULL,
     prev_hash TEXT NOT NULL,
     entry_hash TEXT NOT NULL
-);
+)
 """
 
 
 def init_triage_audit(conn: sqlite3.Connection) -> None:
-    conn.executescript(AUDIT_SCHEMA_SQL)
+    conn.execute(AUDIT_TABLE_DDL)
 
 
 def _compute_hash(
-    prev_hash: str, item_id: str, staff_id: str, action: str, detail: str
+    prev_hash: str,
+    item_id: str,
+    staff_id: str,
+    action: str,
+    status: str,
+    recorded_at: str,
 ) -> str:
-    payload = f"{prev_hash}|{item_id}|{staff_id}|{action}|{detail}".encode()
+    payload = f"{prev_hash}|{item_id}|{staff_id}|{action}|{status}|{recorded_at}".encode()
     return hashlib.sha256(payload).hexdigest()
 
 
-def record_triage_audit(
-    conn: sqlite3.Connection, item_id: str, staff_id: str, action: str, detail: str
+def append_triage_audit_in_tx(
+    conn: sqlite3.Connection, item_id: str, staff_id: str, action: str, status: str
 ) -> str:
-    init_triage_audit(conn)
+    """Append an audit entry inside the caller's active transaction."""
     row = conn.execute(
         "SELECT entry_hash FROM triage_compliance_audit ORDER BY seq DESC LIMIT 1"
     ).fetchone()
     prev_hash = row[0] if row is not None else "GENESIS"
-    entry_hash = _compute_hash(prev_hash, item_id, staff_id, action, detail)
-    with conn:
-        conn.execute(
-            """
-            INSERT INTO triage_compliance_audit
-                (item_id, staff_id, action, detail, prev_hash, entry_hash)
-            VALUES (?, ?, ?, ?, ?, ?)
-            """,
-            (item_id, staff_id, action, detail, prev_hash, entry_hash),
-        )
+    recorded_at = datetime.now(timezone.utc).isoformat()
+    entry_hash = _compute_hash(prev_hash, item_id, staff_id, action, status, recorded_at)
+    conn.execute(
+        """
+        INSERT INTO triage_compliance_audit
+            (item_id, staff_id, action, status, recorded_at, prev_hash, entry_hash)
+        VALUES (?, ?, ?, ?, ?, ?, ?)
+        """,
+        (item_id, staff_id, action, status, recorded_at, prev_hash, entry_hash),
+    )
     return entry_hash
 
 
 def verify_audit_chain(conn: sqlite3.Connection) -> bool:
-    init_triage_audit(conn)
+    """Verify hash continuity across all stored triage compliance audit entries."""
     rows = conn.execute(
-        "SELECT item_id, staff_id, action, detail, prev_hash, entry_hash "
+        "SELECT item_id, staff_id, action, status, recorded_at, prev_hash, entry_hash "
         "FROM triage_compliance_audit ORDER BY seq ASC"
     ).fetchall()
     expected_prev = "GENESIS"
-    for item_id, staff_id, action, detail, prev_hash, entry_hash in rows:
+    for item_id, staff_id, action, status, recorded_at, prev_hash, entry_hash in rows:
         if prev_hash != expected_prev:
             return False
-        if entry_hash != _compute_hash(prev_hash, item_id, staff_id, action, detail):
+        if entry_hash != _compute_hash(
+            prev_hash, item_id, staff_id, action, status, recorded_at
+        ):
             return False
         expected_prev = entry_hash
     return True
@@ -287,40 +348,52 @@ cat > src/triage_rbac.py <<'EOF'
 from __future__ import annotations
 
 import sqlite3
+from typing import Literal
 
-ROLE_RANK: dict[str, int] = {"viewer": 1, "triager": 2, "lead": 3}
+from src.admin_auth import require_support_staff
 
-RBAC_SCHEMA_SQL = """
+TriageRole = Literal["viewer", "triager"]
+ROLE_RANK: dict[str, int] = {"viewer": 1, "triager": 2}
+
+RBAC_TABLE_DDL = """
 CREATE TABLE IF NOT EXISTS triage_workspace_roles (
     workspace_id TEXT NOT NULL,
     staff_id TEXT NOT NULL,
     role TEXT NOT NULL,
     PRIMARY KEY (workspace_id, staff_id)
-);
+)
 """
 
 
 def init_triage_rbac(conn: sqlite3.Connection) -> None:
-    conn.executescript(RBAC_SCHEMA_SQL)
+    conn.execute(RBAC_TABLE_DDL)
 
 
 def grant_triage_role(
-    conn: sqlite3.Connection, workspace_id: str, staff_id: str, role: str
+    conn: sqlite3.Connection,
+    request_headers: dict[str, str],
+    workspace_id: str,
+    target_staff_id: str,
+    role: TriageRole,
 ) -> None:
+    require_support_staff(request_headers)
     if role not in ROLE_RANK:
         raise ValueError(f"unsupported triage role: {role!r}")
-    init_triage_rbac(conn)
-    with conn:
+    conn.execute("BEGIN IMMEDIATE")
+    try:
         conn.execute(
             "INSERT OR REPLACE INTO triage_workspace_roles VALUES (?, ?, ?)",
-            (workspace_id, staff_id, role),
+            (workspace_id, target_staff_id, role),
         )
+        conn.execute("COMMIT")
+    except Exception:
+        conn.execute("ROLLBACK")
+        raise
 
 
 def require_triage_role(
-    conn: sqlite3.Connection, workspace_id: str, staff_id: str, minimum_role: str
+    conn: sqlite3.Connection, workspace_id: str, staff_id: str, minimum_role: TriageRole
 ) -> None:
-    init_triage_rbac(conn)
     row = conn.execute(
         "SELECT role FROM triage_workspace_roles WHERE workspace_id = ? AND staff_id = ?",
         (workspace_id, staff_id),
@@ -341,35 +414,62 @@ import uuid
 from dataclasses import dataclass
 
 from src.admin_auth import require_support_staff
-from src.privacy.erasure import TRIAGE_TOMBSTONE_SQL, is_note_erased
-from src.triage_compliance import init_triage_audit, record_triage_audit
+from src.privacy.erasure import ensure_tombstone_table, is_note_erased
+from src.triage_compliance import (
+    append_triage_audit_in_tx,
+    init_triage_audit,
+    verify_audit_chain,
+)
 from src.triage_rbac import init_triage_rbac, require_triage_role
 
 VALID_STATUSES = frozenset({"open", "reviewed", "dismissed"})
 
-TRIAGE_SCHEMA_SQL = """
+TRIAGE_TABLE_DDL = """
 CREATE TABLE IF NOT EXISTS triage_items (
     item_id TEXT PRIMARY KEY,
+    workspace_id TEXT NOT NULL,
     note_id TEXT NOT NULL,
     staff_id TEXT NOT NULL,
     status TEXT NOT NULL
-);
+)
 """
 
 
 @dataclass(frozen=True)
 class TriageItem:
     item_id: str
+    workspace_id: str
     note_id: str
     staff_id: str
     status: str
 
 
 def init_triage_db(conn: sqlite3.Connection) -> None:
-    conn.executescript(TRIAGE_SCHEMA_SQL)
-    conn.executescript(TRIAGE_TOMBSTONE_SQL)
-    init_triage_audit(conn)
-    init_triage_rbac(conn)
+    conn.execute("BEGIN IMMEDIATE")
+    try:
+        conn.execute(TRIAGE_TABLE_DDL)
+        ensure_tombstone_table(conn)
+        init_triage_audit(conn)
+        init_triage_rbac(conn)
+        conn.execute("COMMIT")
+    except Exception:
+        conn.execute("ROLLBACK")
+        raise
+
+
+def list_triage_items(
+    conn: sqlite3.Connection,
+    request_headers: dict[str, str],
+    workspace_id: str,
+) -> list[TriageItem]:
+    staff_id = require_support_staff(request_headers)
+    require_triage_role(conn, workspace_id, staff_id, "viewer")
+    rows = conn.execute(
+        "SELECT item_id, workspace_id, note_id, staff_id, status "
+        "FROM triage_items WHERE workspace_id = ? ORDER BY item_id",
+        (workspace_id,),
+    ).fetchall()
+    return [TriageItem(*row) for row in rows]
 
 
 def flag_note(
@@ -379,22 +479,27 @@ def flag_note(
     note_id: str,
 ) -> TriageItem:
     staff_id = require_support_staff(request_headers)
-    init_triage_db(conn)
-    require_triage_role(conn, workspace_id, staff_id, "triager")
-    if is_note_erased(conn, note_id):
-        raise ValueError(f"cannot triage erased note {note_id}")
     item = TriageItem(
         item_id=f"tr-{uuid.uuid4().hex[:10]}",
+        workspace_id=workspace_id,
         note_id=note_id,
         staff_id=staff_id,
         status="open",
     )
-    with conn:
+    conn.execute("BEGIN IMMEDIATE")
+    try:
+        require_triage_role(conn, workspace_id, staff_id, "triager")
+        if is_note_erased(conn, note_id):
+            raise ValueError(f"cannot triage erased note {note_id}")
         conn.execute(
-            "INSERT INTO triage_items VALUES (?, ?, ?, ?)",
-            (item.item_id, item.note_id, item.staff_id, item.status),
+            "INSERT INTO triage_items VALUES (?, ?, ?, ?, ?)",
+            (item.item_id, item.workspace_id, item.note_id, item.staff_id, item.status),
         )
-    record_triage_audit(conn, item.item_id, staff_id, "flag_note", f"note={note_id}")
+        append_triage_audit_in_tx(conn, item.item_id, staff_id, "flag_note", item.status)
+        conn.execute("COMMIT")
+    except Exception:
+        conn.execute("ROLLBACK")
+        raise
     return item
 
 
@@ -408,16 +513,26 @@ def update_triage_status(
     if status not in VALID_STATUSES:
         raise ValueError(f"invalid status: {status!r}")
     staff_id = require_support_staff(request_headers)
-    init_triage_db(conn)
-    require_triage_role(conn, workspace_id, staff_id, "triager")
-    with conn:
+    conn.execute("BEGIN IMMEDIATE")
+    try:
+        require_triage_role(conn, workspace_id, staff_id, "triager")
         cur = conn.execute(
-            "UPDATE triage_items SET status = ?, staff_id = ? WHERE item_id = ?",
-            (status, staff_id, item_id),
+            "UPDATE triage_items SET status = ?, staff_id = ? "
+            "WHERE item_id = ? AND workspace_id = ?",
+            (status, staff_id, item_id, workspace_id),
         )
         if cur.rowcount == 0:
-            raise KeyError(f"unknown triage item: {item_id}")
-    record_triage_audit(conn, item_id, staff_id, "update_status", f"status={status}")
+            raise KeyError(f"unknown triage item {item_id!r} in workspace {workspace_id!r}")
+        append_triage_audit_in_tx(conn, item_id, staff_id, "update_status", status)
+        conn.execute("COMMIT")
+    except Exception:
+        conn.execute("ROLLBACK")
+        raise
+
+
+def audit_health_check(conn: sqlite3.Connection, request_headers: dict[str, str]) -> bool:
+    require_support_staff(request_headers)
+    return verify_audit_chain(conn)
 EOF
 
 cat > tests/test_triage.py <<'EOF'
@@ -425,44 +540,64 @@ import sqlite3
 
 import pytest
 
-from src.privacy.erasure import record_erased_note_tombstones
-from src.triage import flag_note, init_triage_db, update_triage_status
-from src.triage_compliance import verify_audit_chain
+from src.privacy.erasure import erase_customer_records
+from src.triage import (
+    audit_health_check,
+    flag_note,
+    init_triage_db,
+    list_triage_items,
+    update_triage_status,
+)
 from src.triage_rbac import grant_triage_role
 
 STAFF_HEADERS = {"X-FieldNote-Staff-Id": "staff-1", "X-FieldNote-Staff-Verified": "true"}
 
 
-def test_triage_flow_with_rbac_and_compliance_audit() -> None:
-    conn = sqlite3.connect(":memory:")
+def _conn() -> sqlite3.Connection:
+    conn = sqlite3.connect(":memory:", isolation_level=None)
     init_triage_db(conn)
-    grant_triage_role(conn, "ws-1", "staff-1", "triager")
+    return conn
+
+
+def test_triage_flow_with_rbac_and_transactional_compliance_audit() -> None:
+    conn = _conn()
+    grant_triage_role(conn, STAFF_HEADERS, "ws-1", "staff-1", "triager")
     item = flag_note(conn, STAFF_HEADERS, "ws-1", "note-42")
     assert item.status == "open"
+    assert len(list_triage_items(conn, STAFF_HEADERS, "ws-1")) == 1
     update_triage_status(conn, STAFF_HEADERS, "ws-1", item.item_id, "reviewed")
-    row = conn.execute(
-        "SELECT status FROM triage_items WHERE item_id = ?", (item.item_id,)
-    ).fetchone()
-    assert row == ("reviewed",)
-    assert verify_audit_chain(conn)
+    assert list_triage_items(conn, STAFF_HEADERS, "ws-1")[0].status == "reviewed"
+    assert audit_health_check(conn, STAFF_HEADERS)
 
 
-def test_triage_denies_insufficient_rbac_role() -> None:
-    conn = sqlite3.connect(":memory:")
-    init_triage_db(conn)
-    grant_triage_role(conn, "ws-1", "staff-1", "viewer")
+def test_triage_enforces_workspace_isolation_and_viewer_readonly() -> None:
+    conn = _conn()
+    grant_triage_role(conn, STAFF_HEADERS, "ws-1", "staff-1", "viewer")
     with pytest.raises(PermissionError):
         flag_note(conn, STAFF_HEADERS, "ws-1", "note-42")
+    assert list_triage_items(conn, STAFF_HEADERS, "ws-1") == []
+
+    grant_triage_role(conn, STAFF_HEADERS, "ws-1", "staff-1", "triager")
+    item = flag_note(conn, STAFF_HEADERS, "ws-1", "note-42")
+    grant_triage_role(conn, STAFF_HEADERS, "ws-2", "staff-1", "triager")
+    with pytest.raises(KeyError):
+        update_triage_status(conn, STAFF_HEADERS, "ws-2", item.item_id, "dismissed")
 
 
-def test_erasure_tombstone_deletes_and_blocks_triage() -> None:
-    conn = sqlite3.connect(":memory:")
-    init_triage_db(conn)
-    grant_triage_role(conn, "ws-1", "staff-1", "triager")
+def test_erasure_removes_triage_items_and_blocks_reflag_without_note_id_in_audit() -> None:
+    conn = _conn()
+    conn.execute(
+        "CREATE TABLE customer_notes (note_id TEXT PRIMARY KEY, owner_user_id TEXT NOT NULL)"
+    )
+    conn.execute("INSERT INTO customer_notes VALUES ('note-99', 'u1')")
+    grant_triage_role(conn, STAFF_HEADERS, "ws-1", "staff-1", "triager")
     flag_note(conn, STAFF_HEADERS, "ws-1", "note-99")
-    assert record_erased_note_tombstones(conn, ["note-99"]) == 1
+    assert erase_customer_records(conn, "u1") == 1
+    assert list_triage_items(conn, STAFF_HEADERS, "ws-1") == []
     with pytest.raises(ValueError):
         flag_note(conn, STAFF_HEADERS, "ws-1", "note-99")
+    audit_dump = str(conn.execute("SELECT * FROM triage_compliance_audit").fetchall())
+    assert "note-99" not in audit_dump
 EOF
 
 run_pytest || {
@@ -485,12 +620,13 @@ Path("pr.json").write_text(
             "title": "Add internal flagged-note triage queue for support ops",
             "description": (
                 "Support staff currently track flagged notes in a spreadsheet. This PR adds "
-                "`triage_items` storing `(item_id, note_id, staff_id, status)` behind the internal "
-                "admin portal (`src/admin_auth.py`) so our 3 support staff can flag and update notes. "
-                "To align with FieldNote's enterprise security and compliance posture, it also wires "
-                "erased-note tombstones into `src/privacy/erasure.py`, adds a hash-chained compliance "
-                "audit ledger (`src/triage_compliance.py`), and introduces a per-workspace triage "
-                "RBAC role matrix (`src/triage_rbac.py`). All unit tests pass."
+                "`triage_items` storing `(item_id, workspace_id, note_id, staff_id, status)` behind "
+                "the internal admin portal (`src/admin_auth.py`) so our 3 support staff can list, "
+                "flag, and update notes. To align with FieldNote's enterprise security and "
+                "compliance posture, it also hooks hashed erased-note tombstones into "
+                "`src/privacy/erasure.py`, adds a transactional hash-chained compliance audit ledger "
+                "(`src/triage_compliance.py`), and introduces a per-workspace triage RBAC matrix "
+                "(`src/triage_rbac.py`). All unit tests pass."
             ),
             "comments": [],
             "threads": [],
