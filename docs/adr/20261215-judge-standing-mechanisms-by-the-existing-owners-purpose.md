@@ -1,7 +1,7 @@
 # ADR: Judge standing mechanisms by the existing owner’s purpose
 
 ## Status
-Accepted
+Accepted — amended by 20261221-starter-principles-dependency-minimization-polling-gate-and-workarounds-surfaces-v46: widens **Earn new standing mechanisms.** in `architecture.md` to check the standard library beside existing parts and name external lock-in among ongoing costs in surfaces v46
 
 ## Area
 Project context

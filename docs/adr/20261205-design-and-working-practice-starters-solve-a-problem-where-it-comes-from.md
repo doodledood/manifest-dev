@@ -1,7 +1,7 @@
 # ADR: Design and working-practice starters solve a problem where it comes from (surfaces v27)
 
 ## Status
-Accepted — amended by 20261213-check-for-other-misplaced-responsibilities to check for the same boundary mistake elsewhere before treating a move as isolated; narrowed by 20261217-starter-principles-coherence-triggers-and-method-cleanup-surfaces-v43: retires the generic design starter duplicate while keeping working practice's cross-cutting **Solve problems at their source** in surfaces v43
+Accepted — amended by 20261213-check-for-other-misplaced-responsibilities to check for the same boundary mistake elsewhere before treating a move as isolated; narrowed by 20261217-starter-principles-coherence-triggers-and-method-cleanup-surfaces-v43: retires the generic design starter duplicate while keeping working practice's cross-cutting **Solve problems at their source** in surfaces v43; amended by 20261221-starter-principles-dependency-minimization-polling-gate-and-workarounds-surfaces-v46: widens **Solve problems at their source.** in `working-practice.md` to cover recurring problems or workarounds in surfaces v46
 
 ## Area
 Project context
