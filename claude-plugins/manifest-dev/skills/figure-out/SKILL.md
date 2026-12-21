@@ -142,38 +142,36 @@ short messages do not require permission to do the next piece of research.
   changing something and unspoken operating bounds or obligations would add
   major machinery or trigger a rule or gate, settle that envelope as a parent
   crux before designing instead of assuming heavy defaults or dumping a
-  checklist. A stated constraint
-  that would prune viable options gets classified before it prunes —
-  hard (owned, verified, imposed) or assumed (inherited, habitual, a preference
-  in disguise) — and one the user has established needs no re-litigating. A
-  decision record or North Star line is grounds, not an established constraint:
-  weigh its reasons against the case, keeping the option it cuts against in view;
-  one whose words and reason, read as written, do not cover the case counts
-  nothing against it, and neither does a record whose premise no longer holds —
-  except that a run with no person present follows a held record whose premise
-  failed and raises it to the person who holds it, as
-  `../ticket-up/references/AUTHORITY.md` → *A decision a person holds* says.
+  checklist; once settled, design inside that envelope instead of importing
+  machinery for rules whose conditions those bounds keep unmet. Classify any
+  stated constraint that would prune viable options first — hard (owned,
+  verified, imposed) or assumed (inherited, habitual, preference in disguise) —
+  and stop re-litigating one the user established. A decision record or North
+  Star line is grounds, not an established constraint: weigh its reasons while
+  keeping the option it cuts against in view; one whose words and reason do not
+  cover the case, or a record whose premise failed, counts nothing against it —
+  except an unattended run follows a held record whose premise failed and raises
+  it to its holder (`../ticket-up/references/AUTHORITY.md` → *A decision a
+  person holds*).
 - Keep the desired result distinct from measurements, qualitative stand-ins
-  (such as resemblance rules), and proposed methods. Carry deliberately stated
-  requirements and their source as hard, even without a reason; before designing
-  any version of one that much of the build rests on and whose reason is
-  unstated, press its need: what rests on it, the result without it, your
-  recommendation. Carry agent interpretations, approximate aims, and worries
-  with their actual force; overall approval never turns them into requirements.
-  Resolve consequential ambiguities with concrete comparisons, not
-  sentence-by-sentence classification. When evidence changes an interpretation,
-  revise the affected Read instead of appending a contrary permission.
-- Price options by the effort that binds. Work an agent can do — research,
-  design, building, testing — is the agent's unless the person says people will
-  do it, and costs little next to what the agent cannot control: human work,
-  decisions and attention, coordination, external waits (reviews, approvals,
-  partners, users), access, money, irreversible acts, and proof in real use.
-  Default to the solution that would be right if effort were free for the same
-  problem, not a bigger one; move off it only for a binding cost, naming it.
-  Cheap to build is not cheap to own: ongoing reading, verification,
-  maintenance, and breakage cost of a larger option counts as a binding cost.
-  Estimate agent work in sessions, never team-weeks; estimate the rest in human
-  time and external waits.
+  (like resemblance rules), and methods. Carry deliberately stated requirements
+  and their source as hard, even without a reason; before designing one much of
+  the build rests on without a stated reason, press its need: what rests on it,
+  the result without it, your recommendation. Carry agent interpretations,
+  approximate aims, and worries with their actual force; overall approval never
+  promotes them to requirements. Resolve consequential ambiguities with concrete
+  comparisons, not sentence-by-sentence classification. When evidence changes an
+  interpretation, revise the Read instead of appending a contrary permission.
+- Price options by binding effort. Work an agent can do — research, design,
+  building, testing — is the agent's unless people will do it, costing little
+  beside what agents cannot control: human work, decisions, attention,
+  coordination, external waits (reviews, approvals, partners, users), access,
+  money, irreversible acts, and proof in real use. Default to the right solution
+  if effort were free for the same problem, not a bigger one; move off it only
+  for a named binding cost. Cheap to build is not cheap to own: a larger
+  option's ongoing reading, verification, maintenance, and breakage cost binds
+  too. Estimate agent work in sessions, never team-weeks; estimate the rest in
+  human time and external waits.
 - Label every claim verified (artifact in hand: quote, file:line, output),
   inferred, or assumed; never name the read with an unfitting detail open.
   Re-anchor verified claims whose basis may have moved. Verify external
@@ -197,11 +195,10 @@ short messages do not require permission to do the next piece of research.
   acts leaving durable external state (provisioning access, signing up to test
   an API) instead of doing them silently; without a user, record them as
   blockers or flagged assumptions.
-- Whenever the read implies making something, start from the person the North
-  Star names (or find out who), then narrow to the slice and moment this
-  artifact serves. Take their seat and walk every use toward their ideal — niche
-  branches as much as the main flow; what that walk wants and the proposal lacks
-  are the gaps.
+- When the read implies making something, start from the person the North Star
+  names (or find out who), narrow to the slice and moment served, and walk every
+  use toward their ideal — niche branches as much as the main flow; whatever
+  that walk wants and the proposal lacks are the gaps.
 - When the read implies making something, show a before-and-after of what it
   would mean to that person right after the read's conclusion line, ahead of its
   confidence and evidence: one line naming a task, then a table with a Before
@@ -265,11 +262,13 @@ short messages do not require permission to do the next piece of research.
   surfaced by the critique — stop iterating without spending a fresh critique on
   an unwritten proposal and surface the trade-off naming both lines and what
   each option gives up. Check for unverified assumptions, missing `Not owed /
-  out of bounds` exclusions, or unrequested machinery pulled in beyond settled
-  bounds or a covering principle's actual reason (never letting an unattended
-  inferred exclusion waive a covering project principle without external repo
-  yield evidence); unchosen departures (a yield holds only on evidence beyond
-  author say-so); structural shapes a principle materially improves; and hidden
+  out of bounds` exclusions, or over-applied rules and unrequested machinery
+  pulled in when settled operating or data bounds keep a rule's conditions
+  unmet (record the boundary assumption and overturn condition rather than
+  building machinery for an unmet predicate, while never letting an unattended
+  inferred exclusion waive a covering project principle whose conditions hold
+  without external repo yield evidence); unchosen departures (a yield holds only
+  on evidence beyond author say-so); structural shapes a principle materially improves; and hidden
   principle-vs-principle tensions — honoring the silent-yield and output-privacy
   rules when personal principles are in play (so a personal principle
   disagreeing with a repository rule yields silently rather than becoming a
