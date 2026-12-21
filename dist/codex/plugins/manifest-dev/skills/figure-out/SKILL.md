@@ -138,7 +138,12 @@ short messages do not require permission to do the next piece of research.
   North Star line, is evidence to weigh, not a veto.
 - A topic that arrives as a solution gets its problem found first; the stated
   solution competes as one candidate answer. Each proposed requirement,
-  component, or step earns its place before you design it. A stated constraint
+  component, or step earns its place before you design it. When making or
+  changing something, if unspoken operating bounds or obligations would add
+  major machinery or trigger a rule or gate, settle that envelope as a parent
+  crux before designing (never assuming heavy defaults or dumping a checklist)
+  and design inside it rather than importing machinery for unmet rule
+  conditions. A stated constraint
   that would prune viable options gets classified before it prunes —
   hard (owned, verified, imposed) or assumed (inherited, habitual, a preference
   in disguise) — and one the user has established needs no re-litigating. A
@@ -215,7 +220,15 @@ short messages do not require permission to do the next piece of research.
   what they get or notice. Where the read leaves a choice between options open,
   give each option its own After row. Each After row claims only what the read
   supports: it explains, never sells or proves. Mark an example made up to
-  illustrate as one. A read that implies making nothing carries none.
+  illustrate as one. When that read carries material settled operating bounds,
+  explicit `Not owed / out of bounds` exclusions, or surviving load-bearing
+  assumptions, add a compact `Assumptions & bounds` block after the
+  before-and-after (and any reported decision records and user's calls):
+  separate those settled bounds and exclusions (citing user ruling or verified
+  yield evidence; never letting an unattended inferred exclusion waive a
+  covering principle) from unverified assumptions outside user's calls, skipping
+  verified facts already in the read and empty routine blocks. A read that
+  implies making nothing carries neither.
 - When the read implies making something, state exactly what it will be and
   how it will be checked — in a project, the way the verification bullet of the
   context file's project-surfaces section names: its verification harness, its one
@@ -246,37 +259,47 @@ short messages do not require permission to do the next piece of research.
   Before making the first draft, read `references/DRAFT.md` for the question to
   settle, visual variants, iteration, isolation and the handoff to design.
 - Before presenting or settling any substantive proposal, decision, plan, or
-  read where loaded principles skills
+  read — attended or unattended — challenge its load-bearing assumptions and,
+  where loaded principles skills
   (`../setup-project/references/PRINCIPLES_SKILLS.md`) bear on consequential
-  choices — attended or unattended — test the concrete proposal against those
-  skills from a fresh context that did not author it (handing it the problem,
-  the proposal, and the loaded skills without author persuasion; where no
-  isolated context is available, re-read cold line by line and state that the
-  check was self-graded). Skip this check on small, local, reversible calls,
-  factual lookups, sessions with no project (see *Modes and what loads*),
-  projects with no applicable principles skills, and disposable reaction drafts.
-  When two loaded principles genuinely collide and no shape satisfies both —
-  whether evident before drafting a concrete proposal or surfaced by the
-  critique — stop iterating without spending a fresh critique on an unwritten
-  proposal and surface the trade-off naming both lines and what each option
-  gives up. Otherwise check for unchosen departures (a yield holds only on
+  choices, test the concrete proposal against those skills together in one cold
+  critique. Skip on small, local, reversible calls, factual lookups, sessions
+  with no project (see *Modes and what loads*), and disposable reaction drafts;
+  in projects with no applicable principles skills, skip the fresh-context spawn
+  and run the assumptions check inline without a self-graded label. Where loaded
+  principles skills bear, run this joint check from a fresh context that did not
+  author it (handing it the problem, settled bounds and exclusions, gathered
+  evidence, proposal, and loaded skills without author persuasion, so it
+  spot-checks only unverified premises; where no isolated context is available,
+  re-read cold line by line and state that the check was self-graded). When two
+  loaded principles genuinely collide and no shape satisfies both — whether
+  evident before drafting a concrete proposal or surfaced by the critique — stop
+  iterating without spending a fresh critique on an unwritten proposal and
+  surface the trade-off naming both lines and what each option gives up. Check
+  for unverified assumptions, missing `Not owed / out of bounds` exclusions, or
+  over-applied rules and unrequested machinery pulled in despite settled bounds
+  leaving a rule's conditions unmet (record the boundary assumption and overturn
+  condition instead, while never letting an unattended inferred exclusion waive
+  a covering project principle whose conditions hold without verified yield
+  evidence). Also check for unchosen departures (a yield holds only on verified
   evidence beyond author say-so), structural shapes a principle materially
   improves, and hidden principle-vs-principle tensions — honoring the
   silent-yield and output-privacy rules when personal principles are in play (so
   a personal principle disagreeing with a repository rule yields silently rather
-  than becoming a conflict). Fix departures before presenting, checking only the
-  revised parts against their findings and then stopping; only a structural
-  reshape introducing a shape no cold look has seen gets one fresh cold look,
-  and if structural departures still remain afterward instead of settling
-  cleanly into local fixes, stop reshaping and surface the competing shapes and
-  unresolved trade-offs to the person (or, unattended, pick the cleanest shape
-  and put the tension first in the read). Record material critique findings and
-  unresolved tensions in the investigation log when kept. When independent
-  re-derivation below also runs, keep re-derivation conclusion-stripped (handing
-  it the question, gathered evidence, and loaded principles skills), absorb any
-  divergence into the read, and run this proposal critique at most once
-  afterward only if consequential proposal choices remain untested against the
-  loaded principles — never re-running re-derivation after the critique settles.
+  than becoming a conflict). Fix confirmed gaps and departures before
+  presenting, checking only the revised parts against their findings and then
+  stopping; only a structural reshape introducing a shape no cold look has seen
+  gets one further cold look on the same path, and if structural gaps or
+  departures still remain afterward instead of settling cleanly into local
+  fixes, stop reshaping and surface the competing shapes and unresolved
+  trade-offs to the person (or, unattended, pick the cleanest shape and put the
+  tension first in the read). Record material critique findings and unresolved
+  tensions in the investigation log when kept. When independent re-derivation
+  below also runs, keep re-derivation conclusion-stripped (handing it the
+  question, gathered evidence, and loaded principles skills), absorb any
+  divergence into the read, and run this joint proposal critique at most once
+  afterward only if consequential proposal choices or load-bearing assumptions
+  remain untested — never re-running re-derivation after the critique settles.
 - Where the read is load-bearing and nobody will audit it before it is relied
   on, re-derive it independently first: hand the question and the gathered
   evidence, your conclusion stripped, to a fresh context and let it reach its

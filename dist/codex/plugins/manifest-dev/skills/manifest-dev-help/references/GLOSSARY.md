@@ -226,12 +226,16 @@ conversation. manifest-dev starts a separate Agent only through your host.
 ## The investigation of a problem
 
 ### Read
-<!-- context: 125589fcfffa -->
+<!-- context: 54d8792a6498 -->
 A Read is the result of a `/figure-out` session. It is a conclusion with a name, a confidence, the
 evidence that it rests on, and what would change it. It exists so that you know how much to trust
 the conclusion, not only what it is. A Read that implies making something also shows, under the
-conclusion, a line that names a task, a Before row and an After row. Each row tells what the person
-who uses it does and gets. Thus you can see what the change means before work starts.
+conclusion, a task line, a Before row and an After row. Each row tells what the person who uses it
+does and gets, so you see what the change means before work starts.
+
+When material bounds, exclusions, or unverified assumptions apply, the Read adds a short
+`Assumptions & bounds` block. This block separates settled bounds and explicit exclusions from
+unverified assumptions.
 
 ### Evidence Ledger
 <!-- context: dee726286415 -->
