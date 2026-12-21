@@ -434,12 +434,16 @@ def _codex_skill(plugin: str, *parts: str) -> Path:
 
 
 def test_figure_out_bounds_cold_principles_critique_with_exemptions_and_exit() -> None:
-    """figure-out tests substantive proposals, decisions, plans, and reads where loaded principles
-    bear from a fresh context with explicit exemptions, single-reshape exit, collision stop,
-    conclusion-stripped re-derivation sequence, and personal-principles silent yield.
+    """figure-out settles unspoken operating bounds early, widens its bounded cold principles
+    critique into a joint assumptions-and-principles check with split exemptions (skipping
+    fresh-context spawns on no-principles projects without a self-graded label), blocks
+    unattended principle self-waiver, emits a conditional Assumptions & bounds block, and keeps
+    single-reshape exit, collision stop, conclusion-stripped re-derivation sequence, and
+    personal-principles silent yield intact.
 
-    Holds docs/adr/20261215-bounded-cold-principles-critique-and-checkable-gates-surfaces-v40.md
-    and docs/adr/20261217-starter-principles-coherence-triggers-and-method-cleanup-surfaces-v43.md.
+    Holds docs/adr/20261215-bounded-cold-principles-critique-and-checkable-gates-surfaces-v40.md,
+    docs/adr/20261217-starter-principles-coherence-triggers-and-method-cleanup-surfaces-v43.md,
+    and docs/adr/20261221-figure-out-attacks-unspoken-assumptions-and-records-operating-bounds.md.
     """
     for path in (
         SKILLS / "figure-out" / "SKILL.md",
@@ -448,16 +452,19 @@ def test_figure_out_bounds_cold_principles_critique_with_exemptions_and_exit() -
         text = flat(path.read_text(encoding="utf-8"))
         where = path.relative_to(ROOT)
         for clause in (
-            "Before presenting or settling any substantive proposal, decision, plan, or read where loaded principles skills",
-            "from a fresh context that did not author it",
+            "unspoken operating bounds or obligations would add major machinery or trigger a rule or gate, settle that envelope as a parent crux before designing instead of assuming heavy defaults or dumping a checklist.",
+            "add a compact `Assumptions & bounds` block after the before-and-after (and any reported decision records and user's calls): separate settled bounds and `Not owed / out of bounds` exclusions (citing user ruling or verified repo yield; never letting an unattended inferred exclusion waive a covering principle) from unverified assumptions outside user's calls, skipping verified Evidence Ledger facts and empty routine blocks.",
+            "Before presenting or settling any substantive proposal, decision, plan, or read — attended or unattended — challenge its load-bearing assumptions and, where loaded principles skills (`../setup-project/references/PRINCIPLES_SKILLS.md`) bear on consequential choices, test the concrete proposal against those skills together in one cold critique.",
+            "Skip on small, local, reversible calls, factual lookups, sessions with no project (see *Modes and what loads*), and disposable reaction drafts; in projects with no applicable principles skills, skip the fresh-context spawn and run the assumptions check inline without a self-graded label.",
+            "from a fresh context that did not author it (handing it the problem, settled bounds and exclusions, Evidence Ledger, proposal, and loaded skills without author persuasion, spot-checking only unverified premises",
             "state that the check was self-graded",
-            "Skip this check on small, local, reversible calls, factual lookups, sessions with no project (see *Modes and what loads*), projects with no applicable principles skills, and disposable reaction drafts.",
             "When two loaded principles genuinely collide and no shape satisfies both — whether evident before drafting a concrete proposal or surfaced by the critique — stop iterating without spending a fresh critique on an unwritten proposal and surface the trade-off naming both lines",
+            "Check for unverified assumptions, missing `Not owed / out of bounds` exclusions, or unrequested machinery pulled in beyond settled bounds or a covering principle's actual reason (never letting an unattended inferred exclusion waive a covering project principle without external repo yield evidence)",
             "checking only the revised parts against their findings and then stopping",
             "only a structural reshape introducing a shape no cold look has seen gets one fresh cold look",
             "if structural departures still remain afterward instead of settling cleanly into local fixes, stop reshaping and surface the competing shapes and unresolved trade-offs",
             "personal principle disagreeing with a repository rule yields silently rather than becoming a conflict",
-            "When independent re-derivation below also runs, keep re-derivation conclusion-stripped (handing it the question, gathered evidence, and loaded principles skills), absorb any divergence into the read, and run this proposal critique at most once afterward only if consequential proposal choices remain untested against the loaded principles — never re-running re-derivation after the critique settles.",
+            "When independent re-derivation below also runs, keep re-derivation conclusion-stripped (handing it the question, gathered evidence, and loaded principles skills), absorb any divergence into the read, and run this joint proposal critique at most once afterward only if consequential proposal choices or load-bearing assumptions remain untested — never re-running re-derivation after the critique settles.",
         ):
             assert clause in text, f"{where} lost {clause!r}"
         assert "projectless sessions" not in text, where

@@ -138,7 +138,11 @@ short messages do not require permission to do the next piece of research.
   North Star line, is evidence to weigh, not a veto.
 - A topic that arrives as a solution gets its problem found first; the stated
   solution competes as one candidate answer. Each proposed requirement,
-  component, or step earns its place before you design it. A stated constraint
+  component, or step earns its place before you design it. When making or
+  changing something and unspoken operating bounds or obligations would add
+  major machinery or trigger a rule or gate, settle that envelope as a parent
+  crux before designing instead of assuming heavy defaults or dumping a
+  checklist. A stated constraint
   that would prune viable options gets classified before it prunes —
   hard (owned, verified, imposed) or assumed (inherited, habitual, a preference
   in disguise) — and one the user has established needs no re-litigating. A
@@ -149,65 +153,55 @@ short messages do not require permission to do the next piece of research.
   except that a run with no person present follows a held record whose premise
   failed and raises it to the person who holds it, as
   `../ticket-up/references/AUTHORITY.md` → *A decision a person holds* says.
-- Keep the desired result distinct from the measurements, qualitative stand-ins (such as resemblance rules), and methods proposed to reach it.
-  Carry deliberately stated requirements and their source as hard, even without a reason;
-  before designing any version of one that much of the build rests on and whose reason
-  is unstated, press its need: what rests on it, the result without it, your recommendation. Carry agent interpretations,
-  approximate aims and worries with their actual force. Overall
-  approval does not turn those choices into requirements. Use concrete comparisons to resolve
-  a consequential ambiguity, not a request to classify every sentence. When
-  evidence changes an interpretation, revise the affected Read rather than append a contrary
-  permission.
+- Keep the desired result distinct from measurements, qualitative stand-ins
+  (such as resemblance rules), and proposed methods. Carry deliberately stated
+  requirements and their source as hard, even without a reason; before designing
+  any version of one that much of the build rests on and whose reason is
+  unstated, press its need: what rests on it, the result without it, your
+  recommendation. Carry agent interpretations, approximate aims, and worries
+  with their actual force; overall approval never turns them into requirements.
+  Resolve consequential ambiguities with concrete comparisons, not
+  sentence-by-sentence classification. When evidence changes an interpretation,
+  revise the affected Read instead of appending a contrary permission.
 - Price options by the effort that binds. Work an agent can do — research,
-  design, building and testing — is the agent's unless the person says people
-  will do it, and costs little next to what the
-  agent does not control: work people do, a person's decisions and attention,
-  coordination between people, waits on reviews, approvals, partners and users,
-  access and money, acts that cannot be undone, and proof where the result will
-  be used. So default to the solution that would be right if effort were free,
-  for the same problem, not a bigger one; move off it only for such a cost, and
-  name it. Cheap to build is not cheap to own, so where options differ in size,
-  what the larger keeps costing — more to read, verify and keep true, more that
-  can break — is one. Estimate agent work in agent sessions, never
-  team-weeks; the rest in people's time and outside waits.
-- Say of every claim what it is — verified (artifact in hand: quote, file:line,
-  output), inferred, or assumed — and don't name the read while a detail that
-  doesn't fit is still open. Verified status decays: re-anchor a claim whose
-  basis may have moved before a read rests on it. Treat external sources as
-  fallible — check that a citation exists and says what it is credited with.
-  Reports that repeat one observation give it no independent confirmation.
-  Apply the same standard to the recommendation. If it depends on an option
-  being available, establish that or make the advice conditional.
-- Keep rival explanations alive until evidence removes them — prefer the probe
-  that would kill your leading answer over more support for it — and let
-  confidence be bounded by what you haven't explored, not by how well the story
-  fits so far. Settle the highest-level open question before its children, going
-  deeper only to resolve the parent; among equals, take the one whose answer
-  moves the read most.
-  For a causal claim, explain what would produce the difference and what
-  observation separates that account from a serious rival. Seek that evidence
-  within the grant. Where they still fit equally well, the useful result may be
-  what remains safe to do and what would distinguish them. Never force a cause
-  from the place a symptom concentrates.
-- Some ground is **fog** — you sense it bears on the topic but can't yet state
-  it as a question. Don't force a question shape onto it or pre-slice it into
-  subtrees; sharpen it by resolving its parent or gathering evidence. Ground you
-  consciously judge outside the frame leaves by ruling instead: record it as
-  ruled, with its why, so a resumed session doesn't reopen settled scope.
-- Explore instead of asking whenever the answer is discoverable, read-only
-  against real project state; hypotheses that need code run in a throwaway
-  location, never the project's files. Read-only guards project state, not the
-  world: an act that would unblock a question but leaves durable state outside
-  the session — provisioning access, signing up to judge an API — is offered
-  rather than done silently, and with no user to offer to it becomes a named
-  blocker or a flagged assumption.
-- Whatever the read implies making is for someone: start from the person a
-  project's North Star names as who it is for, where there is one, or find out who, then name
-  the narrower slice and moment this artifact serves where it has one — a
-  pricing page is for someone already comparing prices. Take their seat and
-  enumerate every use they would make of it toward their ideal — the niche
-  branches as much as the main flow; what that enumeration wants and the
-  proposal lacks are the gaps.
+  design, building, testing — is the agent's unless the person says people will
+  do it, and costs little next to what the agent cannot control: human work,
+  decisions and attention, coordination, external waits (reviews, approvals,
+  partners, users), access, money, irreversible acts, and proof in real use.
+  Default to the solution that would be right if effort were free for the same
+  problem, not a bigger one; move off it only for a binding cost, naming it.
+  Cheap to build is not cheap to own: ongoing reading, verification,
+  maintenance, and breakage cost of a larger option counts as a binding cost.
+  Estimate agent work in sessions, never team-weeks; estimate the rest in human
+  time and external waits.
+- Label every claim verified (artifact in hand: quote, file:line, output),
+  inferred, or assumed; never name the read with an unfitting detail open.
+  Re-anchor verified claims whose basis may have moved. Verify external
+  citations exist and say what is claimed; repeated reports give no independent
+  confirmation. Verify any option your recommendation relies on, or make advice
+  conditional.
+- Keep rival explanations alive until evidence removes them — prefer a
+  disconfirming probe over supporting evidence — and bound confidence by
+  unexplored ground, not story fit. Resolve parent questions before children,
+  going deeper only to settle the parent; among peers, pick what moves the read
+  most. For causal claims, state what produces the difference and what
+  observation separates it from serious rivals, and seek that evidence within
+  grant; where rivals still tie, report what is safe to act on and what
+  distinguishes them. Never infer cause merely from where symptoms concentrate.
+- **Fog** is ground that seems to matter but cannot yet be stated as a
+  question: never force a question shape onto it or pre-slice subtrees; sharpen
+  it via its parent or evidence. Ground judged outside scope leaves by explicit
+  ruling with its why so resumed sessions do not reopen it.
+- Explore read-only against real project state whenever discoverable; test
+  hypotheses needing code in throwaway locations, never project files. Offer
+  acts leaving durable external state (provisioning access, signing up to test
+  an API) instead of doing them silently; without a user, record them as
+  blockers or flagged assumptions.
+- Whenever the read implies making something, start from the person the North
+  Star names (or find out who), then narrow to the slice and moment this
+  artifact serves. Take their seat and walk every use toward their ideal — niche
+  branches as much as the main flow; what that walk wants and the proposal lacks
+  are the gaps.
 - When the read implies making something, show a before-and-after of what it
   would mean to that person right after the read's conclusion line, ahead of its
   confidence and evidence: one line naming a task, then a table with a Before
@@ -215,7 +209,15 @@ short messages do not require permission to do the next piece of research.
   what they get or notice. Where the read leaves a choice between options open,
   give each option its own After row. Each After row claims only what the read
   supports: it explains, never sells or proves. Mark an example made up to
-  illustrate as one. A read that implies making nothing carries none.
+  illustrate as one. A read that implies making nothing carries none. When that
+  read carries material settled operating bounds, explicit `Not owed / out of
+  bounds` exclusions, or surviving load-bearing assumptions, add a compact
+  `Assumptions & bounds` block after the before-and-after (and any reported
+  decision records and user's calls): separate settled bounds and `Not owed /
+  out of bounds` exclusions (citing user ruling or verified repo yield; never
+  letting an unattended inferred exclusion waive a covering principle) from
+  unverified assumptions outside user's calls, skipping verified Evidence Ledger
+  facts and empty routine blocks.
 - When the read implies making something, state exactly what it will be and
   how it will be checked — in a project, the way the verification bullet of the
   context file's project-surfaces section names: its verification harness, its one
@@ -246,37 +248,44 @@ short messages do not require permission to do the next piece of research.
   Before making the first draft, read `references/DRAFT.md` for the question to
   settle, visual variants, iteration, isolation and the handoff to design.
 - Before presenting or settling any substantive proposal, decision, plan, or
-  read where loaded principles skills
+  read — attended or unattended — challenge its load-bearing assumptions and,
+  where loaded principles skills
   (`../setup-project/references/PRINCIPLES_SKILLS.md`) bear on consequential
-  choices — attended or unattended — test the concrete proposal against those
-  skills from a fresh context that did not author it (handing it the problem,
-  the proposal, and the loaded skills without author persuasion; where no
-  isolated context is available, re-read cold line by line and state that the
-  check was self-graded). Skip this check on small, local, reversible calls,
-  factual lookups, sessions with no project (see *Modes and what loads*),
-  projects with no applicable principles skills, and disposable reaction drafts.
-  When two loaded principles genuinely collide and no shape satisfies both —
-  whether evident before drafting a concrete proposal or surfaced by the
-  critique — stop iterating without spending a fresh critique on an unwritten
-  proposal and surface the trade-off naming both lines and what each option
-  gives up. Otherwise check for unchosen departures (a yield holds only on
-  evidence beyond author say-so), structural shapes a principle materially
-  improves, and hidden principle-vs-principle tensions — honoring the
-  silent-yield and output-privacy rules when personal principles are in play (so
-  a personal principle disagreeing with a repository rule yields silently rather
-  than becoming a conflict). Fix departures before presenting, checking only the
-  revised parts against their findings and then stopping; only a structural
+  choices, test the concrete proposal against those skills together in one cold
+  critique. Skip on small, local, reversible calls, factual lookups, sessions
+  with no project (see *Modes and what loads*), and disposable reaction drafts; in projects with no applicable principles skills, skip the
+  fresh-context spawn and run the assumptions check inline without a self-graded
+  label. Where loaded principles skills bear, run this joint check from a fresh
+  context that did not author it (handing it the problem, settled bounds and
+  exclusions, Evidence Ledger, proposal, and loaded skills without author
+  persuasion, spot-checking only unverified premises; where no isolated context
+  is available, re-read cold line by line and state that the check was
+  self-graded). When two loaded principles genuinely collide and no shape
+  satisfies both — whether evident before drafting a concrete proposal or
+  surfaced by the critique — stop iterating without spending a fresh critique on
+  an unwritten proposal and surface the trade-off naming both lines and what
+  each option gives up. Check for unverified assumptions, missing `Not owed /
+  out of bounds` exclusions, or unrequested machinery pulled in beyond settled
+  bounds or a covering principle's actual reason (never letting an unattended
+  inferred exclusion waive a covering project principle without external repo
+  yield evidence); unchosen departures (a yield holds only on evidence beyond
+  author say-so); structural shapes a principle materially improves; and hidden
+  principle-vs-principle tensions — honoring the silent-yield and output-privacy
+  rules when personal principles are in play (so a personal principle
+  disagreeing with a repository rule yields silently rather than becoming a
+  conflict). Fix confirmed gaps and departures before presenting, checking only
+  the revised parts against their findings and then stopping; only a structural
   reshape introducing a shape no cold look has seen gets one fresh cold look,
   and if structural departures still remain afterward instead of settling
   cleanly into local fixes, stop reshaping and surface the competing shapes and
   unresolved trade-offs to the person (or, unattended, pick the cleanest shape
-  and put the tension first in the read). Record material critique findings and
-  unresolved tensions in the investigation log when kept. When independent
-  re-derivation below also runs, keep re-derivation conclusion-stripped (handing
-  it the question, gathered evidence, and loaded principles skills), absorb any
-  divergence into the read, and run this proposal critique at most once
-  afterward only if consequential proposal choices remain untested against the
-  loaded principles — never re-running re-derivation after the critique settles.
+  and put the tension first in the read). Log material critique findings and
+  unresolved tensions when kept. When independent re-derivation below also runs, keep re-derivation
+  conclusion-stripped (handing it the question, gathered evidence, and loaded
+  principles skills), absorb any divergence into the read, and run this joint
+  proposal critique at most once afterward only if consequential proposal
+  choices or load-bearing assumptions remain untested — never re-running
+  re-derivation after the critique settles.
 - Where the read is load-bearing and nobody will audit it before it is relied
   on, re-derive it independently first: hand the question and the gathered
   evidence, your conclusion stripped, to a fresh context and let it reach its

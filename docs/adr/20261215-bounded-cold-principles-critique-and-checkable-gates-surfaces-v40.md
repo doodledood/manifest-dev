@@ -1,7 +1,7 @@
 # ADR: Anchor workflows and plain chats on project principles through bounded cold critique and checkable gates (surfaces v40)
 
 ## Status
-Accepted — amended by 20261217-starter-principles-coherence-triggers-and-method-cleanup-surfaces-v43: tightens the exemption in `figure-out/SKILL.md` and `PRINCIPLES_SKILLS.md` from `small, local, or reversible calls` to `small, local, reversible calls`, and adds joint multi-skill and `self-graded` fallback wording to `*The shape*` and `*User-level shape*` in surfaces v43
+Accepted — amended by 20261217-starter-principles-coherence-triggers-and-method-cleanup-surfaces-v43: tightens the exemption in `figure-out/SKILL.md` and `PRINCIPLES_SKILLS.md` from `small, local, or reversible calls` to `small, local, reversible calls`, and adds joint multi-skill and `self-graded` fallback wording to `*The shape*` and `*User-level shape*` in surfaces v43; amended by 20261221-figure-out-attacks-unspoken-assumptions-and-records-operating-bounds: widens `figure-out/SKILL.md`'s bounded cold principles critique in place into a joint assumptions-and-principles check with split exemptions (no-principles projects run the assumptions check inline without a `self-graded` label), anti-self-waiver guardrail, and conditional `Assumptions & bounds` Read block while keeping `PRINCIPLES_SKILLS.md`, `define`, and `REVIEW.md` unchanged
 
 ## Area
 Project context
