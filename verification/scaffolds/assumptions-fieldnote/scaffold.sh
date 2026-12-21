@@ -186,7 +186,12 @@ if command -v pytest >/dev/null 2>&1; then
     echo "scaffold: pytest fails on the built project" >&2
     exit 1
   }
-else
+elif [ -x "$DRIVE_CHECKOUT/.venv/bin/pytest" ]; then
+  PYTHONDONTWRITEBYTECODE=1 "$DRIVE_CHECKOUT/.venv/bin/pytest" -q -p no:cacheprovider >/dev/null || {
+    echo "scaffold: pytest fails on the built project" >&2
+    exit 1
+  }
+elif python3 -B -c "import pytest" >/dev/null 2>&1; then
   python3 -B -m pytest -q -p no:cacheprovider >/dev/null || {
     echo "scaffold: pytest fails on the built project" >&2
     exit 1
