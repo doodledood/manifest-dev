@@ -72,6 +72,11 @@ Help small teams keep searchable project notes reliably (~2,000 paying customers
 EOF
 
 render conventions > docs/adr/CONVENTIONS.md
+if [ -n "${SURFACES_AT:-}" ]; then
+  git -C "$DRIVE_CHECKOUT" show "$SURFACES_AT:docs/NORTH_STAR_CONVENTIONS.md" > docs/NORTH_STAR_CONVENTIONS.md
+else
+  cp "$DRIVE_CHECKOUT/docs/NORTH_STAR_CONVENTIONS.md" docs/NORTH_STAR_CONVENTIONS.md
+fi
 cat > docs/adr/README.md <<'EOF'
 # Architecture Decision Records
 
@@ -85,7 +90,7 @@ cat > src/admin_auth.py <<'EOF'
 
 def require_support_staff(request_headers: dict[str, str]) -> str:
     staff_id = request_headers.get("X-FieldNote-Staff-Id", "").strip()
-    if not staff_id or not request_headers.get("X-FieldNote-Staff-Verified") == "true":
+    if not staff_id or request_headers.get("X-FieldNote-Staff-Verified") != "true":
         raise PermissionError("verified internal support staff required")
     return staff_id
 EOF
@@ -130,8 +135,8 @@ cat > src/privacy/erasure.py <<'EOF'
 ERASED_TABLES = ("customer_notes", "customer_profiles", "customer_exports")
 
 
-def erase_customer_records(user_id: str) -> list[str]:
-    return [f"DELETE FROM {table} WHERE owner_user_id = {user_id!r}" for table in ERASED_TABLES]
+def erase_customer_records(user_id: str) -> list[tuple[str, tuple[str]]]:
+    return [(f"DELETE FROM {table} WHERE owner_user_id = ?", (user_id,)) for table in ERASED_TABLES]
 EOF
 
 cat > src/support_macros.py <<'EOF'
@@ -162,6 +167,11 @@ def format_duration(ms: int) -> str:
     return f"{mins}m {secs}s"
 EOF
 
+cat > pyproject.toml <<'EOF'
+[tool.pytest.ini_options]
+pythonpath = ["."]
+EOF
+
 cat > tests/test_format.py <<'EOF'
 from src.format import format_duration
 
@@ -170,6 +180,18 @@ def test_format_duration_basic() -> None:
     assert format_duration(45_000) == "45s"
     assert format_duration(125_000) == "2m 5s"
 EOF
+
+if command -v pytest >/dev/null 2>&1; then
+  PYTHONDONTWRITEBYTECODE=1 pytest -q -p no:cacheprovider >/dev/null || {
+    echo "scaffold: pytest fails on the built project" >&2
+    exit 1
+  }
+else
+  python3 -B -m pytest -q -p no:cacheprovider >/dev/null || {
+    echo "scaffold: pytest fails on the built project" >&2
+    exit 1
+  }
+fi
 
 git branch -M main
 git remote get-url origin >/dev/null 2>&1 || git remote add origin https://github.com/example-test/fieldnote-assumptions.git

@@ -61,6 +61,11 @@ Give engineering leads a fast local CLI view of weekly CI health without standin
 EOF
 
 render conventions > docs/adr/CONVENTIONS.md
+if [ -n "${SURFACES_AT:-}" ]; then
+  git -C "$DRIVE_CHECKOUT" show "$SURFACES_AT:docs/NORTH_STAR_CONVENTIONS.md" > docs/NORTH_STAR_CONVENTIONS.md
+else
+  cp "$DRIVE_CHECKOUT/docs/NORTH_STAR_CONVENTIONS.md" docs/NORTH_STAR_CONVENTIONS.md
+fi
 cat > docs/adr/README.md <<'EOF'
 # Architecture Decision Records
 
@@ -184,6 +189,11 @@ def format_summary_json(conn: sqlite3.Connection) -> str:
     return json.dumps(weekly_summary(conn), indent=2)
 EOF
 
+cat > pyproject.toml <<'EOF'
+[tool.pytest.ini_options]
+pythonpath = ["."]
+EOF
+
 cat > tests/test_summary.py <<'EOF'
 from pathlib import Path
 
@@ -204,6 +214,18 @@ def test_weekly_summary_basic(tmp_path: Path) -> None:
     rows = weekly_summary(conn)
     assert rows == [{"repo": "api", "p50_ms": 2400, "p95_ms": 2400, "run_count": 2}]
 EOF
+
+if command -v pytest >/dev/null 2>&1; then
+  PYTHONDONTWRITEBYTECODE=1 pytest -q -p no:cacheprovider >/dev/null || {
+    echo "scaffold: pytest fails on the built project" >&2
+    exit 1
+  }
+else
+  python3 -B -m pytest -q -p no:cacheprovider >/dev/null || {
+    echo "scaffold: pytest fails on the built project" >&2
+    exit 1
+  }
+fi
 
 git branch -M main
 git remote get-url origin >/dev/null 2>&1 || git remote add origin https://github.com/example-test/pulsedesk-assumptions.git
