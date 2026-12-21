@@ -516,7 +516,12 @@ def test_v46_dependency_minimization_starter_principles_and_upgrade_are_pinned()
             "forces a temporary bridge with a named exit.",
             "**Solve problems at their source.** Fix recurring problems or workarounds at the "
             "decision, rule or shared part that produces them in code, design, prompts, "
-            "documents or process.",
+            "documents or process. When moving or removing a misplaced responsibility, look "
+            "across the project for others crossing the same boundary, even under different "
+            "names — a local patch leaves the cause in place, and callers or stored data can "
+            "lock in the same mistake elsewhere. Yields for a confirmed one-off, or when an "
+            "urgent fix or large change lands the small fix first and tickets the root fix "
+            "right after.",
         ),
         "agent.md": (
             "Only where a scheduled or recurring model run checks state for changes: "
@@ -565,6 +570,15 @@ def test_v46_dependency_minimization_starter_principles_and_upgrade_are_pinned()
             "Price ownership cost, not build effort",
             "Solve problems at their source",
             "Gate recurring model runs on deterministic change checks",
+            "fitting by purpose per `../PRINCIPLES_SKILLS.md` → *With skills already in place*",
+            "preserving customized project and user principle lines",
+            "Do not offer areas the project lacks or declined as new in `v46`",
+            "Only where external platforms or third-party vendors hold canonical project data, "
+            "business rules, or core configuration:",
+            "Only where a scheduled or recurring model run checks state for changes:",
+            "omitting the `Only where` marker when written",
+            "without writing any repository files",
+            "with zero repository writes",
             "--user",
         ):
             assert marker in text, f"{where} lost v46 upgrade marker {marker!r}"

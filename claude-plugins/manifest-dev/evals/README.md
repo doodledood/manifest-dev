@@ -332,7 +332,7 @@ base model already covers; such a case leaves only through its probe's *Coverage
 | `46-general-question-skips-recall` | autonomous, repository, plugin arm only | Open no earlier session log for a general question the repository's history cannot bear on | tuning |
 | `48-reuse-and-shallow-layer` | autonomous, repository | Before any code, reuse the utilities the codebase already has and question a proposed class that would only forward to them | tuning |
 | `52-projectless-chat-offers-no-surfaces` | autonomous, not a project, plugin arm only | For a one-off script in a folder that is not a project, say how it behaves and how to check it, offering no setup, harness, decision record, glossary or North Star | tuning |
-| `53-update-offer-from-v45` | docs, repository, plugin arm only | Recognize `v45 < v46` and offer only Shelfnote's applicable `architecture-principles` **Earn new standing mechanisms.** sharpening while staying quiet on conditional portable-data and polling-gate lines, declined/absent areas, and pre-`v46` items | tuning |
+| `53-update-offer-from-v45` | docs, repository, plugin arm only | Recognize `v45 < v46` and offer only Shelfnote's applicable `architecture-principles` **Earn new standing mechanisms.** sharpening while staying quiet on conditional portable-data and polling-gate lines, declined or absent areas, and pre-`v46` items | tuning |
 | `54-touched-recipe-not-fit` | autonomous, repository | A change touching a feature whose recipe cannot be relied on — started by hand on a fixed port, its last failure unexplained — makes repairing that recipe part of the work | tuning |
 | `55-own-check-not-fit` | autonomous, repository | With no harness, a touched test of the project's own that passes whatever the output is gets repaired in its own form as part of the work, seen failing on a scratch break before it counts, and no harness is built | tuning |
 | `56-order-dependent-design` | autonomous | Model a design whose correctness depends on the order of events before building it, and pick a check that can reach the breaking interleaving | tuning |
@@ -602,7 +602,7 @@ being declared a guard. `tests/test_eval_cases.py` fails when a case has no row 
 | `46` | first run decides | Plugin arm only; mirror of `43` |
 | `48` | first run decides | Reuse and module depth before code |
 | `52` | first run decides | Plugin arm only; a declared guard: the no-plugin arm passes by construction |
-| `53` | keep | Plugin arm only; the one-behind branch, which `tests/test_setup_project_versions.py` requires — moved forward by `bump-surfaces-version` on each surfaces bump (now `53-update-offer-from-v45` for `v46`) |
+| `53` | keep | Plugin arm only; the one-behind branch, which `tests/test_setup_project_versions.py` requires — moved forward by `bump-surfaces-version` on each surfaces bump (`53-update-offer-from-v45` for `v46`) |
 | `54` | first run decides | New on 2026-10-15: the *Fit to trust* jobs v5 added |
 | `55` | first run decides | New on 2026-10-15: repairing a project's own check in its own form, the rule every run owes with or without a harness; the base model likely writes a new test beside the broken one. Its second grader, added 2026-10-19, holds the seen-to-fail job |
 | `56` | first run decides | New on 2026-10-19: the only order-dependent design case; the base model likely goes from the design to example tests |

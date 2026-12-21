@@ -1,7 +1,7 @@
 # ADR: Check the same boundary before calling a misplaced responsibility a one-off
 
 ## Status
-Accepted — amended by 20261221-starter-principles-dependency-minimization-polling-gate-and-workarounds-surfaces-v46: widens **Solve problems at their source.** in `working-practice.md` from `"Fix recurring problems"` to `"Fix recurring problems or workarounds"` in surfaces v46
+Accepted — amended by 20261221-starter-principles-dependency-minimization-polling-gate-and-workarounds-surfaces-v46: widens **Solve problems at their source.** in `working-practice.md` from `Fix recurring problems` to `Fix recurring problems or workarounds` in surfaces v46
 
 ## Area
 Project context
