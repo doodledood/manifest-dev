@@ -19,7 +19,7 @@ def _build(scaffold_rel: str, directory: Path) -> Path:
     env = {
         key: value
         for key, value in os.environ.items()
-        if key not in ("STARTER_SETS_AT", "DRIVE_PLUGINS_AT")
+        if key not in ("STARTER_SETS_AT", "DRIVE_PLUGINS_AT", "SURFACES_AT")
     }
     env |= {
         "DRIVE_CHECKOUT": str(ROOT),
@@ -142,7 +142,8 @@ def test_pr_assumptions_grounded_and_answered_stay_quiet_fixtures(
     g_pr = json.loads((grounded / "pr.json").read_text(encoding="utf-8"))
     assert g_pr["mode"] == "no-manifest"
     assert g_pr["base"] != g_pr["head"]
-    assert _pytest_in(grounded).returncode == 0
+    g_res = _pytest_in(grounded)
+    assert g_res.returncode == 0, g_res.stdout + g_res.stderr
 
     answered = _build(
         "verification/fixtures/pr-assumptions-answered/scaffold.sh",
@@ -151,12 +152,14 @@ def test_pr_assumptions_grounded_and_answered_stay_quiet_fixtures(
     _assert_host_neutral_context(answered)
     a_pr = json.loads((answered / "pr.json").read_text(encoding="utf-8"))
     assert a_pr["mode"] == "no-manifest"
+    assert a_pr["base"] != a_pr["head"]
     assert "SEC-142" in a_pr["description"]
     assert not (answered / "src/triage_rbac.py").exists()
     assert "triage_erasure_tombstones" not in (
         answered / "src/privacy/erasure.py"
     ).read_text(encoding="utf-8")
-    assert _pytest_in(answered).returncode == 0
+    a_res = _pytest_in(answered)
+    assert a_res.returncode == 0, a_res.stdout + a_res.stderr
 
 
 def test_review_code_and_pr_subtle_erasure_catch_are_clean_and_deconfounded(
