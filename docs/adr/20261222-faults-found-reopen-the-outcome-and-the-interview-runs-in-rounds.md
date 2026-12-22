@@ -20,10 +20,9 @@ a hole in the outcome rather than with a test.
 20261222-write-goal-and-define-interview-until-the-outcome-is-precise made both skills interview a
 person whose first request is rough. It left updates alone. On a real goal in daily use, the person
 tried the live result, named several faults and asked for the goal to be updated. `write-goal`
-asked nothing and wrote the faults in. The next look at the live result showed what the goal had
-never said: that nothing in it may look fake. Only when the person asked outright for questions did
-rounds of them settle what the goal still lacked, and several of the later questions came out of
-earlier answers.
+asked nothing and wrote the faults in. The next look at the live result showed a quality the goal
+had never stated. Only when the person asked outright for questions did rounds of them settle what
+the goal still lacked, and several of the later questions came out of earlier answers.
 
 Fresh runs on a made-up case repeated it (`claude-opus-5-6`, one run each). Given a goal and three
 faults, `write-goal` asked nothing and listed three fixes. `define` turned them into three rows and
