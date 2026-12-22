@@ -88,12 +88,13 @@ the sources leave open, with your likeliest example. Ask nothing the sources alr
 leave to the agent any detail it could settle either way without the requester objecting.
 
 Go in rounds. After each reply, take the points again with what it added: an answer can open a new
-gap or pull against an earlier one. Once the outcome itself has needed a question and no point seems open,
-picture the work finished, every answer met, and the person still saying it is not right. A likely reason that
-the sources leave open is the next question; when you find none, the interview is over. Leaving one
-question to you settles that question alone. Leaving all the rest to you, or telling you to go
-ahead, also ends it: take your recommendations, say so, and stop asking. That releases nothing the
-person asked for.
+gap or pull against an earlier one. Once the outcome itself has needed a question and no point seems
+open, ask one last thing outright, with your likeliest answer, unless the person has already told
+you: with all of this met, what would still make them say it is not right? Only they know, so
+working it out for yourself does not close it. A reply that opens nothing new ends the interview.
+Leaving one question to you settles that question alone. Leaving all the rest to you, or telling you
+to go ahead, also ends it: take your recommendations, say so, and stop asking. That releases nothing
+the person asked for.
 
 A requested feature, design, method or testing routine is itself a gap when much of the work rests on
 it or goes into it, it could be done as asked and still miss the result, and nothing shows whether

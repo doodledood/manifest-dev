@@ -49,9 +49,10 @@ where the outcome depends on that very one or a wrong choice could not be undone
   the person plays, and the order of the aims includes what may be given up.
 - The skill starts the interview itself. A long conversation or an earlier agreement does not show
   that the outcome is settled.
-- It goes in rounds. It ends when a finished result that meets every answer, and that the person
-  still turns down, can no longer be pictured for a reason that would change the work. The person can
-  end it sooner by leaving the rest to the skill.
+- It goes in rounds. When no point seems open, the last question is always what would still make the
+  person turn down a result that meets every answer, unless they have said so already. A wording that
+  had the skill picture that for itself ended two runs without the answer: only the person has it.
+  The person can end the interview sooner by leaving the rest to the skill.
 - A testing routine, or a method an earlier goal collected, is asked about like any other named
   solution: wanted for itself, or for what it gives. Until now every check was protected from that
   question. What stays protected is a choice the person weighed and decided, and every limit,
@@ -72,7 +73,7 @@ now also names an earlier goal as a source, so that updating one starts the skil
   whether anything is still missing.
 - **Have a fresh reader look for missing criteria before each play-back**: an eye that did not write
   the answers — Not chosen: it adds minutes to every interview, and nothing yet shows that it finds
-  more than the skill's own last look does.
+  more than the last question to the person does.
 - **Drop methods and tests from an earlier goal without asking**: the most freedom — Not chosen:
   silence would then remove something the person meant.
 
@@ -90,9 +91,10 @@ now also names an earlier goal as a source, so that updating one starts the skil
 
 ## Enforced by
 partly — `tests/test_shared_blocks.py` holds the shared text the same in both skills; the
-`write-goal` recipe's `seen-result`, `piled-up-steps`, `settled-change` and `plain-fault` scenarios
-and the `define` recipe's `seen-result` cover asking after faults, freeing collected steps and
-staying quiet; whether an interview finds every hidden criterion stays judgment.
+`write-goal` recipe's `seen-result`, `agent-started`, `piled-up-steps`, `settled-change` and
+`plain-fault` scenarios and the `define` recipe's `seen-result` and `amend-after-faults` cover asking
+after faults, starting without being asked, freeing collected steps and staying quiet; whether an
+interview finds every hidden criterion stays judgment.
 
 ## Source
 - Session: interactive session on 2026-12-22
