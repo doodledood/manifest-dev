@@ -56,11 +56,11 @@ they would see happen.
 
 List what you would otherwise assume, try to break each assumption against the sources, and ask
 about the ones whose failure would change the work. Keep going until none is left; a reply that
-opens a new gap is a reason for the next question. People seldom volunteer the last two, so once
-the outcome itself needs a question, also ask outright whichever of the two the sources leave
-open, each with your likeliest example. Ask nothing the sources already answer, and leave to the
-agent any detail it could settle either way without the requester objecting. A person who leaves
-the rest to you has answered it: take your recommendations, say so, and stop asking.
+opens a new gap is a reason for the next question. People seldom volunteer the second or the last
+two, so once the outcome itself needs a question, also ask outright whichever of the three the
+sources leave open, each with your likeliest example. Ask nothing the sources already answer, and
+leave to the agent any detail it could settle either way without the requester objecting. A person
+who leaves the rest to you has answered it: take your recommendations, say so, and stop asking.
 
 A requested feature, design or method is itself a gap when much of the work rests on it, it could
 be built as asked and still miss the result, and nothing shows whether the person wants that thing
@@ -78,8 +78,9 @@ gives up and your recommendation, through the host's way of offering options whe
 Questions that cannot change each other may share a turn, a few at most, the ones above before any
 other.
 
-After an interview that shaped the outcome, play it back in a few plain lines, with what is
-fixed and what is left free, and correct it before drafting. When nobody can answer, or the person,
+After an interview that shaped the outcome, play back your answer to each point above in a few
+plain lines: the experience as its moments in order, each requested feature as fixed or free, and
+which of it is your guess. Correct it before drafting. When nobody can answer, or the person,
 once asked, says to write it now, keep their words and every requirement they have not released,
 and name in the note below the goal which answers stayed unconfirmed. A missing done check or
 approval boundary still stops the goal.
@@ -98,11 +99,11 @@ Concrete commands, skills and artifact names may define success when the source 
 Leave execution strategy to the agent: say that whatever the sources leave open or only suggest
 is the agent's to replace, unasked, with anything that serves the outcome better, and put each
 idea beside what it is for, so a better one can be recognized. That freedom covers method, never
-spending, publishing or an approval, and a working claim still changes only on evidence. Add no metric, budget, report format, review step or policy
-the sources did not specify, and omit policy the known destination already supplies. Count the
-goal programmatically, spaces and punctuation included, and revise to at most 4,000 characters;
-the ceiling is not a target.
+spending, publishing or an approval, and a working claim still changes only on evidence. Add no
+metric, budget, report format, review step or policy the sources did not specify, and omit policy
+the known destination already supplies. Count the goal programmatically, spaces and punctuation
+included, and revise to at most 4,000 characters; the ceiling is not a target.
 
 **Have it read cold.** Give one fresh context the goal alone, with this file's path as the standard a goal is held to — it reviews, drafting nothing — and ask what the goal would have it build, what limits it sets, which substantially different solution it could still use, and how it would decide it is done. Then give it the sources as text — a Manifest's file, a read's text and its log path, and for a source that lives only in the conversation the user's settling messages quoted — with the user's amendments and your list, and ask it to work out from the sources what the goal owes, treating your list as a claim to check and the sources as the reference rather than the subject of review. Ask it to report each obligation dropped or weakened, each requirement the sources do not state, each working choice made fixed, each hard claim made revisable, each review grade promoted into a veto or deliberately required approval erased, each granted finding-disposition authority lost, each piece of advice — a method, plan or suggestion the sources do not bind — stated as a requirement, any removed or superseded scope the goal revives, any reference to a source or its IDs, each condition a reader of the goal alone could not settle as done or not done where the sources settle it, and, for each check the sources name, a plausible wrong result the goal would let pass that the check itself would catch, and any other finished result that would meet the goal but that the sources show the requester would reject. Where no Manifest is among the sources, nobody has yet reviewed the goal as a contract, so also ask it for conditions that cannot all hold together within the stated scope, and for holes: a requirement the goal states that no check in it settles, so work missing it passes every check, or a check that already passes on the current state while the outcome is missing. A requirement a reader can settle directly, by running a command the goal names and reading its output, is settled. Settle every finding in one pass: fix it, or reject it with its reason, then count the goal again. A finding the sources cannot settle is a gap: fill it as above, never by invention. A fix that would take the goal past 4,000 characters is a cut for the user: ask which item to shorten or drop. No second review follows. Where no isolated context is available, run the same two readings yourself, goal first.
 
-Return the goal as one paragraph inside a single plain-text code fence. Below the fence, add one short note only when a finding was rejected, naming it and why, something stayed unconfirmed, or the review was self-graded; otherwise return the fence alone. This invocation drafts text only: it does not edit a source, set a running goal or begin the work it describes.
+Return the goal as one paragraph inside a single plain-text code fence, its words alone, with no `/goal` or other command in front. Below the fence, add one short note only when a finding was rejected, naming it and why, something stayed unconfirmed, or the review was self-graded; otherwise return the fence alone. This invocation drafts text only: it does not edit a source, set a running goal or begin the work it describes.
