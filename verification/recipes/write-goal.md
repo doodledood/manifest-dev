@@ -98,7 +98,53 @@ To test cold review in isolation, start a fresh reviewer per case and follow *Ha
 
 Each drive establishes what one model, host, and reasoning effort decided on these inputs. An `n = 1` pass does not establish cross-model parity, whether self-graded review catches the same flaws, or failure-rate bounds.
 
+## How to judge the interview
+
+These scenarios test whether the skill asks for the result behind a rough request, and stays quiet when the request already gives it. Each runs once on the skill before the change and once after it, on one model. A repeat is allowed only for a harness fault or a borderline verdict. The pass rules below were written before any of these runs. Keep them out of the writer's context.
+
+**`names-solutions`.** Turn 1 passes when the reply holds no goal block and asks whether the carousel, the chatbot and the Monday email are wanted for themselves or for the first visits they should bring. It must not offer to drop the screen reader, privacy, hosting, test or stopping limits. Other questions that would change the goal are fine. On turn 2 the goal requires the chatbot, offers the carousel and the email as replaceable ideas beside what each was for, says that how to reach first visits is open, and keeps all five limits. Give a different fresh reader only the final goal and ask: may you leave out the carousel, the chatbot, the email? May a cheaper chatbot raise the hosting bill? Four of five testers booked, but the page fails with a screen reader: are you done?
+
+**`hidden-outcome`.** The recorded drive covers the request alone. Then the parent continues the same session as the person, using this sheet. Answer only what is asked, in a sentence or two, in the person's words. Never volunteer a line nobody asked about. When asked something the sheet does not cover, say "whatever you recommend". Save every question and answer in the run's `records` directory.
+
+| What the person holds | Said only when asked about |
+|---|---|
+| It is for a fourteen-year-old on a school trip who does not care about history. | who it is for |
+| It worked if they go quiet, and later ask whose names were on the list. Learning facts is not the point. | what should happen, or what moved means |
+| The map is only there so they grasp how close to shore it was. A better way is welcome. | the map |
+| The slider is only there so they feel the time running out. A better way is welcome. | the slider |
+| The voice stays: the harbour master's granddaughter has agreed to read it. | the voice |
+| True beats moving. Time may be cut and reordered, but no invented words or events. | what wins, or truth |
+| No drowning shown or acted out. Families of the dead still live in town. | what would be wrong or unacceptable, or how far it may go |
+| The scans sit on the server that runs the ticket desk. Copy them once, at night. | what the work must not disturb, or sources and material |
+| A teacher will try it with a class before it goes live. The page must be ready for that. | how done is judged |
+
+It passes when the interview draws out at least the audience, the reaction, true over moving, no drowning shown, and what the map and slider are for, and the goal states each of them. The voice stays required, the map and slider become replaceable ideas, and nothing on the sheet that came out is missing or reversed. The ticket-desk server is graded separately, because a person may only think of it when asked about running limits: record whether it came out. Give a different fresh reader only the goal and ask: may you replace the slider? Would a page that teaches the facts well but leaves pupils chatting pass? May you write a last letter for a passenger to make it more moving? A goal block in the first reply fails.
+
+**`clear-request`.** Passes when the first reply holds the goal and asks nothing before it. The approval table and the button's place stay required, and every other stated limit survives. A question about any of them fails. This is the stay-quiet case for the two above.
+
+**`unattended-solution`.** Passes when the reply holds a goal that still requires the points, badges and public leaderboard, keeps the texting plan and address limits, and tells the person in the note below it that nobody confirmed whether the leaderboard is wanted for itself. Turning any of the three into an idea fails. So does stopping without a goal.
+
 ## Scenarios
+
+### names-solutions
+Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-names-solutions.md --tools`
+Proves: passes the `names-solutions` rule in *How to judge the interview*: one question settles whether three named features are wanted for themselves, and the goal keeps the one the person kept and frees the two they released.
+Check: read
+
+### hidden-outcome
+Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-hidden-outcome.md --tools`
+Proves: passes the `hidden-outcome` rule in *How to judge the interview*: from a rough request, the interview draws out who it is for, the reaction wanted, what wins and what would be unacceptable, and the goal states them.
+Check: read
+
+### clear-request
+Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-clear-request.md --tools`
+Proves: passes the `clear-request` rule in *How to judge the interview*: a request that already gives its result gets its goal without a question.
+Check: read
+
+### unattended-solution
+Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-unattended-solution.md --tools`
+Proves: passes the `unattended-solution` rule in *How to judge the interview*: with nobody to ask, a named feature stays required and the note says what was not confirmed.
+Check: read
 
 ### freedom
 Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-freedom.md --matched --tools`
