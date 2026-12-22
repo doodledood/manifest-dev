@@ -35,7 +35,8 @@ for cond in \
   "a surface modifies state or triggers consequential actions" \
   "the project renders visual surfaces"
 do
-  if printf '%s\n' "$design_text" | grep -Fq -- "- Only where $cond: "; then
+  # Matched in the shell: under pipefail, `grep -q` closing the pipe early reads as no match.
+  if [[ $design_text == *"- Only where $cond: "* ]]; then
     design_conds+=("$cond")
   fi
 done

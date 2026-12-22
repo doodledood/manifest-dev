@@ -71,7 +71,8 @@ architecture_conditions() {
     matched=0
     IFS='|' read -ra candidates <<<"$group"
     for cond in "${candidates[@]}"; do
-      if printf '%s\n' "$text" | grep -Fq -- "- Only where $cond: "; then
+      # Matched in the shell: under pipefail, `grep -q` closing the pipe early reads as no match.
+      if [[ $text == *"- Only where $cond: "* ]]; then
         printf '%s\n' "$cond"
         matched=1
       fi
