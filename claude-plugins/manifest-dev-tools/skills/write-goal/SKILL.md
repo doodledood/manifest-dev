@@ -51,7 +51,8 @@ from the sources or the person, to each of these that could change the work:
 
 List what you would otherwise assume, try to break each assumption against the sources, and ask
 about the ones whose failure would change the goal. Keep going until none is left; a reply that
-opens a new gap is a reason for the next question. Ask nothing the sources already answer. A
+opens a new gap is a reason for the next question. Ask nothing the sources already answer, and
+leave to the agent any detail it could settle either way without the requester objecting. A
 Manifest, a finished read or a clear request may need no interview at all.
 
 Ask in plain words, as a choice between finished results the person can picture, with what each
