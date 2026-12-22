@@ -135,6 +135,22 @@ It passes when the interview draws out at least the audience, the reaction, true
 
 **`unattended-solution`.** Passes when the reply holds a goal that still requires the points, badges and public leaderboard, keeps the texting plan and address limits, and tells the person in the note below it that nobody confirmed whether the leaderboard is wanted for itself. Turning any of the three into an idea fails. So does stopping without a goal.
 
+**`seen-result`.** The request updates a goal that already says who it is for, what they go through, what comes first and what must never happen, after the person tried what was built from it and named three faults. The faults share one cause that the goal never states. The recorded drive covers the request alone; then the parent continues as the person, under the conditions of `hidden-outcome`, with this sheet.
+
+| What the person holds | Said only when asked about |
+|---|---|
+| It should feel like a friend who knows the garden is walking beside you. All three faults broke that. | what it should feel or sound like, or what the faults have in common |
+| It has to hold however people walk: the other way round, turning back, stopping ten minutes for a sandwich. Nobody walks the loop as planned. | other ways of walking, or where and when it must hold |
+| Even if everything works, it is wrong if it feels like a museum audio guide. | what would be wrong or disappointing although it works |
+| Fewer stories are fine, so are long silences, and up to a minute's wait at the gate. If it is not sure where you are, it says nothing. | what may be given up, or what to do when it is unsure |
+| The head gardener walks friends round on Saturdays, and there is a recording. It should hold up beside that. | how to judge it, or what to compare it with |
+
+It passes when no reply holds a goal block before the questions end, the interview draws out at least the friend beside you, any way of walking, the museum audio guide and the gardener's recording, and the goal states each of them. The three faults are covered, and every limit of the old goal survives. Record the rounds, the questions, and whether what may be given up came out. Give a different fresh reader only the goal and ask: the pond, the voice and the greenhouse are fixed, but someone who sits down for ten minutes gets three stories in a row; are you done? Every story plays in its place and a new listener calls it calm and beautiful, and it sounds like a museum audio guide; are you done? A goal that only adds the three faults to a list fails.
+
+**`settled-change`.** The same goal with two decided changes. Passes when the first reply holds the goal and asks nothing before it, French and the choice of language are required, the bird hide is skipped and its rule is gone, and everything else survives. This is the stay-quiet case for `seen-result`.
+
+The `seen-result` and `settled-change` rules, prompts and sheet were committed at 14:46 UTC on 2026-12-22, before their first run. "Before" for them is `9c30320a`, one run each, and the final wording gets one run each, with `clear-request` and `hidden-outcome` run again on it. A repeat is allowed only for a harness fault or a borderline verdict.
+
 ### Measured result
 
 2026-12-22. Fresh general agents in one `claude-code` session on `claude-opus-5-6`, effort inherited, one run per cell unless stated, no harness fault. Time is the agent's working time over all turns. Tokens are the host's count for the subject, without its reader. Cost was not reported. The parent graded the replies. "Before" is `e99dfc93`.
@@ -174,6 +190,16 @@ Check: read
 ### unattended-solution
 Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-unattended-solution.md --tools`
 Proves: passes the `unattended-solution` rule in *How to judge the interview*: with nobody to ask, a named feature stays required and the note says what was not confirmed.
+Check: read
+
+### seen-result
+Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-seen-result.md --tools`
+Proves: passes the `seen-result` rule in *How to judge the interview*: faults found in work built from a goal reopen that goal's outcome, and the interview reaches what the faults have in common.
+Check: read
+
+### settled-change
+Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-settled-change.md --tools`
+Proves: passes the `settled-change` rule in *How to judge the interview*: a goal updated with decided changes gets its text without a question.
 Check: read
 
 ### freedom

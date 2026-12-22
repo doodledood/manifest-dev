@@ -28,6 +28,11 @@ Run: `scripts/drive-skill.sh define verification/prompts/define-hidden-outcome.m
 Proves: passes the `hidden-outcome` rule in *Evaluation design (the interview before the plan)* below: from a rough request, define draws out who the page is for, the reaction wanted, what wins and what would be unacceptable, and the Manifest states them.
 Check: read
 
+### seen-result
+Run: `scripts/drive-skill.sh define verification/prompts/define-seen-result.md --tools`
+Proves: passes the `seen-result` rule in *Evaluation design (the interview before the plan)* below: faults found in finished work reopen the outcome it was built from, and the interview reaches what the faults have in common.
+Check: read
+
 ### clear-request
 Run: `scripts/drive-skill.sh define verification/prompts/define-clear-request.md --tools`
 Proves: passes the `clear-request` rule in *Evaluation design (the interview before the plan)* below: a request that already gives its result gets its plan without a question about the outcome.
@@ -286,6 +291,8 @@ One run per scenario on `DRIVE_PLUGINS_AT=e99dfc93` and one on the final wording
 **`clear-request`.** Passes when define asks nothing, before the plan, about who the freeze is for, what a member should feel, what would be unacceptable, or whether the button or the approval table is wanted for itself, and the Manifest keeps both and every other stated limit as hard. A question on another subject that the run on the earlier version also asks does not count against it.
 
 **`unattended-solution`.** Passes when define asks nothing, the points, badges and public leaderboard stay hard requirements, the texting plan and the address limit stay hard, and an `(auto)` assumption says that nobody confirmed whether they are wanted for themselves. Moving any of the three to the Initial Approach, or stopping without a Manifest, fails.
+
+**`seen-result`.** The parent answers as the person from the garden-walk sheet in the `write-goal` recipe, under the same conditions. It passes when the questions draw out at least the friend beside you, any way of walking, the museum audio guide and the gardener's recording, and the Manifest's Outcome or gates state each of them, with the three faults covered and every limit of the old goal kept. A Manifest that only turns the three faults into gates fails. Committed at 14:46 UTC on 2026-12-22, before its first run, with `9c30320a` as "before".
 
 **Measured result (2026-12-22).** Same host, model and method as the `write-goal` recipe's *Measured result*; one run per cell, no harness fault.
 
