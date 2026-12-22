@@ -52,7 +52,8 @@ about the ones whose failure would change the work. Keep going until none is lef
 opens a new gap is a reason for the next question. People seldom volunteer the last two, so once
 the outcome itself needs a question, also ask outright whichever of the two the sources leave
 open, each with your likeliest example. Ask nothing the sources already answer, and leave to the
-agent any detail it could settle either way without the requester objecting.
+agent any detail it could settle either way without the requester objecting. A person who leaves
+the rest to you has answered it: take your recommendations, say so, and stop asking.
 
 A requested feature, design or method is itself a gap when much of the work rests on it, it could
 be built as asked and still miss the result, and nothing shows whether the person wants that thing
