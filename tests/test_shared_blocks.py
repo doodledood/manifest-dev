@@ -34,6 +34,33 @@ When asking someone to approve a changed request or spec, show in that ask every
 move, deferral and reversal against what they requested, with its practical effect.
 """
 
+# A goal and a Manifest both stand in for the person, so both ask for the same outcome.
+# See docs/adr/20261222-write-goal-and-define-interview-until-the-outcome-is-precise.md.
+OUTCOME_INTERVIEW = """
+**Interview until the outcome is precise.** People bring a rough picture of a result and a few
+ways to reach it, and hold the rest without saying so. The outcome is precise when two agents
+who read only what you write would finish work the person finds equally right. That takes an
+answer, from the sources or the person, to each of these that could change the work:
+- who it is for, and in what situation;
+- what that person does, notices or feels when it works;
+- which aim wins when two pull apart;
+- what would make the requester reject work that meets every stated line;
+- what the work must not use up, disturb or risk while it runs.
+
+List what you would otherwise assume, try to break each assumption against the sources, and ask
+about the ones whose failure would change the work. Keep going until none is left; a reply that
+opens a new gap is a reason for the next question. People seldom volunteer the last two, so once
+an interview is under way ask both outright, each with your likeliest example. Ask nothing the
+sources already answer, and leave to the agent any detail it could settle either way without the
+requester objecting.
+
+A requested feature, design or method is itself a gap when much of the work rests on it and
+nothing shows whether the person wants that thing or what it gives; having asked for it does not
+answer that. Ask which; one question can cover several, each answered separately. Kept, it is
+required and needs no reason. What a source records as decided, and every limit, exclusion, check
+and stopping point, stays without asking.
+"""
+
 USERS_CALL = """
 **The user's call.** A decision is the user's call when two careful people with
 the same evidence could reasonably decide it differently, and the difference
@@ -128,6 +155,11 @@ BLOCKS: dict[str, tuple[str, str, frozenset[str]]] = {
         DECISION_ASK,
         "Make each decision understandable",
         frozenset({f"{SKILLS}/figure-out/SKILL.md", f"{SKILLS}/define/SKILL.md"}),
+    ),
+    "outcome-interview": (
+        OUTCOME_INTERVIEW,
+        "**Interview until the outcome is precise.**",
+        frozenset({f"{SKILLS}/define/SKILL.md", f"{TOOLS}/write-goal/SKILL.md"}),
     ),
     "users-call": (
         USERS_CALL,

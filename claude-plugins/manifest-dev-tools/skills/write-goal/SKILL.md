@@ -41,8 +41,8 @@ without a goal. Never invent the missing answer.
 
 **Interview until the outcome is precise.** People bring a rough picture of a result and a few
 ways to reach it, and hold the rest without saying so. The outcome is precise when two agents
-who read only the goal would finish work the person finds equally right. That takes an answer,
-from the sources or the person, to each of these that could change the work:
+who read only what you write would finish work the person finds equally right. That takes an
+answer, from the sources or the person, to each of these that could change the work:
 - who it is for, and in what situation;
 - what that person does, notices or feels when it works;
 - which aim wins when two pull apart;
@@ -50,22 +50,25 @@ from the sources or the person, to each of these that could change the work:
 - what the work must not use up, disturb or risk while it runs.
 
 List what you would otherwise assume, try to break each assumption against the sources, and ask
-about the ones whose failure would change the goal. Keep going until none is left; a reply that
-opens a new gap is a reason for the next question. Ask nothing the sources already answer, and
-leave to the agent any detail it could settle either way without the requester objecting. A
-Manifest, a finished read or a clear request may need no interview at all.
+about the ones whose failure would change the work. Keep going until none is left; a reply that
+opens a new gap is a reason for the next question. People seldom volunteer the last two, so once
+an interview is under way ask both outright, each with your likeliest example. Ask nothing the
+sources already answer, and leave to the agent any detail it could settle either way without the
+requester objecting.
+
+A requested feature, design or method is itself a gap when much of the work rests on it and
+nothing shows whether the person wants that thing or what it gives; having asked for it does not
+answer that. Ask which; one question can cover several, each answered separately. Kept, it is
+required and needs no reason. What a source records as decided, and every limit, exclusion, check
+and stopping point, stays without asking.
+
+Released by the person, a feature becomes an idea and the goal owes what it was for. A Manifest, a
+finished read or a clear request may need no interview at all.
 
 Ask in plain words, as a choice between finished results the person can picture, with what each
 gives up and your recommendation, through the host's way of offering options where it has one.
 Ask what decides the most first. Questions that cannot change each other may share a turn, a few
 at most.
-
-A requested feature, design or method is itself a gap when much of the work rests on it and
-nothing shows whether the person wants that thing or what it gives; having asked for it does not
-answer that. Ask which; one question can cover several, each answered separately. Kept, it is
-required and needs no reason. Released, the goal owes what it was for and offers the thing as an
-idea. What a source records as decided, and every limit, exclusion, check and stopping point,
-stays without asking.
 
 After an interview that shaped the outcome, play it back in a few plain lines, with what is
 fixed and what is left free, and correct it before drafting. When the person asks for the goal
