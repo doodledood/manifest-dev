@@ -42,9 +42,9 @@ where the outcome depends on that very one or a wrong choice could not be undone
 - Faults the person found in finished work reopen the outcome where the text it was built from would
   have let them pass. The skill looks for the quality the faults have in common and asks about it. A
   fault whose right behavior is plain, and that shares nothing with the others, gets no question.
-- A precise outcome also says how good the result must be: what it must match or pass for, what the
-  person would hold it beside to tell, and every case where that has to hold. It says what part the
-  person plays, and the order of the aims includes what may be given up.
+- A precise outcome also says how good the result must be: what it must match or pass for, every
+  case where that has to hold, and what the person would hold it beside. It says what part the person
+  plays, and the order of the aims includes what may be given up.
 - The skill starts the interview itself. A long conversation or an earlier agreement does not show
   that the outcome is settled.
 - It goes in rounds. It ends when a finished result that meets every answer, and that the person
@@ -57,7 +57,8 @@ where the outcome depends on that very one or a wrong choice could not be undone
   nothing.
 - Done means that everything the goal requires has been seen to hold, by evidence the agent chooses,
   together with each check a source requires. A hole the cold reader finds is closed by naming the
-  missing result there, never by adding a test.
+  missing result there, not by adding a test. So a check that would pass with the outcome missing no
+  longer stops the goal when the sources say what that outcome is.
 
 A goal updated with decided changes, like any clear request, still gets no question. `write-goal`
 now also names an earlier goal as a source, so that updating one starts the skill.

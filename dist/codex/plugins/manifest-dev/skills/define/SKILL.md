@@ -55,8 +55,9 @@ that could change the work:
 - who it is for, and in what situation;
 - what that person goes through from the first moment to the last, their own part in it, and what
   they do or feel when it works;
-- how good it must be: what it must match or pass for, what the person would hold it beside to
-  tell, and every case where that has to hold;
+- how good it must be: what it must match or pass for, and every case where that has to hold;
+- what the person would hold it beside to see whether it is that good: the real thing, a recording,
+  an example they know;
 - the order in which the aims win when they pull apart, and what may be given up for them;
 - what would make the requester reject work that meets every stated line, including anything it must
   never show or do;
@@ -93,8 +94,7 @@ the person wants that thing or what it gives; having asked for it, or having it 
 does not answer that. Ask which; one question can cover several, each answered separately. Kept, it
 is required and needs no reason. A choice a source records as weighed and decided, and every limit,
 exclusion, approval, safeguard, condition of being done and stopping point, is never offered for
-release; ask about one only when it is unclear, conflicts with another, or would be met with the
-outcome missing.
+release; ask about one only when it is unclear or conflicts with another.
 
 A finished read can leave one of these open; ask for it here, before encoding. A clear request gets
 no question about its outcome. An amendment asks only about what it changes, which includes the

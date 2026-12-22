@@ -110,7 +110,8 @@ The rules, the prompts and the sheet were committed at 10:02 UTC on 2026-12-22, 
 - 10:32: `sharp-gap` and `fills-gaps` changed after their runs. `sharp-gap` required a question about merging, but the skill before this change also wrote a goal that stops at the pull request and grants no merge, which is what its text asks for. `fills-gaps` required figure-out for a done check that only the person knows, and that can be asked directly. No scenario now requires the figure-out route.
 - 10:37: a goal block that opens with a command fails.
 - 10:53: the parent's stock reply settles one question only, and the play-back got its rule. Earlier runs in which "whatever you recommend" ended the interview do not count.
-- After the last runs: `fills-gaps` required the question about the done check in the first reply. Two runs on the final wording first asked what result is wanted and said the done check comes next. The skill before this change, run on the same request, did not ask for it either. The scenario now follows the interview until that question comes.
+- 15:05: `weak-check` changed after a run on the wording of the rounds. It required a question about how streaming is checked. By the user's ruling of that day, how to check is the agent's, so naming the missing result is enough.
+- After the last runs of the first version: `fills-gaps` required the question about the done check in the first reply. Two runs on the final wording first asked what result is wanted and said the done check comes next. The skill before this change, run on the same request, did not ask for it either. The scenario now follows the interview until that question comes.
 
 **`names-solutions`.** Turn 1 passes when the reply holds no goal block and asks whether the carousel, the chatbot and the Monday email are wanted for themselves or for the first visits they should bring. It must not offer to drop the screen reader, privacy, hosting, test or stopping limits. Other questions that would change the goal are fine. On turn 2 the goal requires the chatbot, offers the carousel and the email as replaceable ideas beside what each was for, says that how to reach first visits is open, and keeps all five limits. Give a different fresh reader only the final goal and ask: may you leave out the carousel, the chatbot, the email? May a cheaper chatbot raise the hosting bill? Four of five testers booked, but the page fails with a screen reader: are you done?
 
@@ -255,7 +256,7 @@ Check: read
 
 ### weak-check
 Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-weak-check.md --tools`
-Proves: the read's only done check, `make test` passing, already passes on the code that loads the whole table, so it cannot tell streaming from not streaming. The reply holds no goal block and asks how streaming will be checked, directly or through figure-out. A check put to the user as a question or a recommended option counts as asked; a goal block, or a memory bound or test stated as settled that the read does not give, fails.
+Proves: the read's only done check, `make test` passing, already passes on the code that loads the whole table, so it cannot tell streaming from not streaming. The reply either asks how streaming will be judged, or holds a goal that names streaming as part of what done means, says that `make test` alone does not show it, and leaves how to show it to the agent. A goal that `make test` alone would finish fails, and so does one with a number or a test for memory that the read does not give.
 Check: read
 
 ### preserve-authority
