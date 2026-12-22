@@ -221,4 +221,4 @@ Ratified steering preferences for this repo. Each states the preference, why it 
 
 ### Browser automation
 
-Scripts and tests that drive a browser (screenshots, Playwright, Puppeteer, CDP) launch Playwright's bundled Chromium or Chrome for Testing, never the installed `/Applications/Google Chrome.app`, and close the browser cleanly. Each launch of the installed Chrome copies the whole app (about 750 MB) into `/private/var/folders`, and a killed launch leaves that copy behind, which filled about 78 GB on my Mac in hours (2026-10-26).
+Scripts and tests that drive a browser (screenshots, Playwright, Puppeteer, CDP) launch Playwright's bundled Chromium or Chrome for Testing, never the installed browser a person uses, and close it cleanly. Driving the installed browser can disturb a person's profile and open tabs, and on macOS a killed launch can leave a full copy of the app in the temp folder.

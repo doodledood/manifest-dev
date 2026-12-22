@@ -562,9 +562,9 @@ def test_publish_unicode_trailers_over_an_existing_record(venue: Venue) -> None:
 
     data = dict(
         plan(),
-        trailers={"Bot-authored": "TrueElo · Product Lead", "Audit-id": "release-4"},
+        trailers={"Bot-authored": "Example · Product Lead", "Audit-id": "release-4"},
     )
-    suffix = "\nBot-authored: TrueElo · Product Lead\nAudit-id: release-4\n"
+    suffix = "\nBot-authored: Example · Product Lead\nAudit-id: release-4\n"
     expected = run(plan()) + suffix
     assert run(data, "--config", "tickets/store-config.md") == expected
     assert venue.cli(data, revision)[0] == f"github:42/{PIN}\n"
