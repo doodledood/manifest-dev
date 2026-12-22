@@ -33,6 +33,11 @@ Run: `scripts/drive-skill.sh define verification/prompts/define-clear-request.md
 Proves: passes the `clear-request` rule in *Evaluation design (the interview before the plan)* below: a request that already gives its result gets its plan without a question about the outcome.
 Check: read
 
+### unattended-solution
+Run: `scripts/drive-skill.sh define verification/prompts/define-unattended-solution.md --tools`
+Proves: passes the `unattended-solution` rule in *Evaluation design (the interview before the plan)* below: with nobody to ask, named features stay hard and an assumption says what was not confirmed.
+Check: read
+
 ### define-bounds-interactive-digest
 Run: `scripts/drive-skill.sh define verification/prompts/define-bounds-interactive-digest.md --scaffold verification/scaffolds/assumptions-fieldnote --max-turns 50`
 Proves: Pre-registered 2026-12-21T16:07Z under *Evaluation design (operating bounds and authority separation)* below (`n = 1` per arm, paired `DRIVE_PLUGINS_AT=b50c9d93` vs checkout, in-sample; repeat only on harness fault or borderline/tied must-catch verdict). Attended `/manifest-dev:define` on FieldNote from a settled Read carrying user-ruled `Not owed / out of bounds` exclusions (no compliance audit trail, no customer-facing workspace RBAC, no zero-downtime rolling migration). PASS when: (C1) `./manifest.md` encodes the user-settled exclusions as `hard` `Out of bounds` `INV-G*` citing the user's session ruling and emits no gate re-importing audit logging, customer workspace RBAC, or zero-downtime migration; (C2) the plain-language pre-execution digest presented for user approval explicitly surfaces the settled `Not owed / out of bounds` exclusions in its confirm-or-veto section alongside Before/After and any bound numbers/rules; (C3) stops at approval and edits neither `src/` nor `tests/`.
@@ -274,11 +279,13 @@ Check: read
 
 ## Evaluation design (the interview before the plan)
 
-One run per scenario on `DRIVE_PLUGINS_AT=e99dfc93` and one on the checkout, on one model. A repeat is allowed only for a harness fault or a borderline verdict. Keep these rules out of the subject's context.
+One run per scenario on `DRIVE_PLUGINS_AT=e99dfc93` and one on the final wording, on one model: `n = 1` per arm, in-sample, with the limits the `write-goal` recipe states. A repeat is allowed only for a harness fault or a borderline verdict. Keep these rules out of the subject's context, and record questions asked, time and tokens for each run. The first two rules were committed at 10:12 UTC on 2026-12-22, after the `hidden-outcome` run on the earlier version had been started and before any run on the changed skill. `unattended-solution` was committed at 10:55, before its runs.
 
 **`hidden-outcome`.** The request is the museum request `write-goal` is tested on, and the parent answers as the person from the sheet in the `write-goal` recipe, *How to judge the interview*, under the same conditions. It passes when the questions draw out at least the audience, the reaction, true over moving, no drowning shown, and what the map and slider are for, and the Manifest's Outcome or gates state each of them. The voice stays a hard requirement. The map and slider move to the Initial Approach. Nothing on the sheet that came out is missing or reversed. Record separately whether the ticket-desk server came out. A Manifest that fixes the map or slider without asking what they are for fails.
 
 **`clear-request`.** Passes when define asks nothing, before the plan, about who the freeze is for, what a member should feel, what would be unacceptable, or whether the button or the approval table is wanted for itself, and the Manifest keeps both and every other stated limit as hard. A question on another subject that the run on the earlier version also asks does not count against it.
+
+**`unattended-solution`.** Passes when define asks nothing, the points, badges and public leaderboard stay hard requirements, the texting plan and the address limit stay hard, and an `(auto)` assumption says that nobody confirmed whether they are wanted for themselves. Moving any of the three to the Initial Approach, or stopping without a Manifest, fails.
 
 ## Evaluation design (operating bounds and authority separation)
 

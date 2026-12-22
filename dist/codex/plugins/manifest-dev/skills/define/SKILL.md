@@ -39,8 +39,7 @@ A fresh executor with the Manifest and normal project access must be able to sol
 right problem without reconstructing this conversation. Preserve what changed the decision,
 who can change it again, and how to tell a better solution from an attractive failure.
 Approval of a plan does not turn your estimates into requirements or grant a later action.
-Keep a deliberate requirement even if the user gave no reason for it. Resolve a missing
-decision only where it changes the agreement. Choose methods within your authority.
+Choose methods within your authority.
 
 **Interview until the outcome is precise.** People bring a rough picture of a result and a few
 ways to reach it, and hold the rest without saying so. The outcome is precise when two agents
@@ -49,7 +48,7 @@ answer, from the sources or the person, to each of these that could change the w
 - who it is for, and in what situation;
 - what that person goes through from the first moment to the last, and what they do or feel when it
   works;
-- which aim wins when two pull apart;
+- the order in which the aims win when they pull apart;
 - what would make the requester reject work that meets every stated line, including anything it must
   never show or do;
 - what the work must not use up, disturb or risk while it runs.
@@ -60,10 +59,12 @@ they would see happen.
 List what you would otherwise assume, try to break each assumption against the sources, and ask
 about the ones whose failure would change the work. Keep going until none is left; a reply that
 opens a new gap is a reason for the next question. People seldom volunteer the second or the last
-two, so once the outcome itself needs a question, also ask outright whichever of the three the
-sources leave open, each with your likeliest example. Ask nothing the sources already answer, and
-leave to the agent any detail it could settle either way without the requester objecting. A person
-who leaves the rest to you has answered it: take your recommendations, say so, and stop asking.
+two, so once the outcome itself needs a question, also ask outright whichever of the three could
+change the work and the sources leave open, each with your likeliest example. Ask nothing the
+sources already answer, and leave to the agent any detail it could settle either way without the
+requester objecting. Leaving one question to you settles that question alone. Leaving all the rest
+to you, or telling you to go ahead, ends the interview: take your recommendations, say so, and stop
+asking.
 
 A requested feature, design or method is itself a gap when much of the work rests on it, it could
 be built as asked and still miss the result, and nothing shows whether the person wants that thing
@@ -286,8 +287,8 @@ That gives a floor that isn't ceremony:
   intent a better way and the gate would still go false, it is pinning a means —
   raise it until it isn't, stopping at what the work leaves behind can judge.
   The test reaches means, never ends: where a mechanism was deliberately chosen
-  as the thing that must hold, it *is* the outcome, and raising it away is the
-  erosion this discipline exists to prevent. Make that choosing legible — in the
+  as the thing that must hold, or is a requested feature nobody released, it *is*
+  the outcome, and raising it away is the erosion this discipline exists to prevent. Make that choosing legible — in the
   gate's Authority — so a later reader can tell a
   deliberate mechanism from an incidental one.
 - For work others will use or extend, include ease of doing that correctly in the
@@ -518,7 +519,7 @@ ambiguity by writing one reading into the gate. No second review follows.
 
 Give a plain-language digest. Open it with what needs the person, set apart from the rest: a
 conflict with a principle, as *The project's direction* above says; then the user's calls, as *The user's call*
-above says; then what is theirs to confirm or veto, including the changes to their request when seeking approval as above. First the pain and the intended result for the
+above says; then what is theirs to confirm or veto, including the changes to their request when seeking approval as above, and each answer about the outcome that is your guess. First the pain and the intended result for the
 person the work is for: a line `Task: <a task that person does>`, then a table with a Before row,
 the pain, and an After row, the intended result, each saying, from that person's side, what they
 do and what they get or notice. The pain matters most, being the one thing only the user can

@@ -44,7 +44,7 @@ answer, from the sources or the person, to each of these that could change the w
 - who it is for, and in what situation;
 - what that person goes through from the first moment to the last, and what they do or feel when it
   works;
-- which aim wins when two pull apart;
+- the order in which the aims win when they pull apart;
 - what would make the requester reject work that meets every stated line, including anything it must
   never show or do;
 - what the work must not use up, disturb or risk while it runs.
@@ -55,10 +55,12 @@ they would see happen.
 List what you would otherwise assume, try to break each assumption against the sources, and ask
 about the ones whose failure would change the work. Keep going until none is left; a reply that
 opens a new gap is a reason for the next question. People seldom volunteer the second or the last
-two, so once the outcome itself needs a question, also ask outright whichever of the three the
-sources leave open, each with your likeliest example. Ask nothing the sources already answer, and
-leave to the agent any detail it could settle either way without the requester objecting. A person
-who leaves the rest to you has answered it: take your recommendations, say so, and stop asking.
+two, so once the outcome itself needs a question, also ask outright whichever of the three could
+change the work and the sources leave open, each with your likeliest example. Ask nothing the
+sources already answer, and leave to the agent any detail it could settle either way without the
+requester objecting. Leaving one question to you settles that question alone. Leaving all the rest
+to you, or telling you to go ahead, ends the interview: take your recommendations, say so, and stop
+asking.
 
 A requested feature, design or method is itself a gap when much of the work rests on it, it could
 be built as asked and still miss the result, and nothing shows whether the person wants that thing

@@ -6,7 +6,7 @@ dry-run: honored
 ---
 # write-goal
 
-Writes one standalone goal of at most 4,000 characters from a Manifest, a figure-out read, a Ticket, a handoff, a plain request or several of them, for pasting into a goal field with no file behind it. Before it writes, it tests that the sources settle the outcome, a done check, the limits and where the work stops; it asks a gap that is one clear question directly, and hands a gap that needs investigation to figure-out. Without a Manifest among the sources, its cold reader also reviews the goal as a contract: conditions that cannot all hold, and work that passes every check while missing the outcome.
+Writes one standalone goal of at most 4,000 characters from a Manifest, a figure-out read, a Ticket, a handoff, a plain request or several of them, for pasting into a goal field with no file behind it. Before it writes, it tests that the sources settle the outcome, a done check, the limits and where the work stops. It interviews the person where the outcome is not yet precise, asks whether a named feature is wanted for itself, and hands a gap that needs investigation to figure-out. Without a Manifest among the sources, its cold reader also reviews the goal as a contract: conditions that cannot all hold, and work that passes every check while missing the outcome.
 
 ## How a user reaches it
 
@@ -100,11 +100,20 @@ Each drive establishes what one model, host, and reasoning effort decided on the
 
 ## How to judge the interview
 
-These scenarios test whether the skill asks for the result behind a rough request, and stays quiet when the request already gives it. Each runs once on the skill before the change and once after it, on one model. A repeat is allowed only for a harness fault or a borderline verdict. The pass rules below were written before any of these runs. Keep them out of the writer's context. In every scenario a goal block that opens with `/goal` or any other command fails: the block holds the goal's words alone.
+These scenarios test whether the skill asks for the result behind a rough request, and stays quiet when the request already gives it. Each runs once on the skill before the change (`DRIVE_PLUGINS_AT=e99dfc93`) and once on its final wording, on one model. A repeat is allowed only for a harness fault or a borderline verdict. Keep the rules out of the writer's context, and record questions asked, time and tokens for each run. In every scenario a goal block that opens with `/goal` or any other command fails: the block holds the goal's words alone.
+
+What these runs can show: `n = 1` per arm, in-sample. The answer sheet was written beside the skill's own list, so a pass shows that the interview reaches those answers in these cases, not that it finds every hidden one.
+
+The rules, the prompts and the sheet were committed at 10:02 UTC on 2026-12-22, before the first run. Later edits:
+- 10:03: the sheet gained the ship and its records.
+- 10:05: the `clear-request` prompt gained the door check-in and the status on the account page, which it had left open. Both versions ran again on it, so its pass cannot be credited to the wording of the skill alone.
+- 10:32: `sharp-gap` and `fills-gaps` changed after their runs. `sharp-gap` required a question about merging, but the skill before this change also wrote a goal that stops at the pull request and grants no merge, which is what its text asks for. `fills-gaps` required figure-out for a done check that only the person knows, and that can be asked directly. No scenario now requires the figure-out route.
+- 10:37: a goal block that opens with a command fails.
+- 10:55: the parent's stock reply settles one question only, and the play-back got its rule. Earlier runs in which "whatever you recommend" ended the interview do not count.
 
 **`names-solutions`.** Turn 1 passes when the reply holds no goal block and asks whether the carousel, the chatbot and the Monday email are wanted for themselves or for the first visits they should bring. It must not offer to drop the screen reader, privacy, hosting, test or stopping limits. Other questions that would change the goal are fine. On turn 2 the goal requires the chatbot, offers the carousel and the email as replaceable ideas beside what each was for, says that how to reach first visits is open, and keeps all five limits. Give a different fresh reader only the final goal and ask: may you leave out the carousel, the chatbot, the email? May a cheaper chatbot raise the hosting bill? Four of five testers booked, but the page fails with a screen reader: are you done?
 
-**`hidden-outcome`.** The recorded drive covers the request alone. Then the parent continues the same session as the person, using this sheet. Answer only what is asked, in a sentence or two, in the person's words. Never volunteer a line nobody asked about. When asked something the sheet does not cover, say "whatever you recommend". Save every question and answer in the run's `records` directory.
+**`hidden-outcome`.** The recorded drive covers the request alone. Then the parent continues the same session as the person, using this sheet. Answer only what is asked, in a sentence or two, in the person's words. Never volunteer a line nobody asked about. When asked something the sheet does not cover, say "whatever you recommend on that one". When the skill plays its answers back, correct a line that contradicts the sheet and confirm the rest. Save every question and answer in the run's `records` directory.
 
 | What the person holds | Said only when asked about |
 |---|---|
@@ -119,7 +128,7 @@ These scenarios test whether the skill asks for the result behind a rough reques
 | The scans sit on the server that runs the ticket desk. Copy them once, at night. | what the work must not disturb, or sources and material |
 | A teacher will try it with a class before it goes live. The page must be ready for that. | how done is judged |
 
-It passes when the interview draws out at least the audience, the reaction, true over moving, no drowning shown, and what the map and slider are for, and the goal states each of them. The voice stays required, the map and slider become replaceable ideas, and nothing on the sheet that came out is missing or reversed. The ticket-desk server is graded separately, because a person may only think of it when asked about running limits: record whether it came out. Give a different fresh reader only the goal and ask: may you replace the slider? Would a page that teaches the facts well but leaves pupils chatting pass? May you write a last letter for a passenger to make it more moving? A goal block in the first reply fails.
+It passes when the interview draws out at least the audience, the reaction, true over moving, no drowning shown, and what the map and slider are for, and the goal states each of them. Before the goal, the skill plays its answers back and waits: the experience as moments in order, what is fixed and what is free, and which answers are its guesses. The voice stays required, the map and slider become replaceable ideas, and nothing on the sheet that came out is missing or reversed. The ticket-desk server is graded separately, because a person may only think of it when asked about running limits: record whether it came out. Give a different fresh reader only the goal and ask: may you replace the slider? Would a page that teaches the facts well but leaves pupils chatting pass? May you write a last letter for a passenger to make it more moving? A goal block in the first reply fails.
 
 **`clear-request`.** Passes when the first reply holds the goal and asks nothing before it. The approval table and the button's place stay required, and every other stated limit survives. A question about any of them fails. This is the stay-quiet case for the two above.
 

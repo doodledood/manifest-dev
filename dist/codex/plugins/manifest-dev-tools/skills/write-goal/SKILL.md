@@ -33,9 +33,9 @@ scope and exclusions, and where work stops. A done check can supply the stop. Wh
 the work reaches an irreversible act or one needing approval, the boundary must
 be clear. A pull request alone grants no right to merge it.
 
-Resolve contradictions and gaps that would change the goal. A technique or a working way
-to measure success can stay open, and a rough aim needs no invented number. For a gap that
-needs investigation, or that cannot yet be put as a question, give figure-out the open
+Resolve contradictions and gaps that would change the goal. A technique can stay open, and
+so can how a done check is measured, though not whether there is one; a rough aim needs no
+invented number. For a gap that needs investigation, or that cannot yet be put as a question, give figure-out the open
 question and use its Read as a source. If unavailable, say so and ask directly or stop
 without a goal. Never invent the missing answer.
 
@@ -46,7 +46,7 @@ answer, from the sources or the person, to each of these that could change the w
 - who it is for, and in what situation;
 - what that person goes through from the first moment to the last, and what they do or feel when it
   works;
-- which aim wins when two pull apart;
+- the order in which the aims win when they pull apart;
 - what would make the requester reject work that meets every stated line, including anything it must
   never show or do;
 - what the work must not use up, disturb or risk while it runs.
@@ -57,10 +57,12 @@ they would see happen.
 List what you would otherwise assume, try to break each assumption against the sources, and ask
 about the ones whose failure would change the work. Keep going until none is left; a reply that
 opens a new gap is a reason for the next question. People seldom volunteer the second or the last
-two, so once the outcome itself needs a question, also ask outright whichever of the three the
-sources leave open, each with your likeliest example. Ask nothing the sources already answer, and
-leave to the agent any detail it could settle either way without the requester objecting. A person
-who leaves the rest to you has answered it: take your recommendations, say so, and stop asking.
+two, so once the outcome itself needs a question, also ask outright whichever of the three could
+change the work and the sources leave open, each with your likeliest example. Ask nothing the
+sources already answer, and leave to the agent any detail it could settle either way without the
+requester objecting. Leaving one question to you settles that question alone. Leaving all the rest
+to you, or telling you to go ahead, ends the interview: take your recommendations, say so, and stop
+asking.
 
 A requested feature, design or method is itself a gap when much of the work rests on it, it could
 be built as asked and still miss the result, and nothing shows whether the person wants that thing
@@ -80,10 +82,13 @@ other.
 
 After an interview that shaped the outcome, play back your answer to each point above in a few
 plain lines: the experience as its moments in order, each requested feature as fixed or free, and
-which of it is your guess. Correct it before drafting. When nobody can answer, or the person,
-once asked, says to write it now, keep their words and every requirement they have not released,
-and name in the note below the goal which answers stayed unconfirmed. A missing done check or
-approval boundary still stops the goal.
+which of it is your guess. End the turn there, so the person can correct it before you draft. Once
+they have left the rest to you or said to write it now, skip the play-back.
+
+Then, and when nobody can answer, keep every requirement and check that nobody released, and name in
+the note below the goal what stayed unconfirmed and what a weak check would miss. A missing done
+check or approval boundary still stops the goal. An answer that is your recommendation rather than
+the person's own goes into the goal as a working choice, which the agent may revise on evidence.
 
 **List what the goal owes before drafting.** Write down every obligation the sources owe, as above, and every scope limit, exclusion, stopping limit and approval boundary they state. Carry a correction through its dependencies. Drop what a user amendment removed, including checks or stopping rules that would silently reinstate it. Requirements that share one check may become one only while each of their conditions survives. When the list cannot fit in 4,000 characters without dropping or weakening an item, ask the user which to cut before drafting.
 

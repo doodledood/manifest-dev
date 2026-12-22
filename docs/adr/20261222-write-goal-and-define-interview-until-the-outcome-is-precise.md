@@ -24,7 +24,7 @@ person had only half described.
 People often do both at once: they describe a result loosely and name a few features that they
 think will get there. On one real request, three features the person had offered only as ideas were
 carried as fixed requirements through several rewrites. The person's actual goal appeared only when
-they asked to be questioned about the outcome. Fresh runs showed the same default in both skills:
+they asked to be questioned about the outcome. One fresh run of each skill showed the same default (`claude-opus-5-6`):
 
 - Asked for a goal to bring first-time visitors to a library, `write-goal` made a carousel, a chatbot
   and a weekly email mandatory. Its own review raised that they might only be ways to get visits,
@@ -41,11 +41,13 @@ these answers open, because a read aims at understanding.
 ## Decision
 `write-goal` and `define` treat an imprecise outcome as a gap and interview the person until it is
 closed. Both carry one text, which names what a precise outcome answers: who it is for, what they go
-through from start to finish and do or feel when it works, which aim wins, what would make the
+through from start to finish and do or feel when it works, which aims come first, what would make the
 person reject work that meets every stated line, and what the work must not use up or disturb while
 it runs. A word such as "amazing" answers none of these until the person says what they would see.
 The skills ask only what could change the work and what the sources do not answer, so a clear
-request may need no question, and they stop asking once the person leaves the rest to them.
+request may need no question, and they stop asking once the person leaves all the rest to them. An
+answer the skill recommended and the person did not choose is a working choice, which the agent may
+revise on evidence.
 
 A requested feature, design or method that much of the work rests on is asked about unless the
 sources show whether the person wants the thing or what it gives. Having asked for it does not
@@ -65,7 +67,7 @@ investigation or cannot yet be put as a question, which is the line
 `figure-out` when understanding is missing, and asks what the read left open. An interview that
 shaped a goal ends by playing every answer back for the person to correct: the experience as its
 moments in order, each requested feature as fixed or free, and what the skill guessed. `define`'s
-digest already does that for a plan.
+digest now marks its guesses about the outcome for the person to confirm.
 
 The goal prints as its words alone, with no `/goal` or other command in front, so it can be pasted
 into any goal field.
@@ -96,8 +98,9 @@ into any goal field.
 ## Enforced by
 partly — `tests/test_shared_blocks.py` holds the shared text the same in both skills; the
 `write-goal` recipe's `names-solutions`, `hidden-outcome`, `clear-request` and `unattended-solution`
-scenarios and the `define` recipe's `hidden-outcome` and `clear-request` cover asking, staying quiet
-and never releasing by silence; whether a run finds every hidden criterion stays judgment.
+scenarios and the `define` recipe's `hidden-outcome`, `clear-request` and `unattended-solution` cover
+asking, staying quiet and never releasing by silence; no scenario requires the `figure-out` route for
+a gap that needs investigation; whether a run finds every hidden criterion stays judgment.
 
 ## Source
 - Session: figure-out read and `/auto` run on 2026-12-22
