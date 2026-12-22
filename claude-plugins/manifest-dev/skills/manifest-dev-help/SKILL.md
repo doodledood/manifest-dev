@@ -137,7 +137,7 @@ time, install it as well. When it is not installed, these skills are not availab
 | `/hillclimb` | Make an existing artifact better, round by round, toward a goal. |
 | `/prompt-engineering` | Write, change or discuss a prompt, a skill or an agent. |
 | `/review-prompt` | Review a prompt and get findings. It does not change the file. |
-| `/write-goal` | It can ask you about the result that you want. Get one short goal that says what "done" means, to paste into a goal field. |
+| `/write-goal` | It can ask you about the result that you want. Get one short goal that says what "done" means, to paste into a goal field. You can also use it to change a goal that you have. |
 | `/handoff` | Give a new session or another agent the context it needs to continue. |
 | `/teach-me` | Learn a change, a pull request or a topic, one step at a time. |
 | `/eli5` | Get a very simple explanation of a topic, with pictures. |

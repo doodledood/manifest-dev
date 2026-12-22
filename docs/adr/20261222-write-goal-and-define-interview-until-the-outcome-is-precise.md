@@ -1,7 +1,7 @@
 # ADR: write-goal and define interview until the outcome is precise, and ask what a named solution is for
 
 ## Status
-Accepted
+Accepted; amended by 20261222-faults-found-reopen-the-outcome-and-the-interview-runs-in-rounds: faults found in finished work reopen the outcome, the interview goes in rounds until nothing likely is missing, and testing routines are asked about like other named solutions
 
 ## Area
 Goal setting
