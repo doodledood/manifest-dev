@@ -7,15 +7,23 @@ Accepted
 Goal setting
 
 ## Decided by
-The user, for the rulings that the interview about the outcome goes on in rounds until nothing
-likely was missed, that it happens without anyone asking for it and whoever starts the skill, that a
-goal is about defining the outcome very precisely, and that how to reach it and how to check it stay
-with the agent unless one is critical, because a goal that fixes them locks the work into old ideas
-and gives up what the agent can think of. An agent under the user's delegation for this change, with
-no review, for reading faults as a missing quality; the added points on how good the result must be,
-where it must hold, what to hold it beside, the person's own part and what may be given up; the last
-question that ends the interview; asking about steps an earlier goal has collected; closing a hole in
-the outcome rather than with a test; and waiting for a yes when an amendment changes the Outcome.
+The user, for four rulings:
+
+- The interview about the outcome goes on in rounds until nothing likely was missed.
+- It happens without anyone asking for it, whoever starts the skill.
+- A goal is about defining the outcome very precisely.
+- How to reach the outcome and how to check it stay with the agent unless one is critical. A goal
+  that fixes them locks the work into old ideas and gives up what the agent can think of.
+
+An agent under the user's delegation for this change, with no review, for the rest:
+
+- Faults are read as a missing quality.
+- The interview has added points: how good the result must be, where it must hold, what to hold it
+  beside, the person's own part, and what may be given up.
+- One last question ends the interview.
+- Steps an earlier goal has collected are asked about.
+- A hole is closed in the outcome rather than with a test.
+- An amendment that changes the Outcome waits for a yes.
 
 ## Context
 20261222-write-goal-and-define-interview-until-the-outcome-is-precise made both skills interview a
@@ -41,9 +49,10 @@ where the outcome depends on that very one or a wrong choice could not be undone
 
 - Faults found in finished work reopen the outcome unless the text it was built from already rules
   them out. The skill looks for the quality the faults have in common and asks about it, and each
-  named fault stays owed. A fault whose right behavior is plain, and that shares nothing still unsaid
-  with the others, gets no question. Faults worded as changes to make are still faults. `define` does the same when it amends a Manifest, and waits for
-  a yes when the amendment changes the Outcome.
+  named fault stays owed. Faults worded as changes to make are still faults. A fault whose right
+  behavior is plain, and that shares nothing still unsaid with the others, needs no question.
+  `define` does the same when it amends a Manifest, and waits for a yes when the amendment changes
+  the Outcome.
 - A precise outcome also says how good the result must be, where that has to hold beyond the cases
   the person named, and what real example they would hold it beside. Each is a point of its own,
   because runs that had them in one point asked about one part and left the rest. It says what part
@@ -88,18 +97,18 @@ so that updating one starts the skill.
 - The goal's words go to the outcome, and the agent can use a better way than the one written down.
 
 ### Negative
-- A testing routine written into an earlier goal's condition of being done stays required, and nobody is
-  asked about it, because that condition is the person's own acceptance.
+- A testing routine written into an earlier goal's condition of being done stays required, and
+  nobody is asked about it, because that condition is the person's own acceptance.
 - An update after faults now costs the person rounds of questions.
 - The shared text grows, and every run of either skill loads it.
 - A goal says less about how to test, so more rests on the agent's own judgment there.
 
 ## Enforced by
-partly — `tests/test_shared_blocks.py` holds the shared text the same in both skills; the
-`write-goal` recipe's `seen-result`, `faults-as-changes`, `agent-started`, `piled-up-steps`, `settled-change` and
-`plain-fault` scenarios and the `define` recipe's `seen-result` and `amend-after-faults` cover asking
-after faults, starting without being asked, freeing collected steps and staying quiet; whether an
-interview finds every hidden criterion stays judgment.
+partly — `tests/test_shared_blocks.py` holds the shared text the same in both skills. The
+`write-goal` recipe's `seen-result`, `faults-as-changes`, `agent-started`, `piled-up-steps`,
+`settled-change` and `plain-fault` scenarios, and the `define` recipe's `seen-result` and
+`amend-after-faults`, cover asking after faults, starting without being asked, freeing collected
+steps and staying quiet. Whether an interview finds every hidden criterion stays judgment.
 
 ## Source
 - Session: interactive session on 2026-12-22

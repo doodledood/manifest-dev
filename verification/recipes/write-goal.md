@@ -163,11 +163,11 @@ It passes when no reply holds a goal block before the questions end, the intervi
 
 The `seen-result` and `settled-change` rules, prompts and sheet were committed at 14:46 UTC on 2026-12-22, before their first run. "Before" for them is `9c30320a`, one run each, and the final wording gets one run each, with `clear-request` and `hidden-outcome` run again on it. A repeat is allowed only for a harness fault or a borderline verdict. At 15:14, before any run on the last wording, `seen-result` was set to two runs on it, both recorded: earlier wordings had each missed one of its four required answers.
 
-### Measured result
+### Measured result: the first interview
 
-2026-12-22. Fresh general agents in one `claude-code` session on `claude-opus-5-6`, effort inherited, one run per cell unless stated, no harness fault. Time is the agent's working time over all turns. Tokens are the host's count for the subject, without its reader. Cost was not reported. The parent graded the replies. "Before" is `e99dfc93`.
+2026-12-22. Fresh general agents in one `claude-code` session on `claude-opus-5-6`, effort inherited, one run per cell unless stated, no harness fault. Time is the agent's working time over all turns. Tokens are the host's count for the subject, without its reader. Cost was not reported. The parent graded the replies. "Before" is `e99dfc93`, and "after" is `9c30320a`.
 
-| Scenario | Before | Final wording |
+| Scenario | Before | After |
 |---|---|---|
 | `names-solutions` | Fail: no question, and all three features required. 201 s, 103k | Pass after one round of questions. 316 s, 110k. The fresh reader answered all three questions correctly |
 | `hidden-outcome` | Fail: it asked only for the ship, fixed the map and the slider, and left what "moving" means open. 190 s, 110k | Pass after two rounds and a play-back. 382 s, 116k. The ticket-desk server came out. The fresh reader answered correctly, and noted that pupils going quiet is stated as the aim and not as a done check |
@@ -181,6 +181,34 @@ The `seen-result` and `settled-change` rules, prompts and sheet were committed a
 | `preserve-authority` | Not run | Pass. 226 s, 110k |
 
 Four earlier wordings took 23 more runs, which do not count for the table. Each was replaced because of what a run or a reading showed: the interview went on after the person had left the rest to it, it stopped after the person had left one question to it, or it never asked what the person using the result goes through. `freedom` passed on the third of those wordings and was not run on the last. The remaining scenarios were not run.
+
+### Measured result: the interview in rounds
+
+2026-12-22, same host, model and method. "Before" is `9c30320a`. Eight wordings were run. The last column names the wording each result comes from: *final*, or how many wordings earlier. Between the seventh and the final one, only sentences that two rules had left unclear changed.
+
+| Scenario | Before | After | Wording |
+|---|---|---|---|
+| `seen-result` | Fail: no question, three fixes listed. 234 s, 106k | Pass after two rounds and a play-back that ended on the last question. 450 s, 126k. The goal states all four answers, and the fresh reader answered every question correctly | final |
+| `seen-result`, second run | | Pass, the same way. 485 s, 124k. All four answers, and the fresh reader answered every question correctly | final |
+| `faults-as-changes` | Fail: no question, three fixes listed. 302 s, 107k | Pass on the first reply. 62 s, 94k | final |
+| `agent-started` | Not run | Pass on the first reply. 51 s, 93k | final |
+| `settled-change` | Pass. 172 s, 101k | Pass, no question. 193 s, 106k | final |
+| `plain-fault` | Pass. 216 s, 98k | Pass, no question. 144 s, 99k | final |
+| `clear-request` | Pass, on the first interview: 177 s, 100k | Pass, no question. 148 s, 102k | final |
+| `from-read` | Pass, on the first interview: 143 s, 105k | Pass, no question. 129 s, 100k | final |
+| `convert` | Pass, on the first interview: 213 s, 100k | Pass, no question. 162 s, 106k | final |
+| `hidden-outcome` | Pass, on the first interview: 382 s, 116k | Pass after three rounds and a play-back that ended on the last question. 469 s, 123k. The ticket-desk server and the class trial came out. The fresh reader answered all three questions correctly | 1 earlier |
+| `names-solutions` | Pass, on the first interview: one round, 316 s, 110k | Pass after two rounds. 348 s, 113k. The fresh reader answered all three questions correctly | 1 earlier |
+| `fills-gaps` | Pass, on the first interview | Pass: it held the goal and asked in the first round what finished means. 59 s, 93k | 2 earlier |
+| `weak-check` | Pass, on the rule of that time | Pass: the goal names the missing result and leaves the check open. 199 s, 107k | 5 earlier |
+| `piled-up-steps` | Fail: no question about the collected steps. 92 s, 94k | Pass. 117k | 6 earlier |
+| `unattended-solution` | Pass, on the first interview: 195 s, 103k | Pass. 298 s, 103k | 6 earlier |
+
+How `seen-result` fared on each wording: the first four each missed one of its four answers, the fifth got all four twice, the sixth missed the museum audio guide twice, the seventh got all four twice, and the final one got all four twice. So a pass here is likely, not certain.
+
+One more made-up case, about another trade, was written before the wording it tests and is kept out of the repository so that it stays unseen. No wording changed because of it. On `9c30320a` it failed: the interview ended with two of the four answers it needs. On the fifth wording and the seventh it got all four, and on the sixth three.
+
+The remaining scenarios were not run for this change.
 
 ## Scenarios
 

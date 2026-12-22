@@ -309,7 +309,18 @@ One run per scenario on `DRIVE_PLUGINS_AT=e99dfc93` and one on the final wording
 | `clear-request` | It asked only where the code is, and was not continued. 86 s, 148k | Pass: it asked only for the code, then kept the button, the approval table and every stated limit as hard. 578 s, 184k |
 | `unattended-solution` | Fail, only on the missing assumption. 888 s, 251k | Pass. 654 s, 224k |
 
-Three earlier wordings took six more runs, which do not count for the table: two were stopped after the first reply because the wording had changed, and one `hidden-outcome` run was void because the parent's answer closed the interview early.
+"Before" and "final wording" in this table belong to the first interview.
+
+| Scenario, the interview in rounds | Before (`9c30320a`) | After | Wording |
+|---|---|---|---|
+| `amend-after-faults` | Not run | Pass on the first reply. 46 s, 122k | final |
+| `seen-result` | Fail: it asked only which moments to keep and turned the faults into three rows. 736 s, 214k | Pass after six questions, one at a time. The Outcome and gates state all four answers, and each number the plan chose is marked as open to change. 909 s, 203k | 1 earlier |
+| `clear-request` | Pass, on the first interview: 578 s, 184k | Pass: it asked only for the code. 461 s, 174k | 5 earlier |
+| `hidden-outcome` | Pass, on the first interview: 851 s, 245k | Pass after five rounds. The ticket-desk server and the class trial came out. 227k | 6 earlier |
+
+`seen-result` missed one or two of the four answers on two earlier wordings. `unattended-solution` was not run for the rounds. The wordings are those of the `write-goal` recipe.
+
+For the first interview, three earlier wordings took six more runs, which do not count for its table: two were stopped after the first reply because the wording had changed, and one `hidden-outcome` run was void because the parent's answer closed the interview early.
 
 ## Evaluation design (operating bounds and authority separation)
 
