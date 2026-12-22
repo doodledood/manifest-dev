@@ -1,7 +1,7 @@
 # ADR: write-goal replaces manifest-to-goal, takes any source, and fills its gaps before writing
 
 ## Status
-Accepted
+Accepted; narrowed by 20261222-write-goal-and-define-interview-until-the-outcome-is-precise: direct questions also cover what makes the outcome precise and whether a named solution is wanted for itself, and a few that cannot change each other may share a turn
 
 ## Area
 Goal setting
@@ -44,7 +44,7 @@ The rest of the earlier record's method stands, with "the Manifest" read as "the
 - Filling a gap through figure-out costs a figure-out session before the goal.
 
 ## Enforced by
-partly — the `write-goal` recipe's scenarios: `convert` and `fresh-review` drive the Manifest path and require no gap-filling on a complete Manifest; `from-read` drives a read with a ruled-out branch and an unaccepted offer; `sharp-gap` requires a direct question for an unsettled merge; `fills-gaps` requires figure-out on a done check only the user can settle; `weak-check` requires the goal held back when its only check passes the unchanged code. Whether a run draws each gap correctly stays judgment.
+partly — the `write-goal` recipe's scenarios: `convert` and `fresh-review` drive the Manifest path and require no gap-filling on a complete Manifest; `from-read` drives a read with a ruled-out branch and an unaccepted offer; `sharp-gap` requires a direct question for an unsettled merge, or a goal that stops at the pull request and grants no merge; `fills-gaps` requires a done check only the user can settle to be put to them, directly or through figure-out; `weak-check` requires the goal held back when its only check passes the unchanged code. Whether a run draws each gap correctly stays judgment.
 
 ## Revisit when
 Runs of goals written by this skill, read in their pull requests' rework and in the work's own checks, show whether a goal can stand in for a Manifest paired with /do; that evidence decides whether the skill leaves experimental status.

@@ -39,8 +39,47 @@ A fresh executor with the Manifest and normal project access must be able to sol
 right problem without reconstructing this conversation. Preserve what changed the decision,
 who can change it again, and how to tell a better solution from an attractive failure.
 Approval of a plan does not turn your estimates into requirements or grant a later action.
-Keep a deliberate requirement even if the user gave no reason for it. Resolve a missing
-decision only where it changes the agreement. Choose methods within your authority.
+Choose methods within your authority.
+
+**Interview until the outcome is precise.** People bring a rough picture of a result and a few
+ways to reach it, and hold the rest without saying so. The outcome is precise when two agents
+who read only what you write would finish work the person finds equally right. That takes an
+answer, from the sources or the person, to each of these that could change the work:
+- who it is for, and in what situation;
+- what that person goes through from the first moment to the last, and what they do or feel when it
+  works;
+- the order in which the aims win when they pull apart;
+- what would make the requester reject work that meets every stated line, including anything it must
+  never show or do;
+- what the work must not use up, disturb or risk while it runs.
+
+A word such as *amazing*, *cinematic* or *easy* answers none of these until the person has said what
+they would see happen.
+
+List what you would otherwise assume, try to break each assumption against the sources, and ask
+about the ones whose failure would change the work. Keep going until none is left; a reply that
+opens a new gap is a reason for the next question. People seldom volunteer the second or the last
+two, so once the outcome itself needs a question, also ask outright whichever of the three could
+change the work and the sources leave open, each with your likeliest example. Ask nothing the
+sources already answer, and leave to the agent any detail it could settle either way without the
+requester objecting. Leaving one question to you settles that question alone. Leaving all the rest
+to you, or telling you to go ahead, ends the interview: take your recommendations, say so, and stop
+asking.
+
+A requested feature, design or method is itself a gap when much of the work rests on it, it could
+be built as asked and still miss the result, and nothing shows whether the person wants that thing
+or what it gives; having asked for it does not answer that. Ask which; one question can cover
+several, each answered separately. Kept, it is required and needs no reason. What a source records
+as decided, and every limit, exclusion, check and stopping point, is never offered for release; ask
+about one only when it is unclear, conflicts with another, or is a check that would pass with the
+outcome missing.
+
+A finished read can leave one of these open; ask for it here, before encoding. A clear request may
+need no question. An amendment asks only about what it changes, and a babysit run asks none of
+this. Released by the person, a feature becomes a suggestion in the Initial Approach and what it
+was for joins the Outcome. With an unattended caller, or once the person says to go ahead, a
+feature nobody released stays a hard requirement, and an `(auto)` `ASM-*` names what nobody
+confirmed.
 
 Make each decision understandable from the question and its options alone. Say in plain
 words what is at stake and what each choice changes for people or the system. Translate
@@ -236,7 +275,8 @@ That gives a floor that isn't ceremony:
   plan does not harden the agent's selected metrics, methods or assumptions. Do not cite
   your own plan or the schema as the source of a hard requirement. When the source is
   ambiguous and the distinction matters, resolve it rather than inventing authority.
-- A rough aim stays a rough aim. An exact user requirement stays hard even when feasibility
+- A rough aim stays a rough aim: settle for whom and to what effect, as above, and invent no
+  number for it. An exact user requirement stays hard even when feasibility
   is unknown; record the uncertainty. Where the user left the assessment open, prefer the
   stated behavior over an invented numeric floor. An operational target can be useful as a
   working claim or evidence choice, revisable when later evidence better serves the Outcome.
@@ -247,8 +287,8 @@ That gives a floor that isn't ceremony:
   intent a better way and the gate would still go false, it is pinning a means —
   raise it until it isn't, stopping at what the work leaves behind can judge.
   The test reaches means, never ends: where a mechanism was deliberately chosen
-  as the thing that must hold, it *is* the outcome, and raising it away is the
-  erosion this discipline exists to prevent. Make that choosing legible — in the
+  as the thing that must hold, or is a requested feature nobody released, it *is*
+  the outcome, and raising it away is the erosion this discipline exists to prevent. Make that choosing legible — in the
   gate's Authority — so a later reader can tell a
   deliberate mechanism from an incidental one.
 - For work others will use or extend, include ease of doing that correctly in the
@@ -479,7 +519,7 @@ ambiguity by writing one reading into the gate. No second review follows.
 
 Give a plain-language digest. Open it with what needs the person, set apart from the rest: a
 conflict with a principle, as *The project's direction* above says; then the user's calls, as *The user's call*
-above says; then what is theirs to confirm or veto, including the changes to their request when seeking approval as above. First the pain and the intended result for the
+above says; then what is theirs to confirm or veto, including the changes to their request when seeking approval as above, and each answer about the outcome that is your guess. First the pain and the intended result for the
 person the work is for: a line `Task: <a task that person does>`, then a table with a Before row,
 the pain, and an After row, the intended result, each saying, from that person's side, what they
 do and what they get or notice. The pain matters most, being the one thing only the user can

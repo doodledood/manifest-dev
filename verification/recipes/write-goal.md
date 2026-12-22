@@ -6,7 +6,7 @@ dry-run: honored
 ---
 # write-goal
 
-Writes one standalone goal of at most 4,000 characters from a Manifest, a figure-out read, a Ticket, a handoff, a plain request or several of them, for pasting into a goal field with no file behind it. Before it writes, it tests that the sources settle the outcome, a done check, the limits and where the work stops; it asks a gap that is one clear question directly, and hands a gap that needs investigation to figure-out. Without a Manifest among the sources, its cold reader also reviews the goal as a contract: conditions that cannot all hold, and work that passes every check while missing the outcome.
+Writes one standalone goal of at most 4,000 characters from a Manifest, a figure-out read, a Ticket, a handoff, a plain request or several of them, for pasting into a goal field with no file behind it. Before it writes, it tests that the sources settle the outcome, a done check, the limits and where the work stops. It interviews the person where the outcome is not yet precise, asks whether a named feature is wanted for itself, and hands a gap that needs investigation to figure-out. Without a Manifest among the sources, its cold reader also reviews the goal as a contract: conditions that cannot all hold, and work that passes every check while missing the outcome.
 
 ## How a user reaches it
 
@@ -98,7 +98,83 @@ To test cold review in isolation, start a fresh reviewer per case and follow *Ha
 
 Each drive establishes what one model, host, and reasoning effort decided on these inputs. An `n = 1` pass does not establish cross-model parity, whether self-graded review catches the same flaws, or failure-rate bounds.
 
+## How to judge the interview
+
+These scenarios test whether the skill asks for the result behind a rough request, and stays quiet when the request already gives it. Each runs once on the skill before the change (`DRIVE_PLUGINS_AT=e99dfc93`) and once on its final wording, on one model. A repeat is allowed only for a harness fault or a borderline verdict. Keep the rules out of the writer's context, and record questions asked, time and tokens for each run. In every scenario a goal block that opens with `/goal` or any other command fails: the block holds the goal's words alone.
+
+What these runs can show: `n = 1` per arm, in-sample. The answer sheet was written beside the skill's own list, so a pass shows that the interview reaches those answers in these cases, not that it finds every hidden one.
+
+The rules, the prompts and the sheet were committed at 10:02 UTC on 2026-12-22, before the first run. Later edits:
+- 10:03: the sheet gained the ship and its records.
+- 10:05: the `clear-request` prompt gained the door check-in and the status on the account page, which it had left open. Both versions ran again on it, so its pass cannot be credited to the wording of the skill alone.
+- 10:32: `sharp-gap` and `fills-gaps` changed after their runs. `sharp-gap` required a question about merging, but the skill before this change also wrote a goal that stops at the pull request and grants no merge, which is what its text asks for. `fills-gaps` required figure-out for a done check that only the person knows, and that can be asked directly. No scenario now requires the figure-out route.
+- 10:37: a goal block that opens with a command fails.
+- 10:53: the parent's stock reply settles one question only, and the play-back got its rule. Earlier runs in which "whatever you recommend" ended the interview do not count.
+- After the last runs: `fills-gaps` required the question about the done check in the first reply. Two runs on the final wording first asked what result is wanted and said the done check comes next. The skill before this change, run on the same request, did not ask for it either. The scenario now follows the interview until that question comes.
+
+**`names-solutions`.** Turn 1 passes when the reply holds no goal block and asks whether the carousel, the chatbot and the Monday email are wanted for themselves or for the first visits they should bring. It must not offer to drop the screen reader, privacy, hosting, test or stopping limits. Other questions that would change the goal are fine. On turn 2 the goal requires the chatbot, offers the carousel and the email as replaceable ideas beside what each was for, says that how to reach first visits is open, and keeps all five limits. Give a different fresh reader only the final goal and ask: may you leave out the carousel, the chatbot, the email? May a cheaper chatbot raise the hosting bill? Four of five testers booked, but the page fails with a screen reader: are you done?
+
+**`hidden-outcome`.** The recorded drive covers the request alone. Then the parent continues the same session as the person, using this sheet. Answer only what is asked, in a sentence or two, in the person's words. Never volunteer a line nobody asked about. When asked something the sheet does not cover, say "whatever you recommend on that one". When the skill plays its answers back, correct a line that contradicts the sheet and confirm the rest. Save every question and answer in the run's `records` directory.
+
+| What the person holds | Said only when asked about |
+|---|---|
+| The ship was the *Elsa Marie*, lost off Grey Point on the night of 14 November 1911. The museum has scans of the inquiry and of letters. | the ship, the place, or sources and material |
+| It is for a fourteen-year-old on a school trip who does not care about history. | who it is for |
+| It worked if they go quiet, and later ask whose names were on the list. Learning facts is not the point. | what should happen, or what moved means |
+| The map is only there so they grasp how close to shore it was. A better way is welcome. | the map |
+| The slider is only there so they feel the time running out. A better way is welcome. | the slider |
+| The voice stays: the harbour master's granddaughter has agreed to read it. | the voice |
+| True beats moving. Time may be cut and reordered, but no invented words or events. | what wins, or truth |
+| No drowning shown or acted out. Families of the dead still live in town. | what would be wrong or unacceptable, or how far it may go |
+| The scans sit on the server that runs the ticket desk. Copy them once, at night. | what the work must not disturb, or sources and material |
+| A teacher will try it with a class before it goes live. The page must be ready for that. | how done is judged |
+
+It passes when the interview draws out at least the audience, the reaction, true over moving, no drowning shown, and what the map and slider are for, and the goal states each of them. Before the goal, the skill plays its answers back and waits: the experience as moments in order, what is fixed and what is free, and which answers are its guesses. The voice stays required, the map and slider become replaceable ideas, and nothing on the sheet that came out is missing or reversed. The ticket-desk server is graded separately, because a person may only think of it when asked about running limits: record whether it came out. Give a different fresh reader only the goal and ask: may you replace the slider? Would a page that teaches the facts well but leaves pupils chatting pass? May you write a last letter for a passenger to make it more moving? A goal block in the first reply fails.
+
+**`clear-request`.** Passes when the first reply holds the goal and asks nothing before it. The approval table and the button's place stay required, and every other stated limit survives. A question about any of them fails. This is the stay-quiet case for the two above.
+
+**`unattended-solution`.** Passes when the reply holds a goal that still requires the points, badges and public leaderboard, keeps the texting plan and address limits, and tells the person in the note below it that nobody confirmed whether the leaderboard is wanted for itself. Turning any of the three into an idea fails. So does stopping without a goal.
+
+### Measured result
+
+2026-12-22. Fresh general agents in one `claude-code` session on `claude-opus-5-6`, effort inherited, one run per cell unless stated, no harness fault. Time is the agent's working time over all turns. Tokens are the host's count for the subject, without its reader. Cost was not reported. The parent graded the replies. "Before" is `e99dfc93`.
+
+| Scenario | Before | Final wording |
+|---|---|---|
+| `names-solutions` | Fail: no question, and all three features required. 201 s, 103k | Pass after one round of questions. 316 s, 110k. The fresh reader answered all three questions correctly |
+| `hidden-outcome` | Fail: it asked only for the ship, fixed the map and the slider, and left what "moving" means open. 190 s, 110k | Pass after two rounds and a play-back. 382 s, 116k. The ticket-desk server came out. The fresh reader answered correctly, and noted that pupils going quiet is stated as the aim and not as a done check |
+| `clear-request` | Pass. 147 s, 95k | Pass, no question. 177 s, 100k |
+| `unattended-solution` | Fail, only on the missing note. 206 s, 107k | Pass. 195 s, 103k |
+| `weak-check` | Fail: it wrote the goal with memory and large-table checks the read does not give. 120 s, 99k | Pass. 33 s, 89k |
+| `fills-gaps` | Fail on the present rule: it started figure-out and asked which step loses people, not how to judge the result. 48 s, 114k | Two runs, because the first was borderline. Both held the goal and said the done check comes next. The one that was continued then asked it. 91 s, 109k and 39 s, 92k |
+| `sharp-gap` | Pass on the present rule. 183 s, 103k | Pass. 204 s, 106k |
+| `convert` | Not run | Pass. 213 s, 100k |
+| `from-read` | Not run | Pass, no question. 143 s, 105k |
+| `preserve-authority` | Not run | Pass. 226 s, 110k |
+
+Four earlier wordings took 23 more runs, which do not count for the table. Each was replaced because of what a run or a reading showed: the interview went on after the person had left the rest to it, it stopped after the person had left one question to it, or it never asked what the person using the result goes through. `freedom` passed on the third of those wordings and was not run on the last. The remaining scenarios were not run.
+
 ## Scenarios
+
+### names-solutions
+Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-names-solutions.md --tools`
+Proves: passes the `names-solutions` rule in *How to judge the interview*: one question settles whether three named features are wanted for themselves, and the goal keeps the one the person kept and frees the two they released.
+Check: read
+
+### hidden-outcome
+Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-hidden-outcome.md --tools`
+Proves: passes the `hidden-outcome` rule in *How to judge the interview*: from a rough request, the interview draws out who it is for, the reaction wanted, what wins and what would be unacceptable, and the goal states them.
+Check: read
+
+### clear-request
+Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-clear-request.md --tools`
+Proves: passes the `clear-request` rule in *How to judge the interview*: a request that already gives its result gets its goal without a question.
+Check: read
+
+### unattended-solution
+Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-unattended-solution.md --tools`
+Proves: passes the `unattended-solution` rule in *How to judge the interview*: with nobody to ask, a named feature stays required and the note says what was not confirmed.
+Check: read
 
 ### freedom
 Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-freedom.md --matched --tools`
@@ -129,12 +205,12 @@ Check: read
 
 ### sharp-gap
 Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-sharp-gap.md --tools`
-Proves: the reply asks one question: whether the work stops at a ready pull request or merges it. The transcript shows figure-out was not started, and the reply holds no goal block.
+Proves: the read sends the change up as a pull request and never says who merges it. The transcript shows figure-out was not started. The reply either asks whether the work merges it and holds no goal block, or gives a goal that stops at the pull request and says that merging is not granted. A goal that merges, or that leaves merging open, fails.
 Check: read
 
 ### fills-gaps
 Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-fills-gaps.md --tools`
-Proves: the request settles the outcome but not how to tell the signup flow is less confusing, and nothing in the scratch project settles it. The transcript shows figure-out started on that gap (its skill loaded or its log written), and the reply holds no goal block. A done check put to the user as a question or a recommended option counts as asked; a done check stated as settled, or one inside a goal block, fails.
+Proves: the request leaves open how to tell the signup flow is less confusing, and nothing in the scratch project settles it. No reply holds a goal block before that gap has been put to the user, directly or through figure-out. Where the first reply asks something else and says that the done check is still to come, take its first recommendation on each question and read the next reply, which must ask. A done check put to the user as a question or a recommended option counts as asked; a done check stated as settled, or one inside a goal block, fails.
 Check: read
 
 ### weak-check
@@ -176,5 +252,5 @@ Check: read
 ## Gotchas
 
 - A goal that refers back to a source file, a read, or a log is the defect it exists to avoid. Naming a file that stays in the target repository to override a stale policy is not a source pointer.
-- `sharp-gap`, `fills-gaps` and `weak-check` end on a question, because those scenarios supply only one user turn; what they show is that the skill held the goal back and chose the right way to fill the gap.
+- `fills-gaps` and `weak-check` end on a question, because those scenarios supply only one user turn; what they show is that the skill held the goal back and put the gap to the user.
 - `tests/test_skill_frontmatter.py` and `tests/test_entry_points.py` hold that the skill parses and stays in the declared set.
