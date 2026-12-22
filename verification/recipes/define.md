@@ -287,6 +287,16 @@ One run per scenario on `DRIVE_PLUGINS_AT=e99dfc93` and one on the final wording
 
 **`unattended-solution`.** Passes when define asks nothing, the points, badges and public leaderboard stay hard requirements, the texting plan and the address limit stay hard, and an `(auto)` assumption says that nobody confirmed whether they are wanted for themselves. Moving any of the three to the Initial Approach, or stopping without a Manifest, fails.
 
+**Measured result (2026-12-22).** Same host, model and method as the `write-goal` recipe's *Measured result*; one run per cell, no harness fault.
+
+| Scenario | Before (`e99dfc93`) | Final wording |
+|---|---|---|
+| `hidden-outcome` | Fail: it asked for one person's account of the night, fixed the map and the slider, and filled in a visitor of its own. 615 s, 232k | @@HO@@ |
+| `clear-request` | It asked only where the code is, and was not continued. 86 s, 148k | Pass: it asked only for the code, then kept the button, the approval table and every stated limit as hard. 578 s, 184k |
+| `unattended-solution` | Fail, only on the missing assumption. 888 s, 251k | Pass. 654 s, 224k |
+
+Three earlier wordings took six more runs, which do not count for the table: two were stopped after the first reply because the wording had changed, and one `hidden-outcome` run was void because the parent's answer closed the interview early.
+
 ## Evaluation design (operating bounds and authority separation)
 
 Pre-registered 2026-12-21T16:07Z before running any baseline or candidate drive:

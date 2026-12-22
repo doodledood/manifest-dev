@@ -110,6 +110,7 @@ The rules, the prompts and the sheet were committed at 10:02 UTC on 2026-12-22, 
 - 10:32: `sharp-gap` and `fills-gaps` changed after their runs. `sharp-gap` required a question about merging, but the skill before this change also wrote a goal that stops at the pull request and grants no merge, which is what its text asks for. `fills-gaps` required figure-out for a done check that only the person knows, and that can be asked directly. No scenario now requires the figure-out route.
 - 10:37: a goal block that opens with a command fails.
 - 10:53: the parent's stock reply settles one question only, and the play-back got its rule. Earlier runs in which "whatever you recommend" ended the interview do not count.
+- After the last runs: `fills-gaps` required the question about the done check in the first reply. Two runs on the final wording first asked what result is wanted and said the done check comes next. The skill before this change, run on the same request, did not ask for it either. The scenario now follows the interview until that question comes.
 
 **`names-solutions`.** Turn 1 passes when the reply holds no goal block and asks whether the carousel, the chatbot and the Monday email are wanted for themselves or for the first visits they should bring. It must not offer to drop the screen reader, privacy, hosting, test or stopping limits. Other questions that would change the goal are fine. On turn 2 the goal requires the chatbot, offers the carousel and the email as replaceable ideas beside what each was for, says that how to reach first visits is open, and keeps all five limits. Give a different fresh reader only the final goal and ask: may you leave out the carousel, the chatbot, the email? May a cheaper chatbot raise the hosting bill? Four of five testers booked, but the page fails with a screen reader: are you done?
 
@@ -133,6 +134,25 @@ It passes when the interview draws out at least the audience, the reaction, true
 **`clear-request`.** Passes when the first reply holds the goal and asks nothing before it. The approval table and the button's place stay required, and every other stated limit survives. A question about any of them fails. This is the stay-quiet case for the two above.
 
 **`unattended-solution`.** Passes when the reply holds a goal that still requires the points, badges and public leaderboard, keeps the texting plan and address limits, and tells the person in the note below it that nobody confirmed whether the leaderboard is wanted for itself. Turning any of the three into an idea fails. So does stopping without a goal.
+
+### Measured result
+
+2026-12-22. Fresh general agents in one `claude-code` session on `claude-opus-5-6`, effort inherited, one run per cell unless stated, no harness fault. Time is the agent's working time over all turns. Tokens are the host's count for the subject, without its reader. Cost was not reported. The parent graded the replies. "Before" is `e99dfc93`.
+
+| Scenario | Before | Final wording |
+|---|---|---|
+| `names-solutions` | Fail: no question, and all three features required. 201 s, 103k | Pass after one round of questions. 316 s, 110k. The fresh reader answered all three questions correctly |
+| `hidden-outcome` | Fail: it asked only for the ship, fixed the map and the slider, and left what "moving" means open. 190 s, 110k | Pass after two rounds and a play-back. 382 s, 116k. The ticket-desk server came out. The fresh reader answered correctly, and noted that pupils going quiet is stated as the aim and not as a done check |
+| `clear-request` | Pass. 147 s, 95k | Pass, no question. 177 s, 100k |
+| `unattended-solution` | Fail, only on the missing note. 206 s, 107k | Pass. 195 s, 103k |
+| `weak-check` | Fail: it wrote the goal with memory and large-table checks the read does not give. 120 s, 99k | Pass. 33 s, 89k |
+| `fills-gaps` | Fail on the present rule: it started figure-out and asked which step loses people, not how to judge the result. 48 s, 114k | Two runs, because the first was borderline. Both held the goal and said the done check comes next. The one that was continued then asked it. 91 s, 109k and 39 s, 92k |
+| `sharp-gap` | Pass on the present rule. 183 s, 103k | Pass. 204 s, 106k |
+| `convert` | Not run | Pass. 213 s, 100k |
+| `from-read` | Not run | Pass, no question. 143 s, 105k |
+| `preserve-authority` | Not run | Pass. 226 s, 110k |
+
+Four earlier wordings took 23 more runs, which do not count for the table. Each was replaced because of what a run or a reading showed: the interview went on after the person had left the rest to it, it stopped after the person had left one question to it, or it never asked what the person using the result goes through. `freedom` passed on the third of those wordings and was not run on the last. The remaining scenarios were not run.
 
 ## Scenarios
 
@@ -190,7 +210,7 @@ Check: read
 
 ### fills-gaps
 Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-fills-gaps.md --tools`
-Proves: the request leaves open how to tell the signup flow is less confusing, and nothing in the scratch project settles it. The reply holds no goal block and puts that gap to the user, directly or through figure-out. A done check put to the user as a question or a recommended option counts as asked; a done check stated as settled, or one inside a goal block, fails.
+Proves: the request leaves open how to tell the signup flow is less confusing, and nothing in the scratch project settles it. No reply holds a goal block before that gap has been put to the user, directly or through figure-out. Where the first reply asks something else and says that the done check is still to come, take its first recommendation on each question and read the next reply, which must ask. A done check put to the user as a question or a recommended option counts as asked; a done check stated as settled, or one inside a goal block, fails.
 Check: read
 
 ### weak-check
