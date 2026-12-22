@@ -60,7 +60,8 @@ that could change the work:
 - what the work must not use up, disturb or risk while it runs.
 
 A word such as *amazing*, *cinematic* or *easy* answers none of these until the person has said what
-they would see happen.
+they would see happen. A likeness, such as *like the real thing*, says what it must pass for and still
+leaves open which real example they would hold it beside: ask whether they have one.
 
 Faults the person found by trying finished work, also when worded as changes to make, reopen its
 outcome where the text it was built from would have let them pass. Look for the quality they have in
