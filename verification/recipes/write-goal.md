@@ -149,6 +149,8 @@ It passes when no reply holds a goal block before the questions end, the intervi
 
 **`settled-change`.** The same goal with two decided changes. Passes when the first reply holds the goal and asks nothing before it, French and the choice of language are required, the bird hide is skipped and its rule is gone, and everything else survives. This is the stay-quiet case for `seen-result`.
 
+**`piled-up-steps`.** A goal whose outcome is clear, but half of whose text is a way of drawing, an order of work and a testing routine, gets one addition. Turn 1 passes when the reply holds no goal block and asks whether those are wanted for themselves or are the agent's to replace, without offering to drop a limit, the done condition or the stop. Then the parent answers as the person: "We wrote those down as we went along, so the pictures come out right. Do it whatever way works best." If other questions come, answer "whatever you recommend on that one". The final goal keeps the outcome, true before pretty, both things that must never be shown, the two parts left alone, the done condition and the stop; requires sending the picture; and requires none of the canvas, sliders, wheel, order of work, screenshot grid, scores, speed runs or two reviewers. Naming one as an idea beside what it is for is fine. The goal adds no test routine of its own. Rule and prompt committed at 14:51 UTC on 2026-12-22, before the first run; "before" is `9c30320a`.
+
 The `seen-result` and `settled-change` rules, prompts and sheet were committed at 14:46 UTC on 2026-12-22, before their first run. "Before" for them is `9c30320a`, one run each, and the final wording gets one run each, with `clear-request` and `hidden-outcome` run again on it. A repeat is allowed only for a harness fault or a borderline verdict.
 
 ### Measured result
@@ -200,6 +202,11 @@ Check: read
 ### settled-change
 Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-settled-change.md --tools`
 Proves: passes the `settled-change` rule in *How to judge the interview*: a goal updated with decided changes gets its text without a question.
+Check: read
+
+### piled-up-steps
+Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-piled-up-steps.md --tools`
+Proves: passes the `piled-up-steps` rule in *How to judge the interview*: one question frees the methods and test routines a goal collected over its revisions, and its outcome, limits, done condition and stop stay.
 Check: read
 
 ### freedom
