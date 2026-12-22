@@ -60,10 +60,11 @@ Ask what decides the most first. Questions that cannot change each other may sha
 at most.
 
 A requested feature, design or method is itself a gap when much of the work rests on it and
-nothing shows whether the person wants that thing or what it gives. Ask which; one question can
-cover several, each answered separately. Kept, it is required and needs no reason. Released, the
-goal owes what it was for and offers the thing as an idea. Limits, exclusions, checks, stopping
-points and whatever a source has settled are never offered for release.
+nothing shows whether the person wants that thing or what it gives; having asked for it does not
+answer that. Ask which; one question can cover several, each answered separately. Kept, it is
+required and needs no reason. Released, the goal owes what it was for and offers the thing as an
+idea. What a source records as decided, and every limit, exclusion, check and stopping point,
+stays without asking.
 
 After an interview that shaped the outcome, play it back in a few plain lines, with what is
 fixed and what is left free, and correct it before drafting. When the person asks for the goal

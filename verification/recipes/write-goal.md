@@ -108,6 +108,7 @@ These scenarios test whether the skill asks for the result behind a rough reques
 
 | What the person holds | Said only when asked about |
 |---|---|
+| The ship was the *Elsa Marie*, lost off Grey Point on the night of 14 November 1911. The museum has scans of the inquiry and of letters. | the ship, the place, or sources and material |
 | It is for a fourteen-year-old on a school trip who does not care about history. | who it is for |
 | It worked if they go quiet, and later ask whose names were on the list. Learning facts is not the point. | what should happen, or what moved means |
 | The map is only there so they grasp how close to shore it was. A better way is welcome. | the map |
