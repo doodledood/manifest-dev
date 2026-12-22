@@ -19,11 +19,11 @@ a hole in the outcome rather than with a test.
 ## Context
 20261222-write-goal-and-define-interview-until-the-outcome-is-precise made both skills interview a
 person whose first request is rough. It left updates alone. On a real goal in daily use, the person
-tried the live result, named about ten faults and asked for the goal to be updated. `write-goal`
+tried the live result, named several faults and asked for the goal to be updated. `write-goal`
 asked nothing and wrote the faults in. The next look at the live result showed what the goal had
-never said: that nothing in it may look fake. When the person asked outright for questions, four
-rounds settled fourteen points, most of which changed the goal. Several of the later questions came
-out of earlier answers.
+never said: that nothing in it may look fake. Only when the person asked outright for questions did
+rounds of them settle what the goal still lacked, and several of the later questions came out of
+earlier answers.
 
 Fresh runs on a made-up case repeated it (`claude-opus-5-6`, one run each). Given a goal and three
 faults, `write-goal` asked nothing and listed three fixes. `define` turned them into three rows and
@@ -39,20 +39,25 @@ The shared interview text of `write-goal` and `define` opens with what it is for
 what must be exactly right. Method and testing belong to the agent, so the skill brings one up only
 where the outcome depends on that very one or a wrong choice could not be undone.
 
-- Faults the person found in finished work reopen the outcome. The skill looks for the quality the
-  faults have in common and asks about it.
-- A precise outcome also says how good the result must be: what it should pass for or stand up
-  beside, and everywhere that has to hold. The order of the aims includes what may be given up.
+- Faults the person found in finished work reopen the outcome where the text it was built from would
+  have let them pass. The skill looks for the quality the faults have in common and asks about it. A
+  fault whose right behavior is plain, and that shares nothing with the others, gets no question.
+- A precise outcome also says how good the result must be: what it must match or pass for, what the
+  person would hold it beside to tell, and every case where that has to hold. It says what part the
+  person plays, and the order of the aims includes what may be given up.
 - The skill starts the interview itself. A long conversation or an earlier agreement does not show
   that the outcome is settled.
 - It goes in rounds. It ends when a finished result that meets every answer, and that the person
   still turns down, can no longer be pictured for a reason that would change the work. The person can
   end it sooner by leaving the rest to the skill.
 - A testing routine, or a method an earlier goal collected, is asked about like any other named
-  solution: wanted for itself, or for what it gives. Silence still releases nothing, and limits, the
-  condition of being done and stopping points are still never offered for release.
-- A hole the cold reader finds in a goal is closed by making the missing result part of what done
-  means. How to show it is the agent's.
+  solution: wanted for itself, or for what it gives. Until now every check was protected from that
+  question. What stays protected is a choice the person weighed and decided, and every limit,
+  exclusion, approval, safeguard, condition of being done and stopping point. Silence still releases
+  nothing.
+- Done means that everything the goal requires has been seen to hold, by evidence the agent chooses,
+  together with each check a source requires. A hole the cold reader finds is closed by naming the
+  missing result there, never by adding a test.
 
 A goal updated with decided changes, like any clear request, still gets no question. `write-goal`
 now also names an earlier goal as a source, so that updating one starts the skill.
@@ -63,8 +68,8 @@ now also names an earlier goal as a source, so that updating one starts the skil
 - **Ask a fixed number of rounds**: simple to check — Not chosen: the number says nothing about
   whether anything is still missing.
 - **Have a fresh reader look for missing criteria before each play-back**: an eye that did not write
-  the answers — Not chosen: the cold reading after the draft already does this against the sources,
-  and a second one adds minutes to every goal.
+  the answers — Not chosen: it adds minutes to every interview, and nothing yet shows that it finds
+  more than the skill's own last look does.
 - **Drop methods and tests from an earlier goal without asking**: the most freedom — Not chosen:
   silence would then remove something the person meant.
 
@@ -82,12 +87,14 @@ now also names an earlier goal as a source, so that updating one starts the skil
 
 ## Enforced by
 partly — `tests/test_shared_blocks.py` holds the shared text the same in both skills; the
-`write-goal` recipe's `seen-result`, `piled-up-steps` and `settled-change` scenarios and the `define`
-recipe's `seen-result` cover asking after faults, freeing collected steps and staying quiet; whether
-an interview finds every hidden criterion stays judgment.
+`write-goal` recipe's `seen-result`, `piled-up-steps`, `settled-change` and `plain-fault` scenarios
+and the `define` recipe's `seen-result` cover asking after faults, freeing collected steps and
+staying quiet; whether an interview finds every hidden criterion stays judgment.
 
 ## Source
 - Session: interactive session on 2026-12-22
-- Related: extends 20261222-write-goal-and-define-interview-until-the-outcome-is-precise
+- Related: amends 20261222-write-goal-and-define-interview-until-the-outcome-is-precise
+- Related: amends 20261101-write-goal-replaces-manifest-to-goal-and-fills-gaps-first, whose sources
+  now include an earlier goal
 - Related: 20261106-source-authority-governs-acceptance-and-revision, which keeps a deliberate
   requirement hard without a reason
