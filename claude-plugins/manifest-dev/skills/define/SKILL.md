@@ -55,20 +55,24 @@ answer, from the sources or the person, to each of these that could change the w
 List what you would otherwise assume, try to break each assumption against the sources, and ask
 about the ones whose failure would change the work. Keep going until none is left; a reply that
 opens a new gap is a reason for the next question. People seldom volunteer the last two, so once
-an interview is under way ask both outright, each with your likeliest example. Ask nothing the
-sources already answer, and leave to the agent any detail it could settle either way without the
-requester objecting.
+the outcome itself needs a question, also ask outright whichever of the two the sources leave
+open, each with your likeliest example. Ask nothing the sources already answer, and leave to the
+agent any detail it could settle either way without the requester objecting.
 
-A requested feature, design or method is itself a gap when much of the work rests on it and
-nothing shows whether the person wants that thing or what it gives; having asked for it does not
-answer that. Ask which; one question can cover several, each answered separately. Kept, it is
-required and needs no reason. What a source records as decided, and every limit, exclusion, check
-and stopping point, stays without asking.
+A requested feature, design or method is itself a gap when much of the work rests on it, it could
+be built as asked and still miss the result, and nothing shows whether the person wants that thing
+or what it gives; having asked for it does not answer that. Ask which; one question can cover
+several, each answered separately. Kept, it is required and needs no reason. What a source records
+as decided, and every limit, exclusion, check and stopping point, is never offered for release; ask
+about one only when it is unclear, conflicts with another, or is a check that would pass with the
+outcome missing.
 
-A finished read can leave one of these open; ask for it here, before encoding. A clear request, an
-amendment or a babysit run may need no question. Released by the person, a feature becomes a
-suggestion in the Initial Approach and what it was for joins the Outcome. With an unattended
-caller it stays a hard requirement, and an `(auto)` `ASM-*` names what nobody confirmed.
+A finished read can leave one of these open; ask for it here, before encoding. A clear request may
+need no question. An amendment asks only about what it changes, and a babysit run asks none of
+this. Released by the person, a feature becomes a suggestion in the Initial Approach and what it
+was for joins the Outcome. With an unattended caller, or once the person says to go ahead, a
+feature nobody released stays a hard requirement, and an `(auto)` `ASM-*` names what nobody
+confirmed.
 
 Make each decision understandable from the question and its options alone. Say in plain
 words what is at stake and what each choice changes for people or the system. Translate
@@ -264,7 +268,8 @@ That gives a floor that isn't ceremony:
   plan does not harden the agent's selected metrics, methods or assumptions. Do not cite
   your own plan or the schema as the source of a hard requirement. When the source is
   ambiguous and the distinction matters, resolve it rather than inventing authority.
-- A rough aim stays a rough aim. An exact user requirement stays hard even when feasibility
+- A rough aim stays a rough aim: settle for whom and to what effect, as above, and invent no
+  number for it. An exact user requirement stays hard even when feasibility
   is unknown; record the uncertainty. Where the user left the assessment open, prefer the
   stated behavior over an invented numeric floor. An operational target can be useful as a
   working claim or evidence choice, revisable when later evidence better serves the Outcome.

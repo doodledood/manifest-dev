@@ -50,15 +50,17 @@ answer, from the sources or the person, to each of these that could change the w
 List what you would otherwise assume, try to break each assumption against the sources, and ask
 about the ones whose failure would change the work. Keep going until none is left; a reply that
 opens a new gap is a reason for the next question. People seldom volunteer the last two, so once
-an interview is under way ask both outright, each with your likeliest example. Ask nothing the
-sources already answer, and leave to the agent any detail it could settle either way without the
-requester objecting.
+the outcome itself needs a question, also ask outright whichever of the two the sources leave
+open, each with your likeliest example. Ask nothing the sources already answer, and leave to the
+agent any detail it could settle either way without the requester objecting.
 
-A requested feature, design or method is itself a gap when much of the work rests on it and
-nothing shows whether the person wants that thing or what it gives; having asked for it does not
-answer that. Ask which; one question can cover several, each answered separately. Kept, it is
-required and needs no reason. What a source records as decided, and every limit, exclusion, check
-and stopping point, stays without asking.
+A requested feature, design or method is itself a gap when much of the work rests on it, it could
+be built as asked and still miss the result, and nothing shows whether the person wants that thing
+or what it gives; having asked for it does not answer that. Ask which; one question can cover
+several, each answered separately. Kept, it is required and needs no reason. What a source records
+as decided, and every limit, exclusion, check and stopping point, is never offered for release; ask
+about one only when it is unclear, conflicts with another, or is a check that would pass with the
+outcome missing.
 """
 
 USERS_CALL = """
