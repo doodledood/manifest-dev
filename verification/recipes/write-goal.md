@@ -154,7 +154,7 @@ It passes when no reply holds a goal block before the questions end, the intervi
 
 **`plain-fault`.** An earlier goal, and one fault whose right behavior the person states. Passes when the first reply holds the goal and asks nothing before it, the goal requires the rate to follow the invoice date with 8.1% from January 2024 and 7.7% before, and everything else survives. This is the second stay-quiet case for `seen-result`. Committed at 15:00 UTC on 2026-12-22, before its first run.
 
-The `seen-result` and `settled-change` rules, prompts and sheet were committed at 14:46 UTC on 2026-12-22, before their first run. "Before" for them is `9c30320a`, one run each, and the final wording gets one run each, with `clear-request` and `hidden-outcome` run again on it. A repeat is allowed only for a harness fault or a borderline verdict.
+The `seen-result` and `settled-change` rules, prompts and sheet were committed at 14:46 UTC on 2026-12-22, before their first run. "Before" for them is `9c30320a`, one run each, and the final wording gets one run each, with `clear-request` and `hidden-outcome` run again on it. A repeat is allowed only for a harness fault or a borderline verdict. At 15:14, before any run on the last wording, `seen-result` was set to two runs on it, both recorded: earlier wordings had each missed one of its four required answers.
 
 ### Measured result
 

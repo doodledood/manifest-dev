@@ -51,7 +51,9 @@ that could change the work:
 - who it is for, and in what situation;
 - what that person goes through from the first moment to the last, their own part in it, and what
   they do or feel when it works;
-- how good it must be: what it must match or pass for, and every case where that has to hold;
+- how good it must be: what it must match or pass for;
+- where that has to hold beyond the cases they named: other places, people, conditions and ways of
+  using it;
 - what the person would hold it beside to see whether it is that good: the real thing, a recording,
   an example they know;
 - the order in which the aims win when they pull apart, and what may be given up for them;

@@ -42,9 +42,10 @@ where the outcome depends on that very one or a wrong choice could not be undone
 - Faults the person found in finished work reopen the outcome where the text it was built from would
   have let them pass. The skill looks for the quality the faults have in common and asks about it. A
   fault whose right behavior is plain, and that shares nothing with the others, gets no question.
-- A precise outcome also says how good the result must be: what it must match or pass for, every
-  case where that has to hold, and what the person would hold it beside. It says what part the person
-  plays, and the order of the aims includes what may be given up.
+- A precise outcome also says how good the result must be, where that has to hold beyond the cases
+  the person named, and what real example they would hold it beside. Each is a point of its own,
+  because runs that had them in one point asked about one part and left the rest. It says what part
+  the person plays, and the order of the aims includes what may be given up.
 - The skill starts the interview itself. A long conversation or an earlier agreement does not show
   that the outcome is settled.
 - It goes in rounds. It ends when a finished result that meets every answer, and that the person
