@@ -1,7 +1,7 @@
 # ADR: write-goal replaces manifest-to-goal, takes any source, and fills its gaps before writing
 
 ## Status
-Accepted
+Accepted; narrowed by 20261222-write-goal-and-define-interview-until-the-outcome-is-precise: direct questions also cover what makes the outcome precise and whether a named solution is wanted for itself, and a few that cannot change each other may share a turn
 
 ## Area
 Goal setting

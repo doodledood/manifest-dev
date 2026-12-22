@@ -42,6 +42,34 @@ Approval of a plan does not turn your estimates into requirements or grant a lat
 Keep a deliberate requirement even if the user gave no reason for it. Resolve a missing
 decision only where it changes the agreement. Choose methods within your authority.
 
+**Interview until the outcome is precise.** People bring a rough picture of a result and a few
+ways to reach it, and hold the rest without saying so. The outcome is precise when two agents
+who read only what you write would finish work the person finds equally right. That takes an
+answer, from the sources or the person, to each of these that could change the work:
+- who it is for, and in what situation;
+- what that person does, notices or feels when it works;
+- which aim wins when two pull apart;
+- what would make the requester reject work that meets every stated line;
+- what the work must not use up, disturb or risk while it runs.
+
+List what you would otherwise assume, try to break each assumption against the sources, and ask
+about the ones whose failure would change the work. Keep going until none is left; a reply that
+opens a new gap is a reason for the next question. People seldom volunteer the last two, so once
+an interview is under way ask both outright, each with your likeliest example. Ask nothing the
+sources already answer, and leave to the agent any detail it could settle either way without the
+requester objecting.
+
+A requested feature, design or method is itself a gap when much of the work rests on it and
+nothing shows whether the person wants that thing or what it gives; having asked for it does not
+answer that. Ask which; one question can cover several, each answered separately. Kept, it is
+required and needs no reason. What a source records as decided, and every limit, exclusion, check
+and stopping point, stays without asking.
+
+A finished read can leave one of these open; ask for it here, before encoding. A clear request, an
+amendment or a babysit run may need no question. Released by the person, a feature becomes a
+suggestion in the Initial Approach and what it was for joins the Outcome. With an unattended
+caller it stays a hard requirement, and an `(auto)` `ASM-*` names what nobody confirmed.
+
 Make each decision understandable from the question and its options alone. Say in plain
 words what is at stake and what each choice changes for people or the system. Translate
 internal names and acronyms into their effects. For trade-offs, compare two concrete outcomes

@@ -34,7 +34,7 @@ Four skills cover one piece of work, and each is useful on its own:
 | Skill | What it does |
 |-------|--------------|
 | `/figure-out` | Works out what you mean. It reads your code, finds the question that decides the work, and asks you only what the code can't answer, with its recommended answer first. It holds a position under pushback and changes it on evidence. Useful on its own, whether or not anything gets built after. |
-| `/define` | Writes the intended Outcome, Deliverables, hard requirements and revisable working claims, with evidence methods for judging them. Calls `/figure-out` first if the work isn't understood yet. Before you see it, a fresh context checks it against the session and the rules it was written under, and the summary lists every number the work will be held to. |
+| `/define` | Writes the intended Outcome, Deliverables, hard requirements and revisable working claims, with evidence methods for judging them. Calls `/figure-out` first if the work isn't understood yet, and asks until the result you want is precise. Before you see it, a fresh context checks it against the session and the rules it was written under, and the summary lists every number the work will be held to. |
 | `/do` | Achieves the Outcome and current gates on fresh evidence. It can revise its working claims through evidenced amendment while preserving hard requirements. |
 | `/auto` | Runs all three in one go, without stopping for approval between them: `/auto <task>`. It asks nothing along the way; what needs you comes back as a blocker or in its report. |
 

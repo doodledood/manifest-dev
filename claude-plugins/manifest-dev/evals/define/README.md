@@ -1,5 +1,7 @@
 # define eval suite
 
+**December 22, 2026, interview until the outcome is precise.** All suite measurements remain stale. `define/SKILL.md` asks for what a rough request leaves open about its result, and whether a named feature is wanted for itself. The `define` recipe's `hidden-outcome` and `clear-request` drives check it, and no suite ran for this change.
+
 **December 21, 2026, surfaces v46.** All suite measurements remain stale. The current-setup fixture in `d23-unfit-recipe-repaired-first` moves to `v46`; `define` itself is unchanged.
 
 **December 20, 2026, surfaces v45.** All suite measurements remain stale. The current-setup fixture in `d23-unfit-recipe-repaired-first` moves to `v45`; `define` itself is unchanged.

@@ -1,6 +1,6 @@
 ---
 name: write-goal
-description: 'Write one standalone goal defining what done means, in at most 4,000 characters, from a Manifest, a figure-out read, a Ticket, a handoff, a plain request or several of them. Use when the user wants to turn this work into a goal, or paste it into a goal field with no file reference behind it.'
+description: 'Write one standalone goal defining what done means, in at most 4,000 characters, from a Manifest, a figure-out read, a Ticket, a handoff, a plain request or several of them, interviewing the person first where the result they want is not yet precise. Use when the user wants to turn this work into a goal, or paste it into a goal field with no file reference behind it.'
 argument-hint: '<Manifest, figure-out read, Ticket, handoff or request: a path or inline text>'
 user-invocable: true
 ---
@@ -33,11 +33,47 @@ scope and exclusions, and where work stops. A done check can supply the stop. Wh
 the work reaches an irreversible act or one needing approval, the boundary must
 be clear. A pull request alone grants no right to merge it.
 
-Resolve contradictions and gaps that would change the goal. A technique, a rough
-aim or a working way to measure success can stay open. Ask one short question
-at a time for a decision the user must make. For a gap that needs investigation,
-give figure-out the open question and use its Read as a source. If unavailable,
-say so and ask directly or stop without a goal. Never invent the missing answer.
+Resolve contradictions and gaps that would change the goal. A technique or a working way
+to measure success can stay open, and a rough aim needs no invented number. For a gap that
+needs investigation, or that cannot yet be put as a question, give figure-out the open
+question and use its Read as a source. If unavailable, say so and ask directly or stop
+without a goal. Never invent the missing answer.
+
+**Interview until the outcome is precise.** People bring a rough picture of a result and a few
+ways to reach it, and hold the rest without saying so. The outcome is precise when two agents
+who read only what you write would finish work the person finds equally right. That takes an
+answer, from the sources or the person, to each of these that could change the work:
+- who it is for, and in what situation;
+- what that person does, notices or feels when it works;
+- which aim wins when two pull apart;
+- what would make the requester reject work that meets every stated line;
+- what the work must not use up, disturb or risk while it runs.
+
+List what you would otherwise assume, try to break each assumption against the sources, and ask
+about the ones whose failure would change the work. Keep going until none is left; a reply that
+opens a new gap is a reason for the next question. People seldom volunteer the last two, so once
+an interview is under way ask both outright, each with your likeliest example. Ask nothing the
+sources already answer, and leave to the agent any detail it could settle either way without the
+requester objecting.
+
+A requested feature, design or method is itself a gap when much of the work rests on it and
+nothing shows whether the person wants that thing or what it gives; having asked for it does not
+answer that. Ask which; one question can cover several, each answered separately. Kept, it is
+required and needs no reason. What a source records as decided, and every limit, exclusion, check
+and stopping point, stays without asking.
+
+Released by the person, a feature becomes an idea and the goal owes what it was for. A Manifest, a
+finished read or a clear request may need no interview at all.
+
+Ask in plain words, as a choice between finished results the person can picture, with what each
+gives up and your recommendation, through the host's way of offering options where it has one.
+Ask what decides the most first. Questions that cannot change each other may share a turn, a few
+at most.
+
+After an interview that shaped the outcome, play it back in a few plain lines, with what is
+fixed and what is left free, and correct it before drafting. When the person asks for the goal
+now, or nobody can answer, keep their words and every requirement as stated, and name in the
+note below the goal what stayed unconfirmed.
 
 **List what the goal owes before drafting.** Write down every obligation the sources owe, as above, and every scope limit, exclusion, stopping limit and approval boundary they state. Carry a correction through its dependencies. Drop what a user amendment removed, including checks or stopping rules that would silently reinstate it. Requirements that share one check may become one only while each of their conditions survives. When the list cannot fit in 4,000 characters without dropping or weakening an item, ask the user which to cut before drafting.
 
@@ -50,11 +86,14 @@ source-required bounded build work settled; passing a proxy alone is insufficien
 working revisions are explained and affected evidence refreshed. Preserve supported dispositions
 and what reopens them when that continuation state is part of the supplied assignment.
 Concrete commands, skills and artifact names may define success when the source requires them.
-Leave execution strategy to the agent. Add no metric, budget, report format, review step or policy
+Leave execution strategy to the agent: say that whatever the sources leave open or only suggest
+is the agent's to replace, unasked, with anything that serves the outcome better, and put each
+idea beside what it is for, so a better one can be recognized. That freedom covers method, never
+spending, publishing or an approval. Add no metric, budget, report format, review step or policy
 the sources did not specify, and omit policy the known destination already supplies. Count the
 goal programmatically, spaces and punctuation included, and revise to at most 4,000 characters;
 the ceiling is not a target.
 
-**Have it read cold.** Give one fresh context the goal alone, with this file's path as the standard a goal is held to — it reviews, drafting nothing — and ask what the goal would have it build, what limits it sets, which substantially different solution it could still use, and how it would decide it is done. Then give it the sources as text — a Manifest's file, a read's text and its log path, and for a source that lives only in the conversation the user's settling messages quoted — with the user's amendments and your list, and ask it to work out from the sources what the goal owes, treating your list as a claim to check and the sources as the reference rather than the subject of review. Ask it to report each obligation dropped or weakened, each requirement the sources do not state, each working choice made fixed, each hard claim made revisable, each review grade promoted into a veto or deliberately required approval erased, each granted finding-disposition authority lost, each piece of advice — a method, plan or suggestion the sources do not bind — stated as a requirement, any removed or superseded scope the goal revives, any reference to a source or its IDs, each condition a reader of the goal alone could not settle as done or not done where the sources settle it, and, for each check the sources name, a plausible wrong result the goal would let pass that the check itself would catch. Where no Manifest is among the sources, nobody has yet reviewed the goal as a contract, so also ask it for conditions that cannot all hold together within the stated scope, and for holes: a requirement the goal states that no check in it settles, so work missing it passes every check, or a check that already passes on the current state while the outcome is missing. A requirement a reader can settle directly, by running a command the goal names and reading its output, is settled. Settle every finding in one pass: fix it, or reject it with its reason, then count the goal again. A finding the sources cannot settle is a gap: fill it as above, never by invention. A fix that would take the goal past 4,000 characters is a cut for the user: ask which item to shorten or drop. No second review follows. Where no isolated context is available, run the same two readings yourself, goal first.
+**Have it read cold.** Give one fresh context the goal alone, with this file's path as the standard a goal is held to — it reviews, drafting nothing — and ask what the goal would have it build, what limits it sets, which substantially different solution it could still use, how it would decide it is done, and which two finished results that the requester would tell apart could both pass. Then give it the sources as text — a Manifest's file, a read's text and its log path, and for a source that lives only in the conversation the user's settling messages quoted — with the user's amendments and your list, and ask it to work out from the sources what the goal owes, treating your list as a claim to check and the sources as the reference rather than the subject of review. Ask it to report each obligation dropped or weakened, each requirement the sources do not state, each working choice made fixed, each hard claim made revisable, each review grade promoted into a veto or deliberately required approval erased, each granted finding-disposition authority lost, each piece of advice — a method, plan or suggestion the sources do not bind — stated as a requirement, any removed or superseded scope the goal revives, any reference to a source or its IDs, each condition a reader of the goal alone could not settle as done or not done where the sources settle it, and, for each check the sources name, a plausible wrong result the goal would let pass that the check itself would catch. Where no Manifest is among the sources, nobody has yet reviewed the goal as a contract, so also ask it for conditions that cannot all hold together within the stated scope, and for holes: a requirement the goal states that no check in it settles, so work missing it passes every check, or a check that already passes on the current state while the outcome is missing. A requirement a reader can settle directly, by running a command the goal names and reading its output, is settled. Settle every finding in one pass: fix it, or reject it with its reason, then count the goal again. A finding the sources cannot settle is a gap: fill it as above, never by invention. A fix that would take the goal past 4,000 characters is a cut for the user: ask which item to shorten or drop. No second review follows. Where no isolated context is available, run the same two readings yourself, goal first.
 
-Return the goal as one paragraph inside a single plain-text code fence. Below the fence, add one short note only when a finding was rejected, naming it and why, or the review was self-graded; otherwise return the fence alone. This invocation drafts text only: it does not edit a source, set a running goal or begin the work it describes.
+Return the goal as one paragraph inside a single plain-text code fence. Below the fence, add one short note only when a finding was rejected, naming it and why, something stayed unconfirmed, or the review was self-graded; otherwise return the fence alone. This invocation drafts text only: it does not edit a source, set a running goal or begin the work it describes.
