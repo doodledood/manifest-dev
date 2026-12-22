@@ -1,0 +1,8 @@
+/manifest-dev:define Plan the next version of our botanical garden's audio walk. It was built from the goal below.
+
+I walked the garden with yesterday's version. Much better than the first one! But the voice sounds like it's reading me a list, the frogs at the pond started after I'd already walked past, and when I turned back at the greenhouse it told me about things that were behind me.
+
+The goal it was built from:
+```text
+Our botanical garden's audio walk is so atmospheric that a couple on a Sunday visit, who have never been here and don't know plants, forget their phones and see the garden with new eyes. They scan the code at the gate, put one earphone in each, and walk. At the start they feel the noise of the street fall away; along the way each place gives them one small story that makes them stop and look; at the pond they stand still and listen; at the end they sit on the bench under the cedar and stay a while. Calm comes before facts, and facts before length. It must never send anyone off the path, never ask them to look at the screen while walking, and never play over the bird hide, where people are silent. It uses the stories the gardeners wrote in stories/, which stay in their words. It works on an ordinary phone with no app to install, and still plays where the garden has no signal. Do not touch the ticket system, and record nothing about where visitors go. Any voice, sounds, order and technique that serve this are yours to choose. Done when a full walk of the loop from the gate to the cedar plays on a phone in the garden's test recording of positions with every story in its place, scripts/check passes, and a listener who has never heard it says it is calm and beautiful. Stop at a ready pull request; do not publish it.
+```
