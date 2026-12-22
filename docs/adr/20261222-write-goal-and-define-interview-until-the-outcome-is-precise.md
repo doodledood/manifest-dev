@@ -92,7 +92,9 @@ into any goal field.
 - The working agent knows what each idea was for, so it can recognize a better one.
 
 ### Negative
-- A rough request now costs the person one or more rounds of questions first.
+- A rough request now costs the person one or more rounds of questions first. On the one rough
+  request both skills were tested on, `write-goal` took two rounds and a play-back, and `define` took
+  five rounds.
 - Both skills' text grows, and every run loads it.
 
 ## Enforced by

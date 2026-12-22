@@ -291,7 +291,7 @@ One run per scenario on `DRIVE_PLUGINS_AT=e99dfc93` and one on the final wording
 
 | Scenario | Before (`e99dfc93`) | Final wording |
 |---|---|---|
-| `hidden-outcome` | Fail: it asked for one person's account of the night, fixed the map and the slider, and filled in a visitor of its own. 615 s, 232k | @@HO@@ |
+| `hidden-outcome` | Fail: it asked for one person's account of the night, fixed the map and the slider, and filled in a visitor of its own. 615 s, 232k | Pass after five rounds of questions, one or two at a time. 851 s, 245k. The ticket-desk server came out. The digest marked its guesses for the person to confirm |
 | `clear-request` | It asked only where the code is, and was not continued. 86 s, 148k | Pass: it asked only for the code, then kept the button, the approval table and every stated limit as hard. 578 s, 184k |
 | `unattended-solution` | Fail, only on the missing assumption. 888 s, 251k | Pass. 654 s, 224k |
 
