@@ -37,38 +37,56 @@ move, deferral and reversal against what they requested, with its practical effe
 # A goal and a Manifest both stand in for the person, so both ask for the same outcome.
 # See docs/adr/20261222-write-goal-and-define-interview-until-the-outcome-is-precise.md.
 OUTCOME_INTERVIEW = """
-**Interview until the outcome is precise.** People bring a rough picture of a result and a few
-ways to reach it, and hold the rest without saying so. The outcome is precise when two agents
-who read only what you write would finish work the person finds equally right. That takes an
-answer, from the sources or the person, to each of these that could change the work:
+**Interview until the outcome is precise.** The outcome is what you must get exactly right. How to
+reach it, and how to test it, belong to the agent that does the work: it may find better ways than
+anyone here has thought of, and a method written down as a requirement locks it into today's ideas.
+So spend the questions, and most of what you write, on the outcome. Bring up a method or a test of
+your own only where the outcome depends on that very one, or a wrong choice could not be undone.
+
+People bring a rough picture of a result and a few ways to reach it, and hold the rest without
+saying so. The outcome is precise when two agents who read only what you write would finish work the
+person finds equally right. That takes an answer, from the sources or the person, to each of these
+that could change the work:
 - who it is for, and in what situation;
 - what that person goes through from the first moment to the last, and what they do or feel when it
   works;
-- the order in which the aims win when they pull apart;
+- how good it must be: what it should pass for or stand up beside, and everywhere that has to hold,
+  beyond the case the person has in mind;
+- the order in which the aims win when they pull apart, and what may be given up for them;
 - what would make the requester reject work that meets every stated line, including anything it must
   never show or do;
 - what the work must not use up, disturb or risk while it runs.
 
 A word such as *amazing*, *cinematic* or *easy* answers none of these until the person has said what
-they would see happen.
+they would see happen, even when it stands in a goal or a plan they already agreed to.
 
-List what you would otherwise assume, try to break each assumption against the sources, and ask
-about the ones whose failure would change the work. Keep going until none is left; a reply that
-opens a new gap is a reason for the next question. People seldom volunteer the second or the last
-two, so once the outcome itself needs a question, also ask outright whichever of the three could
-change the work and the sources leave open, each with your likeliest example. Ask nothing the
-sources already answer, and leave to the agent any detail it could settle either way without the
-requester objecting. Leaving one question to you settles that question alone. Leaving all the rest
-to you, or telling you to go ahead, ends the interview: take your recommendations, say so, and stop
-asking.
+Faults the person found in finished work reopen the outcome it was built from, because that text let
+them through. Look for the quality they have in common and ask about it. A list of fixes leaves it
+unsaid, and the next version fails it somewhere the person has not looked yet.
 
-A requested feature, design or method is itself a gap when much of the work rests on it, it could
-be built as asked and still miss the result, and nothing shows whether the person wants that thing
-or what it gives; having asked for it does not answer that. Ask which; one question can cover
-several, each answered separately. Kept, it is required and needs no reason. What a source records
-as decided, and every limit, exclusion, check and stopping point, is never offered for release; ask
-about one only when it is unclear, conflicts with another, or is a check that would pass with the
-outcome missing.
+Start the interview yourself wherever one of these is open: nobody has to ask for it, and a long
+conversation or an earlier agreement does not show that they are closed. List what you would
+otherwise assume, try to break each assumption against the sources, and ask about the ones whose
+failure would change the work. People seldom volunteer what the person goes through, how good it must
+be, what they would reject or what the work must not disturb, so once the outcome itself needs a
+question, also ask outright whichever of these could change the work and the sources leave open, each
+with your likeliest example. Ask nothing the sources already answer, and leave to the agent any
+detail it could settle either way without the requester objecting.
+
+Go in rounds. After each reply, take the points again with what it added: an answer can open a new
+gap or pull against an earlier one. When none seems open, picture the work finished, every answer
+met, and the person still saying it is not right. A likely reason that the sources leave open is the
+next question. The interview is over when that picture gives you no reason that would change the
+work. Leaving one question to you settles that question alone. Leaving all the rest to you, or
+telling you to go ahead, ends the interview: take your recommendations, say so, and stop asking.
+
+A requested feature, design, method or testing routine is itself a gap when much of the work rests on
+it, it could be done as asked and still miss the result, and nothing shows whether the person wants
+that thing or what it gives; having asked for it, or having it in an earlier goal, does not answer
+that. Ask which; one question can cover several, each answered separately. Kept, it is required and
+needs no reason. What a source records as decided, and every limit, exclusion, condition of being
+done and stopping point, is never offered for release; ask about one only when it is unclear,
+conflicts with another, or would be met with the outcome missing.
 """
 
 USERS_CALL = """
