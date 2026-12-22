@@ -7,7 +7,7 @@ Accepted
 Positioning
 
 ## Decided by
-The user (Aviram) on 2026-12-13.
+The user on 2026-12-13.
 
 ## Context
 A person can leave an investigation with a sound reason to abandon the proposed
