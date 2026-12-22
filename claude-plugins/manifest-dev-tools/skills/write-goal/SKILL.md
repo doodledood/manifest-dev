@@ -91,26 +91,28 @@ Go in rounds. After each reply, take the points again with what it added: an ans
 gap or pull against an earlier one. Once the outcome itself has needed a question and no point seems
 open, ask one last thing outright, with your likeliest answer, unless the person has already told
 you: with all of this met, what would still make them say it is not right? Only they know, so
-working it out for yourself does not close it. A reply that opens nothing new ends the interview.
-Leaving one question to you settles that question alone. Leaving all the rest to you, or telling you
-to go ahead, also ends it: take your recommendations, say so, and stop asking. That releases nothing
-the person asked for.
+working it out for yourself does not close it. When the answer to it opens nothing new, the
+interview is over. Leaving one question to you settles that question alone. Leaving all the rest to
+you, or telling you to go ahead, also ends it: take your recommendations, say so, and stop asking.
+That releases nothing the person asked for. A go-ahead given before your first question does not end
+the interview, unless it says to ask nothing.
 
-A requested feature, design, method or testing routine is itself a gap when much of the work rests on
-it or goes into it, it could be done as asked and still miss the result, and nothing shows whether
-the person wants that thing or what it gives; having asked for it, or having it in an earlier goal,
-does not answer that. Ask which; one question can cover several, each answered separately. Kept, it
-is required and needs no reason; write that it is wanted for itself, so that no later run asks again.
-A choice a source records as weighed and decided, and every limit,
-exclusion, approval, safeguard, condition of being done and stopping point, is never offered for
-release; ask about one only when it is unclear or conflicts with another.
+A requested feature, design, method or testing routine is itself a gap when much of the work rests
+on it or goes into it, it could be done as asked and still miss the result, and nothing shows
+whether the person wants that thing or what it gives; having asked for it, or having it in an
+earlier goal, does not answer that. Ask which; one question can cover several, each answered
+separately. Kept, it is required and needs no reason; write that it is wanted for itself, so that no
+later run asks again. A choice a source records as weighed and decided, and every limit, exclusion,
+approval, safeguard, condition of being done and stopping point, is never offered for release; ask
+about one only when it is unclear or conflicts with another.
 
 Released by the person, a feature or method becomes an idea and the goal owes what it was for; leave
-out a released testing routine once the outcome says what it was for. A clear request gets no question
-about its outcome, and neither does a finished read or a Manifest that leaves none of the points
-open. An update with decided changes or a plain fault gets no question about the rest of its
-outcome, even where the earlier goal leaves a point open. A Manifest's hard claim counts as decided
-unless an assumption there says nobody confirmed it.
+out a released testing routine once the outcome says what it was for. A clear request gets no
+question about its outcome, and neither does a finished read or a Manifest that leaves none of the
+points open. An update with decided changes or a plain fault gets no question about the rest of its
+outcome, even where the earlier goal leaves a point open. Changes that answer faults found in
+finished work count as those faults, not as decided changes. A Manifest's hard claim counts as
+decided unless an assumption there says nobody confirmed it.
 
 Ask in plain words, as a choice between finished results the person can picture, with what each
 gives up and your recommendation, through the host's way of offering options where it has one.
@@ -124,8 +126,9 @@ they have left the rest to you or said to write it now, skip the play-back.
 
 Then, and when nobody can answer, keep every requirement and check that nobody released, and name in
 the note below the goal what stayed unconfirmed. An outcome still too open to tell done from not
-done, or a missing approval boundary, still stops the goal. An answer that is your recommendation rather than
-the person's own goes into the goal as a working choice, which the agent may revise on evidence.
+done, or a missing approval boundary, still stops the goal. An answer that is your recommendation
+rather than the person's own goes into the goal as a working choice, which the agent may revise on
+evidence.
 
 **List what the goal owes before drafting.** Write down every obligation the sources owe, as above, and every scope limit, exclusion, stopping limit and approval boundary they state. Carry a correction through its dependencies. Drop what a user amendment removed, including checks or stopping rules that would silently reinstate it. Requirements that share one check may become one only while each of their conditions survives. When the list cannot fit in 4,000 characters without dropping or weakening an item, ask the user which to cut before drafting.
 

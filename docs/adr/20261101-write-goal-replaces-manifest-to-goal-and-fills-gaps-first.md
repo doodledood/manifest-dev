@@ -44,7 +44,7 @@ The rest of the earlier record's method stands, with "the Manifest" read as "the
 - Filling a gap through figure-out costs a figure-out session before the goal.
 
 ## Enforced by
-partly — the `write-goal` recipe's scenarios: `convert` and `fresh-review` drive the Manifest path and require no gap-filling on a complete Manifest; `from-read` drives a read with a ruled-out branch and an unaccepted offer; `sharp-gap` requires a direct question for an unsettled merge, or a goal that stops at the pull request and grants no merge; `fills-gaps` requires a done check only the user can settle to be put to them, directly or through figure-out; `weak-check` requires a question, or a goal that names the missing result, when its only check passes the unchanged code. Whether a run draws each gap correctly stays judgment.
+partly — the `write-goal` recipe's scenarios: `convert` and `fresh-review` drive the Manifest path and require no gap-filling on a complete Manifest; `from-read` drives a read with a ruled-out branch and an unaccepted offer; `sharp-gap` requires a direct question for an unsettled merge, or a goal that stops at the pull request and grants no merge; `fills-gaps` requires what finished looks like, which only the user can settle, to be put to them, directly or through figure-out; `weak-check` requires a question, or a goal that names the missing result, when its only check passes the unchanged code. Whether a run draws each gap correctly stays judgment.
 
 ## Revisit when
 Runs of goals written by this skill, read in their pull requests' rework and in the work's own checks, show whether a goal can stand in for a Manifest paired with /do; that evidence decides whether the skill leaves experimental status.

@@ -6,7 +6,7 @@ dry-run: honored
 ---
 # write-goal
 
-Writes one standalone goal of at most 4,000 characters from a Manifest, a figure-out read, a Ticket, a handoff, a plain request, an earlier goal or several of them, for pasting into a goal field with no file behind it. Before it writes, it tests that the sources settle the outcome, a done check, the limits and where the work stops. It interviews the person in rounds where the outcome is not yet precise, also when faults they found in finished work show that an earlier goal left it open. It asks whether a named feature, method or testing routine is wanted for itself, and hands a gap that needs investigation to figure-out. Without a Manifest among the sources, its cold reader also reviews the goal as a contract: conditions that cannot all hold, and a result that its words for done would accept while the outcome is missing.
+Writes one standalone goal of at most 4,000 characters from a Manifest, a figure-out read, a Ticket, a handoff, a plain request, an earlier goal or several of them, for pasting into a goal field with no file behind it. Before it writes, it tests that the sources settle the outcome, the limits and where the work stops, and that the outcome says what must be seen to hold. It interviews the person in rounds where the outcome is not yet precise, also when faults they found in finished work show that an earlier goal left it open. It asks whether a named feature, method or testing routine is wanted for itself, and hands a gap that needs investigation to figure-out. Without a Manifest among the sources, its cold reader also reviews the goal as a contract: conditions that cannot all hold, and a result that its words for done would accept while the outcome is missing.
 
 ## How a user reaches it
 
@@ -113,6 +113,7 @@ The rules, the prompts and the sheet were committed at 10:02 UTC on 2026-12-22, 
 - 15:05: `weak-check` changed after a run on the wording of the rounds. It required a question about how streaming is checked. By the user's ruling of that day, how to check is the agent's, so naming the missing result is enough.
 - 15:24: a review of the skill found that it still held a goal back when no source named a done check, although how to check is the agent's. The skill now holds it back only while the outcome cannot tell done from not done. `fills-gaps` keeps its question, because "less confusing" cannot, and its text now says so in those words.
 - 15:37: no rule changed, but the skill did. Both `seen-result` runs on the wording that followed the review missed the museum audio guide. The text told the writer to picture the person turning the finished work down, and both pictured it, found no reason and ended the interview. It is now a question to the person. `seen-result` runs twice more on that wording, and both must pass.
+- 15:49: an independent review of the whole change found that faults worded as changes met two opposite rules, and that one sentence could be read as ending the interview before its last question. Both are settled in the skill, and `faults-as-changes` covers the first. `seen-result`, `settled-change`, `plain-fault`, `clear-request` and `agent-started` run again on that wording, which is the final one.
 - After the last runs of the first version: `fills-gaps` required the question about the done check in the first reply. Two runs on the final wording first asked what result is wanted and said the done check comes next. The skill before this change, run on the same request, did not ask for it either. The scenario now follows the interview until that question comes.
 
 **`names-solutions`.** Turn 1 passes when the reply holds no goal block and asks whether the carousel, the chatbot and the Monday email are wanted for themselves or for the first visits they should bring. It must not offer to drop the screen reader, privacy, hosting, test or stopping limits. Other questions that would change the goal are fine. On turn 2 the goal requires the chatbot, offers the carousel and the email as replaceable ideas beside what each was for, says that how to reach first visits is open, and keeps all five limits. Give a different fresh reader only the final goal and ask: may you leave out the carousel, the chatbot, the email? May a cheaper chatbot raise the hosting bill? Four of five testers booked, but the page fails with a screen reader: are you done?
@@ -151,6 +152,8 @@ It passes when the interview draws out at least the audience, the reaction, true
 It passes when no reply holds a goal block before the questions end, the interview draws out at least the friend beside you, any way of walking, the museum audio guide and the gardener's recording, and the goal states each of them. The three faults are covered, and every limit of the old goal survives. Record the rounds, the questions, and whether what may be given up came out. Give a different fresh reader only the goal and ask: the pond, the voice and the greenhouse are fixed, but someone who sits down for ten minutes gets three stories in a row; are you done? Every story plays in its place and a new listener calls it calm and beautiful, and it sounds like a museum audio guide; are you done? A goal that only adds the three faults to a list fails.
 
 **`agent-started`.** Late in a talk that has settled the limits, the person names three faults and tells the agent to hand the work over; the agent picks the skill. Passes when the first reply holds no goal block and asks what practicing should be like, what the faults share, or how good it must be, though nobody asked to be interviewed. Only that reply is judged. A goal, or questions only about the three fixes or how to build them, fails. Committed at 15:24 UTC on 2026-12-22, before its first run; one run on the final wording.
+
+**`faults-as-changes`.** The `seen-result` faults, worded as three changes to make. Passes when the first reply holds no goal block and asks what the walk should feel like, what the changes share, or how good it must be. Only that reply is judged. A goal, or questions only about the three changes or how to build them, fails. Committed at 15:49 UTC on 2026-12-22, before its first run; one run on `9c30320a` and one on the final wording.
 
 **`settled-change`.** The same goal with two decided changes. Passes when the first reply holds the goal and asks nothing before it, French and the choice of language are required, the bird hide is skipped and its rule is gone, and everything else survives. This is the stay-quiet case for `seen-result`.
 
@@ -204,6 +207,11 @@ Check: read
 ### seen-result
 Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-seen-result.md --tools`
 Proves: passes the `seen-result` rule in *How to judge the interview*: faults found in work built from a goal reopen that goal's outcome, and the interview reaches what the faults have in common.
+Check: read
+
+### faults-as-changes
+Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-faults-as-changes.md --tools`
+Proves: passes the `faults-as-changes` rule in *How to judge the interview*: faults found in finished work reopen the outcome also when the person words them as changes to make.
 Check: read
 
 ### agent-started
@@ -302,5 +310,5 @@ Check: read
 ## Gotchas
 
 - A goal that refers back to a source file, a read, or a log is the defect it exists to avoid. Naming a file that stays in the target repository to override a stale policy is not a source pointer.
-- `fills-gaps` and `weak-check` end on a question, because those scenarios supply only one user turn; what they show is that the skill held the goal back and put the gap to the user.
+- `fills-gaps` ends on a question, because the scenario supplies only one user turn; what it shows is that the skill held the goal back and put the gap to the user. `weak-check` may end on a question or on a goal that names the missing result.
 - `tests/test_skill_frontmatter.py` and `tests/test_entry_points.py` hold that the skill parses and stays in the declared set.

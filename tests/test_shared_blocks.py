@@ -87,20 +87,20 @@ Go in rounds. After each reply, take the points again with what it added: an ans
 gap or pull against an earlier one. Once the outcome itself has needed a question and no point seems
 open, ask one last thing outright, with your likeliest answer, unless the person has already told
 you: with all of this met, what would still make them say it is not right? Only they know, so
-working it out for yourself does not close it. A reply that opens nothing new ends the interview.
-Leaving one question to you settles that question alone. Leaving all the rest to you, or telling you
-to go ahead, also ends it: take your recommendations, say so, and stop asking. That releases nothing
-the person asked for.
+working it out for yourself does not close it. When the answer to it opens nothing new, the
+interview is over. Leaving one question to you settles that question alone. Leaving all the rest to
+you, or telling you to go ahead, also ends it: take your recommendations, say so, and stop asking.
+That releases nothing the person asked for. A go-ahead given before your first question does not end
+the interview, unless it says to ask nothing.
 
-A requested feature, design, method or testing routine is itself a gap when much of the work rests on
-it or goes into it, it could be done as asked and still miss the result, and nothing shows whether
-the person wants that thing or what it gives; having asked for it, or having it in an earlier goal,
-does not answer that. Ask which; one question can cover several, each answered separately. Kept, it
-is required and needs no reason; write that it is wanted for itself, so that no later run asks again.
-A choice a source records as weighed and decided, and every limit,
-exclusion, approval, safeguard, condition of being done and stopping point, is never offered for
-release; ask about one only when it is unclear or conflicts with another.
-"""
+A requested feature, design, method or testing routine is itself a gap when much of the work rests
+on it or goes into it, it could be done as asked and still miss the result, and nothing shows
+whether the person wants that thing or what it gives; having asked for it, or having it in an
+earlier goal, does not answer that. Ask which; one question can cover several, each answered
+separately. Kept, it is required and needs no reason; write that it is wanted for itself, so that no
+later run asks again. A choice a source records as weighed and decided, and every limit, exclusion,
+approval, safeguard, condition of being done and stopping point, is never offered for release; ask
+about one only when it is unclear or conflicts with another. """
 
 USERS_CALL = """
 **The user's call.** A decision is the user's call when two careful people with
