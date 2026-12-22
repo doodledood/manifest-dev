@@ -27,8 +27,9 @@ solution. Leave the file reading as current state (`SKILL.md` → *Write the cur
   as unaffected precisely because nothing is editing them. Re-read them against
   what the manifest now covers, and re-read existing gates for under-coverage
   over the widened area.
-- **An instance report locates the missed obligation.** Ask which claim should cover it,
-  then distinguish a claim drawn too narrowly from an inadequate evidence method or an
+- **An instance report locates the missed obligation.** With someone there to answer, faults found
+  in finished work go through the interview first (`SKILL.md` → *Interview until the outcome is
+  precise*). Then ask which claim should cover each one, and distinguish a claim drawn too narrowly from an inadequate evidence method or an
   evaluation that missed evidence. Repair that part in place. Broaden the claim only when
   its region was too narrow; do not add a sibling criterion for each reported instance.
 - **A changed decision needs adequate coverage.** Check the behavior and obligations the

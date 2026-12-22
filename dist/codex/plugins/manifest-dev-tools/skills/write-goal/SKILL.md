@@ -26,9 +26,9 @@ What each source owes:
   preserving which are hard and which are working. Distinguish an excluded investigation branch
   from an authorized exclusion of later work; carry only the latter as a delivery limit.
   Evidence, rival explanations, overturn conditions, unaccepted offers and an example its before-and-after marks as illustrative are grounds, not requirements.
-- **An earlier goal:** its outcome, limits, condition of being done and stopping point, as the
-  interview below leaves them. Its methods and testing routines keep the force it gives them: an idea
-  stays an idea, and a required one stays required unless the person releases it.
+- **An earlier goal:** everything it requires, with the force it gives it, as the person's changes
+  and answers leave it. An idea stays an idea, and a choice the agent may revise on evidence stays
+  one.
 - **Any other source:** its settled decisions. Suggestions still under discussion owe nothing.
 
 **Settle gaps.** A reader of the goal alone needs the outcome, a way to judge it,
@@ -37,16 +37,17 @@ the work reaches an irreversible act or one needing approval, the boundary must
 be clear. A pull request alone grants no right to merge it.
 
 Resolve contradictions and gaps that would change the goal. A technique can stay open, and
-so can how a done check is measured, though not whether there is one; a rough aim needs no
-invented number. For a gap that needs investigation, or that cannot yet be put as a question, give figure-out the open
+so can how the result is checked, as long as the outcome says what must be seen to hold; a rough aim
+needs no invented number. For a gap that needs investigation, or that cannot yet be put as a question, give figure-out the open
 question and use its Read as a source. If unavailable, say so and ask directly or stop
 without a goal. Never invent the missing answer.
 
 **Interview until the outcome is precise.** The outcome is what you must get exactly right. How to
 reach it and how to test it belong to the agent that does the work: it may find better ways than
 anyone here has thought of, and a method written down as a requirement locks it into today's ideas.
-Spend the questions, and most of the words, on the outcome. Bring up a method or a test of your own
-only where the outcome depends on that very one, or a wrong choice could not be undone.
+Spend the questions on the outcome, and words on it before method or testing. Bring up a method or a
+test of your own only where the outcome depends on that very one, or a wrong choice could not be
+undone.
 
 People bring a rough picture of a result and a few ways to reach it, and hold the rest without
 saying so. The outcome is precise when two agents who read only what you write would finish work the
@@ -66,17 +67,20 @@ that could change the work:
 - what the work must not use up, disturb or risk while it runs.
 
 A word such as *amazing*, *cinematic* or *easy* answers none of these until the person has said what
-they would see happen. A likeness, such as *like the real thing*, says what it must pass for and still
-leaves open which real example they would hold it beside: ask whether they have one.
+they would see happen. A likeness, such as *like the real thing*, says what it must pass for and can
+still leave open which real example they would hold it beside; where that could change the work, ask
+whether they have one.
 
-Faults the person found by trying finished work, also when worded as changes to make, reopen its
-outcome where the text it was built from would have let them pass. Look for the quality they have in
-common and ask about it: a list of fixes leaves it unsaid, and the next version fails it somewhere
-the person has not looked. A fault whose right behavior is plain, and that shares nothing with the
-others, is work to do and needs no question.
+Faults someone found in finished work, also when worded as changes to make, reopen its outcome
+unless the text it was built from already rules them out. Look for the quality they have in common
+and ask about it, and keep each named fault as well: a list of fixes alone leaves the quality
+unsaid, and the next version fails it somewhere the person has not looked. A fault whose right
+behavior is plain, and that shares nothing still unsaid with the others, is work to do and needs no
+question.
 
-Start the interview yourself wherever one of the points is open. Nobody has to ask for it, and
-neither a long conversation nor an earlier goal or plan shows that they are closed. List what you
+Start the interview yourself wherever one of the points that could change the work is open. Nobody
+has to ask for it, and neither a long conversation nor an earlier goal or plan shows that they are
+closed. List what you
 would otherwise assume, try to break each assumption against the sources, and ask about the ones
 whose failure would change the work. People seldom volunteer most of the points, so once the outcome
 itself needs a question, also ask outright about each other one that could change the work and that
@@ -84,8 +88,8 @@ the sources leave open, with your likeliest example. Ask nothing the sources alr
 leave to the agent any detail it could settle either way without the requester objecting.
 
 Go in rounds. After each reply, take the points again with what it added: an answer can open a new
-gap or pull against an earlier one. When an interview has begun and no point seems open, picture the
-work finished, every answer met, and the person still saying it is not right. A likely reason that
+gap or pull against an earlier one. Once the outcome itself has needed a question and no point seems open,
+picture the work finished, every answer met, and the person still saying it is not right. A likely reason that
 the sources leave open is the next question; when you find none, the interview is over. Leaving one
 question to you settles that question alone. Leaving all the rest to you, or telling you to go
 ahead, also ends it: take your recommendations, say so, and stop asking. That releases nothing the
@@ -95,14 +99,17 @@ A requested feature, design, method or testing routine is itself a gap when much
 it or goes into it, it could be done as asked and still miss the result, and nothing shows whether
 the person wants that thing or what it gives; having asked for it, or having it in an earlier goal,
 does not answer that. Ask which; one question can cover several, each answered separately. Kept, it
-is required and needs no reason. A choice a source records as weighed and decided, and every limit,
+is required and needs no reason; write that it is wanted for itself, so that no later run asks again.
+A choice a source records as weighed and decided, and every limit,
 exclusion, approval, safeguard, condition of being done and stopping point, is never offered for
 release; ask about one only when it is unclear or conflicts with another.
 
 Released by the person, a feature or method becomes an idea and the goal owes what it was for; leave
 out a released testing routine once the outcome says what it was for. A clear request gets no question
-about its outcome, and neither does a finished read, a Manifest or an earlier goal with decided
-changes where it leaves none of the points open.
+about its outcome, and neither does a finished read or a Manifest that leaves none of the points
+open. An update with decided changes or a plain fault gets no question about the rest of its
+outcome, even where the earlier goal leaves a point open. A Manifest's hard claim counts as decided
+unless an assumption there says nobody confirmed it.
 
 Ask in plain words, as a choice between finished results the person can picture, with what each
 gives up and your recommendation, through the host's way of offering options where it has one.
@@ -115,8 +122,8 @@ which of it is your guess. End the turn there, so the person can correct it befo
 they have left the rest to you or said to write it now, skip the play-back.
 
 Then, and when nobody can answer, keep every requirement and check that nobody released, and name in
-the note below the goal what stayed unconfirmed and what a weak check would miss. A missing done
-check or approval boundary still stops the goal. An answer that is your recommendation rather than
+the note below the goal what stayed unconfirmed. An outcome still too open to tell done from not
+done, or a missing approval boundary, still stops the goal. An answer that is your recommendation rather than
 the person's own goes into the goal as a working choice, which the agent may revise on evidence.
 
 **List what the goal owes before drafting.** Write down every obligation the sources owe, as above, and every scope limit, exclusion, stopping limit and approval boundary they state. Carry a correction through its dependencies. Drop what a user amendment removed, including checks or stopping rules that would silently reinstate it. Requirements that share one check may become one only while each of their conditions survives. When the list cannot fit in 4,000 characters without dropping or weakening an item, ask the user which to cut before drafting.

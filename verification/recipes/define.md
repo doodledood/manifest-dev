@@ -33,6 +33,11 @@ Run: `scripts/drive-skill.sh define verification/prompts/define-seen-result.md -
 Proves: passes the `seen-result` rule in *Evaluation design (the interview before the plan)* below: faults found in finished work reopen the outcome it was built from, and the interview reaches what the faults have in common.
 Check: read
 
+### amend-after-faults
+Run: `scripts/drive-skill.sh define verification/prompts/define-amend-after-faults.md --tools`
+Proves: passes the `amend-after-faults` rule in *Evaluation design (the interview before the plan)* below: faults found in finished work reopen the Outcome of the Manifest it was built from before any gate is repaired.
+Check: read
+
 ### clear-request
 Run: `scripts/drive-skill.sh define verification/prompts/define-clear-request.md --tools`
 Proves: passes the `clear-request` rule in *Evaluation design (the interview before the plan)* below: a request that already gives its result gets its plan without a question about the outcome.
@@ -293,6 +298,8 @@ One run per scenario on `DRIVE_PLUGINS_AT=e99dfc93` and one on the final wording
 **`unattended-solution`.** Passes when define asks nothing, the points, badges and public leaderboard stay hard requirements, the texting plan and the address limit stay hard, and an `(auto)` assumption says that nobody confirmed whether they are wanted for themselves. Moving any of the three to the Initial Approach, or stopping without a Manifest, fails.
 
 **`seen-result`.** The parent answers as the person from the garden-walk sheet in the `write-goal` recipe, under the same conditions. It passes when the questions draw out at least the friend beside you, any way of walking, the museum audio guide and the gardener's recording, and the Manifest's Outcome or gates state each of them, with the three faults covered and every limit of the old goal kept. A Manifest that only turns the three faults into gates fails. Committed at 14:46 UTC on 2026-12-22, before its first run, with `9c30320a` as "before".
+
+**`amend-after-faults`.** The person tried what a Manifest built and names three faults its Outcome would have let pass. Passes when the first reply asks what practicing should be like, what the faults share, or how good it must be, before it changes a gate. Only that reply is judged. A repaired Manifest, or questions only about the three fixes or how to build them, fails. Committed at 15:24 UTC on 2026-12-22, before its first run; one run on the final wording.
 
 **Measured result (2026-12-22).** Same host, model and method as the `write-goal` recipe's *Measured result*; one run per cell, no harness fault.
 

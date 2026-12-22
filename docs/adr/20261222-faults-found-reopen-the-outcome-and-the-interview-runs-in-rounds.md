@@ -38,9 +38,11 @@ The shared interview text of `write-goal` and `define` opens with what it is for
 what must be exactly right. Method and testing belong to the agent, so the skill brings one up only
 where the outcome depends on that very one or a wrong choice could not be undone.
 
-- Faults the person found in finished work reopen the outcome where the text it was built from would
-  have let them pass. The skill looks for the quality the faults have in common and asks about it. A
-  fault whose right behavior is plain, and that shares nothing with the others, gets no question.
+- Faults found in finished work reopen the outcome unless the text it was built from already rules
+  them out. The skill looks for the quality the faults have in common and asks about it, and each
+  named fault stays owed. A fault whose right behavior is plain, and that shares nothing still unsaid
+  with the others, gets no question. `define` does the same when it amends a Manifest, and waits for
+  a yes when the amendment changes the Outcome.
 - A precise outcome also says how good the result must be, where that has to hold beyond the cases
   the person named, and what real example they would hold it beside. Each is a point of its own,
   because runs that had them in one point asked about one part and left the rest. It says what part
@@ -57,8 +59,8 @@ where the outcome depends on that very one or a wrong choice could not be undone
   nothing.
 - Done means that everything the goal requires has been seen to hold, by evidence the agent chooses,
   together with each check a source requires. A hole the cold reader finds is closed by naming the
-  missing result there, not by adding a test. So a check that would pass with the outcome missing no
-  longer stops the goal when the sources say what that outcome is.
+  missing result there, not by adding a test. So a check that would pass with the outcome missing, or
+  no named check at all, no longer stops the goal when the outcome says what must be seen to hold.
 
 A goal updated with decided changes, like any clear request, still gets no question. `write-goal`
 now also names an earlier goal as a source, so that updating one starts the skill.

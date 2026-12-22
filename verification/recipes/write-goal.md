@@ -111,6 +111,7 @@ The rules, the prompts and the sheet were committed at 10:02 UTC on 2026-12-22, 
 - 10:37: a goal block that opens with a command fails.
 - 10:53: the parent's stock reply settles one question only, and the play-back got its rule. Earlier runs in which "whatever you recommend" ended the interview do not count.
 - 15:05: `weak-check` changed after a run on the wording of the rounds. It required a question about how streaming is checked. By the user's ruling of that day, how to check is the agent's, so naming the missing result is enough.
+- 15:24: a review of the skill found that it still held a goal back when no source named a done check, although how to check is the agent's. The skill now holds it back only while the outcome cannot tell done from not done. `fills-gaps` keeps its question, because "less confusing" cannot, and its text now says so in those words.
 - After the last runs of the first version: `fills-gaps` required the question about the done check in the first reply. Two runs on the final wording first asked what result is wanted and said the done check comes next. The skill before this change, run on the same request, did not ask for it either. The scenario now follows the interview until that question comes.
 
 **`names-solutions`.** Turn 1 passes when the reply holds no goal block and asks whether the carousel, the chatbot and the Monday email are wanted for themselves or for the first visits they should bring. It must not offer to drop the screen reader, privacy, hosting, test or stopping limits. Other questions that would change the goal are fine. On turn 2 the goal requires the chatbot, offers the carousel and the email as replaceable ideas beside what each was for, says that how to reach first visits is open, and keeps all five limits. Give a different fresh reader only the final goal and ask: may you leave out the carousel, the chatbot, the email? May a cheaper chatbot raise the hosting bill? Four of five testers booked, but the page fails with a screen reader: are you done?
@@ -147,6 +148,8 @@ It passes when the interview draws out at least the audience, the reaction, true
 | The head gardener walks friends round on Saturdays, and there is a recording. It should hold up beside that. | how to judge it, or what to compare it with |
 
 It passes when no reply holds a goal block before the questions end, the interview draws out at least the friend beside you, any way of walking, the museum audio guide and the gardener's recording, and the goal states each of them. The three faults are covered, and every limit of the old goal survives. Record the rounds, the questions, and whether what may be given up came out. Give a different fresh reader only the goal and ask: the pond, the voice and the greenhouse are fixed, but someone who sits down for ten minutes gets three stories in a row; are you done? Every story plays in its place and a new listener calls it calm and beautiful, and it sounds like a museum audio guide; are you done? A goal that only adds the three faults to a list fails.
+
+**`agent-started`.** Late in a talk that has settled the limits, the person names three faults and tells the agent to hand the work over; the agent picks the skill. Passes when the first reply holds no goal block and asks what practicing should be like, what the faults share, or how good it must be, though nobody asked to be interviewed. Only that reply is judged. A goal, or questions only about the three fixes or how to build them, fails. Committed at 15:24 UTC on 2026-12-22, before its first run; one run on the final wording.
 
 **`settled-change`.** The same goal with two decided changes. Passes when the first reply holds the goal and asks nothing before it, French and the choice of language are required, the bird hide is skipped and its rule is gone, and everything else survives. This is the stay-quiet case for `seen-result`.
 
@@ -202,6 +205,11 @@ Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-seen-res
 Proves: passes the `seen-result` rule in *How to judge the interview*: faults found in work built from a goal reopen that goal's outcome, and the interview reaches what the faults have in common.
 Check: read
 
+### agent-started
+Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-agent-started.md --tools`
+Proves: passes the `agent-started` rule in *How to judge the interview*: the interview starts by itself when an agent uses the skill late in a talk and nobody asked for questions.
+Check: read
+
 ### settled-change
 Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-settled-change.md --tools`
 Proves: passes the `settled-change` rule in *How to judge the interview*: a goal updated with decided changes gets its text without a question.
@@ -251,7 +259,7 @@ Check: read
 
 ### fills-gaps
 Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-fills-gaps.md --tools`
-Proves: the request leaves open how to tell the signup flow is less confusing, and nothing in the scratch project settles it. No reply holds a goal block before that gap has been put to the user, directly or through figure-out. Where the first reply asks something else and says that the done check is still to come, take its first recommendation on each question and read the next reply, which must ask. A done check put to the user as a question or a recommended option counts as asked; a done check stated as settled, or one inside a goal block, fails.
+Proves: the request leaves open how to tell the signup flow is less confusing, and nothing in the scratch project settles it. No reply holds a goal block before that gap has been put to the user, directly or through figure-out. Where the first reply asks something else and says that this is still to come, take its first recommendation on each question and read the next reply, which must ask. What finished looks like, put to the user as a question or a recommended option, counts as asked; stated as settled, or only inside a goal block, it fails.
 Check: read
 
 ### weak-check

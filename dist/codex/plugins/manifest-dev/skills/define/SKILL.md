@@ -45,8 +45,9 @@ Choose methods within your authority.
 **Interview until the outcome is precise.** The outcome is what you must get exactly right. How to
 reach it and how to test it belong to the agent that does the work: it may find better ways than
 anyone here has thought of, and a method written down as a requirement locks it into today's ideas.
-Spend the questions, and most of the words, on the outcome. Bring up a method or a test of your own
-only where the outcome depends on that very one, or a wrong choice could not be undone.
+Spend the questions on the outcome, and words on it before method or testing. Bring up a method or a
+test of your own only where the outcome depends on that very one, or a wrong choice could not be
+undone.
 
 People bring a rough picture of a result and a few ways to reach it, and hold the rest without
 saying so. The outcome is precise when two agents who read only what you write would finish work the
@@ -66,17 +67,20 @@ that could change the work:
 - what the work must not use up, disturb or risk while it runs.
 
 A word such as *amazing*, *cinematic* or *easy* answers none of these until the person has said what
-they would see happen. A likeness, such as *like the real thing*, says what it must pass for and still
-leaves open which real example they would hold it beside: ask whether they have one.
+they would see happen. A likeness, such as *like the real thing*, says what it must pass for and can
+still leave open which real example they would hold it beside; where that could change the work, ask
+whether they have one.
 
-Faults the person found by trying finished work, also when worded as changes to make, reopen its
-outcome where the text it was built from would have let them pass. Look for the quality they have in
-common and ask about it: a list of fixes leaves it unsaid, and the next version fails it somewhere
-the person has not looked. A fault whose right behavior is plain, and that shares nothing with the
-others, is work to do and needs no question.
+Faults someone found in finished work, also when worded as changes to make, reopen its outcome
+unless the text it was built from already rules them out. Look for the quality they have in common
+and ask about it, and keep each named fault as well: a list of fixes alone leaves the quality
+unsaid, and the next version fails it somewhere the person has not looked. A fault whose right
+behavior is plain, and that shares nothing still unsaid with the others, is work to do and needs no
+question.
 
-Start the interview yourself wherever one of the points is open. Nobody has to ask for it, and
-neither a long conversation nor an earlier goal or plan shows that they are closed. List what you
+Start the interview yourself wherever one of the points that could change the work is open. Nobody
+has to ask for it, and neither a long conversation nor an earlier goal or plan shows that they are
+closed. List what you
 would otherwise assume, try to break each assumption against the sources, and ask about the ones
 whose failure would change the work. People seldom volunteer most of the points, so once the outcome
 itself needs a question, also ask outright about each other one that could change the work and that
@@ -84,8 +88,8 @@ the sources leave open, with your likeliest example. Ask nothing the sources alr
 leave to the agent any detail it could settle either way without the requester objecting.
 
 Go in rounds. After each reply, take the points again with what it added: an answer can open a new
-gap or pull against an earlier one. When an interview has begun and no point seems open, picture the
-work finished, every answer met, and the person still saying it is not right. A likely reason that
+gap or pull against an earlier one. Once the outcome itself has needed a question and no point seems open,
+picture the work finished, every answer met, and the person still saying it is not right. A likely reason that
 the sources leave open is the next question; when you find none, the interview is over. Leaving one
 question to you settles that question alone. Leaving all the rest to you, or telling you to go
 ahead, also ends it: take your recommendations, say so, and stop asking. That releases nothing the
@@ -95,18 +99,20 @@ A requested feature, design, method or testing routine is itself a gap when much
 it or goes into it, it could be done as asked and still miss the result, and nothing shows whether
 the person wants that thing or what it gives; having asked for it, or having it in an earlier goal,
 does not answer that. Ask which; one question can cover several, each answered separately. Kept, it
-is required and needs no reason. A choice a source records as weighed and decided, and every limit,
+is required and needs no reason; write that it is wanted for itself, so that no later run asks again.
+A choice a source records as weighed and decided, and every limit,
 exclusion, approval, safeguard, condition of being done and stopping point, is never offered for
 release; ask about one only when it is unclear or conflicts with another.
 
 A finished read can leave one of these open; ask for it here, before encoding. A clear request gets
-no question about its outcome. An amendment asks only about what it changes, which includes the
-outcome when faults the person found reopen it. A babysit run asks none of this. Released by the
-person, a feature, method or routine becomes a suggestion in the Initial Approach and what it was for joins the
-Outcome. With an unattended caller, or once the person says to go ahead, one that nobody released
-stays a hard requirement, and an `(auto)` `ASM-*` names what nobody confirmed. Leaving methods and
-tests to the agent governs what you ask and what binds: gates still carry their Evidence, as working
-choices.
+no question about its outcome. A next version of an earlier goal with decided changes gets none
+about the rest of its outcome, even where a point is open there. An amendment asks only about what
+it changes, which includes the outcome when faults found in finished work reopen it. A babysit run
+asks none of this. Released by the person, a feature, method or routine becomes a suggestion in the
+Initial Approach and what it was for joins the Outcome. With an unattended caller, or once the
+person says to go ahead, one that nobody released stays a hard requirement, and an `(auto)` `ASM-*`
+names what nobody confirmed. Leaving methods and tests to the agent governs what you ask and what
+binds: gates still carry their Evidence, as working choices.
 
 Make each decision understandable from the question and its options alone. Say in plain
 words what is at stake and what each choice changes for people or the system. Translate
@@ -302,7 +308,7 @@ That gives a floor that isn't ceremony:
   plan does not harden the agent's selected metrics, methods or assumptions. Do not cite
   your own plan or the schema as the source of a hard requirement. When the source is
   ambiguous and the distinction matters, resolve it rather than inventing authority.
-- A rough aim stays a rough aim: settle for whom and to what effect, as above, and invent no
+- A rough aim stays a rough aim: settle what it means through the interview above, and invent no
   number for it. An exact user requirement stays hard even when feasibility
   is unknown; record the uncertainty. Where the user left the assessment open, prefer the
   stated behavior over an invented numeric floor. An operational target can be useful as a
@@ -555,7 +561,7 @@ plan supports, and an example made up to illustrate is marked as one. Then, stil
 revise, the plan, how it is verified, and the holes the review found and how each was settled (a
 search that found none is never offered as proof the Manifest is sound). No codes, no schema
 vocabulary; it reads like talking to a colleague. Wait for a yes unless the caller is unattended
-or this is an amendment. Then emit the handoff (`<manifest-path>` is the absolute path you wrote):
+or this is an amendment that leaves the Outcome as it was. Then emit the handoff (`<manifest-path>` is the absolute path you wrote):
 
 ```text
 Manifest complete: <manifest-path>
