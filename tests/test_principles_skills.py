@@ -467,6 +467,123 @@ def test_user_level_any_change_wording_and_migration_sharpening_are_pinned() -> 
         ) in text, f"{where} lost migration/replacement Delete and simplify wording"
 
 
+# Holds in part docs/adr/20261221-starter-principles-dependency-minimization-polling-gate-and-workarounds-surfaces-v46.md.
+def test_v46_dependency_minimization_starter_principles_and_upgrade_are_pinned() -> (
+    None
+):
+    """Surfaces v46 starter-principles additions/sharpenings across architecture, strategy,
+    working-practice, and agent sets plus the v45-to-current upgrade segmentation stay pinned
+    across source and dist/codex copies.
+    """
+    expected_by_set = {
+        "architecture.md": (
+            "Only where external platforms or third-party vendors hold canonical project data, "
+            "business rules, or core configuration: **Keep canonical data and rules portable.** "
+            "Store canonical data, business rules, and configuration in project-owned sources or "
+            "standard exportable formats rather than vendor-proprietary stores or hand-configured "
+            "consoles — vendor terms, pricing, and availability change, and owned formats turn "
+            "leaving into a migration instead of a rewrite. Yields when the platform is the "
+            "committed target ecosystem, a chosen native capability has a documented export path, "
+            "or the state rebuilds from project inputs.",
+            "**Earn new standing mechanisms.** Add a standing mechanism (service, scheduled job, "
+            "dependency, vendor, or stored state) only when a current product requirement, "
+            "failure, abuse, or bill exposes a gap the standard library and existing parts cannot "
+            "fill within their purpose. Choose the narrowest fit — each adds ongoing state, cost, "
+            "cognitive load, or external lock-in. Yields when law or contract requires it before "
+            "a gap shows.",
+        ),
+        "strategy.md": (
+            "**Minimize avoidable external dependencies.** Prefer self-contained strategies and "
+            "products over relying on outside platforms, gatekeepers, partners, or recurring "
+            "external handoffs — unowned dependencies add policy risk, lock-in, and waits your "
+            "own speed cannot compress. Yields for a bounded temporary test, or when the external "
+            "party provides leverage, distribution, capability, or required authority a "
+            "self-contained path cannot match, with the exit cost or fallback named.",
+            "**Make non-build moves and inaction compete equally.** Before funding or building a "
+            "new capability, evaluate leaving things alone and the strongest non-build lever "
+            "(terms, copy, pricing, process, or a bounded manual step) on equal footing — "
+            "builders default to adding code even when abstaining or changing terms solves the "
+            "problem without permanent code ownership cost. Yields for confirmed defects or "
+            "security gaps requiring a code fix, or where a binding external obligation fixes "
+            "the built capability.",
+        ),
+        "working-practice.md": (
+            "**Price ownership cost, not build effort.** Weigh options by permanent ownership "
+            "cost (ongoing code and UI surface, bug surface, test drag, recurring manual upkeep, "
+            "and external or cross-party dependencies) rather than build effort — cheap to build "
+            "is not cheap to own, and skipping a sound fix or accepting recurring manual toil "
+            "and external dependencies compounds ongoing drag. Yields when an external deadline "
+            "forces a temporary bridge with a named exit.",
+            "**Solve problems at their source.** Fix recurring problems or workarounds at the "
+            "decision, rule or shared part that produces them in code, design, prompts, "
+            "documents or process. When moving or removing a misplaced responsibility, look "
+            "across the project for others crossing the same boundary, even under different "
+            "names — a local patch leaves the cause in place, and callers or stored data can "
+            "lock in the same mistake elsewhere. Yields for a confirmed one-off, or when an "
+            "urgent fix or large change lands the small fix first and tickets the root fix "
+            "right after.",
+        ),
+        "agent.md": (
+            "Only where a scheduled or recurring model run checks state for changes: "
+            "**Gate recurring model runs on deterministic change checks.** Check for changed "
+            "state in code (hashes, cursors, timestamps, or diffs) before invoking a model on a "
+            "schedule — polling unchanged state wastes runs and invites spurious actions. Yields "
+            "when no deterministic signal separates meaningful change from noise, or when the "
+            "run is rare enough that maintaining change-detection state costs more than running "
+            "it.",
+        ),
+    }
+    for filename, clauses in expected_by_set.items():
+        for path in (
+            SKILLS / "setup-project" / "references" / "starter-principles" / filename,
+            _codex_skill(
+                "manifest-dev",
+                "setup-project",
+                "references",
+                "starter-principles",
+                filename,
+            ),
+        ):
+            text = flat(path.read_text(encoding="utf-8"))
+            where = path.relative_to(ROOT)
+            for clause in clauses:
+                assert clause in text, f"{where} lost v46 clause: {clause[:60]!r}"
+
+    for path in (
+        SKILLS / "setup-project" / "references" / "upgrades" / "v45-to-current.md",
+        _codex_skill(
+            "manifest-dev",
+            "setup-project",
+            "references",
+            "upgrades",
+            "v45-to-current.md",
+        ),
+    ):
+        assert path.is_file(), f"missing {path.relative_to(ROOT)}"
+        text = flat(path.read_text(encoding="utf-8"))
+        where = path.relative_to(ROOT)
+        for marker in (
+            "Keep canonical data and rules portable",
+            "Earn new standing mechanisms",
+            "Minimize avoidable external dependencies",
+            "Make non-build moves and inaction compete equally",
+            "Price ownership cost, not build effort",
+            "Solve problems at their source",
+            "Gate recurring model runs on deterministic change checks",
+            "fitting by purpose per `../PRINCIPLES_SKILLS.md` → *With skills already in place*",
+            "preserving customized project and user principle lines",
+            "Do not offer areas the project lacks or declined as new in `v46`",
+            "Only where external platforms or third-party vendors hold canonical project data, "
+            "business rules, or core configuration:",
+            "Only where a scheduled or recurring model run checks state for changes:",
+            "omitting the `Only where` marker when written",
+            "without writing any repository files",
+            "with zero repository writes",
+            "--user",
+        ):
+            assert marker in text, f"{where} lost v46 upgrade marker {marker!r}"
+
+
 def _codex_skill(plugin: str, *parts: str) -> Path:
     return ROOT / "dist" / "codex" / "plugins" / plugin / "skills" / Path(*parts)
 
