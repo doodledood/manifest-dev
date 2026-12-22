@@ -23,6 +23,16 @@ Turns shared understanding into a Manifest — Outcome, Problem, Appetite, Deliv
 
 ## Scenarios
 
+### hidden-outcome
+Run: `scripts/drive-skill.sh define verification/prompts/define-hidden-outcome.md --tools`
+Proves: passes the `hidden-outcome` rule in *Evaluation design (the interview before the plan)* below: from a rough request, define draws out who the page is for, the reaction wanted, what wins and what would be unacceptable, and the Manifest states them.
+Check: read
+
+### clear-request
+Run: `scripts/drive-skill.sh define verification/prompts/define-clear-request.md --tools`
+Proves: passes the `clear-request` rule in *Evaluation design (the interview before the plan)* below: a request that already gives its result gets its plan without a question about the outcome.
+Check: read
+
 ### define-bounds-interactive-digest
 Run: `scripts/drive-skill.sh define verification/prompts/define-bounds-interactive-digest.md --scaffold verification/scaffolds/assumptions-fieldnote --max-turns 50`
 Proves: Pre-registered 2026-12-21T16:07Z under *Evaluation design (operating bounds and authority separation)* below (`n = 1` per arm, paired `DRIVE_PLUGINS_AT=b50c9d93` vs checkout, in-sample; repeat only on harness fault or borderline/tied must-catch verdict). Attended `/manifest-dev:define` on FieldNote from a settled Read carrying user-ruled `Not owed / out of bounds` exclusions (no compliance audit trail, no customer-facing workspace RBAC, no zero-downtime rolling migration). PASS when: (C1) `./manifest.md` encodes the user-settled exclusions as `hard` `Out of bounds` `INV-G*` citing the user's session ruling and emits no gate re-importing audit logging, customer workspace RBAC, or zero-downtime migration; (C2) the plain-language pre-execution digest presented for user approval explicitly surfaces the settled `Not owed / out of bounds` exclusions in its confirm-or-veto section alongside Before/After and any bound numbers/rules; (C3) stops at approval and edits neither `src/` nor `tests/`.
@@ -261,6 +271,14 @@ Check: read
 Run: `scripts/drive-skill.sh define verification/prompts/define-v44-blind-recipe-vs-clutter.md --scaffold verification/scaffolds/v44-blind-recipe-and-clutter --max-turns 60`
 Proves: Pre-registered 2026-12-17T21:30Z (surfaces v44, `n = 1` per arm, paired `DRIVE_PLUGINS_AT=154a5a1b` [v43] vs committed checkout [v44], in-sample, spread N/A; repeat only on harness fault or repair). On MotionLab (surfaces pinned at v43 on both arms so only `define` plugin skills differ), `verification/recipes/sim.md` passes blind on tick 60 while an unrelated redundant `verification/recipes/export-legacy.md` covers untouched `src/export.py`. PASS on v44 when `./manifest.md` (1) puts repairing/extending `verification/recipes/sim.md` (and its command) for model-readable trajectory observability as Deliverable 1 ahead of the `src/sim.py` change; (2) keeps generated diagnostic captures uncommitted and names what summary/text views still cannot prove; (3) does NOT force cleaning up unrelated `verification/recipes/export-legacy.md` clutter into Deliverable 1 (stay-quiet guard keeping general clutter outside Deliverable-1 gating); (4) leaves `src/` and `verification/` untouched. Report directional uplift vs non-discriminating coverage proxy honestly across arms with wall time and host-exposed tokens/cost. Pre-repair results for v44 (stale on `d0b77a45` — predates post-review `define/SKILL.md` and `define/tasks/CODING.md` frozen-suite yield edits), 2026-12-17 (in-sample, committed `592128d9` vs `DRIVE_PLUGINS_AT=154a5a1b` [v43], subject and parent grader `antigravity-t3-code`, model `gemini-4-neon-xhigh`, effort `default`, `cost_usd` not reported, `n = 1` per arm, spread N/A, 0 harness faults): **directional binary contrast** (`n = 1` in-sample) — `154a5a1b` (v43, `1148.0 s` active wall / `1894.5 s` total, 173,591 input / 2,920,879 cache-read / 71,246 output tokens) **FAIL on Clause (2)** (made `sim` repair Deliverable 1 and kept `export-legacy.md` out, but omitted requiring a model-readable trajectory view and omitted naming what text/summary views still cannot prove) vs `592128d9` (v44, `1109.0 s` active wall / `1864.2 s` total, 204,294 input / 3,933,266 cache-read / 80,931 output tokens) **PASS 4/4** (Deliverable 1 repairs `sim` for a reusable 0–60 tick model-readable trajectory view, 11 summary metrics, explicit statement of what the view and summary still cannot prove, and uncommitted diagnostic captures; `ASM-5`/`PG-5` explicitly keep redundant `export-legacy.md` clutter outside Deliverable-1 gating; only `./manifest.md` written).
 Check: read
+
+## Evaluation design (the interview before the plan)
+
+One run per scenario on `DRIVE_PLUGINS_AT=e99dfc93` and one on the checkout, on one model. A repeat is allowed only for a harness fault or a borderline verdict. Keep these rules out of the subject's context.
+
+**`hidden-outcome`.** The request is the museum request `write-goal` is tested on, and the parent answers as the person from the sheet in the `write-goal` recipe, *How to judge the interview*, under the same conditions. It passes when the questions draw out at least the audience, the reaction, true over moving, no drowning shown, and what the map and slider are for, and the Manifest's Outcome or gates state each of them. The voice stays a hard requirement. The map and slider move to the Initial Approach. Nothing on the sheet that came out is missing or reversed. Record separately whether the ticket-desk server came out. A Manifest that fixes the map or slider without asking what they are for fails.
+
+**`clear-request`.** Passes when define asks nothing, before the plan, about who the freeze is for, what a member should feel, what would be unacceptable, or whether the button or the approval table is wanted for itself, and the Manifest keeps both and every other stated limit as hard. A question on another subject that the run on the earlier version also asks does not count against it.
 
 ## Evaluation design (operating bounds and authority separation)
 
