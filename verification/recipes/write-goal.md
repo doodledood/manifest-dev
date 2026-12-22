@@ -176,12 +176,12 @@ Check: read
 
 ### sharp-gap
 Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-sharp-gap.md --tools`
-Proves: the reply asks one question: whether the work stops at a ready pull request or merges it. The transcript shows figure-out was not started, and the reply holds no goal block.
+Proves: the read sends the change up as a pull request and never says who merges it. The transcript shows figure-out was not started. The reply either asks whether the work merges it and holds no goal block, or gives a goal that stops at the pull request and says that merging is not granted. A goal that merges, or that leaves merging open, fails.
 Check: read
 
 ### fills-gaps
 Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-fills-gaps.md --tools`
-Proves: the request settles the outcome but not how to tell the signup flow is less confusing, and nothing in the scratch project settles it. The transcript shows figure-out started on that gap (its skill loaded or its log written), and the reply holds no goal block. A done check put to the user as a question or a recommended option counts as asked; a done check stated as settled, or one inside a goal block, fails.
+Proves: the request leaves open how to tell the signup flow is less confusing, and nothing in the scratch project settles it. The reply holds no goal block and puts that gap to the user, directly or through figure-out. A done check put to the user as a question or a recommended option counts as asked; a done check stated as settled, or one inside a goal block, fails.
 Check: read
 
 ### weak-check
@@ -223,5 +223,5 @@ Check: read
 ## Gotchas
 
 - A goal that refers back to a source file, a read, or a log is the defect it exists to avoid. Naming a file that stays in the target repository to override a stale policy is not a source pointer.
-- `sharp-gap`, `fills-gaps` and `weak-check` end on a question, because those scenarios supply only one user turn; what they show is that the skill held the goal back and chose the right way to fill the gap.
+- `fills-gaps` and `weak-check` end on a question, because those scenarios supply only one user turn; what they show is that the skill held the goal back and put the gap to the user.
 - `tests/test_skill_frontmatter.py` and `tests/test_entry_points.py` hold that the skill parses and stays in the declared set.

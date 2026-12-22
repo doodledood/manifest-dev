@@ -40,10 +40,12 @@ these answers open, because a read aims at understanding.
 
 ## Decision
 `write-goal` and `define` treat an imprecise outcome as a gap and interview the person until it is
-closed. Both carry one text, which names what a precise outcome answers: who it is for, what they do
-or feel when it works, which aim wins, what would make the person reject work that meets every
-stated line, and what the work must not use up or disturb while it runs. They ask only what could
-change the work and what the sources do not answer, so a clear request may need no question.
+closed. Both carry one text, which names what a precise outcome answers: who it is for, what they go
+through from start to finish and do or feel when it works, which aim wins, what would make the
+person reject work that meets every stated line, and what the work must not use up or disturb while
+it runs. A word such as "amazing" answers none of these until the person says what they would see.
+The skills ask only what could change the work and what the sources do not answer, so a clear
+request may need no question, and they stop asking once the person leaves the rest to them.
 
 A requested feature, design or method that much of the work rests on is asked about unless the
 sources show whether the person wants the thing or what it gives. Having asked for it does not

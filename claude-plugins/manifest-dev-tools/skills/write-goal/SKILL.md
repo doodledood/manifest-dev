@@ -44,10 +44,15 @@ ways to reach it, and hold the rest without saying so. The outcome is precise wh
 who read only what you write would finish work the person finds equally right. That takes an
 answer, from the sources or the person, to each of these that could change the work:
 - who it is for, and in what situation;
-- what that person does, notices or feels when it works;
+- what that person goes through from the first moment to the last, and what they do or feel when it
+  works;
 - which aim wins when two pull apart;
-- what would make the requester reject work that meets every stated line;
+- what would make the requester reject work that meets every stated line, including anything it must
+  never show or do;
 - what the work must not use up, disturb or risk while it runs.
+
+A word such as *amazing*, *cinematic* or *easy* answers none of these until the person has said what
+they would see happen.
 
 List what you would otherwise assume, try to break each assumption against the sources, and ask
 about the ones whose failure would change the work. Keep going until none is left; a reply that
