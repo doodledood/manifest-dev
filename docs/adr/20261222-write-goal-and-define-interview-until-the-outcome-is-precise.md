@@ -9,8 +9,8 @@ Goal setting
 ## Decided by
 The user, for the rulings that a goal should hone the outcome through questions, that the interview
 be thorough, test assumptions and bring out criteria the person has not said, that everything else
-be left to the agent with full freedom except limits on the work that matter, and that `define` be
-looked at too because a Manifest is a goal of its own. An agent under the user's delegation for this
+be left to the agent with full freedom except limits on the work that matter, that the goal print
+without a command, and that `define` be looked at too because a Manifest is a goal of its own. An agent under the user's delegation for this
 change, with no review, for who conducts the interview, the list of what an outcome needs, the
 play-back, sharing one text between the two skills, and what happens when nobody can answer.
 
@@ -63,8 +63,12 @@ Each skill conducts the interview itself. `write-goal` keeps `figure-out` for a 
 investigation or cannot yet be put as a question, which is the line
 20261101-write-goal-replaces-manifest-to-goal-and-fills-gaps-first drew. `define` still starts from
 `figure-out` when understanding is missing, and asks what the read left open. An interview that
-shaped a goal ends by playing the outcome back in a few plain lines for the person to correct;
-`define`'s digest already does that for a plan.
+shaped a goal ends by playing every answer back for the person to correct: the experience as its
+moments in order, each requested feature as fixed or free, and what the skill guessed. `define`'s
+digest already does that for a plan.
+
+The goal prints as its words alone, with no `/goal` or other command in front, so it can be pasted
+into any goal field.
 
 ## Alternatives Considered
 - **Run `figure-out` for every imprecise outcome**: it presses assumptions well — Not chosen: a read
