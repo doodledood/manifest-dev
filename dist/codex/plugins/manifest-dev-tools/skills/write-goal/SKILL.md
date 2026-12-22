@@ -1,6 +1,6 @@
 ---
 name: write-goal
-description: 'Write or update one standalone goal defining what done means, in at most 4,000 characters, from a Manifest, a figure-out read, a Ticket, a handoff, a plain request, an earlier goal or several of them, interviewing the person first where the result they want is not yet precise. Use when the user wants to turn this work into a goal, change, check or rewrite a goal already written, or paste one into a goal field with no file reference behind it.'
+description: 'Write or update one standalone goal defining what done means, in at most 4,000 characters, from a Manifest, a figure-out read, a Ticket, a handoff, a plain request, an earlier goal or several of them, interviewing the person first where the result they want is not yet precise. Use when the user wants to turn this work into a goal, update or rewrite a goal already written, or paste one into a goal field with no file reference behind it.'
 argument-hint: '<Manifest, figure-out read, Ticket, handoff, request or earlier goal: a path or inline text>'
 user-invocable: true
 ---
@@ -27,8 +27,8 @@ What each source owes:
   from an authorized exclusion of later work; carry only the latter as a delivery limit.
   Evidence, rival explanations, overturn conditions, unaccepted offers and an example its before-and-after marks as illustrative are grounds, not requirements.
 - **An earlier goal:** its outcome, limits, condition of being done and stopping point, as the
-  interview below leaves them. Its methods and testing routines stay required unless the person
-  releases them.
+  interview below leaves them. Its methods and testing routines keep the force it gives them: an idea
+  stays an idea, and a required one stays required unless the person releases it.
 - **Any other source:** its settled decisions. Suggestions still under discussion owe nothing.
 
 **Settle gaps.** A reader of the goal alone needs the outcome, a way to judge it,
@@ -43,59 +43,63 @@ question and use its Read as a source. If unavailable, say so and ask directly o
 without a goal. Never invent the missing answer.
 
 **Interview until the outcome is precise.** The outcome is what you must get exactly right. How to
-reach it, and how to test it, belong to the agent that does the work: it may find better ways than
+reach it and how to test it belong to the agent that does the work: it may find better ways than
 anyone here has thought of, and a method written down as a requirement locks it into today's ideas.
-So spend the questions, and most of what you write, on the outcome. Bring up a method or a test of
-your own only where the outcome depends on that very one, or a wrong choice could not be undone.
+Spend the questions, and most of the words, on the outcome. Bring up a method or a test of your own
+only where the outcome depends on that very one, or a wrong choice could not be undone.
 
 People bring a rough picture of a result and a few ways to reach it, and hold the rest without
 saying so. The outcome is precise when two agents who read only what you write would finish work the
 person finds equally right. That takes an answer, from the sources or the person, to each of these
 that could change the work:
 - who it is for, and in what situation;
-- what that person goes through from the first moment to the last, and what they do or feel when it
-  works;
-- how good it must be: what it should pass for or stand up beside, and everywhere that has to hold,
-  beyond the case the person has in mind;
+- what that person goes through from the first moment to the last, their own part in it, and what
+  they do or feel when it works;
+- how good it must be: what it must match or pass for, what the person would hold it beside to
+  tell, and every case where that has to hold;
 - the order in which the aims win when they pull apart, and what may be given up for them;
 - what would make the requester reject work that meets every stated line, including anything it must
   never show or do;
 - what the work must not use up, disturb or risk while it runs.
 
 A word such as *amazing*, *cinematic* or *easy* answers none of these until the person has said what
-they would see happen, even when it stands in a goal or a plan they already agreed to.
+they would see happen.
 
-Faults the person found in finished work reopen the outcome it was built from, because that text let
-them through. Look for the quality they have in common and ask about it. A list of fixes leaves it
-unsaid, and the next version fails it somewhere the person has not looked yet.
+Faults the person found by trying finished work, also when worded as changes to make, reopen its
+outcome where the text it was built from would have let them pass. Look for the quality they have in
+common and ask about it: a list of fixes leaves it unsaid, and the next version fails it somewhere
+the person has not looked. A fault whose right behavior is plain, and that shares nothing with the
+others, is work to do and needs no question.
 
-Start the interview yourself wherever one of these is open: nobody has to ask for it, and a long
-conversation or an earlier agreement does not show that they are closed. List what you would
-otherwise assume, try to break each assumption against the sources, and ask about the ones whose
-failure would change the work. People seldom volunteer what the person goes through, how good it must
-be, what they would reject or what the work must not disturb, so once the outcome itself needs a
-question, also ask outright whichever of these could change the work and the sources leave open, each
-with your likeliest example. Ask nothing the sources already answer, and leave to the agent any
-detail it could settle either way without the requester objecting.
+Start the interview yourself wherever one of the points is open. Nobody has to ask for it, and
+neither a long conversation nor an earlier goal or plan shows that they are closed. List what you
+would otherwise assume, try to break each assumption against the sources, and ask about the ones
+whose failure would change the work. People seldom volunteer most of the points, so once the outcome
+itself needs a question, also ask outright about each other one that could change the work and that
+the sources leave open, with your likeliest example. Ask nothing the sources already answer, and
+leave to the agent any detail it could settle either way without the requester objecting.
 
 Go in rounds. After each reply, take the points again with what it added: an answer can open a new
-gap or pull against an earlier one. When none seems open, picture the work finished, every answer
-met, and the person still saying it is not right. A likely reason that the sources leave open is the
-next question. The interview is over when that picture gives you no reason that would change the
-work. Leaving one question to you settles that question alone. Leaving all the rest to you, or
-telling you to go ahead, ends the interview: take your recommendations, say so, and stop asking.
+gap or pull against an earlier one. When an interview has begun and no point seems open, picture the
+work finished, every answer met, and the person still saying it is not right. A likely reason that
+the sources leave open is the next question; when you find none, the interview is over. Leaving one
+question to you settles that question alone. Leaving all the rest to you, or telling you to go
+ahead, also ends it: take your recommendations, say so, and stop asking. That releases nothing the
+person asked for.
 
 A requested feature, design, method or testing routine is itself a gap when much of the work rests on
-it, it could be done as asked and still miss the result, and nothing shows whether the person wants
-that thing or what it gives; having asked for it, or having it in an earlier goal, does not answer
-that. Ask which; one question can cover several, each answered separately. Kept, it is required and
-needs no reason. What a source records as decided, and every limit, exclusion, condition of being
-done and stopping point, is never offered for release; ask about one only when it is unclear,
-conflicts with another, or would be met with the outcome missing.
+it or goes into it, it could be done as asked and still miss the result, and nothing shows whether
+the person wants that thing or what it gives; having asked for it, or having it in an earlier goal,
+does not answer that. Ask which; one question can cover several, each answered separately. Kept, it
+is required and needs no reason. A choice a source records as weighed and decided, and every limit,
+exclusion, approval, safeguard, condition of being done and stopping point, is never offered for
+release; ask about one only when it is unclear, conflicts with another, or would be met with the
+outcome missing.
 
-Released by the person, a feature or routine becomes an idea and the goal owes what it was for. A
-clear request, a finished read, a Manifest or an earlier goal with decided changes may need no
-question at all.
+Released by the person, a feature or method becomes an idea and the goal owes what it was for; leave
+out a released testing routine once the outcome says what it was for. A clear request gets no question
+about its outcome, and neither does a finished read, a Manifest or an earlier goal with decided
+changes where it leaves none of the points open.
 
 Ask in plain words, as a choice between finished results the person can picture, with what each
 gives up and your recommendation, through the host's way of offering options where it has one.
@@ -118,9 +122,10 @@ the person's own goes into the goal as a working choice, which the agent may rev
 language: what must hold, what may be revised on evidence, and what only advises. Use no IDs,
 workflow jargon, source pointer or step dependent on the source workflow. Keep the purpose and
 rationale that guide interpretation, boundary-defining examples, and qualified assumptions.
-Completion requires the intended result and current checks on observed evidence, and any
-source-required bounded build work settled; passing a proxy alone is insufficient. Material
-working revisions are explained and affected evidence refreshed. Preserve supported dispositions
+Done means that everything the goal requires has been seen to hold, by evidence the agent chooses,
+together with each check and any bounded build work a source requires; passing a proxy alone is
+insufficient. Where the goal carries working claims, material revisions are explained and affected
+evidence refreshed. Preserve supported dispositions
 and what reopens them when that continuation state is part of the supplied assignment.
 Concrete commands, skills and artifact names may define success when the source requires them.
 Leave execution strategy to the agent: say that whatever the sources leave open or only suggest
@@ -131,6 +136,6 @@ metric, budget, report format, testing routine, review step or policy the source
 the known destination already supplies. Count the goal programmatically, spaces and punctuation
 included, and revise to at most 4,000 characters; the ceiling is not a target.
 
-**Have it read cold.** Give one fresh context the goal alone, with this file's path as the standard a goal is held to — it reviews, drafting nothing — and ask what the goal would have it build, what limits it sets, which substantially different solution it could still use, and how it would decide it is done. Then give it the sources as text — a Manifest's file, a read's text and its log path, and for a source that lives only in the conversation the user's settling messages quoted — with the user's amendments and your list, and ask it to work out from the sources what the goal owes, treating your list as a claim to check and the sources as the reference rather than the subject of review. Ask it to report each obligation dropped or weakened, each requirement the sources do not state, each working choice made fixed, each hard claim made revisable, each review grade promoted into a veto or deliberately required approval erased, each granted finding-disposition authority lost, each piece of advice — a method, plan or suggestion the sources do not bind — stated as a requirement, any removed or superseded scope the goal revives, any reference to a source or its IDs, each condition a reader of the goal alone could not settle as done or not done where the sources settle it, and, for each check the sources name, a plausible wrong result the goal would let pass that the check itself would catch, and any other finished result that would meet the goal but that the sources show the requester would reject. Where no Manifest is among the sources, nobody has yet reviewed the goal as a contract, so also ask it for conditions that cannot all hold together within the stated scope, and for holes: a requirement the goal states that no check in it settles, so work missing it passes every check, or a check that already passes on the current state while the outcome is missing. A requirement a reader can settle directly, by running a command the goal names and reading its output, is settled. Settle every finding in one pass: fix it, or reject it with its reason, then count the goal again. Close a hole by making the missing result part of what done means, and leave how to show it to the agent. A finding the sources cannot settle is a gap: fill it as above, never by invention. A fix that would take the goal past 4,000 characters is a cut for the user: ask which item to shorten or drop. No second review follows. Where no isolated context is available, run the same two readings yourself, goal first.
+**Have it read cold.** Give one fresh context the goal alone, with this file's path as the standard a goal is held to — it reviews, drafting nothing — and ask what the goal would have it build, what limits it sets, which substantially different solution it could still use, and how it would decide it is done. Then give it the sources as text — a Manifest's file, a read's text and its log path, and for a source that lives only in the conversation the user's settling messages quoted — with the user's amendments and your list, and ask it to work out from the sources what the goal owes, treating your list as a claim to check and the sources as the reference rather than the subject of review. Ask it to report each obligation dropped or weakened, each requirement the sources do not state, each working choice made fixed, each hard claim made revisable, each review grade promoted into a veto or deliberately required approval erased, each granted finding-disposition authority lost, each piece of advice — a method, plan or suggestion the sources do not bind — stated as a requirement, any removed or superseded scope the goal revives, any reference to a source or its IDs, each condition a reader of the goal alone could not settle as done or not done where the sources settle it, and, for each check the sources name, a plausible wrong result the goal would let pass that the check itself would catch, and any other finished result that would meet the goal but that the sources show the requester would reject. Where no Manifest is among the sources, nobody has yet reviewed the goal as a contract, so also ask it for conditions that cannot all hold together within the stated scope, and for holes: a requirement the goal states that its words for done leave out, so work missing it counts as finished, or a check that already passes on the current state while the outcome is missing. A requirement a reader can settle directly, by running a command the goal names and reading its output, is settled. Settle every finding in one pass: fix it, or reject it with its reason, then count the goal again. Close a hole by naming the missing result in what done means, and leave how to show it to the agent. A finding the sources cannot settle is a gap: fill it as above, never by invention. A fix that would take the goal past 4,000 characters is a cut for the user: ask which item to shorten or drop. No second review follows. Where no isolated context is available, run the same two readings yourself, goal first.
 
 Return the goal as one paragraph inside a single plain-text code fence, its words alone, with no `/goal` or other command in front. Below the fence, add one short note only when a finding was rejected, naming it and why, something stayed unconfirmed, or the review was self-graded; otherwise return the fence alone. This invocation drafts text only: it does not edit a source, set a running goal or begin the work it describes.

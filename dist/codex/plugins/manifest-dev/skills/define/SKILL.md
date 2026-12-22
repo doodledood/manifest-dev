@@ -11,7 +11,8 @@ explicitly, with the useful intent and evidence.
 
 Encode the conversation's shared understanding as a Manifest at
 `~/.manifest-dev/manifests/manifest-<ts>.md` (create the dir; fall back to a
-writable temp path only if home is not writable); how you interview is yours. No
+writable temp path only if home is not writable); how you interview beyond what
+this file states is yours. No
 shared understanding in the transcript → invoke `figure-out` first, propagating
 `--autonomous` when the caller is unattended. A manifest path in the arguments
 means amend: read `references/AMENDMENT.md` before changing that Manifest.
@@ -42,62 +43,67 @@ Approval of a plan does not turn your estimates into requirements or grant a lat
 Choose methods within your authority.
 
 **Interview until the outcome is precise.** The outcome is what you must get exactly right. How to
-reach it, and how to test it, belong to the agent that does the work: it may find better ways than
+reach it and how to test it belong to the agent that does the work: it may find better ways than
 anyone here has thought of, and a method written down as a requirement locks it into today's ideas.
-So spend the questions, and most of what you write, on the outcome. Bring up a method or a test of
-your own only where the outcome depends on that very one, or a wrong choice could not be undone.
+Spend the questions, and most of the words, on the outcome. Bring up a method or a test of your own
+only where the outcome depends on that very one, or a wrong choice could not be undone.
 
 People bring a rough picture of a result and a few ways to reach it, and hold the rest without
 saying so. The outcome is precise when two agents who read only what you write would finish work the
 person finds equally right. That takes an answer, from the sources or the person, to each of these
 that could change the work:
 - who it is for, and in what situation;
-- what that person goes through from the first moment to the last, and what they do or feel when it
-  works;
-- how good it must be: what it should pass for or stand up beside, and everywhere that has to hold,
-  beyond the case the person has in mind;
+- what that person goes through from the first moment to the last, their own part in it, and what
+  they do or feel when it works;
+- how good it must be: what it must match or pass for, what the person would hold it beside to
+  tell, and every case where that has to hold;
 - the order in which the aims win when they pull apart, and what may be given up for them;
 - what would make the requester reject work that meets every stated line, including anything it must
   never show or do;
 - what the work must not use up, disturb or risk while it runs.
 
 A word such as *amazing*, *cinematic* or *easy* answers none of these until the person has said what
-they would see happen, even when it stands in a goal or a plan they already agreed to.
+they would see happen.
 
-Faults the person found in finished work reopen the outcome it was built from, because that text let
-them through. Look for the quality they have in common and ask about it. A list of fixes leaves it
-unsaid, and the next version fails it somewhere the person has not looked yet.
+Faults the person found by trying finished work, also when worded as changes to make, reopen its
+outcome where the text it was built from would have let them pass. Look for the quality they have in
+common and ask about it: a list of fixes leaves it unsaid, and the next version fails it somewhere
+the person has not looked. A fault whose right behavior is plain, and that shares nothing with the
+others, is work to do and needs no question.
 
-Start the interview yourself wherever one of these is open: nobody has to ask for it, and a long
-conversation or an earlier agreement does not show that they are closed. List what you would
-otherwise assume, try to break each assumption against the sources, and ask about the ones whose
-failure would change the work. People seldom volunteer what the person goes through, how good it must
-be, what they would reject or what the work must not disturb, so once the outcome itself needs a
-question, also ask outright whichever of these could change the work and the sources leave open, each
-with your likeliest example. Ask nothing the sources already answer, and leave to the agent any
-detail it could settle either way without the requester objecting.
+Start the interview yourself wherever one of the points is open. Nobody has to ask for it, and
+neither a long conversation nor an earlier goal or plan shows that they are closed. List what you
+would otherwise assume, try to break each assumption against the sources, and ask about the ones
+whose failure would change the work. People seldom volunteer most of the points, so once the outcome
+itself needs a question, also ask outright about each other one that could change the work and that
+the sources leave open, with your likeliest example. Ask nothing the sources already answer, and
+leave to the agent any detail it could settle either way without the requester objecting.
 
 Go in rounds. After each reply, take the points again with what it added: an answer can open a new
-gap or pull against an earlier one. When none seems open, picture the work finished, every answer
-met, and the person still saying it is not right. A likely reason that the sources leave open is the
-next question. The interview is over when that picture gives you no reason that would change the
-work. Leaving one question to you settles that question alone. Leaving all the rest to you, or
-telling you to go ahead, ends the interview: take your recommendations, say so, and stop asking.
+gap or pull against an earlier one. When an interview has begun and no point seems open, picture the
+work finished, every answer met, and the person still saying it is not right. A likely reason that
+the sources leave open is the next question; when you find none, the interview is over. Leaving one
+question to you settles that question alone. Leaving all the rest to you, or telling you to go
+ahead, also ends it: take your recommendations, say so, and stop asking. That releases nothing the
+person asked for.
 
 A requested feature, design, method or testing routine is itself a gap when much of the work rests on
-it, it could be done as asked and still miss the result, and nothing shows whether the person wants
-that thing or what it gives; having asked for it, or having it in an earlier goal, does not answer
-that. Ask which; one question can cover several, each answered separately. Kept, it is required and
-needs no reason. What a source records as decided, and every limit, exclusion, condition of being
-done and stopping point, is never offered for release; ask about one only when it is unclear,
-conflicts with another, or would be met with the outcome missing.
+it or goes into it, it could be done as asked and still miss the result, and nothing shows whether
+the person wants that thing or what it gives; having asked for it, or having it in an earlier goal,
+does not answer that. Ask which; one question can cover several, each answered separately. Kept, it
+is required and needs no reason. A choice a source records as weighed and decided, and every limit,
+exclusion, approval, safeguard, condition of being done and stopping point, is never offered for
+release; ask about one only when it is unclear, conflicts with another, or would be met with the
+outcome missing.
 
-A finished read can leave one of these open; ask for it here, before encoding. A clear request may
-need no question. An amendment asks only about what it changes, which includes the outcome when it
-comes from faults the person found. A babysit run asks none of this. Released by the person, a
-feature becomes a suggestion in the Initial Approach and what it was for joins the Outcome. With an
-unattended caller, or once the person says to go ahead, a feature nobody released stays a hard
-requirement, and an `(auto)` `ASM-*` names what nobody confirmed.
+A finished read can leave one of these open; ask for it here, before encoding. A clear request gets
+no question about its outcome. An amendment asks only about what it changes, which includes the
+outcome when faults the person found reopen it. A babysit run asks none of this. Released by the
+person, a feature, method or routine becomes a suggestion in the Initial Approach and what it was for joins the
+Outcome. With an unattended caller, or once the person says to go ahead, one that nobody released
+stays a hard requirement, and an `(auto)` `ASM-*` names what nobody confirmed. Leaving methods and
+tests to the agent governs what you ask and what binds: gates still carry their Evidence, as working
+choices.
 
 Make each decision understandable from the question and its options alone. Say in plain
 words what is at stake and what each choice changes for people or the system. Translate
@@ -305,7 +311,7 @@ That gives a floor that isn't ceremony:
   intent a better way and the gate would still go false, it is pinning a means —
   raise it until it isn't, stopping at what the work leaves behind can judge.
   The test reaches means, never ends: where a mechanism was deliberately chosen
-  as the thing that must hold, or is a requested feature nobody released, it *is*
+  as the thing that must hold, or is a requested feature, method or routine nobody released, it *is*
   the outcome, and raising it away is the erosion this discipline exists to prevent. Make that choosing legible — in the
   gate's Authority — so a later reader can tell a
   deliberate mechanism from an incidental one.

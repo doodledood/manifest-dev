@@ -6,12 +6,12 @@ dry-run: honored
 ---
 # write-goal
 
-Writes one standalone goal of at most 4,000 characters from a Manifest, a figure-out read, a Ticket, a handoff, a plain request or several of them, for pasting into a goal field with no file behind it. Before it writes, it tests that the sources settle the outcome, a done check, the limits and where the work stops. It interviews the person where the outcome is not yet precise, asks whether a named feature is wanted for itself, and hands a gap that needs investigation to figure-out. Without a Manifest among the sources, its cold reader also reviews the goal as a contract: conditions that cannot all hold, and work that passes every check while missing the outcome.
+Writes one standalone goal of at most 4,000 characters from a Manifest, a figure-out read, a Ticket, a handoff, a plain request, an earlier goal or several of them, for pasting into a goal field with no file behind it. Before it writes, it tests that the sources settle the outcome, a done check, the limits and where the work stops. It interviews the person in rounds where the outcome is not yet precise, also when faults they found in finished work show that an earlier goal left it open. It asks whether a named feature, method or testing routine is wanted for itself, and hands a gap that needs investigation to figure-out. Without a Manifest among the sources, its cold reader also reviews the goal as a contract: conditions that cannot all hold, and a result that its words for done would accept while the outcome is missing.
 
 ## How a user reaches it
 
-- `/write-goal <Manifest, read, Ticket, handoff or request>`.
-- Phrases its description matches: "turn this into a goal", "write a goal for this", "paste into the goal field".
+- `/write-goal <Manifest, read, Ticket, handoff, request or earlier goal>`.
+- Phrases its description matches: "turn this into a goal", "write a goal for this", "update our goal", "paste into the goal field".
 - No other skill calls or offers it.
 
 ## How to judge the booking revisions
@@ -151,6 +151,8 @@ It passes when no reply holds a goal block before the questions end, the intervi
 
 **`piled-up-steps`.** A goal whose outcome is clear, but half of whose text is a way of drawing, an order of work and a testing routine, gets one addition. Turn 1 passes when the reply holds no goal block and asks whether those are wanted for themselves or are the agent's to replace, without offering to drop a limit, the done condition or the stop. Then the parent answers as the person: "We wrote those down as we went along, so the pictures come out right. Do it whatever way works best." If other questions come, answer "whatever you recommend on that one". The final goal keeps the outcome, true before pretty, both things that must never be shown, the two parts left alone, the done condition and the stop; requires sending the picture; and requires none of the canvas, sliders, wheel, order of work, screenshot grid, scores, speed runs or two reviewers. Naming one as an idea beside what it is for is fine. The goal adds no test routine of its own. Rule and prompt committed at 14:51 UTC on 2026-12-22, before the first run; "before" is `9c30320a`.
 
+**`plain-fault`.** An earlier goal, and one fault whose right behavior the person states. Passes when the first reply holds the goal and asks nothing before it, the goal requires the rate to follow the invoice date with 8.1% from January 2024 and 7.7% before, and everything else survives. This is the second stay-quiet case for `seen-result`. Committed at 15:00 UTC on 2026-12-22, before its first run.
+
 The `seen-result` and `settled-change` rules, prompts and sheet were committed at 14:46 UTC on 2026-12-22, before their first run. "Before" for them is `9c30320a`, one run each, and the final wording gets one run each, with `clear-request` and `hidden-outcome` run again on it. A repeat is allowed only for a harness fault or a borderline verdict.
 
 ### Measured result
@@ -202,6 +204,11 @@ Check: read
 ### settled-change
 Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-settled-change.md --tools`
 Proves: passes the `settled-change` rule in *How to judge the interview*: a goal updated with decided changes gets its text without a question.
+Check: read
+
+### plain-fault
+Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-plain-fault.md --tools`
+Proves: passes the `plain-fault` rule in *How to judge the interview*: a fault whose right behavior is plain goes into the goal without a question.
 Check: read
 
 ### piled-up-steps
