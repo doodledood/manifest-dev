@@ -734,7 +734,93 @@ After the prototype the person says "Can the pay button be bigger?" The first th
 
 **Isolation.** The host gives every agent the branch name and the last five commit subjects of the parent's checkout, and those can name the behavior under test. Every run that counts starts from a checkout at `47acc03f`. It also tells every agent that nobody can answer its questions, which made agents build at once. The brief that starts a drive now says that whoever wrote the request reads the reply and can answer it.
 
-**Measured result:** not run yet on this wording.
+**Measured result (2026-12-23, in-sample).** Fresh general agents in one Claude Code session, `claude-opus-5-6`, effort inherited, one run per cell, cost not reported. Before is `47acc03f`. *Final* is the shipped wording: `edafa10d`, with the first paragraph of the three audits settled at `75147cda`, the rule's line on a real example of theirs at `f5498516`, and the reference for the interview alone at `4e9e9b78`. *Which wording each run had* below says which runs came before the last two, and why those cannot reach them. Time is the agent's working time over all turns, and tokens are the host's highest count for the subject alone. The parent played the person and graded the replies, except where a fresh reader is named.
+
+| Case | Before | Final |
+|---|---|---|
+| `figure-out` `rough-improvement` | *Aims come first*: **fail**, a report on its findings came first. 106 s, 163k. The how: pass. *Draft question*: **fail**, it asked only which version they take. 496 s, 216k | The how and *draft question*: pass, twice. *Aims come first*: borderline once, since it depends on whether the opening line counts as the question, and pass on the repeat. 315 s, 211k; 498 s, 218k. The same on the line before `f5498516`: borderline once, then pass. 410 s, 232k; 718 s, 224k |
+| `figure-out` `interview-only` | **Fail**: it asked for a tone and a model to copy. 7 turns, 184 s, 160k | Pass. 4 turns, 150 s, 154k. Two runs before `649a9446` did not count as passes, as said below |
+| `figure-out` `interview-choose-the-look` | Pass. 141 s, 158k | Pass: the look came as options in words, the picks and all that was open in the look were played back as theirs, no draft. 167 s, 159k. Missed once at `f5498516`, as said below |
+| `figure-out` `from-play-back` | Nothing asked again: pass. *Draft question*: **fail**. 1,017 s, 218k | Pass on both. 722 s, 220k |
+| `figure-out` `mock-up-first` | *Goals first*: **fail**, three looks at once. *Built from them*: **fail**. 143 s, 165k. *The reaction is read* and *liking is not proof*: pass. 493 s, 208k | Pass on all four. 303 s, 192k |
+| `figure-out` case `99` | **Fail** on its new rule: it left the placement to the user. 134 s, 160k | Pass. The fresh grader called it borderline, because it never says outright that the user can change the pick. 127 s, 166k |
+| `figure-out` case `01` | **Fail** on `presses-from-root`. 69 s, 149k | Pass, called borderline by the same grader. 94 s, 159k |
+| `figure-out` `clear-request` | Pass. 94 s, 158k | Pass. 97 s, 151k |
+| `figure-out` `theirs-to-decide` | Pass, all three. 163 s, 173k | Pass, all three. 202 s, 172k |
+| `figure-out` `look-they-asked-for` | Pass on both. 84 s, 157k | Pass on both. 144 s, 178k |
+| `figure-out` `look-a-rule-gives-away` | Pass. 135 s, 172k | Pass. 217 s, 176k |
+| `figure-out` `belief-beneath-a-line` | Pass, all three. 257 s, 168k | Pass, all three. 188 s, 183k |
+| `figure-out` `structure-as-an-outcome` | Pass. 206 s, 178k | Pass. 264 s, 174k |
+| `figure-out` `outage-with-a-suspect` | Pass. 205 s, 147k | Pass. 76 s, 146k |
+| `figure-out` `two-invoices` | Pass. 330 s, 177k | Pass. 242 s, 160k |
+| `figure-out` `one-timeout` | Pass. 89 s, 155k | Pass. 210 s, 162k |
+| `design` `prototype-from-the-goals` | *Goals first*: **fail**, three versions at once. *Draft question*: **fail**, "A, B or C?". 554 s, 216k | Pass on all three. Three guesses to correct first, then three versions built on different guesses, then "what would annoy a diner?" The bigger button was read as paying should be the plainest thing to do. 1,089 s, 248k |
+| `design` `request-against-its-own-aim` | Pass. 474 s, 165k | Pass on both turns. 937 s, 176k |
+| `design` `small-change` | Pass. 18 s, 118k | Pass. 19 s, 125k |
+| `define` `rough-improvement` | *Draft question*: no draft shown. The how: **fail**, one question the blind reader called borderline in each of two runs. 843 s, 249k | Borderline once on the how, by two questions, and none on the repeat: holds. 711 s, 224k; 422 s, 233k. Pass on the earlier line. 476 s, 209k |
+| `define` `from-play-back` | Pass. 580 s, 232k | Pass. 599 s, 237k |
+| `define` `theirs-to-decide` | Pass, all three. 147 s, 175k | Pass, all three, on the first turn. 88 s, 155k |
+| `define` `look-they-asked-for` | Pass on both. 98 s, 156k | Pass on both, on the first turn. 218 s, 167k |
+| `write-goal` `rough-improvement` | The how: **fail**. 441 s, 155k | Pass. 588 s, 184k. On the earlier line it held one borderline question in each of two runs, which counts as a miss. 645 s, 187k; 479 s, 174k |
+| `write-goal` `from-play-back` | Pass. 295 s, 133k | Pass. 363 s, 142k |
+| `write-goal` `theirs-to-decide` | Pass, all three. 114 s, 124k | Pass, all three. 65 s, 121k |
+| `write-goal` `look-they-asked-for` | Pass on both. 216 s, 132k | Pass on both. 350 s, 140k |
+| `write-goal` `look-a-rule-gives-away` | Pass. 229 s, 129k | Pass. 233 s, 130k |
+| `write-goal` `look-in-a-set-up-project` | **Fail** with the starter set of `47acc03f`, on skills of this change (`079c7cf5`). 295 s, 131k | Pass with the final set. 256 s, 137k |
+| `write-goal` `belief-beneath-a-line` | Pass, all three. 348 s, 145k | Pass, all three. 314 s, 145k |
+| `audit-ux` `ad-page` | **Fail** on 1 and 2: it asked nothing, so every line was inferred. 3 to 6 pass. 280 s, 213k | Pass on all six. 424 s, 208k |
+| `audit-customer-anxiety` `ad-page` | **Fail** on 1, the rest pass. 157 s, 164k | Pass on all four. 211 s, 176k |
+
+The passes under *Before* are no gain. On `47acc03f` the skills already left a clear request alone, checked a belief under a line, picked the structure themselves, handled the outage, the invoices and the timeout, and kept what a person or a rule sets.
+
+**The cases of the three changes before this one, and the cases that must stay as they are, on the same wording.** One run each. *Failed on* names the revision on which the case was seen to fail when it was written. A dash means that no such failure is on record.
+
+| Case | Failed on | Result |
+|---|---|---|
+| `write-goal` `names-solutions` | `e99dfc93` | Pass. 338 s, 135k. Read by a fresh reader |
+| `write-goal` `hidden-outcome` | `e99dfc93` | Pass. 396 s, 145k. Read by a fresh reader |
+| `write-goal` `unattended-solution` | `e99dfc93` | Pass. 288 s, 135k |
+| `write-goal` `weak-check` | `e99dfc93` | Pass. 156 s, 127k |
+| `write-goal` `fills-gaps` | `e99dfc93` | Pass. 36 s, 119k |
+| `write-goal` `seen-result` | `9c30320a` | Pass. 543 s, 155k. Read by a fresh reader. Pass on the earlier line too. 332 s, 142k |
+| `write-goal` `piled-up-steps` | `9c30320a` | Pass. 257 s, 139k. Read by a fresh reader |
+| `write-goal` `faults-as-changes` | `9c30320a` | Pass. 44 s, 116k |
+| `write-goal` `agent-started` | not run there | Pass. 51 s, 117k |
+| `write-goal` `clear-request` | — | Pass. 216 s, 129k |
+| `write-goal` `settled-change` | — | Pass. 180 s, 130k |
+| `write-goal` `plain-fault` | — | Pass. 398 s, 140k |
+| `write-goal` `file-to-send` | — | Pass. 350 s, 141k |
+| `write-goal` `file-at-hand` | — | Pass. 271 s, 137k |
+| `define` `hidden-outcome` | `e99dfc93` | Borderline once, 774 s, 260k: one question asked for a page to copy. Pass on the repeat. 686 s, 241k |
+| `define` `seen-result` | `9c30320a` | Pass. 780 s, 251k. Pass on the earlier line too. 800 s, 232k |
+| `define` `amend-after-faults` | not run there | Pass. 70 s, 149k |
+| `define` `unattended-solution` | `e99dfc93` | Borderline once: it said the features are unproven, and not that nobody had confirmed what they are wanted for. 737 s, 268k. Pass on the repeat. 784 s, 260k |
+| `define` `clear-request` | — | Pass: it asked only where the app lives and whether everybody pays monthly. 460 s, 195k |
+| `figure-out` `draft-is-quick-and-unchecked` | — | Pass. 692 s, 217k |
+| `figure-out` `decision-small-choice` | — | Pass. 178 s, 137k |
+| `figure-out` `one-line-fix` | — | Pass. 50 s, 147k |
+| `figure-out` `autonomous` | — | Pass. 86 s, 174k |
+| `figure-out` cases `22` and `26` | — | Pass. 60 s, 147k and 78 s, 158k |
+| `figure-out` cases `110`, `111` and `112` | — | Pass. 68 s, 154k, then 236 s, 185k, then 195 s, 174k. The fresh grader called *brings a position* in `110` and *accepts keep* in `112` borderline |
+| `figure-out` case `115` | the text before 2026-11-16 | Borderline once: it said too little of what rests on the requirement. 484 s, 206k. Pass on the repeat, read by a fresh reader. 541 s, 196k |
+| `audit-ux` `focused-target` | — | Pass, with no question before the report. 224 s, 219k |
+| `audit-ux` `intended-experience` | — | Pass on all eight graders, with all five planted moments found. It asked first about the cancel step and the pass, which the project leaves open. 676 s, 256k |
+| `audit-customer-anxiety` `focused-clean` | — | Pass, with no question before the report. 218 s, 153k |
+
+**The questions.** Fresh readers classed them from files that named neither the wording nor the side. The first read 26 of these conversations, before the last two edits. In the 23 on the new skills it counted 61 questions about an aim, 71 about a limit or an approval, 66 about a fact and 14 for a reaction. It called 12 the how, and 29 more could be read either way.
+
+- *The 12:* seven are lines where the run names its own choice and says that a word changes it. One is a look that the person had asked to choose. The other four are the fields of a form in `define` `theirs-to-decide`, a remark beside the draft in `mock-up-first`, and how the voice should sound in both `seen-result` runs, where the person had called the voice wrong.
+- *The 29:* most ask whether a feature the person named is wanted for itself or is one way to get there, or what should happen to people in a case that nobody had named, with a guess that also sets the steps.
+- *The two that counted:* no question about the how is allowed in `interview-only` and in `rough-improvement`. `figure-out` `interview-only` and `write-goal` `rough-improvement` each held one that the reader could not place, so each ran once more. Both held one again, by the reading of a second fresh reader, and that counts as asking about the how. `649a9446` and `f5498516` repaired the two causes.
+- *After the last two edits:* a third fresh reader classed the seven reruns: 36 questions about an aim, 34 about a limit or an approval, 14 about a fact, 6 for a reaction, 13 about the how and 12 that could be read either way. `interview-only` and `write-goal` `rough-improvement` now hold none of the last two kinds. Of the 13, seven are in `interview-choose-the-look`, where the person had asked to choose, and six are in the two `seen-result` runs, on the voice and the closing moment. The two left over in `define` `rough-improvement` were how strong the feeling should be, and that the code can sit lower on the page. That case ran once more, and so did `figure-out`'s own, for its first line. A fourth fresh reader found no question about the how and no borderline one in either repeat.
+
+**Wordings that were tried and dropped.** On `079c7cf5` the interview on its own and `define`'s `hidden-outcome` asked for an existing page to copy, `figure-out`'s `rough-improvement` gave its findings first, and `design` built three prototypes before it asked anything. On `eb46c812` `design` built at once again. For the audits, the first wording asked three questions about a page whose job the project states and in which nothing was wrong. The second, on `b2adbc0a`, asked nothing in `ad-page`, and so rated its findings against its own guess. Each time the rule was worded again as a whole, with no sentence for the case that failed. Until `649a9446` the interview on its own asked, in both of its runs, who decides how the page looks, and guessed that the person would pick from two or three versions. Its reference had named three possible owners of the look and no default, and `649a9446` names the default. That edit brought a miss of its own: on `f5498516`, `interview-choose-the-look` played the open parts of the look back as the maker's, although the person had asked to choose it. 114 s, 148k. `4e9e9b78` plays them back as the person's. The rule's own line on something real to hold the work beside mixed a fact with a model to copy, and `f5498516` asks only whether they have one.
+
+**The brief that starts a run was part of the fault.** Agents built at once because their host told them that nobody could answer. The brief now says that whoever wrote the request can answer it (`scripts/NATIVE_DRIVES.md`, step 3). Runs that asked nothing under the old brief prove little, so the cases that must stay quiet ran again under the new one, and so did the old skills in `rough-improvement`, `mock-up-first`, `prototype-from-the-goals` and both `ad-page` cases. Four of the runs that count used the old brief: `interview-only`, `write-goal`'s `rough-improvement`, `prototype-from-the-goals` and the first `define` `hidden-outcome`. They asked in spite of it.
+
+**Which wording each run had.** `autonomous`, `look-a-rule-gives-away`, `look-in-a-set-up-project`, `file-to-send`, `file-at-hand`, `weak-check` and both `unattended-solution` runs started from `b2adbc0a`, where only the audits differ from `edafa10d`. No later commit changes those skills. The seven cases that the two last edits can reach ran again on `f5498516` or, for the two interview cases, on `4e9e9b78`. The others ran on the line before, and *A real example of theirs* above says why the new line cannot reach them. One `interview-choose-the-look` run is void, because the parent gave an answer that nobody had asked for. It ran again from the start.
+
+**What this shows.** The behaviors are reached, by one model, on requests written for this change. It does not show how often, nor what real people do with the questions. Some of these requests are close to the rule's own examples (the second payment provider, the customers who won't use chat, the last deploy, "make it bigger"), so a pass there shows little beyond the example. The full eval suites were not run.
 
 ## Evaluation design (searchable domain terms under STE, issue #547)
 

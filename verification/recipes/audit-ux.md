@@ -20,6 +20,7 @@ This design is fixed before the first drive of a change to the skill. Where a dr
 - **Measure:** parent grading of each run's actual session record, reply, and scratch repository state against every numbered clause in each scenario's `Proves` section below.
 - **Run count:** one run per arm, on `HEAD` and on `DRIVE_PLUGINS_AT=main`, for every scenario a change to the skill touches: `layout-cause` as the case that must catch for a change to how causes are found, `intended-experience` for a change to what the audit judges against, `ad-page` for a change to what it asks first or how it weighs a fix, and `whole-app` and `focused-target` as the cases where nothing new must fire. `discovery`'s comparison with the revision before `audit-ux` existed is a run of its own, beside its `main` arm. Every fixture is in-sample: written alongside the change it checks.
 - **Stop / add-more rule:** settle on one run per arm when each clause clearly passes or fails; add a second run only if a verdict is borderline, a harness fault occurs (reported separately), or a must-catch case passes on both arms.
+- **Results of `ad-page`, `focused-target` and `intended-experience` (2026-12-23):** in the `figure-out` recipe, *Evaluation design (the outcome from the person, the way from the agent)*.
 
 ## Scenarios
 

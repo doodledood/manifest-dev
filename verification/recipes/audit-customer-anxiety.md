@@ -21,6 +21,7 @@ Fixed before running the first drive (2026-12-02; extended 2026-12-06 for paired
 - **Run count:** one run per scenario (`conversion-cliff`, `focused-clean`, and `discovery`) on `HEAD` for single-arm wrapper verification; for `episode-conflict` (must-catch) and `focused-clean` (stay-quiet), paired `DRIVE_PLUGINS_AT=main` vs `HEAD` (`n = 1` per arm, in-sample).
 - **When the change touches what the audit asks first or how it weighs a fix:** `ad-page`, with `focused-clean` as the case where nothing new must fire.
 - **Stop / add-more rule:** settle on one run per arm when the pair settles cleanly; add a run on borderline verdicts or harness faults (reported separately), or record zero binary headroom honestly as a non-discriminating coverage proxy where a must-catch case passes on both arms.
+- **Results of `ad-page` and `focused-clean` (2026-12-23):** in the `figure-out` recipe, *Evaluation design (the outcome from the person, the way from the agent)*.
 
 ## Scenarios
 
