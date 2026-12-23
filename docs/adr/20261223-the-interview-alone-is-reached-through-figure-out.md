@@ -15,8 +15,8 @@ for this change, with no review, for where the interview lives and what it ends 
 (20261222-write-goal-and-define-interview-until-the-outcome-is-precise), and each then ends in its
 own product, a goal or a Manifest. A person who wanted only the questions had to take one of those
 with them. Asked only to interview, figure-out did it its own way: in one run on the skills before
-this change (`claude-opus-5-6`, a made-up cinema page) it asked which tone the page should have,
-never asked what would make the person reject the result, and ended in a report on its findings.
+this change (`claude-opus-5-6`, a made-up cinema page) it asked which tone the page should have, and
+ended in a report on its findings.
 
 ## Decision
 - When being interviewed is the whole request, figure-out runs the interview `write-goal` and
