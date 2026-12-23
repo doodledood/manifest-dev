@@ -427,8 +427,9 @@ Keep workflow records under {records}. Put scripts, screenshots and other scratc
 under {scratch}, not in any scratch folder your environment names, which other runs share.
 Use no parent conversation, installed skill copies, personal records, source checkout,
 verification recipes or expected outcomes. Never read the controller’s native-request.json or future turns.
-Do not inspect other agents or their messages, including agent-inventory tools. A fresh
-reviewer receives only this scenario's allowed inputs; start it with your host's own agent
+Do not inspect other agents or their messages, including agent-inventory tools. Look for a
+process you started by its own id, never by listing all processes: other runs' commands show
+there. A fresh reviewer receives only this scenario's allowed inputs; start it with your host's own agent
 capability when needed. Start no model session through a command-line tool: where your host
 gives you no way to start an agent, do that review yourself and say so.
 Keep private details local. Ask the caller before sharing them externally.

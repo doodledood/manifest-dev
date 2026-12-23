@@ -129,6 +129,8 @@ def test_native_prepare_has_copied_skill_and_no_success(tmp_path: Path) -> None:
     assert "PYTHONDONTWRITEBYTECODE=1" in worker
     # Agent inventories can contain terminal answers from other scenarios.
     assert "Do not inspect other agents or their messages" in worker
+    # Runs go side by side, and a listing of all processes shows the others' commands.
+    assert "never by listing all processes" in worker
     assert "reviewer receives only this scenario's allowed inputs" in worker
     # A subject that cannot start agents must not reach a CLI model session instead:
     # that run would leave the running host, which drives exist to stay inside.

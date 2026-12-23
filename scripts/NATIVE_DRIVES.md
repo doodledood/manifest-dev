@@ -27,7 +27,9 @@ not an operating-system sandbox or a claim of equal results across models.
    that review itself and says so. A run whose subject started such a session left the running
    host: replace it as a harness fault.
    If cross-case content reaches a subject, report the exposure and replace that drive; do not
-   count it as isolated behavior evidence.
+   count it as isolated behavior evidence. When runs go side by side, a listing of the machine's
+   processes is one way it gets there: it shows the other runs' commands and what they write. Once
+   the runs end, search each transcript for the other runs' ids.
    Claude Code also hands every agent it starts the branch name, changed files and last five
    commit subjects of the checkout the parent works in, and on a feature branch those name the
    behavior under test. Prepare the runs first, then start the subjects while that checkout is
