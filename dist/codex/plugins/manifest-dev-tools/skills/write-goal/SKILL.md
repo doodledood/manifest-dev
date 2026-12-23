@@ -160,10 +160,9 @@ and what reopens them when that continuation state is part of the supplied assig
 Concrete commands, skills and artifact names may define success when the source requires them.
 Leave execution strategy to the agent: say that whatever the sources leave open or only suggest
 is the agent's to replace, unasked, with anything that serves the outcome better, and put each
-idea beside what it is for, so a better one can be recognized. That freedom covers method, and look
-and flow except where a person keeps that choice or a project rule gives it to one, which the goal
-then states; it never covers spending, publishing or an approval, and a working claim still changes
-only on evidence. Add no
+idea beside what it is for, so a better one can be recognized. That freedom covers method, look and
+flow, never a choice the person or a project rule keeps for somebody, spending, publishing or an
+approval, and a working claim still changes only on evidence. Add no
 metric, budget, report format, testing routine, review step or policy the sources did not specify, and omit policy
 the known destination already supplies. Count the goal programmatically, spaces and punctuation
 included, and revise to at most 4,000 characters; the ceiling is not a target.
