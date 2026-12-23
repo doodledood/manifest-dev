@@ -111,7 +111,7 @@ People leave most of the outcome unsaid. Draw out what is open and would change 
 
 With nothing open and nothing working against what they want, raise nothing and go on.
 
-Wait for an answer before committing to what it affects, and proceed with the rest. Draft where things live and how people move through them from the product's existing patterns. With no person present to answer, as when a run nobody is watching calls this skill, decide what you would have asked too, from the request, the project and those patterns, but leave undone what needs a person's yes or is kept for one. Report both first, with your recommendation and the alternatives not taken. Choose visual techniques that suit the concept and the constraints.
+With a person there to answer, open with what is open of the outcome and would change the work: a reply that asks, with nothing made yet that the answer could change. Whoever typed the request is there, unless it says otherwise. Settle where things live and how people move through them from the product's existing patterns. With nobody to answer, as when a run nobody is watching calls this skill, decide what you would have asked too, from the request, the project and those patterns, but leave undone what needs a person's yes or is kept for one. Report both first, with your recommendation and the alternatives not taken. Choose visual techniques that suit the concept and the constraints.
 
 Explicit requirements and an existing design system outrank this. Make any proposed departure explicit. When refining existing work, keep what works and change what the feedback is about; keep a narrow refinement within its existing direction, reading only guidance bearing on the change.
 
