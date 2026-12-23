@@ -54,7 +54,8 @@ asked, not how people answer.
   draft, with variants that differ on that choice.
 - **The person can still have it.** The choice is theirs when they ask to choose, when they named the
   look themselves, when a project rule gives it to them, or when the agent's pick would cross
-  something they asked for or ruled. A look they asked for stays until they release it.
+  something they asked for or ruled. A look they asked for stays until they release it. A choice that
+  a project rule gives to somebody else stays with that person.
 - **An example they have is a fact.** The interview asks whether they already have a recording, a
   photo or an example to hold the result beside. With none, the agent picks one.
 - **Aims before the investigation.** Asked to make, change or improve something, figure-out looks
@@ -92,9 +93,10 @@ Unattended runs ask nothing, and decide and flag as before.
 ## Enforced by
 partly — `tests/test_shared_blocks.py` holds the interview text the same in all three places, and
 `tests/test_figure_out_coverage.py` keeps rows for the changed lines. The `rough-improvement`,
-`interview-only`, `from-play-back`, `theirs-to-decide` and `look-they-asked-for` scenarios in the
-`figure-out`, `define` and `write-goal` recipes, and eval case `99`, exercise it. Whether a given
-question is about an aim or about the look stays judgment.
+`interview-only`, `from-play-back`, `theirs-to-decide`, `look-they-asked-for`,
+`interview-choose-the-look` and `look-a-rule-gives-away` scenarios in the `figure-out`, `define` and
+`write-goal` recipes, and eval case `99`, exercise it. Whether a given question is about an aim or
+about the look stays judgment.
 
 ## Source
 - Session: an unattended run on https://github.com/doodledood/manifest-dev/issues/568, which carries

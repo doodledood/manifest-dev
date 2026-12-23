@@ -134,9 +134,10 @@ other.
 
 After an interview that shaped the outcome, play back your answer to each point above in a few plain
 lines: what should come of it, moment by moment where there are several, each requested feature as
-fixed or free, how it looks and flows as the agent's to choose except what the person named or wants
-to choose, and which of it is your guess. End the turn there, so the person can correct it before
-you draft. Once they have left the rest to you or said to write it now, skip the play-back.
+fixed or free, how it looks and flows as the agent's to choose except what the person named and any
+choice they or a project rule keep for somebody, and which of it is your guess. End the turn there,
+so the person can correct it before you draft. Once they have left the rest to you or said to write
+it now, skip the play-back.
 
 Then, and when nobody can answer, keep every requirement and check that nobody released, and name in
 the note below the goal what stayed unconfirmed. An outcome still too open to tell done from not

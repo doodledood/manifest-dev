@@ -92,7 +92,8 @@ where they gave them: what should come of it and for whom, the order in which th
 limits and what would make them reject it, where it has to hold, what needs their yes, any real
 example they have and where it is, each thing they asked for as fixed or free, and which
 lines are your guesses. How it looks and flows appears there only as left to whoever makes it, as
-open, as theirs to choose, or as the user asked for it. Close with one line saying that a draft, a plan or a goal can start from
-these lines, and end the turn. A correction or an addition changes them, and opens new questions
-only where it leaves a gap. Once they stand, add them to the investigation log when one is kept. A
-request to go on starts from them and asks none of it again.
+open, as the choice of the person who keeps it, or as the user asked for it. Close with one line
+saying that a draft, a plan or a goal can start from these lines, and end the turn. A correction or
+an addition changes them, and opens new questions only where it leaves a gap. Once they stand, add
+them to the investigation log when one is kept. A request to go on starts from them and asks none of
+it again.
