@@ -96,11 +96,6 @@ Unattended runs ask nothing, and decide and flag as before.
 - Agents tend to miss which calls are the person's, so a look can still be settled that they would
   have wanted to choose. Naming it as the agent's own is what limits the cost.
 
-## Not decided here
-- The starter design line *Show rendered options for look and flow*, which `setup-project` offers to
-  projects, has the owner choose the overall look and flow from renders. It is a project rule that
-  gives the choice to a person, so a project that holds it keeps that.
-
 ## Enforced by
 partly — `tests/test_shared_blocks.py` holds the interview text the same in all three places, and
 `tests/test_figure_out_coverage.py` keeps rows for the changed lines. The `rough-improvement`,
@@ -113,6 +108,8 @@ about the look stays judgment.
 - Session: an unattended run on https://github.com/doodledood/manifest-dev/issues/568, which carries
   the user's words and an agent's reading of them
 - Related: 20261223-the-interview-alone-is-reached-through-figure-out
+- Related: 20261223-the-starter-design-line-decides-look-and-flow-in-the-open-surfaces-v47 brings
+  the line setup offers to projects in step
 - Related: narrows 20261102-experience-choices-go-to-the-user-as-options-or-variants: figure-out
   decides these choices and names them, or offers a draft, in place of sending each to the user as
   options; its draft variants and the design skill's stand

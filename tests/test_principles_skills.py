@@ -584,6 +584,46 @@ def test_v46_dependency_minimization_starter_principles_and_upgrade_are_pinned()
             assert marker in text, f"{where} lost v46 upgrade marker {marker!r}"
 
 
+# Holds in part docs/adr/20261223-the-starter-design-line-decides-look-and-flow-in-the-open-surfaces-v47.md.
+def test_v47_look_and_flow_starter_line_and_upgrade_are_pinned() -> None:
+    """The design starter has the agent settle look and flow and name it, keeps the choice with an
+    owner who asks for it, and the v46 upgrade guide offers that change in place of the old line.
+    """
+    old = "**Show rendered options for look and flow.**"
+    line = (
+        "Default side: **Decide look and flow in the open.** Settle the overall look and flow from "
+        "what the owner wants to come of the surface, list those choices so one word changes any "
+        "of them, and show a rendered draft to react to where the owner's taste matters"
+    )
+    kept = (
+        "Yields when the owner asks to choose, and for calls that change what people can do or "
+        "pay, which go to the owner."
+    )
+    references = ("setup-project", "references")
+    for base in (
+        SKILLS.joinpath(*references),
+        _codex_skill("manifest-dev", *references),
+    ):
+        design = flat(
+            (base / "starter-principles" / "design.md").read_text(encoding="utf-8")
+        )
+        where = base.relative_to(ROOT)
+        assert line in design and kept in design, f"{where} lost the v47 line"
+        assert old not in design, f"{where} still has the owner pick the look"
+        assert "Other side: **Follow the designer's specification.**" in design, where
+        guide = flat(
+            (base / "upgrades" / "v46-to-current.md").read_text(encoding="utf-8")
+        )
+        for marker in (
+            old,
+            "**Decide look and flow in the open.**",
+            "An owner who would rather keep picking keeps the old line.",
+            "Do not offer areas the project lacks or declined as new in `v47`",
+            "without writing any repository files",
+        ):
+            assert marker in guide, f"{where} upgrade guide lost {marker!r}"
+
+
 def _codex_skill(plugin: str, *parts: str) -> Path:
     return ROOT / "dist" / "codex" / "plugins" / plugin / "skills" / Path(*parts)
 
