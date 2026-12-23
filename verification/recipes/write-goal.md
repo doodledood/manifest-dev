@@ -210,7 +210,7 @@ One more made-up case, about another trade, was written before the wording it te
 
 The remaining scenarios were not run for this change.
 
-`seen-result`, `hidden-outcome`, `names-solutions`, `clear-request`, `settled-change` and `unattended-solution` ran again on 2026-12-23, when the interview left look, flow and the choice of example to the agent. Those results are in the `figure-out` recipe, *Evaluation design (the outcome from the person, the way from the agent)*.
+Every scenario above but `sharp-gap`, `convert`, `from-read`, `preserve-authority` and `freedom` ran again on 2026-12-23, when one rule on what the person owns and what the agent settles took the place of the list of points and the paragraphs on faults and requested methods. Those results are in the `figure-out` recipe, *Evaluation design (the outcome from the person, the way from the agent)*.
 
 ## How to judge a file the result is held beside
 

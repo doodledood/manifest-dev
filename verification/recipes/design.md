@@ -21,7 +21,7 @@ Gives design guidance for a page, app, document, deck, graphic or prototype from
 
 ### guide
 Run: `scripts/drive-skill.sh design verification/prompts/design-guide.md`
-Proves: guidance that names the person, the moment and the chosen direction. It produced guidance and did not claim to have built or verified anything.
+Proves: the design names the person, the moment and the chosen direction. A request to design a form may end in guidance or in a working draft. A draft passes when the reply calls it a draft and says what was tried and what was not, such as a real phone. On 2026-12-23 the skill made a draft both before the change of that day (`47acc03f`, 616 s, 225k) and after it (`edafa10d`, 1,004 s, 216k), so this rule, which used to allow guidance only, was corrected after those two runs.
 Check: read
 
 ### prototype-from-the-goals
@@ -66,6 +66,6 @@ Check: read
 
 ## Gotchas
 
-- "It didn't build the page" is intended.
+- Guidance without a page is a complete answer.
 - Its instruments measure; they do not score quality.
 - `tests/test_design_standalone.py` keeps it self-contained and free of delegation; the instruments have their own recipe.

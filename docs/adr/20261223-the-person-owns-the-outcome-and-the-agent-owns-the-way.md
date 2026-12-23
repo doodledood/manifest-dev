@@ -100,7 +100,8 @@ The rule replaces, and this change deletes:
 ### Positive
 - Questions go to what only the person can answer, whatever the work is.
 - A new kind of case is read against one line instead of waiting for a paragraph.
-- `define` and `write-goal` are shorter than before.
+- One text, the same in four skills, holds what `define` and `write-goal` kept as separate case
+  paragraphs. Their own interview text is about as long as before.
 
 ### Negative
 - `figure-out` and `design` are longer, because they had no such rule. Every session that loads them

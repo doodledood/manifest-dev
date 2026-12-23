@@ -141,9 +141,9 @@ time, install it as well. When it is not installed, these skills are not availab
 
 | Skill | Use it to |
 |---|---|
-| `/audit-ux` | Audit a whole app or a named part for UI and UX issues using rendered evidence. When the project does not say what the pages are for, it asks you first. It does not change files while it audits. |
-| `/audit-customer-friction` | Audit real customers' operational friction and observability gaps from live signals and code. When the project does not say what the flow is for, it asks you first. It does not change files during the audit pass. |
-| `/audit-customer-anxiety` | Audit why real customers hesitate, drop off, or decline to pay or return using live evidence and shipped flows. When the project does not say what the flow is for, it asks you first. It does not change files during the audit pass. |
+| `/audit-ux` | Audit a whole app or a named part for UI and UX issues using rendered evidence. When the project leaves open what the pages are for, or which aim wins, it asks you first. It does not change files while it audits. |
+| `/audit-customer-friction` | Audit real customers' operational friction and observability gaps from live signals and code. When the project leaves open what the flow is for, or which aim wins, it asks you first. It does not change files during the audit pass. |
+| `/audit-customer-anxiety` | Audit why real customers hesitate, drop off, or decline to pay or return using live evidence and shipped flows. When the project leaves open what the flow is for, or which aim wins, it asks you first. It does not change files during the audit pass. |
 | `/babysit-pr` | Move your open pull request through CI, review comments and conflicts until it can merge. It does not merge. |
 | `/review-pr` | Review a pull request and post comments under your account. |
 | `/walk-pr` | Go through a pull request or a large diff with the agent, one part at a time. |
@@ -195,7 +195,7 @@ or `/skill:name`.
 
 ## Good practice
 
-- Start with `/figure-out` on a real problem. Let it read the code before it asks you questions.
+- Start with `/figure-out` on a real problem. It can ask first what you want from the work. Then it reads the code in depth.
 - Read the Outcome and gates before `/do` starts. Check what stays hard and what the agent may revise.
 - Let `/do` find and repair small problems. Do not stop it for them.
 - Send a change of direction as a message to `/do`, so that it goes into the Manifest. Do not
