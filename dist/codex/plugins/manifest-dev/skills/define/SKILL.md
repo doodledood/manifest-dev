@@ -76,16 +76,17 @@ could change the work, ask whether they have one. With none, the example is your
 pick, never theirs to find.
 
 Never have the person choose or describe a look, a layout, a flow, a style, an example to copy, or
-the means by which the result reaches an aim, such as what it offers people or what a step asks of
-them, even as a choice between finished results, and however much people would differ over it. Settle
-it from their aims or leave it to the agent, and say whose choice it is, so that one word from them
-changes it. Where they could reject the finished work over one, ask about the aim beneath it, as a
-real situation: which of two good things gives way, or what went wrong for somebody who stopped
-using it. Where only their taste can settle it, offer a rough draft and ask what feels off in it:
-people judge what they see more surely than a question about it. The choice is a person's when they
-ask to make it or a project rule gives it to them; that person then gets drafts or concrete options.
-A look the person named stays until they release it, and is no reason to ask how the rest should
-look.
+the means by which the result reaches an aim, such as which feature gets people there or what a step
+asks of them, even as a choice between finished results, and however much people would differ over
+it. Settle it from their aims or leave it to the agent, and say whose choice it is, so that one word
+from them changes it. A means that costs money, changes what people pay, takes away something they
+have or cannot be undone is still the person's to decide. Where they would reject the finished work
+over such a choice, ask about the aim beneath it, as a real situation: which of two good things
+gives way, or, picturing somebody who gave up on it, what went wrong. Where only their taste can
+settle it, offer a rough draft and ask what feels off in it: people judge what they see more surely
+than a question about it. The choice is a person's when they ask to make it or a project rule gives
+it to them; that person then gets drafts or concrete options. A look the person named stays until
+they release it, and is no reason to ask how the rest should look.
 
 Faults someone found in finished work, also when worded as changes to make, reopen its outcome
 unless the text it was built from already rules them out. Look for the quality they have in common

@@ -53,17 +53,19 @@ asked, not how people answer.
   would make them reject the result, approvals and facts only they hold. They are never made to
   choose or describe a look, a layout, a flow, a tone of design or an example to copy, also when the
   choice is put as finished results. The same holds for the means by which the result reaches an
-  aim, such as what a page offers its visitors: an earlier wording left that out, and a run on it
-  asked which means the person preferred.
-- **Ask about the aim beneath.** Where the person could reject the finished work over such a choice,
+  aim, such as which feature gets people there: an earlier wording left that out, and a run on it
+  asked which means the person preferred. A means that costs money, changes what people pay, takes
+  away something they have or cannot be undone stays the person's to decide.
+- **Ask about the aim beneath.** Where the person would reject the finished work over such a choice,
   the question is about the aim it serves, put as a real situation: which of two good things gives
-  way, or what went wrong for somebody who stopped using it.
+  way, or, picturing somebody who gave up on it, what went wrong.
 - **The agent decides those in the open.** It settles them from the aims, names each as its own, and
   one word from the person changes it. The reason of the 2026-11-02 record stands: the choice is
   neither silent nor asked in the abstract. What changes is who makes it.
 - **A draft settles taste.** Where only the person's taste can decide, the agent offers a rough
-  draft, with variants that differ on that choice, and asks what feels off or is missing in it, not
-  only which one they take. Each thing they name is an aim or a limit to keep.
+  draft, with variants that differ on that choice, and asks what feels off or is missing in it, and
+  which one they choose only where the choice is theirs. Each thing they name is an aim or a limit
+  to keep.
 - **The person can still have it.** The choice is theirs when they ask to choose, when they named the
   look themselves, when a project rule gives it to them, or when the agent's pick would cross
   something they asked for or ruled. A look they asked for stays until they release it. A choice that

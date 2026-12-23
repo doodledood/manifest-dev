@@ -13,16 +13,17 @@ how strongly, the visual idea, or, for an open experience choice, where things
 live, how the person moves through it, or what each step asks.
 
 Show the draft as soon as the current idea can be judged. Say which variant you would take, and ask
-what feels off or is missing: with something in front of them, people name dealbreakers no question
-had reached, and each one is an aim or a limit to keep. Let that reaction choose what changes in the
-next iteration. Leave details until the direction is settled, unless the user asks to explore them
-now.
+what feels off or is missing and, where the choice is theirs, which one they choose: with something
+in front of them, people name dealbreakers no question had reached, and each one is an aim or a
+limit to keep. Let that reaction choose what changes in the next iteration. Leave details until the
+direction is settled, unless the user asks to explore them now.
 
-Keep any variants, those you open with or ones the user asks for, together with a way to
-switch between them and compare the same content or scenario, so the differences inform the
-reaction; once it settles the direction, drop the rest. Yield to another form
-when the user requests it or the medium needs it. Make the question being judged concrete and
-leave other details visibly rough or assumed, including seams that do not bear on it.
+Keep any variants, those you open with or ones the user asks for, together with a way to switch
+between them and compare the same content or scenario, so the differences inform the reaction;
+the one they choose, or their reaction settles on, is the direction, so drop the rest. Yield to
+another form when the user requests it or the medium needs it. Make the question being judged
+concrete and leave other details visibly rough or assumed, including seams that do not bear on
+it.
 
 Keep the draft outside the real project's files; run disposable interaction or playback when that
 is what the user must judge, with simulated effects where real actions need authority.

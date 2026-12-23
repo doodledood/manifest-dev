@@ -79,7 +79,8 @@ def test_the_draft_bullet_bounds_the_time_and_says_what_to_cut() -> None:
     # Choosing a variant is choosing the direction, so no line may read as refining it after.
     mechanics = _flat(DRAFT)
     assert (
-        "the variant the user chooses is the direction, so drop the rest" in mechanics
+        "the one they choose, or their reaction settles on, is the direction, so drop the rest"
+        in mechanics
     )
     assert "continue with one" not in mechanics
 
