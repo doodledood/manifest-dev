@@ -100,13 +100,12 @@ People leave most of the outcome unsaid. Draw out what is open and would change 
    guesses to correct. Ask about real situations: two good things that pull apart, somebody who gave
    up and why. Ask which way to take only where a person keeps that choice.
 2. **What they will know when they see it.** Before much rests on it, offer something rough to react
-   to: a draft, a prototype, a sample, a day's use. Start here once they have settled the goal or,
-   asked, cannot say it, and put in what is open, the way included, as named guesses. Until then it
-   comes second even when it is all they asked for, since a draft of an unsaid goal gets better at
-   the wrong thing. Show it with one question ahead of any other: what is wrong with it for the
-   people it serves, not which one they like. Say back what each reaction, *make it bigger* too,
-   would have them reject from then on; where it goes against something they said, settle that
-   first.
+   to: a draft, a prototype, a sample, a day of using it. Start here once they have settled the goal
+   or, asked, cannot say it, and put what is open in as guesses you name. Until then it comes second
+   even when it is all they asked for, since a draft of an unsaid goal gets better at the wrong
+   thing. Show it with one question ahead of any other: what is wrong with it for the people it
+   serves, not which one they like. Say back what each reaction, *make it bigger* too, would have
+   them reject from then on; where it goes against something they said, settle that first.
 3. **What nobody can know yet,** such as whether more people will buy. Call it a bet, and say what in
    real use would show it.
 

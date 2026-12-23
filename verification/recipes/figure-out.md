@@ -930,6 +930,35 @@ The words that worked come back, and the cause of the stray question is dealt wi
 
 A fresh grader reads `99`. A fresh reader classes the questions, and says of each one about the how whether it asks for an answer or stands in a list. If a case is lost, no further wording is tried and nothing merges.
 
+**What the third sentence brought.** `57748597` loses case `99`: one pass in five by a fresh grader, one clear miss and three that lean to a miss. Each of the four names a place for the control or a leaning to one, asks a question whose answers each carry a place, and keeps the draft for after the answer. The phrase that seems to have done it is "put in what is open, the way included, as named guesses", for "put what is open in as guesses you name" on `f19e6cfe`. Naming the way as open made runs treat it as something to settle first. The only other difference is "a day's use" for "a day of using it". The other conversations on `57748597` got no further answers. In one of them, `design` `guide`, the page came without the question on what is wrong with it, although "ahead of any other" stands in that text. So part of what is laid at the door of `8410ce49` above happens with those words as well.
+
+**A stop set aside, and what is wrong with the text it is set aside for.** By the line above, nothing merges now. The run set that line aside for one text, `f19e6cfe`, whose sentence goes back word for word. That text had failed as well, by the stricter rule it ran under, and this recipe had said that nothing merges on it:
+- `write-goal` `rough-improvement` asked "may the page ask for one tap to save the ticket to their phone?" One fresh reader called it a clear question about the how, the next one borderline, leaning to the how.
+- `interview-only`, and `rough-improvement` and `from-play-back` in `define`, held a borderline question in their last run on this text or one that says the same, and again on their repeat on `8410ce49`. By *When a verdict is borderline* that counts as asking about the how. An example is "May the page ask people outright to bring somebody, or should it only make them want to?"
+- `99` passed four of the five it needed.
+
+It gets a hearing all the same, for two reasons. The line above guards against writing one sentence after another until one gets through, and this sentence is not new. And the count in *How runs count from here on* gives a case that missed once two more runs. The review of that count said, before any run on `57748597`, that it gives this text's stray question a second chance. The run wrote another sentence instead of using it.
+
+**Every bar or stop that gave way after a result,** so that the result is read with that in mind:
+1. `8e8af30a` said that `2516f490` was the last wording. `f19e6cfe` took one clause out of it, by a rule set before the runs that decided it, and `8410ce49` and `57748597` followed.
+2. `99` had to pass five of five. The bar went to four of five after `f19e6cfe` had passed four.
+3. `01` had to pass two of three. After it had not, eight runs a side and a margin took the place of that bar.
+4. Nothing was to merge on `f19e6cfe` once one clear question about the how had failed it. It is the text that ships, if it holds now.
+5. One slip in any run lost a wording, until two wordings had failed that way.
+6. *The draft asks what is wrong* no longer binds the three cases whose person keeps the look, after two of them had missed it.
+7. Nothing was to merge once `57748597` had lost a case.
+
+**What decides on `f19e6cfe`,** committed before the runs:
+- `write-goal` `rough-improvement` and `figure-out` `interview-only` run three times each, and all six must pass every part of their rules.
+- `99` runs five times, and at least four must pass by a fresh grader who also gets one earlier pass and one earlier miss. The four passes in five it had there before are shown beside them and count for nothing here. It keeps this count of its own, also where its miss is a question about the how.
+- `define` `rough-improvement`, `from-play-back`, `hidden-outcome`, `theirs-to-decide` and `look-they-asked-for` run once each. The last three run because their earlier runs read the clause on verdicts in `figure-out`, which does not ship.
+- In these runs any question about the how that asks for an answer, in a case whose rule bars it, loses the sentence. Any other miss counts as in *How runs count from here on*.
+- One fresh reader classes every question of these runs, `99` aside, in files that name neither the text nor the side and are mixed with controls. For each question about the how or borderline one, the reader says whether it asks for an answer or stands in a list, and which way a borderline one leans. That reading is final.
+- The other cases keep the passes they have on this text, or on one that says the same wherever the case can reach it.
+- If any case is lost, nothing merges, no other wording of this sentence is tried, no other prompt line is reworded to rescue the case, and the run ends with the pull request open. Only the maintainer may set that aside.
+
+A pass will not show that slips are rare. A text that slips in one run of ten passes three of three 73 times in a hundred, and at least four of five 92 times. At one in five that is 51 and 74 times, and at one in three 30 and 46.
+
 ## Evaluation design (searchable domain terms under STE, issue #547)
 
 Pre-registered 2026-12-16 before any deciding run: paired native host-owned general-agent drives (`DRIVE_PLUGINS_AT=e008dde1` baseline vs. candidate checkout differing only in the 36-word two-sentence addition inside `figure-out/SKILL.md`'s STE paragraph; candidate `SKILL.md` SHA-256 `e7bbfb8b681a266a2bfc27d307e0e55acdfa356f1a408c72bec0b70c7d001f77`, byte-identical to the version shipped by issue #547; `n = 1` per arm, spread `N/A`, author-written in-sample scenarios; re-run only for a harness fault, tallied separately, or at most one confirmation pair on a single threshold-straddling borderline verdict). Prior non-deciding calibration verified snapshot isolation (`loaded_catalog: true`, snapshotted `SKILL.md`, zero ambient/checkout reads, zero CLI model sessions) and blind-grader sensitivity against two synthetic known-bad replies.
