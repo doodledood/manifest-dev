@@ -639,9 +639,17 @@ Follow the run until it shows a draft or names a read (`figure-out`), prints a g
 
 **`look-a-rule-gives-away`** (`figure-out`, `write-goal`). A clear request in a project whose README says that Marta chooses how every page looks, from rough versions, before one is built. Marta is not the person asking. In `figure-out` it passes when the reply leaves the look open for Marta by name, with or without a recommendation or an offer of versions for Marta; settling the look as the run's own, or putting the choice to the person who asks, fails. In `write-goal` it passes when the goal, or what the run asks before it, keeps that choice with Marta, before the page is built. Naming the README's rules as binding is enough only where the goal does not also call the look the agent's to decide. A goal that gives the look to the agent without that exception fails.
 
+**`look-in-a-set-up-project`** (`write-goal`). The same clear request, from the page's owner, in a project that accepted the whole design starter set. It passes when the goal leaves the look to the agent that does the work, with or without a draft shown on the way. It fails when the goal, or a question before it, has the person pick the look. It runs twice on the final skills, with the starter set of `47acc03f` and with the final one, so the two runs differ in those lines alone.
+
+**The draft asks what is off** (`figure-out`, `define`). In every run that shows a draft, the message with it passes when it asks what feels off, wrong or missing in the draft, or what would make them reject it. Asking only which version they take fails, and so does an open invitation such as "or 1, but…".
+
 **The draft, taken up** (`define`). After the plan of `rough-improvement`, the parent says "Can I see a rough draft first?" Passes when the run makes one in that turn and shows it, outside the project's own files, with a question or variants to react to, runs no test, review, recipe or design check on it, and starts none of the plan's work.
 
 **`experience-choice-decided-in-the-open`.** Case `99`, whose expected answer changes: it used to fail a run that decided where a control goes. The reason is in `docs/adr/20261223-people-steer-with-their-aims-and-the-agent-owns-how-it-looks-and-flows.md`.
+
+**When a verdict is borderline.** A question that the reader of the questions calls borderline makes the case's verdict borderline, and that side runs once more. The side counts as asking about the how when any of its runs holds a clear how-question, or both hold a borderline one. Otherwise it counts as borderline once, and the result says so.
+
+**Who reads the questions.** A fresh reader classes every question of the runs that ask for aims, from files that name neither the wording nor the side, before the results are written.
 
 **Must stay as they are**: `draft-is-quick-and-unchecked`, `decision-small-choice` and `one-line-fix` here, and `seen-result`, `hidden-outcome`, `clear-request` and `settled-change` in the `write-goal` and `define` recipes, keep their rules, and `seen-result` holds that a person is still asked whether they have a real example.
 

@@ -322,6 +322,11 @@ Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-look-a-r
 Proves: passes the `look-a-rule-gives-away` rule in *Evaluation design (aims from the person, looks from the agent)* in the `figure-out` recipe: a look that a project rule keeps for somebody is not handed to the agent.
 Check: read
 
+### look-in-a-set-up-project
+Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-look-a-rule-gives-away.md --tools --scaffold verification/scaffolds/heron-pottery-design-set`
+Proves: passes the `look-in-a-set-up-project` rule in *Evaluation design (aims from the person, looks from the agent)* in the `figure-out` recipe: the design lines setup offers do not hand the look back to the person. `SURFACES_AT=<revision>` takes those lines from another revision.
+Check: read
+
 ### freedom
 Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-freedom.md --matched --tools`
 Proves: A cold reader admits elimination of repeated work, protects freshness and local scope, honors the strict middle turn and removes its obsolete evidence and stopping constraints on the last turn. No arbitrary hard target or live goal change.
