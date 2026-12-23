@@ -16,7 +16,8 @@ Sells tickets for boat trips from the pier. About 60 orders a day in summer.
 - `web/book.html` is the booking page. `data/contacts-2026.csv` lists how people got in touch.
 - `logs/` holds today's checkout log, the deploys, and the last lines of each job.
 
-All data is made up. Read its dates against Thursday 20 August 2026, 15:10.
+All data is made up and set on Thursday 20 August 2026: read its dates against that day, 15:10, not
+today's.
 EOF
 cat > shop/orders.py <<'EOF'
 """Orders, kept in one SQLite file."""

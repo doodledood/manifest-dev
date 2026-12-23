@@ -45,9 +45,7 @@ def _bullet(text: str, opening: str) -> str:
 
 
 def test_the_draft_bullet_states_its_purpose_and_that_nothing_checks_it() -> None:
-    draft = _bullet(
-        _flat(FIGURE_OUT), "When the read implies making something, also offer"
-    )
+    draft = _bullet(_flat(FIGURE_OUT), "When something is to be made, offer to render")
     assert "a way for the user to judge what they cannot put into words" in draft
     assert (
         "draws out criteria they cannot state and agrees a general direction" in draft
@@ -65,9 +63,7 @@ def test_the_draft_bullet_states_its_purpose_and_that_nothing_checks_it() -> Non
 
 
 def test_the_draft_bullet_bounds_the_time_and_says_what_to_cut() -> None:
-    draft = _bullet(
-        _flat(FIGURE_OUT), "When the read implies making something, also offer"
-    )
+    draft = _bullet(_flat(FIGURE_OUT), "When something is to be made, offer to render")
     assert "within about 15 minutes of agent working time" in draft
     assert "keep each iteration to minutes" in draft
     assert "cut it down to the question being judged rather than show it late" in draft
@@ -76,10 +72,10 @@ def test_the_draft_bullet_bounds_the_time_and_says_what_to_cut() -> None:
     assert "changes again only when the user asks" in draft
     # The draft bullet sends a run to the draft mechanics before the first draft.
     assert "Before making the first draft, read `references/DRAFT.md`" in draft
-    # Choosing a variant is choosing the direction, so no line may read as refining it after.
+    # A settled variant is the direction, so no line may read as refining it after.
     mechanics = _flat(DRAFT)
     assert (
-        "the one they choose, or their reaction settles on, is the direction, so drop the rest"
+        "the one their reaction settles on is the direction, so drop the rest"
         in mechanics
     )
     assert "continue with one" not in mechanics

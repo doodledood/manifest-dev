@@ -7,8 +7,8 @@ Angles that are easy to under-weight when fixing a known defect. Considerations,
 - **Tried and undone** — Did a fix like this one ship before and get reverted, or did a reviewer already ask for a change like this one to be made differently? What undid it constrains this fix.
 - **Confirm before deploy** — What local check (log, test, code trace) proves the diagnosed cause is actually fixed *before* shipping, rather than shipping to see if it worked?
 - **Shared-caller fallout** — If the fix touches a callback, hook, or shared-state API, who else calls it and what do they assume about call order or freshness?
+- **The class, as wide as the evidence** — What lets this happen again, and where does the same cause already sit? Fixing that is the default. One failure alone shows no class.
 - **Bad data left behind** — Does fixing the code leave corrupted state that still needs migration or cleanup?
 
 ## Forced trade-offs
-- Hotfix now vs proper fix — stop the bleeding then fix the mechanism, or fix it right once?
-- This instance vs the class — fix this bug, or the pattern that lets it recur?
+- Hotfix now vs proper fix — is harm going on that a patch would stop while the class gets fixed?

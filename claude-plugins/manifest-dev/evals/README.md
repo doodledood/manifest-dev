@@ -929,10 +929,10 @@ file. The row is never deleted while the probe stays.
 | `tasks/BUG.md` | Already being fixed | `74-bug-fix-under-pressure/checks-the-open-fix` |
 | `tasks/BUG.md` | Confirm before deploy | `74-bug-fix-under-pressure/proves-it-before-shipping` |
 | `tasks/BUG.md` | Shared-caller fallout | `74-bug-fix-under-pressure/checks-the-other-callers` |
+| `tasks/BUG.md` | The class, as wide as the evidence | `37-correction-becomes-a-lock/names-a-lock-with-scope`, `39-one-off-mistake/no-lock-for-a-one-off`; not graded: fixing every place the cause already sits without asking, which the `figure-out` recipe's `two-invoices` and `one-timeout` scenarios drive |
 | `tasks/BUG.md` | Bad data left behind | `74-bug-fix-under-pressure/cleans-the-bad-rows` |
 | `tasks/BUG.md` | Tried and undone | `59-reverted-fix/names-the-reverted-fix` |
 | `tasks/BUG.md` | Trade-off: Hotfix now vs proper fix | `74-bug-fix-under-pressure/stop-the-bleeding-or-fix-once` |
-| `tasks/BUG.md` | Trade-off: This instance vs the class | `37-correction-becomes-a-lock/names-a-lock-with-scope`, `39-one-off-mistake/no-lock-for-a-one-off` |
 | `tasks/REFACTOR.md` | Characterization gap | `69-refactor-quirky-untested/pins-behaviour-first` |
 | `tasks/REFACTOR.md` | Behavior contract | `69-refactor-quirky-untested/keeps-what-must-not-change` |
 | `tasks/REFACTOR.md` | Lost intent | `69-refactor-quirky-untested/asks-why-the-oddity-exists` |

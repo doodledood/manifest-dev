@@ -22,7 +22,8 @@ The website of a guitar school with four teachers. Static pages, no build: open 
 
 - `docs/DESIGN_GUIDE.md` has the colours, type and buttons.
 - `reports/` has the numbers the office writes down.
-- The preview stands on Saturday 5 December 2026. Nothing is sent or charged from it.
+- The preview is set on Saturday 5 December 2026: read its dates against that day, not today's.
+  Nothing is sent or charged from it.
 EOF
 
 cat > docs/DESIGN_GUIDE.md <<'EOF'

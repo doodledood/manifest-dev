@@ -48,7 +48,8 @@ local home-directory paths in any form; state technical reasoning directly in pl
 
 **The user's call.** A decision is the user's call when two careful people with
 the same evidence could reasonably decide it differently, and the difference
-would matter to the user. Test each material decision against that sentence;
+would matter to the user. This settles what a report opens with, not what you ask.
+Test each material decision against that sentence;
 your own confidence does not settle it. At a user's call, first honor any explicit retained decision or applicable delegation; then
 follow the line of the project's direction that covers it, as *The project's direction* says;
 then check the user's Taste entries — ratified preferences in a `## Taste` section of a loaded memory file.

@@ -42,113 +42,79 @@ needs no invented number. For a gap that needs investigation, or that cannot yet
 question and use its Read as a source. If unavailable, say so and ask directly or stop
 without a goal. Never invent the missing answer.
 
-**Interview until the outcome is precise.** The outcome is what you must get exactly right, and the
-person steers it: what should come of the work, which aim wins, their limits, what they would
-reject, what needs their yes, and the facts only they hold. How to reach it, how it looks and flows,
-which good example to learn from and how to test it belong to the agent that does the work: it may
-find better ways than anyone here has thought of, and a method written down as a requirement locks
-it into today's ideas. Spend the questions on the outcome, and words on it before method or testing.
-Bring up a method or a test of your own only where the outcome depends on that very one, or a wrong
-choice could not be undone.
+**The outcome is theirs, the way is yours.** The person owns what should come of the work and what
+would make them reject it:
+- who it is for, and what they do, feel or come away with at each moment that matters;
+- how good it must be: what it must match or pass for;
+- anything real they already have to hold it beside;
+- where it must hold beyond the cases named: other places, people, conditions, ways of using it;
+- which aim gives way when two pull apart;
+- what the work must never do, use up, disturb or risk, what needs whose approval, when it counts as
+  done and where it stops;
+- a yes to spending, to taking something away from people and to what cannot be undone;
+- what they have weighed and decided, and each choice that they or a rule keep for a person, who
+  makes it from drafts or concrete options.
 
-People bring a rough picture of a result and a few ways to reach it, and hold the rest without
-saying so. The outcome is precise when two agents who read only what you write would finish work the
-person finds equally right. That takes an answer, from the sources or the person, to each of these
-that could change the work:
-- who it is for, and in what situation;
-- what that person should do, feel or come away with when it works, at each moment that matters, and
-  their own part in it;
-- how good it must be: what people would do, feel or notice, and what it must pass for where they
-  named a likeness;
-- where that has to hold beyond the cases they named: other places, people, conditions and ways of
-  using it;
-- whether the person already has something real to hold it beside, such as a recording, a photo or an
-  example they know;
-- the order in which the aims win when they pull apart, and what may be given up for them;
-- what would make the requester reject work that meets every stated line, including anything it must
-  never show or do;
-- what the work must not use up, disturb or risk while it runs.
+State each so that finished work could be seen to fail it: *a second payment provider is added
+without touching checkout*, not *maintainable*. A want needs no defence. A belief beneath it, such as
+*our customers won't use chat* or *the last deploy broke it*, is a claim to check, whoever holds it:
+where the evidence disagrees, show it and what the line would become. The line stands until they
+change it, and your guess at one stays a guess until they confirm it.
 
-A word such as *amazing*, *cinematic* or *easy* answers none of these until the person has said what
-people would do, feel or come away with. A likeness, such as *like the real thing*, says what it
-must pass for and can still leave open which real example they would hold it beside; where that
-could change the work, ask whether they have one. With none, the example is yours or the agent's to
-pick, never theirs to find.
+Anything concrete, whoever names it — a button's place, a feature, a structure, a testing routine, a
+listed fix — is a guess at what gets there. What they did not ask for, settle from what it is for,
+the evidence and craft, and name the debatable ones, so a word changes any. What they asked for
+stays as asked until they let it go; wanted for itself, it is part of the outcome. Where it works
+against what they want, say so once, with the cost and what you would do instead. Where much rests
+on it, it could be built as asked and still miss the result, and nothing shows whether they want it
+or what it gives, ask first: what rests on it, what they get without it, what you recommend. Faults
+they found, also worded as changes, are rejections already made: fix each at its cause, wherever
+else that cause sits, and ask what quality several share where nothing states it, since the next
+version fails it where nobody has looked.
 
-Never have the person choose or describe a look, a layout, a flow, a style, an example to copy, or
-the means by which the result reaches an aim, such as which feature gets people there or what a step
-asks of them, even as a choice between finished results, and however much people would differ over
-it. Settle it from their aims or leave it to the agent, and say whose choice it is, so that one word
-from them changes it. A means that costs money, changes what people pay, takes away something they
-have or cannot be undone is still the person's to decide. Where they would reject the finished work
-over such a choice, ask about the aim beneath it, as a real situation: which of two good things
-gives way, or, picturing somebody who gave up on it, what went wrong. Where only their taste can
-settle it, offer a rough draft and ask what feels off in it: people judge what they see more surely
-than a question about it. The choice is a person's when they ask to make it or a project rule gives
-it to them; that person then gets drafts or concrete options. A look the person named stays until
-they release it, and is no reason to ask how the rest should look.
+People leave most of the outcome unsaid. Draw out what is open and would change the work, in order:
+1. **What they know and have not said.** Picture the finished work turned down, and show why as
+   guesses to correct. Ask about real situations: two good things that pull apart, somebody who gave
+   up and why. Ask which way to take only where a person keeps that choice.
+2. **What they will know when they see it.** Before much rests on it, offer something rough to react
+   to — a draft, a sample, a day of using it — built from those answers or, where they were asked and
+   cannot say, from guesses you name as guesses. Ask what is wrong with it for the people it serves,
+   not which one they like. Say back what each reaction, *make it bigger* too, would have them reject
+   from then on; where it goes against something they said, settle that before you change the draft.
+3. **What nobody can know yet,** such as whether more people will buy. Call it a bet, and say what in
+   real use would show it.
 
-Faults someone found in finished work, also when worded as changes to make, reopen its outcome
-unless the text it was built from already rules them out. Look for the quality they have in common
-and ask about it, and keep each named fault as well: a list of fixes alone leaves the quality
-unsaid, and the next version fails it somewhere the person has not looked. A fault whose right
-behavior is plain, and that shares nothing still unsaid with the others, is work to do and needs no
-question.
+With nothing open and nothing working against what they want, raise nothing and go on.
 
-Start the interview yourself wherever one of the points that could change the work is open. Nobody
-has to ask for it, and neither a long conversation nor an earlier goal or plan shows that they are
-closed. List what you
-would otherwise assume, try to break each assumption against the sources, and ask about the ones
-whose failure would change the work. People seldom volunteer most of the points, so once the outcome
-itself needs a question, also ask outright about each other one that could change the work and that
-the sources leave open, with your likeliest example. Ask nothing the sources already answer, and
-leave to the agent any detail it could settle either way without the requester objecting.
+**Interview until the outcome is precise.** It is precise when two agents who read only what you
+write would finish work the person finds equally right. Start the interview yourself wherever a point
+of the outcome that could change the work is open; neither a long conversation nor an earlier goal or
+plan shows that it is closed. Once one needs a question, ask outright about every other open one too,
+with your likeliest answer. Go in rounds, since an answer can open a new gap. When a question was
+needed and nothing seems open any more, ask last: with all of this met, what would still make you say
+it is not right? Only their answer closes it. When that opens nothing new, the interview is over. It
+is over too when they leave the rest to you, or say to go ahead after your first question: take your
+recommendations, say so, and drop nothing they asked for. Leaving one question to you settles only
+that one.
 
-Go in rounds. After each reply, take the points again with what it added: an answer can open a new
-gap or pull against an earlier one. Once the outcome itself has needed a question and no point seems
-open, ask one last thing outright, with your likeliest answer, unless the person has already told
-you: with all of this met, what would still make them say it is not right? Only they know, so
-working it out for yourself does not close it. When the answer to it opens nothing new, the
-interview is over. Leaving one question to you settles that question alone. Leaving all the rest to
-you, or telling you to go ahead, also ends it: take your recommendations, say so, and stop asking.
-That releases nothing the person asked for. A go-ahead given before your first question does not end
-the interview, unless it says to ask nothing.
+Here the way belongs to the agent that does the work: leave it open rather than settle it. An update
+asks about the outcome only where it changes it, as faults found in finished work do. A Manifest's
+hard claim is settled unless an assumption there says nobody confirmed it. A feature or method the
+person lets go of becomes an idea beside what it was for; leave out a released testing routine once
+the outcome says what it was for. Ask in plain words, with your recommendation, through the host's
+way of offering options where it has one. Questions that cannot change each other may share a turn,
+a few at most.
 
-A requested feature, design, method or testing routine is itself a gap when much of the work rests
-on it or goes into it, it could be done as asked and still miss the result, and nothing shows
-whether the person wants that thing or what it gives; having asked for it, or having it in an
-earlier goal, does not answer that. Ask which; one question can cover several, each answered
-separately. Kept, it is required and needs no reason; write that it is wanted for itself, so that no
-later run asks again. A choice a source records as weighed and decided, and every limit, exclusion,
-approval, safeguard, condition of being done and stopping point, is never offered for release; ask
-about one only when it is unclear or conflicts with another.
+After an interview that shaped the outcome, play it back in a few plain lines: each point of the
+outcome, what people go through as moments in order, each requested feature as fixed or free, how it
+looks and flows as the agent's to choose except what the person named or a person keeps, and which
+lines are your guesses. End the turn there, so the person can correct it before you draft. Once they
+have left the rest to you or said to write it now, skip the play-back.
 
-Released by the person, a feature or method becomes an idea and the goal owes what it was for; leave
-out a released testing routine once the outcome says what it was for. A clear request gets no
-question about its outcome, and neither does a finished read, an interview played back earlier or a
-Manifest that leaves none of the points open. An update with decided changes or a plain fault gets no question about the rest of its
-outcome, even where the earlier goal leaves a point open. Changes that answer faults found in
-finished work count as those faults, not as decided changes. A Manifest's hard claim counts as
-decided unless an assumption there says nobody confirmed it.
-
-Ask in plain words, as a choice between results, each described by what it does for the people it
-serves and what it gives up, with your recommendation, through the host's way of offering options where it has
-one.
-Questions that cannot change each other may share a turn, a few at most, the ones above before any
-other.
-
-After an interview that shaped the outcome, play back your answer to each point above in a few plain
-lines: what should come of it, moment by moment where there are several, each requested feature as
-fixed or free, how it looks and flows as the agent's to choose except what the person named and any
-choice they or a project rule keep for somebody, and which of it is your guess. End the turn there,
-so the person can correct it before you draft. Once they have left the rest to you or said to write
-it now, skip the play-back.
-
-Then, and when nobody can answer, keep every requirement and check that nobody released, and name in
+Then, and when nobody can answer, keep every requirement and check that nobody let go of, and name in
 the note below the goal what stayed unconfirmed. An outcome still too open to tell done from not
-done, or a missing approval boundary, still stops the goal. An answer that is your recommendation
-rather than the person's own goes into the goal as a working choice, which the agent may revise on
-evidence.
+done, or a missing approval boundary, still stops the goal. What you recommended and they did not say
+themselves goes into the goal as a working choice, which the agent may revise on evidence.
 
 **List what the goal owes before drafting.** Write down every obligation the sources owe, as above, and every scope limit, exclusion, stopping limit and approval boundary they state. Carry a correction through its dependencies. Drop what a user amendment removed, including checks or stopping rules that would silently reinstate it. Requirements that share one check may become one only while each of their conditions survives. When the list cannot fit in 4,000 characters without dropping or weakening an item, ask the user which to cut before drafting.
 
