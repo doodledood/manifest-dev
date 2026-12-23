@@ -105,13 +105,14 @@ they asked for. Leaving one question to you settles only that one.
 # An audit that knows a page only by general standards can make it easier to use and worse at its job.
 # See docs/adr/20261223-an-audit-settles-the-aim-first-and-holds-its-fixes-to-it.md.
 AUDIT_AIM = """
-Every finding and fix rests on what the scope is for, so settle that first. Read what the project
-states and take a first look at the scope. What should come of it for the people there and for the
-business, what a change must not cost, or which wins when ease and that aim pull apart may still be
-open. Where something you see there would be a fault under one answer and right under another, ask
-the person before the audit starts, in one message with your likeliest answers and what each would
-change, and put what they say in the brief as stated. Where nothing you see turns on it, or nobody is
-there to answer, go on, and mark your own answers as inferred.
+Every finding and fix rests on what the scope is for, so settle that first. Read what the
+project states and take a first look at the scope. Where the project does not say what the scope
+is for, or something you see there would be a fault under one aim and right under another, ask
+the person before the audit starts. In one message, ask what should come of it for the people
+there and for the business, what a change must not cost, and which wins when ease and that aim
+pull apart, with your likeliest answers and what each would change. Put what they say in the
+brief as stated. Otherwise, or when nobody is there to answer, go on, and mark your own answers
+as inferred.
 """
 AUDIT_FIX = """
 > - **Hold every fix to what the scope is for.** Something that slows or puzzles people may be doing a
