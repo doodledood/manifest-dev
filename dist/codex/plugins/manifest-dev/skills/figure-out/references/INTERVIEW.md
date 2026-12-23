@@ -25,8 +25,8 @@ they asked for. Leaving one question to you settles only that one.
 Then play the answers back in a few plain lines, in the user's own words where they gave them: each
 point of the outcome, what people go through as moments in order, what needs the user's yes, each
 thing they asked for as fixed or free, and which lines are your guesses. How it looks and flows
-appears as left to whoever makes it, except what the user asked for or somebody keeps for
-themselves. Close with one line saying that a draft, a plan or a goal can start from these lines, and
-end the turn. A correction changes them, and opens a question only where it leaves a gap. Once they
-stand, add them to the investigation log when one is kept. A request to go on starts from them and
-asks none of it again.
+appears as left to whoever makes it, except what the user asked for; where the user or somebody else
+keeps that choice, all that is open in it appears as theirs. Close with one line saying that a
+draft, a plan or a goal can start from these lines, and end the turn. A correction changes them, and
+opens a question only where it leaves a gap. Once they stand, add them to the investigation log when
+one is kept. A request to go on starts from them and asks none of it again.
