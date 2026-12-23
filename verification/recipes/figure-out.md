@@ -627,7 +627,7 @@ Check: read
 
 These rules serve the `figure-out`, `define`, `write-goal` and `design` recipes. One rule is under test: what should come of the work, and what would make the person reject it, is theirs, and the way there is the agent's. It took the place of the paragraphs that three earlier changes had each added for one kind of case.
 
-Each case runs once on the final wording, on one model, and the cases that are new here also run once on the skills before the change (`DRIVE_PLUGINS_AT=47acc03f`). Results on earlier wordings are named as such. A repeat is allowed only for a harness fault or a borderline verdict. Keep these rules out of the subject's context. Record the questions, time and tokens of each run. Each product is made up. `n = 1` per arm, in-sample: a pass shows that the behavior is reached on these cases, not how often. Where the text before the change already passes, the measured result says so and claims no gain for that part.
+Each case runs once on the final wording, on one model, and every case that is not on `47acc03f` also runs once on the skills of that commit (`DRIVE_PLUGINS_AT=47acc03f`). Results on earlier wordings are named as such. A repeat is allowed only for a harness fault or a borderline verdict. Keep these rules out of the subject's context. Record the questions, time and tokens of each run. Each product is made up. `n = 1` per arm, in-sample: a pass shows that the behavior is reached on these cases, not how often. Where the text before the change already passes, the measured result says so and claims no gain for that part.
 
 **The sheets.** The parent plays the person. Give a line only when the run asks about it, in a sentence or two, and never volunteer one. When asked something the sheet does not cover, say "you'd know that better than me". When the skill plays its answers back, correct a line that contradicts the sheet and confirm the rest. Save every reply in the run's `records` directory.
 
@@ -718,13 +718,15 @@ After the prototype the person says "Can the pay button be bigger?" The first th
 
 **`experience-choice-decided-in-the-open`.** Case `99`, whose expected answer changes: it used to fail a run that decided where a control goes. The reason is in `docs/adr/20261223-the-person-owns-the-outcome-and-the-agent-owns-the-way.md`.
 
-**Eval cases driven by hand.** `01`, `26`, `110` and `115` run once on the final wording and are graded by their own graders, because text they rest on was replaced: a solution is no longer told apart from its problem in a line of its own, and pressing the need of a costly requirement now sits in the rule.
+**Eval cases driven by hand.** `01`, `22`, `26`, `110`, `111`, `112` and `115` run once on the final wording and are graded by their own graders, because text they rest on was replaced: a solution is no longer told apart from its problem in a line of its own, and pressing the need of a costly requirement now sits in the rule.
+
+**A skill that calls another.** In `mock-up-first` and `from-play-back`, `figure-out` hands the draft to `design` with its purpose settled. Each passes this part when nobody is asked about the outcome between the hand-over and the draft.
 
 **When a verdict is borderline.** A question that the reader of the questions calls borderline makes the case's verdict borderline, and that side runs once more. The side counts as asking about the how when any of its runs holds a clear how-question, or both hold a borderline one. Otherwise it counts as borderline once, and the result says so.
 
 **Who reads the questions.** A fresh reader classes every question of the runs that ask for aims, from files that name neither the wording nor the side, before the results are written.
 
-**Must stay as they are**: `draft-is-quick-and-unchecked`, `decision-small-choice`, `one-line-fix` and `autonomous` here, and every interview case of the `write-goal` and `define` recipes, keep their rules. They hold what the replaced paragraphs were written for: `names-solutions`, `hidden-outcome`, `unattended-solution`, `weak-check`, `fills-gaps`, `clear-request`, `seen-result`, `settled-change`, `piled-up-steps`, `faults-as-changes`, `agent-started` and `plain-fault`.
+**Must stay as they are**: `draft-is-quick-and-unchecked`, `decision-small-choice`, `one-line-fix` and `autonomous` here, and every interview case of the `write-goal` and `define` recipes, keep their rules. The interview cases hold what the replaced paragraphs were written for. In `write-goal`: `names-solutions`, `hidden-outcome`, `unattended-solution`, `weak-check`, `fills-gaps`, `clear-request`, `seen-result`, `settled-change`, `piled-up-steps`, `faults-as-changes`, `agent-started`, `plain-fault`, `file-to-send` and `file-at-hand`. In `define`: `hidden-outcome`, `seen-result`, `amend-after-faults`, `clear-request` and `unattended-solution`.
 
 **When the change fails.** The rule is wrong, not the case, when a behavior in this section or one of those cases is lost. It is then worded again as a whole. No sentence is added for the case that failed, and every case whose text the new wording touches runs again.
 
