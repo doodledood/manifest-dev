@@ -17,7 +17,7 @@ Where no designer owns them, the default was **Show rendered options for look an
 chooses the overall look and flow from rendered options, because people judge best by looking.
 
 20261223-the-person-owns-the-outcome-and-the-agent-owns-the-way moved that choice to
-the agent in `figure-out`, `define` and `write-goal`, except where a project rule gives it to a
+the agent in `figure-out`, `define`, `design` and `write-goal`, except where a project rule gives it to a
 person. The starter line is such a rule. A project that accepted it would keep asking its owner to
 pick a look, and following it would be right. In a paired run on a made-up pottery's page, with the
 same skills, the goal written under the old line said "The owner chooses the overall look and flow
@@ -41,7 +41,7 @@ of the page from rendered options you show them". Under the new line it left the
 - **Tell the skills to ignore the line**: no project needs an update — Not chosen: a project's own
   rules outrank the skills, and a person accepted this one.
 - **Drop the choice from the starter set**: one line fewer — Not chosen: a project with a designer
-  still needs the other side, and other work in the project, outside the three skills, reads the line
+  still needs the other side, and other work in the project, outside the four skills, reads the line
   too.
 
 ## Consequences

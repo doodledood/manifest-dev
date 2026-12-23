@@ -26,7 +26,8 @@ An agent under the user's delegation for this change, with no review, for the re
 list of what a person owns, where each skill carries the rule, and what stays unchanged.
 
 ## Context
-Three changes in two days each met the same kind of fault and added a paragraph for the case at hand.
+Two changes in two days, and then the first version of this one, each met the same kind of fault and
+added a paragraph for the case at hand.
 https://github.com/doodledood/manifest-dev/pull/565 stopped `write-goal` and `define` from locking in
 a feature that a person had only floated. https://github.com/doodledood/manifest-dev/pull/566 stopped
 them from building a list of faults without settling the quality behind it. A first version of this
