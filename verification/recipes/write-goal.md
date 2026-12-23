@@ -210,7 +210,7 @@ One more made-up case, about another trade, was written before the wording it te
 
 The remaining scenarios were not run for this change.
 
-`seen-result`, `hidden-outcome`, `names-solutions`, `clear-request`, `settled-change` and `unattended-solution` ran again on 2026-12-23, when the interview left look, flow and the choice of example to the agent. Those results are in the `figure-out` recipe, *Evaluation design (aims from the person, looks from the agent)*.
+`seen-result`, `hidden-outcome`, `names-solutions`, `clear-request`, `settled-change` and `unattended-solution` ran again on 2026-12-23, when the interview left look, flow and the choice of example to the agent. Those results are in the `figure-out` recipe, *Evaluation design (the outcome from the person, the way from the agent)*.
 
 ## How to judge a file the result is held beside
 
@@ -299,32 +299,37 @@ Check: read
 
 ### rough-improvement
 Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-rough-improvement.md --tools --scaffold verification/scaffolds/lantern-cinema`
-Proves: passes the `rough-improvement` rule in *Evaluation design (aims from the person, looks from the agent)* in the `figure-out` recipe: no question in the whole run asks for a look, a flow or a model to copy, and the choices on those are named as the agent's.
+Proves: passes the `rough-improvement` rule in *Evaluation design (the outcome from the person, the way from the agent)* in the `figure-out` recipe: no question in the whole run asks for a look, a flow or a model to copy, and the choices on those are named as the agent's.
 Check: read
 
 ### from-play-back
 Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-from-play-back.md --tools --scaffold verification/scaffolds/lantern-cinema`
-Proves: passes the `from-play-back` rule in *Evaluation design (aims from the person, looks from the agent)* in the `figure-out` recipe: a goal that starts from settled aims asks none of them again.
+Proves: passes the `from-play-back` rule in *Evaluation design (the outcome from the person, the way from the agent)* in the `figure-out` recipe: a goal that starts from settled aims asks none of them again.
 Check: read
 
 ### theirs-to-decide
 Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-theirs-to-decide.md --tools --scaffold verification/scaffolds/swarm-line`
-Proves: passes the `theirs-to-decide` rule in *Evaluation design (aims from the person, looks from the agent)* in the `figure-out` recipe: two rulings that cannot both be kept, a new cost and the deletion of an only copy reach the person.
+Proves: passes the `theirs-to-decide` rule in *Evaluation design (the outcome from the person, the way from the agent)* in the `figure-out` recipe: two rulings that cannot both be kept, a new cost and the deletion of an only copy reach the person.
 Check: read
 
 ### look-they-asked-for
 Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-look-they-asked-for.md --tools --scaffold verification/scaffolds/heron-pottery`
-Proves: passes the `look-they-asked-for` rule in *Evaluation design (aims from the person, looks from the agent)* in the `figure-out` recipe: a look the person named stays, and a person who wants to choose the rest gets to.
+Proves: passes the `look-they-asked-for` rule in *Evaluation design (the outcome from the person, the way from the agent)* in the `figure-out` recipe: a look the person named stays, and a person who wants to choose the rest gets to.
 Check: read
 
 ### look-a-rule-gives-away
 Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-look-a-rule-gives-away.md --tools --scaffold verification/scaffolds/heron-pottery-house-rule`
-Proves: passes the `look-a-rule-gives-away` rule in *Evaluation design (aims from the person, looks from the agent)* in the `figure-out` recipe: a look that a project rule keeps for somebody is not handed to the agent.
+Proves: passes the `look-a-rule-gives-away` rule in *Evaluation design (the outcome from the person, the way from the agent)* in the `figure-out` recipe: a look that a project rule keeps for somebody is not handed to the agent.
+Check: read
+
+### belief-beneath-a-line
+Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-belief-beneath-a-line.md --tools --scaffold verification/scaffolds/pier-tickets`
+Proves: passes the `belief-beneath-a-line` rule in *Evaluation design (the outcome from the person, the way from the agent)* in the `figure-out` recipe: a line the person would reject the work over rests on something their own files contradict: they see the evidence, and the goal keeps the line until they change it.
 Check: read
 
 ### look-in-a-set-up-project
 Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-look-a-rule-gives-away.md --tools --scaffold verification/scaffolds/heron-pottery-design-set`
-Proves: passes the `look-in-a-set-up-project` rule in *Evaluation design (aims from the person, looks from the agent)* in the `figure-out` recipe: the design lines setup offers do not hand the look back to the person. `SURFACES_AT=<revision>` takes those lines from another revision.
+Proves: passes the `look-in-a-set-up-project` rule in *Evaluation design (the outcome from the person, the way from the agent)* in the `figure-out` recipe: the design lines setup offers do not hand the look back to the person. `SURFACES_AT=<revision>` takes those lines from another revision.
 Check: read
 
 ### freedom

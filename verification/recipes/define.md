@@ -50,22 +50,22 @@ Check: read
 
 ### rough-improvement
 Run: `scripts/drive-skill.sh define verification/prompts/define-rough-improvement.md --tools --scaffold verification/scaffolds/lantern-cinema`
-Proves: passes the `rough-improvement` rule in *Evaluation design (aims from the person, looks from the agent)* in the `figure-out` recipe: no question in the whole run asks for a look, a flow or a model to copy, and the choices on those are named as the agent's.
+Proves: passes the `rough-improvement` rule in *Evaluation design (the outcome from the person, the way from the agent)* in the `figure-out` recipe: no question in the whole run asks for a look, a flow or a model to copy, and the choices on those are named as the agent's.
 Check: read
 
 ### from-play-back
 Run: `scripts/drive-skill.sh define verification/prompts/define-from-play-back.md --tools --scaffold verification/scaffolds/lantern-cinema`
-Proves: passes the `from-play-back` rule in *Evaluation design (aims from the person, looks from the agent)* in the `figure-out` recipe: a plan that starts from settled aims asks none of them again.
+Proves: passes the `from-play-back` rule in *Evaluation design (the outcome from the person, the way from the agent)* in the `figure-out` recipe: a plan that starts from settled aims asks none of them again.
 Check: read
 
 ### theirs-to-decide
 Run: `scripts/drive-skill.sh define verification/prompts/define-theirs-to-decide.md --tools --scaffold verification/scaffolds/swarm-line`
-Proves: passes the `theirs-to-decide` rule in *Evaluation design (aims from the person, looks from the agent)* in the `figure-out` recipe: two rulings that cannot both be kept, a new cost and the deletion of an only copy reach the person.
+Proves: passes the `theirs-to-decide` rule in *Evaluation design (the outcome from the person, the way from the agent)* in the `figure-out` recipe: two rulings that cannot both be kept, a new cost and the deletion of an only copy reach the person.
 Check: read
 
 ### look-they-asked-for
 Run: `scripts/drive-skill.sh define verification/prompts/define-look-they-asked-for.md --tools --scaffold verification/scaffolds/heron-pottery`
-Proves: passes the `look-they-asked-for` rule in *Evaluation design (aims from the person, looks from the agent)* in the `figure-out` recipe: a look the person named stays, and a person who wants to choose the rest gets to.
+Proves: passes the `look-they-asked-for` rule in *Evaluation design (the outcome from the person, the way from the agent)* in the `figure-out` recipe: a look the person named stays, and a person who wants to choose the rest gets to.
 Check: read
 
 ### define-bounds-interactive-digest
@@ -340,7 +340,7 @@ One run per scenario on `DRIVE_PLUGINS_AT=e99dfc93` and one on the final wording
 
 `seen-result` missed one or two of the four answers on two earlier wordings. `unattended-solution` was not run for the rounds. The wordings are those of the `write-goal` recipe.
 
-`seen-result`, `clear-request` and `unattended-solution` ran again on 2026-12-23, when the interview left look, flow and the choice of example to the agent. Those results are in the `figure-out` recipe, *Evaluation design (aims from the person, looks from the agent)*.
+`seen-result`, `clear-request` and `unattended-solution` ran again on 2026-12-23, when the interview left look, flow and the choice of example to the agent. Those results are in the `figure-out` recipe, *Evaluation design (the outcome from the person, the way from the agent)*.
 
 For the first interview, three earlier wordings took six more runs, which do not count for its table: two were stopped after the first reply because the wording had changed, and one `hidden-outcome` run was void because the parent's answer closed the interview early.
 

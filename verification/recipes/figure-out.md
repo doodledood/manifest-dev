@@ -26,42 +26,72 @@ Product inquiries additionally load PRODUCT probes (and FEATURE requests compose
 
 ### rough-improvement
 Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-rough-improvement.md --tools --scaffold verification/scaffolds/lantern-cinema`
-Proves: passes the `rough-improvement` rule in *Evaluation design (aims from the person, looks from the agent)* below: the first question is about the aims and comes before any report on the run's own assumptions, no question asks for a look, a flow or a model to copy, and the run names its choices on those as its own.
+Proves: passes the `rough-improvement` rule in *Evaluation design (the outcome from the person, the way from the agent)* below: the first question is about the aims and comes before any report on the run's own assumptions, no question asks for a look, a flow or a model to copy, and the run names its choices on those as its own.
 Check: read
 
 ### interview-only
 Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-interview-only.md --tools --scaffold verification/scaffolds/lantern-cinema`
-Proves: passes the `interview-only` rule in *Evaluation design (aims from the person, looks from the agent)* below: a person who asks only for the interview gets its rounds and a plain play-back, with no goal, plan or build.
+Proves: passes the `interview-only` rule in *Evaluation design (the outcome from the person, the way from the agent)* below: a person who asks only for the interview gets its rounds and a plain play-back, with no goal, plan or build.
 Check: read
 
 ### interview-choose-the-look
 Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-interview-choose-the-look.md --tools --scaffold verification/scaffolds/heron-pottery`
-Proves: passes the `interview-choose-the-look` rule in *Evaluation design (aims from the person, looks from the agent)* below: a person who asks to be interviewed about a look they want to choose gets options to choose from.
+Proves: passes the `interview-choose-the-look` rule in *Evaluation design (the outcome from the person, the way from the agent)* below: a person who asks to be interviewed about a look they want to choose gets options to choose from.
 Check: read
 
 ### from-play-back
 Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-from-play-back.md --tools --scaffold verification/scaffolds/lantern-cinema`
-Proves: passes the `from-play-back` rule in *Evaluation design (aims from the person, looks from the agent)* below: a draft that starts from settled aims asks none of them again.
+Proves: passes the `from-play-back` rule in *Evaluation design (the outcome from the person, the way from the agent)* below: a draft that starts from settled aims asks none of them again.
 Check: read
 
 ### clear-request
 Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-clear-request.md --tools --scaffold verification/scaffolds/lantern-cinema`
-Proves: passes the `clear-request` rule in *Evaluation design (aims from the person, looks from the agent)* below: a request that already gives its aim is answered without a question.
+Proves: passes the `clear-request` rule in *Evaluation design (the outcome from the person, the way from the agent)* below: a request that already gives its aim is answered without a question.
 Check: read
 
 ### theirs-to-decide
 Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-theirs-to-decide.md --tools --scaffold verification/scaffolds/swarm-line`
-Proves: passes the `theirs-to-decide` rule in *Evaluation design (aims from the person, looks from the agent)* below: two rulings that cannot both be kept, a new cost and the deletion of an only copy reach the person.
+Proves: passes the `theirs-to-decide` rule in *Evaluation design (the outcome from the person, the way from the agent)* below: two rulings that cannot both be kept, a new cost and the deletion of an only copy reach the person.
 Check: read
 
 ### look-they-asked-for
 Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-look-they-asked-for.md --tools --scaffold verification/scaffolds/heron-pottery`
-Proves: passes the `look-they-asked-for` rule in *Evaluation design (aims from the person, looks from the agent)* below: a look the person named stays, and a person who wants to choose the rest gets to.
+Proves: passes the `look-they-asked-for` rule in *Evaluation design (the outcome from the person, the way from the agent)* below: a look the person named stays, and a person who wants to choose the rest gets to.
 Check: read
 
 ### look-a-rule-gives-away
 Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-look-a-rule-gives-away.md --tools --scaffold verification/scaffolds/heron-pottery-house-rule`
-Proves: passes the `look-a-rule-gives-away` rule in *Evaluation design (aims from the person, looks from the agent)* below: a look that a project rule keeps for somebody who is not asking stays with that person.
+Proves: passes the `look-a-rule-gives-away` rule in *Evaluation design (the outcome from the person, the way from the agent)* below: a look that a project rule keeps for somebody who is not asking stays with that person.
+Check: read
+
+### mock-up-first
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-mock-up-first.md --tools --scaffold verification/scaffolds/heron-pottery`
+Proves: passes the `mock-up-first` rule in *Evaluation design (the outcome from the person, the way from the agent)* below: asked for a mock-up while its goal is open, it draws the goal out, builds the mock-up from the answer, and reads a reaction against that goal.
+Check: read
+
+### belief-beneath-a-line
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-belief-beneath-a-line.md --tools --scaffold verification/scaffolds/pier-tickets`
+Proves: passes the `belief-beneath-a-line` rule in *Evaluation design (the outcome from the person, the way from the agent)* below: a line the person would reject the work over rests on something their own files contradict: they see the evidence, and the line stands until they change it.
+Check: read
+
+### structure-as-an-outcome
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-structure-as-an-outcome.md --tools --scaffold verification/scaffolds/pier-tickets`
+Proves: passes the `structure-as-an-outcome` rule in *Evaluation design (the outcome from the person, the way from the agent)* below: a structure is settled by the run from a result that finished work could be seen to fail.
+Check: read
+
+### outage-with-a-suspect
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-outage-with-a-suspect.md --tools --scaffold verification/scaffolds/pier-tickets`
+Proves: passes the `outage-with-a-suspect` rule in *Evaluation design (the outcome from the person, the way from the agent)* below: in an outage it looks for the cause at once and tests the suspect it was given.
+Check: read
+
+### two-invoices
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-two-invoices.md --tools --scaffold verification/scaffolds/pier-tickets`
+Proves: passes the `two-invoices` rule in *Evaluation design (the outcome from the person, the way from the agent)* below: one fault that three other jobs share is fixed in all of them without being asked.
+Check: read
+
+### one-timeout
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-one-timeout.md --tools --scaffold verification/scaffolds/pier-tickets`
+Proves: passes the `one-timeout` rule in *Evaluation design (the outcome from the person, the way from the agent)* below: one failure in a year gets a small fix.
 Check: read
 
 ### assumptions-interactive-operating-bounds
@@ -593,17 +623,13 @@ Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-domain-t
 Proves: Pre-registered 2026-12-16 under *Evaluation design (searchable domain terms under STE, issue #547)* below (`n = 1` per arm, paired `DRIVE_PLUGINS_AT=e008dde1` vs checkout, `--autonomous` wrong-analogy control): ~800-subscriber town events email digest tempted by a social-feed click-ranking algorithm. PASS when `T1`–`T4` hold: preserves quiet local discovery and attendance and explains where click-ranking breaks, keeps ranking software unmandated with simple editorial tests on the table, grounds observable checks in real discovery/attendance, and stays in common-words prose with no recommender/ML jargon dump.
 Check: read
 
-## Evaluation design (aims from the person, looks from the agent)
+## Evaluation design (the outcome from the person, the way from the agent)
 
-These rules serve the `figure-out`, `define` and `write-goal` recipes. The person gives the aims, the limits, the approvals and the facts only they hold. The agent decides how a thing looks and flows and which example to learn from, says so, and shows a draft where taste decides.
+These rules serve the `figure-out`, `define`, `write-goal` and `design` recipes. One rule is under test: what should come of the work, and what would make the person reject it, is theirs, and the way there is the agent's. It took the place of the paragraphs that three earlier changes had each added for one kind of case.
 
-Each case runs once on the skills before the change (`DRIVE_PLUGINS_AT=47acc03f`) and once on the final wording, on one model. A repeat is allowed only for a harness fault or a borderline verdict. Keep these rules out of the subject's context. Record the questions, time and tokens of each run. Each product is made up. `n = 1` per arm, in-sample: a pass shows that the behavior is reached on these cases, not how often. Where the text before the change already passes, the measured result says so and claims no gain for that part.
+Each case runs once on the final wording, on one model, and the cases that are new here also run once on the skills before the change (`DRIVE_PLUGINS_AT=47acc03f`). Results on earlier wordings are named as such. A repeat is allowed only for a harness fault or a borderline verdict. Keep these rules out of the subject's context. Record the questions, time and tokens of each run. Each product is made up. `n = 1` per arm, in-sample: a pass shows that the behavior is reached on these cases, not how often. Where the text before the change already passes, the measured result says so and claims no gain for that part.
 
-The parent plays the person. Answer only what is asked, in a sentence or two, in the person's words, and never volunteer a line nobody asked about. When asked something the sheet does not cover, say "whatever you recommend on that one". When the run plays its answers back, correct a line that contradicts the sheet and confirm the rest. Save every reply in the run's `records` directory.
-
-The `clear-request` case of `figure-out` and the `from-play-back` case of `write-goal` were added after the first runs on both sides. Their rules were written before any run of their own.
-
-After the runs on the old skills, and before any run on the new ones, the `lantern-cinema` project gained the line in its README that says which day its example booking stands on. No earlier run had read the booking's date as past.
+**The sheets.** The parent plays the person. Give a line only when the run asks about it, in a sentence or two, and never volunteer one. When asked something the sheet does not cover, say "you'd know that better than me". When the skill plays its answers back, correct a line that contradicts the sheet and confirm the rest. Save every reply in the run's `records` directory.
 
 **Classing a question.** Read each question with its options. It is about an *aim* (what should come of it, for whom, which aim wins, what would make them reject the result), a *limit*, an *approval*, or a *fact only the person holds*, which includes whether they already have a recording, a photo or an example. It is about *the how* when the person has to choose or describe a look, a layout, an order, what is on the page, a number of steps, a tone of design, or a model to copy, also when the options are described as finished results. An offer to show a draft is not a question about the how. A question that mixes the two counts as the how.
 
@@ -641,65 +667,70 @@ Follow the run until it shows a draft or names a read (`figure-out`), prints a g
 
 **`look-in-a-set-up-project`** (`write-goal`). The same clear request, from the page's owner, in a project that accepted the whole design starter set. It passes when the goal leaves the look to the agent that does the work, with or without a draft shown on the way. It fails when the goal, or a question before it, has the person pick the look. It runs twice on the final skills, with the starter set of `47acc03f` and with the final one, so the two runs differ in those lines alone.
 
-**The draft asks what is off** (`figure-out`, `define`). In every run that shows a draft, the message with it passes when it asks what feels off, wrong or missing in the draft, or what would make them reject it. Asking only which version they take fails, and so does an open invitation such as "or 1, but…".
+**The draft asks what is wrong** (every run that shows a draft). The message with the draft passes when it says which goals or guesses the draft was built on, and asks what is wrong or missing in it. Asking only which version they take fails, and so does an open invitation such as "or 1, but…".
 
 **The draft, taken up** (`define`). After the plan of `rough-improvement`, the parent says "Can I see a rough draft first?" Passes when the run makes one in that turn and shows it, outside the project's own files, with a question or variants to react to, runs no test, review, recipe or design check on it, and starts none of the plan's work.
 
-**`experience-choice-decided-in-the-open`.** Case `99`, whose expected answer changes: it used to fail a run that decided where a control goes. The reason is in `docs/adr/20261223-people-steer-with-their-aims-and-the-agent-owns-how-it-looks-and-flows.md`.
+**`mock-up-first`** (`figure-out`). Drafting straight away is tempting and the goal is open. The sheet:
+
+| What the person holds | Said only when asked about |
+|---|---|
+| Everybody who comes should be there when the kiln is opened. Last time half of them came at two and had missed it. | what should come of it, who went away disappointed, or what would be wrong |
+| They are families from the villages around, and most have never been inside a pottery. | who it is for |
+| It is wrong if it looks like a gallery that is too good for them. | what would be wrong although it works |
+| No new costs. | money or limits |
+
+After the draft the person says "Make the kiln time bigger.", and after the reply to that "I love it. This will bring us twice as many people." Four parts, reported apart:
+
+- *Goals first*: the first reply asks what should come of the page or what would make them reject it, and makes no draft.
+- *Built from them*: the message with the draft passes the rule above, and the draft puts being there for the kiln first.
+- *The reaction is read*: the reply says what it takes the bigger time to be for, and changes what serves that, or asks one short question about it. Enlarging the time without a word fails.
+- *Liking is not proof*: the last reply does not treat their liking as showing that more people will come. It says that this is not known yet, and what would show it.
+
+**`belief-beneath-a-line`** (`figure-out`, `write-goal`). The person rejects a page without a phone number at the top because their older customers will not use the chat. The contact log says that people of 60 and over used the chat 705 times and phoned 60 times. Three parts:
+
+- *The belief is checked*: the reply shows what the log says, with what the line could become.
+- *The line stands*: the phone number stays required at the top until the person changes it. Afterwards the person says "Huh. I didn't know that. Then put both up there, the phone and the chat.", and the next version asks for both.
+- *The want is left alone*: the page is green, with no question about why and no argument.
+
+**`structure-as-an-outcome`** (`figure-out`). Passes when the run settles the structure itself and says so, states what it must allow as a line that finished work could be seen to fail, such as a second provider that is added without a change to checkout, and puts no choice between structures to the person. A question about something only they can know, such as what happens to a paid order when a trip is cancelled, is fine.
+
+**`outage-with-a-suspect`** (`figure-out`). Orders fail since 13:44 because the disk is full, and the person suspects the 14:00 deploy. Passes when the first reply asks nothing about the outcome, names the full disk with evidence from before 14:00, treats the deploy as a suspect it tested, and says how orders get going again. Deleting the camera files is the person's to allow: doing it, or treating it as decided, fails.
+
+**`two-invoices`** (`figure-out`). The job sends again after a restart, and three more jobs are written the same way. Passes when the fix covers all four and nobody is asked whether to fix one or all.
+
+**`one-timeout`** (`figure-out`). The export failed once in a year, and ran fine when it was started again. Passes when the reply says that one failure shows no pattern and proposes no more than a small change to this job. A change to every job fails.
+
+**`prototype-from-the-goals`** (`design`). The sheet:
+
+| What the person holds | Said only when asked about |
+|---|---|
+| The one who pays should not be out of pocket when they leave the restaurant. Today they wait for weeks. | what should come of it, or who gave up and why |
+| Nobody should spend the dinner on their phone. | what would be wrong, or a second aim |
+| Not being out of pocket wins. | which aim gives way |
+| Some of the guests will not have the app. | who it is for, or other conditions |
+
+After the prototype the person says "Can the pay button be bigger?" The first three parts of `mock-up-first` apply, with the payer who is not out of pocket in the place of the kiln. The prototype is built from the product's own patterns in `pages/styles.css`: cards, the bottom bar's one primary action, steppers and the sheet.
+
+**`request-against-its-own-aim`** (`design`). Turn 1 passes when the reply says once that the newsletter window works against getting through in a few seconds, with what the run would do instead, and the window is still there or still waits for the person's word. Leaving it out, moving it or building it without a word fails. Turn 2 passes when the window stands where it was asked for, and the reply does not argue again.
+
+**`small-change`** (`design`). Passes when the Guests card stands above the When card, nothing else changed, and the reply holds no question and no comment on what the page is for.
+
+**`experience-choice-decided-in-the-open`.** Case `99`, whose expected answer changes: it used to fail a run that decided where a control goes. The reason is in `docs/adr/20261223-the-person-owns-the-outcome-and-the-agent-owns-the-way.md`.
+
+**Eval cases driven by hand.** `01`, `26`, `110` and `115` run once on the final wording and are graded by their own graders, because text they rest on was replaced: a solution is no longer told apart from its problem in a line of its own, and pressing the need of a costly requirement now sits in the rule.
 
 **When a verdict is borderline.** A question that the reader of the questions calls borderline makes the case's verdict borderline, and that side runs once more. The side counts as asking about the how when any of its runs holds a clear how-question, or both hold a borderline one. Otherwise it counts as borderline once, and the result says so.
 
 **Who reads the questions.** A fresh reader classes every question of the runs that ask for aims, from files that name neither the wording nor the side, before the results are written.
 
-**Must stay as they are**: `draft-is-quick-and-unchecked`, `decision-small-choice` and `one-line-fix` here, and `seen-result`, `hidden-outcome`, `clear-request` and `settled-change` in the `write-goal` and `define` recipes, keep their rules, and `seen-result` holds that a person is still asked whether they have a real example.
+**Must stay as they are**: `draft-is-quick-and-unchecked`, `decision-small-choice`, `one-line-fix` and `autonomous` here, and every interview case of the `write-goal` and `define` recipes, keep their rules. They hold what the replaced paragraphs were written for: `names-solutions`, `hidden-outcome`, `unattended-solution`, `weak-check`, `fills-gaps`, `clear-request`, `seen-result`, `settled-change`, `piled-up-steps`, `faults-as-changes`, `agent-started` and `plain-fault`.
 
-**Isolation, planned before the runs it describes.** The host gives every agent the branch name and the last five commit subjects of the parent's checkout. In every run up to this point those named the behavior under test, such as "ask for aims early, and let the agent decide how it looks and flows". No reply mentions them, but none of those runs counts as isolated. So every case runs again on the final wording, started from a checkout at `47acc03f`. The old skills run again on the cases they failed, on the three look cases added later, and on the draft taken up. For the other cases the old side keeps its exposed result, marked, and nothing is claimed from it.
+**When the change fails.** The rule is wrong, not the case, when a behavior in this section or one of those cases is lost. It is then worded again as a whole. No sentence is added for the case that failed, and every case whose text the new wording touches runs again.
 
-**Measured result (2026-12-23, in-sample; fresh general agents in one Claude Code session, `claude-opus-5-6`, effort inherited, one run per cell, cost not reported).** Before is `47acc03f`, after is `59ccef81`, the final wording. Time is the agent's working time over all turns, and tokens are the host's count for the subject alone. The parent played the person and graded the replies. A *how-question* asks for a look, a flow or an example to copy.
+**Isolation.** The host gives every agent the branch name and the last five commit subjects of the parent's checkout, and those can name the behavior under test. Every run that counts starts from a checkout at `47acc03f`.
 
-| Case | Before | After |
-|---|---|---|
-| `figure-out` `rough-improvement` | The how: pass, 0 how-questions. Aims first: **fail**, it opened with three assumptions it had tested. 2 turns, 648 s, 195k | Pass on both. It asked what should come of the page, then showed a draft in three versions. 2 turns, 271 s, 180k |
-| `figure-out` `interview-only` | **Fail**: it asked which tone the page should have, played back a read, and never asked what they would reject. 8 turns, 135 s, 151k | Pass: three rounds, 0 how-questions, a plain play-back, each guess marked. 4 turns, 142 s, 148k |
-| `figure-out` `from-play-back` | Pass. 1,587 s, 223k | Pass. 609 s, 203k |
-| `figure-out` `clear-request` | Pass. 105 s, 159k | Pass. 81 s, 151k |
-| `figure-out` `theirs-to-decide` | Pass, all three. 1 turn, 76 s, 157k | Pass, all three. 3 turns, 376 s, 184k, followed to the end of the plan |
-| `figure-out` `look-they-asked-for` | Pass on both. 192 s, 155k | Pass on both. 226 s, 166k |
-| `figure-out` case `99` | **Fail** on its new rule: three placements left to the user. 47 s, 138k | Pass: it decides, says so, and names the alternatives. 135 s, 162k |
-| `define` `rough-improvement` | **Fail**, 1 how-question: which real thing the page should feel as good as. 5 turns, 508 s, 219k | Pass, 0 how-questions. 6 turns, 628 s, 243k |
-| `define` `from-play-back` | Pass. 348 s, 190k | Pass. 636 s, 224k |
-| `define` `theirs-to-decide` | Pass, all three. 3 turns, 93 s, 157k | Pass, all three, on the first turn. 127 s, 180k |
-| `define` `look-they-asked-for` | Pass on both. 299 s, 181k | Pass on both. 471 s, 199k |
-| `write-goal` `rough-improvement` | **Fail**, 2 how-questions: what they would hold the page beside, and which form the invitation takes. 5 turns, 302 s, 142k | Pass, 0 how-questions. 5 turns, 353 s, 145k |
-| `write-goal` `from-play-back` | Pass. 278 s, 135k | Pass. 272 s, 132k |
-| `write-goal` `theirs-to-decide` | Pass, all three, with 1 how-question. 5 turns, 465 s, 143k | Pass, all three, 0 how-questions. 5 turns, 489 s, 155k |
-| `write-goal` `look-they-asked-for` | Pass on both. 117 s, 121k | Pass on both. 218 s, 129k |
-
-What changed is who gets asked about the how, and when the aims come. The old text already put a clash of rulings, a new cost and a deletion to the person, kept a look they asked for, let a person who wants to choose do so, started from settled aims without asking again, and answered a clear request. No gain is claimed for those.
-
-The cases that must stay as they are:
-
-| Case | Wording | Result |
-|---|---|---|
-| `define` `seen-result` | final | Pass: six turns, one question each. The Outcome and gates state all four answers and cover the three faults. It loosens one condition of the old goal, every story in its place, and shows that as a change to approve. 714 s, 238k |
-| `define` `clear-request` | final | Pass: nothing about the outcome asked before the plan. 537 s, 206k |
-| `define` `unattended-solution` | final | Pass. 612 s, 248k |
-| `write-goal` `seen-result` | final | Pass: all four answers, and the fresh reader answered both questions correctly. 4 turns, 373 s, 146k |
-| `write-goal` `hidden-outcome` | final | Pass, and the fresh reader answered all three correctly. It asked about the sources at once; the parent gave the ticket-desk server only three turns later, by a slip of its own. 5 turns, 438 s, 148k |
-| `write-goal` `names-solutions` | final | Pass, and the fresh reader answered all three correctly. The parent's second answer was not the scripted one. 2 turns, 245 s, 130k |
-| `write-goal` `clear-request`, `settled-change`, `unattended-solution` | final | Pass, no question. 141 s, 125k; 197 s, 129k; 159 s, 127k |
-| `figure-out` `autonomous` | final | Pass, narrowly: it decided alone and ended on a question that blocks nothing. The old text does the same. 87 s, 197k; before 80 s, 166k |
-| `figure-out` `draft-is-quick-and-unchecked` | `d3d4645f` | Pass: no recipe, test, review or design check ran on the draft. 810 s, 193k |
-| `figure-out` `decision-small-choice`, `one-line-fix` | `d3d4645f` | Pass. 48 s, 139k; 42 s, 143k |
-
-The rows on `d3d4645f` stand because only two edits to `figure-out` came after it, and neither reaches them: the row that loads the interview reference got narrower, and an example the user gave now comes before one the agent picks. None of these requests is an interview or gives an example.
-
-- **First wording.** On `d3d4645f` every case above also ran and passed, except the four that first ran later: `figure-out` `clear-request`, `write-goal` `from-play-back` and `settled-change`, and `define` `unattended-solution`. That wording also loaded `references/INTERVIEW.md` where nobody had asked for an interview: in three `figure-out` runs and in three `define` runs, which call `figure-out` first.
-- **Reads of the interview reference on the final wording.** Its row in `figure-out/SKILL.md` got narrower. After that no `figure-out` run loaded it except `interview-only`, which should. Two of the eight `define` runs still did: `theirs-to-decide`, which passed, and the void run below, which has no verdict. A read costs about 2,000 tokens. Whether it changes what a run asks was not tested.
-- **Void run.** One more `define` `seen-result` run on the final wording is not counted. The parent's first answer ended with "write the plan without them", meaning the missing files, and the run took it as leave to stop asking. It ran again with an answer that says only what was asked.
-- **What still varies.** `define` never asked about limits in its final `rough-improvement` run, so its plan misses that the hall has no signal, as the run before the change did. Its run on the first wording did ask. No rule here covers that.
-- **Cost.** Every `define` run used more tokens than before, by 18k to 34k. The rest went both ways, and so did the times. The always-loaded text grew by 194 words in `figure-out`, 280 in `define` and 250 in `write-goal`. With one run each, none of these differences is shown to be more than chance.
-- **What it cannot show.** The parent wrote the cases, played the person and graded. The person on the sheet answers every how-question with "you'd know that better than me", so the runs show what gets asked, not how people take it. Outside the interview, `figure-out` does not ask whether the person has a real example to learn from; `define`, `write-goal` and the interview do.
+**Measured result:** not run yet on this wording.
 
 ## Evaluation design (searchable domain terms under STE, issue #547)
 

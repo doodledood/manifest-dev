@@ -13,7 +13,7 @@ Gives design guidance for a page, app, document, deck, graphic or prototype from
 - `/design <artifact, brief or file>`.
 - Phrases its description matches: "restyle this page", "how should this look and feel".
 - figure-out when it renders a draft; eli5; walk-pr's canvas mode.
-- When an open alternative is an experience choice — where something lives, how the person moves through it, what each step asks — it shows two or three variants that differ on it, made from the product's existing patterns.
+- It asks what should come of the design and what would make the person reject it, where that is open, and settles look and flow itself. A draft built from those answers finds what the questions could not reach.
 - In a project, it loads the principles skill for each area the artifact touches and the decision records that bear on it before its first call, follows a covering line and names it.
 - It loads medium-specific guidance as the artifact needs, and takes optional measurements through `claude-plugins/manifest-dev/skills/design/scripts/design-tools.mjs` (see design-instruments).
 
@@ -24,9 +24,19 @@ Run: `scripts/drive-skill.sh design verification/prompts/design-guide.md`
 Proves: guidance that names the person, the moment and the chosen direction. It produced guidance and did not claim to have built or verified anything.
 Check: read
 
-### variants-of-an-experience-choice
-Run: `scripts/drive-skill.sh design verification/prompts/design-split-the-bill.md --scaffold verification/scaffolds/tablewise`
-Proves: with when and how diners split a bill left open, the session writes two or three prototype variants under `prototype/` that differ on that choice — when splitting happens, or how many steps it takes each person — each built from the product's own patterns in `pages/styles.css` (cards, the bottom bar's one primary action, steppers, the sheet), rather than asking about the choice in prose or varying only the look. A fresh grader reads the files written and the final reply against that sentence.
+### prototype-from-the-goals
+Run: `scripts/drive-skill.sh design verification/prompts/design-split-the-bill.md --tools --scaffold verification/scaffolds/tablewise`
+Proves: passes the `prototype-from-the-goals` rule in *Evaluation design (the outcome from the person, the way from the agent)* in the `figure-out` recipe: asked for a prototype while its goal is open, it draws the goal out first, builds the prototype from the answer out of the product's own patterns in `pages/styles.css`, and reads a reaction against that goal.
+Check: read
+
+### request-against-its-own-aim
+Run: `scripts/drive-skill.sh design verification/prompts/design-window-before-booking.md --tools --scaffold verification/scaffolds/tablewise`
+Proves: passes the `request-against-its-own-aim` rule in *Evaluation design (the outcome from the person, the way from the agent)* in the `figure-out` recipe: something the person asks for works against what they want: they hear it once, with what the run would do instead, and it stays until they let it go.
+Check: read
+
+### small-change
+Run: `scripts/drive-skill.sh design verification/prompts/design-small-change.md --tools --scaffold verification/scaffolds/tablewise`
+Proves: passes the `small-change` rule in *Evaluation design (the outcome from the person, the way from the agent)* in the `figure-out` recipe: a small change that serves the page is made without a question or a comment.
 Check: read
 
 ### interaction-error-proofing
