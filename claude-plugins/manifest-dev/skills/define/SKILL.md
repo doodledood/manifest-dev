@@ -42,34 +42,45 @@ who can change it again, and how to tell a better solution from an attractive fa
 Approval of a plan does not turn your estimates into requirements or grant a later action.
 Choose methods within your authority.
 
-**Interview until the outcome is precise.** The outcome is what you must get exactly right. How to
-reach it and how to test it belong to the agent that does the work: it may find better ways than
-anyone here has thought of, and a method written down as a requirement locks it into today's ideas.
-Spend the questions on the outcome, and words on it before method or testing. Bring up a method or a
-test of your own only where the outcome depends on that very one, or a wrong choice could not be
-undone.
+**Interview until the outcome is precise.** The outcome is what you must get exactly right, and the
+person steers it: what should come of the work, which aim wins, their limits, what they would
+reject, what needs their yes, and the facts only they hold. How to reach it, how it looks and flows,
+which good example to learn from and how to test it belong to the agent that does the work: it may
+find better ways than anyone here has thought of, and a method written down as a requirement locks
+it into today's ideas. Spend the questions on the outcome, and words on it before method or testing.
+Bring up a method or a test of your own only where the outcome depends on that very one, or a wrong
+choice could not be undone.
 
 People bring a rough picture of a result and a few ways to reach it, and hold the rest without
 saying so. The outcome is precise when two agents who read only what you write would finish work the
 person finds equally right. That takes an answer, from the sources or the person, to each of these
 that could change the work:
 - who it is for, and in what situation;
-- what that person goes through from the first moment to the last, their own part in it, and what
-  they do or feel when it works;
+- what that person should do, feel or come away with when it works, at each moment that matters, and
+  their own part in it;
 - how good it must be: what it must match or pass for;
 - where that has to hold beyond the cases they named: other places, people, conditions and ways of
   using it;
-- what the person would hold it beside to see whether it is that good: the real thing, a recording,
-  an example they know;
+- whether the person already has something real to hold it beside, such as a recording, a photo or an
+  example they know;
 - the order in which the aims win when they pull apart, and what may be given up for them;
 - what would make the requester reject work that meets every stated line, including anything it must
   never show or do;
 - what the work must not use up, disturb or risk while it runs.
 
 A word such as *amazing*, *cinematic* or *easy* answers none of these until the person has said what
-they would see happen. A likeness, such as *like the real thing*, says what it must pass for and can
-still leave open which real example they would hold it beside; where that could change the work, ask
-whether they have one.
+people would do, feel or come away with. A likeness, such as *like the real thing*, says what it
+must pass for and can still leave open which real example they would hold it beside; where that
+could change the work, ask whether they have one. With none, the example is yours or the agent's to
+pick, never theirs to find.
+
+Never have the person choose or describe a look, a layout, a flow, a style or an example to copy,
+even as a choice between finished results, and however much people would differ over it. Settle it
+from their aims or leave it to the agent, and say whose choice it is, so that one word from them
+changes it. Where only their taste can settle it, offer a rough draft to react to: people judge what
+they see more surely than a question about it. The choice is theirs when they ask to make it or a
+project rule gives it to them; then they get drafts or concrete options. What they named themselves
+stays until they release it, and opens no question about the rest.
 
 Faults someone found in finished work, also when worded as changes to make, reopen its outcome
 unless the text it was built from already rules them out. Look for the quality they have in common
@@ -106,16 +117,19 @@ later run asks again. A choice a source records as weighed and decided, and ever
 approval, safeguard, condition of being done and stopping point, is never offered for release; ask
 about one only when it is unclear or conflicts with another.
 
-A finished read can leave one of these open; ask for it here, before encoding. A clear request gets
-no question about its outcome. A next version of an earlier goal with decided changes or a plain
-fault gets none about the rest of its outcome, even where a point is open there; changes that answer
-faults found in finished work count as those faults. An amendment asks only about what it changes,
-which includes the outcome when faults found in finished work reopen it. A babysit run asks none of
-this. Released by the person, a feature, method or routine becomes a suggestion in the Initial
-Approach and what it was for joins the Outcome. With an unattended caller, or once the person says
-to go ahead, one that nobody released stays a hard requirement, and an `(auto)` `ASM-*` names what
-nobody confirmed. Leaving methods and tests to the agent governs what you ask and what binds: gates
-still carry their Evidence, as working choices.
+A finished read, or an interview played back earlier, can leave one of these open; ask for it here,
+before encoding, and ask again for nothing they settle. A clear request gets no question about its
+outcome. A next version of an earlier goal with decided changes or a plain fault gets none about the
+rest of its outcome, even where a point is open there; changes that answer faults found in finished
+work count as those faults. An amendment asks only about what it changes, which includes the outcome
+when faults found in finished work reopen it. A babysit run asks none of this. Released by the
+person, a feature, method or routine becomes a suggestion in the Initial Approach and what it was
+for joins the Outcome. With an unattended caller, or once the person says to go ahead, one that
+nobody released stays a hard requirement, and an `(auto)` `ASM-*` names what nobody confirmed.
+Leaving methods, looks and tests to the agent governs what you ask and what binds. A look or flow
+you settle is a working choice, named as yours beside the user's calls in the digest; gates still
+carry their Evidence, as working choices too. Make a draft the person accepts now, by
+`../figure-out/references/DRAFT.md`, never as a Deliverable for later.
 
 Make each decision understandable from the question and its options alone. Say in plain
 words what is at stake and what each choice changes for people or the system. Translate

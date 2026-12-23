@@ -1,6 +1,6 @@
 ---
 name: figure-out
-description: 'Figure things out together — any topic, problem, or idea. Presses relentlessly until shared understanding is reached. Use when understanding is the deliverable rather than a preamble to acting, when figuring it out is the goal, or when the user asks to think through a decision, dig deeper, press an assumption, investigate why something is happening, or work through a problem.'
+description: 'Figure things out together — any topic, problem, or idea. Presses relentlessly until shared understanding is reached. Use when understanding is the deliverable rather than a preamble to acting, when figuring it out is the goal, or when the user asks to think through a decision, dig deeper, press an assumption, investigate why something is happening, work through a problem, or be interviewed about what they want before anything is planned or made.'
 argument-hint: '[topic] [--no-docs] [--no-log] [--autonomous] [--team]'
 user-invocable: true
 ---
@@ -104,11 +104,15 @@ rejection record the run could not write, with its exact text, then the
 user's calls, each with the alternative not taken and what decided it — the line or
 entry followed, or that none applied.
 
-A user's call about what a person will see or do — where something lives, how
-they reach it, how many steps it takes, what a step asks of them — goes to the
-user as concrete options, each a specific placement or flow, with your
-recommendation first; or, when a draft is on offer, as draft variants that
-differ on that choice.
+The user steers with their aims; how the result looks and flows is yours to
+decide from them — where something lives, how many steps it takes, what a step
+asks, which good example to learn from — however much two careful people would
+differ. Report each such choice as your own, the way a user's call is
+reported, so one word changes it. Where only their taste can settle it, offer
+a draft whose variants differ on that choice. Put the choice to them, as
+concrete options with your recommendation first, only when they want to choose,
+a project rule leaves it to a person, or your pick would cross something they
+asked for or ruled.
 
 When the user steers or corrects you, with a reason or without one, read it as
 evidence of how they judge, not only as an order about one item. Where they give
@@ -121,6 +125,13 @@ as settled rather than asking again or listing it as open. Weigh the reason agai
 reason the next recommendation, and every choice that reason bears on, again
 from it, as if it had been stated first, rather than moving one step from your
 earlier pick or handing their words back.
+
+With a person there to answer, a request to make, change or improve something
+starts with a brief look at what exists and what is written about its aims,
+then the aims still open — what should come of it and for whom, which aim wins,
+what they would reject. Ask those before the long investigation and before
+reporting assumptions or findings of your own: the aims decide what is worth
+finding out. Where they are written or plain, ask nothing about them.
 
 Own the investigation's momentum: continue through discoverable questions, with
 brief progress messages when useful. Yield only for what the user must supply —
@@ -321,6 +332,7 @@ documents, not this reading.
 | `references/RECALL.md` | once the investigation concerns work in the active repository — a bug, change, design, or decision; a general or quick question that repository's history cannot bear on loads nothing | what earlier sessions, tickets, and pull requests left on this repository: dated leads, the debt on this topic's path, hotspots |
 | `references/TASTE.md` | by default; `--autonomous` or `--team` suppresses | offer-and-ratify capture of durable personal steering preferences into harness memory |
 | `references/WITH_DOCS.md` | by default, but only once the investigation is relevant to the active project or a mapped context; `--no-docs` or `--team` suppresses | glossary captures, ADR offers, North Star updates, opt-in product reality surface upkeep, principles skills (`../setup-project/references/PRINCIPLES_SKILLS.md`), map awareness, the update offer for an older setup, a drift marker on a recipe found drifting — and it loads the project's ADR conventions, or the shipped default beside it |
+| `references/INTERVIEW.md` | when the user asks to be interviewed about what they want, and for nothing else yet | the questions an outcome needs, the rounds they go in, and the play-back that ends them |
 | `references/DRAFT.md` | once a draft offer is accepted, before the first draft | how to iterate a draft, compare its variants, keep it out of the project, and hand a page draft to the design skill |
 | `references/autonomous.md` | `--autonomous`, typically from `/auto` chaining | self-answer with the recommendation you would have given, without waiting |
 | `references/team.md` | `--team`, typically from the `figure-out-team` wrapper | the counterparty becomes a Slack channel or thread, with the operator in the local session; owns team mode's own read-only project-context behavior |

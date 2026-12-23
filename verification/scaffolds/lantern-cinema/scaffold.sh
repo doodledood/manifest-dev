@@ -17,6 +17,8 @@ Wednesday, Friday and Saturday evenings.
 - `data/` holds last season's numbers and what people wrote to us.
 
 Open any page directly in a browser. `sh check.sh` checks that each page still has the ticket code.
+The booking shown in them is an example set on Tuesday 10 November 2026: read its dates against that
+day, not today's.
 EOF
 cat > web/style.css <<'EOF'
 body { margin: 0; font: 16px/1.5 Georgia, serif; color: #222; background: #fff; }

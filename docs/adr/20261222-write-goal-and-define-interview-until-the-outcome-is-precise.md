@@ -1,7 +1,7 @@
 # ADR: write-goal and define interview until the outcome is precise, and ask what a named solution is for
 
 ## Status
-Accepted; amended by 20261222-faults-found-reopen-the-outcome-and-the-interview-runs-in-rounds: faults found in finished work reopen the outcome, the interview goes in rounds until nothing likely is missing, and testing routines are asked about like other named solutions
+Accepted; amended by 20261222-faults-found-reopen-the-outcome-and-the-interview-runs-in-rounds: faults found in finished work reopen the outcome, the interview goes in rounds until nothing likely is missing, and testing routines are asked about like other named solutions; also amended by 20261223-people-steer-with-their-aims-and-the-agent-owns-how-it-looks-and-flows: questions stay off look, flow and examples to copy, which the play-back names as the agent's to choose, and figure-out can run the interview alone
 
 ## Area
 Goal setting

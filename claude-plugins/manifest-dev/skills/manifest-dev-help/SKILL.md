@@ -60,6 +60,14 @@ project needs this sequence. You can take a Read straight to `/ticket-up`, or as
 
 `/define` starts `/figure-out` first when you and the agent do not yet agree on the problem. Then it
 can ask questions until the result that you want is clear.
+
+You give the aims and the limits. The agent decides how the result looks and how it flows, because it
+usually knows more about that than you do. It tells you which choices are its own, and one word from
+you changes them. When you want to choose the look, say so.
+
+You can also ask `/figure-out` only to interview you. It asks what you want, gives your answers back
+in a few lines, and stops. You can start a draft, a Manifest or a goal from those lines.
+
 To make an existing artifact better round by round toward a goal, use `/hillclimb` from the
 tools plugin. It runs the same three steps.
 

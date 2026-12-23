@@ -34,38 +34,51 @@ When asking someone to approve a changed request or spec, show in that ask every
 move, deferral and reversal against what they requested, with its practical effect.
 """
 
-# A goal and a Manifest both stand in for the person, so both ask for the same outcome.
+# A goal, a Manifest and an interview's play-back all stand in for the person, so all three ask for
+# the same outcome.
 # See docs/adr/20261222-write-goal-and-define-interview-until-the-outcome-is-precise.md and
-# docs/adr/20261222-faults-found-reopen-the-outcome-and-the-interview-runs-in-rounds.md.
+# docs/adr/20261222-faults-found-reopen-the-outcome-and-the-interview-runs-in-rounds.md and
+# docs/adr/20261223-people-steer-with-their-aims-and-the-agent-owns-how-it-looks-and-flows.md.
 OUTCOME_INTERVIEW = """
-**Interview until the outcome is precise.** The outcome is what you must get exactly right. How to
-reach it and how to test it belong to the agent that does the work: it may find better ways than
-anyone here has thought of, and a method written down as a requirement locks it into today's ideas.
-Spend the questions on the outcome, and words on it before method or testing. Bring up a method or a
-test of your own only where the outcome depends on that very one, or a wrong choice could not be
-undone.
+**Interview until the outcome is precise.** The outcome is what you must get exactly right, and the
+person steers it: what should come of the work, which aim wins, their limits, what they would
+reject, what needs their yes, and the facts only they hold. How to reach it, how it looks and flows,
+which good example to learn from and how to test it belong to the agent that does the work: it may
+find better ways than anyone here has thought of, and a method written down as a requirement locks
+it into today's ideas. Spend the questions on the outcome, and words on it before method or testing.
+Bring up a method or a test of your own only where the outcome depends on that very one, or a wrong
+choice could not be undone.
 
 People bring a rough picture of a result and a few ways to reach it, and hold the rest without
 saying so. The outcome is precise when two agents who read only what you write would finish work the
 person finds equally right. That takes an answer, from the sources or the person, to each of these
 that could change the work:
 - who it is for, and in what situation;
-- what that person goes through from the first moment to the last, their own part in it, and what
-  they do or feel when it works;
+- what that person should do, feel or come away with when it works, at each moment that matters, and
+  their own part in it;
 - how good it must be: what it must match or pass for;
 - where that has to hold beyond the cases they named: other places, people, conditions and ways of
   using it;
-- what the person would hold it beside to see whether it is that good: the real thing, a recording,
-  an example they know;
+- whether the person already has something real to hold it beside, such as a recording, a photo or an
+  example they know;
 - the order in which the aims win when they pull apart, and what may be given up for them;
 - what would make the requester reject work that meets every stated line, including anything it must
   never show or do;
 - what the work must not use up, disturb or risk while it runs.
 
 A word such as *amazing*, *cinematic* or *easy* answers none of these until the person has said what
-they would see happen. A likeness, such as *like the real thing*, says what it must pass for and can
-still leave open which real example they would hold it beside; where that could change the work, ask
-whether they have one.
+people would do, feel or come away with. A likeness, such as *like the real thing*, says what it
+must pass for and can still leave open which real example they would hold it beside; where that
+could change the work, ask whether they have one. With none, the example is yours or the agent's to
+pick, never theirs to find.
+
+Never have the person choose or describe a look, a layout, a flow, a style or an example to copy,
+even as a choice between finished results, and however much people would differ over it. Settle it
+from their aims or leave it to the agent, and say whose choice it is, so that one word from them
+changes it. Where only their taste can settle it, offer a rough draft to react to: people judge what
+they see more surely than a question about it. The choice is theirs when they ask to make it or a
+project rule gives it to them; then they get drafts or concrete options. What they named themselves
+stays until they release it, and opens no question about the rest.
 
 Faults someone found in finished work, also when worded as changes to make, reopen its outcome
 unless the text it was built from already rules them out. Look for the quality they have in common
@@ -200,7 +213,13 @@ BLOCKS: dict[str, tuple[str, str, frozenset[str]]] = {
     "outcome-interview": (
         OUTCOME_INTERVIEW,
         "**Interview until the outcome is precise.**",
-        frozenset({f"{SKILLS}/define/SKILL.md", f"{TOOLS}/write-goal/SKILL.md"}),
+        frozenset(
+            {
+                f"{SKILLS}/define/SKILL.md",
+                f"{SKILLS}/figure-out/references/INTERVIEW.md",
+                f"{TOOLS}/write-goal/SKILL.md",
+            }
+        ),
     ),
     "users-call": (
         USERS_CALL,
