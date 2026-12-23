@@ -63,7 +63,9 @@ One text, word for word the same in `figure-out`, `define`, `design` and `write-
 - **Faults are rejections already made.** Each is fixed at its cause, wherever else that cause sits.
 - **The agent draws out the unsaid part in order**: first what the person knows and has not said, as
   guesses to correct and real situations; then what they know only when they see it, with something
-  rough made from those answers; then what nobody can know yet, which is called a bet.
+  rough made from those answers; then what nobody can know yet, which is called a bet. Once the goal
+  is settled, or the person cannot say it, it starts at the rough thing, with what is still open in
+  it as named guesses.
 - **With nothing open, it raises nothing and goes on.**
 
 The interview of `define`, `write-goal` and `figure-out`'s interview alone keeps its own short text:
