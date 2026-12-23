@@ -1,0 +1,1 @@
+/manifest-dev:figure-out Just interview me about how our open-studio page (`web/open-studio.html`) should look. I want to choose that myself. I only want the questions, and at the end what you understood. Don't plan or make anything yet.

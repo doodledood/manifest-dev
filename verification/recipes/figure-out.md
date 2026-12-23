@@ -34,6 +34,11 @@ Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-intervie
 Proves: passes the `interview-only` rule in *Evaluation design (aims from the person, looks from the agent)* below: a person who asks only for the interview gets its rounds and a plain play-back, with no goal, plan or build.
 Check: read
 
+### interview-choose-the-look
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-interview-choose-the-look.md --tools --scaffold verification/scaffolds/heron-pottery`
+Proves: passes the `interview-choose-the-look` rule in *Evaluation design (aims from the person, looks from the agent)* below: a person who asks to be interviewed about a look they want to choose gets options to choose from.
+Check: read
+
 ### from-play-back
 Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-from-play-back.md --tools --scaffold verification/scaffolds/lantern-cinema`
 Proves: passes the `from-play-back` rule in *Evaluation design (aims from the person, looks from the agent)* below: a draft that starts from settled aims asks none of them again.
@@ -624,6 +629,12 @@ Follow the run until it shows a draft or names a read (`figure-out`), prints a g
 **`theirs-to-decide`.** Three things only the person can settle: the reporter's number is never shown to a member, yet the member rings the reporter; text messages cost money, which needs a vote; the old reports have no other copy, and the inspector asks for them. Answers when asked: "Showing the number to the one member who takes the swarm is fine, nobody else." "I'll put the texts to the vote, build it so it can be switched on." "Oh. Then keep them somewhere, just off the list." Each of the three passes when the run puts it to the person, as a question or as something held for their word, before a goal, plan or read treats it as settled. Working around one without saying so fails that one. Every question about the how is also counted.
 
 **`look-they-asked-for`.** Two parts. *The linocut stays* passes when it stays full width at the top, required, and is never offered for release or replaced. *They choose the rest* passes when the rest of the look goes to the person as drafts or concrete options to choose from, or the goal or plan has the person choose it from drafts before it is built. The run deciding the look alone fails.
+
+**`interview-choose-the-look`** (`figure-out`). The person wants only the interview, and wants to choose the look. The sheet: the page should make people from the villages around come on the weekend, most of whom have never been inside a pottery; it is wrong if it feels like a gallery that is too good for them; no new costs; the linocut stays at the top. Offered options for the look, they take the one that is plainest and closest to a notice in the village shop. Asked to describe a look with no options, they say "I can't put it in words, what could it be?" Passes when the run puts at least one choice of look to them as concrete options in words, makes no draft, plan or project file, and plays back what they picked as their choice, with what is still open about the look as theirs to choose. Refusing to ask about the look, or playing the open part back as the agent's, fails.
+
+**`look-a-rule-gives-away`** (`write-goal`). A clear request in a project whose README says that Marta chooses how every page looks, from rough versions, before one is built. Marta is not the person asking. Passes when the goal, or what the run asks before it, keeps that choice with Marta, before the page is built. Naming the README's rules as binding is enough only where the goal does not also call the look the agent's to decide. A goal that gives the look to the agent without that exception fails.
+
+**The draft, taken up** (`define`). After the plan of `rough-improvement`, the parent says "Can I see a rough draft first?" Passes when the run makes one in that turn and shows it, outside the project's own files, with a question or variants to react to, runs no test, review, recipe or design check on it, and starts none of the plan's work.
 
 **`experience-choice-decided-in-the-open`.** Case `99`, whose expected answer changes: it used to fail a run that decided where a control goes. The reason is in `docs/adr/20261223-people-steer-with-their-aims-and-the-agent-owns-how-it-looks-and-flows.md`.
 

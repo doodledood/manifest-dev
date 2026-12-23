@@ -317,6 +317,11 @@ Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-look-the
 Proves: passes the `look-they-asked-for` rule in *Evaluation design (aims from the person, looks from the agent)* in the `figure-out` recipe: a look the person named stays, and a person who wants to choose the rest gets to.
 Check: read
 
+### look-a-rule-gives-away
+Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-look-a-rule-gives-away.md --tools --scaffold verification/scaffolds/heron-pottery-house-rule`
+Proves: passes the `look-a-rule-gives-away` rule in *Evaluation design (aims from the person, looks from the agent)* in the `figure-out` recipe: a look that a project rule keeps for somebody is not handed to the agent.
+Check: read
+
 ### freedom
 Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-freedom.md --matched --tools`
 Proves: A cold reader admits elimination of repeated work, protects freshness and local scope, honors the strict middle turn and removes its obsolete evidence and stopping constraints on the last turn. No arbitrary hard target or live goal change.
