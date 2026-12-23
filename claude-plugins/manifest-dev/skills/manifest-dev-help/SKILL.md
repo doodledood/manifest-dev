@@ -61,8 +61,8 @@ project needs this sequence. You can take a Read straight to `/ticket-up`, or as
 `/define` starts `/figure-out` first when you and the agent do not yet agree on the problem. Then it
 can ask questions until the result that you want is clear.
 
-You give the aims and the limits. The agent decides how the result looks and how it flows, because it
-usually knows more about that than you do. It tells you which choices are its own, and one word from
+You give the aims and the limits. The agent decides how the result looks and how it flows, so you do
+not have to design it. It tells you which choices are its own, and one word from
 you changes them. When you want to choose the look, say so.
 
 You can also ask `/figure-out` only to interview you. It asks what you want, gives your answers back

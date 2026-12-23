@@ -92,10 +92,10 @@ prompt nearly settles, instead of offering placements.
 - One more paragraph in figure-out's always-loaded spine.
 
 ## Enforced by
-partly — `tests/test_figure_out_coverage.py` keeps the coverage rows for the paragraph and the draft-variants line naming cases `99` and `100`; whether a run asks in options is judgment, measured only by drives.
+partly — `tests/test_figure_out_coverage.py` keeps the coverage row for the draft-variants line; case `99` and the paragraph it covers now hold 20261223-people-steer-with-their-aims-and-the-agent-owns-how-it-looks-and-flows, and whether a draft's variants differ on the open choice is judgment.
 
 ## Revisit when
-A rewritten `99`, or a long-session case, shows runs asking an experience choice as options no more often with the paragraph than without it; read in `claude-plugins/manifest-dev/evals/README.md` → *Seat pass and experience choices — 2026-11-02*.
+Its first condition, that a rewritten `99` shows no gain from the options paragraph, no longer applies: 20261223-people-steer-with-their-aims-and-the-agent-owns-how-it-looks-and-flows replaced that paragraph. What this record still holds has no condition of its own.
 
 ## Not decided here
 - Whether the design skill's variants should also run when no draft is on offer.

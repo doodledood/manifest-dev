@@ -56,7 +56,8 @@ that could change the work:
 - who it is for, and in what situation;
 - what that person should do, feel or come away with when it works, at each moment that matters, and
   their own part in it;
-- how good it must be: what it must match or pass for;
+- how good it must be: what people would do, feel or notice, and what it must pass for where they
+  named a likeness;
 - where that has to hold beyond the cases they named: other places, people, conditions and ways of
   using it;
 - whether the person already has something real to hold it beside, such as a recording, a photo or an
@@ -78,7 +79,7 @@ from their aims or leave it to the agent, and say whose choice it is, so that on
 changes it. Where only their taste can settle it, offer a rough draft to react to: people judge what
 they see more surely than a question about it. The choice is theirs when they ask to make it or a
 project rule gives it to them; then they get drafts or concrete options. What they named themselves
-stays until they release it, and opens no question about the rest.
+stays until they release it, and is no reason to ask how the rest should look.
 
 Faults someone found in finished work, also when worded as changes to make, reopen its outcome
 unless the text it was built from already rules them out. Look for the quality they have in common

@@ -7,7 +7,10 @@ Accepted
 define / figure-out
 
 ## Decided by
-The user, for four rulings:
+The user, for the direction, in their words: questions "should focus less on the how", the agent
+"just need to be steered towards a good rather than fed stuff", and the questions are wanted
+without a goal at the end. An agent under the user's delegation for this change, with no review,
+for the four points it read from those words, and for the rest:
 
 - The person steers: they give their aims, which aim wins, their limits, what they would reject,
   their approvals and the facts only they know. The agent decides the rest, how the result looks and
@@ -15,10 +18,9 @@ The user, for four rulings:
 - Taste is settled by a draft the person reacts to, not by asking them to describe or pick a look.
 - Aims come early: before the long investigation, not after it.
 - The interview can be had alone, with no goal or Manifest at the end of it.
-
-An agent under the user's delegation for this change, with no review, for the rest: which lines
-change, where the interview on its own lives, the cases in which a choice of look still goes to the
-person, and that asking whether they already have an example is a question of fact.
+- The rest: which lines change, where the interview on its own lives, the cases in which a choice of
+  look still goes to the person, and that asking whether they already have an example is a question
+  of fact.
 
 ## Context
 Two earlier decisions sent choices about look and flow to the person.
@@ -28,18 +30,21 @@ proposal, or asked in the abstract". 20261222-faults-found-reopen-the-outcome-an
 gave `write-goal` and `define` a list of what an outcome needs, with a point on what the person
 would hold the result beside, and had them ask in finished results the person can picture.
 
-On a real page, the interview these produced asked its person which page to model the new one on, how
-its flow should run and how it should look. The person had good answers about what the page was for,
-and none about those. The agent knows more about look and flow than most people it works for, and a
-person who is asked to design ends up feeding the agent guesses. figure-out also came to the aims
-late, after a report on assumptions of its own. And the questions were worth having without the goal,
-which was the only way to get them.
+In one redesign session, `write-goal` asked ten questions about aims and limits, and all ten were
+settled at once. Three were about the how: which of four mock-ups showed what people should leave
+with, what real thing to hold the result beside, and whether to add a feature later. The person was
+unsure on two and leaned hesitantly on one, and said that the agent is the better designer. The
+working assumption since then is that the agent knows more about look and flow than most people it
+works for, so a person who is asked to design ends up feeding it guesses. In the same session
+figure-out gathered evidence for 13 minutes before it asked about any aim, and the questions could be
+had only with a goal attached.
 
 Runs on a made-up cinema page repeated it on the skills before this change, one run each
 (`claude-opus-5-6`). `write-goal` asked what the person would hold the page beside, and how it should
 help bring a friend. `define` asked what real thing the page should feel as good as. figure-out,
-asked only to interview, asked which tone the page should have. To each of these the person could
-only say that the agent would know better.
+asked only to interview, asked which tone the page should have. The person was played from a sheet
+that answers every such question with "you'd know that better than me", so these runs show what gets
+asked, not how people answer.
 
 ## Decision
 - **What a question may be about.** The person is asked about aims, which aim wins, limits, what
@@ -93,6 +98,12 @@ Unattended runs ask nothing, and decide and flag as before.
   have wanted to choose. Naming it as the agent's own is what limits the cost.
 - A third file carries the shared interview text.
 
+## Not decided here
+- The design principle *Show rendered options for look and flow*, in this project and as the default
+  in the starter set `setup-project` offers, still has the owner choose the overall look and flow
+  from renders. It is a project rule that gives the choice to a person, so a project that holds it
+  keeps that.
+
 ## Enforced by
 partly — `tests/test_shared_blocks.py` holds the interview text the same in all three places, and
 `tests/test_figure_out_coverage.py` keeps rows for the changed lines. The `rough-improvement`,
@@ -106,6 +117,9 @@ question is about an aim or about the look stays judgment.
 - Related: narrows 20261102-experience-choices-go-to-the-user-as-options-or-variants: figure-out
   decides these choices and names them, or offers a draft, in place of sending each to the user as
   options; its draft variants and the design skill's stand
+- Related: narrows 20260924-figure-out-settles-the-artifacts-person-and-opens-visual-directions-with-variants:
+  a choice about where things live or how the person moves through it is figure-out's to make and
+  name; its variants stand
 - Related: amends 20261222-faults-found-reopen-the-outcome-and-the-interview-runs-in-rounds: the list
   of what an outcome needs leaves look, flow and the choice of example to the agent
 - Related: amends 20261222-write-goal-and-define-interview-until-the-outcome-is-precise: the

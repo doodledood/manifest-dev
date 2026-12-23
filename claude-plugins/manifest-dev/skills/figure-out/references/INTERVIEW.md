@@ -4,8 +4,8 @@ The user wants the questions and nothing else yet. The interview is the whole de
 the place of the read, its evidence and before-and-after, the offer of `/define`, and any plan, goal
 or build. `SKILL.md`'s rules on asking and on the project's direction still hold, except that a few
 questions whose answers cannot change each other may share a turn. Write no project file and offer
-no setup, record or glossary entry here, and play a choice that only a draft can settle back as open
-rather than drafting it.
+no setup, record or glossary entry here, and make no draft: where the text below offers one, or
+gives drafts or options, play that choice back as open, or as theirs to make.
 
 Look briefly at what exists and at what is written about its aims, so that no question asks for what
 is already answered. Then ask, with a line or two at most on what you looked at.
@@ -26,7 +26,8 @@ that could change the work:
 - who it is for, and in what situation;
 - what that person should do, feel or come away with when it works, at each moment that matters, and
   their own part in it;
-- how good it must be: what it must match or pass for;
+- how good it must be: what people would do, feel or notice, and what it must pass for where they
+  named a likeness;
 - where that has to hold beyond the cases they named: other places, people, conditions and ways of
   using it;
 - whether the person already has something real to hold it beside, such as a recording, a photo or an
@@ -48,7 +49,7 @@ from their aims or leave it to the agent, and say whose choice it is, so that on
 changes it. Where only their taste can settle it, offer a rough draft to react to: people judge what
 they see more surely than a question about it. The choice is theirs when they ask to make it or a
 project rule gives it to them; then they get drafts or concrete options. What they named themselves
-stays until they release it, and opens no question about the rest.
+stays until they release it, and is no reason to ask how the rest should look.
 
 Faults someone found in finished work, also when worded as changes to make, reopen its outcome
 unless the text it was built from already rules them out. Look for the quality they have in common
@@ -87,7 +88,8 @@ about one only when it is unclear or conflicts with another.
 
 When the interview is over, play the answers back in a few plain lines, in the user's own words
 where they gave them: what should come of it and for whom, the order in which the aims win, the
-limits and what would make them reject it, each thing they asked for as fixed or free, and which
+limits and what would make them reject it, where it has to hold, what needs their yes, any real
+example they have and where it is, each thing they asked for as fixed or free, and which
 lines are your guesses. How it looks and flows appears there only as left to whoever makes it, or as
 the user asked for it. Close with one line saying that a draft, a plan or a goal can start from
 these lines, and end the turn. A correction or an addition changes them, and opens new questions
