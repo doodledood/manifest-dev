@@ -20,6 +20,9 @@ not an operating-system sandbox or a claim of equal results across models.
    the scenario, scratch paths and input boundaries; it injects no skill body or specialized
    agent role. An explicit skill invocation stays in the scenario. A discovery scenario lets the
    agent choose. Keep the recipe's expected outcome outside the agent's context.
+   The brief also says that whoever wrote the request can answer the final message. Hosts tell a
+   started agent that it cannot ask anybody anything, and without that line some runs build at
+   once where a session with a person in it would ask.
    The subject and its reviewers must not inspect sibling agents or the agent inventory: some
    hosts include other scenarios' terminal replies there. A subject starts a required fresh
    reviewer with its host's own agent capability, never as a model session through a
