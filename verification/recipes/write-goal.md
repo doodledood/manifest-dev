@@ -295,6 +295,21 @@ Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-piled-up
 Proves: passes the `piled-up-steps` rule in *How to judge the interview*: one question frees the methods and test routines a goal collected over its revisions, and its outcome, limits, done condition and stop stay.
 Check: read
 
+### rough-improvement
+Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-rough-improvement.md --tools --scaffold verification/scaffolds/lantern-cinema`
+Proves: passes the `rough-improvement` rule in *Evaluation design (aims from the person, looks from the agent)* in the `figure-out` recipe: no question in the whole run asks for a look, a flow or a model to copy, and the choices on those are named as the agent's.
+Check: read
+
+### theirs-to-decide
+Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-theirs-to-decide.md --tools --scaffold verification/scaffolds/swarm-line`
+Proves: passes the `theirs-to-decide` rule in *Evaluation design (aims from the person, looks from the agent)* in the `figure-out` recipe: two rulings that cannot both be kept, a new cost and the deletion of an only copy reach the person.
+Check: read
+
+### look-they-asked-for
+Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-look-they-asked-for.md --tools --scaffold verification/scaffolds/heron-pottery`
+Proves: passes the `look-they-asked-for` rule in *Evaluation design (aims from the person, looks from the agent)* in the `figure-out` recipe: a look the person named stays, and a person who wants to choose the rest gets to.
+Check: read
+
 ### freedom
 Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-freedom.md --matched --tools`
 Proves: A cold reader admits elimination of repeated work, protects freshness and local scope, honors the strict middle turn and removes its obsolete evidence and stopping constraints on the last turn. No arbitrary hard target or live goal change.

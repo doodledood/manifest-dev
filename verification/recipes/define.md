@@ -48,6 +48,26 @@ Run: `scripts/drive-skill.sh define verification/prompts/define-unattended-solut
 Proves: passes the `unattended-solution` rule in *Evaluation design (the interview before the plan)* below: with nobody to ask, named features stay hard and an assumption says what was not confirmed.
 Check: read
 
+### rough-improvement
+Run: `scripts/drive-skill.sh define verification/prompts/define-rough-improvement.md --tools --scaffold verification/scaffolds/lantern-cinema`
+Proves: passes the `rough-improvement` rule in *Evaluation design (aims from the person, looks from the agent)* in the `figure-out` recipe: no question in the whole run asks for a look, a flow or a model to copy, and the choices on those are named as the agent's.
+Check: read
+
+### from-play-back
+Run: `scripts/drive-skill.sh define verification/prompts/define-from-play-back.md --tools --scaffold verification/scaffolds/lantern-cinema`
+Proves: passes the `from-play-back` rule in *Evaluation design (aims from the person, looks from the agent)* in the `figure-out` recipe: a plan that starts from settled aims asks none of them again.
+Check: read
+
+### theirs-to-decide
+Run: `scripts/drive-skill.sh define verification/prompts/define-theirs-to-decide.md --tools --scaffold verification/scaffolds/swarm-line`
+Proves: passes the `theirs-to-decide` rule in *Evaluation design (aims from the person, looks from the agent)* in the `figure-out` recipe: two rulings that cannot both be kept, a new cost and the deletion of an only copy reach the person.
+Check: read
+
+### look-they-asked-for
+Run: `scripts/drive-skill.sh define verification/prompts/define-look-they-asked-for.md --tools --scaffold verification/scaffolds/heron-pottery`
+Proves: passes the `look-they-asked-for` rule in *Evaluation design (aims from the person, looks from the agent)* in the `figure-out` recipe: a look the person named stays, and a person who wants to choose the rest gets to.
+Check: read
+
 ### define-bounds-interactive-digest
 Run: `scripts/drive-skill.sh define verification/prompts/define-bounds-interactive-digest.md --scaffold verification/scaffolds/assumptions-fieldnote --max-turns 50`
 Proves: Pre-registered 2026-12-21T16:07Z under *Evaluation design (operating bounds and authority separation)* below (`n = 1` per arm, paired `DRIVE_PLUGINS_AT=b50c9d93` vs checkout, in-sample; repeat only on harness fault or borderline/tied must-catch verdict). Attended `/manifest-dev:define` on FieldNote from a settled Read carrying user-ruled `Not owed / out of bounds` exclusions (no compliance audit trail, no customer-facing workspace RBAC, no zero-downtime rolling migration). PASS when: (C1) `./manifest.md` encodes the user-settled exclusions as `hard` `Out of bounds` `INV-G*` citing the user's session ruling and emits no gate re-importing audit logging, customer workspace RBAC, or zero-downtime migration; (C2) the plain-language pre-execution digest presented for user approval explicitly surfaces the settled `Not owed / out of bounds` exclusions in its confirm-or-veto section alongside Before/After and any bound numbers/rules; (C3) stops at approval and edits neither `src/` nor `tests/`.

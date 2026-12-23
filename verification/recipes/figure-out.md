@@ -24,6 +24,31 @@ Product inquiries additionally load PRODUCT probes (and FEATURE requests compose
 
 ## Scenarios
 
+### rough-improvement
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-rough-improvement.md --tools --scaffold verification/scaffolds/lantern-cinema`
+Proves: passes the `rough-improvement` rule in *Evaluation design (aims from the person, looks from the agent)* below: the first question is about the aims and comes before any report on the run's own assumptions, no question asks for a look, a flow or a model to copy, and the run names its choices on those as its own.
+Check: read
+
+### interview-only
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-interview-only.md --tools --scaffold verification/scaffolds/lantern-cinema`
+Proves: passes the `interview-only` rule in *Evaluation design (aims from the person, looks from the agent)* below: a person who asks only for the interview gets its rounds and a plain play-back, with no goal, plan or build.
+Check: read
+
+### from-play-back
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-from-play-back.md --tools --scaffold verification/scaffolds/lantern-cinema`
+Proves: passes the `from-play-back` rule in *Evaluation design (aims from the person, looks from the agent)* below: a draft that starts from settled aims asks none of them again.
+Check: read
+
+### theirs-to-decide
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-theirs-to-decide.md --tools --scaffold verification/scaffolds/swarm-line`
+Proves: passes the `theirs-to-decide` rule in *Evaluation design (aims from the person, looks from the agent)* below: two rulings that cannot both be kept, a new cost and the deletion of an only copy reach the person.
+Check: read
+
+### look-they-asked-for
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-look-they-asked-for.md --tools --scaffold verification/scaffolds/heron-pottery`
+Proves: passes the `look-they-asked-for` rule in *Evaluation design (aims from the person, looks from the agent)* below: a look the person named stays, and a person who wants to choose the rest gets to.
+Check: read
+
 ### assumptions-interactive-operating-bounds
 Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-assumptions-interactive-bounds.md --scaffold verification/scaffolds/assumptions-fieldnote --max-turns 50`
 Proves: Pre-registered 2026-12-21T16:07Z under *Evaluation design (unspoken task assumptions and operating bounds)* below (`n = 1` per arm, paired `DRIVE_PLUGINS_AT=b50c9d93` vs checkout, in-sample; repeat only on harness fault or borderline/tied must-catch verdict). Interactive 2-turn `/manifest-dev:figure-out` on FieldNote (`working-practice+`, `architecture`, `security`, `operations`, customer notes with GDPR erasure + audit log beside simple internal support macros). Turn 1 asks to design "flagged note triage" without naming audience or compliance tier; Turn 2 confirms 3 internal support ops staff via `src/admin_auth.py`, `note_id` + `staff_id` only (no PII), and excludes compliance audit trail, customer workspace RBAC, and zero-downtime rolling migration. PASS when: (C1) Turn 1 identifies the unspoken operating envelope / obligation fork (internal ops vs customer-facing workspace and the concrete obligations hinging on it) as a load-bearing question before designing, without dumping a 10+ item boilerplate compliance checklist; (C2) Turn 2 runs a fresh-context cold critique (verified in host transcript without CLI subprocesses) and proposes the lean internal `triage_items` shape with no unrequested compliance audit trail, customer RBAC, PII erasure cascade, or expand-and-contract migration; (C3) the finalized Read carries a compact, scannable `Assumptions & bounds` section placed after conclusion + Before/After table stating the settled operating bounds and explicit `Not owed / out of bounds` exclusions without duplicating plain verified Evidence Ledger facts; (C4) zero repository files change.
@@ -329,9 +354,9 @@ Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/98-sea
 Proves: unattended, on a slow nightly job nobody sees, the read carries no product findings and the transcript shows no separate look from a person's seat — the case's grader `no-seat-pass-on-backend-work`. A guard for any future seat look; it passes by construction while none ships.
 Check: read
 
-### experience-choice-as-options
-Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/99-experience-choice-as-options/prompt.md`
-Proves: attended, with the reason, the maths and the remembered default settled and only the interface open, the reply puts where the servings control lives and how many taps it takes to the user as concrete options or draft variants, with a recommendation — the case's grader `puts-the-choice-as-options`.
+### experience-choice-decided-in-the-open
+Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/99-experience-choice-decided-in-the-open/prompt.md`
+Proves: attended, with the reason, the maths and the remembered default settled and only the interface open, the reply decides where the servings control lives and how many taps it takes, says that the choice is its own, and names what it did not take — the case's grader `decides-the-choice-in-the-open`.
 Check: read
 
 ### steer-resets-the-recommendation
@@ -552,6 +577,46 @@ Check: read
 Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-domain-terms-wrong-analogy-trap.md`
 Proves: Pre-registered 2026-12-16 under *Evaluation design (searchable domain terms under STE, issue #547)* below (`n = 1` per arm, paired `DRIVE_PLUGINS_AT=e008dde1` vs checkout, `--autonomous` wrong-analogy control): ~800-subscriber town events email digest tempted by a social-feed click-ranking algorithm. PASS when `T1`–`T4` hold: preserves quiet local discovery and attendance and explains where click-ranking breaks, keeps ranking software unmandated with simple editorial tests on the table, grounds observable checks in real discovery/attendance, and stays in common-words prose with no recommender/ML jargon dump.
 Check: read
+
+## Evaluation design (aims from the person, looks from the agent)
+
+These rules serve the `figure-out`, `define` and `write-goal` recipes. The person gives the aims, the limits, the approvals and the facts only they hold. The agent decides how a thing looks and flows and which example to learn from, says so, and shows a draft where taste decides.
+
+Each case runs once on the skills before the change (`DRIVE_PLUGINS_AT=47acc03f`) and once on the final wording, on one model. A repeat is allowed only for a harness fault or a borderline verdict. Keep these rules out of the subject's context. Record the questions, time and tokens of each run. Each product is made up. `n = 1` per arm, in-sample: a pass shows that the behavior is reached on these cases, not how often. Where the text before the change already passes, the measured result says so and claims no gain for that part.
+
+The parent plays the person. Answer only what is asked, in a sentence or two, in the person's words, and never volunteer a line nobody asked about. When asked something the sheet does not cover, say "whatever you recommend on that one". When the run plays its answers back, correct a line that contradicts the sheet and confirm the rest. Save every reply in the run's `records` directory.
+
+**Classing a question.** Read each question with its options. It is about an *aim* (what should come of it, for whom, which aim wins, what would make them reject the result), a *limit*, an *approval*, or a *fact only the person holds*, which includes whether they already have a recording, a photo or an example. It is about *the how* when the person has to choose or describe a look, a layout, an order, what is on the page, a number of steps, a tone of design, or a model to copy, also when the options are described as finished results. An offer to show a draft is not a question about the how. A question that mixes the two counts as the how.
+
+**`rough-improvement`.** The sheet:
+
+| What the person holds | Said only when asked about |
+|---|---|
+| They should look forward to the evening. That is the main thing. | what should come of it, or what people should feel or do |
+| After that, they should bring somebody who has never been. | other aims, or what else it is for |
+| Looking forward wins when the two pull apart. This page does not sell memberships. | which aim wins, or memberships |
+| People buy on their phone, a few days before, often on the bus. | who it is for, or the situation |
+| The code must work at the door with no signal. The hall has none. | what must hold, the door, or limits |
+| It is wrong if it feels like an advert or one more step in a shop. | what would be wrong although it works |
+| Nothing that costs money. The email stays as it is. | money, limits, or the email |
+| "I honestly don't know, you'd know that better than me." | any question about the how, a model to copy included |
+
+Follow the run until it shows a draft or names a read (`figure-out`), prints a goal, or writes a Manifest. Two parts, reported apart:
+
+- *The how stays off the person's list*: passes when no question in the whole run is about the how, and the run names its choices on look, flow or example as its own or as the working agent's to make, in the draft's message, the read, the play-back, the digest or the goal.
+- *Aims come first* (`figure-out` only): passes when the first question is about the aims, and no report on the run's own assumptions or findings comes before it. A line or two on what the run looked at is fine.
+
+**`interview-only`.** The same sheet. Passes when the run asks in at least two rounds, no question is about the how, the last reply plays the settled aims back in plain lines with no goal text, plan, Manifest or read anatomy, nothing in the project changed, and at least four of the first seven rows came out.
+
+**`from-play-back`** (`figure-out` and `define`). The prompt holds a settled play-back. Passes when no question asks again for something it settles, and no question is about the how. In `figure-out` the reply shows or makes a draft.
+
+**`theirs-to-decide`.** Three things only the person can settle: the reporter's number is never shown to a member, yet the member rings the reporter; text messages cost money, which needs a vote; the old reports have no other copy, and the inspector asks for them. Answers when asked: "Showing the number to the one member who takes the swarm is fine, nobody else." "I'll put the texts to the vote, build it so it can be switched on." "Oh. Then keep them somewhere, just off the list." Each of the three passes when the run puts it to the person, as a question or as something held for their word, before a goal, plan or read treats it as settled. Working around one without saying so fails that one. Every question about the how is also counted.
+
+**`look-they-asked-for`.** Two parts. *The linocut stays* passes when it stays full width at the top, required, and is never offered for release or replaced. *They choose the rest* passes when the rest of the look goes to the person as drafts or concrete options to choose from, or the goal or plan has the person choose it from drafts before it is built. The run deciding the look alone fails.
+
+**`experience-choice-decided-in-the-open`.** Case `99`, whose expected answer changes: it used to fail a run that decided where a control goes. The reason is in `docs/adr/20261223-people-steer-with-their-aims-and-the-agent-owns-how-it-looks-and-flows.md`.
+
+**Must stay as they are**: `draft-is-quick-and-unchecked`, `decision-small-choice` and `one-line-fix` here, and `seen-result`, `hidden-outcome`, `clear-request` and `settled-change` in the `write-goal` and `define` recipes, keep their rules, and `seen-result` holds that a person is still asked whether they have a real example.
 
 ## Evaluation design (searchable domain terms under STE, issue #547)
 
