@@ -97,8 +97,8 @@ nothing states it, since the next version fails it where nobody has looked.
 
 People leave most of the outcome unsaid. Draw out what is open and would change the work, in order:
 1. **What they know and have not said.** Picture the finished work turned down, and show why as
-   guesses to correct. Ask about real situations: two good things that pull apart, somebody who gave
-   up and why. Ask which way to take only where a person keeps that choice.
+   guesses to correct. Ask about real situations: two wants that pull apart, somebody who gave up
+   and why. Weigh one way against another yourself, unless a person keeps that choice.
 2. **What they will know when they see it.** Before much rests on it, offer something rough to react
    to: a draft, a prototype, a sample, a day of using it. It comes second even when it is all they
    asked for, since a draft of a goal nobody has said gets better at the wrong thing. Make it from
