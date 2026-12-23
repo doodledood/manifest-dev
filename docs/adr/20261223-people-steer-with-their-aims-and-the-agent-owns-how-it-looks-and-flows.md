@@ -8,19 +8,16 @@ define / figure-out
 
 ## Decided by
 The user, for the direction, in their words: questions "should focus less on the how", the agent
-"just need to be steered towards a good rather than fed stuff", and the questions are wanted
-without a goal at the end. An agent under the user's delegation for this change, with no review,
-for the four points it read from those words, and for the rest:
+"just need to be steered towards a good rather than fed stuff". An agent under the user's delegation
+for this change, with no review, for the three points it read from those words, and for the rest:
 
 - The person steers: they give their aims, which aim wins, their limits, what they would reject,
   their approvals and the facts only they know. The agent decides the rest, how the result looks and
   flows included, and says which choices are its own.
 - Taste is settled by a draft the person reacts to, not by asking them to describe or pick a look.
 - Aims come early: before the long investigation, not after it.
-- The interview can be had alone, with no goal or Manifest at the end of it.
-- The rest: which lines change, where the interview on its own lives, the cases in which a choice of
-  look still goes to the person, and that asking whether they already have an example is a question
-  of fact.
+- The rest: which lines change, the cases in which a choice of look still goes to the person, and
+  that asking whether they already have an example is a question of fact.
 
 ## Context
 Two earlier decisions sent choices about look and flow to the person.
@@ -36,8 +33,7 @@ with, what real thing to hold the result beside, and whether to add a feature la
 unsure on two and leaned hesitantly on one, and said that the agent is the better designer. The
 working assumption since then is that the agent knows more about look and flow than most people it
 works for, so a person who is asked to design ends up feeding it guesses. In the same session
-figure-out gathered evidence for 13 minutes and asked nothing, until the person stopped it, and the
-questions could be had only with a goal attached.
+figure-out gathered evidence for 13 minutes and asked nothing, until the person stopped it.
 
 Runs on a made-up cinema page repeated it on the skills before this change, one run each
 (`claude-opus-5-6`). `write-goal` asked what the person would hold the page beside, and how it should
@@ -64,9 +60,6 @@ asked, not how people answer.
 - **Aims before the investigation.** Asked to make, change or improve something, figure-out looks
   briefly at what exists and what is written about its aims, and asks about those still open before
   the long investigation and before reporting findings of its own.
-- **The interview alone is figure-out's.** Its description and a reference that loads only then
-  (`references/INTERVIEW.md`) carry the interview text `write-goal` and `define` share. It ends on a
-  few plain lines that a draft, a plan or a goal starts from.
 
 Unchanged: the interview starts without being asked for, goes in rounds and ends on the question of
 what would still be wrong. A clear request gets no question. Spending, publishing, an act that
@@ -78,12 +71,6 @@ Unattended runs ask nothing, and decide and flag as before.
   has to read and weigh a design question before handing it back.
 - **Decide the look and say nothing**: fewest words — Not chosen: a person who would have picked
   otherwise finds out from the finished work, which is the fault the 2026-11-02 record answered.
-- **A skill of its own for the interview**: easy to find by name — Not chosen: a new ability is
-  reached through the core skills or as an optional extra
-  (20261013-new-capabilities-live-inside-the-four-workflow-entry-points), and figure-out already
-  starts from a person who cannot yet state what they want.
-- **Put the interview alone in `write-goal`**, which already runs one — Not chosen: that skill ends
-  in a goal, and it ships in a plugin many projects do not install.
 
 ## Consequences
 
@@ -95,7 +82,6 @@ Unattended runs ask nothing, and decide and flag as before.
 - A person with firm taste who does not say so meets the agent's pick before their own.
 - Agents tend to miss which calls are the person's, so a look can still be settled that they would
   have wanted to choose. Naming it as the agent's own is what limits the cost.
-- A third file carries the shared interview text.
 
 ## Not decided here
 - The design principle *Show rendered options for look and flow*, in this project and as the default
@@ -113,6 +99,7 @@ question is about an aim or about the look stays judgment.
 ## Source
 - Session: an unattended run on https://github.com/doodledood/manifest-dev/issues/568, which carries
   the user's words and an agent's reading of them
+- Related: 20261223-the-interview-alone-is-reached-through-figure-out
 - Related: narrows 20261102-experience-choices-go-to-the-user-as-options-or-variants: figure-out
   decides these choices and names them, or offers a draft, in place of sending each to the user as
   options; its draft variants and the design skill's stand

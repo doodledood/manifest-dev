@@ -1,7 +1,7 @@
 # ADR: An experience choice goes to the user as concrete options or variants, and a reason given in reply resets the recommendation
 
 ## Status
-Accepted; amended by 20261102-figure-out-reads-a-steer-for-the-reason-behind-it: the sentence on an answer with an aim or a reason now covers every steer, with or without a reason; an unexplained one is read for the reason the session infers; narrowed by 20261106-a-climb-runs-without-a-person-choosing-by-default: inside a hill-climb's rounds, by default, the measure makes these choices, and the report shows each beside the version it beat; narrowed by 20261223-people-steer-with-their-aims-and-the-agent-owns-how-it-looks-and-flows: figure-out settles these choices from the user's aims and names them as its own, or offers a draft, and asks only when the user wants to choose, named the look, or a project rule gives it to them
+Accepted; amended by 20261102-figure-out-reads-a-steer-for-the-reason-behind-it: the sentence on an answer with an aim or a reason now covers every steer, with or without a reason; an unexplained one is read for the reason the session infers; narrowed by 20261106-a-climb-runs-without-a-person-choosing-by-default: inside a hill-climb's rounds, by default, the measure makes these choices, and the report shows each beside the version it beat; narrowed by 20261223-people-steer-with-their-aims-and-the-agent-owns-how-it-looks-and-flows: figure-out settles these choices from the user's aims and names them as its own, or offers a draft, and asks only when the user wants to choose, a project rule gives the choice to a person, or its pick would cross something the user asked for or ruled
 
 ## Area
 figure-out

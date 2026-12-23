@@ -38,7 +38,8 @@ move, deferral and reversal against what they requested, with its practical effe
 # the same outcome.
 # See docs/adr/20261222-write-goal-and-define-interview-until-the-outcome-is-precise.md and
 # docs/adr/20261222-faults-found-reopen-the-outcome-and-the-interview-runs-in-rounds.md and
-# docs/adr/20261223-people-steer-with-their-aims-and-the-agent-owns-how-it-looks-and-flows.md.
+# docs/adr/20261223-people-steer-with-their-aims-and-the-agent-owns-how-it-looks-and-flows.md and
+# docs/adr/20261223-the-interview-alone-is-reached-through-figure-out.md.
 OUTCOME_INTERVIEW = """
 **Interview until the outcome is precise.** The outcome is what you must get exactly right, and the
 person steers it: what should come of the work, which aim wins, their limits, what they would
