@@ -20,6 +20,7 @@ Fixed before running the first drive (2026-12-02; extended 2026-12-06 for paired
 - **Measure:** parent grading of each run's actual session record, reply, and scratch repository state against every numbered clause in each scenario's `Proves` section below.
 - **Run count:** one run per scenario (`live-app`, `focused-clean`, `discovery`, and `no-live-sources`) on `HEAD` for single-arm wrapper verification; for `self-blamed-slips` (must-catch) and `focused-clean` (stay-quiet), paired `DRIVE_PLUGINS_AT=main` vs `HEAD` (`n = 1` per arm, in-sample).
 - **Stop / add-more rule:** settle on one run per arm when the pair settles cleanly; add a run on borderline verdicts or harness faults (reported separately), or record zero binary headroom honestly as a non-discriminating coverage proxy where a must-catch case passes on both arms.
+- **Result of `focused-clean` (2026-12-23):** in the `figure-out` recipe, *Evaluation design (the outcome from the person, the way from the agent)*.
 
 ## Scenarios
 
