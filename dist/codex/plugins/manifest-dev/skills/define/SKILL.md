@@ -105,11 +105,11 @@ working choices named in the digest. An amendment or a next version asks about t
 where it changes it, as faults do that share a quality nobody stated, and a babysit run asks
 nothing. A feature, method or routine the person lets go of becomes a suggestion in the Initial
 Approach, and what it was for joins the Outcome; one they want for itself is required, and its gate
-says so, so that no later run asks again. With an unattended caller, or once they say to go ahead,
-what nobody let go of stays a hard requirement, and an `(auto)` `ASM-*` names what nobody confirmed.
-When they take up your offer of a draft, make it now, by `../figure-out/references/DRAFT.md` and the
-draft rules in `../figure-out/SKILL.md`; a Deliverable holds a draft only where they asked for one,
-or a person is to choose from drafts later.
+says so, so no later run asks again. With an unattended caller, or once they say to go ahead, what
+nobody let go of stays a hard requirement, and an `(auto)` `ASM-*` names what nobody confirmed. When
+they take up your offer of a draft, make it now, by `../figure-out/references/DRAFT.md` and the draft
+rules in `../figure-out/SKILL.md`; a Deliverable holds a draft only where they asked for one, or a
+person chooses from drafts later.
 
 Make each decision understandable from the question and its options alone. Say in plain
 words what is at stake and what each choice changes for people or the system. Translate
