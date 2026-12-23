@@ -35,6 +35,12 @@ working assumption since then is that the agent knows more about look and flow t
 works for, so a person who is asked to design ends up feeding it guesses. In the same session
 figure-out gathered evidence for 13 minutes and asked nothing, until the person stopped it.
 
+A second session with the same person, on another project, repeated the first part. Asked to choose
+between layouts, they answered "not sure" and "focus on OUTCOMES and GOALS im not a designer". They
+could answer questions about a real situation, about two good aims that compete, and about what went
+wrong for somebody who stopped using the thing. Asked what felt off in a draft, they named things
+they would reject that no question had reached.
+
 Runs on a made-up cinema page repeated it on the skills before this change, one run each
 (`claude-opus-5-6`). `write-goal` asked what the person would hold the page beside, and how it should
 help bring a friend. `define` asked what real thing the page should feel as good as. figure-out,
@@ -46,12 +52,18 @@ asked, not how people answer.
 - **What a question may be about.** The person is asked about aims, which aim wins, limits, what
   would make them reject the result, approvals and facts only they hold. They are never made to
   choose or describe a look, a layout, a flow, a tone of design or an example to copy, also when the
-  choice is put as finished results.
+  choice is put as finished results. The same holds for the means by which the result reaches an
+  aim, such as what a page offers its visitors: an earlier wording left that out, and a run on it
+  asked which means the person preferred.
+- **Ask about the aim beneath.** Where the person could reject the finished work over such a choice,
+  the question is about the aim it serves, put as a real situation: which of two good things gives
+  way, or what went wrong for somebody who stopped using it.
 - **The agent decides those in the open.** It settles them from the aims, names each as its own, and
   one word from the person changes it. The reason of the 2026-11-02 record stands: the choice is
   neither silent nor asked in the abstract. What changes is who makes it.
 - **A draft settles taste.** Where only the person's taste can decide, the agent offers a rough
-  draft, with variants that differ on that choice.
+  draft, with variants that differ on that choice, and asks what feels off or is missing in it, not
+  only which one they take. Each thing they name is an aim or a limit to keep.
 - **The person can still have it.** The choice is theirs when they ask to choose, when they named the
   look themselves, when a project rule gives it to them, or when the agent's pick would cross
   something they asked for or ruled. A look they asked for stays until they release it. A choice that
@@ -85,10 +97,9 @@ Unattended runs ask nothing, and decide and flag as before.
   have wanted to choose. Naming it as the agent's own is what limits the cost.
 
 ## Not decided here
-- The design principle *Show rendered options for look and flow*, in this project and as the default
-  in the starter set `setup-project` offers, still has the owner choose the overall look and flow
-  from renders. It is a project rule that gives the choice to a person, so a project that holds it
-  keeps that.
+- The starter design line *Show rendered options for look and flow*, which `setup-project` offers to
+  projects, has the owner choose the overall look and flow from renders. It is a project rule that
+  gives the choice to a person, so a project that holds it keeps that.
 
 ## Enforced by
 partly — `tests/test_shared_blocks.py` holds the interview text the same in all three places, and
