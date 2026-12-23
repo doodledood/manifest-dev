@@ -31,13 +31,13 @@ gave `write-goal` and `define` a list of what an outcome needs, with a point on 
 would hold the result beside, and had them ask in finished results the person can picture.
 
 In one redesign session, `write-goal` asked ten questions about aims and limits, and all ten were
-settled at once. Three were about the how: which of four mock-ups showed what people should leave
+settled at once. Three more were about the how: which of four mock-ups showed what people should leave
 with, what real thing to hold the result beside, and whether to add a feature later. The person was
 unsure on two and leaned hesitantly on one, and said that the agent is the better designer. The
 working assumption since then is that the agent knows more about look and flow than most people it
 works for, so a person who is asked to design ends up feeding it guesses. In the same session
-figure-out gathered evidence for 13 minutes before it asked about any aim, and the questions could be
-had only with a goal attached.
+figure-out gathered evidence for 13 minutes and asked nothing, until the person stopped it, and the
+questions could be had only with a goal attached.
 
 Runs on a made-up cinema page repeated it on the skills before this change, one run each
 (`claude-opus-5-6`). `write-goal` asked what the person would hold the page beside, and how it should
@@ -88,8 +88,7 @@ Unattended runs ask nothing, and decide and flag as before.
 ## Consequences
 
 ### Positive
-- Questions go to what only the person can answer, and an answer of "you'd know better" stops being
-  the usual one.
+- Questions go to what only the person can answer.
 - What the person sees first about look and flow is a choice they can change with a word, or a draft.
 
 ### Negative
@@ -113,7 +112,7 @@ question is about an aim or about the look stays judgment.
 
 ## Source
 - Session: an unattended run on https://github.com/doodledood/manifest-dev/issues/568, which carries
-  the rulings
+  the user's words and an agent's reading of them
 - Related: narrows 20261102-experience-choices-go-to-the-user-as-options-or-variants: figure-out
   decides these choices and names them, or offers a draft, in place of sending each to the user as
   options; its draft variants and the design skill's stand

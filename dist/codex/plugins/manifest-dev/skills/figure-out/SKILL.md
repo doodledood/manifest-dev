@@ -106,7 +106,7 @@ entry followed, or that none applied.
 
 The user steers with their aims; how the result looks and flows is yours to
 decide from them — where something lives, how many steps it takes, what a step
-asks, which good example to learn from where they have none — however much two
+asks, which good example to learn from unless they gave one — however much two
 careful people would differ. Report each such choice as your own, the way a
 user's call is reported, so one word changes it. Where only their taste can
 settle it, offer a draft whose variants differ on that choice. Put the choice to

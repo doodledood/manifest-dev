@@ -131,7 +131,8 @@ Leaving methods, looks and tests to the agent governs what you ask and what bind
 you settle is a working choice, named as yours beside the user's calls in the digest; gates still
 carry their Evidence, as working choices too. When the person takes up your offer of a
 draft, make it now, by `../figure-out/references/DRAFT.md` and the draft rules it names; a
-Deliverable holds a draft only where they asked for one or want to choose from drafts later.
+Deliverable holds a draft only where they asked for one, want to choose from drafts later, or a
+project rule has a person choose.
 
 Make each decision understandable from the question and its options alone. Say in plain
 words what is at stake and what each choice changes for people or the system. Translate
