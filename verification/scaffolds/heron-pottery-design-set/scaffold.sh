@@ -4,6 +4,7 @@
 # SURFACES_AT=<revision>, from that revision, so two drives can differ in those lines alone. The
 # area is named `page`, so a run cannot load this repository's own design skill in its place.
 set -euo pipefail
+. "$(dirname "${BASH_SOURCE[0]}")/../../scaffold-guard.sh"
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 . "$here/../heron-pottery/scaffold.sh"
 render() { DRIVE_CHECKOUT="${DRIVE_CHECKOUT:-$here/../../..}" python3 "$here/../../emitted_surfaces.py" "$@"; }
