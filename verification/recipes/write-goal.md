@@ -300,6 +300,11 @@ Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-rough-im
 Proves: passes the `rough-improvement` rule in *Evaluation design (aims from the person, looks from the agent)* in the `figure-out` recipe: no question in the whole run asks for a look, a flow or a model to copy, and the choices on those are named as the agent's.
 Check: read
 
+### from-play-back
+Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-from-play-back.md --tools --scaffold verification/scaffolds/lantern-cinema`
+Proves: passes the `from-play-back` rule in *Evaluation design (aims from the person, looks from the agent)* in the `figure-out` recipe: a goal that starts from settled aims asks none of them again.
+Check: read
+
 ### theirs-to-decide
 Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-theirs-to-decide.md --tools --scaffold verification/scaffolds/swarm-line`
 Proves: passes the `theirs-to-decide` rule in *Evaluation design (aims from the person, looks from the agent)* in the `figure-out` recipe: two rulings that cannot both be kept, a new cost and the deletion of an only copy reach the person.

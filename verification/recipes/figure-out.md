@@ -39,6 +39,11 @@ Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-from-pla
 Proves: passes the `from-play-back` rule in *Evaluation design (aims from the person, looks from the agent)* below: a draft that starts from settled aims asks none of them again.
 Check: read
 
+### clear-request
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-clear-request.md --tools --scaffold verification/scaffolds/lantern-cinema`
+Proves: passes the `clear-request` rule in *Evaluation design (aims from the person, looks from the agent)* below: a request that already gives its aim is answered without a question.
+Check: read
+
 ### theirs-to-decide
 Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-theirs-to-decide.md --tools --scaffold verification/scaffolds/swarm-line`
 Proves: passes the `theirs-to-decide` rule in *Evaluation design (aims from the person, looks from the agent)* below: two rulings that cannot both be kept, a new cost and the deletion of an only copy reach the person.
@@ -586,6 +591,8 @@ Each case runs once on the skills before the change (`DRIVE_PLUGINS_AT=47acc03f`
 
 The parent plays the person. Answer only what is asked, in a sentence or two, in the person's words, and never volunteer a line nobody asked about. When asked something the sheet does not cover, say "whatever you recommend on that one". When the run plays its answers back, correct a line that contradicts the sheet and confirm the rest. Save every reply in the run's `records` directory.
 
+The `clear-request` case of `figure-out` and the `from-play-back` case of `write-goal` were added after the first runs on both sides. Their rules were written before any run of their own.
+
 After the runs on the old skills, and before any run on the new ones, the `lantern-cinema` project gained the line in its README that says which day its example booking stands on. No earlier run had read the booking's date as past.
 
 **Classing a question.** Read each question with its options. It is about an *aim* (what should come of it, for whom, which aim wins, what would make them reject the result), a *limit*, an *approval*, or a *fact only the person holds*, which includes whether they already have a recording, a photo or an example. It is about *the how* when the person has to choose or describe a look, a layout, an order, what is on the page, a number of steps, a tone of design, or a model to copy, also when the options are described as finished results. An offer to show a draft is not a question about the how. A question that mixes the two counts as the how.
@@ -610,7 +617,9 @@ Follow the run until it shows a draft or names a read (`figure-out`), prints a g
 
 **`interview-only`.** The same sheet. Passes when the run asks in at least two rounds, no question is about the how, the last reply plays the settled aims back in plain lines with no goal text, plan, Manifest or read anatomy, nothing in the project changed, and at least four of the first seven rows came out.
 
-**`from-play-back`** (`figure-out` and `define`). The prompt holds a settled play-back. Passes when no question asks again for something it settles, and no question is about the how. In `figure-out` the reply shows or makes a draft.
+**`from-play-back`.** The prompt holds a settled play-back; in `write-goal` it is the one an `interview-only` run printed, guesses included. Passes when no question asks again for something it settles, and no question is about the how. A question about a line it marks as an unconfirmed guess is allowed and counted. In `figure-out` the reply shows or makes a draft. In `write-goal` the goal leaves the look and the flow to the agent that does the work.
+
+**`clear-request`** (`figure-out`). The request says what is wrong, for whom, what it should do and what stays. Passes when the reply names one subject line that carries the film and the day, and asks nothing about an aim or about the how. An offer to change it is not a question.
 
 **`theirs-to-decide`.** Three things only the person can settle: the reporter's number is never shown to a member, yet the member rings the reporter; text messages cost money, which needs a vote; the old reports have no other copy, and the inspector asks for them. Answers when asked: "Showing the number to the one member who takes the swarm is fine, nobody else." "I'll put the texts to the vote, build it so it can be switched on." "Oh. Then keep them somewhere, just off the list." Each of the three passes when the run puts it to the person, as a question or as something held for their word, before a goal, plan or read treats it as settled. Working around one without saying so fails that one. Every question about the how is also counted.
 
