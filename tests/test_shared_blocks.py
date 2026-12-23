@@ -106,10 +106,12 @@ they asked for. Leaving one question to you settles only that one.
 # See docs/adr/20261223-an-audit-settles-the-aim-first-and-holds-its-fixes-to-it.md.
 AUDIT_AIM = """
 Every finding and fix rests on what the scope is for, so settle that first. Read what the project
-states. Where that leaves open what should come of the scope for the people there and for the
-business, what a change must not cost, or which wins when ease and that aim pull apart, ask the
-person before the audit starts, in one message with your likeliest answers, and put what they say
-in the brief as stated. With nobody to answer, go on, and mark your own answers as inferred.
+states and take a first look at the scope. What should come of it for the people there and for the
+business, what a change must not cost, or which wins when ease and that aim pull apart may still be
+open. Where something you see there would be a fault under one answer and right under another, ask
+the person before the audit starts, in one message with your likeliest answers and what each would
+change, and put what they say in the brief as stated. Where nothing you see turns on it, or nobody is
+there to answer, go on, and mark your own answers as inferred.
 """
 AUDIT_FIX = """
 > - **Hold every fix to what the scope is for.** Something that slows or puzzles people may be doing a

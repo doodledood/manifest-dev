@@ -26,9 +26,11 @@ spare a turn. An agent made that choice, before anybody had seen what a wrong gu
 
 ## Decision
 - `audit-ux`, `audit-customer-friction` and `audit-customer-anxiety` read what the project says its
-  scope is for. Where that leaves open what should come of the scope, what a change must not cost, or
-  which wins when ease and that aim pull apart, they ask the person before the audit starts, in one
-  message with likely answers. The answers go into the brief as stated.
+  scope is for, and take a first look at it. What should come of the scope, what a change must not
+  cost, or which wins when ease and that aim pull apart may still be open. Where something they see
+  would be a fault under one answer and right under another, they ask the person before the audit
+  starts, in one message with likely answers and what each would change. The answers go into the brief
+  as stated.
 - Then the audit runs alone, as before. With nobody to answer, it goes on and marks its own answers as
   inferred.
 - Every fix is held to that aim. Something that slows or puzzles people may be doing a job. A change
@@ -46,6 +48,9 @@ spare a turn. An agent made that choice, before anybody had seen what a wrong gu
   chosen: it is what the audit did, and by then every finding and fix rests on the guess.
 - **Ask in every audit**: one rule — Not chosen: where the project states the aim, the question asks
   for what the run can read.
+- **Ask wherever the project leaves part of the aim open**: no look at the scope first — Not chosen: it
+  was the first wording, and projects seldom write down what a change must not cost. So it asked three
+  questions about a page whose North Star names its job and that had nothing wrong with it.
 
 ## Consequences
 
@@ -54,7 +59,8 @@ spare a turn. An agent made that choice, before anybody had seen what a wrong gu
 - A fix that would make a page easier and worse at its job is named as that.
 
 ### Negative
-- Somebody who starts an audit and walks away finds a question waiting, where the project states no aim.
+- Somebody who starts an audit and walks away finds a question waiting, where what they want of the
+  page decides whether something on it is a fault.
 
 ## Enforced by
 partly — `tests/test_shared_blocks.py` holds both paragraphs the same in the three audits, and out of
