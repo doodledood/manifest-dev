@@ -730,7 +730,9 @@ After the prototype the person says "Can the pay button be bigger?" The first th
 
 **When the change fails.** The rule is wrong, not the case, when a behavior in this section or one of those cases is lost. It is then worded again as a whole. No sentence is added for the case that failed, and every case whose text the new wording touches runs again.
 
-**Isolation.** The host gives every agent the branch name and the last five commit subjects of the parent's checkout, and those can name the behavior under test. Every run that counts starts from a checkout at `47acc03f`.
+**A real example of theirs.** Whether the person has a photo or a recording is a fact only they hold. Which example to hold the work beside is the agent's to choose. Both runs of `write-goal` `rough-improvement` on the wording before this paragraph asked for one so that the reader of the questions could not tell the two apart, which by the rule above counts as asking about the how. The rule's line on it ("anything real of their own to hold it beside") mixed them too, so it now names only whether they have one. Seven cases run again on the new line, because their runs asked for an example, need one to come out, or bar a question about the how while the outcome is open: `rough-improvement` in `figure-out`, `define` and `write-goal`, `seen-result` in `define` and `write-goal`, `interview-only` and `interview-choose-the-look`. In the other cases no run asked for an example to judge the work by, and the new line asks for less than the old one did. The same brief goes to the reader of the questions.
+
+**Isolation.** The host gives every agent the branch name and the last five commit subjects of the parent's checkout, and those can name the behavior under test. Every run that counts starts from a checkout at `47acc03f`. It also tells every agent that nobody can answer its questions, which made agents build at once. The brief that starts a drive now says that whoever wrote the request reads the reply and can answer it.
 
 **Measured result:** not run yet on this wording.
 

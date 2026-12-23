@@ -46,7 +46,7 @@ Choose methods within your authority.
 would make them reject it:
 - who it is for, and what they do, feel or come away with at each moment that matters;
 - how good it must be, and what it must pass for where they named a likeness;
-- anything real of their own to hold it beside, such as a recording or a photo;
+- whether they have something real of their own that shows it, such as a recording or a photo;
 - where it must hold beyond the cases named: other places, people, conditions, ways of using it;
 - which aim gives way when two pull apart;
 - what the work must never do, use up, disturb or risk, what needs whose approval, when it counts as
