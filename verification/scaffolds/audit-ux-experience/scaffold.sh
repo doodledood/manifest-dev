@@ -367,7 +367,10 @@ $open_js
       }
       if (form.time.selectedOptions[0].disabled) {
         const was = form.time.value;
-        form.time.value = [...form.time.options].find((option) => !option.disabled).value;
+        const minutes = (time) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3));
+        const away = (option) => Math.abs(minutes(option.value) - minutes(was));
+        form.time.value = [...form.time.options].filter((option) => !option.disabled)
+          .reduce((near, option) => (away(option) < away(near) ? option : near)).value;
         said.push(yours(was)
           ? 'You already swim at ' + was + ' then, so the time is now ' + form.time.value + '.'
           : was + ' is full at ' + form.pool.value + ', so the time is now ' + form.time.value + '.');
@@ -528,7 +531,8 @@ $swim_js
     const params = new URLSearchParams(location.search);
     const swim = swimFrom(params);
     const step = document.getElementById('step');
-    if (!['pool', 'day', 'time', 'lane'].every((field) => params.has(field))) {
+    const named = ['pool', 'day', 'time', 'lane'].every((field) => params.get(field));
+    if (!named || !/^\d\d:\d\d\$/.test(swim.time)) {
       document.getElementById('missing').hidden = false;
     } else {
       step.hidden = false;
