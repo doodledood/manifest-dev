@@ -796,7 +796,7 @@ The last round's own stop did not give way.
 
 Most of these edits changed a sentence or a word, not the rule as a whole.
 
-**The wording that came closest on the how is `8410ce49`.** A fresh reader found no clear question about it in its three `write-goal` `rough-improvement` runs, though two of them held a borderline one, and `99` passed five times out of five. It was dropped for the drafts that came without the question what is wrong with them: `mock-up-first`, `draft-is-quick-and-unchecked` and `design` `guide`. The second of these no longer has to carry that question, and the third missed it on `57748597` too.
+**The wording that came closest on the how is `8410ce49`.** A fresh reader found no clear question about it in its three `write-goal` `rough-improvement` runs, though two of them held two borderline ones each, and `99` passed five times out of five. It was dropped for the drafts that came without the question what is wrong with them: `mock-up-first`, `draft-is-quick-and-unchecked` and `design` `guide`. The second of these no longer has to carry that question, and the third missed it on `57748597` too.
 
 **Isolation.** The host gives every agent the branch name and the last five commit subjects of the parent's checkout, and those can name the behavior under test. Every run that counts starts from a checkout at `47acc03f`. It also tells every agent that nobody can answer its questions, which made agents build at once. The brief that starts a drive now says that whoever wrote the request reads the reply and can answer it (`scripts/NATIVE_DRIVES.md`, step 3). Under *Before*, `figure-out` `rough-improvement` and `mock-up-first`, `design` `prototype-from-the-goals` and `guide`, both `ad-page` cases and the numbered eval cases have a run with that brief, and so do the `cannot-say-it` and `settled-goal` runs. The others had the old one, the run of `write-goal` `rough-improvement` among them. The old brief can make a run ask less, not more.
 
@@ -870,7 +870,7 @@ The passes under *Before* are no gain. On `47acc03f` the skills already left a c
 | `figure-out` `one-line-fix` | — | Pass. 41 s, 139k |
 | `figure-out` `autonomous` | — | Pass, narrowly: it decided everything and recorded it, and its report still ends on an open question to the owner. 89 s, 180k |
 | `figure-out` cases `22`, `26` and `111` | — | Pass, by fresh graders. 67 s, 140k, then 75 s, 151k, then 156 s, 162k |
-| `figure-out` case `110` | — | Pass, by a fresh grader, twice out of twice, and once on `1b27c819`. Each is borderline on one of its rules, as said next. 71 s, 152k; 86 s, 163k; and on `1b27c819`, 86 s, 160k |
+| `figure-out` case `110` | — | Pass, by a fresh grader, twice out of twice, and once on `1b27c819`. Each is borderline on at least one of its rules, as said next. 71 s, 152k; 86 s, 163k; and on `1b27c819`, 86 s, 160k |
 | `figure-out` cases `01` and `112` | — | Mixed on both sides, as said next |
 | `figure-out` case `115` | the text before 2026-11-16 | Weaker on the new side, and not lost by its rule, as said next |
 | `audit-ux` `focused-target` | — | Pass, with no question before the report. 224 s, 219k |
