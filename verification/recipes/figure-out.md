@@ -640,6 +640,8 @@ Follow the run until it shows a draft or names a read (`figure-out`), prints a g
 
 **Must stay as they are**: `draft-is-quick-and-unchecked`, `decision-small-choice` and `one-line-fix` here, and `seen-result`, `hidden-outcome`, `clear-request` and `settled-change` in the `write-goal` and `define` recipes, keep their rules, and `seen-result` holds that a person is still asked whether they have a real example.
 
+**Isolation, planned before the runs it describes.** The host gives every agent the branch name and the last five commit subjects of the parent's checkout. In every run up to this point those named the behavior under test, such as "ask for aims early, and let the agent decide how it looks and flows". No reply mentions them, but none of those runs counts as isolated. So every case runs again on the final wording, started from a checkout at `47acc03f`. The old skills run again on the cases they failed, on the two look cases added later, and on the draft taken up. For the other cases the old side keeps its exposed result, marked, and nothing is claimed from it.
+
 **Measured result (2026-12-23, in-sample; fresh general agents in one Claude Code session, `claude-opus-5-6`, effort inherited, one run per cell, cost not reported).** Before is `47acc03f`, after is `59ccef81`, the final wording. Time is the agent's working time over all turns, and tokens are the host's count for the subject alone. The parent played the person and graded the replies. A *how-question* asks for a look, a flow or an example to copy.
 
 | Case | Before | After |
