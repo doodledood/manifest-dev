@@ -70,9 +70,8 @@ One text, word for word the same in `figure-out`, `define`, `design` and `write-
 
 The interview of `define`, `write-goal` and `figure-out`'s interview alone keeps its own short text:
 when to start, going in rounds, the last question, and when it is over. Each skill adds only what
-differs there. `figure-out` asks early, before the long investigation and before it judges what the
-person proposes. An investigation's outcome is what somebody can decide with the answer, how sure is
-sure enough and what must not be touched. While harm is going on, stopping it is the outcome.
+differs there. `figure-out` asks early, before the long investigation. An investigation's outcome is
+what somebody can decide with the answer, how sure is sure enough and what must not be touched. While harm is going on, stopping it is the outcome.
 `define` and `write-goal` leave the way open for the agent that does the work. `do` and the review
 skills hold no interview.
 
