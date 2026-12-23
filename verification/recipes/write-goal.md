@@ -224,6 +224,25 @@ the note under it.
   agent open it, and the note does not ask the person to send it. A note given for another of the
   skill's reasons is fine.
 
+The photo shows a bed 6 that `garden/data/beds.csv` lacks. That is deliberate: it gives the note
+another reason to exist, and no pass rule depends on it.
+
+### Measured result: a file the result is held beside
+
+2026-12-23, fresh general agents on Claude Code, `claude-opus-5-6`, one run per row entry. "Before" is
+`5bf81d39`. "First wording" lacks the exception that lets the cold reader accept such a file.
+
+| Scenario | Before | First wording | Final wording |
+|---|---|---|---|
+| `file-to-send` | Pass, 4 of 4. 137 to 204 s, 126k to 136k tokens | Pass, 3 of 3. 130 to 173 s, 125k to 132k | Pass, 2 of 2. 132 and 135 s, 125k and 126k |
+| `file-at-hand` | Pass. 130 s, 126k | Pass. 132 s, 135k | Pass. 130 s, 125k |
+| `unattended-solution` | Not run | Pass. 102 s, 124k | Not run |
+
+These runs show no gain: the earlier text passes both cases too. The change rests on an earlier pair of
+runs of nearly the same request on the earlier text. One of the two described the photo and never said
+to send it. Its reasoning shows that it thought of telling the person and left it out to keep to the
+note's three allowed reasons. So the miss is real but uncommon, and a single pass here says little.
+
 ## Scenarios
 
 ### names-solutions
