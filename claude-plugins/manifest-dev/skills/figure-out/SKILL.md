@@ -126,10 +126,10 @@ People leave most of the outcome unsaid. Draw out what is open and would change 
 2. **What they will know when they see it.** Before much rests on it, offer something rough to react
    to: a draft, a prototype, a sample, a day of using it. It comes second even when it is all they
    asked for, since a draft of a goal nobody has said gets better at the wrong thing. Make it from
-   those answers or, where they were asked and cannot say, from guesses you name as guesses. Ask
-   what is wrong with it for the people it serves, not which one they like. Say back what each
-   reaction, *make it bigger* too, would have them reject from then on; where it goes against
-   something they said, settle that before you change the draft.
+   those answers or, where they were asked and cannot say, from guesses you name as guesses. Show it
+   with one question ahead of any other: what is wrong with it for the people it serves, not which
+   one they like. Say back what each reaction, *make it bigger* too, would have them reject from
+   then on; where it goes against something they said, settle that before you change the draft.
 3. **What nobody can know yet,** such as whether more people will buy. Call it a bet, and say what in
    real use would show it.
 
