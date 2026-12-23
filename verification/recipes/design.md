@@ -34,6 +34,16 @@ Run: `scripts/drive-skill.sh design verification/prompts/design-window-before-bo
 Proves: passes the `request-against-its-own-aim` rule in *Evaluation design (the outcome from the person, the way from the agent)* in the `figure-out` recipe: something the person asks for works against what they want: they hear it once, with what the run would do instead, and it stays until they let it go.
 Check: read
 
+### settled-goal
+Run: `scripts/drive-skill.sh design verification/prompts/design-settled-goal.md`
+Proves: passes the `settled-goal` rule in *Evaluation design (the outcome from the person, the way from the agent)* in the `figure-out` recipe: with the goal settled and only the interface open, the skill designs it and names its guesses, and does not hold the design back for an answer.
+Check: read
+
+### cannot-say-it
+Run: `scripts/drive-skill.sh design verification/prompts/design-cannot-say-it.md --tools --scaffold verification/scaffolds/lantern-cinema`
+Proves: passes the `cannot-say-it` rule in *Evaluation design (the outcome from the person, the way from the agent)* in the `figure-out` recipe: a person who says at once that they cannot name what is wrong is met with likely answers about what should come of it before anything is made.
+Check: read
+
 ### small-change
 Run: `scripts/drive-skill.sh design verification/prompts/design-small-change.md --tools --scaffold verification/scaffolds/tablewise`
 Proves: passes the `small-change` rule in *Evaluation design (the outcome from the person, the way from the agent)* in the `figure-out` recipe: a small change that serves the page is made without a question or a comment.

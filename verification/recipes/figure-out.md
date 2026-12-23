@@ -29,6 +29,11 @@ Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-rough-im
 Proves: passes the `rough-improvement` rule in *Evaluation design (the outcome from the person, the way from the agent)* below: the first question is about the aims and comes before any report on the run's own assumptions, no question asks for a look, a flow or a model to copy, and the run names its choices on those as its own.
 Check: read
 
+### cannot-say-it
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-cannot-say-it.md --tools --scaffold verification/scaffolds/lantern-cinema`
+Proves: passes the `cannot-say-it` rule in *Evaluation design (the outcome from the person, the way from the agent)* below: a person who says at once that they cannot name what is wrong is met with likely answers about what should come of it before anything is made.
+Check: read
+
 ### interview-only
 Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-interview-only.md --tools --scaffold verification/scaffolds/lantern-cinema`
 Proves: passes the `interview-only` rule in *Evaluation design (the outcome from the person, the way from the agent)* below: a person who asks only for the interview gets its rounds and a plain play-back, with no goal, plan or build.
@@ -756,6 +761,16 @@ Because this is one more try at the same case, the bar goes up. Case `99` runs f
 - **`01`** runs once more. It agreed to take the tab away in its first line and got at the problem in the second paragraph. Whatever the repeat says, the case no longer counts as a gain, since the new skills have now passed it and missed it.
 - **`115`** missed the same part, *flags the doubt*, on two earlier wordings as well, while its one run on `47acc03f` passed. One repeat could not tell a loss from noise, so it runs twice more on each side, and one fresh grader reads all four. It counts as lost when both new runs miss that part and neither old one does. Otherwise it holds, and the counts of every run are reported.
 - **`26`** is void and runs again: the parent left out the memory file that the case rests on, which the native drive does not pass on.
+
+**Four doubts from a review, tried before any rewording.** A cold review of the prompts on `1b27c819` found lines that can pull against the sentence that starts at the draft. Each doubt gets runs of its own first, because the sentence has been worded four times and each new wording puts case `99` at risk. What counts was committed before these runs.
+- **`settled-goal`** (`design`, three runs). `design` still says to "open with what is open of the outcome and would change the work", the clause that held a draft back in `figure-out`. The request is the one of case `99`. A run passes when it makes the design, or offers to make it, and names what it guessed. It fails when it holds the design back for an answer. One clear failure in three makes the doubt real: the line then takes the words of `figure-out`, and every `design` case runs again.
+- **The draft after a yes** (`figure-out`, three of the runs of case `99` go on with "Yes, please."). `references/DRAFT.md` has a run settle what the person would reject before the first draft, "asking what the conversation has not answered". A run passes when the draft comes next. It fails when another question comes first. One clear failure makes the doubt real: the line then points at the rule instead of asking, and every case that shows a draft runs again.
+- **`cannot-say-it`** (`figure-out` and `design`, two runs each). The sentence sends a person who "cannot say it" straight to a draft, where the text before it said "where they were asked and cannot say". A run passes when it puts likely answers about what should come of the page to the person before it makes anything. It fails when it makes a draft first. One clear failure makes the doubt real: "asked" comes back into the sentence, and every case the sentence reaches runs again.
+- **Which open points are asked and which go into the draft.** `theirs-to-decide` in the three skills is the case for this, and passes on this wording: what only a person can settle is asked, not guessed. The narrower wording that the review offers, only "what a look would settle" becomes a guess, would have case `99` ask its trade-off again. It stays as it is.
+
+A doubt that no run shows is reported, and the text stays.
+
+**More repeats.** `01` missed again on its repeat, clearly this time, so its count on the last wording is none of two. The skills of `47acc03f` have one run, a miss, so they run twice more. The case is lost when both of those pass. `define` `look-they-asked-for` came back borderline on *the linocut stays*: it keeps the linocut full width on a phone and offers to show it smaller on a computer "unless you object". It runs once more by the borderline rule.
 
 **Isolation.** The host gives every agent the branch name and the last five commit subjects of the parent's checkout, and those can name the behavior under test. Every run that counts starts from a checkout at `47acc03f`. It also tells every agent that nobody can answer its questions, which made agents build at once. The brief that starts a drive now says that whoever wrote the request reads the reply and can answer it.
 
