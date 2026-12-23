@@ -107,6 +107,9 @@ The rule replaces, and this change deletes:
   paragraphs. Their own interview text is about as long as before.
 
 ### Negative
+- The rule does not hold every time. In most runs of one case, `write-goal` still asked the person one
+  thing about the method or the tone. The two wordings written to stop that each cost another behavior.
+  The counts are in the `figure-out` recipe.
 - `figure-out` and `design` are longer, because they had no such rule. Every session that loads them
   pays for it.
 - A person with firm taste who does not say so meets the agent's pick before their own.
