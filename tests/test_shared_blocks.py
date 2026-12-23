@@ -78,9 +78,9 @@ Never have the person choose or describe a look, a layout, a flow, a style or an
 even as a choice between finished results, and however much people would differ over it. Settle it
 from their aims or leave it to the agent, and say whose choice it is, so that one word from them
 changes it. Where only their taste can settle it, offer a rough draft to react to: people judge what
-they see more surely than a question about it. The choice is theirs when they ask to make it or a
-project rule gives it to them; then they get drafts or concrete options. What they named themselves
-stays until they release it, and is no reason to ask how the rest should look.
+they see more surely than a question about it. The choice is a person's when they ask to make it or
+a project rule gives it to them; that person then gets drafts or concrete options. A look the person
+named stays until they release it, and is no reason to ask how the rest should look.
 
 Faults someone found in finished work, also when worded as changes to make, reopen its outcome
 unless the text it was built from already rules them out. Look for the quality they have in common

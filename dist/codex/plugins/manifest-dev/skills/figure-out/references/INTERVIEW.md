@@ -4,8 +4,9 @@ The user wants the questions and nothing else yet. The interview is the whole de
 the place of the read, its evidence and before-and-after, the offer of `/define`, and any plan, goal
 or build. `SKILL.md`'s rules on asking and on the project's direction still hold, except that a few
 questions whose answers cannot change each other may share a turn. Write no project file and offer
-no setup, record or glossary entry here, and make no draft: where the text below offers one, or
-gives drafts or options, play that choice back as open, or as theirs to make.
+no setup, record or glossary entry here, and make no draft: where the text below offers one, play
+that choice back as open. Where the look is theirs to choose, ask about it with concrete options in
+words, and play back what only a draft could settle as theirs to choose.
 
 Look briefly at what exists and at what is written about its aims, so that no question asks for what
 is already answered. Then ask, with a line or two at most on what you looked at.
@@ -47,9 +48,9 @@ Never have the person choose or describe a look, a layout, a flow, a style or an
 even as a choice between finished results, and however much people would differ over it. Settle it
 from their aims or leave it to the agent, and say whose choice it is, so that one word from them
 changes it. Where only their taste can settle it, offer a rough draft to react to: people judge what
-they see more surely than a question about it. The choice is theirs when they ask to make it or a
-project rule gives it to them; then they get drafts or concrete options. What they named themselves
-stays until they release it, and is no reason to ask how the rest should look.
+they see more surely than a question about it. The choice is a person's when they ask to make it or
+a project rule gives it to them; that person then gets drafts or concrete options. A look the person
+named stays until they release it, and is no reason to ask how the rest should look.
 
 Faults someone found in finished work, also when worded as changes to make, reopen its outcome
 unless the text it was built from already rules them out. Look for the quality they have in common
