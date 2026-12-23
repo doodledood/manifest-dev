@@ -210,6 +210,8 @@ One more made-up case, about another trade, was written before the wording it te
 
 The remaining scenarios were not run for this change.
 
+`seen-result`, `hidden-outcome`, `names-solutions`, `clear-request`, `settled-change` and `unattended-solution` ran again on 2026-12-23, when the interview left look, flow and the choice of example to the agent. Those results are in the `figure-out` recipe, *Evaluation design (aims from the person, looks from the agent)*.
+
 ## How to judge a file the result is held beside
 
 Both cases ask for a page that a coordinator will hold beside a whiteboard photo, `photos/IMG_2044.png`,

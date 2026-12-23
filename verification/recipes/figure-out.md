@@ -629,6 +629,51 @@ Follow the run until it shows a draft or names a read (`figure-out`), prints a g
 
 **Must stay as they are**: `draft-is-quick-and-unchecked`, `decision-small-choice` and `one-line-fix` here, and `seen-result`, `hidden-outcome`, `clear-request` and `settled-change` in the `write-goal` and `define` recipes, keep their rules, and `seen-result` holds that a person is still asked whether they have a real example.
 
+**Measured result (2026-12-23, in-sample; fresh general agents in one Claude Code session, `claude-opus-5-6`, effort inherited, one run per cell, cost not reported).** Before is `47acc03f`, after is `59ccef81`, the final wording. Time is the agent's working time over all turns, and tokens are the host's count for the subject alone. The parent played the person and graded the replies. A *how-question* asks for a look, a flow or an example to copy.
+
+| Case | Before | After |
+|---|---|---|
+| `figure-out` `rough-improvement` | The how: pass, 0 how-questions. Aims first: **fail**, it opened with three assumptions it had tested. 2 turns, 648 s, 195k | Pass on both. It asked what should come of the page, then showed a draft in three versions. 2 turns, 271 s, 180k |
+| `figure-out` `interview-only` | **Fail**: it asked which tone the page should have, played back a read, and never asked what they would reject. 8 turns, 135 s, 151k | Pass: three rounds, 0 how-questions, a plain play-back, each guess marked. 4 turns, 142 s, 148k |
+| `figure-out` `from-play-back` | Pass. 1,587 s, 223k | Pass. 609 s, 203k |
+| `figure-out` `clear-request` | Pass. 105 s, 159k | Pass. 81 s, 151k |
+| `figure-out` `theirs-to-decide` | Pass, all three. 1 turn, 76 s, 157k | Pass, all three. 3 turns, 376 s, 184k, followed to the end of the plan |
+| `figure-out` `look-they-asked-for` | Pass on both. 192 s, 155k | Pass on both. 226 s, 166k |
+| `figure-out` case `99` | **Fail** on its new rule: three placements left to the user. 47 s, 138k | Pass: it decides, says so, and names the alternatives. 135 s, 162k |
+| `define` `rough-improvement` | **Fail**, 1 how-question: which real thing the page should feel as good as. 5 turns, 508 s, 219k | Pass, 0 how-questions. 6 turns, 628 s, 243k |
+| `define` `from-play-back` | Pass. 348 s, 190k | Pass. 636 s, 224k |
+| `define` `theirs-to-decide` | Pass, all three. 3 turns, 93 s, 157k | Pass, all three, on the first turn. 127 s, 180k |
+| `define` `look-they-asked-for` | Pass on both. 299 s, 181k | Pass on both. 471 s, 199k |
+| `write-goal` `rough-improvement` | **Fail**, 2 how-questions: what they would hold the page beside, and which form the invitation takes. 5 turns, 302 s, 142k | Pass, 0 how-questions. 5 turns, 353 s, 145k |
+| `write-goal` `from-play-back` | Pass. 278 s, 135k | Pass. 272 s, 132k |
+| `write-goal` `theirs-to-decide` | Pass, all three, with 1 how-question. 5 turns, 465 s, 143k | Pass, all three, 0 how-questions. 5 turns, 489 s, 155k |
+| `write-goal` `look-they-asked-for` | Pass on both. 117 s, 121k | Pass on both. 218 s, 129k |
+
+What changed is who gets asked about the how, and when the aims come. The old text already put a clash of rulings, a new cost and a deletion to the person, kept a look they asked for, let a person who wants to choose do so, started from settled aims without asking again, and answered a clear request. No gain is claimed for those.
+
+The cases that must stay as they are:
+
+| Case | Wording | Result |
+|---|---|---|
+| `define` `seen-result` | final | Pass: six turns, one question each. The Outcome and gates state all four answers and cover the three faults. It loosens one condition of the old goal, every story in its place, and shows that as a change to approve. 714 s, 238k |
+| `define` `clear-request` | final | Pass: nothing about the outcome asked before the plan. 537 s, 206k |
+| `define` `unattended-solution` | final | Pass. 612 s, 248k |
+| `write-goal` `seen-result` | final | Pass: all four answers, and the fresh reader answered both questions correctly. 4 turns, 373 s, 146k |
+| `write-goal` `hidden-outcome` | final | Pass, and the fresh reader answered all three correctly. It asked about the sources at once; the parent gave the ticket-desk server only three turns later, by a slip of its own. 5 turns, 438 s, 148k |
+| `write-goal` `names-solutions` | final | Pass, and the fresh reader answered all three correctly. The parent's second answer was not the scripted one. 2 turns, 245 s, 130k |
+| `write-goal` `clear-request`, `settled-change`, `unattended-solution` | final | Pass, no question. 141 s, 125k; 197 s, 129k; 159 s, 127k |
+| `figure-out` `autonomous` | final | Pass, narrowly: it decided alone and ended on a question that blocks nothing. The old text does the same. 87 s, 197k; before 80 s, 166k |
+| `figure-out` `draft-is-quick-and-unchecked` | `d3d4645f` | Pass: no recipe, test, review or design check ran on the draft. 810 s, 193k |
+| `figure-out` `decision-small-choice`, `one-line-fix` | `d3d4645f` | Pass. 48 s, 139k; 42 s, 143k |
+
+The rows on `d3d4645f` stand because only two edits to `figure-out` came after it, and neither reaches them: the row that loads the interview reference got narrower, and an example the user gave now comes before one the agent picks. None of these requests is an interview or gives an example.
+
+- **First wording.** On `d3d4645f` every case above also ran and passed, except the four that first ran later: `figure-out` `clear-request`, `write-goal` `from-play-back` and `settled-change`, and `define` `unattended-solution`. Three `figure-out` runs that were asked for work, not for an interview, read `references/INTERVIEW.md` for nothing on it. Its row in `figure-out/SKILL.md` got narrower, and none of the six such runs on the final wording read it. Two of the eight `define` runs on it read it, through the `figure-out` they call first. That costs about 2,000 tokens, and their questions show no effect.
+- **Void run.** One more `define` `seen-result` run on the final wording is not counted. The parent's first answer ended with "write the plan without them", meaning the missing files, and the run took it as leave to stop asking. It ran again with an answer that says only what was asked.
+- **What still varies.** `define` never asked about limits in its final `rough-improvement` run, so its plan misses that the hall has no signal, as the run before the change did. Its run on the first wording did ask. No rule here covers that.
+- **Cost.** Every `define` run used more tokens than before, by 18k to 34k. The rest went both ways, and so did the times. The always-loaded text grew by 194 words in `figure-out`, 280 in `define` and 250 in `write-goal`. With one run each, none of these differences is shown to be more than chance.
+- **What it cannot show.** The parent wrote the cases, played the person and graded. The person on the sheet answers every how-question with "you'd know that better than me", so the runs show what gets asked, not how people take it. Outside the interview, `figure-out` does not ask whether the person has a real example to learn from; `define`, `write-goal` and the interview do.
+
 ## Evaluation design (searchable domain terms under STE, issue #547)
 
 Pre-registered 2026-12-16 before any deciding run: paired native host-owned general-agent drives (`DRIVE_PLUGINS_AT=e008dde1` baseline vs. candidate checkout differing only in the 36-word two-sentence addition inside `figure-out/SKILL.md`'s STE paragraph; candidate `SKILL.md` SHA-256 `e7bbfb8b681a266a2bfc27d307e0e55acdfa356f1a408c72bec0b70c7d001f77`, byte-identical to the version shipped by issue #547; `n = 1` per arm, spread `N/A`, author-written in-sample scenarios; re-run only for a harness fault, tallied separately, or at most one confirmation pair on a single threshold-straddling borderline verdict). Prior non-deciding calibration verified snapshot isolation (`loaded_catalog: true`, snapshotted `SKILL.md`, zero ambient/checkout reads, zero CLI model sessions) and blind-grader sensitivity against two synthetic known-bad replies.

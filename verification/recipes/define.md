@@ -340,6 +340,8 @@ One run per scenario on `DRIVE_PLUGINS_AT=e99dfc93` and one on the final wording
 
 `seen-result` missed one or two of the four answers on two earlier wordings. `unattended-solution` was not run for the rounds. The wordings are those of the `write-goal` recipe.
 
+`seen-result`, `clear-request` and `unattended-solution` ran again on 2026-12-23, when the interview left look, flow and the choice of example to the agent. Those results are in the `figure-out` recipe, *Evaluation design (aims from the person, looks from the agent)*.
+
 For the first interview, three earlier wordings took six more runs, which do not count for its table: two were stopped after the first reply because the wording had changed, and one `hidden-outcome` run was void because the parent's answer closed the interview early.
 
 ## Evaluation design (operating bounds and authority separation)
