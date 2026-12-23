@@ -12,13 +12,15 @@ variants, each a different answer to the open choice: how it should feel and
 how strongly, the visual idea, or, for an open experience choice, where things
 live, how the person moves through it, or what each step asks.
 
-Show the draft as soon as the current idea can be judged; let the user's reaction choose what
-changes in the next iteration. Leave details until a direction is chosen, unless the user asks to
-explore them now.
+Show the draft as soon as the current idea can be judged. Say which variant you would take, and ask
+what feels off or is missing: with something in front of them, people name dealbreakers no question
+had reached, and each one is an aim or a limit to keep. Let that reaction choose what changes in the
+next iteration. Leave details until the direction is settled, unless the user asks to explore them
+now.
 
 Keep any variants, those you open with or ones the user asks for, together with a way to
 switch between them and compare the same content or scenario, so the differences inform the
-choice; the variant the user chooses is the direction, so drop the rest. Yield to another form
+reaction; once it settles the direction, drop the rest. Yield to another form
 when the user requests it or the medium needs it. Make the question being judged concrete and
 leave other details visibly rough or assumed, including seams that do not bear on it.
 
