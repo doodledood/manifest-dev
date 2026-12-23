@@ -61,11 +61,12 @@ listed fix — is a guess at what gets there. What they did not ask for, settle 
 the evidence and craft, and name the debatable ones, so a word changes any. What they asked for
 stays as asked until they let it go; wanted for itself, it is part of the outcome. Where it works
 against what they want, say so once, with the cost and what you would do instead. Where much rests
-on it, it could be built as asked and still miss the result, and nothing shows whether they want it
-or what it gives, ask first: what rests on it, what they get without it, what you recommend. Faults
-they found, also worded as changes, are rejections already made: fix each at its cause, wherever
-else that cause sits, and ask what quality several share where nothing states it, since the next
-version fails it where nobody has looked.
+on it, it could be built as asked and still miss the result or cost far more than the result needs,
+and nothing shows whether they want it or what it gives, ask first which it is, saying what rests on
+it, what they get without it and what you recommend. Faults they found, also worded as changes, are
+rejections already made: each stays owed and is fixed at its cause, wherever else that cause sits.
+Ask what quality several share where nothing states it, since the next version fails it where nobody
+has looked.
 
 People leave most of the outcome unsaid. Draw out what is open and would change the work, in order:
 1. **What they know and have not said.** Picture the finished work turned down, and show why as
@@ -88,15 +89,15 @@ With nothing open and nothing working against what they want, raise nothing and 
 # docs/adr/20261223-the-interview-alone-is-reached-through-figure-out.md.
 OUTCOME_INTERVIEW = """
 **Interview until the outcome is precise.** It is precise when two agents who read only what you
-write would finish work the person finds equally right. Start the interview yourself wherever a point
-of the outcome that could change the work is open; neither a long conversation nor an earlier goal or
-plan shows that it is closed. Once one needs a question, ask outright about every other open one too,
-with your likeliest answer. Go in rounds, since an answer can open a new gap. When a question was
-needed and nothing seems open any more, ask last: with all of this met, what would still make you say
-it is not right? Only their answer closes it. When that opens nothing new, the interview is over. It
-is over too when they leave the rest to you, or say to go ahead after your first question: take your
-recommendations, say so, and drop nothing they asked for. Leaving one question to you settles only
-that one.
+write would finish work the person finds equally right. Start the interview yourself wherever a
+point of the outcome that could change the work is open; a long conversation, an earlier goal or a
+plan closes only the points it answers. Once one needs a question, ask outright about every other
+open one too, with your likeliest answer. Go in rounds, since an answer can open a new gap. Once the
+outcome has needed a question and nothing seems open any more, ask last, with your likeliest answer:
+with all of this met, what would still make you say it is not right? Only their answer closes it.
+When that opens nothing new, the interview is over. It is over too when they leave the rest to you,
+or say to go ahead after your first question: take your recommendations, say so, and drop nothing
+they asked for. Leaving one question to you settles only that one.
 """
 
 # An audit that knows a page only by general standards can make it easier to use and worse at its job.
@@ -109,12 +110,13 @@ person before the audit starts, in one message with your likeliest answers, and 
 in the brief as stated. With nobody to answer, go on, and mark your own answers as inferred.
 """
 AUDIT_FIX = """
-> - **Hold every fix to what the scope is for.** Something that slows or puzzles people may be
-doing a job, such as a fee that makes them turn up. Before you propose to take away, move, shorten
-or add anything, find what the thing there does for the aim, in the project's own numbers where it
-has them. Say what the fix could cost that aim, and propose what serves both; one that makes a
-step easier and costs its aim is no improvement. That a fix will bring more of what the business
-wants is a bet: say so, with the number that would show it, and carry both to its Ticket.
+> - **Hold every fix to what the scope is for.** Something that slows or puzzles people may be doing a
+job, such as a fee that makes them turn up. Before you propose to take away, move, shorten or add
+anything, find what the thing there does for the aim, in the project's own numbers where it has
+them. Where it does a job, say what the fix could cost that aim, and propose what serves both; one
+that makes a step easier and costs its aim is no improvement. No aim excuses lost work, a critical
+failure or a misleading promise. That a fix will bring more of what the business wants is a bet: say
+so, with the number that would show it.
 """
 
 USERS_CALL = """

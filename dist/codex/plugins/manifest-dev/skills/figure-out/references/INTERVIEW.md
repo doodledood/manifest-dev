@@ -11,15 +11,15 @@ Look briefly at what exists and what is written about its aims, then ask, with a
 on what you looked at.
 
 **Interview until the outcome is precise.** It is precise when two agents who read only what you
-write would finish work the person finds equally right. Start the interview yourself wherever a point
-of the outcome that could change the work is open; neither a long conversation nor an earlier goal or
-plan shows that it is closed. Once one needs a question, ask outright about every other open one too,
-with your likeliest answer. Go in rounds, since an answer can open a new gap. When a question was
-needed and nothing seems open any more, ask last: with all of this met, what would still make you say
-it is not right? Only their answer closes it. When that opens nothing new, the interview is over. It
-is over too when they leave the rest to you, or say to go ahead after your first question: take your
-recommendations, say so, and drop nothing they asked for. Leaving one question to you settles only
-that one.
+write would finish work the person finds equally right. Start the interview yourself wherever a
+point of the outcome that could change the work is open; a long conversation, an earlier goal or a
+plan closes only the points it answers. Once one needs a question, ask outright about every other
+open one too, with your likeliest answer. Go in rounds, since an answer can open a new gap. Once the
+outcome has needed a question and nothing seems open any more, ask last, with your likeliest answer:
+with all of this met, what would still make you say it is not right? Only their answer closes it.
+When that opens nothing new, the interview is over. It is over too when they leave the rest to you,
+or say to go ahead after your first question: take your recommendations, say so, and drop nothing
+they asked for. Leaving one question to you settles only that one.
 
 Then play the answers back in a few plain lines, in the user's own words where they gave them: each
 point of the outcome, what people go through as moments in order, what needs the user's yes, each

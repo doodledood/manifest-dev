@@ -88,11 +88,12 @@ listed fix — is a guess at what gets there. What they did not ask for, settle 
 the evidence and craft, and name the debatable ones, so a word changes any. What they asked for
 stays as asked until they let it go; wanted for itself, it is part of the outcome. Where it works
 against what they want, say so once, with the cost and what you would do instead. Where much rests
-on it, it could be built as asked and still miss the result, and nothing shows whether they want it
-or what it gives, ask first: what rests on it, what they get without it, what you recommend. Faults
-they found, also worded as changes, are rejections already made: fix each at its cause, wherever
-else that cause sits, and ask what quality several share where nothing states it, since the next
-version fails it where nobody has looked.
+on it, it could be built as asked and still miss the result or cost far more than the result needs,
+and nothing shows whether they want it or what it gives, ask first which it is, saying what rests on
+it, what they get without it and what you recommend. Faults they found, also worded as changes, are
+rejections already made: each stays owed and is fixed at its cause, wherever else that cause sits.
+Ask what quality several share where nothing states it, since the next version fails it where nobody
+has looked.
 
 People leave most of the outcome unsaid. Draw out what is open and would change the work, in order:
 1. **What they know and have not said.** Picture the finished work turned down, and show why as
@@ -108,7 +109,7 @@ People leave most of the outcome unsaid. Draw out what is open and would change 
 
 With nothing open and nothing working against what they want, raise nothing and go on.
 
-Wait for an answer before committing to what it affects, and proceed with the rest. Make a draft from the product's existing patterns. With no person present to answer, as when a run nobody is watching calls this skill, decide what you would have asked too, from the request, the project and those patterns, and report first each choice, with the alternatives not taken. Choose visual techniques that suit the concept and the constraints.
+Wait for an answer before committing to what it affects, and proceed with the rest. Draft where things live and how people move through them from the product's existing patterns. With no person present to answer, as when a run nobody is watching calls this skill, decide what you would have asked too, from the request, the project and those patterns, but leave undone what needs a person's yes or is kept for one. Report both first, with your recommendation and the alternatives not taken. Choose visual techniques that suit the concept and the constraints.
 
 Explicit requirements and an existing design system outrank this. Make any proposed departure explicit. When refining existing work, keep what works and change what the feedback is about; keep a narrow refinement within its existing direction, reading only guidance bearing on the change.
 

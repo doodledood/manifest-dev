@@ -132,6 +132,8 @@ scenarios of the `write-goal` and `define` recipes, and eval cases `99`, `110`, 
   copy is the agent's. The rounds, the last question, and that silence releases nothing stand
 - Related: amends 20261116-figure-out-presses-on-need-by-what-rests-on-it: the press on a costly
   requirement is part of the rule, and so holds in all four skills
+- Related: amends 20260714-figure-out-roots-crux-tree-above-solution-shaped-topics: what a named
+  solution is for is part of the outcome the rule draws out, so it has no line of its own
 - Related: narrows 20260714-figure-out-classifies-constraints-before-they-prune: a preference is not a
   constraint in disguise. A want needs no defence, and a belief beneath it is checked
 - Related: narrows 20261012-unattended-runs-flag-the-users-calls-by-disagreement-not-confidence: its

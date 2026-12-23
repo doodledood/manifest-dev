@@ -66,11 +66,12 @@ listed fix — is a guess at what gets there. What they did not ask for, settle 
 the evidence and craft, and name the debatable ones, so a word changes any. What they asked for
 stays as asked until they let it go; wanted for itself, it is part of the outcome. Where it works
 against what they want, say so once, with the cost and what you would do instead. Where much rests
-on it, it could be built as asked and still miss the result, and nothing shows whether they want it
-or what it gives, ask first: what rests on it, what they get without it, what you recommend. Faults
-they found, also worded as changes, are rejections already made: fix each at its cause, wherever
-else that cause sits, and ask what quality several share where nothing states it, since the next
-version fails it where nobody has looked.
+on it, it could be built as asked and still miss the result or cost far more than the result needs,
+and nothing shows whether they want it or what it gives, ask first which it is, saying what rests on
+it, what they get without it and what you recommend. Faults they found, also worded as changes, are
+rejections already made: each stays owed and is fixed at its cause, wherever else that cause sits.
+Ask what quality several share where nothing states it, since the next version fails it where nobody
+has looked.
 
 People leave most of the outcome unsaid. Draw out what is open and would change the work, in order:
 1. **What they know and have not said.** Picture the finished work turned down, and show why as
@@ -87,23 +88,24 @@ People leave most of the outcome unsaid. Draw out what is open and would change 
 With nothing open and nothing working against what they want, raise nothing and go on.
 
 **Interview until the outcome is precise.** It is precise when two agents who read only what you
-write would finish work the person finds equally right. Start the interview yourself wherever a point
-of the outcome that could change the work is open; neither a long conversation nor an earlier goal or
-plan shows that it is closed. Once one needs a question, ask outright about every other open one too,
-with your likeliest answer. Go in rounds, since an answer can open a new gap. When a question was
-needed and nothing seems open any more, ask last: with all of this met, what would still make you say
-it is not right? Only their answer closes it. When that opens nothing new, the interview is over. It
-is over too when they leave the rest to you, or say to go ahead after your first question: take your
-recommendations, say so, and drop nothing they asked for. Leaving one question to you settles only
-that one.
+write would finish work the person finds equally right. Start the interview yourself wherever a
+point of the outcome that could change the work is open; a long conversation, an earlier goal or a
+plan closes only the points it answers. Once one needs a question, ask outright about every other
+open one too, with your likeliest answer. Go in rounds, since an answer can open a new gap. Once the
+outcome has needed a question and nothing seems open any more, ask last, with your likeliest answer:
+with all of this met, what would still make you say it is not right? Only their answer closes it.
+When that opens nothing new, the interview is over. It is over too when they leave the rest to you,
+or say to go ahead after your first question: take your recommendations, say so, and drop nothing
+they asked for. Leaving one question to you settles only that one.
 
 Here the way belongs to the agent that does the work: leave it open rather than settle it. An update
-asks about the outcome only where it changes it, as faults found in finished work do. A Manifest's
-hard claim is settled unless an assumption there says nobody confirmed it. A feature or method the
-person lets go of becomes an idea beside what it was for; leave out a released testing routine once
-the outcome says what it was for. Ask in plain words, with your recommendation, through the host's
-way of offering options where it has one. Questions that cannot change each other may share a turn,
-a few at most.
+asks about the outcome only where it changes it, as faults do that share a quality nobody stated. A
+Manifest's hard claim is settled unless an assumption there says nobody confirmed it. A feature or
+method the person lets go of becomes an idea beside what it was for, and a testing routine they let
+go of is left out once the outcome says what it was for. One they want for itself is required, and
+the goal says so, so that no later run asks again. Ask in plain words, with your recommendation,
+through the host's way of offering options where it has one. Questions that cannot change each other
+may share a turn, a few at most.
 
 After an interview that shaped the outcome, play it back in a few plain lines: each point of the
 outcome, what people go through as moments in order, each requested feature as fixed or free, how it
@@ -133,8 +135,8 @@ Concrete commands, skills and artifact names may define success when the source 
 Leave execution strategy to the agent: say that whatever the sources leave open or only suggest
 is the agent's to replace, unasked, with anything that serves the outcome better, and put each
 idea beside what it is for, so a better one can be recognized. That freedom covers method, look and
-flow, never a choice the person or a project rule keeps for somebody, spending, publishing or an
-approval, and a working claim still changes only on evidence. Add no
+flow, never a choice the person or a project rule keeps for somebody, spending, publishing, taking
+something away from people, what cannot be undone or an approval, and a working claim still changes only on evidence. Add no
 metric, budget, report format, testing routine, review step or policy the sources did not specify, and omit policy
 the known destination already supplies. Count the goal programmatically, spaces and punctuation
 included, and revise to at most 4,000 characters; the ceiling is not a target.

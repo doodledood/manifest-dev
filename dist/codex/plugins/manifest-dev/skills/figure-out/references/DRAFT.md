@@ -5,18 +5,19 @@ checks the draft, the time bound, the default form, and when the draft is done.
 
 Before the first draft, settle what that person came to do and what the user would reject the
 artifact over, asking what the conversation has not answered: a draft made before that gets polished
-toward whatever people happen to react to. Where the user cannot say, build it on your own guesses
-and show them as guesses. Leave a feeling they cannot name to the draft, rather than asking for it in
-the abstract.
+toward whatever people happen to react to. Leave a feeling they cannot name to the draft, rather
+than asking for it in the abstract.
 
 A visual draft whose direction is still open opens with two or three variants, each built on a
-different guess at what is open: which aim leads, or how it should feel and how strongly. The visual
-idea, where things live and how the person moves through it follow from that guess.
+different guess at what is open: which aim leads, how it should feel and how strongly, or a choice
+the user keeps. The rest of the visual idea, where things live and how the person moves through it
+follow from that guess.
 
 Show the draft as soon as the current idea can be judged. Say which guess each variant tests and
-which you would take, and ask what is wrong with it for the people it serves. Let the reaction, read
-against the outcome as `SKILL.md` says, choose what changes in the next iteration. Leave details until
-the direction is settled, unless the user asks to explore them now.
+which you would take, and ask what is wrong with each for the people it serves, or which they take
+where the choice is one they keep. Let the reaction, read against the outcome as `SKILL.md` says,
+choose what changes in the next iteration. Leave details until the direction is settled, unless the
+user asks to explore them now.
 
 Keep any variants, those you open with or ones the user asks for, together with a way to switch
 between them and compare the same content or scenario, so the differences inform the reaction;
