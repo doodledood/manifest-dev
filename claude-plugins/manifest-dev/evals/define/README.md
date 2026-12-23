@@ -2,7 +2,7 @@
 
 **December 23, 2026, surfaces v47.** All suite measurements remain stale. The current-setup fixture in `d23-unfit-recipe-repaired-first` moves to `v47`; the change to `define` itself has its own entry.
 
-**December 23, 2026, aims from the person, looks from the agent (#568).** All suite measurements remain stale. The interview in `define/SKILL.md` asks about aims, limits, approvals and facts, and leaves look, flow and the example to learn from to the agent. The `define` recipe's `rough-improvement`, `from-play-back`, `theirs-to-decide` and `look-they-asked-for` drives check it, and no suite ran for this change.
+**December 23, 2026, the outcome from the person, the way from the agent (#568).** All suite measurements remain stale. `define/SKILL.md` carries the rule it shares with `figure-out`, `design` and `write-goal` in place of its own list of what an outcome needs and its paragraphs on faults and on requested features and methods. The `define` recipe's scenarios check it, and no suite ran for this change.
 
 **December 22, 2026, the interview runs in rounds.** All suite measurements remain stale. `define/SKILL.md` also asks how good the result must be, treats faults found in finished work as a gap in its outcome, and goes in rounds. The `define` recipe's `seen-result`, `amend-after-faults`, `hidden-outcome` and `clear-request` drives check it, and no suite ran for this change.
 

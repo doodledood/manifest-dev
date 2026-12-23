@@ -16,7 +16,7 @@ the starter line to match in the same change, for its words, and for the release
 Where no designer owns them, the default was **Show rendered options for look and flow.**: the owner
 chooses the overall look and flow from rendered options, because people judge best by looking.
 
-20261223-people-steer-with-their-aims-and-the-agent-owns-how-it-looks-and-flows moved that choice to
+20261223-the-person-owns-the-outcome-and-the-agent-owns-the-way moved that choice to
 the agent in `figure-out`, `define` and `write-goal`, except where a project rule gives it to a
 person. The starter line is such a rule. A project that accepted it would keep asking its owner to
 pick a look, and following it would be right. In a paired run on a made-up pottery's page, with the
@@ -32,7 +32,8 @@ of the page from rendered options you show them". Under the new line it left the
 - An owner who asks to choose still does. Calls that change what people can do or pay still go to
   the owner. The other side, a designer's specification, and the line's condition stay.
 - It ships as surfaces v47. A project that holds the old line is offered the new one with what it
-  changes for the owner, and keeps the old one if they would rather pick.
+  changes for the owner, and keeps the old one if they would rather pick. This repository takes the
+  new line into its own design principles.
 
 ## Alternatives Considered
 - **Leave the starter line**: no new surfaces version — Not chosen: every project that takes it gets
@@ -60,7 +61,7 @@ upgrade guide, and `tests/test_setup_project_versions.py` holds the version. The
 
 ## Source
 - Session: an unattended run on https://github.com/doodledood/manifest-dev/issues/568
-- Related: 20261223-people-steer-with-their-aims-and-the-agent-owns-how-it-looks-and-flows
+- Related: 20261223-the-person-owns-the-outcome-and-the-agent-owns-the-way
 - Amends 20261217-starter-principles-attention-budget-and-new-areas-surfaces-v42: the
   default side of the look-and-flow choice it moved into `design.md` changes; its place and the
   other side stand

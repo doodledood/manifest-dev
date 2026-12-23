@@ -52,5 +52,5 @@ recipes exercise the rest, and whether a request is for the interview alone stay
 
 ## Source
 - Session: an unattended run on https://github.com/doodledood/manifest-dev/issues/568
-- Related: 20261223-people-steer-with-their-aims-and-the-agent-owns-how-it-looks-and-flows
+- Related: 20261223-the-person-owns-the-outcome-and-the-agent-owns-the-way
 - Related: 20261013-new-capabilities-live-inside-the-four-workflow-entry-points

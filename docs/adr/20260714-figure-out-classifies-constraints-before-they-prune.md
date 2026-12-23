@@ -1,7 +1,7 @@
 # ADR: figure-out classifies stated constraints before they prune options
 
 ## Status
-Accepted; narrowed by 20261026-decision-records-give-grounds-not-a-veto: a decision record or a North Star line is grounds, not an established constraint that prunes; narrowed by 20261116-figure-out-presses-on-need-by-what-rests-on-it: a requirement the user stated, on which much of the build rests, is pressed on need before it is established, at most twice, and stays theirs to drop
+Accepted; narrowed by 20261026-decision-records-give-grounds-not-a-veto: a decision record or a North Star line is grounds, not an established constraint that prunes; narrowed by 20261116-figure-out-presses-on-need-by-what-rests-on-it: a requirement the user stated, on which much of the build rests, is pressed on need before it is established, at most twice, and stays theirs to drop; narrowed by 20261223-the-person-owns-the-outcome-and-the-agent-owns-the-way: a preference is no longer a disguised constraint; a want needs no defence, and a belief beneath it is checked
 
 ## Area
 figure-out

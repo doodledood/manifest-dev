@@ -1,7 +1,7 @@
 # ADR: An experience choice goes to the user as concrete options or variants, and a reason given in reply resets the recommendation
 
 ## Status
-Accepted; amended by 20261102-figure-out-reads-a-steer-for-the-reason-behind-it: the sentence on an answer with an aim or a reason now covers every steer, with or without a reason; an unexplained one is read for the reason the session infers; narrowed by 20261106-a-climb-runs-without-a-person-choosing-by-default: inside a hill-climb's rounds, by default, the measure makes these choices, and the report shows each beside the version it beat; narrowed by 20261223-people-steer-with-their-aims-and-the-agent-owns-how-it-looks-and-flows: figure-out settles these choices from the user's aims and names them as its own, or offers a draft, and asks only when the user wants to choose, a project rule gives the choice to a person, or its pick would cross something the user asked for or ruled
+Superseded by 20261223-the-person-owns-the-outcome-and-the-agent-owns-the-way
 
 ## Area
 figure-out
@@ -92,10 +92,10 @@ prompt nearly settles, instead of offering placements.
 - One more paragraph in figure-out's always-loaded spine.
 
 ## Enforced by
-partly — `tests/test_figure_out_coverage.py` keeps the coverage row for the draft-variants line; case `99` and the paragraph it covers now hold 20261223-people-steer-with-their-aims-and-the-agent-owns-how-it-looks-and-flows, and whether a draft's variants differ on the open choice is judgment.
+nothing — its cases, `99` and `100`, hold 20261223-the-person-owns-the-outcome-and-the-agent-owns-the-way now.
 
 ## Revisit when
-Its first condition, that a rewritten `99` shows no gain from the options paragraph, no longer applies: 20261223-people-steer-with-their-aims-and-the-agent-owns-how-it-looks-and-flows replaced that paragraph. What this record still holds has no condition of its own.
+A rewritten `99`, or a long-session case, shows runs asking an experience choice as options no more often with the paragraph than without it; read in `claude-plugins/manifest-dev/evals/README.md` → *Seat pass and experience choices — 2026-11-02*.
 
 ## Not decided here
 - Whether the design skill's variants should also run when no draft is on offer.

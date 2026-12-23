@@ -61,9 +61,14 @@ project needs this sequence. You can take a Read straight to `/ticket-up`, or as
 `/define` starts `/figure-out` first when you and the agent do not yet agree on the problem. Then it
 can ask questions until the result that you want is clear.
 
-You give the aims and the limits. The agent decides how the result looks and how it flows, so you do
-not have to design it. It tells you which choices are its own, and one word from
-you changes them. When you want to choose the look, say so.
+You own the outcome: what the work must give people, and what would make you reject it. The agent
+decides the way there: the look, the flow, the structure and the method. It tells you which choices
+are its own, and one word from you changes them. A thing that you ask for stays until you let it go.
+When you want to make a choice yourself, say so.
+
+This rule is the same in `/figure-out`, `/define`, `/design` and `/write-goal`. These skills ask for
+what you did not say. They show you something rough when you can only judge by a look at it. They
+also check the beliefs below your aims, because a wrong belief gives a wrong result.
 
 You can also ask `/figure-out` only to interview you. It asks what you want, gives your answers back
 in a few lines, and stops. You can start a draft, a Manifest or a goal from those lines.
@@ -124,7 +129,7 @@ For example, delegate visual direction but retain acceptance of the rendered res
 | `/audit-state-machines` | Find each state machine in a codebase, check each one with a model, and get the bugs it finds. It does not change code. |
 | `/create-principles-skill` | Make or refresh a project skill that holds how your team wants one area of work done, such as design. Use `--user` for a personal skill across repositories. |
 | `/review-writing` | Review text against its style standards. |
-| `/design` | Get design direction for a page, app, document or other visual work. |
+| `/design` | Get design direction for a page, app, document or other visual work. It asks what the work must give people, and it decides the look. |
 | `/review-design` | Review a design in the medium that it is for. |
 | `/check-pr` | Find if a pull request is ready to merge. It does not merge. |
 | `/manifest-dev-help` | Read this guide, or ask it a question. |
@@ -136,9 +141,9 @@ time, install it as well. When it is not installed, these skills are not availab
 
 | Skill | Use it to |
 |---|---|
-| `/audit-ux` | Audit a whole app or a named part for UI and UX issues using rendered evidence. It does not change files while it audits. |
-| `/audit-customer-friction` | Audit real customers' operational friction and observability gaps from live signals and code. It does not change files during the audit pass. |
-| `/audit-customer-anxiety` | Audit why real customers hesitate, drop off, or decline to pay or return using live evidence and shipped flows. It does not change files during the audit pass. |
+| `/audit-ux` | Audit a whole app or a named part for UI and UX issues using rendered evidence. When the project does not say what the pages are for, it asks you first. It does not change files while it audits. |
+| `/audit-customer-friction` | Audit real customers' operational friction and observability gaps from live signals and code. When the project does not say what the flow is for, it asks you first. It does not change files during the audit pass. |
+| `/audit-customer-anxiety` | Audit why real customers hesitate, drop off, or decline to pay or return using live evidence and shipped flows. When the project does not say what the flow is for, it asks you first. It does not change files during the audit pass. |
 | `/babysit-pr` | Move your open pull request through CI, review comments and conflicts until it can merge. It does not merge. |
 | `/review-pr` | Review a pull request and post comments under your account. |
 | `/walk-pr` | Go through a pull request or a large diff with the agent, one part at a time. |

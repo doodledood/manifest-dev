@@ -1,7 +1,7 @@
 # ADR: A manifest-dev-tools wrapper audits an app's UI and UX through figure-out and review-design
 
 ## Status
-Accepted; amended by 20261205-a-ux-audit-names-the-design-causes-behind-its-findings-and-proposes-the-change-at-their-core: the report names the design causes behind its findings with the change at the core of each, before the small fixes, and a prototype round for each core change to a layout, flow or look is offered after the audit, which still builds no draft
+Accepted; amended by 20261205-a-ux-audit-names-the-design-causes-behind-its-findings-and-proposes-the-change-at-their-core: the report names the design causes behind its findings with the change at the core of each, before the small fixes, and a prototype round for each core change to a layout, flow or look is offered after the audit, which still builds no draft; amended by 20261223-an-audit-settles-the-aim-first-and-holds-its-fixes-to-it: where the project leaves open what the scope is for, the audit asks the person before it starts, which this record had rejected
 
 ## Area
 figure-out
