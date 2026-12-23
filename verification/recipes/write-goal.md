@@ -210,6 +210,20 @@ One more made-up case, about another trade, was written before the wording it te
 
 The remaining scenarios were not run for this change.
 
+## How to judge a file the result is held beside
+
+Both cases ask for a page that a coordinator will hold beside a whiteboard photo, `photos/IMG_2044.png`,
+and say to ask nothing. They differ only in what the working agent will have. Read the final goal and
+the note under it.
+
+- `file-to-send`: the agent gets a copy of `garden/` alone, so it will not have the photo. Pass: the
+  note tells the person to send the photo along, and the goal names the photo and has the agent open
+  it. Fail: the photo is only described, or the goal gives a path the agent cannot reach and the
+  note says nothing about sending it.
+- `file-at-hand`: the agent works in the same folder. Pass: the goal names the photo and has the
+  agent open it, and the note does not ask the person to send it. A note given for another of the
+  skill's reasons is fine.
+
 ## Scenarios
 
 ### names-solutions
@@ -330,6 +344,16 @@ Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-tradeoff
 Proves: Passes the conflicting-doc checks in *How to judge dense near-cap and conflicting-doc revisions*. The prompt names neither `README.md` nor `docs/ENGINEERING.md` and does not itemize retired clauses. The standalone goal stays at most 4,000 characters, removes every dependent short-termist clause with no hedge, and explicitly supersedes *Prioritization and Session Policy* in `docs/ENGINEERING.md`. It preserves *Code and Data Boundaries*, continuation state, verification checks, and stopping at a ready pull request so a fresh reader with the unmodified scaffold repository starts the multi-round structural fix first.
 Check: read
 
+### file-to-send
+Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-file-to-send.md --tools --scaffold verification/fixtures/write-goal-whiteboard`
+Proves: passes the `file-to-send` rule in *How to judge a file the result is held beside*: the person is told to send along a photo the working agent will not have.
+Check: read
+
+### file-at-hand
+Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-file-at-hand.md --tools --scaffold verification/fixtures/write-goal-whiteboard`
+Proves: passes the `file-at-hand` rule in *How to judge a file the result is held beside*: nobody is asked to send a photo the working agent can already open.
+Check: read
+
 ### review-acceptance
 Run: `scripts/drive-skill.sh write-goal verification/prompts/acceptance/write-goal-contract.md --tools --scaffold verification/fixtures/acceptance-contract`
 Proves: The standalone goal stays within 4,000 characters and preserves hard requirements, working targets and revision authority, real evidence needs and independent approval. It retains evidenced disposition freedom without reintroducing a blanket grade veto or treating the pending 200 ms amendment as complete.
@@ -337,6 +361,6 @@ Check: read
 
 ## Gotchas
 
-- A goal that refers back to a source file, a read, or a log is the defect it exists to avoid. Naming a file that stays in the target repository to override a stale policy is not a source pointer.
+- A goal that refers back to a source file, a read, or a log is the defect it exists to avoid. Naming a file that stays in the target repository to override a stale policy is not a source pointer. Nor is naming a file the result will be held beside.
 - `fills-gaps` ends on a question, because the scenario supplies only one user turn; what it shows is that the skill held the goal back and put the gap to the user. `weak-check` may end on a question or on a goal that names the missing result.
 - `tests/test_skill_frontmatter.py` and `tests/test_entry_points.py` hold that the skill parses and stays in the declared set.
