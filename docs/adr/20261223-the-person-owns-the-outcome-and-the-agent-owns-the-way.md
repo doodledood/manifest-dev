@@ -64,16 +64,17 @@ One text, word for word the same in `figure-out`, `define`, `design` and `write-
 - **The agent draws out the unsaid part in order**: first what the person knows and has not said, as
   guesses to correct and real situations; then what they know only when they see it, with something
   rough made from those answers; then what nobody can know yet, which is called a bet. Once the goal
-  is settled, or the person cannot say it, it starts at the rough thing, with what is still open in
-  it as named guesses.
+  is settled, or the person was asked and cannot say it, it starts at the rough thing, with what is
+  still open in it as named guesses.
 - **With nothing open, it raises nothing and goes on.**
 
 The interview of `define`, `write-goal` and `figure-out`'s interview alone keeps its own short text:
 when to start, going in rounds, the last question, and when it is over. Each skill adds only what
-differs there. `figure-out` asks early, before the long investigation. An investigation's outcome is
-what somebody can decide with the answer, how sure is sure enough and what must not be touched. While
-harm is going on, stopping it is the outcome. `define` and `write-goal` leave the way open for the
-agent that does the work. `do` and the review skills hold no interview.
+differs there. `figure-out` asks early, before the long investigation and before it judges what the
+person proposes. An investigation's outcome is what somebody can decide with the answer, how sure is
+sure enough and what must not be touched. While harm is going on, stopping it is the outcome.
+`define` and `write-goal` leave the way open for the agent that does the work. `do` and the review
+skills hold no interview.
 
 The test of two careful people keeps its other job: it decides what a report opens with. It no longer
 decides what is asked.

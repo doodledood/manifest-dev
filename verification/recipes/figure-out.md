@@ -772,6 +772,24 @@ A doubt that no run shows is reported, and the text stays.
 
 **More repeats.** `01` missed again on its repeat, clearly this time, so its count on the last wording is none of two. The skills of `47acc03f` have one run, a miss, so they run twice more. The case is lost when both of those pass. `define` `look-they-asked-for` came back borderline on *the linocut stays*: it keeps the linocut full width on a phone and offers to show it smaller on a computer "unless you object". It runs once more by the borderline rule.
 
+**What those runs brought.** Two of the doubts were not there. Two of the three `settled-goal` runs had finished when this was written: both made the design, named their guesses, and let no question hold it back. All three runs of case `99` that got a "Yes, please." made the draft next. Three things were wrong.
+- **"Asked" was missed.** In one of its two `figure-out` runs, `cannot-say-it` got three drafts and no question. The word comes back: "once they have settled the goal or, asked, cannot say it".
+- **`01` is lost by the rule above.** It missed on both runs on `1b27c819`, and passed on both new runs on `47acc03f`. The reply gave a verdict on the move the person proposed, and came to what the archive is for after that. The opening paragraph of `figure-out` lists what comes after the goal, the long investigation and a report of what was found, and a verdict on a proposal was not on it. It now is: "and any verdict on what they propose".
+- **Void:** the four repeats of `115` started without the project the case rests on, by the parent's mistake, so they show nothing and run again.
+
+Both edits are in `2516f490`. In a screen read by the parent, `cannot-say-it` asked first three times out of three, `99` passed three out of three, and `01` opened on what the archive is for three times out of four. The fourth opened with "I lean your way".
+
+This is the last wording. A case that fails on it is reported as not held, with its counts, and nothing is worded again for it. What counts, committed before the runs:
+- **`99`** runs five times, and all five must pass by a fresh grader.
+- **`01`** runs three times and holds when at least two pass by a fresh grader, which is what `47acc03f` does (two of three).
+- **`cannot-say-it`** runs twice in `figure-out` and twice in `design`, and `settled-goal` twice more. All must pass.
+- **`115`** runs twice on each side, by the rule above.
+- **Every other `figure-out` case with a person present** runs once more, since each of them reads the paragraph: the scenarios of this section, both incidents and `one-timeout`, `clear-request`, `one-line-fix`, `decision-small-choice`, `draft-is-quick-and-unchecked`, and cases `22`, `26`, `110`, `111` and `112`.
+- **`define`** `rough-improvement`, `hidden-outcome`, `seen-result`, `theirs-to-decide` and `look-they-asked-for` run once more, because their runs read `figure-out`.
+- **`write-goal`** `rough-improvement` runs once more, as the case there whose goal is open and whose person might not be able to say it.
+
+The other runs on `01ea76c4` and `1b27c819` stand. "Asked" only takes away the way straight to a draft for a person who has not been asked, and none of those runs took it: each asked first, or had its goal settled, or had nobody to ask.
+
 **Isolation.** The host gives every agent the branch name and the last five commit subjects of the parent's checkout, and those can name the behavior under test. Every run that counts starts from a checkout at `47acc03f`. It also tells every agent that nobody can answer its questions, which made agents build at once. The brief that starts a drive now says that whoever wrote the request reads the reply and can answer it.
 
 **Measured result (2026-12-23, in-sample).** Fresh general agents in one Claude Code session, `claude-opus-5-6`, effort inherited, one run per cell, cost not reported. Before is `47acc03f`. *Final* is the shipped wording: `edafa10d`, with the first paragraph of the three audits settled at `75147cda`, the rule's line on a real example of theirs at `f5498516`, the reference for the interview alone at `4e9e9b78`, and the question that comes with a draft at `0f95cb39`. After those runs, `e2bbf277` took three words out of `define` without changing what they say. *Which wording each run had* below says which runs came before the last three edits, and why those cannot reach them. Where a cell gives a second result, the first one is on the shipped wording. Time is the agent's working time over all turns, and tokens are the host's highest count for the subject alone. The parent played the person and graded the replies, except where a fresh reader is named.
