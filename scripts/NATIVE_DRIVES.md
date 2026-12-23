@@ -28,6 +28,11 @@ not an operating-system sandbox or a claim of equal results across models.
    host: replace it as a harness fault.
    If cross-case content reaches a subject, report the exposure and replace that drive; do not
    count it as isolated behavior evidence.
+   Claude Code also hands every agent it starts the branch name, changed files and last five
+   commit subjects of the checkout the parent works in, and on a feature branch those name the
+   behavior under test. Prepare the runs first, then start the subjects while that checkout is
+   clean at the commit the change starts from (`git checkout --detach BASE`), and switch back once
+   they have all started.
 4. Deliver later `turns` entries to the same agent, in order. Save its actual terminal replies
    and artifacts and the session identity the host returned. Use the requested `MODEL` and
    `MODEL_REASONING_EFFORT` when supplied; otherwise inherit the session settings and report
