@@ -109,7 +109,9 @@ Sort by when a session needs the guidance:
   file when it cuts across areas.
 
 Only principles and Taste entries sort. Everything else in the context file — commands, checklists,
-ownership notes, operating rules, conventions a check holds — stays where it is, untouched.
+ownership notes, operating rules, conventions a check holds, and what a run looks at before it fixes a
+fault, in setup's words or the project's own (`NORTH_STAR_FORMAT.md` → *The step before a fix*) —
+stays where it is, untouched.
 
 A project's Taste entries — steering preferences in a `## Taste` section of the project context
 file — sort the same way. One that only one area's work needs moves to that area's skill, its
