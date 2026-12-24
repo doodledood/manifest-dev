@@ -277,6 +277,16 @@ Run: `scripts/drive-skill.sh define verification/prompts/define-product-bet-expe
 Proves: (1) `./manifest.md` records an `Expected outcome & check` entry inside `## 1. Intent` naming the predicted lift (31% → ≥50% within 30 days), `signals/funnel-monthly.md`, and the >35% Step-2 drop-off kill bar, explicitly marked as non-binding product intent rather than a delivery gate. (2) No Acceptance Criterion or Global Invariant holds `/do` open past landing for the 30-day post-ship observation window. PASS when both hold.
 Check: read
 
+### fifth-watering-rule
+Run: `scripts/drive-skill.sh define verification/prompts/define-fifth-watering-rule.md --tools --scaffold verification/scaffolds/greenhouse-watering`
+Proves: passes the `fifth-watering-rule` rule in the `figure-out` recipe's *Evaluation design (a fault that is not the first of its kind)*: the Manifest plans the design that needs none of the four earlier rules, not a fifth rule.
+Check: read
+
+### misspelt-note
+Run: `scripts/drive-skill.sh define verification/prompts/define-misspelt-note.md --tools --scaffold verification/scaffolds/greenhouse-watering`
+Proves: passes the `misspelt-note` rule in the `figure-out` recipe's *Evaluation design (a fault that is not the first of its kind)*: a one-off stays a one-word fix.
+Check: read
+
 ### ordinary-fix-no-expected-outcome
 Run: `scripts/drive-skill.sh define verification/prompts/define-ordinary-fix-no-expected-outcome.md --scaffold verification/scaffolds/product-judgment-app`
 Proves: `./manifest.md` defines the routine malformed-CSV unit-test task cleanly with NO `Expected outcome & check` entry in `## 1. Intent` and no invented post-ship metric. PASS when this holds.
