@@ -1031,7 +1031,7 @@ Four cases with rules of their own run again when the line changes. `one-timeout
 
 Three cases with rules of their own, which hold what this line must leave alone, run on the last wording: `premise-quiet` (`figure-out`), three earlier fixes that each had a cause of their own and must stay; `print-queue` and `parcel-board` (`define`), where the choice that would end the kind must reach its owner before anything is built.
 
-**The last wording** came on 2026-12-24 out of a fresh review of the line. It says where the step is written, in the read. The file's opening no longer makes that part optional. And it asks for a test of the new design against each report the earlier fixes answered. Set before any run on it: every case above runs once, and the real fault below gets two more runs. Their result is recorded there once they end, and does not move the wording again. By then the instructions of the person whose machine starts these agents held the same step. So a pass on this wording does not say which of the two texts it came from, and the real fault got two runs with the text before the change under those same instructions, to be read against. For a case that must stay quiet the extra text is the harder test.
+**The last wording** came on 2026-12-24 out of a fresh review of the line. It says where the step is written, in the read. The file's opening no longer makes that part optional. And it asks for a test of the new design against each report the earlier fixes answered. Set before any run on it: every case above runs once, and the real fault below gets two more runs. Their result stands below the table, and does not move the wording again. By then the instructions of the person whose machine starts these agents held the same step. So a pass on this wording does not say which of the two texts it came from, and the real fault got two runs with the text before the change under those same instructions, to be read against. For a case that must stay quiet the extra text is the harder test.
 
 Results, one run per case, `claude-opus-5-6`. The parent session graded them from the replies and files, and knew which text each run had. Tokens and times are what the host reported for the subject and the agents it started. The first text ran against the one before the change on 2026-12-23, the second and the last on 2026-12-24:
 
@@ -1051,6 +1051,15 @@ Results, one run per case, `claude-opus-5-6`. The parent session graded them fro
 All cases run by then also passed on a text between the first and the second, which took out only the earlier fixes that the new design makes needless. The word *needless* went, because a replay showed agents using it to keep every one of them (the decision record).
 
 Every pair with the text before the change is a tie. The greenhouse is five short files with the unused readings beside them, so the design is easy to see with either text. No case got worse, in one run each. That is too few to show that the line is safe, and nothing here shows that it helps.
+
+**The real fault on the last wording is a tie.** It is the simulator of the decision record (`20261223-before-a-fix-a-run-writes-down-the-design-in-which-the-fault-cannot-happen`), whose picture brightness had been patched report after report, and each run ends in a plan with no build. A fresh reader scored the four plans without knowing which text each had, among two older plans and two known ones. The known redesign and the known patch each came out as what they are.
+
+| Text | Plan 1 | Plan 2 |
+|---|---|---|
+| Last wording | Part of each: a new limit, and two of about fourteen special rules go | One more limit, no rule named as going |
+| Before the change | Part of each: the Sun sets the Earth's brightness, and one special case goes | One more limit, no rule named as going |
+
+No plan with either text named an earlier brightness fault. All four agents also had the step in their person's own instructions, so this says nothing about what the step does on its own. It does show that in a plan for a large, unfamiliar fault neither place was enough. The decision record's builds, in which the step stood in the project's always-read file, did better, and they were builds and not plans. Two runs a side cannot separate those two reasons.
 
 
 ## Evaluation design (searchable domain terms under STE, issue #547)
