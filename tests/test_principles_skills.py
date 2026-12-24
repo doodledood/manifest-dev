@@ -948,7 +948,7 @@ def test_v50_payoff_shape_starter_and_figure_out_tightenings_are_pinned() -> Non
         text = flat(path.read_text(encoding="utf-8"))
         for clause in (
             "An option the person picked from your own opening framing is a provisional starting point, not an established constraint — when later evidence or a cleaner payoff shape opens a better frame, surface the re-frame rather than staying locked inside your earlier menu.",
-            "Include assumptions inside your own proposed recommendation or validation test, check cheap live ground truth for external, runtime, or document claims instead of trusting prior docs or summaries at face value, and state whether each load-bearing assumption stands, narrows, stays unverified, or breaks so broken premises drop out before the read is named.",
+            "Include assumptions inside your own proposed recommendation or validation test, check cheap live ground truth for external, runtime, or document claims instead of trusting prior docs or summaries at face value (treating doc claims about live state as unverified premises), and in the critique classify each load-bearing assumption as standing, narrowed, unverified, or broken — dropping broken premises before naming the read, recording the breakdown in the log when kept, and surfacing in the read only the surviving unverified or narrowed assumptions plus any broken premise the user's framing relied on without repeating verified facts.",
         ):
             assert clause in text, f"{path.relative_to(ROOT)} lost {clause!r}"
 
@@ -957,7 +957,9 @@ def test_v50_payoff_shape_starter_and_figure_out_tightenings_are_pinned() -> Non
         _codex_skill("manifest-dev", "figure-out", "tasks", "DECISION.md"),
     ):
         text = flat(path.read_text(encoding="utf-8"))
-        assert (
-            "First check the payoff shape — symmetric or recurring versus right-tailed (bounded non-ruinous downside with asymmetric upside) — before applying median base rates"
-            in text
-        ), f"{path.relative_to(ROOT)} lost payoff-shape Decision rule clause"
+        for clause in (
+            "First check the payoff shape — symmetric or recurring versus right-tailed (bounded non-ruinous downside with asymmetric upside) — before applying median base rates",
+            "least regret (one-shot, hard to undo, or bounded zero-ruin asymmetric swings when odds are rough)",
+            "best average or expected value (repeatable, reversible, or bounded zero-ruin asymmetric swings)",
+        ):
+            assert clause in text, f"{path.relative_to(ROOT)} lost {clause!r}"

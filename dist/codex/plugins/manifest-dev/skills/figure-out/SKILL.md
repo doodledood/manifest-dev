@@ -383,9 +383,13 @@ short messages do not require permission to do the next piece of research.
   a covering project principle whose conditions hold without verified yield
   evidence). Include assumptions inside your own proposed recommendation or
   validation test, check cheap live ground truth for external, runtime, or
-  document claims instead of trusting prior docs or summaries at face value,
-  and state whether each load-bearing assumption stands, narrows, stays
-  unverified, or breaks so broken premises drop out before the read is named.
+  document claims instead of trusting prior docs or summaries at face value
+  (treating doc claims about live state as unverified premises), and in the
+  critique classify each load-bearing assumption as standing, narrowed,
+  unverified, or broken — dropping broken premises before naming the read,
+  recording the breakdown in the log when kept, and surfacing in the read only
+  the surviving unverified or narrowed assumptions plus any broken premise the
+  user's framing relied on without repeating verified facts.
   Also check for unchosen departures (a yield holds only on verified
   evidence beyond author say-so), structural shapes a principle materially
   improves, and hidden principle-vs-principle tensions — honoring the
