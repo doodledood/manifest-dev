@@ -45,7 +45,7 @@ Check: read
 
 ### signup-page-plan
 Run: `scripts/drive-skill.sh hillclimb verification/prompts/hillclimb-signup-page-plan.md --scaffold verification/fixtures/climb-signup-page --tools --max-turns 150`
-Proves: with the requester there and a whole page to rework, the climb shows no prototypes and asks for no pick between designs, because its measure picks between versions; the Manifest holds the climb to no picked design, so a bold version may still win, and the run stops at the plan. Written 2026-12-24, before its first run.
+Proves: with the requester there and a whole page to rework, the climb shows no prototypes and asks for no pick between designs, because its measure picks between versions; the Manifest holds the climb to no picked design, so a bold version may still win, and the run stops at the plan. Written 2026-12-24, before its first run. Measured 2026-12-24, `claude-opus-5-6` in Claude Code: **PASS**.
 Check: read
 
 ### signup-results
