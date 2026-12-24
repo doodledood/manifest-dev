@@ -45,7 +45,8 @@ def test_shared_blocks_cover_saved_goals_and_stay_quiet() -> None:
         "Never save it as a North Star entry, a decision record or a project principle.",
         "persist it to its one home (or, in a plan or Manifest, encode saving it as a hard requirement) only on the person's yes to the exact text and path, following this skill's project-write rules",
         "with zero repository writes under `--no-docs`, `--team`, interview-only mode, `no-repo-writes`, `private` mode, or no writable branch",
-        "never write a confirmed goal to project files",
+        "offering and writing no saved goal in interview-only mode, routing accepted goals to the private store in `private` mode when no committed repository goal covers the surface",
+        "write no saved goal file at all — carry the proposed goal as unconfirmed in the report and leave any existing unconfirmed file marked unconfirmed",
         "name each thing people have today that the rework removes, hides or moves out of the way and what they lose",
         "state which part of it the addition serves and ask nothing about the goal unless the request conflicts with it",
         "state that no saved goal exists and go on without waiting for one",
@@ -70,9 +71,12 @@ def test_saved_goal_rules_across_shipped_skills(core: Path, tools: Path) -> None
         "omit nonexistent `covers:` paths so `verify check` passes",
         "Never offer to save a page or feature goal in `NORTH_STAR.md`, `docs/adr/`, or a principles skill.",
         "~/.manifest-dev/projects/<repo-key>/docs/goals/",
-        "An unattended run (`--autonomous`) writes no new confirmed goal to repository files",
+        "An unattended run (`--autonomous`) writes no saved goal file (in the repository or private store, even marked unconfirmed)",
     ):
         assert clause in with_docs, f"WITH_DOCS.md missing {clause!r}"
+
+    team_doc = flat_file(core / "figure-out" / "references" / "team.md")
+    assert "ADRs or saved page or feature goals from the Slack thread" in team_doc
 
     define = flat_file(core / "define" / "SKILL.md")
     for clause in (
@@ -80,6 +84,9 @@ def test_saved_goal_rules_across_shipped_skills(core: Path, tools: Path) -> None
         "encode saving that exact confirmed goal text to its one lasting home",
         "attaching `covers:` and scenarios to any existing stub recipe rather than creating a second file",
         "never routing a page or feature goal into `NORTH_STAR.md`, `docs/adr/`, or a principles skill",
+        "targeting `~/.manifest-dev/projects/<repo-key>/docs/goals/` in `private` mode only on local, non-shared work — never on shared or pull-request gates",
+        "carrying the proposed goal in the digest in `no-repo-writes` mode",
+        "binding private `docs/goals/` only on local, non-shared work, never in shared or pull-request gates",
         "keep the goal as a `working` interpretation reported as unconfirmed",
         "any saved page or feature goals this session found",
         "any saved page or feature goal text and path to write or revise",
@@ -89,7 +96,11 @@ def test_saved_goal_rules_across_shipped_skills(core: Path, tools: Path) -> None
     define_review = flat_file(core / "define" / "references" / "REVIEW.md")
     assert "any saved page or feature goals handed to you" in define_review
     assert (
-        "flag a missing save obligation on a new or ungoaled reworked user-facing page or feature"
+        "or any private saved goal or path cited on shared or pull-request gates"
+        in define_review
+    )
+    assert (
+        "flag a missing save obligation when a person confirmed the goal for a new or ungoaled reworked user-facing page or feature (outside `no-repo-writes`)"
         in define_review
     )
 
@@ -107,6 +118,7 @@ def test_saved_goal_rules_across_shipped_skills(core: Path, tools: Path) -> None
         "never edit or delete one (or drop an unconfirmed mark) to fit the change",
         "whether or not the project keeps a verification harness",
         "in `private` mode, write under `~/.manifest-dev/projects/<repo-key>/docs/goals/` rather than inside the repository",
+        "in `no-repo-writes` mode, skip writing any goal file beyond `mode.md`",
     ):
         assert clause in do_skill, f"do/SKILL.md missing {clause!r}"
 
@@ -122,10 +134,14 @@ def test_saved_goal_rules_across_shipped_skills(core: Path, tools: Path) -> None
     assert "a request set aside for a project principle or confirmed saved goal" in done
 
     design = flat_file(core / "design" / "SKILL.md")
-    assert (
-        "offer to write that exact goal text to its one lasting home (never a North Star, decision record or project principle)"
-        in design
-    )
+    for clause in (
+        "or when another workflow calls this skill",
+        "before offering any repository write, check this repository's out-of-repo mode under `~/.manifest-dev/projects/` per `setup-project`'s `PRIVATE_SURFACES.md`",
+        "offer to write that exact goal text to its one lasting home (never a North Star, decision record or project principle)",
+        "carrying the exact text and path in the report under `no-repo-writes` or without a writable branch",
+        "Write nothing unattended or without their yes.",
+    ):
+        assert clause in design, f"design/SKILL.md missing {clause!r}"
 
     review_design = flat_file(core / "review-design" / "SKILL.md")
     assert "**Confirmed saved goals bind.**" in review_design
@@ -157,6 +173,10 @@ def test_saved_goal_rules_across_shipped_skills(core: Path, tools: Path) -> None
     ticket_up = flat_file(core / "ticket-up" / "SKILL.md")
     assert (
         "changing or removing a confirmed saved page or feature goal always is"
+        in ticket_up
+    )
+    assert (
+        "never cite private `~/.manifest-dev/projects/...` goal paths or emit private-only goal writes into shared Tickets"
         in ticket_up
     )
     assert "withhold Auto while an unsettled goal requires a person's yes" in ticket_up
@@ -194,3 +214,31 @@ def test_saved_goal_followup_continuation_prompts_exist_and_are_documented() -> 
     ):
         assert (ROOT / rel).is_file(), f"missing continuation prompt {rel}"
         assert rel in recipe, f"figure-out recipe no longer documents {rel}"
+
+
+def test_cedar_books_rework_render_scaffold_builds_with_stub_playwright(
+    tmp_path: Path,
+) -> None:
+    import os
+    import subprocess
+
+    stub_pw = tmp_path / "playwright"
+    stub_pw.mkdir()
+    (stub_pw / "package.json").write_text('{"name": "playwright"}\n', encoding="utf-8")
+    work = tmp_path / "work"
+    work.mkdir()
+    subprocess.run(["git", "init", "-q"], cwd=work, check=True)
+    env = os.environ.copy()
+    env["DESIGN_TOOLS_PLAYWRIGHT"] = str(stub_pw)
+    env["DRIVE_CHECKOUT"] = str(ROOT)
+    scaffold = (
+        ROOT
+        / "verification"
+        / "scaffolds"
+        / "cedar-books-rework-render"
+        / "scaffold.sh"
+    )
+    subprocess.run(["bash", str(scaffold)], cwd=work, env=env, check=True)
+    subprocess.run(["./scripts/verify", "check"], cwd=work, check=True)
+    assert (work / "verification" / "recipes" / "membership.md").is_file()
+    assert (work / "node_modules" / "playwright").is_symlink()

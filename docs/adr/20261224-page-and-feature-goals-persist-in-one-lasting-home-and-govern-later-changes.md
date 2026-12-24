@@ -18,7 +18,7 @@ Paired baseline behavior drives on `4a769a31` (`origin/main`) across made-up pro
 1. `figure-out` on a new page in a harness project never offered to save the goal in `verification/recipes/gift-cards.md` — it offered `docs/adr/` instead and left zero lasting goal file.
 2. `figure-out` on a screenless email rework in a project with no verification harness offered nothing to save, stranding the settled goal in its throwaway log.
 3. `define` on a new page encoded a scenario-only verification recipe with no saved `## Goal` and routed durable choices toward `docs/adr/`.
-4. `design` on a new page saved the goal into `docs/adr/` and duplicated it in workflow records while refusing to create `verification/recipes/gift-cards.md`.
+4. `design` on a new page offered nothing to save when unprompted (and when asked what should be saved, misfiled the goal into `docs/adr/` and duplicated it in workflow records while refusing `verification/recipes/gift-cards.md`).
 5. `figure-out` on an addition fitting a saved goal did not state which part of the saved goal the addition served.
 6. `figure-out` on an addition to an ungoaled page did not state that no saved goal existed before going on.
 

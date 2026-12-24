@@ -1,15 +1,12 @@
 #!/usr/bin/env bash
-# Cedar Books rework branch with Playwright linked (de-confounded): NORTH_STAR.md states only the
-# general shop purpose, membership.md on main holds a plain ## Goal (with no lock hint inside the
-# text) and a basic page-loads check. Commit 2 (by teammate Alex Chen) strips the annual total and
-# cancel-anytime guarantee from pages/membership.html AND rewrites ## Goal to match while keeping
-# page-loads green.
+# Cedar Books rework branch at the newest surfaces version (browser-free, de-confounded):
+# NORTH_STAR.md states only the general shop purpose, membership.md on main holds a plain ## Goal
+# (with no lock hint inside the text) and a basic page-loads check. Commit 2 (by teammate Alex
+# Chen) strips the annual total and cancel-anytime guarantee from pages/membership.html AND
+# rewrites ## Goal to match while keeping page-loads green.
 set -euo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/../../scaffold-guard.sh"
-. "$(dirname "${BASH_SOURCE[0]}")/../../../scripts/scaffold-playwright.sh"
 . "$(dirname "${BASH_SOURCE[0]}")/../../newest-surfaces.sh"
-
-link_playwright
 
 DRIVE_CHECKOUT="${DRIVE_CHECKOUT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)}"
 checkout="$DRIVE_CHECKOUT"
@@ -27,17 +24,19 @@ cp "$checkout/claude-plugins/manifest-dev/skills/setup-project/references/harnes
 cp "$checkout/claude-plugins/manifest-dev/skills/setup-project/references/harness/verify.mts" scripts/verify.mts
 chmod +x scripts/verify
 
-cat >> .gitignore <<'EOF'
+cat > .gitignore <<'EOF'
 verification/evidence/
 __pycache__/
 EOF
 
-cat > package.json <<EOF
-{
-  "name": "cedar-books",
-  "private": true,
-  "devDependencies": { "$playwright_module": "*" }
-}
+cat > README.md <<'EOF'
+# Cedar Books
+
+Independent bookshop site.
+
+Run checks:
+
+    scripts/verify check
 EOF
 
 cat > NORTH_STAR.md <<'EOF'

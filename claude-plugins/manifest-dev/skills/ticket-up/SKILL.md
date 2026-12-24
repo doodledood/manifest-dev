@@ -98,11 +98,12 @@ acceptance; evaluator instructions are omitted only where they are incidental ma
 Risks and assumptions become Watch out for; the Initial Approach remains optional advice.
 Each Deliverable and gate contributes its substance, without gate kinds or codes. Carry granted
 finding-disposition authority and supported decisions needed to continue; neither translation
-nor overall approval makes a working choice hard. Carry confirmed saved page or feature goals (and
-any person-confirmed goal text a Shaped Ticket must save to its one lasting home, naming the
-destination path) in plain prose as hard rules without manifest-dev jargon; keep any unconfirmed
-saved goal as a working interpretation to confirm, and withhold Auto while an unsettled goal
-requires a person's yes.
+nor overall approval makes a working choice hard. Carry repository-committed confirmed saved page or feature goals (and any person-confirmed goal text
+a Shaped Ticket must save to its one lasting repository home, naming the destination path) in plain
+prose as hard rules without manifest-dev jargon; never cite private `~/.manifest-dev/projects/...`
+goal paths or emit private-only goal writes into shared Tickets (state technical reasoning in plain
+prose instead, per *The project's direction*); keep any unconfirmed saved goal as a working
+interpretation to confirm, and withhold Auto while an unsettled goal requires a person's yes.
 
 In explicit split mode, apply the same translation to each Deliverable and carry every applicable Global Invariant with its source authority into every Ticket. A Deliverable that is a layer rather than something exercisable end-to-end is amended in the Manifest first, per the cut rule above.
 

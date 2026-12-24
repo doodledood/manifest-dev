@@ -175,8 +175,11 @@ Apply it by kind of work:
   in a plan or Manifest, encode saving it as a hard requirement) only on the person's yes to the
   exact text and path, following this skill's project-write rules (with zero repository writes under
   `--no-docs`, `--team`, interview-only mode, `no-repo-writes`, `private` mode, or no writable
-  branch — carrying the exact text and path in the report instead; with nobody there, never write a
-  confirmed goal to project files, and leave any existing unconfirmed file marked unconfirmed).
+  branch — offering and writing no saved goal in interview-only mode, routing accepted goals to the
+  private store in `private` mode when no committed repository goal covers the surface, and carrying
+  the exact text and path in the report otherwise; with nobody there, write no saved goal file at
+  all — carry the proposed goal as unconfirmed in the report and leave any existing unconfirmed file
+  marked unconfirmed).
 - **Rework with a saved goal:** start from the saved goal and ask at most whether it still holds;
   name each thing people have today that the rework removes, hides or moves out of the way and what
   they lose.

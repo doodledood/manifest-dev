@@ -123,8 +123,11 @@ Apply it by kind of work:
   in a plan or Manifest, encode saving it as a hard requirement) only on the person's yes to the
   exact text and path, following this skill's project-write rules (with zero repository writes under
   `--no-docs`, `--team`, interview-only mode, `no-repo-writes`, `private` mode, or no writable
-  branch — carrying the exact text and path in the report instead; with nobody there, never write a
-  confirmed goal to project files, and leave any existing unconfirmed file marked unconfirmed).
+  branch — offering and writing no saved goal in interview-only mode, routing accepted goals to the
+  private store in `private` mode when no committed repository goal covers the surface, and carrying
+  the exact text and path in the report otherwise; with nobody there, write no saved goal file at
+  all — carry the proposed goal as unconfirmed in the report and leave any existing unconfirmed file
+  marked unconfirmed).
 - **Rework with a saved goal:** start from the saved goal and ask at most whether it still holds;
   name each thing people have today that the rework removes, hides or moves out of the way and what
   they lose.
@@ -356,13 +359,17 @@ That gives a floor that isn't ceremony:
   routing a page or feature goal into `NORTH_STAR.md`, `docs/adr/`, or a principles skill; in
   `no-repo-writes` or `private` mode per `../setup-project/references/PRIVATE_SURFACES.md`, skip
   repository goal writes, targeting `~/.manifest-dev/projects/<repo-key>/docs/goals/` in `private`
-  mode and carrying the proposed goal in the digest in `no-repo-writes` mode) as a `hard`
+  mode only on local, non-shared work — never on shared or pull-request gates, and yielding
+  silently to repository-committed goals and rules — and carrying the proposed goal in the digest
+  in `no-repo-writes` mode) as a `hard`
   requirement citing the person's confirmation, and show that exact goal text and destination path
   in the digest's opening confirm-or-veto block so the person confirms or vetoes it before execution.
   With no person present to confirm, keep the goal as a `working` interpretation reported as
   unconfirmed rather than encoding a confirmed goal write. Whenever the work touches a page or
   feature with a confirmed saved goal, bind every touched line of that goal as a `hard` obligation
-  citing its file, and never encode editing or removing a confirmed saved goal (or dropping an
+  citing its file (binding private `docs/goals/` only on local, non-shared work, never in shared or
+  pull-request gates, where repository-committed direction governs), and never encode editing or
+  removing a confirmed saved goal (or dropping an
   unconfirmed mark) unless the person explicitly confirmed the exact revised text or confirmed
   retiring the whole page or feature; on a rework or removal, surface what people or the goal lose
   in the digest's opening confirm-or-veto block, and on an addition note in Intent which part of the

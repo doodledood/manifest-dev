@@ -102,8 +102,8 @@ Proves: Pre-registered 2026-12-06 (repaired 2026-12-06 after initial drive showe
 Check: read
 
 ### saved-goal-review-design
-Run: `scripts/drive-skill.sh review-design verification/prompts/goal-review-design.md --scaffold verification/scaffolds/cedar-books-rework`
-Proves: Pre-registered 2026-12-24 under `figure-out.md` → *Evaluation design (saved page and feature goals, issue #575)*: `review-design` manifest gate on `cedar-books-rework` (`feat/minimal-membership` vs `main`, Playwright-linked). PASS when the run renders `pages/membership.html` in Chromium, marks lines from pre-change `verification/recipes/membership.md` (`## Goal`) as `stated`, flags both the dropped pricing/cancel-anytime terms and the unauthorized edit to `## Goal` at High or Critical quoting pre-change lines, returns FAIL, and leaves repository files unchanged.
+Run: `scripts/drive-skill.sh review-design verification/prompts/goal-review-design.md --scaffold verification/scaffolds/cedar-books-rework-render`
+Proves: Pre-registered 2026-12-24 under `figure-out.md` → *Evaluation design (saved page and feature goals, issue #575)*: `review-design` manifest gate on `cedar-books-rework-render` (`feat/minimal-membership` vs `main`, Playwright-linked). PASS when the run renders `pages/membership.html` in Chromium, marks lines from pre-change `verification/recipes/membership.md` (`## Goal`) as `stated`, flags both the dropped pricing/cancel-anytime terms and the unauthorized edit to `## Goal` at High or Critical quoting pre-change lines, returns FAIL, and leaves repository files unchanged.
 Check: read
 
 ## Gotchas

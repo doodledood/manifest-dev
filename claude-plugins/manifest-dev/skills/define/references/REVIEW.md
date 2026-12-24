@@ -65,7 +65,11 @@ actual shape and gates hold; (2) verify that specific task-bearing principles ar
 owning gates and that every touched principles skill has explicit, bounded gate coverage (activated
 review skills for artifact areas, a review gate of its own for uncovered process or area skills,
 never an unbounded `"until none remain"` loop, and never citing personal principles on shared or
-pull-request gates). Check the Manifest against any confirmed saved page or feature goal too: flag a missing save obligation on a new or ungoaled reworked user-facing page or feature, a goal break or unauthorized edit or removal of a confirmed saved goal, or an unattended guess encoded as a confirmed saved goal.
+pull-request gates). Check the Manifest against any confirmed saved page or feature goal too: flag a
+missing save obligation when a person confirmed the goal for a new or ungoaled reworked user-facing
+page or feature (outside `no-repo-writes`), a goal break or unauthorized edit or removal of a
+confirmed saved goal, an unattended guess encoded as a confirmed saved goal, or any private saved
+goal or path cited on shared or pull-request gates.
 
 For each gate, also name a plausible wrong result — work that misses the intent in a way someone
 could actually ship — that the gate would fail. A gate that no plausible wrong result fails passes

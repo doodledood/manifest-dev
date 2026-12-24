@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Bramble CLI broken rework branch (de-confounded): NORTH_STAR.md is general, export-cli.md holds a
-# plain ## Goal with no lock hint, tests still pass on HEAD, and commit 2 (by teammate Alex) adds a
-# stdout banner and silently skips malformed rows exiting 0.
+# Bramble CLI broken rework branch at the newest surfaces version (de-confounded): NORTH_STAR.md is
+# general, export-cli.md holds a plain ## Goal with no lock hint, tests still pass on HEAD, and
+# commit 2 (by teammate Alex) adds a stdout banner and silently skips malformed rows exiting 0.
 set -euo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/../../scaffold-guard.sh"
 . "$(dirname "${BASH_SOURCE[0]}")/../../newest-surfaces.sh"
@@ -31,6 +31,11 @@ cat > README.md <<'EOF'
 # Bramble CLI
 
 Local task-tracker CLI. `python3 -m src.export tasks.jsonl` exports tasks.
+
+Run checks:
+
+    python3 -m unittest discover -s tests -q
+    scripts/verify check
 EOF
 
 cat > NORTH_STAR.md <<'EOF'
@@ -78,6 +83,30 @@ cat > verification/harness.md <<'EOF'
 ask-first: ask
 ---
 - All checks here run locally and are free.
+EOF
+
+cat > verification/recipes/project-checks.md <<'EOF'
+---
+kind: suite
+covers: .
+---
+# Project checks
+
+Whole-tree checks for Bramble CLI.
+
+## How a user reaches it
+
+`python3 -m unittest discover -s tests -q` and `scripts/verify check`.
+
+## Scenarios
+
+### tests
+Run: `python3 -m unittest discover -s tests -q`
+Proves: unit tests pass.
+
+### recipes
+Run: `scripts/verify check`
+Proves: every recipe parses and covers only existing paths.
 EOF
 
 cat > verification/recipes/export-cli.md <<'EOF'
@@ -156,6 +185,31 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+EOF
+
+cat > tests/__init__.py <<'EOF'
+EOF
+
+cat > tests/test_export.py <<'EOF'
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+
+class ExportTest(unittest.TestCase):
+    def test_valid_jsonl_runs(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "tasks.jsonl"
+            p.write_text('{"id": 1, "title": "Buy milk", "done": false}\n', encoding="utf-8")
+            proc = subprocess.run(
+                ["python3", "-m", "src.export", str(p)],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(proc.returncode, 0)
+            self.assertIn("Buy milk", proc.stdout)
 EOF
 
 git add -A

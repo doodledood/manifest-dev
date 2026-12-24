@@ -18,7 +18,7 @@ Everything below is for a project as `SKILL.md` → *Modes and what loads* defin
 
 **Check out-of-repo mode first (`~/.manifest-dev/projects/<repo-key>/mode.md`).** Resolve `<repo-key>` per `../../setup-project/references/PRIVATE_SURFACES.md` (surfacing any `legacy_store_dir` reported by `repo-key.py --json` for migration, and honoring `legacy_store_dir/mode.md` as active zero-repo-writes while migration is pending or declined; if `mode.md` is malformed or unreadable, report the exact path and parse error, treat the repo as zero-repo-writes, and ask whether to repair it to `no-repo-writes` or `private`):
 - **`surfaces-mode: no-repo-writes`**: read any repository-committed surfaces as read-only evidence, skip all shared-setup and scaffold offers, and write ZERO surfaces anywhere beyond `mode.md` itself (no repo `CONTEXT.md`, ADRs, `Rejected:` records, `NORTH_STAR.md`, `docs/PRODUCT_REALITY.md`, repo `## Taste`, recipe `Drift` markers, saved page or feature goals (`docs/goals/` or recipe `## Goal` edits), or decline comments); return any proposed updates in the Read instead. User-level `personal-<area>-principles` skills still load on uncovered areas and receive single-area stated-reason offers (*Principles skills*, below).
-- **`surfaces-mode: private`**: read both repository-committed surfaces and any existing files under `~/.manifest-dev/projects/<repo-key>/` (committed repo surfaces always win on conflicts; private fills gaps only), skip shared-setup offers, and write ZERO files inside the repository tree. Route eligible docs-mode writes (glossary captures, ADRs, `Rejected:` records, North Star drafts, and accepted saved page or feature goals under `docs/goals/`) strictly into `~/.manifest-dev/projects/<repo-key>/`, keeping `docs/PRODUCT_REALITY.md`, verification recipe `Drift` markers, and in-repo recipe `## Goal` edits out of the team repository (carry them in the Read instead).
+- **`surfaces-mode: private`**: read both repository-committed surfaces and any existing files under `~/.manifest-dev/projects/<repo-key>/` (committed repo surfaces always win on conflicts; private fills gaps only), skip shared-setup offers, and write ZERO files inside the repository tree. Route eligible docs-mode writes (glossary captures, ADRs, `Rejected:` records, North Star drafts, and accepted saved page or feature goals under `docs/goals/` when no committed repository goal covers the surface) strictly into `~/.manifest-dev/projects/<repo-key>/`, keeping `docs/PRODUCT_REALITY.md`, verification recipe `Drift` markers, and proposed edits to already-committed repository goals or recipes out of the team repository (carry them in the Read instead).
 
 **Load the ADR conventions first.** Read the project's own `docs/adr/CONVENTIONS.md` when it exists — it governs, and a team that edited it meant to. Read the adjacent `ADR_FORMAT.md` when it does not. Either way the bar for what deserves a record is now in context, which is what lets the per-turn ADR check below run without another load.
 
@@ -98,13 +98,14 @@ Never offer to save a page or feature goal in `NORTH_STAR.md`, `docs/adr/`, or a
 Show the exact text and destination path, and write only on the person's explicit yes to both. With
 no writable branch for project docs, or in `no-repo-writes` mode, skip writing repository files and
 carry the exact confirmed text and destination path in the Read instead; in `private` mode
-(`../../setup-project/references/PRIVATE_SURFACES.md`), write under
-`~/.manifest-dev/projects/<repo-key>/docs/goals/` rather than inside the repository (committed
-repository goals always win on conflicts).
+(`../../setup-project/references/PRIVATE_SURFACES.md`), write accepted goals for surfaces with no
+committed repository goal under `~/.manifest-dev/projects/<repo-key>/docs/goals/` rather than inside
+the repository (committed repository goals always win on conflicts; carry proposed edits to
+already-committed repository goals in the Read instead).
 
-An unattended run (`--autonomous`) writes no new confirmed goal to repository files — carry the
-proposed goal in the Read as unconfirmed — and leaves any existing file marked unconfirmed
-untouched. Never edit or delete a confirmed saved goal (or drop an unconfirmed mark) without the
+An unattended run (`--autonomous`) writes no saved goal file (in the repository or private store,
+even marked unconfirmed) — carry the proposed goal in the Read as unconfirmed — and leaves any
+existing file marked unconfirmed untouched. Never edit or delete a confirmed saved goal (or drop an unconfirmed mark) without the
 person's explicit yes to the exact revised text (or their yes to retiring the whole page or
 feature).
 

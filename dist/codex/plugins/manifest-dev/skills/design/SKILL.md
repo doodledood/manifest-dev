@@ -151,8 +151,11 @@ Apply it by kind of work:
   in a plan or Manifest, encode saving it as a hard requirement) only on the person's yes to the
   exact text and path, following this skill's project-write rules (with zero repository writes under
   `--no-docs`, `--team`, interview-only mode, `no-repo-writes`, `private` mode, or no writable
-  branch — carrying the exact text and path in the report instead; with nobody there, never write a
-  confirmed goal to project files, and leave any existing unconfirmed file marked unconfirmed).
+  branch — offering and writing no saved goal in interview-only mode, routing accepted goals to the
+  private store in `private` mode when no committed repository goal covers the surface, and carrying
+  the exact text and path in the report otherwise; with nobody there, write no saved goal file at
+  all — carry the proposed goal as unconfirmed in the report and leave any existing unconfirmed file
+  marked unconfirmed).
 - **Rework with a saved goal:** start from the saved goal and ask at most whether it still holds;
   name each thing people have today that the rework removes, hides or moves out of the way and what
   they lose.
@@ -167,11 +170,15 @@ with nothing people use; never backfill untouched pages or features.
 
 With a person there to answer, open with what is open of the outcome and would change the work: a reply that asks, with nothing made yet that the answer could change. Whoever typed the request is there, unless it says otherwise. Settle where things live and how people move through them from the product's existing patterns. A prototype keeps the product's components and conventions, while its layout and flow follow from its own idea. Show prototypes with the same content and a quick way to switch between them, so that looking is enough to choose. Keep them outside the project's files, unless it has a place for them, and drop the ones not picked. With nobody to answer, as when a run nobody is watching calls this skill, decide what you would have asked too, from the request, the project and those patterns, but leave undone what needs a person's yes or is kept for one. The report gives both before it describes what you made: what waits for the person, then each choice you made for them, with the alternatives not taken. Choose visual techniques that suit the concept and the constraints. In a standalone project session
 with a person present — never for a disposable draft, a one-off explainer, a narrow spacing or
-wording tweak, a projectless session, or when another workflow calls this skill — once a new or
-ungoaled reworked page or feature's goal is settled, offer to write that exact goal text to its one
-lasting home (never a North Star, decision record or project principle) on their yes to both the text
-and destination, respecting any local private or zero-repo-writes choice per `setup-project`'s
-`PRIVATE_SURFACES.md`. Write nothing unattended or without their yes.
+wording tweak, a session with no project, or when another workflow calls this skill — once a new or
+ungoaled reworked page or feature's goal is settled, before offering any repository write, check
+this repository's out-of-repo mode under `~/.manifest-dev/projects/` per `setup-project`'s
+`PRIVATE_SURFACES.md` (and whether a writable branch exists): offer to write that exact goal text
+to its one lasting home (never a North Star, decision record or project principle) on their yes to
+both the text and destination, offering the private store's `docs/goals/` path in `private` mode
+when no committed repository goal covers the surface, and carrying the exact text and path in the
+report under `no-repo-writes` or without a writable branch. Write nothing unattended or without
+their yes.
 
 Explicit requirements and an existing design system outrank this. Make any proposed departure explicit. When refining existing work, keep what works and change what the feedback is about; keep a narrow refinement within its existing direction, reading only guidance bearing on the change.
 
