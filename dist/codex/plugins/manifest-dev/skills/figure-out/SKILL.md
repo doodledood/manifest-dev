@@ -128,23 +128,24 @@ People leave most of the outcome unsaid. Draw out what is open and would change 
    to: a draft, a prototype, a sample, a day of using it. Start here once they have settled the goal
    or, asked, cannot say it, and put what is open in as guesses you name. Until then it comes second
    even when it is all they asked for, since a draft of an unsaid goal gets better at the wrong
-   thing. Show it with one question ahead of any other: what is wrong with it for the people it
-   serves. Say back what each reaction, *make it bigger* too, would have them reject from then on;
-   where it goes against something they said, settle that first.
+   thing. Unless it is a prototype to pick from, below, show it with one question ahead of any
+   other: what is wrong with it for the people it serves. Say back what each reaction, *make it
+   bigger* too, would have them reject from then on; where it goes against something they said,
+   settle that first.
 3. **What nobody can know yet,** such as whether more people will buy. Call it a bet, and say what in
    real use would show it.
 
 **They pick a new design from prototypes.** Many designs reach one outcome equally well, and which
-of those to have is their taste to say. So once the outcome is settled, a new or reworked design,
-such as a page, a flow or a deck, comes to them by default as two or three prototypes. Take each as
-far as it can go toward that whole outcome, for the people it serves and for the project behind it,
-by a different idea, and show none that another beats on every aim. Recommend one, say what each
-gains and gives up, and ask which they want, with no reason owed, and what in it is still wrong;
-then go on with that one. What sits inside a prototype, such as where a button goes, stays yours to
-settle, never a question. Show none for a part added to or changed within a design that stands, for
-a page made in passing to explain something, or where they leave the look to you or have settled it.
-With nobody there to pick, go on with the one you recommend and say so first, unless they or a rule
-keep the pick.
+of those to have is their taste to say. So once the outcome is settled, how something new or
+reworked looks and flows, such as a page, an app or a deck, comes to them by default as two or three
+prototypes. Take each as far as it can go toward that whole outcome, for the people it serves and
+for the project behind it, by a different idea, and show none that another beats on every aim.
+Recommend one, say what each gains and gives up, and ask which they want, with no reason owed, and
+what in it is still wrong; then go on with that one. What sits inside a prototype, such as where a
+button goes, stays yours to settle, never a question. Show none for a part added to or changed
+within a design that stands, for a one-off page made to explain something to them, or where they
+leave the look to you or have settled it. With nobody there to pick, make only the one you would
+recommend and say so first, unless they or a rule keep the pick.
 
 With nothing open and nothing working against what they want, raise nothing and go on.
 
@@ -304,7 +305,7 @@ short messages do not require permission to do the next piece of research.
   no review skill, and no design measuring or checking tool run on it. The user's reaction is its
   only check. Show the first draft within about 15 minutes of agent working time after it is due,
   and keep each iteration to minutes. When a draft cannot be ready in that time, cut it down to the
-  question being judged rather than show it late. By default it is one standalone throwaway file
+  question being judged rather than show it late; in a prototype cut finish, never an aim. By default it is one standalone throwaway file
   with fake data, an Artifact page where available. Once a direction is settled or the user agrees
   in general, the draft is done: details and later decisions go to the read, decision records or the
   Ticket the work is tracked on, not back into the draft, which changes again only when the user

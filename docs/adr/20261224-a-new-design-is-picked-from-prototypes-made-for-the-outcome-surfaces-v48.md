@@ -20,8 +20,8 @@ step, and the release that takes the line to projects.
 ## Context
 20261223-the-person-owns-the-outcome-and-the-agent-owns-the-way answered a complaint about questions
 on details: which layout, which mock-up, where a control goes. It took the choice of look and flow
-away from the person altogether. The agent settled it, named it as its own, and showed one draft to
-react to. The starter line for projects followed in
+from the person too, unless they asked to keep it. The agent settled it, named it as its own, and
+showed a draft for them to say what is wrong with. The starter line for projects followed in
 20261223-the-starter-design-line-decides-look-and-flow-in-the-open-surfaces-v47.
 
 The complaint was narrower than that. The questions came before anybody had settled what the page was
@@ -35,19 +35,21 @@ a new design from prototypes.**
 
 - The outcome comes first, as before. It now names what the project behind the work gets from it, next
   to what the people it serves get.
-- A new or reworked design, such as a page, a flow or a deck, then comes to the person by default as
-  two or three prototypes, with no offer to accept first. Each is taken as far as it can go toward the
-  whole outcome by a different idea, and one that another beats on every aim is not shown.
+- How something new or reworked looks and flows, such as a page, an app or a deck, then comes to the
+  person by default as two or three prototypes, with no offer to accept first. Each is taken as far as
+  it can go toward the whole outcome by a different idea, and one that another beats on every aim is
+  not shown.
 - The agent recommends one and says what each gains and gives up. The person picks, and owes no reason.
 - What sits inside a prototype, such as where a button goes, stays the agent's, and is never a question.
-- There are none for a part added to or changed within a design that stands, for a page made in
-  passing to explain something, or where the person left the look to the agent or has settled it.
-- With nobody there to pick, the run goes on with the one it recommends and says so first, unless the
-  person or a rule keeps the pick.
+- There are none for a part added to or changed within a design that stands, for a one-off page made
+  to explain something to them, or where the person left the look to the agent or has settled it.
+- With nobody there to pick, the run makes only the one it would recommend and says so first, unless
+  the person or a rule keeps the pick.
 
 `define` makes the prototypes before the Manifest, and its gates hold the design to the one picked. A
 goal from `write-goal` has the working agent show them. The interview on its own plays the look back
-as the person's to pick. The prototype round after a UX audit offers two or three as well.
+as the person's to pick. The prototype round after a UX audit offers two or three as well, for a
+change that reworks a whole layout, flow or look.
 
 The starter design line is **Show rendered options for look and flow.** again, with this wording, and
 ships as surfaces v48. This repository takes both lines, design and product, into its own principles.

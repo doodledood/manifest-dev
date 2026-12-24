@@ -82,23 +82,24 @@ People leave most of the outcome unsaid. Draw out what is open and would change 
    to: a draft, a prototype, a sample, a day of using it. Start here once they have settled the goal
    or, asked, cannot say it, and put what is open in as guesses you name. Until then it comes second
    even when it is all they asked for, since a draft of an unsaid goal gets better at the wrong
-   thing. Show it with one question ahead of any other: what is wrong with it for the people it
-   serves. Say back what each reaction, *make it bigger* too, would have them reject from then on;
-   where it goes against something they said, settle that first.
+   thing. Unless it is a prototype to pick from, below, show it with one question ahead of any
+   other: what is wrong with it for the people it serves. Say back what each reaction, *make it
+   bigger* too, would have them reject from then on; where it goes against something they said,
+   settle that first.
 3. **What nobody can know yet,** such as whether more people will buy. Call it a bet, and say what in
    real use would show it.
 
 **They pick a new design from prototypes.** Many designs reach one outcome equally well, and which
-of those to have is their taste to say. So once the outcome is settled, a new or reworked design,
-such as a page, a flow or a deck, comes to them by default as two or three prototypes. Take each as
-far as it can go toward that whole outcome, for the people it serves and for the project behind it,
-by a different idea, and show none that another beats on every aim. Recommend one, say what each
-gains and gives up, and ask which they want, with no reason owed, and what in it is still wrong;
-then go on with that one. What sits inside a prototype, such as where a button goes, stays yours to
-settle, never a question. Show none for a part added to or changed within a design that stands, for
-a page made in passing to explain something, or where they leave the look to you or have settled it.
-With nobody there to pick, go on with the one you recommend and say so first, unless they or a rule
-keep the pick.
+of those to have is their taste to say. So once the outcome is settled, how something new or
+reworked looks and flows, such as a page, an app or a deck, comes to them by default as two or three
+prototypes. Take each as far as it can go toward that whole outcome, for the people it serves and
+for the project behind it, by a different idea, and show none that another beats on every aim.
+Recommend one, say what each gains and gives up, and ask which they want, with no reason owed, and
+what in it is still wrong; then go on with that one. What sits inside a prototype, such as where a
+button goes, stays yours to settle, never a question. Show none for a part added to or changed
+within a design that stands, for a one-off page made to explain something to them, or where they
+leave the look to you or have settled it. With nobody there to pick, make only the one you would
+recommend and say so first, unless they or a rule keep the pick.
 
 With nothing open and nothing working against what they want, raise nothing and go on.
 
@@ -114,7 +115,7 @@ or say to go ahead after your first question: take your recommendations, say so,
 they asked for. Leaving one question to you settles only that one.
 
 Here the way belongs to the agent that does the work: leave it open rather than settle it. The
-prototypes are its work too: for a new design nobody has picked yet, the goal has it show the person
+prototypes are its work too: for a look and flow nobody has picked yet, the goal has it show the person
 two or three, each taken as far as it can go toward this outcome by a different idea, recommend one,
 and build the one they pick, or with nobody there to pick, the one it recommends. Make them yourself
 only when the person asks for that. An update asks about the outcome only where it changes it, as
@@ -154,8 +155,8 @@ Concrete commands, skills and artifact names may define success when the source 
 Leave execution strategy to the agent: say that whatever the sources leave open or only suggest
 is the agent's to replace, unasked, with anything that serves the outcome better, and put each
 idea beside what it is for, so a better one can be recognized. That freedom covers method and
-everything inside a design, never which prototype is built, a choice the person or a project rule
-keeps for somebody, spending, publishing, taking
+everything inside a design, never which prototype is built while somebody is there to pick, a choice
+the person or a project rule keeps for somebody, spending, publishing, taking
 something away from people, what cannot be undone or an approval, and a working claim still changes only on evidence. Beyond that
 pick, add no metric, budget, report format, testing routine, review step or policy the sources did not specify, and omit policy
 the known destination already supplies. Count the goal programmatically, spaces and punctuation

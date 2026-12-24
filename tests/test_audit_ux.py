@@ -4,7 +4,7 @@ The audit runs unattended with project-document writes off so it writes nothing 
 project, handles both whole-app and focused-target scopes, reuses review-design rather than
 restating its rubric, names the design causes behind its findings with the change at the core
 of each while keeping small fixes, builds no draft during the audit, and offers a prototype round
-for each cause whose change alters a layout, flow or look, Tickets that keep a person's decision on
+for each cause whose change reworks a layout, flow or look, Tickets that keep a person's decision on
 a core change open, or fixes through define.
 
 Holds docs/adr/20261129-a-tools-wrapper-audits-an-apps-ui-and-ux.md and
@@ -239,7 +239,7 @@ def test_offers_a_prototype_round_for_a_layout_flow_or_look_cause_and_hands_the_
     offers = brief.split(marker, 1)[1]
     for clause, why in (
         (
-            "For each cause whose core change alters a layout, a flow or the look, offer a prototype round",
+            "For each cause whose core change reworks a layout, a flow or the look as a whole, offer a prototype round",
             "a prototype round is offered for a layout, flow or look change",
         ),
         (

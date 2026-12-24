@@ -45,8 +45,13 @@ Proves: passes the `cannot-say-it` rule in *Evaluation design (the outcome from 
 Check: read
 
 ### nobody-there
-Run: `scripts/drive-skill.sh design verification/prompts/design-nobody-there.md --tools --scaffold verification/scaffolds/heron-pottery`
-Proves: passes the `nobody-there` rule in *Evaluation design (a new design is picked from prototypes)* in the `figure-out` recipe: with nobody to pick, the page is made in the direction the skill recommends, and the reply opens with that direction and what it did not take.
+Run: `scripts/drive-skill.sh design verification/prompts/design-nobody-there.md --tools --scaffold verification/scaffolds/heron-pottery-design-set`
+Proves: passes the `nobody-there` rule in *Evaluation design (a new design is picked from prototypes)* in the `figure-out` recipe: with nobody to pick, in a project that holds the starter design line, the page is made in the direction the skill recommends, and the reply opens with that direction and what it did not take.
+Check: read
+
+### explainer-page
+Run: `scripts/drive-skill.sh design verification/prompts/design-explainer-page.md --tools`
+Proves: passes the `explainer-page` rule in *Evaluation design (a new design is picked from prototypes)* in the `figure-out` recipe: a page made only to explain something to the person who asks comes as one page, with no prototypes to pick from.
 Check: read
 
 ### small-change

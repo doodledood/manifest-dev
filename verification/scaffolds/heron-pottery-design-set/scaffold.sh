@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The pottery of `heron-pottery`, set up with the design starter set accepted whole, for the
-# `look-in-a-set-up-project` scenario. The set comes from this checkout, or, with
+# `look-in-a-set-up-project` and `nobody-there` scenarios. The set comes from this checkout, or, with
 # SURFACES_AT=<revision>, from that revision, so two drives can differ in those lines alone. The
 # area is named `page`, so a run cannot load this repository's own design skill in its place.
 set -euo pipefail
