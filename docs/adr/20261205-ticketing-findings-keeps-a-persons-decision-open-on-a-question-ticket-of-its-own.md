@@ -1,7 +1,7 @@
 # ADR: Ticketing findings keeps a person's decision open on a Question Ticket of its own
 
 ## Status
-Accepted; narrowed by 20261206-unattended-runs-never-reopen-a-decision-a-person-holds: reopening a record counts as an open decision only for a record a person holds, and with no person present only where the source makes a strong case that something material changed; without that case the record is followed and the remedy left out, and a record an agent decided with no person's review is no longer such a decision
+Accepted; narrowed by 20261206-unattended-runs-never-reopen-a-decision-a-person-holds: reopening a record counts as an open decision only for a record a person holds, and with no person present only where the source makes a strong case that something material changed; without that case the record is followed and the remedy left out, and a record an agent decided with no person's review is no longer such a decision; amended by 20261224-a-new-design-is-picked-from-prototypes-made-for-the-outcome-surfaces-v48: a change to the decision behind several findings is open for a person only where it reworks a layout, a flow or the look as a whole, so where one control goes stays with whoever does the work
 
 ## Area
 Ticketing

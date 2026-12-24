@@ -98,8 +98,8 @@ Recommend one, say what each gains and gives up, and ask which they want, with n
 what in it is still wrong; then go on with that one. What sits inside a prototype, such as where a
 button goes, stays yours to settle, never a question. Show none for a part added to or changed
 within a design that stands, for a one-off page made to explain something to them, or where they
-leave the look to you or have settled it. With nobody there to pick, make only the one you would
-recommend and say so first, unless they or a rule keep the pick.
+leave the look to you or have settled it. With nobody there to pick, show none: go on with
+the one you would recommend and say so first, unless they or a rule keep the pick.
 
 With nothing open and nothing working against what they want, raise nothing and go on.
 
@@ -124,7 +124,7 @@ nobody let go of stays a hard requirement, and an `(auto)` `ASM-*` names what no
 prototypes are due, or they take up your offer of a draft, make them now, before the Manifest, by
 `../figure-out/references/DRAFT.md` and the draft rules in `../figure-out/SKILL.md`; the one they
 pick is what the gates hold the design to. A Deliverable holds a draft or prototypes only where they
-asked for that, or somebody who is not here picks.
+asked for that, or where they or a rule keep the pick for somebody who is not here.
 
 Make each decision understandable from the question and its options alone. Say in plain
 words what is at stake and what each choice changes for people or the system. Translate

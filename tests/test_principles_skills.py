@@ -599,9 +599,9 @@ def test_v48_look_and_flow_starter_line_and_upgrade_are_pinned() -> None:
         "for them and listed"
     )
     kept = (
-        "Yields for a part added to or changed within a design that stands, where the owner "
-        "leaves the look to the agent, and where nobody is there to pick, when the recommended "
-        "one goes ahead; calls that change what people can do or pay still go to the owner."
+        "Yields for a part added to or changed within a design that stands, for a one-off page "
+        "made only to explain something, where the owner leaves the look to the agent, and where "
+        "nobody is there to pick, when the recommended one goes ahead; calls that change what people can do or pay still go to the owner."
     )
     references = ("setup-project", "references")
     for base in (

@@ -43,13 +43,16 @@ a new design from prototypes.**
 - What sits inside a prototype, such as where a button goes, stays the agent's, and is never a question.
 - There are none for a part added to or changed within a design that stands, for a one-off page made
   to explain something to them, or where the person left the look to the agent or has settled it.
-- With nobody there to pick, the run makes only the one it would recommend and says so first, unless
-  the person or a rule keeps the pick.
+- With nobody there to pick, no prototype is made: the run goes on with the one it would recommend and
+  says so first, unless the person or a rule keeps the pick. A hill-climb shows none either, unless the
+  requester asks to choose, since its measure picks between versions
+  (20261106-a-climb-runs-without-a-person-choosing-by-default).
 
 `define` makes the prototypes before the Manifest, and its gates hold the design to the one picked. A
 goal from `write-goal` has the working agent show them. The interview on its own plays the look back
 as the person's to pick. The prototype round after a UX audit offers two or three as well, for a
-change that reworks a whole layout, flow or look.
+change that reworks a whole layout, flow or look. `ticket-up` draws the same line: findings leave a
+design decision open for a person only where the change reworks a layout, a flow or the look as a whole.
 
 The starter design line is **Show rendered options for look and flow.** again, with this wording, and
 ships as surfaces v48. This repository takes both lines, design and product, into its own principles.
@@ -95,6 +98,13 @@ good stays judgment.
   a core change comes back as prototypes the person picks from
 - Amends 20260924-figure-out-settles-the-artifacts-person-and-opens-visual-directions-with-variants:
   with the outcome settled, variants are the prototypes the person picks from
+- Amends 20260924-design-starts-from-the-person-and-their-moment: the person picks a new design from
+  prototypes
+- Amends 20261205-ticketing-findings-keeps-a-persons-decision-open-on-a-question-ticket-of-its-own: only
+  a rework of a whole layout, flow or look is left open for a person
+- Amends 20261217-starter-principles-attention-budget-and-new-areas-surfaces-v42: the default side of
+  one design line
 - Related: 20261102-experience-choices-go-to-the-user-as-options-or-variants stays superseded. Its
   choice of looks by looking is back for a whole design, and not for a single placement
 - Related: 20261031-autonomous-figure-out-shows-a-draft-to-an-owner-it-can-reach
+- Related: 20261106-a-climb-runs-without-a-person-choosing-by-default holds as written

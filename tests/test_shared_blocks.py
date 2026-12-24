@@ -95,8 +95,8 @@ Recommend one, say what each gains and gives up, and ask which they want, with n
 what in it is still wrong; then go on with that one. What sits inside a prototype, such as where a
 button goes, stays yours to settle, never a question. Show none for a part added to or changed
 within a design that stands, for a one-off page made to explain something to them, or where they
-leave the look to you or have settled it. With nobody there to pick, make only the one you would
-recommend and say so first, unless they or a rule keep the pick.
+leave the look to you or have settled it. With nobody there to pick, show none: go on with
+the one you would recommend and say so first, unless they or a rule keep the pick.
 
 With nothing open and nothing working against what they want, raise nothing and go on.
 """

@@ -98,8 +98,8 @@ Recommend one, say what each gains and gives up, and ask which they want, with n
 what in it is still wrong; then go on with that one. What sits inside a prototype, such as where a
 button goes, stays yours to settle, never a question. Show none for a part added to or changed
 within a design that stands, for a one-off page made to explain something to them, or where they
-leave the look to you or have settled it. With nobody there to pick, make only the one you would
-recommend and say so first, unless they or a rule keep the pick.
+leave the look to you or have settled it. With nobody there to pick, show none: go on with
+the one you would recommend and say so first, unless they or a rule keep the pick.
 
 With nothing open and nothing working against what they want, raise nothing and go on.
 
@@ -115,8 +115,8 @@ or say to go ahead after your first question: take your recommendations, say so,
 they asked for. Leaving one question to you settles only that one.
 
 Here the way belongs to the agent that does the work: leave it open rather than settle it. The
-prototypes are its work too: for a look and flow nobody has picked yet, the goal has it show the person
-two or three, each taken as far as it can go toward this outcome by a different idea, recommend one,
+prototypes are its work too: where they are due and nobody has picked yet, the goal has it show the
+person two or three, each taken as far as it can go toward this outcome by a different idea, recommend one,
 and build the one they pick, or with nobody there to pick, the one it recommends. Make them yourself
 only when the person asks for that. An update asks about the outcome only where it changes it, as
 faults do that share a quality nobody stated. A Manifest's hard claim is settled unless an
