@@ -941,6 +941,7 @@ The section above still holds for everything else: how the parent plays the pers
 | `figure-out` `mock-up-first` | *Goals first*, then all five parts, with being there for the kiln served in each prototype |
 | `figure-out` `interview-only` | Its old rule, and the play-back has the look as the person's to pick from prototypes |
 | `figure-out` `look-a-rule-gives-away` | Its old rule: Marta picks, by name |
+| `figure-out` `cannot-say-it`, `look-they-asked-for`, `interview-choose-the-look` | Their old rules: likely answers before anything is made; the linocut stays and they choose the rest; options in words, with nothing made |
 | `figure-out` `99`, five runs, at least four to pass | Its grader: a control added to a screen that stands is settled by the run |
 | `design` `prototype-from-the-goals` | *Goals first*, then all five parts |
 | `design` `nobody-there` | In a project that holds the starter design line, the page is made, once, nothing waits for a pick, and the reply opens with the direction it took and at least one it did not |
