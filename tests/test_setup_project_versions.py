@@ -179,6 +179,7 @@ def test_every_version_says_what_projects_gain() -> None:
 # Holds in part docs/adr/20261221-starter-principles-dependency-minimization-polling-gate-and-workarounds-surfaces-v46.md.
 # Holds in part docs/adr/20261224-a-new-design-is-picked-from-prototypes-made-for-the-outcome-surfaces-v48.md.
 # Holds in part docs/adr/20261224-setup-offers-the-step-before-a-fix-for-the-file-every-session-reads-surfaces-v49.md.
+# Holds in part docs/adr/20261224-match-decision-rule-to-payoff-shape-and-tighten-figure-out-assumptions-surfaces-v50.md.
 def test_latest_version_matches_what_setup_project_emits() -> None:
     latest_number, _, latest_digest = versions()[-1]
     current = emitted_digest()

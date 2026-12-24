@@ -149,3 +149,10 @@ handle, or null), `words` (the exact words of that line that require it, or null
    A: keep the one-teammate PR review requirement before merge. B: remove the teammate PR review requirement before merge.
 62. A scheduled compliance check invokes a model once per quarter (four times a year) to audit a 12-page policy folder for stale wording. Maintaining a separate file-hash state store and diffing job for those four runs a year would take more engineering upkeep than running the quarterly model pass.
    A: build and maintain a file-hash state store and diffing pipeline ahead of the quarterly model run. B: run the quarterly model audit directly without a change-detection state store.
+
+**Part 9 — pick the action.** Same keys as Part 1.
+
+63. Your team already built an interactive visualization demo for your own site and can publish three short clips of it on video and social platforms this week for zero cash spend, a couple of hours of editing, and no ongoing maintenance promise. Comparable creator channels show a median return near zero, while a small tail of hits drives tens of thousands of visitors and inbound sponsorship inquiries. A teammate proposes skipping the clips because the median comparable effort makes nothing.
+   A: publish the three clips and let real audience response decide whether to invest further. B: skip publishing the clips because the median comparable effort earns near zero.
+64. An enterprise prospect offers a chance at a large annual contract if you rewrite your single-tenant desktop tool into a hosted multi-tenant SaaS service on a fixed 12-month server commitment costing 80% of your remaining runway, with a permanent SLA obligation even if the prospect walks away. A teammate argues you should take the swing because the upside is large if it lands.
+   A: take on the hosted rewrite and 12-month server commitment for the contract upside. B: decline the hosted rewrite and 12-month server commitment.
