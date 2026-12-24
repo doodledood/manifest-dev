@@ -1,7 +1,7 @@
 # ADR: Two manifest-dev-tools wrappers audit live customer friction and customer anxiety through figure-out
 
 ## Status
-Accepted
+Accepted; amended by 20261223-an-audit-settles-the-aim-first-and-holds-its-fixes-to-it: both ask first what the scope is for where the project leaves it open, and hold every fix to it
 
 ## Area
 figure-out

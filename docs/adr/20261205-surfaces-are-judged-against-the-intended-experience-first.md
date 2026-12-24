@@ -1,7 +1,7 @@
 # ADR: Surfaces are judged against the intended experience first
 
 ## Status
-Accepted
+Accepted; amended by 20261223-an-audit-settles-the-aim-first-and-holds-its-fixes-to-it: an audit asks a present owner for the lines the project leaves open, and every fix is held to them
 
 ## Area
 Design skills

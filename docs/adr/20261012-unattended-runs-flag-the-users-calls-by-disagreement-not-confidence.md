@@ -1,7 +1,7 @@
 # ADR: Unattended runs flag the user's calls by a disagreement test, not by their own confidence
 
 ## Status
-Accepted; narrowed by 20261025-figure-out-re-derives-only-reads-that-are-costly-to-get-wrong: the fresh-context classification runs only where the read is load-bearing, and is done inline, saying so, where the read is cheap to reverse
+Accepted; narrowed by 20261025-figure-out-re-derives-only-reads-that-are-costly-to-get-wrong: the fresh-context classification runs only where the read is load-bearing, and is done inline, saying so, where the read is cheap to reverse; narrowed by 20261223-the-person-owns-the-outcome-and-the-agent-owns-the-way: the test decides what a report opens with, and no longer what a person is asked
 
 ## Area
 define / do

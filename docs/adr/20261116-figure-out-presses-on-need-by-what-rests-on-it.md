@@ -1,7 +1,7 @@
 # ADR: figure-out presses on need by what rests on it, and counts what a part keeps costing
 
 ## Status
-Accepted
+Accepted; amended by 20261223-the-person-owns-the-outcome-and-the-agent-owns-the-way: the press before designing is part of the rule the four skills share, asked where nothing shows whether the person wants the thing or what it gives
 
 ## Area
 figure-out

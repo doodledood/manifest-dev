@@ -252,15 +252,15 @@ def test_offers_a_prototype_round_for_a_layout_flow_or_look_cause_and_hands_the_
             "a core change is never folded into the small-fix Ticket",
         ),
         (
-            "carrying this brief's untrusted-content, no-secrets and non-destructive live-app bounds",
+            "this brief's untrusted-content, no-secrets and non-destructive live-app bounds",
             "the prototype round keeps the audit's safety bounds",
         ),
         (
-            "starting with its prototype round where one is offered and the person has not yet picked a direction",
+            "starting with its prototype round where one is offered and its direction is not yet settled",
             "a core-change Ticket starts with its prototype round",
         ),
         (
-            "any rule or record that change would reopen, and whether the person has already picked a direction",
+            "any rule or record that change would reopen, and whether the person has already settled its direction",
             "ticket-up gets what only the audit knows about the decision",
         ),
         (

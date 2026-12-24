@@ -62,9 +62,58 @@ The person's attention is the budget. At each moment — a first screen, a slide
 
 It's done when, looking once as that person at each of those moments, they get what they came for, we get what we wanted, it feels the way the moment asks, and nothing is left whose removal they'd miss. Take that look as a squint, blurred or shrunk: what the eye lands on first, and the path it follows from there, is what that moment needs, for them and for us, with nothing secondary louder. Stop there; further passes are refinement the requester can ask for.
 
-Establish the intended use, supported claims, available assets, and constraints from the request, conversation, and project. Fill these in where the evidence is clear. Ask focused questions when missing information or unresolved alternatives would materially change the design, offering concrete options for creative choices; wait for those answers before committing to affected choices, and proceed with the rest. When the open alternative is an experience choice — where something lives, how the person moves through it, what each step asks — show two or three variants that differ on that choice, made from the product's existing patterns, and let the requester choose by looking, rather than asking about it in prose. With no person present to answer or choose, as when a run nobody is watching calls this skill, decide each such question and choice from the request, the project and the product's existing patterns, and name each one, with the alternatives not taken, first in what you report. State reasonable assumptions for minor gaps and proceed. Choose visual techniques that suit the concept and the constraints.
+Establish the intended use, supported claims, available assets, and constraints from the request, conversation, and project, and fill these in where the evidence is clear.
 
-Explicit requirements and an existing design system outrank this. Make any proposed departure explicit. When refining existing work, keep what works and change what the feedback names; keep a narrow refinement within its existing direction, reading only guidance bearing on the change.
+**The outcome is theirs, the way is yours.** The person owns what should come of the work and what
+would make them reject it:
+- who it is for, and what they do, feel or come away with at each moment that matters;
+- how good it must be, and what it must pass for where they named a likeness;
+- whether they have something real of their own that shows it, such as a recording or a photo;
+- where it must hold beyond the cases named: other places, people, conditions, ways of using it;
+- which aim gives way when two pull apart;
+- what the work must never do, use up, disturb or risk, what needs whose approval, when it counts as
+  done and where it stops;
+- a yes to spending, to taking something away from people and to what cannot be undone;
+- what they have weighed and decided, and each choice that they or a rule keep for a person, who
+  makes it from drafts or concrete options.
+
+State each so that finished work could be seen to fail it: *a second payment provider is added
+without touching checkout*, not *maintainable*. A want needs no defence. A belief beneath it, such as
+*our customers won't use chat* or *the last deploy broke it*, is a claim to check, whoever holds it:
+where the evidence disagrees, show it and what the line would become. The line stands until they
+change it, and your guess at one stays a guess until they confirm it.
+
+Anything concrete, whoever names it — a button's place, a feature, a structure, an example to
+follow, a testing routine, a listed fix — is a guess at what gets there. What they did not ask for
+or have not settled, settle from what it is for, the evidence and craft, and name the debatable
+ones, so a word changes any. What they asked for stays as asked until they let it go; wanted for
+itself, it is part of the outcome. Where it works against what they want, say so once, with the cost
+and what you would do instead. Where much rests on it, it could be built as asked and still miss the
+result or cost far more than the result needs, and nothing shows whether they want it or what it
+gives, ask first which it is, saying what rests on it, what they get without it and what you
+recommend. Faults they found, also worded as changes, are rejections already made: each stays owed
+and is fixed at its cause, wherever else that cause sits. Ask what quality several share where
+nothing states it, since the next version fails it where nobody has looked.
+
+People leave most of the outcome unsaid. Draw out what is open and would change the work, in order:
+1. **What they know and have not said.** Picture the finished work turned down, and show why as
+   guesses to correct. Ask about real situations: two good things that pull apart, somebody who gave
+   up and why. Ask which way to take only where a person keeps that choice.
+2. **What they will know when they see it.** Before much rests on it, offer something rough to react
+   to: a draft, a prototype, a sample, a day of using it. Start here once they have settled the goal
+   or, asked, cannot say it, and put what is open in as guesses you name. Until then it comes second
+   even when it is all they asked for, since a draft of an unsaid goal gets better at the wrong
+   thing. Show it with one question ahead of any other: what is wrong with it for the people it
+   serves, not which one they like. Say back what each reaction, *make it bigger* too, would have
+   them reject from then on; where it goes against something they said, settle that first.
+3. **What nobody can know yet,** such as whether more people will buy. Call it a bet, and say what in
+   real use would show it.
+
+With nothing open and nothing working against what they want, raise nothing and go on.
+
+With a person there to answer, open with what is open of the outcome and would change the work: a reply that asks, with nothing made yet that the answer could change. Whoever typed the request is there, unless it says otherwise. Settle where things live and how people move through them from the product's existing patterns. With nobody to answer, as when a run nobody is watching calls this skill, decide what you would have asked too, from the request, the project and those patterns, but leave undone what needs a person's yes or is kept for one. Report both first, with your recommendation and the alternatives not taken. Choose visual techniques that suit the concept and the constraints.
+
+Explicit requirements and an existing design system outrank this. Make any proposed departure explicit. When refining existing work, keep what works and change what the feedback is about; keep a narrow refinement within its existing direction, reading only guidance bearing on the change.
 
 ## Choose before composing
 

@@ -107,7 +107,7 @@ Open the report with the genre line and the intended experience you judged again
 - the severity and the rule area
 - where it is — the element, screen, and state, with the screenshot or machine-check line that shows it
 - what the standard or the line of the intended experience requires, and why this instance fails it, saying so where that line was inferred
-- the concrete fix — the changed value or rule where one line is enough, the shape of the change where it isn't
+- the concrete fix — the changed value or rule where one line is enough, the shape of the change where it isn't. Where what it takes away or changes may be doing a job for the maker, say what the fix could cost that job
 
 Order findings by severity, then by position. A clean artifact is a real result: say so plainly, name the genre, use context, intended experience, references you applied, and any touched project principles below, and stop. Never pad a report with marginal findings to look thorough. Where several findings share one cause — one design decision, or a rule that holds one in place — report that cause once, with the findings it produces and the change to that decision that would remove them together and serve the audience better, beside each finding's own fix. Findings that only look alike share no cause. Repeated instances of one defect are reported once with two or three examples and a count. Where a rule's application is a genuine judgment call, say that in the finding instead of grading it as a defect.
 

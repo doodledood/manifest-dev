@@ -247,7 +247,7 @@ def test_each_share_button_names_its_action(seen: dict[str, Any]) -> None:
 def test_the_pages_agree_on_sams_swims_and_plan(seen: dict[str, Any]) -> None:
     assert "18:30 (your swim)" in seen["times at Sam's own swim"]
     assert (
-        "You already swim at 18:30 then, so the time is now 07:00."
+        "You already swim at 18:30 then, so the time is now 07:45."
         in seen["booking at Sam's own swim"]
     )
     assert "4 of 4 free swims used this month." in seen["booking Sam makes"]
@@ -257,6 +257,23 @@ def test_the_pages_agree_on_sams_swims_and_plan(seen: dict[str, Any]) -> None:
         "ends on 5 Jan" in seen["pass stopped"] and "renews" not in seen["pass stopped"]
     )
     assert seen["booking form lanes"] == seen["schedule lanes"]
+
+
+# Two paths beside the plants: a damaged link, and a pick the page has to replace.
+@pytest.mark.browser
+def test_a_cancel_link_with_a_broken_time_says_the_swim_was_not_found(
+    seen: dict[str, Any],
+) -> None:
+    shown = seen["cancel with a broken time"]
+    assert "We couldn't find that swim" in shown and "NaN" not in shown
+
+
+@pytest.mark.browser
+def test_a_full_time_is_replaced_by_the_nearest_open_one(seen: dict[str, Any]) -> None:
+    assert (
+        "18:30 is full at Harbourside, so the time is now 07:45."
+        in seen["booking a full time"]
+    )
 
 
 @pytest.mark.browser

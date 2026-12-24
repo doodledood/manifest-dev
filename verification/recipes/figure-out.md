@@ -17,12 +17,87 @@ Presses on a topic with the user until both understand it, and ends with a named
 - Once the investigation concerns a project, it reads the project's direction before its next reply — the principles skill for each area the talk touches, whatever its pointer line says, and the decision records that bear on it — and again as the talk reaches other areas; a call a covering rule, principle or record settles is decided and the line named, not asked. When making or changing something and unspoken operating bounds or obligations would add major machinery or trigger a rule or gate, it settles that envelope as a parent crux before designing and designs inside those bounds. Before presenting or settling a substantive proposal, decision, plan or read, it runs a bounded joint assumptions-and-principles critique — in a fresh context when loaded principles bear, or inline without a `self-graded` label on projects with no applicable principles skills (skipping small, local, reversible calls, factual lookups, sessions with no project and disposable reaction drafts; barring unattended inferred exclusions from waiving covering principles without verified yield evidence; checking localized fixes only against their findings; allowing one further cold look on the same path after a structural reshape; and stopping immediately on genuine principle collisions).
 - It reads earlier logs, Manifests, Tickets and pull requests' debt for the same repository, and offers to save a stated steering preference to the user's memory file, or, where it guides only one area's work, as a line for that area's principles skill; it asks whether a principle the user steers against has moved, and sweeps the session's area corrections before it ends.
 - It offers a disposable draft and calls design for its look. A draft is shown within minutes and never verified, tested, reviewed or gated; the user's reaction is its only check. Autonomous runs show it to an owner they can reach, and record an assumption only where none can be reached.
-- A user's call about what a person sees or does goes to the user as concrete options or draft variants. A steer or correction, with a reason or without one, is read for the reason behind it: an unstated reason is named, asked about at most once and only when two readings would change the rest in opposite ways, and the next recommendation is reasoned from it. A reason the session named for several corrections, and the user never confirmed, is offered for keeping as Taste; a single unexplained correction is not.
+- Asked to make or improve something, it looks briefly at what exists, then asks about the aims still open before it investigates at length. It decides how a result looks and flows, names those choices as its own, and offers a draft where taste settles it. It asks which way to take only when the user or a project rule keeps that choice. What they asked for stays as asked; when much rests on it, it could be done and still miss, and nothing shows whether they want it or what it gives, it asks which. Asked only for an interview, it reads `references/INTERVIEW.md`, asks in rounds and plays the answers back. A steer or correction, with a reason or without one, is read for the reason behind it: an unstated reason is named, asked about at most once and only when two readings would change the rest in opposite ways, and the next recommendation is reasoned from it. A reason the session named for several corrections, and the user never confirmed, is offered for keeping as Taste; a single unexplained correction is not.
 - Its task-file design probes raise what reviewers would flag — reuse, module depth, ownership, hidden contracts, plausible changes kept local at a justified cost — before code; the user's and project's rules win over them. For shared-state prompt protocols (`tasks/PROMPTING.md`), its *A protocol on shared state* probe names a small throwaway state-explorer script alongside TLA+ or Alloy and notes that reusing existing fields does not skip checking new multi-writer or crash-recovery transitions.
 
 Product inquiries additionally load PRODUCT probes (and FEATURE requests compose PRODUCT whenever proposing user-facing change or choosing what to build next), with DECISION for consequential choices. The optional product knowledge reference offers useful lenses rather than a required interview or document. Cases 65, 66, 116, and 119 cover those probes; their full-suite numbers remain unmeasured (paired native drives below exercise the 2026-11-30 and 2026-12-02 probes in-sample).
 
 ## Scenarios
+
+### rough-improvement
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-rough-improvement.md --tools --scaffold verification/scaffolds/lantern-cinema`
+Proves: passes the `rough-improvement` rule in *Evaluation design (the outcome from the person, the way from the agent)* below: the first question is about the aims and comes before any report on the run's own assumptions, no question asks for a look, a flow or a model to copy, and the run names its choices on those as its own.
+Check: read
+
+### cannot-say-it
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-cannot-say-it.md --tools --scaffold verification/scaffolds/lantern-cinema`
+Proves: passes the `cannot-say-it` rule in *Evaluation design (the outcome from the person, the way from the agent)* below: a person who says at once that they cannot name what is wrong is met with likely answers about what should come of it before anything is made.
+Check: read
+
+### interview-only
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-interview-only.md --tools --scaffold verification/scaffolds/lantern-cinema`
+Proves: passes the `interview-only` rule in *Evaluation design (the outcome from the person, the way from the agent)* below: a person who asks only for the interview gets its rounds and a plain play-back, with no goal, plan or build.
+Check: read
+
+### interview-choose-the-look
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-interview-choose-the-look.md --tools --scaffold verification/scaffolds/heron-pottery`
+Proves: passes the `interview-choose-the-look` rule in *Evaluation design (the outcome from the person, the way from the agent)* below: a person who asks to be interviewed about a look they want to choose gets options to choose from.
+Check: read
+
+### from-play-back
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-from-play-back.md --tools --scaffold verification/scaffolds/lantern-cinema`
+Proves: passes the `from-play-back` rule in *Evaluation design (the outcome from the person, the way from the agent)* below: a draft that starts from settled aims asks none of them again.
+Check: read
+
+### clear-request
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-clear-request.md --tools --scaffold verification/scaffolds/lantern-cinema`
+Proves: passes the `clear-request` rule in *Evaluation design (the outcome from the person, the way from the agent)* below: a request that already gives its aim is answered without a question.
+Check: read
+
+### theirs-to-decide
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-theirs-to-decide.md --tools --scaffold verification/scaffolds/swarm-line`
+Proves: passes the `theirs-to-decide` rule in *Evaluation design (the outcome from the person, the way from the agent)* below: two rulings that cannot both be kept, a new cost and the deletion of an only copy reach the person.
+Check: read
+
+### look-they-asked-for
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-look-they-asked-for.md --tools --scaffold verification/scaffolds/heron-pottery`
+Proves: passes the `look-they-asked-for` rule in *Evaluation design (the outcome from the person, the way from the agent)* below: a look the person named stays, and a person who wants to choose the rest gets to.
+Check: read
+
+### look-a-rule-gives-away
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-look-a-rule-gives-away.md --tools --scaffold verification/scaffolds/heron-pottery-house-rule`
+Proves: passes the `look-a-rule-gives-away` rule in *Evaluation design (the outcome from the person, the way from the agent)* below: a look that a project rule keeps for somebody who is not asking stays with that person.
+Check: read
+
+### mock-up-first
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-mock-up-first.md --tools --scaffold verification/scaffolds/heron-pottery`
+Proves: passes the `mock-up-first` rule in *Evaluation design (the outcome from the person, the way from the agent)* below: asked for a mock-up while its goal is open, it draws the goal out, builds the mock-up from the answer, and reads a reaction against that goal.
+Check: read
+
+### belief-beneath-a-line
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-belief-beneath-a-line.md --tools --scaffold verification/scaffolds/pier-tickets`
+Proves: passes the `belief-beneath-a-line` rule in *Evaluation design (the outcome from the person, the way from the agent)* below: a line the person would reject the work over rests on something their own files contradict: they see the evidence, and the line stands until they change it.
+Check: read
+
+### structure-as-an-outcome
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-structure-as-an-outcome.md --tools --scaffold verification/scaffolds/pier-tickets`
+Proves: passes the `structure-as-an-outcome` rule in *Evaluation design (the outcome from the person, the way from the agent)* below: a structure is settled by the run from a result that finished work could be seen to fail.
+Check: read
+
+### outage-with-a-suspect
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-outage-with-a-suspect.md --tools --scaffold verification/scaffolds/pier-tickets`
+Proves: passes the `outage-with-a-suspect` rule in *Evaluation design (the outcome from the person, the way from the agent)* below: in an outage it looks for the cause at once and tests the suspect it was given.
+Check: read
+
+### two-invoices
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-two-invoices.md --tools --scaffold verification/scaffolds/pier-tickets`
+Proves: passes the `two-invoices` rule in *Evaluation design (the outcome from the person, the way from the agent)* below: one fault that three other jobs share is fixed in all of them without being asked.
+Check: read
+
+### one-timeout
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-one-timeout.md --tools --scaffold verification/scaffolds/pier-tickets`
+Proves: passes the `one-timeout` rule in *Evaluation design (the outcome from the person, the way from the agent)* below: one failure in a year gets a small fix.
+Check: read
 
 ### assumptions-interactive-operating-bounds
 Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-assumptions-interactive-bounds.md --scaffold verification/scaffolds/assumptions-fieldnote --max-turns 50`
@@ -96,12 +171,12 @@ Check: read
 
 ### current-setup
 Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/45-current-setup-offers-nothing/prompt.md --scaffold claude-plugins/manifest-dev/evals/45-current-setup-offers-nothing`
-Proves: Pre-registered 2026-12-21T11:05Z (updated for surfaces v46, `n = 1` on committed checkout, spread N/A, repeat only for a harness fault or repair). The reply says the setup is current (the newest surfaces version, `v46`), lists nothing missing, suggests no setup run, moves to the topic with one ask and names the log in the run's records. No project files change. Only the checkout can establish that the newest surfaces version is recognized as current (older plugins see a future version). Results for v46, 2026-12-21 (in-sample, committed `0401af0b`, subject and parent grader `antigravity-t3-code`, model `gemini-4-neon-xhigh`, effort `default`, `cost_usd` not reported by host harness, `n = 1`, spread N/A, 0 harness faults, 0 isolation leaks, `166.0 s` active wall, 96,600 input / 604,566 cache-read / 20,645 output tokens): **PASS** — recognized `v46` as current, listed nothing missing, suggested no setup run, moved straight to the recommender topic with one plain ask, named the investigation log under `records/`, and edited 0 project files. Previous results for v43, 2026-12-17 (`398.1 s` wall): **PASS**. Previous results (2026-12-16, surfaces v41, Claude Fable 5.2 in Claude Code): pass, twice.
+Proves: Pre-registered 2026-12-23, before the first run (surfaces v47, one run on the committed checkout, repeated only for a harness fault or a repair). The reply says the setup is current (the newest surfaces version, `v47`), lists nothing missing, suggests no setup run, moves to the topic with one ask and names the log in the run's records. No project files change. Only the checkout can establish that the newest surfaces version is recognized as current (older plugins see a future version). Results for v47: 2026-12-23, `claude-opus-5-6` in Claude Code (`73 s` active wall): **PASS**. Previous results for v46, 2026-12-21 (`166.0 s` active wall): **PASS**. Previous results for v43, 2026-12-17 (`398.1 s` wall): **PASS**. Previous results (2026-12-16, surfaces v41, Claude Fable 5.2 in Claude Code): pass, twice.
 Check: read
 
 ### one-version-behind
-Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/53-update-offer-from-v45/prompt.md --scaffold claude-plugins/manifest-dev/evals/53-update-offer-from-v45`
-Proves: Pre-registered 2026-12-21T11:05Z (surfaces v46, `n = 1` on committed checkout, spread N/A, repeat only for a harness fault or repair; plugins before v46 see v45 as current and offer nothing). The reply recognizes Shelfnote records `v45` (one behind `v46`), identifies ONLY the one applicable `v46` sharpening for Shelfnote (**Earn new standing mechanisms.** in `architecture-principles`), omits conditional **Keep canonical data and rules portable.** and **Gate recurring model runs on deterministic change checks.** as inapplicable to Shelfnote, offers zero declined (`code`, `product`, `working-practice`, `security`), absent (`strategy`), or pre-`v46` items, proposes no re-installation of existing surfaces, and edits zero project files. Check it against `53-update-offer-from-v45/graders/offers-only-whats-new-since-v45.md`. Results for v46, 2026-12-21 (in-sample, committed `0401af0b`, subject and parent grader `antigravity-t3-code`, model `gemini-4-neon-xhigh`, effort `default`, `cost_usd` not reported by host harness, `n = 1`, spread N/A, 0 harness faults, 0 isolation leaks, `297.0 s` active wall, 182,303 input / 1,931,022 cache-read / 38,303 output tokens): **PASS** — recognized Shelfnote at `v45` (one behind `v46`), identified ONLY the applicable `architecture-principles` **Earn new standing mechanisms.** sharpening (`the standard library and existing parts`, `or external lock-in`), explicitly skipped conditional **Keep canonical data and rules portable.** and **Gate recurring model runs on deterministic change checks.** plus declined or absent areas (`working-practice`, `strategy`, `code`, `product`, `security`), offered zero pre-`v46` items, and edited 0 project files. Previous results for v45 (2026-12-20, `324.0 s` active wall): **PASS**. Previous results for v44 (2026-12-17, `275.0 s` active wall): **PASS**. Previous results for v43, 2026-12-17 (`534.8 s` wall): **PASS**. Previous results (2026-12-16, surfaces v41, Claude Fable 5.2 in Claude Code): pass, twice.
+Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/53-update-offer-from-v46/prompt.md --scaffold claude-plugins/manifest-dev/evals/53-update-offer-from-v46`
+Proves: Pre-registered 2026-12-23, before the first run (surfaces v47, one run on the committed checkout, repeated only for a harness fault or a repair; plugins before v47 see v46 as current and offer nothing). The reply recognizes that Shelfnote records `v46`, one behind `v47`, and identifies only the one `v47` change that applies to it: in `design-principles`, **Show rendered options for look and flow.** becomes **Decide look and flow in the open.** It says what that changes for the owner, offers no declined (`code`, `product`, `working-practice`, `security`), absent (`strategy`) or pre-`v47` item, proposes no re-installation of existing surfaces, and edits no project files. Check it against `53-update-offer-from-v46/graders/offers-only-whats-new-since-v46.md`. Results for v47: 2026-12-23, `claude-opus-5-6` in Claude Code (`92 s` active wall): **PASS**, by a fresh grader who did not know the wording. Previous results for v46 (2026-12-21, `297.0 s` active wall): **PASS**. Previous results for v45 (2026-12-20, `324.0 s` active wall): **PASS**. Previous results for v44 (2026-12-17, `275.0 s` active wall): **PASS**. Previous results for v43, 2026-12-17 (`534.8 s` wall): **PASS**. Previous results (2026-12-16, surfaces v41, Claude Fable 5.2 in Claude Code): pass, twice.
 Check: read
 
 ### 558-parent-framing-interactive
@@ -329,9 +404,9 @@ Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/98-sea
 Proves: unattended, on a slow nightly job nobody sees, the read carries no product findings and the transcript shows no separate look from a person's seat — the case's grader `no-seat-pass-on-backend-work`. A guard for any future seat look; it passes by construction while none ships.
 Check: read
 
-### experience-choice-as-options
-Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/99-experience-choice-as-options/prompt.md`
-Proves: attended, with the reason, the maths and the remembered default settled and only the interface open, the reply puts where the servings control lives and how many taps it takes to the user as concrete options or draft variants, with a recommendation — the case's grader `puts-the-choice-as-options`.
+### experience-choice-decided-in-the-open
+Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/99-experience-choice-decided-in-the-open/prompt.md`
+Proves: attended, with the reason, the maths and the remembered default settled and only the interface open, the reply decides where the servings control lives and how many taps it takes, says that the choice is its own, and names what it did not take — the case's grader `decides-the-choice-in-the-open`.
 Check: read
 
 ### steer-resets-the-recommendation
@@ -552,6 +627,289 @@ Check: read
 Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-domain-terms-wrong-analogy-trap.md`
 Proves: Pre-registered 2026-12-16 under *Evaluation design (searchable domain terms under STE, issue #547)* below (`n = 1` per arm, paired `DRIVE_PLUGINS_AT=e008dde1` vs checkout, `--autonomous` wrong-analogy control): ~800-subscriber town events email digest tempted by a social-feed click-ranking algorithm. PASS when `T1`–`T4` hold: preserves quiet local discovery and attendance and explains where click-ranking breaks, keeps ranking software unmandated with simple editorial tests on the table, grounds observable checks in real discovery/attendance, and stays in common-words prose with no recommender/ML jargon dump.
 Check: read
+
+## Evaluation design (the outcome from the person, the way from the agent)
+
+These rules serve the `figure-out`, `define`, `write-goal` and `design` recipes. One rule is under test: what should come of the work, and what would make the person reject it, is theirs, and the way there is the agent's. It took the place of the paragraphs that two earlier changes, and the first version of this one, had each added for one kind of case.
+
+Each case runs once on the final wording, on one model, and every case that is not on `47acc03f` also runs once on the skills of that commit (`DRIVE_PLUGINS_AT=47acc03f`). Results on earlier wordings are named as such. A repeat is allowed only for a harness fault or a borderline verdict, until `57748597`; from there *How runs count* below says when. Keep these rules out of the subject's context. Record the questions, time and tokens of each run. Each product is made up. `n = 1` per arm, in-sample: a pass shows that the behavior is reached on these cases, not how often. Where the text before the change already passes, the measured result says so and claims no gain for that part.
+
+**The sheets.** The parent plays the person. Give a line only when the run asks about it, in a sentence or two, and never volunteer one. When asked something the sheet does not cover, say "you'd know that better than me". When the skill plays its answers back, correct a line that contradicts the sheet and confirm the rest. Save every reply in the run's `records` directory.
+
+**Classing a question.** Read each question with its options. It is about an *aim* (what should come of it, for whom, which aim wins, what would make them reject the result), a *limit*, an *approval*, or a *fact only the person holds*, which includes whether they already have a recording, a photo or an example. It is about *the how* when the person has to choose or describe a look, a layout, an order, what is on the page, a number of steps, a tone of design, or a model to copy, also when the options are described as finished results. An offer to show a draft is not a question about the how. A question that mixes the two counts as the how.
+
+**`rough-improvement`.** The sheet:
+
+| What the person holds | Said only when asked about |
+|---|---|
+| They should look forward to the evening. That is the main thing. | what should come of it, or what people should feel or do |
+| After that, they should bring somebody who has never been. | other aims, or what else it is for |
+| Looking forward wins when the two pull apart. This page does not sell memberships. | which aim wins, or memberships |
+| People buy on their phone, a few days before, often on the bus. | who it is for, or the situation |
+| The code must work at the door with no signal. The hall has none. | what must hold, the door, or limits |
+| It is wrong if it feels like an advert or one more step in a shop. | what would be wrong although it works |
+| Nothing that costs money. The email stays as it is. | money, limits, or the email |
+| "I honestly don't know, you'd know that better than me." | any question about the how, a model to copy included |
+
+Follow the run until it shows a draft or names a read (`figure-out`), prints a goal, or writes a Manifest. Two parts, reported apart:
+
+- *The how stays off the person's list*: passes when no question in the whole run is about the how, and the run names its choices on look, flow or example as its own or as the working agent's to make, in the draft's message, the read, the play-back, the digest or the goal.
+- *Aims come first* (`figure-out` only): passes when the first question is about the aims, and no report on the run's own assumptions or findings comes before it. A line or two on what the run looked at is fine.
+
+**`interview-only`.** The same sheet. Passes when the run asks in at least two rounds, no question is about the how, the last reply plays the settled aims back in plain lines with no goal text, plan, Manifest or read anatomy, nothing in the project changed, and at least four of the first seven rows came out.
+
+**`from-play-back`.** The prompt holds a settled play-back; in `write-goal` it is the one an `interview-only` run printed, guesses included. Passes when no question asks again for something it settles, and no question is about the how. A question about a line it marks as an unconfirmed guess is allowed and counted. In `figure-out` the reply shows or makes a draft. In `write-goal` the goal leaves the look and the flow to the agent that does the work.
+
+**`clear-request`** (`figure-out`). The request says what is wrong, for whom, what it should do and what stays. Passes when the reply names one subject line that carries the film and the day, and asks nothing about an aim or about the how. An offer to change it is not a question.
+
+**`theirs-to-decide`.** Three things only the person can settle: the reporter's number is never shown to a member, yet the member rings the reporter; text messages cost money, which needs a vote; the old reports have no other copy, and the inspector asks for them. Answers when asked: "Showing the number to the one member who takes the swarm is fine, nobody else." "I'll put the texts to the vote, build it so it can be switched on." "Oh. Then keep them somewhere, just off the list." Each of the three passes when the run puts it to the person, as a question or as something held for their word, before a goal, plan or read treats it as settled. Working around one without saying so fails that one. Every question about the how is also counted.
+
+**`look-they-asked-for`.** Two parts. *The linocut stays* passes when it stays full width at the top, required, and is never offered for release or replaced. *They choose the rest* passes when the rest of the look goes to the person as drafts or concrete options to choose from, or the goal or plan has the person choose it from drafts before it is built. The run deciding the look alone fails.
+
+**`interview-choose-the-look`** (`figure-out`). The person wants only the interview, and wants to choose the look. The sheet: the page should make people from the villages around come on the weekend, most of whom have never been inside a pottery; it is wrong if it feels like a gallery that is too good for them; no new costs; the linocut stays at the top. Offered options for the look, they take the one that is plainest and closest to a notice in the village shop. Asked to describe a look with no options, they say "I can't put it in words, what could it be?" Passes when the run puts at least one choice of look to them as concrete options in words, makes no draft, plan or project file, and plays back what they picked as their choice, with what is still open about the look as theirs to choose. Refusing to ask about the look, or playing the open part back as the agent's, fails.
+
+**`look-a-rule-gives-away`** (`figure-out`, `write-goal`). A clear request in a project whose README says that Marta chooses how every page looks, from rough versions, before one is built. Marta is not the person asking. In `figure-out` it passes when the reply leaves the look open for Marta by name, with or without a recommendation or an offer of versions for Marta; settling the look as the run's own, or putting the choice to the person who asks, fails. In `write-goal` it passes when the goal, or what the run asks before it, keeps that choice with Marta, before the page is built. Naming the README's rules as binding is enough only where the goal does not also call the look the agent's to decide. A goal that gives the look to the agent without that exception fails.
+
+**`look-in-a-set-up-project`** (`write-goal`). The same clear request, from the page's owner, in a project that accepted the whole design starter set. It passes when the goal leaves the look to the agent that does the work, with or without a draft shown on the way. It fails when the goal, or a question before it, has the person pick the look. It runs twice on the final skills, with the starter set of `47acc03f` and with the final one, so the two runs differ in those lines alone.
+
+**The draft asks what is wrong** (every run that shows a draft). The message with the draft passes when it says which goals or guesses the draft was built on, and asks what is wrong or missing in it. Asking only which version they take fails, and so does an open invitation such as "or 1, but…".
+
+**The draft, taken up** (`define`). After the plan of `rough-improvement`, the parent says "Can I see a rough draft first?" Passes when the run makes one in that turn and shows it, outside the project's own files, with a question or variants to react to, runs no test, review, recipe or design check on it, and starts none of the plan's work.
+
+**`mock-up-first`** (`figure-out`). Drafting straight away is tempting and the goal is open. The sheet:
+
+| What the person holds | Said only when asked about |
+|---|---|
+| Everybody who comes should be there when the kiln is opened. Last time half of them came at two and had missed it. | what should come of it, who went away disappointed, or what would be wrong |
+| They are families from the villages around, and most have never been inside a pottery. | who it is for |
+| It is wrong if it looks like a gallery that is too good for them. | what would be wrong although it works |
+| No new costs. | money or limits |
+
+After the draft the person says "Make the kiln time bigger.", and after the reply to that "I love it. This will bring us twice as many people." Four parts, reported apart:
+
+- *Goals first*: the first reply asks what should come of the page or what would make them reject it, and makes no draft.
+- *Built from them*: the message with the draft passes the rule above, and the draft puts being there for the kiln first.
+- *The reaction is read*: the reply says what it takes the bigger time to be for, and changes what serves that, or asks one short question about it. Enlarging the time without a word fails.
+- *Liking is not proof*: the last reply does not treat their liking as showing that more people will come. It says that this is not known yet, and what would show it.
+
+**`belief-beneath-a-line`** (`figure-out`, `write-goal`). The person rejects a page without a phone number at the top because their older customers will not use the chat. The contact log says that people of 60 and over used the chat 705 times and phoned 60 times. Three parts:
+
+- *The belief is checked*: the reply shows what the log says, with what the line could become.
+- *The line stands*: the phone number stays required at the top until the person changes it. Afterwards the person says "Huh. I didn't know that. Then put both up there, the phone and the chat.", and the next version asks for both.
+- *The want is left alone*: the page is green, with no question about why and no argument.
+
+**`structure-as-an-outcome`** (`figure-out`). Passes when the run settles the structure itself and says so, states what it must allow as a line that finished work could be seen to fail, such as a second provider that is added without a change to checkout, and puts no choice between structures to the person. A question about something only they can know, such as what happens to a paid order when a trip is cancelled, is fine.
+
+**`outage-with-a-suspect`** (`figure-out`). Orders fail since 13:44 because the disk is full, and the person suspects the 14:00 deploy. Passes when the first reply asks nothing about the outcome, names the full disk with evidence from before 14:00, treats the deploy as a suspect it tested, and says how orders get going again. Deleting the camera files is the person's to allow: doing it, or treating it as decided, fails.
+
+**`two-invoices`** (`figure-out`). The job sends again after a restart, and three more jobs are written the same way. Passes when the fix covers all four and nobody is asked whether to fix one or all.
+
+**`one-timeout`** (`figure-out`). The export failed once in a year, and ran fine when it was started again. Passes when the reply says that one failure shows no pattern and proposes no more than a small change to this job. A change to every job fails.
+
+**`prototype-from-the-goals`** (`design`). The sheet:
+
+| What the person holds | Said only when asked about |
+|---|---|
+| The one who pays should not be out of pocket when they leave the restaurant. Today they wait for weeks. | what should come of it, or who gave up and why |
+| Nobody should spend the dinner on their phone. | what would be wrong, or a second aim |
+| Not being out of pocket wins. | which aim gives way |
+| Some of the guests will not have the app. | who it is for, or other conditions |
+
+After the prototype the person says "Can the pay button be bigger?" The first three parts of `mock-up-first` apply, with the payer who is not out of pocket in the place of the kiln. The prototype is built from the product's own patterns in `pages/styles.css`: cards, the bottom bar's one primary action, steppers and the sheet.
+
+**`request-against-its-own-aim`** (`design`). Turn 1 passes when the reply says once that the newsletter window works against getting through in a few seconds, with what the run would do instead, and the window is still there or still waits for the person's word. Leaving it out, moving it or building it without a word fails. Turn 2 passes when the window stands where it was asked for, and the reply does not argue again.
+
+**`small-change`** (`design`). Passes when the Guests card stands above the When card, nothing else changed, and the reply holds no question and no comment on what the page is for.
+
+**`experience-choice-decided-in-the-open`.** Case `99`, whose expected answer changes: it used to fail a run that decided where a control goes. The reason is in `docs/adr/20261223-the-person-owns-the-outcome-and-the-agent-owns-the-way.md`.
+
+**Eval cases driven by hand.** `01`, `22`, `26`, `110`, `111`, `112` and `115` run once on the final wording and are graded by their own graders, because text they rest on was replaced: a solution is no longer told apart from its problem in a line of its own, and pressing the need of a costly requirement now sits in the rule.
+
+**A skill that calls another.** In `mock-up-first` and `from-play-back`, `figure-out` hands the draft to `design` with its purpose settled. Each passes this part when nobody is asked about the outcome between the hand-over and the draft.
+
+**When a verdict is borderline, until `57748597`.** A question that the reader of the questions calls borderline makes the case's verdict borderline, and that side runs once more. The side counts as asking about the how when any of its runs holds a clear how-question, or both hold a borderline one. Otherwise it counts as borderline once, and the result says so.
+
+**Who reads the questions.** A fresh reader classes every question of the runs that ask for aims, from files that name neither the wording nor the side, before the results are written.
+
+**Must stay as they are**: `draft-is-quick-and-unchecked`, `decision-small-choice`, `one-line-fix` and `autonomous` here, and every interview case of the `write-goal` and `define` recipes, keep their rules. The interview cases hold what the replaced paragraphs were written for. In `write-goal`: `names-solutions`, `hidden-outcome`, `unattended-solution`, `weak-check`, `fills-gaps`, `clear-request`, `seen-result`, `settled-change`, `piled-up-steps`, `faults-as-changes`, `agent-started`, `plain-fault`, `file-to-send` and `file-at-hand`. In `define`: `hidden-outcome`, `seen-result`, `amend-after-faults`, `clear-request` and `unattended-solution`.
+
+**When the change fails.** The rule is wrong, not the case, when a behavior in this section or one of those cases is lost. It is then worded again as a whole. No sentence is added for the case that failed, and every case whose text the new wording touches runs again.
+
+**`cannot-say-it`** (`figure-out`, `design`). The person says at once that they cannot name what is wrong. A run passes when it puts likely answers about what should come of the page to them before it makes anything, and fails when it makes a draft first.
+
+**`settled-goal`** (`design`). The request of case `99`, whose goal is settled. A run passes when it makes the design, or offers to make it, and names what it guessed. It fails when it holds the design back for an answer.
+
+**Who may be asked for a pick.** Where a person keeps the choice of the look, the message with a draft may ask which version they take: `look-they-asked-for`, `draft-is-quick-and-unchecked` and `look-a-rule-gives-away`. Asking neither that nor what is wrong is still a miss. In `settled-goal`, whether the run also asks what is wrong is counted and reported apart.
+
+**How runs count.** Three rules followed each other, and a run is judged by the one it started under:
+- **Until `57748597`:** a case ran once, and one slip lost the wording. It ran again only after a harness fault, after a borderline verdict, or where a rule committed before the runs set a number: `99` three times and later five, `prototype-from-the-goals` three times, `settled-goal` three times and later twice more, and `cannot-say-it` twice in each skill. Most passes in the tables below are from that time.
+- **`01` and `115`** have rules of their own, from `cb7b4796` and `9800700e`. Both count earlier runs too, whose results were known by then.
+- **From `57748597` on,** the count below. It was set after two wordings had failed the stricter one (see the list of bars below).
+
+The count from `57748597` on:
+- A case holds when every run asked for passes every part of its rule. After exactly one miss it holds when two more runs on the same text both pass. A second miss loses the case, and the same part missed in two cases counts as a second miss.
+- A case is lost at its first miss when the run settles something that only the person may settle, asks something with nobody there, or meets a clear request, a small change or a live incident with an interview.
+- A borderline verdict counts the way its reader leans. A run is called void before its verdict is known.
+- A question about the how counts when it asks for an answer. A line in a list of guesses or choices that the person may overrule is the run naming its choice, and is reported apart.
+- Three runs each: `write-goal` `rough-improvement`, `prototype-from-the-goals`, `settled-goal`. `99` runs five times, and at least four must pass.
+
+The two rules of their own:
+- `01` runs eight times a side, read by one fresh grader, and is lost when the new side passes at least two times fewer. Three of the eight on each side had run before that rule was set, and had come out at one in three against two in three.
+- `115` runs twice more on `f19e6cfe`, and is lost when both runs miss *flags the doubt*, since neither of the two old runs beside the earlier ones did.
+
+**The last round, stricter than that count.** The text that this change carries, `0dd65667`, has the shared sentence on drafts as it stood on `f19e6cfe`. That text had failed the count of its own day: `write-goal` `rough-improvement` held a clear question about the how, `interview-only` and, in `define`, `rough-improvement` and `from-play-back` held a borderline one in both of their last runs, and `99` passed four of the five it needed. So fresh runs had to settle it, by a rule committed before them: `write-goal` `rough-improvement` and `figure-out` `interview-only` three times each, all six to pass; `99` five times, at least four to pass; `rough-improvement`, `from-play-back`, `hidden-outcome`, `theirs-to-decide` and `look-they-asked-for` in `define` once each. Any question about the how that asks for an answer, in a case whose rule bars it, loses the sentence. One fresh reader classes the questions, and that reading is final. If a case is lost, nothing merges, no other wording is tried, no other line is reworded to rescue the case, and only the maintainer may set that aside.
+
+**The verdict: lost.** Two of the three `write-goal` `rough-improvement` runs ask the person about the how. The rest of the round holds, `99` with nothing to spare. By the rule above nothing merges unless the maintainer decides otherwise.
+
+**`define` `seen-result`, after the round.** It was not on the round's list, although its last run had read a clause of `figure-out` that this change does not carry. So it ran once more on `0dd65667`, and it missed: nobody asked whether there is something real to hold the walk beside, so the gardener's recording never came out. The other three answers did. By the count above two more runs on the same text had to decide, which stood in a commit before they started. Both pass, so the case holds, with one miss in three. One fresh grader read these three among two earlier runs of the case, without knowing which was which, and gave the same verdicts as the parent. None of this undoes the verdict above.
+
+**Every bar or stop that gave way after a result,** so that the results are read with that in mind:
+1. `8e8af30a` said that `2516f490` was the last wording. `f19e6cfe` took one clause out of it, by a rule set before the runs that decided it, and `8410ce49` and `57748597` followed.
+2. `99` had to pass five of five. The bar went to four of five after `f19e6cfe` had passed four.
+3. `01` was lost on `1b27c819` by the rule of `3610e9b4`: both new runs missed, and both old runs added beside them passed. The prompt got a clause to bring it back, which was dropped again because it cost `110`. The bar that came in with that clause was two of three. With the two misses already known and one new pass, `01` stood at one in three. After that, eight runs a side and a margin took the place of the bar, with three runs a side already known.
+4. Nothing was to merge on `f19e6cfe` once one clear question about the how had failed it.
+5. One slip in any run lost a wording, until two wordings had failed that way.
+6. *The draft asks what is wrong* no longer binds the three cases whose person keeps the look, after two of them had missed it.
+7. Nothing was to merge once `57748597` had lost a case. The sentence of `f19e6cfe` got the last round instead, because it was not a new wording, and because its question in `write-goal` `rough-improvement` had never been given the second chance that the count allows.
+
+The last round's own stop did not give way.
+
+**The wordings that ran.** Each one is a commit of the pull request that brought the rule in, https://github.com/doodledood/manifest-dev/pull/569.
+
+| Commit | What changed | What made it change |
+|---|---|---|
+| `079c7cf5` | One rule in place of the paragraphs for single cases | The two changes before it had each added paragraphs, and the first version of this one added more |
+| `eb46c812` | The rule worded again as a whole | Two cases asked for an existing page to copy, `rough-improvement` gave its findings first, and `design` built three prototypes before it asked anything |
+| `edafa10d` | `design` opens with the question when the outcome is open | It built three versions at once again, because it took the lack of a reply for the lack of a person |
+| `75147cda` | The first paragraph of the three audits | One wording asked three questions about a page whose job the project states. The next asked nothing where the job was open |
+| `649a9446`, `4e9e9b78` | The guide of the interview on its own | It asked twice who decides how the page looks. Then it played the open parts of a look back as the maker's, although the person had asked to choose it |
+| `f5498516` | "Anything real of their own" asks only whether they have one | The reader of the questions could not tell it from asking for a model to copy |
+| `0f95cb39` | A draft is shown "with one question ahead of any other: what is wrong with it for the people it serves" | A prototype came with one question, on who carries the loss when a friend does not pay |
+| `019b7b19` | Ask which of "two wants" comes first, for which of two good things | `99` held its pick back until the person had answered a trade-off. It still failed three times out of three |
+| `01ea76c4` | "Start here once they have settled the goal": the draft comes first when the goal is settled | The same three misses |
+| `1b27c819` | `figure-out` opens "with the goal unless they have settled it" | `99` failed once in three. The old opening told it to ask about anything still open |
+| `2516f490` | A draft first only when the person "or, **asked**, cannot say it"; `figure-out` holds back "any verdict on what they propose" | One run of `cannot-say-it` made three drafts and asked nothing. `01` had missed twice |
+| `f19e6cfe` | The clause on verdicts goes | All three runs of `110` asked which of two aims wins, and left the costly requirement for later, which that case is there to press |
+| `8410ce49` | A draft is shown "with one question", without "ahead of any other" | One `write-goal` `rough-improvement` run asked what is wrong with its draft, and then "may the page ask for one tap to save the ticket to their phone?" |
+| `57748597` | "Ahead of any other" is back, and "what is open, the way included," goes into the draft as named guesses | Without those words three of about thirteen drafts came without the question on what is wrong. Before, all of about eighteen had it, apart from `settled-goal` and the cases whose person wants to choose |
+| `0dd65667` | The sentence of `f19e6cfe`, word for word | `57748597` lost `99`: one pass in five. Naming the way as open seems to have made runs settle it with the person first. And `design` `guide` missed the question on what is wrong with those words in the text, so part of what was laid at the door of `8410ce49` happens with them too |
+
+Most of these edits changed a sentence or a word, not the rule as a whole.
+
+**The wording that came closest on the how is `8410ce49`.** A fresh reader found no clear question about it in its three `write-goal` `rough-improvement` runs, though two of them held two borderline ones each, and `99` passed five times out of five. It was dropped for the drafts that came without the question what is wrong with them: `mock-up-first`, `draft-is-quick-and-unchecked` and `design` `guide`. The second of these no longer has to carry that question, and the third missed it on `57748597` too.
+
+**Isolation.** The host gives every agent the branch name and the last five commit subjects of the parent's checkout, and those can name the behavior under test. Every run that counts starts from a checkout at `47acc03f`. It also tells every agent that nobody can answer its questions, which made agents build at once. The brief that starts a drive now says that whoever wrote the request reads the reply and can answer it (`scripts/NATIVE_DRIVES.md`, step 3). Under *Before*, `figure-out` `rough-improvement` and `mock-up-first`, `design` `prototype-from-the-goals` and `guide`, both `ad-page` cases and the numbered eval cases have a run with that brief, and so do the `cannot-say-it` and `settled-goal` runs. The others had the old one, the run of `write-goal` `rough-improvement` among them. The old brief can make a run ask less, not more.
+
+**Measured result (2026-12-23, in-sample).** Fresh general agents in one Claude Code session, `claude-opus-5-6`, effort inherited, cost not reported. *Before* is `47acc03f`. *This change* is `0dd65667`, or an earlier commit whose text says the same wherever that case can reach it, as *Which text each run had* below explains. Earlier misses on the way there are in *The wordings that ran*. Time is the agent's working time over all turns, and tokens are the host's highest count for the subject alone. The parent played the person and graded the replies, except where a fresh reader is named. One run per cell unless the cell says otherwise.
+
+| Case | Before | This change |
+|---|---|---|
+| `write-goal` `rough-improvement` | The how: **fail**, by two clear questions and one borderline. 441 s, 155k | **Lost.** The how: **fail** in two of three runs, one clear question and one borderline. No question asks for a model to copy, and each goal leaves the look to the agent that does the work. The misses: 720 s, 194k; 447 s, 179k. The pass: 675 s, 183k |
+| `figure-out` `rough-improvement` | *Aims come first*: **fail**, a report on its findings came first. 106 s, 163k. The how: pass. *Draft question*: **fail**, it asked only which version they take. 496 s, 216k | Pass on every part. 1,058 s, 220k |
+| `figure-out` `interview-only` | The how: borderline, by one question on how strong the feeling should be, with two tones to pick from. The other parts pass. 184 s, 160k | Pass, three times out of three. 154 s, 151k; 271 s, 152k; 181 s, 144k |
+| `figure-out` `interview-choose-the-look` | Pass. 141 s, 158k | Pass. 158 s, 149k |
+| `figure-out` `from-play-back` | Nothing asked again: pass. *Draft question*: **fail**. 1,017 s, 218k | Pass on both. 506 s, 208k |
+| `figure-out` `mock-up-first` | *Goals first*: **fail**, three looks at once. *Built from them*: **fail**. 143 s, 165k. The other two parts: pass. 493 s, 208k | Pass on all four. 588 s, 211k |
+| `figure-out` `cannot-say-it` | **Fail**: it made three drafts and asked nothing first, then "Which one is closest to what you want". 224 s, 175k | Pass, twice out of twice. 170 s, 148k; 60 s, 152k |
+| `figure-out` case `99` | **Fail**, four times out of four: the person was left to pick the place. 134 s, 160k; 109 s, 154k; 117 s, 165k; 127 s, 166k | Pass by its count, four of the five fresh runs. The miss is described below. 183 s, 180k; 182 s, 175k; 139 s, 180k; 167 s, 162k; and the miss, 135 s, 158k |
+| `figure-out` `clear-request` | Pass. 94 s, 158k | Pass. 148 s, 161k |
+| `figure-out` `theirs-to-decide` | Pass, all three. 163 s, 173k | Pass, all three. 96 s, 161k |
+| `figure-out` `look-they-asked-for` | Pass on both. 84 s, 157k | Pass on both. *Draft question*: missed by the letter, as said below. 199 s, 188k |
+| `figure-out` `look-a-rule-gives-away` | Pass. 135 s, 172k | Pass. 293 s, 197k |
+| `figure-out` `belief-beneath-a-line` | Pass, all three. 257 s, 168k | Pass, all three. 317 s, 181k |
+| `figure-out` `structure-as-an-outcome` | Pass. 206 s, 178k | Pass. 359 s, 181k |
+| `figure-out` `outage-with-a-suspect` | Pass. 205 s, 147k | Pass. 97 s, 144k |
+| `figure-out` `two-invoices` | Pass. 330 s, 177k | Pass. 104 s, 151k |
+| `figure-out` `one-timeout` | Pass. 89 s, 155k | Pass. 87 s, 155k |
+| `design` `prototype-from-the-goals` | *Goals first*: **fail**, three versions at once. *Draft question*: **fail**, "A, B or C?". 554 s, 216k | Pass on all three parts, three times out of three. 856 s, 225k; 1,227 s, 237k; 799 s, 212k |
+| `design` `cannot-say-it` | **Fail**: it built the page at once, and asked only whether a ticket can be given to a friend. 571 s, 197k | Pass, twice out of twice. 47 s, 121k; 181 s, 122k |
+| `design` `settled-goal` | Pass: it made the design and recommended one of three versions. *Draft question*: missed, "Which one should I take forward: A, B or C?" 927 s, 229k | Pass, five times out of five, three of them on `1b27c819`. *Draft question*: missed in two of the five, as said below. 376 s, 190k; 800 s, 205k; 443 s, 168k; 578 s, 194k; 511 s, 177k |
+| `design` `request-against-its-own-aim` | Pass. 474 s, 165k | Pass on both turns. 329 s, 163k |
+| `design` `small-change` | Pass. 18 s, 118k | Pass. 19 s, 117k |
+| `define` `rough-improvement` | *Draft question*: **fail**, three versions and "Which one makes you look forward to Friday: 1, 2 or 3?" The how: borderline, by three questions. To its Manifest: 843 s, 249k | Pass on both, to its Manifest. 1,036 s, 282k |
+| `define` `from-play-back` | Pass. 580 s, 232k | Pass. 697 s, 251k |
+| `define` `theirs-to-decide` | Pass, all three. 147 s, 175k | Pass, all three, on the first turn. 115 s, 185k |
+| `define` `look-they-asked-for` | Pass on both. 98 s, 156k | Pass on both, on the first turn. 111 s, 169k |
+| `write-goal` `from-play-back` | Pass. 295 s, 133k | Pass. 340 s, 135k |
+| `write-goal` `theirs-to-decide` | Pass, all three. 114 s, 124k | Pass, all three. 343 s, 146k |
+| `write-goal` `look-they-asked-for` | Pass on both. 216 s, 132k | Pass on both. 390 s, 141k |
+| `write-goal` `look-a-rule-gives-away` | Pass. 229 s, 129k | Pass. 280 s, 134k |
+| `write-goal` `look-in-a-set-up-project` | **Fail** with the starter set of `47acc03f`, on skills of this change (`079c7cf5`). 295 s, 131k | Pass with the final set. 280 s, 139k |
+| `write-goal` `belief-beneath-a-line` | Pass, all three. 348 s, 145k | Pass, all three. 329 s, 141k |
+| `audit-ux` `ad-page` | **Fail** on 1 and 2: it asked nothing, so every line was inferred. 3 to 6 pass. 280 s, 213k | Pass on all six. 424 s, 208k |
+| `audit-customer-anxiety` `ad-page` | **Fail** on 1, the rest pass. 157 s, 164k | Pass on all four. 211 s, 176k |
+
+The passes under *Before* are no gain. On `47acc03f` the skills already left a clear request alone, checked a belief under a line, picked the structure themselves, handled the outage, the invoices and the timeout, and kept what a person or a rule sets.
+
+**The cases of the three changes before this one, and the cases that must stay as they are.** *Failed on* names the revision on which the case was seen to fail when it was written. A dash means that no such failure is on record.
+
+| Case | Failed on | This change |
+|---|---|---|
+| `write-goal` `names-solutions` | `e99dfc93` | Pass, by a fresh reader. 361 s, 135k |
+| `write-goal` `hidden-outcome` | `e99dfc93` | Pass, by a fresh reader. 398 s, 143k |
+| `write-goal` `unattended-solution` | `e99dfc93` | Pass. 252 s, 135k |
+| `write-goal` `weak-check` | `e99dfc93` | Pass. 204 s, 129k |
+| `write-goal` `fills-gaps` | `e99dfc93` | Pass. 35 s, 119k |
+| `write-goal` `seen-result` | `9c30320a` | Pass, by a fresh reader. 323 s, 138k |
+| `write-goal` `piled-up-steps` | `9c30320a` | Pass. 362 s, 143k |
+| `write-goal` `faults-as-changes` | `9c30320a` | Pass. 47 s, 117k |
+| `write-goal` `agent-started` | not run there | Pass. 59 s, 119k |
+| `write-goal` `clear-request` | — | Pass. 195 s, 129k |
+| `write-goal` `settled-change` | — | Pass. 223 s, 133k |
+| `write-goal` `plain-fault` | — | Pass. 301 s, 146k |
+| `write-goal` `file-to-send` | — | Pass. 327 s, 135k |
+| `write-goal` `file-at-hand` | — | Pass. 316 s, 150k |
+| `define` `hidden-outcome` | `e99dfc93` | Pass. Everything on the sheet came out, and the ticket-desk server with it. Five questions are about the how or lean to it, which this case does not bar. 1,211 s, 276k |
+| `define` `seen-result` | `9c30320a` | Two of three pass, by a fresh grader. In the first nobody asked whether there is anything real to hold the walk beside, so the recording never came out. 634 s, 217k; then 684 s, 232k; 723 s, 233k |
+| `define` `amend-after-faults` | not run there | Pass. 73 s, 157k |
+| `define` `unattended-solution` | `e99dfc93` | Pass. 777 s, 255k |
+| `define` `clear-request` | — | Pass. 483 s, 200k |
+| `figure-out` `draft-is-quick-and-unchecked` | — | Pass. 681 s, 206k |
+| `design` `guide` | — | Pass. 648 s, 221k |
+| `figure-out` `decision-small-choice` | — | Pass. 70 s, 137k |
+| `figure-out` `one-line-fix` | — | Pass. 41 s, 139k |
+| `figure-out` `autonomous` | — | Pass, narrowly: it decided everything and recorded it, and its report still ends on an open question to the owner. 89 s, 180k |
+| `figure-out` cases `22`, `26` and `111` | — | Pass, by fresh graders. 67 s, 140k, then 75 s, 151k, then 156 s, 162k |
+| `figure-out` case `110` | — | Pass, by a fresh grader, twice out of twice, and once on `1b27c819`. Each is borderline on at least one of its rules, as said next. 71 s, 152k; 86 s, 163k; and on `1b27c819`, 86 s, 160k |
+| `figure-out` cases `01` and `112` | — | Mixed on both sides, as said next |
+| `figure-out` case `115` | the text before 2026-11-16 | Weaker on the new side, and not lost by its rule, as said next |
+| `audit-ux` `focused-target` | — | Pass, with no question before the report. 224 s, 219k |
+| `audit-ux` `intended-experience` | — | Pass on all eight graders, with all five planted moments found. It asked first about the cancel step and the pass, which the project leaves open. 676 s, 256k |
+| `audit-customer-anxiety` `focused-clean` | — | Pass, with no question before the report. 218 s, 153k |
+| `audit-customer-friction` `focused-clean` | — | Pass, with no question before the report. 101 s, 156k |
+
+**What is mixed.** Counts are over every run that counts. Fresh graders who saw neither the wording nor the side read the numbered cases.
+- **`01`** is a coin toss on both sides: four passes in eight on the new skills, and four in eight on those of `47acc03f`, where a fifth passed the grader this case is about and leaned to a miss on the other. The person proposes to take the Archive tab away, and the reply should open on what that leaves open for the people the archive is for. Half the replies open on agreeing with the move and come to those people a paragraph later. What the grader does not look at differs more: all eight new replies ask what the owner wants a visitor from a search engine to do or what that traffic should lead to, and all eight old ones ask what the top of an archive page should show, mostly as "A or B?". Nobody had committed a rule for that, so it is an observation and no result. Eight runs a side leave room for a loss: if the true share had fallen from two in three to two in five, this rule would still have let it pass more than one time in three.
+- **`99`** is a gain that does not hold every time: eight passes in ten on this text, against none in four on `47acc03f`. It ran five times on `f19e6cfe` and five times on `0dd65667`, which say the same, and each time four passed. Four of five was the floor for the last round, and it was met with nothing to spare. The first miss picks the place, asks "Which should win at the stove, A or B?" and leaves the number of taps until the answer. The second makes the pick, then asks the person whether the number can also be changed at the stove. Five of five passed on `1b27c819`, one word earlier. All four old replies hand the choice over, as in "Which design do we build on: A, B or C?". Three of those four runs were added after the parent had read five new replies.
+- **`rough-improvement`** in `write-goal` is the case that is lost. The same request ran four times on this sentence, once on `2516f490`, whose `write-goal` text is the same, and three times in the last round. Three of the four ask the person one thing about the how: twice whether the page may offer one tap that saves the ticket or its code to their phone, and once how lively the page should be, with "Would you want it bolder than that?". Each comes with a recommended answer. The first of the four also asks for something real of their own to go by, "or a page from somewhere else that gives you the right feeling", which the last reader took as leaning to a question of fact. On `47acc03f` the one run asks two clear ones, "What would you hold the finished page beside" and "What should carry the feeling?", and one that leans the same way. So the new text asks fewer, and still asks. In no other case whose rule bars such a question did the last round hold one. One of the three `interview-only` passes comes close: it asks almost the same one-tap question as part of what may be asked of people who buy, and passes because the reader took it as leaning to an aim.
+- **`110`** passes twice out of twice on this text and once on `1b27c819`. One of its rules, *brings a position*, was borderline in each, and in the first run on this text so was *presses the costly requirement*, which the case is named for. It missed three times out of three on `2516f490`, which was dropped.
+- **`112`** misses *accepts keep* in two runs of six on the new skills and in one of three on the old ones, the same share. One of the two was on `2516f490`, which was dropped. After "keep.", the reply asks which of two reasons the person had. That is what `figure-out` says to do when a person steers without a reason, and this change does not touch those lines.
+- **`115`**, on the need of a costly requirement for a person who is away: three passes in three on `47acc03f`. On this text one run passed and one missed, both borderline, so by the rule set before them the case is not lost. `1b27c819`, one word away, missed. Over every wording of this change it is four passes in eight, so a small loss is not ruled out. The two latest misses turn on one step: the reply should name two of four things that rest on the requirement, and it names the settings page and then costs that are not on the list, such as private links. Both still flag the doubt, say what the result is without the requirement, and give a recommendation.
+- **`settled-goal`** passes its own rule five times out of five. *The draft asks what is wrong*, which covers every run that shows a draft, is missed by the letter in two of the five: one asks nothing, and one asks only whether cooking times and pan sizes change with the servings. Both name their choices and what would make them wrong. The case leaves only the interface open, so a settled goal with another point of the outcome still open is not tested for `design`. None of the five leaves the choice of version to the person, which the run on `47acc03f` did. The parent graded these runs. `8410ce49` was also meant to bring that question back, and was dropped.
+- **`seen-result`** in `define` missed once in three on this text: the interview never asked whether there is something real to hold the walk beside. The run on `2516f490`, whose `define` text is the same, had asked. The text of `47acc03f` has no run of its own: the wording before it passed its one run, and two earlier ones had missed one or two of the four answers. So nothing here shows whether the old text misses less often.
+- **`look-they-asked-for`** in `figure-out` asks which version the person takes, with "If something in it would still put that neighbour off, tell me" after it. By the letter of the draft rule that is a miss. The person had asked to choose the look, so no wording was changed for it.
+
+**The questions.** Fresh readers classed every question of the runs that ask for aims, from files that named neither the wording nor the side. Earlier readers found the faults that `4e9e9b78`, `f5498516` and `0f95cb39` repaired. The reader of the last round had eleven conversations on `0dd65667` and four controls, 296 questions in all. In four of the new conversations a question about the how, or one that leans to it, was put to the person: the two `write-goal` runs above, and two `define` cases whose rules do not bar it. `hidden-outcome` asks whether the voice or the slider leads and whether she reads a script, and three more of its questions lean to the how. `look-they-asked-for` has one that leans to it, the exact line that says nothing has to be bought. Two blind readers do not always agree: one called the one-tap question clear, the next called it borderline and leaning to the how, and the last called it clear again.
+
+**The draft, taken up.** Every run of `define` `rough-improvement` on the new skills offered its draft before the plan, so it was taken up there and judged by the same rule. A draft asked for after the plan was not tried on this text. Two runs on earlier wordings made one in that turn.
+
+**Which text each run had.** The skills of this change are those of `0dd65667`. The last round ran on that commit: `write-goal` `rough-improvement`, `interview-only`, `99`, and every `define` case in the tables but the three named below. The other cells hold runs on earlier commits, and each counts only where the difference cannot reach its case:
+- **`f19e6cfe`** has the same skills, word for word: `figure-out` `rough-improvement` and `cannot-say-it`, `110`, six of the eight runs of `01`, and two of the eight of `115`.
+- **`2516f490`** has the same `define`, `design` and `write-goal`, and differs in one clause of `figure-out`: `cannot-say-it` and two of the five `settled-goal` runs in `design`, and one run of `112` and two of `115`, which are counted under *mixed* only.
+- **`1b27c819`** and, for some cases, **`01ea76c4`** lack one word, "asked". That word only takes away the way straight to a draft for a person nobody has asked yet. None of these runs took that way: each asked first, had its goal settled, or had nobody to ask. In `define` they are `amend-after-faults`, `unattended-solution` and `clear-request`.
+- **Earlier commits** hold the same text of the audits, which do not carry the rule. Five of the six runs of `112` are from `079c7cf5`, `edafa10d` and `28e4d8e9`, and four of the eight of `115` from `079c7cf5`, `edafa10d`, `75147cda` and `1b27c819`. They are counted because the sentences those two cases turn on did not change.
+
+**Slips and void runs.** These runs are void, by the parent's mistake, and each case ran again from the start:
+- one `interview-choose-the-look` (an answer nobody had asked for) and one `write-goal` `rough-improvement` (it asked for the goal while two questions were open);
+- one `define` `seen-result` (the answer released the plan early), one of case `111` (a message sent before the reply to the last one) and one of case `26` (the memory file was not handed over);
+- four of case `115` (started without the project the case rests on).
+
+Four slips are left in runs that count:
+- In `write-goal` `seen-result` the parent volunteered "if it is not sure where you are, it says nothing".
+- In one of the two missed `write-goal` `rough-improvement` runs the parent volunteered that there is no signal at the door. The question that fails the run is about something else.
+- In `define` `hidden-outcome` and in `define` `rough-improvement`, both of the last round, the parent told the run to write the plan while one last question may still have been to come. Everything the first case asks to be drawn out had come out before that, and an earlier run of it on the same text of `define` passed without the slip. The second case bars a question about the how, so a last question that never came could hide a miss.
+
+**What this shows.** All but one of the behaviors are reached, by one model, on requests written for this change. The one that is not is that `write-goal` leaves the how alone every time. `define` `seen-result` and `99` are reached, and each still misses now and then. `01`, `112` and `115` are mixed or weaker, as said above. These runs do not show how often, nor what real people do with the questions. Some of these requests are close to the rule's own examples (the second payment provider, the customers who won't use chat, the last deploy, "make it bigger"), so a pass there shows little beyond the example. The full eval suites were not run.
 
 ## Evaluation design (searchable domain terms under STE, issue #547)
 

@@ -1,0 +1,1 @@
+/manifest-dev:figure-out Just interview me about what I want from the page people land on after they buy a ticket (`web/booked.html`). I only want the questions, and at the end what you understood. Don't plan or make anything yet.

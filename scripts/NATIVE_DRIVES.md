@@ -20,6 +20,9 @@ not an operating-system sandbox or a claim of equal results across models.
    the scenario, scratch paths and input boundaries; it injects no skill body or specialized
    agent role. An explicit skill invocation stays in the scenario. A discovery scenario lets the
    agent choose. Keep the recipe's expected outcome outside the agent's context.
+   The brief also says that whoever wrote the request can answer the final message. Hosts tell a
+   started agent that it cannot ask anybody anything, and without that line some runs build at
+   once where a session with a person in it would ask.
    The subject and its reviewers must not inspect sibling agents or the agent inventory: some
    hosts include other scenarios' terminal replies there. A subject starts a required fresh
    reviewer with its host's own agent capability, never as a model session through a
@@ -27,7 +30,14 @@ not an operating-system sandbox or a claim of equal results across models.
    that review itself and says so. A run whose subject started such a session left the running
    host: replace it as a harness fault.
    If cross-case content reaches a subject, report the exposure and replace that drive; do not
-   count it as isolated behavior evidence.
+   count it as isolated behavior evidence. When runs go side by side, a listing of the machine's
+   processes is one way it gets there: it shows the other runs' commands and what they write. Once
+   the runs end, search each transcript for the other runs' ids.
+   Claude Code also hands every agent it starts the branch name, changed files and last five
+   commit subjects of the checkout the parent works in, and on a feature branch those name the
+   behavior under test. Prepare the runs first, then start the subjects while that checkout is
+   clean at the commit the change starts from (`git checkout --detach BASE`), and switch back once
+   they have all started.
 4. Deliver later `turns` entries to the same agent, in order. Save its actual terminal replies
    and artifacts and the session identity the host returned. Use the requested `MODEL` and
    `MODEL_REASONING_EFFORT` when supplied; otherwise inherit the session settings and report

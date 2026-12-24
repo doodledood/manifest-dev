@@ -60,6 +60,19 @@ project needs this sequence. You can take a Read straight to `/ticket-up`, or as
 
 `/define` starts `/figure-out` first when you and the agent do not yet agree on the problem. Then it
 can ask questions until the result that you want is clear.
+
+You own the outcome: what the work must give people, and what would make you reject it. The agent
+decides the way there: the look, the flow, the structure and the method. It tells you which choices
+are its own, and one word from you changes them. A thing that you ask for stays until you let it go.
+When you want to make a choice yourself, say so.
+
+This rule is the same in `/figure-out`, `/define`, `/design` and `/write-goal`. These skills ask for
+what you did not say. They show you something rough when you can only judge by a look at it. They
+also check the beliefs below your aims, because a wrong belief gives a wrong result.
+
+You can also ask `/figure-out` only to interview you. It asks what you want, gives your answers back
+in a few lines, and stops. You can start a draft, a Manifest or a goal from those lines.
+
 To make an existing artifact better round by round toward a goal, use `/hillclimb` from the
 tools plugin. It runs the same three steps.
 
@@ -116,7 +129,7 @@ For example, delegate visual direction but retain acceptance of the rendered res
 | `/audit-state-machines` | Find each state machine in a codebase, check each one with a model, and get the bugs it finds. It does not change code. |
 | `/create-principles-skill` | Make or refresh a project skill that holds how your team wants one area of work done, such as design. Use `--user` for a personal skill across repositories. |
 | `/review-writing` | Review text against its style standards. |
-| `/design` | Get design direction for a page, app, document or other visual work. |
+| `/design` | Get design direction for a page, app, document or other visual work. It asks what the work must give people, and it decides the look. |
 | `/review-design` | Review a design in the medium that it is for. |
 | `/check-pr` | Find if a pull request is ready to merge. It does not merge. |
 | `/manifest-dev-help` | Read this guide, or ask it a question. |
@@ -128,9 +141,9 @@ time, install it as well. When it is not installed, these skills are not availab
 
 | Skill | Use it to |
 |---|---|
-| `/audit-ux` | Audit a whole app or a named part for UI and UX issues using rendered evidence. It does not change files while it audits. |
-| `/audit-customer-friction` | Audit real customers' operational friction and observability gaps from live signals and code. It does not change files during the audit pass. |
-| `/audit-customer-anxiety` | Audit why real customers hesitate, drop off, or decline to pay or return using live evidence and shipped flows. It does not change files during the audit pass. |
+| `/audit-ux` | Audit a whole app or a named part for UI and UX issues using rendered evidence. When the project leaves open what the pages are for, or which aim wins, it asks you first. It does not change files while it audits. |
+| `/audit-customer-friction` | Audit real customers' operational friction and observability gaps from live signals and code. When the project leaves open what the flow is for, or which aim wins, it asks you first. It does not change files during the audit pass. |
+| `/audit-customer-anxiety` | Audit why real customers hesitate, drop off, or decline to pay or return using live evidence and shipped flows. When the project leaves open what the flow is for, or which aim wins, it asks you first. It does not change files during the audit pass. |
 | `/babysit-pr` | Move your open pull request through CI, review comments and conflicts until it can merge. It does not merge. |
 | `/review-pr` | Review a pull request and post comments under your account. |
 | `/walk-pr` | Go through a pull request or a large diff with the agent, one part at a time. |
@@ -182,7 +195,7 @@ or `/skill:name`.
 
 ## Good practice
 
-- Start with `/figure-out` on a real problem. Let it read the code before it asks you questions.
+- Start with `/figure-out` on a real problem. It can ask first what you want from the work. Then it reads the code in depth.
 - Read the Outcome and gates before `/do` starts. Check what stays hard and what the agent may revise.
 - Let `/do` find and repair small problems. Do not stop it for them.
 - Send a change of direction as a message to `/do`, so that it goes into the Manifest. Do not

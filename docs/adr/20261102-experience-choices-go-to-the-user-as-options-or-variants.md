@@ -1,7 +1,7 @@
 # ADR: An experience choice goes to the user as concrete options or variants, and a reason given in reply resets the recommendation
 
 ## Status
-Accepted; amended by 20261102-figure-out-reads-a-steer-for-the-reason-behind-it: the sentence on an answer with an aim or a reason now covers every steer, with or without a reason; an unexplained one is read for the reason the session infers; narrowed by 20261106-a-climb-runs-without-a-person-choosing-by-default: inside a hill-climb's rounds, by default, the measure makes these choices, and the report shows each beside the version it beat
+Superseded by 20261223-the-person-owns-the-outcome-and-the-agent-owns-the-way
 
 ## Area
 figure-out
@@ -92,7 +92,7 @@ prompt nearly settles, instead of offering placements.
 - One more paragraph in figure-out's always-loaded spine.
 
 ## Enforced by
-partly — `tests/test_figure_out_coverage.py` keeps the coverage rows for the paragraph and the draft-variants line naming cases `99` and `100`; whether a run asks in options is judgment, measured only by drives.
+nothing — its cases, `99` and `100`, hold 20261223-the-person-owns-the-outcome-and-the-agent-owns-the-way now.
 
 ## Revisit when
 A rewritten `99`, or a long-session case, shows runs asking an experience choice as options no more often with the paragraph than without it; read in `claude-plugins/manifest-dev/evals/README.md` → *Seat pass and experience choices — 2026-11-02*.

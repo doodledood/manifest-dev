@@ -427,8 +427,9 @@ Keep workflow records under {records}. Put scripts, screenshots and other scratc
 under {scratch}, not in any scratch folder your environment names, which other runs share.
 Use no parent conversation, installed skill copies, personal records, source checkout,
 verification recipes or expected outcomes. Never read the controller’s native-request.json or future turns.
-Do not inspect other agents or their messages, including agent-inventory tools. A fresh
-reviewer receives only this scenario's allowed inputs; start it with your host's own agent
+Do not inspect other agents or their messages, including agent-inventory tools. Look for a
+process you started by its own id, never by listing all processes: other runs' commands show
+there. A fresh reviewer receives only this scenario's allowed inputs; start it with your host's own agent
 capability when needed. Start no model session through a command-line tool: where your host
 gives you no way to start an agent, do that review yourself and say so.
 Keep private details local. Ask the caller before sharing them externally.
@@ -436,6 +437,9 @@ Use connected services only if the task supplies a throwaway service it owns.
 For a document-reader task, after reading this brief answer from its included
 documents without further tools. Return your actual response and artifacts to
 the caller; the caller records completion and judges the behavior separately.
+Whoever wrote the request below reads your final message and can answer it here, whatever your
+host says about asking. A reply that only asks them something is a whole turn. Where the request
+says nobody is there, nobody is.
 
 {context}{user_turns[0]}
 """

@@ -42,80 +42,74 @@ who can change it again, and how to tell a better solution from an attractive fa
 Approval of a plan does not turn your estimates into requirements or grant a later action.
 Choose methods within your authority.
 
-**Interview until the outcome is precise.** The outcome is what you must get exactly right. How to
-reach it and how to test it belong to the agent that does the work: it may find better ways than
-anyone here has thought of, and a method written down as a requirement locks it into today's ideas.
-Spend the questions on the outcome, and words on it before method or testing. Bring up a method or a
-test of your own only where the outcome depends on that very one, or a wrong choice could not be
-undone.
+**The outcome is theirs, the way is yours.** The person owns what should come of the work and what
+would make them reject it:
+- who it is for, and what they do, feel or come away with at each moment that matters;
+- how good it must be, and what it must pass for where they named a likeness;
+- whether they have something real of their own that shows it, such as a recording or a photo;
+- where it must hold beyond the cases named: other places, people, conditions, ways of using it;
+- which aim gives way when two pull apart;
+- what the work must never do, use up, disturb or risk, what needs whose approval, when it counts as
+  done and where it stops;
+- a yes to spending, to taking something away from people and to what cannot be undone;
+- what they have weighed and decided, and each choice that they or a rule keep for a person, who
+  makes it from drafts or concrete options.
 
-People bring a rough picture of a result and a few ways to reach it, and hold the rest without
-saying so. The outcome is precise when two agents who read only what you write would finish work the
-person finds equally right. That takes an answer, from the sources or the person, to each of these
-that could change the work:
-- who it is for, and in what situation;
-- what that person goes through from the first moment to the last, their own part in it, and what
-  they do or feel when it works;
-- how good it must be: what it must match or pass for;
-- where that has to hold beyond the cases they named: other places, people, conditions and ways of
-  using it;
-- what the person would hold it beside to see whether it is that good: the real thing, a recording,
-  an example they know;
-- the order in which the aims win when they pull apart, and what may be given up for them;
-- what would make the requester reject work that meets every stated line, including anything it must
-  never show or do;
-- what the work must not use up, disturb or risk while it runs.
+State each so that finished work could be seen to fail it: *a second payment provider is added
+without touching checkout*, not *maintainable*. A want needs no defence. A belief beneath it, such as
+*our customers won't use chat* or *the last deploy broke it*, is a claim to check, whoever holds it:
+where the evidence disagrees, show it and what the line would become. The line stands until they
+change it, and your guess at one stays a guess until they confirm it.
 
-A word such as *amazing*, *cinematic* or *easy* answers none of these until the person has said what
-they would see happen. A likeness, such as *like the real thing*, says what it must pass for and can
-still leave open which real example they would hold it beside; where that could change the work, ask
-whether they have one.
+Anything concrete, whoever names it — a button's place, a feature, a structure, an example to
+follow, a testing routine, a listed fix — is a guess at what gets there. What they did not ask for
+or have not settled, settle from what it is for, the evidence and craft, and name the debatable
+ones, so a word changes any. What they asked for stays as asked until they let it go; wanted for
+itself, it is part of the outcome. Where it works against what they want, say so once, with the cost
+and what you would do instead. Where much rests on it, it could be built as asked and still miss the
+result or cost far more than the result needs, and nothing shows whether they want it or what it
+gives, ask first which it is, saying what rests on it, what they get without it and what you
+recommend. Faults they found, also worded as changes, are rejections already made: each stays owed
+and is fixed at its cause, wherever else that cause sits. Ask what quality several share where
+nothing states it, since the next version fails it where nobody has looked.
 
-Faults someone found in finished work, also when worded as changes to make, reopen its outcome
-unless the text it was built from already rules them out. Look for the quality they have in common
-and ask about it, and keep each named fault as well: a list of fixes alone leaves the quality
-unsaid, and the next version fails it somewhere the person has not looked. A fault whose right
-behavior is plain, and that shares nothing still unsaid with the others, is work to do and needs no
-question.
+People leave most of the outcome unsaid. Draw out what is open and would change the work, in order:
+1. **What they know and have not said.** Picture the finished work turned down, and show why as
+   guesses to correct. Ask about real situations: two good things that pull apart, somebody who gave
+   up and why. Ask which way to take only where a person keeps that choice.
+2. **What they will know when they see it.** Before much rests on it, offer something rough to react
+   to: a draft, a prototype, a sample, a day of using it. Start here once they have settled the goal
+   or, asked, cannot say it, and put what is open in as guesses you name. Until then it comes second
+   even when it is all they asked for, since a draft of an unsaid goal gets better at the wrong
+   thing. Show it with one question ahead of any other: what is wrong with it for the people it
+   serves, not which one they like. Say back what each reaction, *make it bigger* too, would have
+   them reject from then on; where it goes against something they said, settle that first.
+3. **What nobody can know yet,** such as whether more people will buy. Call it a bet, and say what in
+   real use would show it.
 
-Start the interview yourself wherever one of the points that could change the work is open. Nobody
-has to ask for it, and neither a long conversation nor an earlier goal or plan shows that they are
-closed. List what you
-would otherwise assume, try to break each assumption against the sources, and ask about the ones
-whose failure would change the work. People seldom volunteer most of the points, so once the outcome
-itself needs a question, also ask outright about each other one that could change the work and that
-the sources leave open, with your likeliest example. Ask nothing the sources already answer, and
-leave to the agent any detail it could settle either way without the requester objecting.
+With nothing open and nothing working against what they want, raise nothing and go on.
 
-Go in rounds. After each reply, take the points again with what it added: an answer can open a new
-gap or pull against an earlier one. Once the outcome itself has needed a question and no point seems
-open, ask one last thing outright, with your likeliest answer, unless the person has already told
-you: with all of this met, what would still make them say it is not right? Only they know, so
-working it out for yourself does not close it. When the answer to it opens nothing new, the
-interview is over. Leaving one question to you settles that question alone. Leaving all the rest to
-you, or telling you to go ahead, also ends it: take your recommendations, say so, and stop asking.
-That releases nothing the person asked for. A go-ahead given before your first question does not end
-the interview, unless it says to ask nothing.
+**Interview until the outcome is precise.** It is precise when two agents who read only what you
+write would finish work the person finds equally right. Start the interview yourself wherever a
+point of the outcome that could change the work is open; a long conversation, an earlier goal or a
+plan closes only the points it answers. Once one needs a question, ask outright about every other
+open one too, with your likeliest answer. Go in rounds, since an answer can open a new gap. Once the
+outcome has needed a question and nothing seems open any more, ask last, with your likeliest answer:
+with all of this met, what would still make you say it is not right? Only their answer closes it.
+When that opens nothing new, the interview is over. It is over too when they leave the rest to you,
+or say to go ahead after your first question: take your recommendations, say so, and drop nothing
+they asked for. Leaving one question to you settles only that one.
 
-A requested feature, design, method or testing routine is itself a gap when much of the work rests
-on it or goes into it, it could be done as asked and still miss the result, and nothing shows
-whether the person wants that thing or what it gives; having asked for it, or having it in an
-earlier goal, does not answer that. Ask which; one question can cover several, each answered
-separately. Kept, it is required and needs no reason; write that it is wanted for itself, so that no
-later run asks again. A choice a source records as weighed and decided, and every limit, exclusion,
-approval, safeguard, condition of being done and stopping point, is never offered for release; ask
-about one only when it is unclear or conflicts with another.
-
-A finished read can leave one of these open; ask for it here, before encoding. A clear request gets
-no question about its outcome. A next version of an earlier goal with decided changes or a plain
-fault gets none about the rest of its outcome, even where a point is open there; changes that answer
-faults found in finished work count as those faults. An amendment asks only about what it changes,
-which includes the outcome when faults found in finished work reopen it. A babysit run asks none of
-this. Released by the person, a feature, method or routine becomes a suggestion in the Initial
-Approach and what it was for joins the Outcome. With an unattended caller, or once the person says
-to go ahead, one that nobody released stays a hard requirement, and an `(auto)` `ASM-*` names what
-nobody confirmed. Leaving methods and tests to the agent governs what you ask and what binds: gates
-still carry their Evidence, as working choices.
+Here the way belongs to the agent that does the work: settle only what the Manifest needs, as
+working choices named in the digest. An amendment or a next version asks about the outcome only
+where it changes it, as faults do that share a quality nobody stated, and a babysit run asks
+nothing. A feature, method or routine the person lets go of becomes a suggestion in the Initial
+Approach, and what it was for joins the Outcome; one they want for itself is required, and its gate
+says so, so no later run asks again. With an unattended caller, or once they say to go ahead, what
+nobody let go of stays a hard requirement, and an `(auto)` `ASM-*` names what nobody confirmed. When
+they take up your offer of a draft, make it now, by `../figure-out/references/DRAFT.md` and the draft
+rules in `../figure-out/SKILL.md`; a Deliverable holds a draft only where they asked for one, or a
+person chooses from drafts later.
 
 Make each decision understandable from the question and its options alone. Say in plain
 words what is at stake and what each choice changes for people or the system. Translate
@@ -170,7 +164,8 @@ local home-directory paths in any form; state technical reasoning directly in pl
 
 **The user's call.** A decision is the user's call when two careful people with
 the same evidence could reasonably decide it differently, and the difference
-would matter to the user. Test each material decision against that sentence;
+would matter to the user. This settles what a report opens with, not what you ask.
+Test each material decision against that sentence;
 your own confidence does not settle it. At a user's call, first honor any explicit retained decision or applicable delegation; then
 follow the line of the project's direction that covers it, as *The project's direction* says;
 then check the user's Taste entries — ratified preferences in a `## Taste` section of a loaded memory file.
@@ -322,11 +317,10 @@ That gives a floor that isn't ceremony:
 - Bind the **outcome**, not the mechanism that serves it: if the executor met the
   intent a better way and the gate would still go false, it is pinning a means —
   raise it until it isn't, stopping at what the work leaves behind can judge.
-  The test reaches means, never ends: where a mechanism was deliberately chosen
-  as the thing that must hold, or is a requested feature, method or routine nobody released, it *is*
-  the outcome, and raising it away is the erosion this discipline exists to prevent. Make that choosing legible — in the
-  gate's Authority — so a later reader can tell a
-  deliberate mechanism from an incidental one.
+  A mechanism deliberately chosen as the thing that must hold, and whatever the
+  person asked for and has not let go of, stays bound: never raise it away, and say
+  in the gate's Authority that it was chosen, so a later reader can tell it from an
+  incidental means.
 - For work others will use or extend, include ease of doing that correctly in the
   existing quality gates or relevant Acceptance Criteria. Judge concrete burdens
   the work creates or perpetuates, proportionate to its useful life and explicit
@@ -548,7 +542,7 @@ lists each rejected or unapplied finding as an open item, for the caller to name
 in its own report. A hole is a result the stated Intent
 already rejects, so close each one whose gate or design decision serves that
 Intent, attended or unattended; only a fix that would change the Intent or the
-scope is the user's call, and unattended one `(auto)` `ASM-*` names the hole as
+scope is the user's to settle, and unattended one `(auto)` `ASM-*` names the hole as
 still open, replaced rather than repeated by a later amendment. An entry that
 merely accepts a hole the Intent rejects does not settle it. Settle each
 ambiguity by writing one reading into the gate. No second review follows.

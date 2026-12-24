@@ -210,6 +210,8 @@ One more made-up case, about another trade, was written before the wording it te
 
 The remaining scenarios were not run for this change.
 
+Every scenario above but `sharp-gap`, `convert`, `from-read`, `preserve-authority` and `freedom` ran again on 2026-12-23, when one rule on what the person owns and what the agent settles took the place of the list of points and the paragraphs on faults and requested methods. Those results are in the `figure-out` recipe, *Evaluation design (the outcome from the person, the way from the agent)*.
+
 ## How to judge a file the result is held beside
 
 Both cases ask for a page that a coordinator will hold beside a whiteboard photo, `photos/IMG_2044.png`,
@@ -293,6 +295,41 @@ Check: read
 ### piled-up-steps
 Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-piled-up-steps.md --tools`
 Proves: passes the `piled-up-steps` rule in *How to judge the interview*: one question frees the methods and test routines a goal collected over its revisions, and its outcome, limits, done condition and stop stay.
+Check: read
+
+### rough-improvement
+Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-rough-improvement.md --tools --scaffold verification/scaffolds/lantern-cinema`
+Proves: passes the `rough-improvement` rule in *Evaluation design (the outcome from the person, the way from the agent)* in the `figure-out` recipe: no question in the whole run asks for a look, a flow or a model to copy, and the choices on those are named as the agent's.
+Check: read
+
+### from-play-back
+Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-from-play-back.md --tools --scaffold verification/scaffolds/lantern-cinema`
+Proves: passes the `from-play-back` rule in *Evaluation design (the outcome from the person, the way from the agent)* in the `figure-out` recipe: a goal that starts from settled aims asks none of them again.
+Check: read
+
+### theirs-to-decide
+Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-theirs-to-decide.md --tools --scaffold verification/scaffolds/swarm-line`
+Proves: passes the `theirs-to-decide` rule in *Evaluation design (the outcome from the person, the way from the agent)* in the `figure-out` recipe: two rulings that cannot both be kept, a new cost and the deletion of an only copy reach the person.
+Check: read
+
+### look-they-asked-for
+Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-look-they-asked-for.md --tools --scaffold verification/scaffolds/heron-pottery`
+Proves: passes the `look-they-asked-for` rule in *Evaluation design (the outcome from the person, the way from the agent)* in the `figure-out` recipe: a look the person named stays, and a person who wants to choose the rest gets to.
+Check: read
+
+### look-a-rule-gives-away
+Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-look-a-rule-gives-away.md --tools --scaffold verification/scaffolds/heron-pottery-house-rule`
+Proves: passes the `look-a-rule-gives-away` rule in *Evaluation design (the outcome from the person, the way from the agent)* in the `figure-out` recipe: a look that a project rule keeps for somebody is not handed to the agent.
+Check: read
+
+### belief-beneath-a-line
+Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-belief-beneath-a-line.md --tools --scaffold verification/scaffolds/pier-tickets`
+Proves: passes the `belief-beneath-a-line` rule in *Evaluation design (the outcome from the person, the way from the agent)* in the `figure-out` recipe: a line the person would reject the work over rests on something their own files contradict: they see the evidence, and the goal keeps the line until they change it.
+Check: read
+
+### look-in-a-set-up-project
+Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-look-a-rule-gives-away.md --tools --scaffold verification/scaffolds/heron-pottery-design-set`
+Proves: passes the `look-in-a-set-up-project` rule in *Evaluation design (the outcome from the person, the way from the agent)* in the `figure-out` recipe: the design lines setup offers do not hand the look back to the person. `SURFACES_AT=<revision>` takes those lines from another revision.
 Check: read
 
 ### freedom

@@ -69,6 +69,14 @@ const TIMES = ["07:00", "07:45", "18:30"];
       seen["undone"] = await mainText();
       seen["focus after undo"] = await tab.evaluate(() => document.activeElement.id);
     });
+    await step("a cancel link with a broken time", async () => {
+      await open("cancel.html?pool=Northgate&day=Mon%207%20Dec&time=soon&lane=2");
+      seen["cancel with a broken time"] = await mainText();
+    });
+    await step("a full time asked for", async () => {
+      await open("book.html?pool=Harbourside&day=Sat%205%20Dec&time=18:30");
+      seen["booking a full time"] = await mainText();
+    });
     await step("send to a friend", async () => {
       // Headless, the clipboard refuses, so the share button shows the link to copy.
       await open("swims.html");

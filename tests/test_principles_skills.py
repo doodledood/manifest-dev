@@ -584,6 +584,46 @@ def test_v46_dependency_minimization_starter_principles_and_upgrade_are_pinned()
             assert marker in text, f"{where} lost v46 upgrade marker {marker!r}"
 
 
+# Holds in part docs/adr/20261223-the-starter-design-line-decides-look-and-flow-in-the-open-surfaces-v47.md.
+def test_v47_look_and_flow_starter_line_and_upgrade_are_pinned() -> None:
+    """The design starter has the agent settle look and flow and name it, keeps the choice with an
+    owner who asks for it, and the v46 upgrade guide offers that change in place of the old line.
+    """
+    old = "**Show rendered options for look and flow.**"
+    line = (
+        "Default side: **Decide look and flow in the open.** Settle the overall look and flow from "
+        "what the owner wants to come of the surface, list those choices so one word changes any "
+        "of them, and show a rendered draft to react to where the owner's taste matters"
+    )
+    kept = (
+        "Yields when the owner asks to choose, and for calls that change what people can do or "
+        "pay, which go to the owner."
+    )
+    references = ("setup-project", "references")
+    for base in (
+        SKILLS.joinpath(*references),
+        _codex_skill("manifest-dev", *references),
+    ):
+        design = flat(
+            (base / "starter-principles" / "design.md").read_text(encoding="utf-8")
+        )
+        where = base.relative_to(ROOT)
+        assert line in design and kept in design, f"{where} lost the v47 line"
+        assert old not in design, f"{where} still has the owner pick the look"
+        assert "Other side: **Follow the designer's specification.**" in design, where
+        guide = flat(
+            (base / "upgrades" / "v46-to-current.md").read_text(encoding="utf-8")
+        )
+        for marker in (
+            old,
+            "**Decide look and flow in the open.**",
+            "An owner who would rather keep picking keeps the old line.",
+            "Do not offer areas the project lacks or declined as new in `v47`",
+            "without writing any repository files",
+        ):
+            assert marker in guide, f"{where} upgrade guide lost {marker!r}"
+
+
 def _codex_skill(plugin: str, *parts: str) -> Path:
     return ROOT / "dist" / "codex" / "plugins" / plugin / "skills" / Path(*parts)
 
@@ -609,7 +649,7 @@ def test_figure_out_bounds_cold_principles_critique_with_exemptions_and_exit() -
         for clause in (
             "if unspoken operating bounds or obligations would add major machinery or trigger a rule or gate, settle that envelope as a parent crux before designing (never assuming heavy defaults or dumping a checklist) and design inside it rather than importing machinery for unmet rule conditions.",
             "add a compact `Assumptions & bounds` block after the before-and-after (and any reported decision records and user's calls): separate those settled bounds and exclusions (citing user ruling or verified yield evidence; never letting an unattended inferred exclusion waive a covering principle) from unverified assumptions outside user's calls, skipping verified facts already in the read and empty routine blocks. A read that implies making nothing carries neither.",
-            "Before presenting or settling any substantive proposal, decision, plan, or read — attended or unattended — challenge its load-bearing assumptions and, where loaded principles skills (`../setup-project/references/PRINCIPLES_SKILLS.md`) bear on consequential choices, test the concrete proposal against those skills together in one cold critique.",
+            "Before presenting or settling any substantive proposal, decision, plan, or read — attended or unattended — challenge its load-bearing assumptions, those beneath the goals it is judged by included, and, where loaded principles skills (`../setup-project/references/PRINCIPLES_SKILLS.md`) bear on consequential choices, test the concrete proposal against those skills together in one cold critique.",
             "Skip on small, local, reversible calls, factual lookups, sessions with no project (see *Modes and what loads*), and disposable reaction drafts; in projects with no applicable principles skills, skip the fresh-context spawn and run the assumptions check inline without a self-graded label.",
             "from a fresh context that did not author it (handing it the problem, settled bounds and exclusions, gathered evidence, proposal, and loaded skills without author persuasion, so it spot-checks only unverified premises",
             "state that the check was self-graded",

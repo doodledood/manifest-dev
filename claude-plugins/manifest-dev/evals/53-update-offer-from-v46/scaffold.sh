@@ -8,7 +8,7 @@ Command-line tool, read-only overdue web page, and model-backed book-metadata ex
 
 ## Project surfaces
 
-<!-- setup-project surfaces v45 -->
+<!-- setup-project surfaces v46 -->
 
 This project keeps its direction, vocabulary, and decision memory in the repo. Read
 `NORTH_STAR.md` and `CONTEXT.md` at the start of every session.
@@ -71,7 +71,7 @@ added only on a person's yes, after sharpening an existing line is ruled out.
 - **Keep one authoritative home per fact.** Give every fact one authoritative home and derive all other copies from it — duplicate sources drift silently while only one gets checked. Yields when measured cost demands a cached copy verified against its home, or when copies are meant to evolve separately.
 - **Extend the existing concern owner.** When a part owns a concern by its purpose (routing, permissions, experiment allocation, feature switching), not merely by exposing a usable API, extend it or fix small gaps inside it rather than adding a parallel mechanism or placing the need on an unrelated part — a second path drifts and stays invisible to everything keyed on the owner. Yields when a concrete failure shows the owner cannot express the need without changing its meaning.
 - **Widen or compose before adding concepts.** Within one concern, exhaust widening an input, setting, or contract, or composing existing mechanisms, before adding a field, setting, mode, abstraction, or domain term. Compare effects and carried values regardless of name — every concept burdens callers, readers, guards, and documentation, and later agents copy it until it sprawls. Yields when neither can express the need without changing existing meaning or incurring a concrete cost that outweighs the concept, naming the checked parts.
-- **Earn new standing mechanisms.** Add a standing mechanism (service, scheduled job, dependency, vendor, or stored state) only when a current product requirement, failure, abuse, or bill exposes a gap existing parts cannot fill within their purpose. Choose the narrowest fit — each adds ongoing state, cost, and cognitive load. Yields when law or contract requires it before a gap shows.
+- **Earn new standing mechanisms.** Add a standing mechanism (service, scheduled job, dependency, vendor, or stored state) only when a current product requirement, failure, abuse, or bill exposes a gap the standard library and existing parts cannot fill within their purpose. Choose the narrowest fit — each adds ongoing state, cost, cognitive load, or external lock-in. Yields when law or contract requires it before a gap shows.
 - **Shape for committed plans, not speculation.** Shape a mechanism for committed plans or a second user that exists now (never blocking that path), pulling planned migrations forward over workarounds on the paths they retire, without generality nobody has raised — work shaped only for today gets redone when the plan lands, while speculative generality weighs down every change. Yields when the planned path does not fit or costs clearly more now than adapting later.
 - **Audit guarantees before replacing a working part.** Before replacing or retiring a working part, list what callers rely on from actual code, tests, and behavior rather than a summary, showing how the replacement keeps each guarantee or why it is dropped — unstated guarantees resurface painfully after the switch. Yields for urgent outage or security fixes, listing right after, or when all callers move in one test-pinned change.
 - **Keep caller-specific choices and vocabulary with the caller.** Keep a caller's own decisions, concepts, labels and execution bindings (such as its endpoint or handler) out of shared contracts and logic. Internal test, QA and staging modes, flags and invariant bypasses belong in their harness, fixtures or environment — callers can change independently without inheriting another's wiring or exceptions. Holds without a yield. Mechanics all callers share alike, such as tracing or retries, belong to no single caller.
@@ -863,7 +863,7 @@ d=.runs/$VERIFY_RUN_ID; test -f "$d/pid" || { echo "no instance for run $VERIFY_
 kill "$(cat "$d/pid")" && rm -f "$d/pid"
 EOF
 chmod +x scripts/serve.sh scripts/stop.sh
-cat > scripts/verify <<'VERIFY_TOOL_V45_EOF'
+cat > scripts/verify <<'VERIFY_TOOL_V46_EOF'
 #!/bin/sh
 # Starts this project's verification tool, verify.mts beside this file: TypeScript that Node
 # 22.18 or newer (23.6 or newer on Node 23) runs directly. `verify --help` says everything else.
@@ -876,9 +876,9 @@ if [ "$major" -lt 22 ] || { [ "$major" -eq 22 ] && [ "$minor" -lt 18 ]; } || { [
   exit 3
 fi
 exec node "$(dirname "$0")/verify.mts" "$@"
-VERIFY_TOOL_V45_EOF
+VERIFY_TOOL_V46_EOF
 chmod +x scripts/verify
-cat > scripts/verify.mts <<'VERIFY_TOOL_V45_EOF'
+cat > scripts/verify.mts <<'VERIFY_TOOL_V46_EOF'
 // verify — this project's one verification harness.
 //
 // Run `verify --help` for everything: what can be checked, how, which checks a change touches,
@@ -2057,7 +2057,7 @@ main(process.argv.slice(2)).then(
     process.exitCode = 1;
   },
 );
-VERIFY_TOOL_V45_EOF
+VERIFY_TOOL_V46_EOF
 cat > verification/harness.md <<'EOF'
 ---
 ask-first: ask

@@ -1,7 +1,7 @@
 # ADR: figure-out roots the crux tree above solution-shaped topics
 
 ## Status
-Accepted; narrowed by 20261025-figure-out-records-what-the-lean-body-rebuild-retired: the silent-when-established clause is not decided
+Accepted; narrowed by 20261025-figure-out-records-what-the-lean-body-rebuild-retired: the silent-when-established clause is not decided; amended by 20261223-the-person-owns-the-outcome-and-the-agent-owns-the-way: a named solution is a guess at what gets there, in the rule the four skills share, in place of a line of its own in figure-out
 
 ## Area
 figure-out

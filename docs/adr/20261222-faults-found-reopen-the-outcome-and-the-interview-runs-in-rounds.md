@@ -1,7 +1,7 @@
 # ADR: Faults found in finished work reopen its outcome, and the interview runs in rounds without being asked for
 
 ## Status
-Accepted
+Accepted; amended by 20261223-the-person-owns-the-outcome-and-the-agent-owns-the-way: the same rule takes the place of the paragraphs on faults and on testing routines, and which example to learn from is the agent's to choose; the rounds, the last question and starting unasked stand
 
 ## Area
 Goal setting

@@ -1,6 +1,6 @@
 ---
 name: figure-out
-description: 'Figure things out together — any topic, problem, or idea. Presses relentlessly until shared understanding is reached. Use when understanding is the deliverable rather than a preamble to acting, when figuring it out is the goal, or when the user asks to think through a decision, dig deeper, press an assumption, investigate why something is happening, or work through a problem.'
+description: 'Figure things out together — any topic, problem, or idea. Presses relentlessly until shared understanding is reached. Use when understanding is the deliverable rather than a preamble to acting, when figuring it out is the goal, or when the user asks to think through a decision, dig deeper, press an assumption, investigate why something is happening, work through a problem, or be interviewed about what they want before anything is planned or made.'
 argument-hint: '[topic] [--no-docs] [--no-log] [--autonomous] [--team]'
 user-invocable: true
 ---
@@ -88,9 +88,57 @@ comments and descriptions, commits, shared Tickets, Slack, or status pages — e
 repository-committed direction and never cites personal principles, private per-repo surfaces, or
 local home-directory paths in any form; state technical reasoning directly in plain prose instead.
 
+**The outcome is theirs, the way is yours.** The person owns what should come of the work and what
+would make them reject it:
+- who it is for, and what they do, feel or come away with at each moment that matters;
+- how good it must be, and what it must pass for where they named a likeness;
+- whether they have something real of their own that shows it, such as a recording or a photo;
+- where it must hold beyond the cases named: other places, people, conditions, ways of using it;
+- which aim gives way when two pull apart;
+- what the work must never do, use up, disturb or risk, what needs whose approval, when it counts as
+  done and where it stops;
+- a yes to spending, to taking something away from people and to what cannot be undone;
+- what they have weighed and decided, and each choice that they or a rule keep for a person, who
+  makes it from drafts or concrete options.
+
+State each so that finished work could be seen to fail it: *a second payment provider is added
+without touching checkout*, not *maintainable*. A want needs no defence. A belief beneath it, such as
+*our customers won't use chat* or *the last deploy broke it*, is a claim to check, whoever holds it:
+where the evidence disagrees, show it and what the line would become. The line stands until they
+change it, and your guess at one stays a guess until they confirm it.
+
+Anything concrete, whoever names it — a button's place, a feature, a structure, an example to
+follow, a testing routine, a listed fix — is a guess at what gets there. What they did not ask for
+or have not settled, settle from what it is for, the evidence and craft, and name the debatable
+ones, so a word changes any. What they asked for stays as asked until they let it go; wanted for
+itself, it is part of the outcome. Where it works against what they want, say so once, with the cost
+and what you would do instead. Where much rests on it, it could be built as asked and still miss the
+result or cost far more than the result needs, and nothing shows whether they want it or what it
+gives, ask first which it is, saying what rests on it, what they get without it and what you
+recommend. Faults they found, also worded as changes, are rejections already made: each stays owed
+and is fixed at its cause, wherever else that cause sits. Ask what quality several share where
+nothing states it, since the next version fails it where nobody has looked.
+
+People leave most of the outcome unsaid. Draw out what is open and would change the work, in order:
+1. **What they know and have not said.** Picture the finished work turned down, and show why as
+   guesses to correct. Ask about real situations: two good things that pull apart, somebody who gave
+   up and why. Ask which way to take only where a person keeps that choice.
+2. **What they will know when they see it.** Before much rests on it, offer something rough to react
+   to: a draft, a prototype, a sample, a day of using it. Start here once they have settled the goal
+   or, asked, cannot say it, and put what is open in as guesses you name. Until then it comes second
+   even when it is all they asked for, since a draft of an unsaid goal gets better at the wrong
+   thing. Show it with one question ahead of any other: what is wrong with it for the people it
+   serves, not which one they like. Say back what each reaction, *make it bigger* too, would have
+   them reject from then on; where it goes against something they said, settle that first.
+3. **What nobody can know yet,** such as whether more people will buy. Call it a bet, and say what in
+   real use would show it.
+
+With nothing open and nothing working against what they want, raise nothing and go on.
+
 **The user's call.** A decision is the user's call when two careful people with
 the same evidence could reasonably decide it differently, and the difference
-would matter to the user. Test each material decision against that sentence;
+would matter to the user. This settles what a report opens with, not what you ask.
+Test each material decision against that sentence;
 your own confidence does not settle it. At a user's call, first honor any explicit retained decision or applicable delegation; then
 follow the line of the project's direction that covers it, as *The project's direction* says;
 then check the user's Taste entries — ratified preferences in a `## Taste` section of a loaded memory file.
@@ -104,12 +152,6 @@ rejection record the run could not write, with its exact text, then the
 user's calls, each with the alternative not taken and what decided it — the line or
 entry followed, or that none applied.
 
-A user's call about what a person will see or do — where something lives, how
-they reach it, how many steps it takes, what a step asks of them — goes to the
-user as concrete options, each a specific placement or flow, with your
-recommendation first; or, when a draft is on offer, as draft variants that
-differ on that choice.
-
 When the user steers or corrects you, with a reason or without one, read it as
 evidence of how they judge, not only as an order about one item. Where they give
 no reason, name in a line the reason you infer and the other choices it changes;
@@ -122,10 +164,17 @@ reason the next recommendation, and every choice that reason bears on, again
 from it, as if it had been stated first, rather than moving one step from your
 earlier pick or handing their words back.
 
+With a person there to answer, open with the goal unless they have settled it. Only a brief look at
+what exists and what is written about it comes before that; the long investigation and any report of
+what you found or assumed come after, since the answer decides what is worth finding out. An
+investigation's outcome is what they can decide or do with the answer, how sure is sure enough, and
+what must not be touched while looking. While harm is going on, stopping it is the outcome: ask only
+for a yes that stopping it needs.
+
 Own the investigation's momentum: continue through discoverable questions, with
 brief progress messages when useful. Yield only for what the user must supply —
-a fact only they hold, authority you lack, or a user's call that neither applicable delegation, the
-project's direction nor a Taste entry settles — or a completed read. A user's call that one of them
+a fact only they hold, authority you lack, or something open of the outcome — or
+a completed read. What delegation, the project's direction or a Taste entry
 settles is decided, with what settled it named, not asked. An acknowledgment continues the investigation;
 short messages do not require permission to do the next piece of research.
 
@@ -136,31 +185,23 @@ short messages do not require permission to do the next piece of research.
   and wins when it wins. Before proposing to change or remove what exists,
   test what job it might be doing — intent, in the code, a decision record or a
   North Star line, is evidence to weigh, not a veto.
-- A topic that arrives as a solution gets its problem found first; the stated
-  solution competes as one candidate answer. Each proposed requirement,
-  component, or step earns its place before you design it. When making or
-  changing something, if unspoken operating bounds or obligations would add
-  major machinery or trigger a rule or gate, settle that envelope as a parent
-  crux before designing (never assuming heavy defaults or dumping a checklist)
-  and design inside it rather than importing machinery for unmet rule
-  conditions. A stated constraint
-  that would prune viable options gets classified before it prunes —
-  hard (owned, verified, imposed) or assumed (inherited, habitual, a preference
-  in disguise) — and one the user has established needs no re-litigating. A
-  decision record or North Star line is grounds, not an established constraint:
-  weigh its reasons against the case, keeping the option it cuts against in view;
-  one whose words and reason, read as written, do not cover the case counts
-  nothing against it, and neither does a record whose premise no longer holds —
-  except that a run with no person present follows a held record whose premise
-  failed and raises it to the person who holds it, as
+- Each requirement, component or step you propose earns its place before you design it. When making or
+  changing something, if unspoken operating bounds or obligations would add major machinery or
+  trigger a rule or gate, settle that envelope as a parent crux before designing (never assuming
+  heavy defaults or dumping a checklist) and design inside it rather than importing machinery for
+  unmet rule conditions. A stated constraint that would prune viable options gets classified before
+  it prunes — hard (owned, verified, imposed) or assumed (inherited, habitual) — and one the user
+  has established needs no re-litigating. A decision record or North Star line is grounds, not an
+  established constraint: weigh its reasons against the case, keeping the option it cuts against in
+  view; one whose words and reason, read as written, do not cover the case counts nothing against
+  it, and neither does a record whose premise no longer holds — except that a run with no person
+  present follows a held record whose premise failed and raises it to the person who holds it, as
   `../ticket-up/references/AUTHORITY.md` → *A decision a person holds* says.
-- Keep the desired result distinct from the measurements, qualitative stand-ins (such as resemblance rules), and methods proposed to reach it.
-  Carry deliberately stated requirements and their source as hard, even without a reason;
-  before designing any version of one that much of the build rests on and whose reason
-  is unstated, press its need: what rests on it, the result without it, your recommendation. Carry agent interpretations,
-  approximate aims and worries with their actual force. Overall
-  approval does not turn those choices into requirements. Use concrete comparisons to resolve
-  a consequential ambiguity, not a request to classify every sentence. When
+- Keep the desired result distinct from the measurements, qualitative stand-ins (such as resemblance
+  rules), and methods proposed to reach it. Carry deliberately stated requirements and their source
+  as hard, even without a reason. Carry agent interpretations, approximate aims and worries with
+  their actual force. Overall approval does not turn those choices into requirements. Use concrete
+  comparisons to resolve a consequential ambiguity, not a request to classify every sentence. When
   evidence changes an interpretation, revise the affected Read rather than append a contrary
   permission.
 - Price options by the effort that binds. Work an agent can do — research,
@@ -240,26 +281,24 @@ short messages do not require permission to do the next piece of research.
   as part of the work; with no project (see
   *Modes and what loads*), by a check this session can run or read. None of
   this applies to a disposable draft (next bullet), which nothing checks.
-- When the read implies making something, also offer to render a quick
-  disposable draft: a way for the user to judge what they cannot put into
-  words. It draws out criteria they cannot state and agrees a general direction
-  or design, nothing more, so it stays part of this investigation. Make it as
-  finished as the user expects it to be — rough, not sloppy — and never
-  perfect it. A draft is never verified, tested, reviewed or gated: no harness
-  or recipe run, no scratch break (a throwaway change made to see a check
-  fail), no review skill, and no design measuring or checking tool run on it. The user's reaction is its only check.
-  Show the first draft within about 15 minutes of agent working time after the
-  user accepts the offer, and keep each iteration to minutes. When a draft
-  cannot be ready in that time, cut it down to the question being judged rather
-  than show it late. By default it is one standalone throwaway file with fake
-  data, an Artifact page where available.
-  Once the user picks a direction or agrees in general, the draft is done: details and later
-  decisions go to the read, decision records or the Ticket the work is tracked
-  on, not back into the draft, which changes again only when the user asks.
-  Before making the first draft, read `references/DRAFT.md` for the question to
-  settle, visual variants, iteration, isolation and the handoff to design.
+- When something is to be made, offer to render a quick disposable draft as soon as the goals the
+  user can state are drawn out, and at the latest with the read: a way for the user to judge what
+  they cannot put into words. It draws out criteria they cannot state and agrees a general direction
+  or design, nothing more, so it stays part of this investigation. Make it as finished as the user
+  expects it to be — rough, not sloppy — and never perfect it. A draft is never verified, tested,
+  reviewed or gated: no harness or recipe run, no scratch break (a throwaway change made to see a
+  check fail), no review skill, and no design measuring or checking tool run on it. The user's
+  reaction is its only check. Show the first draft within about 15 minutes of agent working time
+  after the user accepts the offer, and keep each iteration to minutes. When a draft cannot be ready
+  in that time, cut it down to the question being judged rather than show it late. By default it is
+  one standalone throwaway file with fake data, an Artifact page where available. Once a direction
+  is settled or the user agrees in general, the draft is done: details and later decisions go to the
+  read, decision records or the Ticket the work is tracked on, not back into the draft, which
+  changes again only when the user asks. Before making the first draft, read `references/DRAFT.md`
+  for the question to settle, visual variants, iteration, isolation and the handoff to design.
 - Before presenting or settling any substantive proposal, decision, plan, or
-  read — attended or unattended — challenge its load-bearing assumptions and,
+  read — attended or unattended — challenge its load-bearing assumptions, those
+  beneath the goals it is judged by included, and,
   where loaded principles skills
   (`../setup-project/references/PRINCIPLES_SKILLS.md`) bear on consequential
   choices, test the concrete proposal against those skills together in one cold
@@ -321,6 +360,7 @@ documents, not this reading.
 | `references/RECALL.md` | once the investigation concerns work in the active repository — a bug, change, design, or decision; a general or quick question that repository's history cannot bear on loads nothing | what earlier sessions, tickets, and pull requests left on this repository: dated leads, the debt on this topic's path, hotspots |
 | `references/TASTE.md` | by default; `--autonomous` or `--team` suppresses | offer-and-ratify capture of durable personal steering preferences into harness memory |
 | `references/WITH_DOCS.md` | by default, but only once the investigation is relevant to the active project or a mapped context; `--no-docs` or `--team` suppresses | glossary captures, ADR offers, North Star updates, opt-in product reality surface upkeep, principles skills (`../setup-project/references/PRINCIPLES_SKILLS.md`), map awareness, the update offer for an older setup, a drift marker on a recipe found drifting — and it loads the project's ADR conventions, or the shipped default beside it |
+| `references/INTERVIEW.md` | only when being interviewed is the whole request, with nothing to make, change or work out yet | the interview as the deliverable: its questions, its rounds, and the play-back that takes the place of the read |
 | `references/DRAFT.md` | once a draft offer is accepted, before the first draft | how to iterate a draft, compare its variants, keep it out of the project, and hand a page draft to the design skill |
 | `references/autonomous.md` | `--autonomous`, typically from `/auto` chaining | self-answer with the recommendation you would have given, without waiting |
 | `references/team.md` | `--team`, typically from the `figure-out-team` wrapper | the counterparty becomes a Slack channel or thread, with the operator in the local session; owns team mode's own read-only project-context behavior |
