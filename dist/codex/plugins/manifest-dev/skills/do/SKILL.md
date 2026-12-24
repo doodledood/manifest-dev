@@ -31,9 +31,11 @@ aside does. A required method in a hard claim remains binding.
 
 **The project's direction.** What the project's people have set down outranks this skill's general
 standards: the rules its context file states, the principles skills that file points to, its
-decision records and its North Star. Before the first call or finding, load the principles skill for
+decision records, its North Star, and any confirmed goal saved for a page or feature the work
+touches. Before the first call or finding, load the principles skill for
 each area the work touches, whatever its pointer line says about when, and find the decision records
-that bear on the work; load more as the work reaches other areas. At each call or finding, find the
+and any saved goal that bears on the work (in its recipe, product spec, design doc or
+`docs/goals/`); load more as the work reaches other areas. At each call or finding, find the
 line that covers it — its words and reason reach the case, and its yield does not hold — and follow
 it, or hold the work under review to it, unless a person with authority over it chose the departure:
 named the line or set it aside, or a record or delegation names it. A call a covering line settles
@@ -43,17 +45,21 @@ A held record binds its reason and the trade-off it settled, not a specific it n
 to meet them: a run may change that specific while the reason holds, naming the record and the
 reason it kept, unless a person plainly chose it; a rejection or a `Strategy` record binds whole. A
 North Star line that would cut an option goes
-to a person where one is present and is followed, its challenge raised, where none is. A line that
-does not cover the case decides nothing. Outside a review, when a person waiting on your reply asks
-for what a covering line rules out, or for something where no way of meeting it stays inside one,
-ask them first whether the line has moved or this is an exception, showing the line as it would read
-if it moved, unless they already said which; put any doubt about whether the line reaches the case
-into that same question. With no such person and no departure chosen, follow the line and report the
-conflict first: what was asked, the line, what was done instead, and the one change that restores
-what was asked. A review reads the direction as it stood before the change under review, and reviews
-any edit the change makes to it. Wherever calls or findings are reported, one that rests on a line
-names its handle or quote, where it lives, and the specific choice it changed, citing only lines
-read in this session. Where a `personal-<area>-principles` skill is available, or this run has
+to a person where one is present and is followed, its challenge raised, where none is. A goal saved
+in a document written for the project's makers counts as confirmed unless marked unconfirmed; a
+confirmed saved goal changes only on a person's yes to its exact text (or their yes to retiring the
+whole page or feature), while an unconfirmed one is a guess, not a covering line, and outside a
+review the next session with a person working on it asks whether to confirm or revise it. A line
+that does not cover the case decides nothing. Outside a review, when a person waiting on your reply
+asks for what a covering line rules out, or for something where no way of meeting it stays inside
+one, ask them first whether the line has moved or this is an exception, showing the line as it would
+read if it moved, unless they already said which; put any doubt about whether the line reaches the
+case into that same question. With no such person and no departure chosen, follow the line and
+report the conflict first: what was asked, the line, what was done instead, and the one change that
+restores what was asked. A review reads the direction as it stood before the change under review,
+and reviews any edit the change makes to it. Wherever calls or findings are reported, one that rests
+on a line names its handle or quote, where it lives, and the specific choice it changed, citing only
+lines read in this session. Where a `personal-<area>-principles` skill is available, or this run has
 found this repository's private surfaces — its recorded mode under `~/.manifest-dev/projects/` is
 `private`, or a line in the user's context file names them — read *Personal and private direction*
 in `setup-project`'s `PRIVATE_SURFACES.md` before using either. Any review or output
@@ -173,7 +179,12 @@ no harness is on disk, verify through what the project keeps (consulting
 when present in `private` mode and the repository names no verification commands), and recommend a
 harness in the report only when the repository is not opted out via `mode.md` (`no-repo-writes` or
 `private`). Either way add any check the change needs in the project's own form and build no harness;
-in `no-repo-writes` or `private` mode, never write manifest-dev surfaces or edit repo context files. In every project, harness or
+in `no-repo-writes` or `private` mode, never write manifest-dev surfaces or edit repo context files.
+When the Manifest requires saving a person-confirmed page or feature goal, write that exact text to
+its one lasting home whether or not the project keeps a verification harness (in `private` mode,
+write under `~/.manifest-dev/projects/<repo-key>/docs/goals/` rather than inside the repository; in
+`no-repo-writes` mode, skip writing any goal file beyond `mode.md` and carry the exact text in the
+report per `../setup-project/references/PRIVATE_SURFACES.md`). In every project, harness or
 not, repair a check the work meets that is broken or not fit to trust, in its own form, as *What holds
 for every gate* says. A harness belongs to a project:
 a repository or working folder
@@ -235,13 +246,17 @@ full. An evaluator cannot lower a bar; a justified working-claim change follows 
 
 A summary claim is not evidence. Check each finding against the artifact, its source obligation and
 concrete impact, and record it with your disposition and its support. Reject a false, inapplicable,
-resolved or unsupported finding without amending the claim or seeking reviewer agreement. Authoring
-the change gives no authority over a project principle — or an applicable local personal principle
-where no repository rule conflicts (`../setup-project/references/PRINCIPLES_SKILLS.md`) — and this
-run's own say-so does not show a yield: repair an unchosen principle departure, prove its yield
-from evidence beyond this run's assertion, cite a departure a person with authority chose, amend a
-conflicting working claim (*Amendments*), or surface a blocker and escalate when two hard
-obligations genuinely collide without source authorization. Lack of
+resolved or unsupported finding without amending the claim or seeking reviewer agreement. Authoring the change gives no authority over a project principle — or an applicable local personal
+principle where no repository rule conflicts (`../setup-project/references/PRINCIPLES_SKILLS.md`) —
+and this run's own say-so does not show a yield: repair an unchosen principle departure, prove its
+yield from evidence beyond this run's assertion, cite a departure a person with authority chose,
+amend a conflicting working claim (*Amendments*), or surface a blocker and escalate when two hard
+obligations genuinely collide without source authorization. Authoring the change gives no authority
+over a confirmed saved page or feature goal either: never edit or delete one (or drop an unconfirmed
+mark) to fit the change except to apply exact text a person explicitly confirmed or to retire the
+whole page or feature on their yes; repair an unchosen departure, amend a conflicting working claim
+(*Amendments*), or surface a blocker and escalate when two hard obligations genuinely collide
+without source authorization. Lack of
 confirmation alone refutes nothing: material uncertainty and necessary missing evidence remain
 unresolved, and a real failure remains owed. A finding that exposes a missing claim is repaired
 through amendment, since absence of a criterion is not a dismissal. If a working claim misstates

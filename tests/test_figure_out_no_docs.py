@@ -56,3 +56,16 @@ def test_autonomous_reopen_writes_no_record_under_no_docs_or_team() -> None:
         " record it would write and the one it would restatus, and offer no write"
         in text
     ), f"{AUTONOMOUS.name} must write no record under `--no-docs` or `--team`"
+
+
+def test_saved_goals_write_nothing_under_no_docs_team_or_interview_only() -> None:
+    skill_text = flat((REFERENCES.parent / "SKILL.md").read_text(encoding="utf-8"))
+    assert (
+        "with zero repository writes under `--no-docs`, `--team`, interview-only mode,"
+        " `no-repo-writes`, `private` mode, or no writable branch" in skill_text
+    ), "figure-out/SKILL.md must suppress saved-goal repo writes under --no-docs/--team/interview-only"
+    interview_text = flat((REFERENCES / "INTERVIEW.md").read_text(encoding="utf-8"))
+    assert (
+        "Write no project file, and offer no setup, record, glossary entry or saved goal."
+        in interview_text
+    ), "INTERVIEW.md must suppress saved-goal offers"

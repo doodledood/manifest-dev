@@ -256,10 +256,10 @@ question. It answers the highest open question first, before the details below i
 higher level can make the details unnecessary.
 
 ### Intended Experience
-<!-- context: a060c4ed3619 -->
+<!-- context: c81799a7005b -->
 The Intended Experience is a short note about the people that a surface serves. For each journey, it says who the person is and how they arrive. It also says what they came for and what the product wants from them at each step. It says how each moment must feel, and how strongly. It also says what each surface does for the business or the project.
 
-Each line is "stated" or "inferred". A stated line names the project direction that states it, for example the North Star or a design document. An inferred line names what it comes from, for example an email promise or a North Star line that does not say it directly. A line from the copy of the product is always inferred, because the copy tells people what they get, not what each moment must be. If nothing states a line, it is built again from the promises of the product and from what the project states. It never comes from a general idea of what such a product must be, or from the surface under review.
+Each line is "stated" or "inferred". A stated line names the project direction behind it, such as the North Star, a design document, or a confirmed saved goal. An inferred line names what it rests on, such as an email promise, an unconfirmed saved goal, or an indirect North Star line. A line from product copy is always inferred, because copy tells people what they get, not what each moment must be. If nothing states a line, rebuild it from the promises of the product and from what the project states. Never take a line from a general idea of the product or from the reviewed surface.
 
 `audit-ux` and `review-design` write the note before they judge, and their reports show it before the findings. `audit-ux` writes it for each kind of person on each journey. They judge each finding against the note first and against general standards second. A critical failure of function or access, lost work and promises that mislead are always problems, whatever the note says. A stated line always wins over an inferred line.
 
@@ -444,10 +444,13 @@ your project. Each harness must give one place to learn how to examine the proje
 must also give an ask-first mark that follows cost, and the Fit to Trust jobs.
 
 ### Recipe
-<!-- context: c40275c62de6 -->
+<!-- context: 86eb0c32ff58 -->
 A Recipe is one Markdown file in the Verification Harness. It says what one part is, how a user
-reaches it, the Scenarios that exercise it, and its traps. Recipes exist so that each part of the
-project has one place that says how to examine it. A change then finds the recipes that it touches.
+reaches it, the Scenarios that exercise it, and its traps. For a page or feature that people use,
+it can also hold a saved `## Goal` section. That goal counts as confirmed unless it is marked
+unconfirmed, and only a person can change or remove it. Recipes exist so that each part of the
+project has one place that says how to examine it and what it is for. A change then finds the
+recipes that it touches.
 
 A walk recipe gives a document to a new reader, who must do a task from that document alone. An
 eval recipe starts a suite of behavior tests. A suite recipe runs the checks that apply to all of

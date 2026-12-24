@@ -432,15 +432,16 @@ def test_goal_setting_backstop_is_universal_across_source_and_dist() -> None:
         ROOT / "claude-plugins/manifest-dev/skills/define/SKILL.md",
         ROOT / "claude-plugins/manifest-dev/skills/do/SKILL.md",
     ]
+    slash_goal = re.compile(r"(?<![A-Za-z0-9_.-])/goal\b")
     for path in source_skill_files:
         text = path.read_text(encoding="utf-8")
         assert "goal-setting" in text, path
         assert "completion contract" in text, path
-        assert "/goal" not in text, path
+        assert not slash_goal.search(text), path
 
     # The root README introduces the workflow and leaves the backstop to the plugin README; it
     # may still never describe it as a literal /goal rule.
-    assert "/goal" not in (ROOT / "README.md").read_text(encoding="utf-8")
+    assert not slash_goal.search((ROOT / "README.md").read_text(encoding="utf-8"))
     source_docs = [
         ROOT / "claude-plugins/README.md",
         ROOT / "claude-plugins/manifest-dev/README.md",

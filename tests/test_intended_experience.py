@@ -1,6 +1,7 @@
 """Surfaces are judged against the experience they are meant to give, first.
 
-Holds docs/adr/20261205-surfaces-are-judged-against-the-intended-experience-first.md.
+Holds docs/adr/20261205-surfaces-are-judged-against-the-intended-experience-first.md and
+docs/adr/20261224-page-and-feature-goals-persist-in-one-lasting-home-and-govern-later-changes.md.
 
 The UX audit and the design review each write down the intended experience — per journey, what the
 person came for, what the product wants from them and how the moment should feel — with every line
@@ -209,6 +210,8 @@ def test_building_a_surface_starts_from_the_same_yardstick() -> None:
 SHARED_WITH_REVIEW_DESIGN = (
     "a project document written for its makers",
     "keep any stated or inferred mark the brief already carries",
+    "a confirmed saved goal for the page or feature — in its recipe, product spec, design doc or `docs/goals/`",
+    "is such a stated source; one marked unconfirmed is inferred, never stated",
     "is never a stated source, whoever supplies or marks it: it promises what people will get, not"
     " what the moment is meant to be, so a line read from it is inferred however closely the copy"
     " says it",

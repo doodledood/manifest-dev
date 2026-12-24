@@ -14,9 +14,11 @@ Read `references/TICKET_CONVENTION.md` before emitting. It defines the unit, kin
 
 **The project's direction.** What the project's people have set down outranks this skill's general
 standards: the rules its context file states, the principles skills that file points to, its
-decision records and its North Star. Before the first call or finding, load the principles skill for
+decision records, its North Star, and any confirmed goal saved for a page or feature the work
+touches. Before the first call or finding, load the principles skill for
 each area the work touches, whatever its pointer line says about when, and find the decision records
-that bear on the work; load more as the work reaches other areas. At each call or finding, find the
+and any saved goal that bears on the work (in its recipe, product spec, design doc or
+`docs/goals/`); load more as the work reaches other areas. At each call or finding, find the
 line that covers it — its words and reason reach the case, and its yield does not hold — and follow
 it, or hold the work under review to it, unless a person with authority over it chose the departure:
 named the line or set it aside, or a record or delegation names it. A call a covering line settles
@@ -26,17 +28,21 @@ A held record binds its reason and the trade-off it settled, not a specific it n
 to meet them: a run may change that specific while the reason holds, naming the record and the
 reason it kept, unless a person plainly chose it; a rejection or a `Strategy` record binds whole. A
 North Star line that would cut an option goes
-to a person where one is present and is followed, its challenge raised, where none is. A line that
-does not cover the case decides nothing. Outside a review, when a person waiting on your reply asks
-for what a covering line rules out, or for something where no way of meeting it stays inside one,
-ask them first whether the line has moved or this is an exception, showing the line as it would read
-if it moved, unless they already said which; put any doubt about whether the line reaches the case
-into that same question. With no such person and no departure chosen, follow the line and report the
-conflict first: what was asked, the line, what was done instead, and the one change that restores
-what was asked. A review reads the direction as it stood before the change under review, and reviews
-any edit the change makes to it. Wherever calls or findings are reported, one that rests on a line
-names its handle or quote, where it lives, and the specific choice it changed, citing only lines
-read in this session. Where a `personal-<area>-principles` skill is available, or this run has
+to a person where one is present and is followed, its challenge raised, where none is. A goal saved
+in a document written for the project's makers counts as confirmed unless marked unconfirmed; a
+confirmed saved goal changes only on a person's yes to its exact text (or their yes to retiring the
+whole page or feature), while an unconfirmed one is a guess, not a covering line, and outside a
+review the next session with a person working on it asks whether to confirm or revise it. A line
+that does not cover the case decides nothing. Outside a review, when a person waiting on your reply
+asks for what a covering line rules out, or for something where no way of meeting it stays inside
+one, ask them first whether the line has moved or this is an exception, showing the line as it would
+read if it moved, unless they already said which; put any doubt about whether the line reaches the
+case into that same question. With no such person and no departure chosen, follow the line and
+report the conflict first: what was asked, the line, what was done instead, and the one change that
+restores what was asked. A review reads the direction as it stood before the change under review,
+and reviews any edit the change makes to it. Wherever calls or findings are reported, one that rests
+on a line names its handle or quote, where it lives, and the specific choice it changed, citing only
+lines read in this session. Where a `personal-<area>-principles` skill is available, or this run has
 found this repository's private surfaces — its recorded mode under `~/.manifest-dev/projects/` is
 `private`, or a line in the user's context file names them — read *Personal and private direction*
 in `setup-project`'s `PRIVATE_SURFACES.md` before using either. Any review or output
@@ -66,7 +72,7 @@ Whether to split is one question; where the cut falls is another, and the second
 
 **Findings input.** Search the effort's open set first, fold a finding into an existing Ticket when it already covers the work, and group related new findings — by the cause the source names, where it names one — before authoring. Every emitted Ticket names the audit, review or source Ticket its findings came from, and links it where it has a location others can open.
 
-**A person's decision on findings stays open.** A remedy whose decision is still open goes on a Question Ticket of its own with the options and a recommendation, granting it no Auto, and each Shaped Ticket written from the same findings links to it. Its intent says that the recorded answer comes back to `ticket-up` as follow-up for the Shaped Ticket that builds the chosen change, since a decision recorded and never built leaves its findings to come back. A decision is open while the applicable instructions leave it to a named person or role who has not made it (`references/AUTHORITY.md`) — reopening a rule its owner holds always is, and so is reopening a record a person holds; with no person present, only where the source makes a strong case that something material changed, and without that case the record is followed and its remedy left out, naming the record, as is work a rejection record covers (below) — or while the remedy is a change to the decision behind several findings that reworks a layout, a flow or the look as a whole, has more than one reasonable answer, no line of the project's direction settles it, and the applicable instructions do not delegate that choice to whoever does the work. A small fix the source proposes for one finding, and a fix with one reasonable answer that brings the product to a standard the finding names, the project's own or a general one, are no such decision unless the instructions leave them to a named person. A rule to ask that person first is carried as that open decision, never as an exclusion: a Shaped Ticket's Scope leaves the change out only by pointing to the Question Ticket.
+**A person's decision on findings stays open.** A remedy whose decision is still open goes on a Question Ticket of its own with the options and a recommendation, granting it no Auto, and each Shaped Ticket written from the same findings links to it. Its intent says that the recorded answer comes back to `ticket-up` as follow-up for the Shaped Ticket that builds the chosen change, since a decision recorded and never built leaves its findings to come back. A decision is open while the applicable instructions leave it to a named person or role who has not made it (`references/AUTHORITY.md`) — reopening a rule its owner holds always is, changing or removing a confirmed saved page or feature goal always is, and so is reopening a record a person holds; with no person present, only where the source makes a strong case that something material changed, and without that case the record is followed and its remedy left out, naming the record, as is work a rejection record covers (below) — or while the remedy is a change to the decision behind several findings that reworks a layout, a flow or the look as a whole, has more than one reasonable answer, no line of the project's direction settles it, and the applicable instructions do not delegate that choice to whoever does the work. A small fix the source proposes for one finding, and a fix with one reasonable answer that brings the product to a standard the finding names, the project's own or a general one, are no such decision unless the instructions leave them to a named person. A rule to ask that person first is carried as that open decision, never as an exclusion: a Shaped Ticket's Scope leaves the change out only by pointing to the Question Ticket.
 
 **A rejected proposal stays out.** Before authoring proposed work from any input, check the project's decision records. Leave out work a rejection record covers, naming the record, unless the source carries a strong case that something material changed since; author that re-raise as a Question Ticket for the person who holds the decision, citing the record, never Shaped and with no Auto (`references/AUTHORITY.md` → *A rejection stays rejected*). Every Question Ticket that puts a decision to a person — a raise of a record they hold, a re-raise of a rejection, a spend — cites an open raise of the same case instead of repeating it; its authority names that person as retaining acceptance of its answer; and its definition of done asks for the answer to carry, as a proposed project-doc update, the exact decision record of that person's answer that `references/AUTHORITY.md` describes, so that once the record is written a later run's record check meets the answer. A request or ruling from the person who holds that decision, or an assignment that explicitly delegates it, is not proposed work: author it, naming the record it reopens and the person whose ruling reopens it.
 
@@ -92,7 +98,12 @@ acceptance; evaluator instructions are omitted only where they are incidental ma
 Risks and assumptions become Watch out for; the Initial Approach remains optional advice.
 Each Deliverable and gate contributes its substance, without gate kinds or codes. Carry granted
 finding-disposition authority and supported decisions needed to continue; neither translation
-nor overall approval makes a working choice hard.
+nor overall approval makes a working choice hard. Carry repository-committed confirmed saved page or feature goals (and any person-confirmed goal text
+a Shaped Ticket must save to its one lasting repository home, naming the destination path) in plain
+prose as hard rules without manifest-dev jargon; never cite private `~/.manifest-dev/projects/...`
+goal paths or emit private-only goal writes into shared Tickets (state technical reasoning in plain
+prose instead, per *The project's direction*); keep any unconfirmed saved goal as a working
+interpretation to confirm, and withhold Auto while an unsettled goal requires a person's yes.
 
 In explicit split mode, apply the same translation to each Deliverable and carry every applicable Global Invariant with its source authority into every Ticket. A Deliverable that is a layer rather than something exercisable end-to-end is amended in the Manifest first, per the cut rule above.
 

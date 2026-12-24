@@ -3,7 +3,7 @@
 The user wants the questions and nothing else yet. The interview takes the place of the read, its
 evidence and before-and-after, the offer of `/define`, and any plan, goal or build. `SKILL.md`'s
 rules still hold, except that a few questions whose answers cannot change each other may share a
-turn. Write no project file, and offer no setup, record or glossary entry. Make no draft, and play
+turn. Write no project file, and offer no setup, record, glossary entry or saved goal. Make no draft, and play
 back what only a draft could settle as open. A new design is picked later, from prototypes made for
 this outcome, so ask nothing about how it looks or flows, nor who decides. Where the user has said
 they want to choose it now, offer concrete options in words.

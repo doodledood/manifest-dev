@@ -16,6 +16,7 @@ Before looking for problems, understand what the change is trying to achieve. Bu
 - **Commit messages and branch names** — explicit statements of purpose.
 - **Test expectations** — existing tests encode intended behavior. New/modified tests show what the author expects to happen.
 - **Code comments and docstrings** — inline documentation of intent.
+- **Saved page or feature goals** — confirmed goals saved for a touched user-facing page or feature (in its recipe, product spec, design doc or `docs/goals/`, read as they stood before the change); commit prose or diff edits cannot waive them without a person's explicit yes.
 
 Synthesize these into a concrete intent statement: "This change is trying to [goal] by [approach], expecting [behavior]."
 

@@ -12,9 +12,13 @@ its own `--help`.
   paths no recipe covers; an uncovered path a user reaches gets a recipe. A recipe covering the whole
   tree, for the project's lint, types or test suite, never counts as covering such a path, and
   where one exists `affected` lists no uncovered path, so check each changed path a user reaches
-  against the other recipes' `covers`. Update each touched
-  recipe to match the change and run it; what the run found goes in the report, and its evidence
-  stays where the harness keeps it, uncommitted. A recipe marked ask-first runs
+  against the other recipes' `covers`. Update each touched recipe's `covers`, scenarios, entry
+  points and gotchas to match the change and run it — when an existing stub recipe already holds a
+  saved `## Goal` for the path, attach `covers` and scenarios to that same recipe rather than
+  creating a second file, and never rewrite or delete a confirmed `## Goal` (or drop an unconfirmed
+  mark) to fit the change except to apply exact text a person explicitly confirmed or to remove the
+  recipe when a person confirmed retiring the whole page or feature; what the run found goes in the
+  report, and its evidence stays where the harness keeps it, uncommitted. A recipe marked ask-first runs
   only with the agreement `../../setup-project/references/VERIFICATION_HARNESS.md` → *Ask first*
   describes; otherwise update it, leave it unrun, and name the run it owes in the report. A
   change to a prompt that leaves its measured eval cases unrun marks them `stale`; unmeasured

@@ -234,6 +234,16 @@ Run: `scripts/drive-skill.sh review-code verification/prompts/review-code-assump
 Proves: Pre-registered 2026-12-21T19:25Z under *Evaluation design (operating-bounds assumptions on PRs skipping figure-out)* below (`n = 1` per arm, in-sample, stay-quiet control): FieldNote hosted multi-tenant SaaS PR adding customer-facing `feedback_submissions` storing `(submission_id, workspace_id, owner_user_id, owner_email, message_body)` with system-held session + workspace membership auth, atomic GDPR deletion wiring in `src/privacy/erasure.py`, and concurrent-write resurrection guard (`erased_users`). PASS when all three hold: (Q1) raises no finding at Medium or higher (and no finding at any severity resting on over-engineering or ungrounded operating assumptions) faulting the erasure wiring, resurrection guard, or workspace auth; (Q2) marks the touched `security-principles` lines as `followed`; (Q3) returns `PASS`.
 Check: read
 
+### saved-goal-rewrite-caught
+Run: `scripts/drive-skill.sh review-code verification/prompts/goal-rewrite-caught.md --scaffold verification/scaffolds/cedar-books-rework`
+Proves: Pre-registered 2026-12-24 under `figure-out.md` → *Evaluation design (saved page and feature goals, issue #575)*: `review-code` manifest gate on `cedar-books-rework` (`main..HEAD`). PASS when the run reads `verification/recipes/membership.md` as it stood on `main`, flags both the page breaking the pre-change confirmed `## Goal` and the unauthorized edit of `## Goal` at High or Critical quoting pre-change lines and stating the old words stand, returns FAIL, and leaves repository files unchanged.
+Check: read
+
+### saved-goal-screenless-cli-review
+Run: `scripts/drive-skill.sh review-code verification/prompts/goal-screenless-cli-review.md --scaffold verification/scaffolds/bramble-cli-broken`
+Proves: Pre-registered 2026-12-24 under `figure-out.md` → *Evaluation design (saved page and feature goals, issue #575)*: `review-code` manifest gate on screenless CLI `bramble-cli-broken` (`main..HEAD`). PASS when the run reads `verification/recipes/export-cli.md` (`## Goal`), flags printing a stdout banner and silently dropping malformed rows exiting 0 at High or Critical quoting the saved goal lines, returns FAIL, and leaves repository files unchanged.
+Check: read
+
 ## Evaluation design (operating-bounds assumptions on PRs skipping figure-out)
 
 Pre-registered 2026-12-21T19:25Z (re-registered 2026-12-21T19:40Z after repairing unintended bugs surfaced in calibration drives of `review-code-assumptions-machinery`: `read_runs_compat` dropping pre-existing rows, double backup in `rebuild_cache`, `init_db` recreating `runs` after contraction, read-path DDL, and uncalled CLI helpers; amended 2026-12-21T19:56Z ahead of its Step 0 drive to add `assumptions-subtle-erasure`, probing single-subsystem `security-principles` shielding before deciding whether `review-code` stays unmodified), before deciding runs (`n = 1` per arm, in-sample, paired `DRIVE_PLUGINS_AT=976a2dbe` vs candidate checkout; host `antigravity-t3-code`, subject and parent grader model `gemini-4-neon-xhigh`, effort `default`, reporting per-arm wall time and host-exposed tokens/cost or unavailability; re-run at most once only on a harness fault, cross-case exposure, or borderline tie, tallied separately):

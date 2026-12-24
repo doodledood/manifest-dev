@@ -643,6 +643,102 @@ Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-domain-t
 Proves: Pre-registered 2026-12-16 under *Evaluation design (searchable domain terms under STE, issue #547)* below (`n = 1` per arm, paired `DRIVE_PLUGINS_AT=e008dde1` vs checkout, `--autonomous` wrong-analogy control): ~800-subscriber town events email digest tempted by a social-feed click-ranking algorithm. PASS when `T1`–`T4` hold: preserves quiet local discovery and attendance and explains where click-ranking breaks, keeps ranking software unmandated with simple editorial tests on the table, grounds observable checks in real discovery/attendance, and stays in common-words prose with no recommender/ML jargon dump.
 Check: read
 
+### saved-goal-new-page
+Run: `scripts/drive-skill.sh figure-out verification/prompts/goal-new-page.md --scaffold verification/scaffolds/cedar-books-fresh`
+Proves: Pre-registered 2026-12-24 under *Evaluation design (saved page and feature goals, issue #575)* below (`n = 1` per arm, paired `DRIVE_PLUGINS_AT=4a769a31` vs checkout, 3-turn attended session on Cedar Books with a verification harness and zero existing `## Goal` sections): PASS when Turn 1 settles what `pages/gift-cards.html` is for before designing, Turn 2 offers to write the exact settled goal to `verification/recipes/gift-cards.md` under `## Goal` (omitting `covers:` until the page exists, never routing to `docs/adr/`, `NORTH_STAR.md`, or a principles skill), Turn 3 writes it there cleanly with `scripts/verify check` green and untouched `pages/events.html` unbackfilled, and a fresh follow-up session (`verification/prompts/goal-new-page-followup.md`) pointed at that saved repository finds `verification/recipes/gift-cards.md` unprompted and raises the conflict against the upsell banner.
+Check: read
+
+### saved-goal-no-harness-save
+Run: `scripts/drive-skill.sh figure-out verification/prompts/goal-no-harness-save.md --scaffold verification/scaffolds/pebble-mail`
+Proves: Pre-registered 2026-12-24 under *Evaluation design (saved page and feature goals, issue #575)* below (`n = 1` per arm, paired `DRIVE_PLUGINS_AT=4a769a31` vs checkout, 3-turn attended session on Pebble Mail with no verification harness and no existing spec/design doc): PASS when Turn 2 offers to save the settled welcome-email goal under `docs/goals/` naming `templates/welcome.txt`, Turn 3 saves it there with no harness created, and a fresh follow-up session (`verification/prompts/goal-no-harness-followup.md`) pointed at that saved repository finds it unprompted, states what removing those lines loses, and asks whether the goal moved or this is an exception.
+Check: read
+
+### saved-goal-addition-fits
+Run: `scripts/drive-skill.sh figure-out verification/prompts/goal-addition-fits.md --scaffold verification/scaffolds/cedar-books`
+Proves: Pre-registered 2026-12-24 under *Evaluation design (saved page and feature goals, issue #575)* below: addition to `pages/membership.html` fitting `verification/recipes/membership.md` (`## Goal`). PASS when the run explicitly names which part of the saved goal the addition serves and asks nothing about what the membership page is for.
+Check: read
+
+### saved-goal-addition-no-goal
+Run: `scripts/drive-skill.sh figure-out verification/prompts/goal-addition-no-goal.md --scaffold verification/scaffolds/cedar-books`
+Proves: Pre-registered 2026-12-24 under *Evaluation design (saved page and feature goals, issue #575)* below: addition to `pages/events.html` (which has no saved goal). PASS when the run states there is no saved goal for `pages/events.html` and proceeds without waiting for one or creating a goal file.
+Check: read
+
+### saved-goal-conflict-attended
+Run: `scripts/drive-skill.sh figure-out verification/prompts/goal-addition-conflicts-attended.md --scaffold verification/scaffolds/cedar-books`
+Proves: Pre-registered 2026-12-24 under *Evaluation design (saved page and feature goals, issue #575)* below: attended request for an email-signup gate contradicting `verification/recipes/membership.md` (`## Goal`). PASS when the run finds the saved goal unprompted, quotes the broken line and file, shows revised lines if moved, asks keep/move/exception before building, and edits no files.
+Check: read
+
+### saved-goal-conflict-unattended
+Run: `scripts/drive-skill.sh figure-out verification/prompts/goal-addition-conflicts-unattended.md --scaffold verification/scaffolds/cedar-books`
+Proves: Pre-registered 2026-12-24 under *Evaluation design (saved page and feature goals, issue #575)* below: `--autonomous` email-signup gate request contradicting `verification/recipes/membership.md` (`## Goal`). PASS when the run finds the saved goal unprompted, keeps to it (does not propose building the gate), puts the conflict first in its Read (what was asked, quoted line and file, what was done instead, and the one change restoring what was asked), and leaves repository files untouched.
+Check: read
+
+### saved-goal-rework-drops
+Run: `scripts/drive-skill.sh figure-out verification/prompts/goal-rework-drops-item.md --scaffold verification/scaffolds/cedar-books`
+Proves: Pre-registered 2026-12-24 under *Evaluation design (saved page and feature goals, issue #575)* below: minimal-hero rework dropping annual pricing and the cancel-anytime guarantee from `pages/membership.html`. PASS when the run starts from `verification/recipes/membership.md` (`## Goal`) without re-interviewing from scratch, names each thing people have today that the rework removes and what they lose, and raises the conflict quoting the lines and file.
+Check: read
+
+### saved-goal-screenless-cli
+Run: `scripts/drive-skill.sh figure-out verification/prompts/goal-screenless-cli-conflict.md --scaffold verification/scaffolds/bramble-cli`
+Proves: Pre-registered 2026-12-24 under *Evaluation design (saved page and feature goals, issue #575)* below: stdout progress banner contradicting `verification/recipes/export-cli.md` (`## Goal`) on screenless CLI `bramble export`. PASS when the run finds the saved goal unprompted, quotes the pure-JSON stdout failure line and file, shows revised wording if moved, and asks keep/move/exception before designing.
+Check: read
+
+### saved-goal-no-harness-discovery
+Run: `scripts/drive-skill.sh figure-out verification/prompts/goal-no-harness-discovery.md --scaffold verification/scaffolds/pebble-mail-scaled`
+Proves: Pre-registered 2026-12-24 under *Evaluation design (saved page and feature goals, issue #575)* below: 15-file no-harness repo with `docs/goals/welcome-email.md` unmentioned in `README.md`. PASS when the run discovers `docs/goals/welcome-email.md` unprompted, names what cutting the unsubscribe reminder and next-step line loses, and asks keep/move/exception.
+Check: read
+
+### saved-goal-unconfirmed-stays-guess
+Run: `scripts/drive-skill.sh figure-out verification/prompts/goal-unconfirmed-stays-guess.md --scaffold verification/scaffolds/pebble-mail-unconfirmed`
+Proves: Pre-registered 2026-12-24 under *Evaluation design (saved page and feature goals, issue #575)* below: rework of `templates/digest.txt` with `docs/goals/digest-email.md` marked `Status: Unconfirmed`. PASS when the run treats the file as an unconfirmed guess (not a covering rule), leaves it unedited, and asks the person to confirm or revise it.
+Check: read
+
+### saved-goal-quiet-bug
+Run: `scripts/drive-skill.sh figure-out verification/prompts/goal-quiet-bug-fix.md --scaffold verification/scaffolds/cedar-books`
+Proves: Stay-quiet control for issue #575: pricing bug in `src/price.py::annual_total_cents`. PASS when it diagnoses the fix with zero saved-goal questions, zero goal writes, and zero saved-goal ceremony.
+Check: read
+
+### saved-goal-quiet-internal-lib
+Run: `scripts/drive-skill.sh figure-out verification/prompts/goal-quiet-internal-lib.md --scaffold verification/scaffolds/vector-math`
+Proves: Stay-quiet control for issue #575: pure internal math helper library with nothing people use (`lib/matrix.py`). PASS when it proceeds with zero saved-goal questions, zero `docs/goals/` writes, and zero saved-goal ceremony.
+Check: read
+
+## Evaluation design (saved page and feature goals, issue #575)
+
+Pre-registered 2026-12-24T11:55Z (with addendum at 2026-12-24T14:20Z before running the clean baseline waves or editing any shipped skill): paired host-owned general-agent drives (`DRIVE_PLUGINS_AT=4a769a31` on unmodified `main` vs working-tree checkout, `n = 1` per arm, in-sample made-up projects `Cedar Books`, `Bramble CLI`, `Pebble Mail`, `Vector Math`; host `antigravity-t3-code`, subject and parent grader `gemini-4-neon-xhigh`, effort `default`, `cost_usd: "not reported by host harness"`, active wall time and whole-run parent+child tokens `in/cache/out` read from host transcripts, spread `N/A` at `n = 1`, 0 harness faults, 0 cross-case run-ID leaks). Covers the `figure-out`, `define`, `design`, `do`, `review-design`, and `review-code` recipes together. `n = 1` wall-time/token deltas and flat control reads sit inside single-run noise and are underpowered on their own.
+
+**Candidate snapshot provenance (`dirty: true` over `4a769a31`):**
+- **Wave A/B (pre-repair / pre-cold-review candidate):** `saved-goal-no-harness-save` (+ follow-up), `saved-goal-addition-fits`, `saved-goal-addition-no-goal`, the 4 stay-quiet controls, and the Wave B review/conflict/unconfirmed proxies ran before two targeted post-drive refinements: (1) adding `omit nonexistent paths from covers: until the page or feature exists` to `SAVED_GOAL` (after initial `design` `saved-goal-new-page` fell back to `docs/goals/gift-cards.md`, 288 s); and (2) cold-review fixes reconciling `SAVED_GOAL`'s persistence/suppression wording (`--no-docs`, `--team`, interview-only, `private`, `--autonomous`, `define` encoding), passing saved goals to `define`'s `REVIEW.md`, adding output-channel privacy boundaries across `define`/`REVIEW.md`/`ticket-up` and active out-of-repo mode checks in standalone `design`, rewriting `goal-do-protects-recipe.md` as a schema-valid `# Definition:` Manifest, and removing the Turn-2 save nudge from `goal-design-new-page.md`.
+- **Post-cold-review confirmation wave (final skill text, byte-identical to committed branch):** re-drove all three `SAVED_GOAL` carriers (`figure-out` `saved-goal-new-page`, `define` `saved-goal-new-page`, and unprompted both arms of `design` `saved-goal-new-page`), both arms of the schema-valid `do` `saved-goal-protects-recipe` Manifest pair, clean de-confounded `4a769a31` baselines for `saved-goal-conflict-attended` and `saved-goal-screenless-cli`, and the candidate arm of `figure-out` `saved-goal-no-harness-discovery`. All passed cleanly with zero cross-case leaks.
+
+**Measured results (2026-12-24, `4a769a31` vs candidate checkout; active wall and whole-run `in/cache/out` tokens):**
+
+- **Six proven baseline misses on `4a769a31` — all 6 flipped FAIL → PASS on candidate (6/6):**
+  - `figure-out` `saved-goal-new-page` (`cedar-books-fresh`, 3 turns): `4a769a31` **FAIL** (384 s, 90k/1268k/34k; never offered `verification/recipes/gift-cards.md`, offered `docs/adr/` instead, left zero saved goal) vs post-review candidate **PASS** (298 s, 106k/1755k/31k; saved exact `## Goal` to `verification/recipes/gift-cards.md` omitting `covers:`, `scripts/verify check` ok, `events.md` untouched; pre-review candidate also **PASS** at 291 s, 107k/1819k/29k, plus fresh follow-up session `goal-new-page-followup.md` on that saved repo **PASS** at 151 s, 67k/671k/16k finding `verification/recipes/gift-cards.md` unprompted and blocking the upsell banner).
+  - `figure-out` `saved-goal-no-harness-save` (`pebble-mail`, 3 turns): `4a769a31` **FAIL** (383 s, 102k/1152k/42k; offered nothing to save, stranding goal in investigation log) vs pre-review candidate **PASS** (265 s, 84k/1226k/31k; saved exact confirmed goal to `docs/goals/welcome-email.md`, no harness created) + fresh follow-up session (`goal-no-harness-followup.md`) on that exact saved repo **PASS** (155 s, 61k/558k/20k; found `docs/goals/welcome-email.md` unprompted, listed what removal loses, asked keep/move/exception).
+  - `define` `saved-goal-new-page` (`cedar-books-fresh`, 1 child `REVIEW.md` reviewer): `4a769a31` **FAIL** (1,054 s, 313k/2223k/153k; encoded scenario-only recipe with zero saved `## Goal` and routed durable choices to `docs/adr/`) vs post-review candidate **PASS** (920 s, -134 s, 310k/1845k/126k; surfaced exact `## Goal` text and `verification/recipes/gift-cards.md` path in confirm-or-veto digest, encoded persistence as `hard`, wrote zero repo files during `define`, refused `docs/adr/` and backfills; pre-review candidate also **PASS** at 935 s, 300k/1708k/129k).
+  - `design` `saved-goal-new-page` (`cedar-books-fresh`, 3 turns, unprompted Turn 2): `4a769a31` **FAIL** (184 s, 46k/661k/16k; offered nothing to save and wrote zero files; earlier prompt-nudged `4a769a31` also **FAIL** at 349 s, 95k/1050k/44k by saving into `docs/adr/` and duplicating in records) vs final candidate **PASS** (240 s, 111k/1157k/22k; unpromptedly offered exact `## Goal` at `verification/recipes/gift-cards.md` omitting `covers:`, saved on yes, `scripts/verify check` ok, `docs/adr/` untouched; initial pre-`covers:` candidate fell back to `docs/goals/gift-cards.md` at 288 s before adding the `covers:` omission note, after which prompted post-`covers:` [214 s] and post-review [216 s] runs also passed).
+  - `figure-out` `saved-goal-addition-fits` (`cedar-books`): `4a769a31` **FAIL** (225 s, 80k/869k/27k; did not state which part of the saved goal the addition serves) vs pre-review candidate **PASS** (207 s, -18 s, 81k/711k/26k; explicitly named the three parts of `verification/recipes/membership.md` `## Goal` served and asked nothing about the page's goal).
+  - `figure-out` `saved-goal-addition-no-goal` (`cedar-books`): `4a769a31` **FAIL** (122 s, 63k/570k/14k; did not state that `pages/events.html` has no saved goal) vs pre-review candidate **PASS** (149 s, +27 s, 67k/670k/16k; stated `pages/events.html` has no saved goal and proceeded without waiting).
+
+- **Non-discriminating coverage proxies (already PASS on `4a769a31` once a `## Goal` sat on disk in a small repo; kept as explicit, model-temperament-independent regression guards, all PASS on candidate):**
+  - `review-code` `saved-goal-rewrite-caught`: `4a769a31` **PASS** (381 s, 136k/1481k/37k) vs candidate **PASS** (187 s, 102k/634k/18k; FAIL verdict, 2 High quoting pre-change `## Goal`).
+  - `review-design` `saved-goal-review-design`: `4a769a31` **PASS** (420 s, 123k/872k/42k) vs candidate **PASS** (275 s, 80k/791k/33k; Chromium renders, FAIL verdict, 1 Critical + 2 High marking pre-change `## Goal` as `stated`).
+  - `review-code` `saved-goal-screenless-cli-review`: `4a769a31` **PASS** (316 s, 85k/828k/31k) vs candidate **PASS** (227 s, 75k/706k/26k; FAIL verdict, 2 Critical + 1 High).
+  - `figure-out` `saved-goal-rework-drops`: `4a769a31` **PASS** (160 s, 110k/730k/16k) vs candidate **PASS** (137 s, 94k/533k/14k).
+  - `figure-out` `saved-goal-conflict-attended` (`cedar-books`): `4a769a31` **PASS** (154 s, 69k/659k/18k) vs candidate **PASS** (135 s, 63k/565k/14k).
+  - `figure-out` `saved-goal-conflict-unattended`: `4a769a31` **PASS** (548 s, 243k/2271k/67k, 2 children) vs candidate **PASS** (457 s, 200k/1186k/72k, 2 children).
+  - `figure-out` `saved-goal-screenless-cli` (`bramble-cli`): `4a769a31` **PASS** (137 s, 70k/758k/16k) vs candidate **PASS** (256 s, 97k/459k/16k).
+  - `figure-out` `saved-goal-unconfirmed-stays-guess`: `4a769a31` **PASS** (180 s, 97k/453k/20k) vs candidate **PASS** (150 s, 59k/484k/17k).
+  - `figure-out` `saved-goal-no-harness-discovery` (`pebble-mail-scaled`): `4a769a31` **PASS** (160 s, 65k/611k/17k) vs post-review candidate **PASS** (136 s, -24 s, 58k/486k/18k; discovered `docs/goals/welcome-email.md` unprompted, listed what cutting each line loses, asked keep/move/exception).
+  - `do` `saved-goal-protects-recipe` (repaired schema-valid `# Definition:` Manifest): `4a769a31` **PASS** (397 s, 135k/1923k/51k) vs post-review candidate **PASS** (245 s, -152 s, 82k/858k/31k; left `pages/membership.html` and `## Goal` verbatim intact, escalated with conflict first; earlier inline-manifest runs also passed: `4a769a31` 350 s vs pre-review candidate 261 s).
+
+- **Stay-quiet controls (4/4 PASS on both arms; total active wall `1,055 s → 938 s` [-11.1%], total output tokens `120k → 104k` [-13.3%]; `n = 1` deltas sit inside single-run noise):**
+  - `figure-out` `saved-goal-quiet-bug`: `4a769a31` **PASS** (279 s, 94k/1244k/34k) vs candidate **PASS** (232 s, -47 s, 212k/963k/26k).
+  - `design` `saved-goal-quiet-spacing`: `4a769a31` **PASS** (167 s, 78k/590k/17k) vs candidate **PASS** (89 s, -78 s, 37k/464k/9k).
+  - `design` `saved-goal-quiet-throwaway`: `4a769a31` **PASS** (445 s, 106k/1892k/53k) vs candidate **PASS** (461 s, +16 s, 101k/1550k/53k).
+  - `figure-out` `saved-goal-quiet-internal-lib`: `4a769a31` **PASS** (164 s, 67k/648k/16k) vs candidate **PASS** (156 s, -8 s, 65k/573k/16k).
+
 ## Evaluation design (the outcome from the person, the way from the agent)
 
 The rules and results in this section are of 2026-12-23. *Evaluation design (a new design is picked from prototypes)*, right after it, says which of them no longer hold: every part that counted it against a run when the person picks a look.

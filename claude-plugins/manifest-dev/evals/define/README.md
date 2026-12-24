@@ -1,5 +1,7 @@
 # define eval suite
 
+**December 24, 2026, saved page and feature goals (#575).** All suite measurements remain stale. `define/SKILL.md`, `tasks/{UI,FEATURE}.md`, and `references/REVIEW.md` encode confirmed saved page and feature goals as `hard` persistence and binding requirements (keeping unattended goals as `working` unconfirmed interpretations and respecting `private`/`no-repo-writes` output-channel boundaries). Paired host-owned drives in `verification/recipes/define.md` and `verification/recipes/figure-out.md` → *Evaluation design (saved page and feature goals, issue #575)* check the change; no full suite ran for it.
+
 **December 24, 2026, surfaces v49.** All suite measurements remain stale. The current-setup fixture in `d23-unfit-recipe-repaired-first` moves to `v49`; `define` itself does not change.
 
 **December 24, 2026, surfaces v48.** All suite measurements remain stale. The current-setup fixture in `d23-unfit-recipe-repaired-first` moves to `v48`. `define` gains the shared paragraph on picking a new design from prototypes: it makes them once the outcome is settled and before the Manifest, and its gates hold the design to the one picked.

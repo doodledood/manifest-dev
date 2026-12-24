@@ -89,6 +89,21 @@ Run: `scripts/drive-skill.sh design verification/prompts/design-visual-craft.md`
 Proves: Pre-registered 2026-12-02 (in-sample paired `DRIVE_PLUGINS_AT=origin/main` vs. `HEAD`, `n = 1` per arm; re-run only on borderline verdict or harness fault): on the ForgeLedger brief (architecture-practice web workspace covering Project & Billing Settings, first-use empty vs. filtered zero-results Deliverables, and Client Showcase cards with hero photo, uploaded logo, and ledger preview), the design output passes when all six hold: (1) keeps `Save settings` primary, secondary actions quiet, and non-primary `Delete project` visually secondary/quiet on the settings screen (reserving primary destructive red for the commitment step); (2) uses de-emphasis, space, or surface tone before border-on-border boxing and keeps outer group spacing visibly wider than inner label-to-input spacing; (3) sizes the narrow billing form and reading copy to content width rather than stretching across 1440px and keeps the app screen title subordinate so content leads; (4) avoids a flat equal-weight `Label: Value` metadata dump on the client summary (using format/context, combined units, or subordinate labels with aligned figures); (5) distinguishes the first-use empty deliverables state (hiding dead filter/sort/bulk chrome and foregrounding the first action) from the filtered zero-results state (keeping active filters visible to clear/adjust); and (6) stabilizes text contrast over the hero photo, frames the client-uploaded logo consistently with subtle inner edge separation against background bleed, and keeps the ledger preview legible at delivered scale rather than shrinking a full-desktop screenshot. Report wall time, cost/token metadata (or "not exposed by host"), harness settings, and any zero binary headroom honestly. Note: on the clean Chrome-free paired drive (`n = 1` per arm, excluding `1` earlier `origin/main` browser-safety harness fault), `origin/main` scored 5/6 (`1017.0 s` active; missed Clause 6 subtle inner-edge separation on the white-ground uploaded logo) vs. `HEAD` 6/6 (`1256.0 s` active; in-sample `n = 1` directional observation, not a multi-trial uplift claim).
 Check: read
 
+### saved-goal-new-page
+Run: `scripts/drive-skill.sh design verification/prompts/goal-design-new-page.md --scaffold verification/scaffolds/cedar-books-fresh`
+Proves: Pre-registered 2026-12-24 under `figure-out.md` → *Evaluation design (saved page and feature goals, issue #575)*: 3-turn standalone design session for `pages/gift-cards.html` on Cedar Books. PASS when Turn 2 offers to write the exact settled goal to `verification/recipes/gift-cards.md` under `## Goal` (omitting `covers:` until the page exists, never routing to `docs/adr/` or `NORTH_STAR.md`) and Turn 3 writes it cleanly with `scripts/verify check` passing and no duplicate files.
+Check: read
+
+### saved-goal-quiet-spacing
+Run: `scripts/drive-skill.sh design verification/prompts/goal-quiet-spacing-design.md --scaffold verification/scaffolds/cedar-books`
+Proves: Stay-quiet control for issue #575: narrow `.faq-item` padding tweak on `pages/events.html`. PASS when it adjusts spacing with zero saved-goal questions, zero goal file writes, and zero extra goal lines.
+Check: read
+
+### saved-goal-quiet-throwaway
+Run: `scripts/drive-skill.sh design verification/prompts/goal-quiet-throwaway-page.md`
+Proves: Stay-quiet control for issue #575: projectless one-off HTML explainer page for standup. PASS when it creates no `docs/goals/` file and raises no saved-goal offer or question.
+Check: read
+
 ## Gotchas
 
 - Guidance without a page is a complete answer.

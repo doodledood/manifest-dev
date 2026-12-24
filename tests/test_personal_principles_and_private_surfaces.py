@@ -348,6 +348,10 @@ def test_no_repo_writes_and_private_mode_guarded_across_all_writers() -> None:
             "skip editing repository-committed records' `Enforced by` lines",
         ),
         (
+            "design/SKILL.md",
+            "before offering any repository write, check this repository's out-of-repo mode under `~/.manifest-dev/projects/`",
+        ),
+        (
             "do/SKILL.md",
             "in `no-repo-writes` or `private` mode, never write manifest-dev surfaces",
         ),
