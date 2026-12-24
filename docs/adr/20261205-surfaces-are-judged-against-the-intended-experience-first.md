@@ -1,7 +1,7 @@
 # ADR: Surfaces are judged against the intended experience first
 
 ## Status
-Accepted; amended by 20261223-an-audit-settles-the-aim-first-and-holds-its-fixes-to-it: an audit asks a present owner for the lines the project leaves open, and every fix is held to them
+Accepted; amended by 20261223-an-audit-settles-the-aim-first-and-holds-its-fixes-to-it: an audit asks a present owner for the lines the project leaves open, and every fix is held to them; amended by 20261224-page-and-feature-goals-persist-in-one-lasting-home-and-govern-later-changes: counts confirmed saved page or feature goals (in a recipe, product spec, design doc or `docs/goals/`, read pre-change) as stated sources in `review-design` and `audit-ux` (with unconfirmed goals staying inferred), gives confirmed saved goals binding High/Critical review force, and aligns `audit-ux`'s closing goal-recording offer with the one-home and private/no-repo-writes rules
 
 ## Area
 Design skills

@@ -20,7 +20,8 @@ a deliberately required method.
 Check it against two things, both handed to you:
 
 - **The rules it was written under** — `/define`'s `SKILL.md`, the schema, the task files the
-  session loaded, the project context file, the area principles handed to you, and any Taste
+  session loaded, the project context file, the area principles handed to you, any saved page or
+  feature goals handed to you, and any Taste
   entries. Read them first and check
   against what they say, exceptions included; they are the standard, not this brief. Weigh most
   the rules a Manifest's own author misses on a reread — the `SKILL.md` bullets that open *Write
@@ -64,7 +65,7 @@ actual shape and gates hold; (2) verify that specific task-bearing principles ar
 owning gates and that every touched principles skill has explicit, bounded gate coverage (activated
 review skills for artifact areas, a review gate of its own for uncovered process or area skills,
 never an unbounded `"until none remain"` loop, and never citing personal principles on shared or
-pull-request gates).
+pull-request gates). Check the Manifest against any confirmed saved page or feature goal too: flag a missing save obligation on a new or ungoaled reworked user-facing page or feature, a goal break or unauthorized edit or removal of a confirmed saved goal, or an unattended guess encoded as a confirmed saved goal.
 
 For each gate, also name a plausible wrong result — work that misses the intent in a way someone
 could actually ship — that the gate would fail. A gate that no plausible wrong result fails passes

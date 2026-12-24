@@ -59,6 +59,7 @@ written when opting out of shared repo writes:
   CONTEXT.md        # optional private glossary (private mode only, created on opt-in/capture)
   NORTH_STAR.md     # optional private direction notes (private mode only, created on opt-in)
   docs/adr/         # optional private ADRs + README.md (private mode only, created on capture)
+  docs/goals/       # optional private saved page/feature goals (private mode only, created on capture)
   VERIFICATION.md   # optional private verification commands/notes (private mode only)
 ```
 
@@ -76,8 +77,8 @@ Valid values for `surfaces-mode`:
   `personal-<area>-principles` (`PRINCIPLES_SKILLS.md` → *User-level principles skills*) and
   cross-cutting ones to user `## Taste`.
 - **`private`** — zero manifest-dev surface writes inside the repository; eligible docs-mode
-  captures (`CONTEXT.md`, `NORTH_STAR.md`, `docs/adr/` including `Rejected:` records, and
-  `VERIFICATION.md`) write to `~/.manifest-dev/projects/<repo-key>/`.
+  captures (`CONTEXT.md`, `NORTH_STAR.md`, `docs/adr/` including `Rejected:` records, `docs/goals/`,
+  and `VERIFICATION.md`) write to `~/.manifest-dev/projects/<repo-key>/`.
 
 If `mode.md` exists but is unreadable or carries an unrecognized `surfaces-mode` value, treat the
 repository as no-repo-writes (write zero files inside the repo), report the exact path and parse
@@ -89,17 +90,19 @@ Once `mode.md` exists (with `no-repo-writes` or `private`), or when a user decli
 or a surfaces-update offer on a repository that records no surfaces version:
 
 - **Zero writes inside the repository tree:** no shipped skill creates or modifies `CONTEXT.md`,
-  `NORTH_STAR.md`, `docs/adr/` (including `Rejected:` records), opt-in product-reality files,
-  `## Taste` or decline comments in repo `CLAUDE.md`/`AGENTS.md`, verification recipe `Drift`
-  markers, a verification harness, `.gitignore`, or `CLAUDE.local.md`. Any decline on a repository
+  `NORTH_STAR.md`, `docs/adr/` (including `Rejected:` records), `docs/goals/`, saved page or feature
+  goals inside existing product specs, design docs, or verification recipes (`## Goal`), opt-in
+  product-reality files, `## Taste` or decline comments in repo `CLAUDE.md`/`AGENTS.md`, verification
+  recipe `Drift` markers, a verification harness, `.gitignore`, or `CLAUDE.local.md`. Any decline on a repository
   with no recorded surfaces version is saved by writing `mode.md` (`no-repo-writes` or `private`)
   under `~/.manifest-dev/projects/<repo-key>/`, never by editing the team repository's context file.
   (Repositories that already opted into shared setup with a recorded surfaces version keep their
   existing in-repo update-decline behavior.)
 - **Committed repo surfaces always win:** when a repository already has committed docs (such as
-  `CLAUDE.md`/`AGENTS.md`, `CONTEXT.md`, `docs/adr/`, `NORTH_STAR.md`, or its own verification
-  commands/harness), committed repository rules, terms, records, and commands are authoritative on
-  every conflict. In `private` mode, read both committed files and existing files in
+  `CLAUDE.md`/`AGENTS.md`, `CONTEXT.md`, `docs/adr/`, `NORTH_STAR.md`, saved page or feature goals
+  in recipes, specs, design docs, or `docs/goals/`, or its own verification commands/harness),
+  committed repository rules, terms, records, and commands are authoritative on every conflict
+  (committed saved page or feature goals likewise override private `docs/goals/`). In `private` mode, read both committed files and existing files in
   `~/.manifest-dev/projects/<repo-key>/`, with private files filling gaps only and yielding silently.
   In `no-repo-writes` mode, read only repository-committed surfaces — do not read leftover private
   files under `~/.manifest-dev/projects/<repo-key>/` (when switching from `private` to

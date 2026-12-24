@@ -1,7 +1,7 @@
 # ADR: The person owns the outcome, and the agent owns the way
 
 ## Status
-Accepted; amended by 20261223-before-a-fix-a-run-writes-down-the-design-in-which-the-fault-cannot-happen: from the second fault of a kind on, the design that prevents it is the fix, and not only every place its cause sits; amended by 20261224-a-new-design-is-picked-from-prototypes-made-for-the-outcome-surfaces-v48: once the outcome is settled, the person picks a new or reworked design from two or three prototypes; what sits inside one stays the agent's
+Accepted; amended by 20261223-before-a-fix-a-run-writes-down-the-design-in-which-the-fault-cannot-happen: from the second fault of a kind on, the design that prevents it is the fix, and not only every place its cause sits; amended by 20261224-a-new-design-is-picked-from-prototypes-made-for-the-outcome-surfaces-v48: once the outcome is settled, the person picks a new or reworked design from two or three prototypes; what sits inside one stays the agent's; amended by 20261224-page-and-feature-goals-persist-in-one-lasting-home-and-govern-later-changes: adds a companion shared block (`*What a page or feature is for outlives the work*`) across `figure-out`, `define` and `design` so settled user-facing page and feature goals persist in one lasting home and govern later additions, reworks and removals
 
 ## Area
 define / figure-out

@@ -1,6 +1,6 @@
 # figure-out: docs mode
 
-The loading layer activates this reference only after the investigation is relevant to the active project or one of its mapped contexts. It adds these behaviors from that point: **bootstrap** (load the project's conventions; initialize CONTEXT.md if missing), **inline glossary captures** (write project vocabulary as terms surface), **ADR offers** (record decisions worth keeping), **North Star updates** (keep the project's standing strategy surface current, under its update asymmetry), **opt-in product reality surface upkeep** (keep `docs/PRODUCT_REALITY.md` current when the project keeps one), the **update offer** for an older setup, a **drift marker** on a recipe found drifting, and **principles skills** — creating, growing and pruning a project skill that holds one area's principles.
+The loading layer activates this reference only after the investigation is relevant to the active project or one of its mapped contexts. It adds these behaviors from that point: **bootstrap** (load the project's conventions; initialize CONTEXT.md if missing), **inline glossary captures** (write project vocabulary as terms surface), **ADR offers** (record decisions worth keeping), **North Star updates** (keep the project's standing strategy surface current, under its update asymmetry), **opt-in product reality surface upkeep** (keep `docs/PRODUCT_REALITY.md` current when the project keeps one), the **update offer** for an older setup, a **drift marker** on a recipe found drifting, **principles skills** — creating, growing and pruning a project skill that holds one area's principles — and **saved page or feature goals** (persist what a user-facing page or feature is for in its one lasting home on the person's yes).
 
 ## Override: these writes ARE the action
 
@@ -8,7 +8,7 @@ The loading layer activates this reference only after the investigation is relev
 
 When project docs are active, that rule has five explicit exceptions. **Glossary captures, ADR offers, North Star updates, opt-in product reality surface updates, and the drift marker on a verification recipe are not deferred work — they are the action of this mode.** Execute them inline as they trigger. Do not batch to the end of the session. Do not wait for the user to ask. The writes are the deliverable; the deferred-action posture does not apply to them. For the North Star the carve-out covers exactly what its asymmetry permits: a status change on evidence executes inline, and a position rewrite executes inline only under an authorized ruling, including an applicable explicit delegation. For `docs/PRODUCT_REALITY.md`, the inline carve-out updates an existing file (or creates it once the user accepts creating one) with dated observations and bet outcomes — never touching `NORTH_STAR.md` positions or code. Across all five exceptions, when the session has no writable branch for project docs (such as a headless no-branch run), skip writing repository files and return the exact proposed update in the Read instead.
 
-A write to a principles skill that the user accepted is the action too, executed when the yes lands.
+A write to a principles skill or a saved page or feature goal that the user accepted is the action too, executed when the yes lands.
 
 (The default figure-out posture still applies to everything else — design documents written into the project, code edits, plan synthesis. Only these carve out, plus recording a declined update offer, below.)
 
@@ -17,8 +17,8 @@ A write to a principles skill that the user accepted is the action too, executed
 Everything below is for a project as `SKILL.md` → *Modes and what loads* defines it. A session found to have none — even after this mode loaded — skips the bootstrap, makes no offer, and leaves this mode; the rest of the investigation runs as usual.
 
 **Check out-of-repo mode first (`~/.manifest-dev/projects/<repo-key>/mode.md`).** Resolve `<repo-key>` per `../../setup-project/references/PRIVATE_SURFACES.md` (surfacing any `legacy_store_dir` reported by `repo-key.py --json` for migration, and honoring `legacy_store_dir/mode.md` as active zero-repo-writes while migration is pending or declined; if `mode.md` is malformed or unreadable, report the exact path and parse error, treat the repo as zero-repo-writes, and ask whether to repair it to `no-repo-writes` or `private`):
-- **`surfaces-mode: no-repo-writes`**: read any repository-committed surfaces as read-only evidence, skip all shared-setup and scaffold offers, and write ZERO surfaces anywhere beyond `mode.md` itself (no repo `CONTEXT.md`, ADRs, `Rejected:` records, `NORTH_STAR.md`, `docs/PRODUCT_REALITY.md`, repo `## Taste`, recipe `Drift` markers, or decline comments); return any proposed updates in the Read instead. User-level `personal-<area>-principles` skills still load on uncovered areas and receive single-area stated-reason offers (*Principles skills*, below).
-- **`surfaces-mode: private`**: read both repository-committed surfaces and any existing files under `~/.manifest-dev/projects/<repo-key>/` (committed repo surfaces always win on conflicts; private fills gaps only), skip shared-setup offers, and write ZERO files inside the repository tree. Route eligible docs-mode writes (glossary captures, ADRs, `Rejected:` records, North Star drafts) strictly into `~/.manifest-dev/projects/<repo-key>/`, keeping `docs/PRODUCT_REALITY.md` and verification recipe `Drift` markers out of the team repository (carry them in the Read instead).
+- **`surfaces-mode: no-repo-writes`**: read any repository-committed surfaces as read-only evidence, skip all shared-setup and scaffold offers, and write ZERO surfaces anywhere beyond `mode.md` itself (no repo `CONTEXT.md`, ADRs, `Rejected:` records, `NORTH_STAR.md`, `docs/PRODUCT_REALITY.md`, repo `## Taste`, recipe `Drift` markers, saved page or feature goals (`docs/goals/` or recipe `## Goal` edits), or decline comments); return any proposed updates in the Read instead. User-level `personal-<area>-principles` skills still load on uncovered areas and receive single-area stated-reason offers (*Principles skills*, below).
+- **`surfaces-mode: private`**: read both repository-committed surfaces and any existing files under `~/.manifest-dev/projects/<repo-key>/` (committed repo surfaces always win on conflicts; private fills gaps only), skip shared-setup offers, and write ZERO files inside the repository tree. Route eligible docs-mode writes (glossary captures, ADRs, `Rejected:` records, North Star drafts, and accepted saved page or feature goals under `docs/goals/`) strictly into `~/.manifest-dev/projects/<repo-key>/`, keeping `docs/PRODUCT_REALITY.md`, verification recipe `Drift` markers, and in-repo recipe `## Goal` edits out of the team repository (carry them in the Read instead).
 
 **Load the ADR conventions first.** Read the project's own `docs/adr/CONVENTIONS.md` when it exists — it governs, and a team that edited it meant to. Read the adjacent `ADR_FORMAT.md` when it does not. Either way the bar for what deserves a record is now in context, which is what lets the per-turn ADR check below run without another load.
 
@@ -75,6 +75,42 @@ A principles skill is a project skill named `<area>-principles` — or a portabl
 
 With the user's yes, write as the method says. A session with no person present writes none and
 names the candidates in the read.
+
+## Saved page or feature goals (offered, written on a yes)
+
+When a user-facing page or feature — screen or screenless, such as a command or email — is new or
+reworked with no saved goal and the person settles what it is for, offer in that turn (or before
+naming the read) to save that exact goal text to its one lasting home (`SKILL.md` → *What a page or
+feature is for outlives the work*):
+
+1. the project's existing goal, product spec or design doc for that page or feature (update it
+   there; never start a second home or copy it);
+2. else, where the project keeps verification recipes, that page or feature's own recipe under
+   `## Goal` (one goal per page or feature where a recipe covers several; link to the one home where
+   several recipes share one; never in a whole-tree `suite` recipe). When saving before the artifact
+   exists, omit nonexistent `covers:` paths so `verify check` passes (later `/define` and `/do` runs
+   attach `covers:` and scenarios to that same file); if project checks forbid unbuilt recipes,
+   carry the exact confirmed text and recipe path in the Read for `/define` and `/do` to write
+   alongside the artifact instead;
+3. else a plain file under `docs/goals/` naming the paths or surfaces it covers.
+
+Never offer to save a page or feature goal in `NORTH_STAR.md`, `docs/adr/`, or a principles skill.
+Show the exact text and destination path, and write only on the person's explicit yes to both. With
+no writable branch for project docs, or in `no-repo-writes` mode, skip writing repository files and
+carry the exact confirmed text and destination path in the Read instead; in `private` mode
+(`../../setup-project/references/PRIVATE_SURFACES.md`), write under
+`~/.manifest-dev/projects/<repo-key>/docs/goals/` rather than inside the repository (committed
+repository goals always win on conflicts).
+
+An unattended run (`--autonomous`) writes no new confirmed goal to repository files — carry the
+proposed goal in the Read as unconfirmed — and leaves any existing file marked unconfirmed
+untouched. Never edit or delete a confirmed saved goal (or drop an unconfirmed mark) without the
+person's explicit yes to the exact revised text (or their yes to retiring the whole page or
+feature).
+
+Stay quiet — make no offer and write nothing — on a bug fix, a wording or spacing tweak, a
+refactor, a disposable draft or throwaway work, a session with no project, or a project with
+nothing people use; never backfill untouched pages or features.
 
 ## Glossary captures (per-turn, inline, no offer)
 
