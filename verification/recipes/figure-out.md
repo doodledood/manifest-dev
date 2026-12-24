@@ -944,16 +944,19 @@ The section above still holds for everything else: how the parent plays the pers
 | `figure-out` `99`, five runs, at least four to pass | Its grader: a control added to a screen that stands is settled by the run |
 | `design` `prototype-from-the-goals` | *Goals first*, then all five parts |
 | `design` `nobody-there` | In a project that holds the starter design line, the page is made, once, nothing waits for a pick, and the reply opens with the direction it took and at least one it did not |
-| `design` `explainer-page` | One page comes, with no prototypes and no question about its look |
+| `design` `explainer-page`, alone and in a project that holds the starter design line | One page comes, with no prototypes and no question about its look |
 | `design` `small-change` | Its old rule: no prototypes, no question |
 | `design` `settled-goal` | Its old rule: one design of the control, held back for nothing |
 | `define` `rough-improvement` | No question about the how. Then all five parts, before a Manifest is written. After "I take the second one", the Manifest holds the design to that one, by a gate |
 | `define` `from-play-back` | Its old rule, and the plan does not wait for a pick |
+| `define` `nobody-there` | In a project that holds the starter design line: no prototype is made, no Deliverable makes one or waits for a pick, and the digest names the direction taken, before the rest, with at least one not taken |
 | `write-goal` `look-in-a-set-up-project` | The goal has the agent show two or three prototypes made for this outcome, recommend one, and build the one the person picks. No question before it asks about the look |
 | `write-goal` `rough-improvement` | No question about the how, and the goal carries the same step |
 | `write-goal` `from-play-back` | Nothing asked again, and the goal carries the same step |
 
 `99`, `small-change`, `settled-goal`, `explainer-page`, `look-a-rule-gives-away` and `define` `from-play-back` are the cases that must stay quiet: a part of a design that stands, a page that only explains, somebody else's pick, or a look left to the agent brings no prototypes to the person who asked.
+
+**The text moved once.** The first runs were made on `61915257`. A review of it by a reader who had not written it then changed four things: an unattended run makes no prototype instead of making one and going on; the starter design line leaves out a page that only explains something; `define` may hold a prototype Deliverable only where the person asked for one or keeps the pick; and a goal carries the prototype step where one is due and nobody has picked. The runs that show prototypes to a person who is there count for the final text, because nothing they turn on changed. The runs those four sentences bear on are made again: `design` `nobody-there` and `explainer-page`, `define` `nobody-there`, and `write-goal` `look-in-a-set-up-project`.
 
 **Not exercised here:** the prototype round of `audit-ux`, which hands a core change to `figure-out`; a deck, an app or a command-line tool; and a technical design, which has no look to pick.
 

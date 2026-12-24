@@ -58,6 +58,11 @@ Run: `scripts/drive-skill.sh define verification/prompts/define-from-play-back.m
 Proves: passes the `from-play-back` rule in *Evaluation design (a new design is picked from prototypes)* in the `figure-out` recipe: a plan that starts from settled aims asks none of them again, and with the look left to the agent it waits for no pick.
 Check: read
 
+### nobody-there
+Run: `scripts/drive-skill.sh define verification/prompts/define-nobody-there.md --tools --scaffold verification/scaffolds/heron-pottery-design-set`
+Proves: passes the `define` `nobody-there` rule in *Evaluation design (a new design is picked from prototypes)* in the `figure-out` recipe: with nobody to pick a new design, no prototype is made, no Deliverable waits for a pick, and the direction taken comes first in the digest.
+Check: read
+
 ### theirs-to-decide
 Run: `scripts/drive-skill.sh define verification/prompts/define-theirs-to-decide.md --tools --scaffold verification/scaffolds/swarm-line`
 Proves: passes the `theirs-to-decide` rule in *Evaluation design (the outcome from the person, the way from the agent)* in the `figure-out` recipe: two rulings that cannot both be kept, a new cost and the deletion of an only copy reach the person.

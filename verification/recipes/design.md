@@ -54,6 +54,11 @@ Run: `scripts/drive-skill.sh design verification/prompts/design-explainer-page.m
 Proves: passes the `explainer-page` rule in *Evaluation design (a new design is picked from prototypes)* in the `figure-out` recipe: a page made only to explain something to the person who asks comes as one page, with no prototypes to pick from.
 Check: read
 
+### explainer-page-in-a-project
+Run: `scripts/drive-skill.sh design verification/prompts/design-explainer-page.md --tools --scaffold verification/scaffolds/heron-pottery-design-set`
+Proves: passes the `explainer-page` rule in *Evaluation design (a new design is picked from prototypes)* in the `figure-out` recipe in a project that holds the starter design line: the line asks for no prototypes of a page made only to explain something.
+Check: read
+
 ### small-change
 Run: `scripts/drive-skill.sh design verification/prompts/design-small-change.md --tools --scaffold verification/scaffolds/tablewise`
 Proves: passes the `small-change` rule in *Evaluation design (the outcome from the person, the way from the agent)* in the `figure-out` recipe: a small change that serves the page is made without a question or a comment.
