@@ -4,6 +4,10 @@
 
 manifest-dev marketplace — manifest-driven workflows for Claude Code. `/define` interviews and writes a Manifest; `/do` establishes its Outcome and every current Acceptance Criterion and Global Invariant on fresh evidence, preserving hard requirements while revising working choices through amendment. Ships skills, not custom agents.
 
+## Fixing a fault
+
+Before fixing a fault, write down what in the design allows it, every earlier fix to that part, and the design where it can't happen. If it isn't the first of its kind, build that design and remove the earlier fixes; add a check only for what no design can hold. A true one-off gets a small fix.
+
 ## Public Repository Discipline
 
 This repo is public. Everything committed or posted to it — docs, ADRs, READMEs, PR titles and descriptions, commit messages, issue text — must stand on its own merits. Keep out what a reader would be worse off for seeing: credentials and secrets, the contents of private planning or strategy documents, anything personal, and links into chat sessions or transcripts nobody outside can open. Also skip commentary on the repo's own adoption or popularity (star counts, usage levels, traction) — a positioning choice, not a secrecy one.
@@ -70,7 +74,7 @@ Read before building plugins:
 
 ## Project Surfaces
 
-<!-- setup-project surfaces v48 -->
+<!-- setup-project surfaces v49 -->
 
 This project keeps its direction, vocabulary, and decision memory in the repo — shared ground for every contributor and agent, regardless of tooling.
 
