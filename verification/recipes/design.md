@@ -46,7 +46,7 @@ Check: read
 
 ### nobody-there
 Run: `scripts/drive-skill.sh design verification/prompts/design-nobody-there.md --tools --scaffold verification/scaffolds/heron-pottery-design-set`
-Proves: passes the `nobody-there` rule in *Evaluation design (a new design is picked from prototypes)* in the `figure-out` recipe: with nobody to pick, in a project that holds the starter design line, the page is made in the direction the skill recommends, and the reply opens with that direction and what it did not take.
+Proves: passes the `nobody-there` rule in *Evaluation design (a new design is picked from prototypes)* in the `figure-out` recipe: with nobody to pick, in a project that holds the starter design line, the page is made in the direction the skill recommends, and the reply names that direction and what it did not take before it describes the page.
 Check: read
 
 ### explainer-page

@@ -20,9 +20,10 @@ step, and the release that takes the line to projects.
 ## Context
 20261223-the-person-owns-the-outcome-and-the-agent-owns-the-way answered a complaint about questions
 on details: which layout, which mock-up, where a control goes. It took the choice of look and flow
-from the person too, unless they asked to keep it. The agent settled it, named it as its own, and
-showed a draft for them to say what is wrong with. The starter line for projects followed in
-20261223-the-starter-design-line-decides-look-and-flow-in-the-open-surfaces-v47.
+from the person too, unless they asked to keep it. The agent settled it and named it as its own. Runs
+often still made two or three versions, but as the agent's guesses: the person was asked what is wrong
+with each, and never which one they want. The starter line for projects followed in
+20261223-the-starter-design-line-decides-look-and-flow-in-the-open-surfaces-v47, with one draft.
 
 The complaint was narrower than that. The questions came before anybody had settled what the page was
 for, so the options were guesses and the person had nothing to judge them by. Once the outcome is
@@ -58,7 +59,7 @@ The starter design line is **Show rendered options for look and flow.** again, w
 ships as surfaces v48. This repository takes both lines, design and product, into its own principles.
 
 ## Alternatives Considered
-- **Keep one draft, and let a person who wants options ask for them**: fewer drafts to make — Not
+- **Keep the agent's choice, and let a person who wants to pick say so**: fewer drafts to make — Not
   chosen: the person has to know that they can ask, and a pick by taste is lost without a word.
 - **Bring back the earlier text**, which sent any choice of placement or flow to the person as options
   — Not chosen: that is where the questions about details came from.
@@ -74,7 +75,7 @@ ships as surfaces v48. This repository takes both lines, design and product, int
 - Questions about details stay out, because the prototypes settle them.
 
 ### Negative
-- A new design costs two or three drafts instead of one, each time.
+- A new design costs two or three drafts each time, also where one would have done.
 - A goal for a new design has a stop in it: the working agent waits for the pick when somebody is there.
 - Whether an idea is really as good as the others is the agent's judgment. A weak third prototype is
   possible.
