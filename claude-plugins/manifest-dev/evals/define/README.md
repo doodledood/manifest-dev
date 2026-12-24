@@ -1,5 +1,7 @@
 # define eval suite
 
+**December 24, 2026, surfaces v49.** All suite measurements remain stale. The current-setup fixture in `d23-unfit-recipe-repaired-first` moves to `v49`; `define` itself does not change.
+
 **December 24, 2026, surfaces v48.** All suite measurements remain stale. The current-setup fixture in `d23-unfit-recipe-repaired-first` moves to `v48`. `define` gains the shared paragraph on picking a new design from prototypes: it makes them once the outcome is settled and before the Manifest, and its gates hold the design to the one picked.
 
 **December 23, 2026, surfaces v47.** All suite measurements remain stale. The current-setup fixture in `d23-unfit-recipe-repaired-first` moves to `v47`; the change to `define` itself has its own entry.

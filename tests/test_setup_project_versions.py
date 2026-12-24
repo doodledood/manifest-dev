@@ -178,6 +178,7 @@ def test_every_version_says_what_projects_gain() -> None:
 # Holds in part docs/adr/20261220-user-level-working-practice-triggers-wrapper-audit-and-migration-deletion-surfaces-v45.md.
 # Holds in part docs/adr/20261221-starter-principles-dependency-minimization-polling-gate-and-workarounds-surfaces-v46.md.
 # Holds in part docs/adr/20261224-a-new-design-is-picked-from-prototypes-made-for-the-outcome-surfaces-v48.md.
+# Holds in part docs/adr/20261224-setup-offers-the-step-before-a-fix-for-the-file-every-session-reads-surfaces-v49.md.
 def test_latest_version_matches_what_setup_project_emits() -> None:
     latest_number, _, latest_digest = versions()[-1]
     current = emitted_digest()
@@ -199,6 +200,57 @@ def test_surfaces_template_carries_the_latest_version() -> None:
         f"the project-surfaces template in {NORTH_STAR_FORMAT.relative_to(REPO_ROOT)} must "
         f"carry exactly one `<!-- setup-project surfaces v{latest_number} -->`; found {found}"
     )
+
+
+STEP_BEFORE_A_FIX = (
+    "Before fixing a fault, write down what in the design allows it, every earlier fix to that "
+    "part, and the design where it can't happen. If it isn't the first of its kind, build that "
+    "design and remove the earlier fixes; add a check only for what no design can hold. A true "
+    "one-off gets a small fix."
+)
+
+
+# Holds in part docs/adr/20261224-setup-offers-the-step-before-a-fix-for-the-file-every-session-reads-surfaces-v49.md.
+# The words are the maintainer's ruling, and the form is the one a replay tried: a section of its
+# own in the context file. The text has one home, which every path that offers or sorts it names.
+def test_the_step_before_a_fix_is_offered_from_one_place() -> None:
+    blocks = re.findall(
+        r"^```markdown\n(.*?)^```",
+        NORTH_STAR_FORMAT.read_text(encoding="utf-8"),
+        re.MULTILINE | re.DOTALL,
+    )
+    assert [b for b in blocks if "ixing a fault" in b] == [
+        f"## Fixing a fault\n\n{STEP_BEFORE_A_FIX}\n"
+    ], "NORTH_STAR_FORMAT.md must hold the section once, in a block of its own, word for word"
+
+    setup = SKILLS / "setup-project"
+    pointer = "NORTH_STAR_FORMAT.md` → *The step before a fix*"
+    for path in (PRINCIPLES_METHOD, UPGRADES / "v48-to-current.md"):
+        assert pointer in flat(
+            path.read_text(encoding="utf-8")
+        ), f"{path.relative_to(REPO_ROOT)} no longer points to the section's rules"
+    skill = flat((setup / "SKILL.md").read_text(encoding="utf-8"))
+    step = re.search(r"6\. \*\*Wire the project context file\.\*\*.*?7\. \*\*", skill)
+    assert step and "→ *The step before a fix* says" in step.group(
+        0
+    ), "setup-project/SKILL.md step 6 no longer offers the section"
+    # No guide offers it again to a project that records this version, so a version written ahead of
+    # the answer loses the offer for good.
+    assert "write the version line only once that offer has an answer" in step.group(
+        0
+    ), "setup-project/SKILL.md step 6 records the version before the offer has an answer"
+    assert "**The step before a fix** — where the project records no version" in flat(
+        (SETUP / "UPDATE.md").read_text(encoding="utf-8")
+    ), "UPDATE.md no longer offers the section to a project that records no version"
+    copies = [
+        str(path.relative_to(REPO_ROOT))
+        for path in (REPO_ROOT / "claude-plugins").glob("*/skills/**/*.md")
+        if path != NORTH_STAR_FORMAT
+        and STEP_BEFORE_A_FIX in flat(path.read_text(encoding="utf-8"))
+    ]
+    assert (
+        not copies
+    ), f"{copies} copy the section's text; point to NORTH_STAR_FORMAT.md"
 
 
 DECLINE_LINE = "`<!-- setup-project update declined through vN -->`"

@@ -264,7 +264,7 @@ the entry itself does not explain.
 ```markdown
 ## Project surfaces
 
-<!-- setup-project surfaces v48 -->
+<!-- setup-project surfaces v49 -->
 
 This project keeps its direction, vocabulary, and decision memory in the repo — shared
 ground for every contributor and agent, regardless of tooling. Read `NORTH_STAR.md` and
@@ -330,6 +330,33 @@ keeps none.>
   overhaul is a project of its own, or project rules keep unrelated edits out, report it
   instead. This project verifies its own way by choice: add no separate verification tool to it.
 ```
+
+### The step before a fix
+
+A second section for the same file, offered to every project whose work can have faults to fix, or
+soon will. It makes a run look at the earlier fixes before its plan for the next one stands.
+
+```markdown
+## Fixing a fault
+
+Before fixing a fault, write down what in the design allows it, every earlier fix to that part, and the design where it can't happen. If it isn't the first of its kind, build that design and remove the earlier fixes; add a check only for what no design can hold. A true one-off gets a small fix.
+```
+
+Offer it as an item of its own, with the text word for word. Say what it is for: a fault that keeps
+coming back gets one design instead of one more patch, without the person having to ask. Say what it
+costs: every session reads the lines, and the fix for a repeated fault grows. Say what it rests on:
+one real fault, replayed. Three of four builds with these words in this file changed the design, and
+none of twelve that were given only the aim did.
+
+Only a person's yes writes it. With nobody present it is an owner-judgment item: report it as
+waiting for an answer. Do not offer it where this file already makes a run look at the earlier fixes
+before it plans the next one, in any words, and leave those words where they are. An aim alone, such
+as fixing the root cause, is not that: offer the section beside it. A person's own instruction file
+does not count, since it reaches nobody else who works on the project.
+
+Write it under its own heading near the top of the file, after the title and the introduction and
+ahead of the longer sections. The replay had it there. As a bullet of the surfaces section or a line
+of a principles skill it is untried, so put it in neither.
 
 <!-- Fixed boundary: copying resumes at the heading below and runs to the end of the file. -->
 
