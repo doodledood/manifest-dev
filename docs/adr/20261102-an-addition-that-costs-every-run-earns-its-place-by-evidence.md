@@ -1,7 +1,7 @@
 # ADR: An addition that costs every run earns its place by evidence
 
 ## Status
-Accepted
+Accepted; narrowed by 20261223-before-a-fix-a-run-writes-down-the-design-in-which-the-fault-cannot-happen: the two bug-guidance lines on the kind of a fault ship on the user's ruling with no gain shown
 
 ## Area
 Positioning

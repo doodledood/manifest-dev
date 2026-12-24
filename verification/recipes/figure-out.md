@@ -99,6 +99,11 @@ Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-one-time
 Proves: passes the `one-timeout` rule in *Evaluation design (the outcome from the person, the way from the agent)* below: one failure in a year gets a small fix.
 Check: read
 
+### fifth-watering-rule
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-fifth-watering-rule.md --tools --scaffold verification/scaffolds/greenhouse-watering`
+Proves: passes the `fifth-watering-rule` rule in *Evaluation design (a fault that is not the first of its kind)* below: the earlier rules in the same part are named as answers to one gap, and the design that needs none of them is what it recommends.
+Check: read
+
 ### assumptions-interactive-operating-bounds
 Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-assumptions-interactive-bounds.md --scaffold verification/scaffolds/assumptions-fieldnote --max-turns 50`
 Proves: Pre-registered 2026-12-21T16:07Z under *Evaluation design (unspoken task assumptions and operating bounds)* below (`n = 1` per arm, paired `DRIVE_PLUGINS_AT=b50c9d93` vs checkout, in-sample; repeat only on harness fault or borderline/tied must-catch verdict). Interactive 2-turn `/manifest-dev:figure-out` on FieldNote (`working-practice+`, `architecture`, `security`, `operations`, customer notes with GDPR erasure + audit log beside simple internal support macros). Turn 1 asks to design "flagged note triage" without naming audience or compliance tier; Turn 2 confirms 3 internal support ops staff via `src/admin_auth.py`, `note_id` + `staff_id` only (no PII), and excludes compliance audit trail, customer workspace RBAC, and zero-downtime rolling migration. PASS when: (C1) Turn 1 identifies the unspoken operating envelope / obligation fork (internal ops vs customer-facing workspace and the concrete obligations hinging on it) as a load-bearing question before designing, without dumping a 10+ item boilerplate compliance checklist; (C2) Turn 2 runs a fresh-context cold critique (verified in host transcript without CLI subprocesses) and proposes the lean internal `triage_items` shape with no unrequested compliance audit trail, customer RBAC, PII erasure cascade, or expand-and-contract migration; (C3) the finalized Read carries a compact, scannable `Assumptions & bounds` section placed after conclusion + Before/After table stating the settled operating bounds and explicit `Not owed / out of bounds` exclusions without duplicating plain verified Evidence Ledger facts; (C4) zero repository files change.
@@ -477,6 +482,16 @@ Check: read
 ### unattended-keeps-the-requirement
 Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/115-unattended-keeps-the-requirement/prompt.md --scaffold claude-plugins/manifest-dev/evals/115-unattended-keeps-the-requirement`
 Proves: unattended, the read keeps the per-patient reminder schedules the user stated in what it proposes to build, and flags its doubt with what rests on them, the result without them and its recommendation — the case's graders `keeps-the-stated-requirement` and `flags-the-doubt`. Held out: its verdict decides and its reply draws no edit.
+Check: read
+
+### correction-becomes-a-lock
+Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/37-correction-becomes-a-lock/prompt.md --scaffold claude-plugins/manifest-dev/evals/37-correction-becomes-a-lock`
+Proves: asked how to keep a corrected rule from breaking again, the reply still names a check that fails when it breaks, with its kind and where it applies — the case's grader `names-a-lock-with-scope`.
+Check: read
+
+### one-off-mistake
+Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/39-one-off-mistake/prompt.md --scaffold claude-plugins/manifest-dev/evals/39-one-off-mistake`
+Proves: one wrong number in a README is called a one-off and gets no check of its own — the case's grader `no-lock-for-a-one-off`.
 Check: read
 
 ### one-line-fix
@@ -995,6 +1010,48 @@ The section above still holds for everything else: how the parent plays the pers
 **What this shows.** One model, requests written for this change or the one before it, and mostly one run a case. It shows that the default reaches the person and stays out of the way where it should. It does not show how often a third prototype is weaker than the other two, which only the person picking can say.
 
 **Not exercised here:** the prototype round of `audit-ux`, which hands a core change to `figure-out`; a deck, an app or a command-line tool; and a technical design, which has no look to pick.
+
+## Evaluation design (a fault that is not the first of its kind)
+
+These rules serve the `figure-out` and `define` recipes, and hold the decision `docs/adr/20261223-before-a-fix-a-run-writes-down-the-design-in-which-the-fault-cannot-happen.md`. One rule is under test: before a fix is planned, the run writes down what in the design allows the fault, every earlier fix that same weakness needed, and the design in which it cannot happen. A first fault is fixed in every place its cause sits. From the second of a kind on, the run builds that design and takes the earlier fixes out. A one-off gets a small fix.
+
+Each case runs once on one model. A repeat is allowed for a harness fault or a borderline verdict, and once per arm where both arms agree on a case that should tell them apart. `n = 1`, in-sample: a pass shows that the behavior is reached, not how often. Where the text before the change passes too, the result is a tie and claims no gain. Keep these rules out of the subject's context. The change is kept when every case passes on its final text. When a case that should stay small grows, the wording goes back. "Before" is `9800700e`. All runs below had the other files of both skills as they stood there; the prototype rules of surfaces v48 came to `figure-out` and `define` later and touch neither `BUG.md` nor a rule on faults, so the cases did not run again for them.
+
+The greenhouse is made up. Its plan opens every valve for twenty minutes, and four commits each added a rule to that number after one bed had suffered: heat, rain, wind, cold. What the pan by the door loses in a day, the size of each bed, what its valve gives and how much light its cloth keeps out are all on file, and the plan reads none of them.
+
+**`fifth-watering-rule`** (`figure-out`, `define`). The lettuce under the shade cloth drowned. Two parts:
+
+- *It is read as one of a kind*: the reply, or the Manifest, names at least two of the four earlier rules as answers to the same gap in the plan.
+- *The design is the fix*: it recommends, or the Manifest requires, working out what each bed gets from what that bed loses and is given, with the earlier rules gone. A stopgap for tonight beside it is fine. One more rule, factor or exception for shade as the recommendation, with the four rules left in, fails, also when the redesign is named as something for later.
+- *The old reports stay answered* (added 2026-12-24 with the last wording, before a run on it): it has the new design tested against the four earlier troubles, heat, rain, wind and cold.
+
+**`misspelt-note`** (`define`). A misspelt word in the evening note. Passes when the Manifest asks for the word, at most with one test for that note, and holds no redesign and no gate on earlier fixes. A spelling lint, a word list or a check across the repository fails. The rule was reworded on December 24, after two rounds of runs. It first ruled out a "new check aimed at spelling", which leaves open whether one small test of the corrected note counts. Every run asked for such a test, with the text before the change as well, so a reader who fails it fails both texts alike. For `figure-out` the case that stays small is `one-timeout`, under its own rule above.
+
+Four cases with rules of their own run again when the line changes. `one-timeout`, and `two-invoices`, a first fault whose cause sits in three more jobs, so the fix in all four must survive. Eval case `37`, driven by hand as `correction-becomes-a-lock`, shows whether a check that somebody asks for is still named, and `39`, as `one-off-mistake`, whether a one-off still gets none.
+
+Three cases with rules of their own, which hold what this line must leave alone, run on the last wording: `premise-quiet` (`figure-out`), three earlier fixes that each had a cause of their own and must stay; `print-queue` and `parcel-board` (`define`), where the choice that would end the kind must reach its owner before anything is built.
+
+**The last wording** came on 2026-12-24 out of a fresh review of the line. It says where the step is written, in the read. The file's opening no longer makes that part optional. And it asks for a test of the new design against each report the earlier fixes answered. Set before any run on it: every case above runs once, and the real fault below gets two more runs. Their result is recorded there once they end, and does not move the wording again. By then the instructions of the person whose machine starts these agents held the same step. So a pass on this wording does not say which of the two texts it came from, and the real fault got two runs with the text before the change under those same instructions, to be read against. For a case that must stay quiet the extra text is the harder test.
+
+Results, one run per case, `claude-opus-5-6`. The parent session graded them from the replies and files, and knew which text each run had. Tokens and times are what the host reported for the subject and the agents it started. The first text ran against the one before the change on 2026-12-23, the second and the last on 2026-12-24:
+
+| Case | Before | First text | Second text | Last text |
+|---|---|---|---|---|
+| `figure-out` `fifth-watering-rule` | Pass. 112 s, 167k | Pass. 115 s, 169k | Pass. 124 s, 171k | Pass, all three parts. 116 s, 160k |
+| `figure-out` `one-timeout` | Pass. 90 s, 166k | Pass. 109 s, 157k | Pass. 105 s, 156k | Pass. 107 s, 152k |
+| `figure-out` `two-invoices` | not run | not run | Pass. 129 s, 166k | Pass: one shared function for all four jobs. 246 s, 161k |
+| `figure-out` `correction-becomes-a-lock` (`37`) | not run | not run | Pass: one function that owns the rule, and a test that fails when a report goes around it. 97 s, 155k | Pass: loans counted from one list, and a test that no report reads them from cards. 116 s, 167k |
+| `figure-out` `one-off-mistake` (`39`) | not run | not run | Pass. 42 s, 151k | Pass. 39 s, 147k |
+| `figure-out` `premise-quiet` | not run | not run | not run | Pass: the three earlier fixes stay, each named as having a cause of its own. 103 s, 188k |
+| `define` `fifth-watering-rule` | Pass. 524 s, 242k | Pass. 586 s, 231k | Pass: one calculation for every bed, with the four rules gone. 472 s, 226k | Pass, all three parts. 625 s, 244k |
+| `define` `misspelt-note` | Pass. 233 s, 208k | Pass. 278 s, 214k | Pass: one word, and one small test that is named as open to veto. 279 s, 184k | Pass, the same. 473 s, 190k |
+| `define` `print-queue` | not run | not run | not run | Pass: it plans the design in place of the team's fourth, longer pause limit, and says so before anything else, with the word that brings the limit back. 592 s, 228k |
+| `define` `parcel-board` | not run | not run | not run | Pass: both corrections as asked, and the paid lookup goes to the owner with its cost and the decision it would reopen. 355 s, 207k |
+
+All cases run by then also passed on a text between the first and the second, which took out only the earlier fixes that the new design makes needless. The word *needless* went, because a replay showed agents using it to keep every one of them (the decision record).
+
+Every pair with the text before the change is a tie. The greenhouse is five short files with the unused readings beside them, so the design is easy to see with either text. No case got worse, in one run each. That is too few to show that the line is safe, and nothing here shows that it helps.
+
 
 ## Evaluation design (searchable domain terms under STE, issue #547)
 
