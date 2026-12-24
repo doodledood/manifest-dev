@@ -74,10 +74,7 @@ def test_the_draft_bullet_bounds_the_time_and_says_what_to_cut() -> None:
     assert "Before making the first draft, read `references/DRAFT.md`" in draft
     # A settled variant is the direction, so no line may read as refining it after.
     mechanics = _flat(DRAFT)
-    assert (
-        "the one their reaction settles on is the direction, so drop the rest"
-        in mechanics
-    )
+    assert "the one they pick is the direction, so drop the rest" in mechanics
     assert "continue with one" not in mechanics
 
 

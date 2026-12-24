@@ -62,16 +62,21 @@ project needs this sequence. You can take a Read straight to `/ticket-up`, or as
 can ask questions until the result that you want is clear.
 
 You own the outcome: what the work must give people, and what would make you reject it. The agent
-decides the way there: the look, the flow, the structure and the method. It tells you which choices
+decides the way there: the structure, the method and the details. It tells you which choices
 are its own, and one word from you changes them. A thing that you ask for stays until you let it go.
 When you want to make a choice yourself, say so.
+
+You pick how a new design looks. The agent first makes sure what the design must do for its users
+and for you. Then it shows you two or three prototypes. Each one gets that result as well as it can,
+in a different way. The agent recommends one, and you pick by your taste. It does not ask you about
+details, such as the place of a button.
 
 This rule is the same in `/figure-out`, `/define`, `/design` and `/write-goal`. These skills ask for
 what you did not say. They show you something rough when you can only judge by a look at it. They
 also check the beliefs below your aims, because a wrong belief gives a wrong result.
 
 You can also ask `/figure-out` only to interview you. It asks what you want, gives your answers back
-in a few lines, and stops. You can start a draft, a Manifest or a goal from those lines.
+in a few lines, and stops. You can start prototypes, a Manifest or a goal from those lines.
 
 To make an existing artifact better round by round toward a goal, use `/hillclimb` from the
 tools plugin. It runs the same three steps.
@@ -129,7 +134,7 @@ For example, delegate visual direction but retain acceptance of the rendered res
 | `/audit-state-machines` | Find each state machine in a codebase, check each one with a model, and get the bugs it finds. It does not change code. |
 | `/create-principles-skill` | Make or refresh a project skill that holds how your team wants one area of work done, such as design. Use `--user` for a personal skill across repositories. |
 | `/review-writing` | Review text against its style standards. |
-| `/design` | Get design direction for a page, app, document or other visual work. It asks what the work must give people, and it decides the look. |
+| `/design` | Get design direction for a page, app, document or other visual work. It asks what the work must give people. Then it shows you prototypes, and you pick one. |
 | `/review-design` | Review a design in the medium that it is for. |
 | `/check-pr` | Find if a pull request is ready to merge. It does not merge. |
 | `/manifest-dev-help` | Read this guide, or ask it a question. |

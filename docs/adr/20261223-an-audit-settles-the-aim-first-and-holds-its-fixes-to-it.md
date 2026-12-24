@@ -1,7 +1,7 @@
 # ADR: An audit settles what its scope is for first, and holds every fix to it
 
 ## Status
-Accepted
+Accepted; amended by 20261224-a-new-design-is-picked-from-prototypes-made-for-the-outcome-surfaces-v48: the prototype round shows two or three prototypes to pick from
 
 ## Area
 Design skills

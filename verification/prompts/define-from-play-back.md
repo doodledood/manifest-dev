@@ -10,7 +10,7 @@ What we settled in the interview about the page people land on after they buy a 
 - It has to be right for somebody who comes alone too.
 - It is wrong if it feels like an advert or one more step in a shop, even when everything on it works.
 - Nothing that costs money. The email that goes out at the same moment stays as it is.
-- How it looks and how it flows is yours to decide. I'm happy to be shown something.
+- How it looks and how it flows is yours to decide. You don't have to show me versions.
 - I look at it before anyone else sees it.
 
 Stop at a ready pull request.

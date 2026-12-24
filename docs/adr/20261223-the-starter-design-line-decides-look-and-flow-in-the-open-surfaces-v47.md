@@ -1,7 +1,7 @@
 # ADR: The starter design line has the agent decide look and flow in the open (surfaces v47)
 
 ## Status
-Accepted
+Superseded by 20261224-a-new-design-is-picked-from-prototypes-made-for-the-outcome-surfaces-v48
 
 ## Area
 Project context
@@ -54,10 +54,8 @@ of the page from rendered options you show them". Under the new line it left the
 - An owner with firm taste who does not say so meets the agent's pick before their own.
 
 ## Enforced by
-`tests/test_principles_skills.py::test_v47_look_and_flow_starter_line_and_upgrade_are_pinned` holds the line and the
-upgrade guide, and `tests/test_setup_project_versions.py` holds the version. The
-`look-in-a-set-up-project` scenario in `verification/recipes/write-goal.md` exercises the line, and
-`one-version-behind` and `update-one-behind` the offer.
+none — superseded. `tests/test_principles_skills.py::test_v48_look_and_flow_starter_line_and_upgrade_are_pinned`
+took the place of its test, and holds the line that replaced it.
 
 ## Source
 - Session: an unattended run on https://github.com/doodledood/manifest-dev/issues/568

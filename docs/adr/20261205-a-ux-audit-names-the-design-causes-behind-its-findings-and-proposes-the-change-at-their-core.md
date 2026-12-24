@@ -1,7 +1,7 @@
 # ADR: A UX audit names the design causes behind its findings and proposes the change at their core
 
 ## Status
-Accepted; amended by 20261205-surfaces-are-judged-against-the-intended-experience-first: the audit and the design review write down the intended experience first and judge findings and causes against it before general standards; each cause and core change is stated by what it breaks in that experience; amended by 20261223-an-audit-settles-the-aim-first-and-holds-its-fixes-to-it: the prototype round shows a rough version to react to, and nobody picks between variants
+Accepted; amended by 20261205-surfaces-are-judged-against-the-intended-experience-first: the audit and the design review write down the intended experience first and judge findings and causes against it before general standards; each cause and core change is stated by what it breaks in that experience; amended by 20261223-an-audit-settles-the-aim-first-and-holds-its-fixes-to-it: the prototype round shows a rough version to react to, and nobody picks between variants; amended by 20261224-a-new-design-is-picked-from-prototypes-made-for-the-outcome-surfaces-v48: the person picks from two or three prototypes again
 
 ## Area
 Design skills

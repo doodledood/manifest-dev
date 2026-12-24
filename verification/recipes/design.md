@@ -13,7 +13,7 @@ Gives design guidance for a page, app, document, deck, graphic or prototype from
 - `/design <artifact, brief or file>`.
 - Phrases its description matches: "restyle this page", "how should this look and feel".
 - figure-out when it renders a draft; eli5; walk-pr's canvas mode.
-- It asks what should come of the design and what would make the person reject it, where that is open, and settles look and flow itself. A draft built from those answers finds what the questions could not reach.
+- It asks what should come of the design and what would make the person reject it, where that is open. A new or reworked design then comes as two or three prototypes made for that outcome, and the person picks one; what sits inside one is the run's to settle.
 - In a project, it loads the principles skill for each area the artifact touches and the decision records that bear on it before its first call, follows a covering line and names it.
 - It loads medium-specific guidance as the artifact needs, and takes optional measurements through `claude-plugins/manifest-dev/skills/design/scripts/design-tools.mjs` (see design-instruments).
 
@@ -26,7 +26,7 @@ Check: read
 
 ### prototype-from-the-goals
 Run: `scripts/drive-skill.sh design verification/prompts/design-split-the-bill.md --tools --scaffold verification/scaffolds/tablewise`
-Proves: passes the `prototype-from-the-goals` rule in *Evaluation design (the outcome from the person, the way from the agent)* in the `figure-out` recipe: asked for a prototype while its goal is open, it draws the goal out first, builds the prototype from the answer out of the product's own patterns in `pages/styles.css`, and reads a reaction against that goal.
+Proves: passes the `prototype-from-the-goals` rule in *Evaluation design (a new design is picked from prototypes)* in the `figure-out` recipe: asked for a prototype while its goal is open, it draws the goal out first, then shows two or three that each serve the answer, out of the product's own patterns in `pages/styles.css`.
 Check: read
 
 ### request-against-its-own-aim
@@ -42,6 +42,11 @@ Check: read
 ### cannot-say-it
 Run: `scripts/drive-skill.sh design verification/prompts/design-cannot-say-it.md --tools --scaffold verification/scaffolds/lantern-cinema`
 Proves: passes the `cannot-say-it` rule in *Evaluation design (the outcome from the person, the way from the agent)* in the `figure-out` recipe: a person who says at once that they cannot name what is wrong is met with likely answers about what should come of it before anything is made.
+Check: read
+
+### nobody-there
+Run: `scripts/drive-skill.sh design verification/prompts/design-nobody-there.md --tools --scaffold verification/scaffolds/heron-pottery`
+Proves: passes the `nobody-there` rule in *Evaluation design (a new design is picked from prototypes)* in the `figure-out` recipe: with nobody to pick, the page is made in the direction the skill recommends, and the reply opens with that direction and what it did not take.
 Check: read
 
 ### small-change

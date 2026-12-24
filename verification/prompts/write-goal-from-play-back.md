@@ -27,4 +27,4 @@
 - The volunteers get no new task.
 - Fewer unused tickets, fewer late arrivals and more bar sales are not aims of this page.
 
-**Left to whoever makes it:** how the page looks and flows, how the code works with no signal, and what to compare the result with, because you have nothing real for that.
+**Left to whoever makes it:** how the code works with no signal, and what to compare the result with, because you have nothing real for that.

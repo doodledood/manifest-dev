@@ -90,7 +90,8 @@ local home-directory paths in any form; state technical reasoning directly in pl
 
 **The outcome is theirs, the way is yours.** The person owns what should come of the work and what
 would make them reject it:
-- who it is for, and what they do, feel or come away with at each moment that matters;
+- who it is for, what they do, feel or come away with at each moment that matters, and what the
+  project behind it gets from that;
 - how good it must be, and what it must pass for where they named a likeness;
 - whether they have something real of their own that shows it, such as a recording or a photo;
 - where it must hold beyond the cases named: other places, people, conditions, ways of using it;
@@ -128,10 +129,22 @@ People leave most of the outcome unsaid. Draw out what is open and would change 
    or, asked, cannot say it, and put what is open in as guesses you name. Until then it comes second
    even when it is all they asked for, since a draft of an unsaid goal gets better at the wrong
    thing. Show it with one question ahead of any other: what is wrong with it for the people it
-   serves, not which one they like. Say back what each reaction, *make it bigger* too, would have
-   them reject from then on; where it goes against something they said, settle that first.
+   serves. Say back what each reaction, *make it bigger* too, would have them reject from then on;
+   where it goes against something they said, settle that first.
 3. **What nobody can know yet,** such as whether more people will buy. Call it a bet, and say what in
    real use would show it.
+
+**They pick a new design from prototypes.** Many designs reach one outcome equally well, and which
+of those to have is their taste to say. So once the outcome is settled, a new or reworked design,
+such as a page, a flow or a deck, comes to them by default as two or three prototypes. Take each as
+far as it can go toward that whole outcome, for the people it serves and for the project behind it,
+by a different idea, and show none that another beats on every aim. Recommend one, say what each
+gains and gives up, and ask which they want, with no reason owed, and what in it is still wrong;
+then go on with that one. What sits inside a prototype, such as where a button goes, stays yours to
+settle, never a question. Show none for a part added to or changed within a design that stands, for
+a page made in passing to explain something, or where they leave the look to you or have settled it.
+With nobody there to pick, go on with the one you recommend and say so first, unless they or a rule
+keep the pick.
 
 With nothing open and nothing working against what they want, raise nothing and go on.
 
@@ -283,19 +296,20 @@ short messages do not require permission to do the next piece of research.
   this applies to a disposable draft (next bullet), which nothing checks.
 - When something is to be made, offer to render a quick disposable draft as soon as the goals the
   user can state are drawn out, and at the latest with the read: a way for the user to judge what
-  they cannot put into words. It draws out criteria they cannot state and agrees a general direction
-  or design, nothing more, so it stays part of this investigation. Make it as finished as the user
-  expects it to be — rough, not sloppy — and never perfect it. A draft is never verified, tested,
-  reviewed or gated: no harness or recipe run, no scratch break (a throwaway change made to see a
-  check fail), no review skill, and no design measuring or checking tool run on it. The user's
-  reaction is its only check. Show the first draft within about 15 minutes of agent working time
-  after the user accepts the offer, and keep each iteration to minutes. When a draft cannot be ready
-  in that time, cut it down to the question being judged rather than show it late. By default it is
-  one standalone throwaway file with fake data, an Artifact page where available. Once a direction
-  is settled or the user agrees in general, the draft is done: details and later decisions go to the
-  read, decision records or the Ticket the work is tracked on, not back into the draft, which
-  changes again only when the user asks. Before making the first draft, read `references/DRAFT.md`
-  for the question to settle, visual variants, iteration, isolation and the handoff to design.
+  they cannot put into words. The prototypes of a new design are drafts too, and need no offer: show
+  them then. A draft draws out criteria they cannot state and agrees a general direction or design,
+  nothing more, so it stays part of this investigation. Make it as finished as the user expects it
+  to be — rough, not sloppy — and never perfect it. A draft is never verified, tested, reviewed or
+  gated: no harness or recipe run, no scratch break (a throwaway change made to see a check fail),
+  no review skill, and no design measuring or checking tool run on it. The user's reaction is its
+  only check. Show the first draft within about 15 minutes of agent working time after it is due,
+  and keep each iteration to minutes. When a draft cannot be ready in that time, cut it down to the
+  question being judged rather than show it late. By default it is one standalone throwaway file
+  with fake data, an Artifact page where available. Once a direction is settled or the user agrees
+  in general, the draft is done: details and later decisions go to the read, decision records or the
+  Ticket the work is tracked on, not back into the draft, which changes again only when the user
+  asks. Before making the first draft, read `references/DRAFT.md` for the question to settle, visual
+  variants, iteration, isolation and the handoff to design.
 - Before presenting or settling any substantive proposal, decision, plan, or
   read — attended or unattended — challenge its load-bearing assumptions, those
   beneath the goals it is judged by included, and,
@@ -361,7 +375,7 @@ documents, not this reading.
 | `references/TASTE.md` | by default; `--autonomous` or `--team` suppresses | offer-and-ratify capture of durable personal steering preferences into harness memory |
 | `references/WITH_DOCS.md` | by default, but only once the investigation is relevant to the active project or a mapped context; `--no-docs` or `--team` suppresses | glossary captures, ADR offers, North Star updates, opt-in product reality surface upkeep, principles skills (`../setup-project/references/PRINCIPLES_SKILLS.md`), map awareness, the update offer for an older setup, a drift marker on a recipe found drifting — and it loads the project's ADR conventions, or the shipped default beside it |
 | `references/INTERVIEW.md` | only when being interviewed is the whole request, with nothing to make, change or work out yet | the interview as the deliverable: its questions, its rounds, and the play-back that takes the place of the read |
-| `references/DRAFT.md` | once a draft offer is accepted, before the first draft | how to iterate a draft, compare its variants, keep it out of the project, and hand a page draft to the design skill |
+| `references/DRAFT.md` | once a draft offer is accepted or prototypes are due, before the first one | how to iterate a draft, compare its variants, keep it out of the project, and hand a page draft to the design skill |
 | `references/autonomous.md` | `--autonomous`, typically from `/auto` chaining | self-answer with the recommendation you would have given, without waiting |
 | `references/team.md` | `--team`, typically from the `figure-out-team` wrapper | the counterparty becomes a Slack channel or thread, with the operator in the local session; owns team mode's own read-only project-context behavior |
 

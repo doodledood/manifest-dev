@@ -1,7 +1,7 @@
 # ADR: The person owns the outcome, and the agent owns the way
 
 ## Status
-Accepted
+Accepted; amended by 20261224-a-new-design-is-picked-from-prototypes-made-for-the-outcome-surfaces-v48: once the outcome is settled, the person picks a new or reworked design from two or three prototypes; what sits inside one stays the agent's
 
 ## Area
 define / figure-out
