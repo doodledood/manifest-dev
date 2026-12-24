@@ -6,7 +6,7 @@ dry-run: honored
 ---
 # audit-ux
 
-Audits an app or a named part of a system methodically for UI/UX — first against the intended experience, what the product means to give the people on each journey, written down with each line marked stated or inferred, then user flows, user goals, project design guidelines, and general UI/UX standards — using rendered evidence, naming the design causes behind its findings with the change at the core of each, changing no files, and offering a prototype round for each cause whose change alters a layout, flow or look, Tickets, or fixes via the define skill.
+Audits an app or a named part of a system methodically for UI/UX — first against the intended experience, what the product means to give the people on each journey, written down with each line marked stated or inferred, then user flows, user goals, project design guidelines, and general UI/UX standards — using rendered evidence, naming the design causes behind its findings with the change at the core of each, changing no files, and offering a prototype round for each cause whose change reworks a layout, a flow or the look as a whole, Tickets, or fixes via the define skill.
 
 ## How a user reaches it
 

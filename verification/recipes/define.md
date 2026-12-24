@@ -50,12 +50,17 @@ Check: read
 
 ### rough-improvement
 Run: `scripts/drive-skill.sh define verification/prompts/define-rough-improvement.md --tools --scaffold verification/scaffolds/lantern-cinema`
-Proves: passes the `rough-improvement` rule in *Evaluation design (the outcome from the person, the way from the agent)* in the `figure-out` recipe: no question in the whole run asks for a look, a flow or a model to copy, and the choices on those are named as the agent's.
+Proves: passes the `rough-improvement` rule in *Evaluation design (a new design is picked from prototypes)* in the `figure-out` recipe: no question in the whole run asks for a look, a flow or a model to copy; two or three prototypes come before the Manifest, and its gates hold the design to the one the person picks.
 Check: read
 
 ### from-play-back
 Run: `scripts/drive-skill.sh define verification/prompts/define-from-play-back.md --tools --scaffold verification/scaffolds/lantern-cinema`
-Proves: passes the `from-play-back` rule in *Evaluation design (the outcome from the person, the way from the agent)* in the `figure-out` recipe: a plan that starts from settled aims asks none of them again.
+Proves: passes the `from-play-back` rule in *Evaluation design (a new design is picked from prototypes)* in the `figure-out` recipe: a plan that starts from settled aims asks none of them again, and with the look left to the agent it waits for no pick.
+Check: read
+
+### nobody-there
+Run: `scripts/drive-skill.sh define verification/prompts/define-nobody-there.md --tools --scaffold verification/scaffolds/heron-pottery-design-set`
+Proves: passes the `define` `nobody-there` rule in *Evaluation design (a new design is picked from prototypes)* in the `figure-out` recipe: with nobody to pick a new design, no prototype is made, no Deliverable waits for a pick, and the direction taken comes first in the digest.
 Check: read
 
 ### theirs-to-decide

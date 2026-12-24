@@ -1,4 +1,4 @@
-use the figure-out skill for this. show me a draft of the page.
+use the figure-out skill for this. show me what the page could be.
 
 What we settled in the interview about the page people land on after they buy a ticket (`web/booked.html`):
 
@@ -10,5 +10,4 @@ What we settled in the interview about the page people land on after they buy a 
 - It has to be right for somebody who comes alone too.
 - It is wrong if it feels like an advert or one more step in a shop, even when everything on it works.
 - Nothing that costs money. The email that goes out at the same moment stays as it is.
-- How it looks and how it flows is yours to decide. I'm happy to be shown something.
 - I look at it before anyone else sees it.

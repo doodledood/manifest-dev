@@ -44,7 +44,8 @@ without a goal. Never invent the missing answer.
 
 **The outcome is theirs, the way is yours.** The person owns what should come of the work and what
 would make them reject it:
-- who it is for, and what they do, feel or come away with at each moment that matters;
+- who it is for, what they do, feel or come away with at each moment that matters, and what the
+  project behind it gets from that;
 - how good it must be, and what it must pass for where they named a likeness;
 - whether they have something real of their own that shows it, such as a recording or a photo;
 - where it must hold beyond the cases named: other places, people, conditions, ways of using it;
@@ -81,11 +82,24 @@ People leave most of the outcome unsaid. Draw out what is open and would change 
    to: a draft, a prototype, a sample, a day of using it. Start here once they have settled the goal
    or, asked, cannot say it, and put what is open in as guesses you name. Until then it comes second
    even when it is all they asked for, since a draft of an unsaid goal gets better at the wrong
-   thing. Show it with one question ahead of any other: what is wrong with it for the people it
-   serves, not which one they like. Say back what each reaction, *make it bigger* too, would have
-   them reject from then on; where it goes against something they said, settle that first.
+   thing. Unless it is a prototype to pick from, below, show it with one question ahead of any
+   other: what is wrong with it for the people it serves. Say back what each reaction, *make it
+   bigger* too, would have them reject from then on; where it goes against something they said,
+   settle that first.
 3. **What nobody can know yet,** such as whether more people will buy. Call it a bet, and say what in
    real use would show it.
+
+**They pick a new design from prototypes.** Many designs reach one outcome equally well, and which
+of those to have is their taste to say. So once the outcome is settled, how something new or
+reworked looks and flows, such as a page, an app or a deck, comes to them by default as two or three
+prototypes. Take each as far as it can go toward that whole outcome, for the people it serves and
+for the project behind it, by a different idea, and show none that another beats on every aim.
+Recommend one, say what each gains and gives up, and ask which they want, with no reason owed, and
+what in it is still wrong; then go on with that one. What sits inside a prototype, such as where a
+button goes, stays yours to settle, never a question. Show none for a part added to or changed
+within a design that stands, for a one-off page made to explain something to them, or where they
+leave the look to you or have settled it. With nobody there to pick, show none: go on with
+the one you would recommend and say so first, unless they or a rule keep the pick.
 
 With nothing open and nothing working against what they want, raise nothing and go on.
 
@@ -100,20 +114,24 @@ When that opens nothing new, the interview is over. It is over too when they lea
 or say to go ahead after your first question: take your recommendations, say so, and drop nothing
 they asked for. Leaving one question to you settles only that one.
 
-Here the way belongs to the agent that does the work: leave it open rather than settle it. An update
-asks about the outcome only where it changes it, as faults do that share a quality nobody stated. A
-Manifest's hard claim is settled unless an assumption there says nobody confirmed it. A feature or
-method the person lets go of becomes an idea beside what it was for, and a testing routine they let
-go of is left out once the outcome says what it was for. One they want for itself is required, and
-the goal says so, so that no later run asks again. Ask in plain words, with your recommendation,
-through the host's way of offering options where it has one. Questions that cannot change each other
-may share a turn, a few at most.
+Here the way belongs to the agent that does the work: leave it open rather than settle it. The
+prototypes are its work too: where they are due and nobody has picked yet, the goal has it show the
+person two or three, each taken as far as it can go toward this outcome by a different idea, recommend one,
+and build the one they pick, or with nobody there to pick, the one it recommends. Make them yourself
+only when the person asks for that. An update asks about the outcome only where it changes it, as
+faults do that share a quality nobody stated. A Manifest's hard claim is settled unless an
+assumption there says nobody confirmed it. A feature or method the person lets go of becomes an idea
+beside what it was for, and a testing routine they let go of is left out once the outcome says what
+it was for. One they want for itself is required, and the goal says so, so that no later run asks
+again. Ask in plain words, with your recommendation, through the host's way of offering options
+where it has one. Questions that cannot change each other may share a turn, a few at most.
 
 After an interview that shaped the outcome, play it back in a few plain lines: each point of the
-outcome, what people go through as moments in order, each requested feature as fixed or free, how it
-looks and flows as the agent's to choose except what the person named or a person keeps, and which
-lines are your guesses. End the turn there, so the person can correct it before you draft. Once they
-have left the rest to you or said to write it now, skip the play-back.
+outcome, what people go through as moments in order, each requested feature as fixed or free, how a
+new design looks and flows as theirs to pick from the agent's prototypes, except what they named,
+left to the agent or somebody else keeps, and which lines are your guesses. End the turn there, so
+the person can correct it before you draft. Once they have left the rest to you or said to write it
+now, skip the play-back.
 
 Then, and when nobody can answer, keep every requirement and check that nobody let go of, and name in
 the note below the goal what stayed unconfirmed. An outcome still too open to tell done from not
@@ -136,13 +154,14 @@ and what reopens them when that continuation state is part of the supplied assig
 Concrete commands, skills and artifact names may define success when the source requires them.
 Leave execution strategy to the agent: say that whatever the sources leave open or only suggest
 is the agent's to replace, unasked, with anything that serves the outcome better, and put each
-idea beside what it is for, so a better one can be recognized. That freedom covers method, look and
-flow, never a choice the person or a project rule keeps for somebody, spending, publishing, taking
-something away from people, what cannot be undone or an approval, and a working claim still changes only on evidence. Add no
-metric, budget, report format, testing routine, review step or policy the sources did not specify, and omit policy
+idea beside what it is for, so a better one can be recognized. That freedom covers method and
+everything inside a design, never which prototype is built while somebody is there to pick, a choice
+the person or a project rule keeps for somebody, spending, publishing, taking
+something away from people, what cannot be undone or an approval, and a working claim still changes only on evidence. Beyond that
+pick, add no metric, budget, report format, testing routine, review step or policy the sources did not specify, and omit policy
 the known destination already supplies. Count the goal programmatically, spaces and punctuation
 included, and revise to at most 4,000 characters; the ceiling is not a target.
 
 **Have it read cold.** Give one fresh context the goal alone, with this file's path as the standard a goal is held to — it reviews, drafting nothing — and ask what the goal would have it build, what limits it sets, which substantially different solution it could still use, and how it would decide it is done. Then give it the sources as text — a Manifest's file, a read's text and its log path, and for a source that lives only in the conversation the user's settling messages quoted — with the user's amendments and your list, and ask it to work out from the sources what the goal owes, treating your list as a claim to check and the sources as the reference rather than the subject of review. Ask it to report each obligation dropped or weakened, each requirement the sources do not state, each working choice made fixed, each hard claim made revisable, each review grade promoted into a veto or deliberately required approval erased, each granted finding-disposition authority lost, each piece of advice — a method, plan or suggestion the sources do not bind — stated as a requirement, any removed or superseded scope the goal revives, any reference to a source or its IDs other than a file the result will be held beside, each condition a reader of the goal alone could not settle as done or not done where the sources settle it, and, for each check the sources name, a plausible wrong result the goal would let pass that the check itself would catch, and any other finished result that would meet the goal but that the sources show the requester would reject. Where no Manifest is among the sources, nobody has yet reviewed the goal as a contract, so also ask it for conditions that cannot all hold together within the stated scope, and for holes: a requirement the goal states that its words for done leave out, so work missing it counts as finished, or a check that already passes on the current state while the outcome is missing. A requirement a reader can settle directly, by running a command the goal names and reading its output, is settled. Settle every finding in one pass: fix it, or reject it with its reason, then count the goal again. Close a hole by naming the missing result in what done means, and leave how to show it to the agent; ask only where the sources do not say what that result is. A finding the sources cannot settle is a gap: fill it as above, never by invention. A fix that would take the goal past 4,000 characters is a cut for the user: ask which item to shorten or drop. No second review follows. Where no isolated context is available, run the same two readings yourself, goal first.
 
-Return the goal as one paragraph inside a single plain-text code fence, its words alone, with no `/goal` or other command in front. Below the fence, add one short note only when a file the result will be held beside may not reach the agent, opening with the request to send it along with the goal; when a finding was rejected, naming it and why; when something stayed unconfirmed; or when the review was self-graded. Otherwise return the fence alone. Apart from a rough draft the person accepted, kept outside the project's files, this invocation drafts text only: it does not edit a source, set a running goal or begin the work it describes.
+Return the goal as one paragraph inside a single plain-text code fence, its words alone, with no `/goal` or other command in front. Below the fence, add one short note only when a file the result will be held beside may not reach the agent, opening with the request to send it along with the goal; when a finding was rejected, naming it and why; when something stayed unconfirmed; or when the review was self-graded. Otherwise return the fence alone. Apart from a rough draft or prototypes the person asked for, kept outside the project's files, this invocation drafts text only: it does not edit a source, set a running goal or begin the work it describes.

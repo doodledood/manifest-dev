@@ -584,20 +584,24 @@ def test_v46_dependency_minimization_starter_principles_and_upgrade_are_pinned()
             assert marker in text, f"{where} lost v46 upgrade marker {marker!r}"
 
 
-# Holds in part docs/adr/20261223-the-starter-design-line-decides-look-and-flow-in-the-open-surfaces-v47.md.
-def test_v47_look_and_flow_starter_line_and_upgrade_are_pinned() -> None:
-    """The design starter has the agent settle look and flow and name it, keeps the choice with an
-    owner who asks for it, and the v46 upgrade guide offers that change in place of the old line.
+# Holds in part docs/adr/20261224-a-new-design-is-picked-from-prototypes-made-for-the-outcome-surfaces-v48.md.
+def test_v48_look_and_flow_starter_line_and_upgrade_are_pinned() -> None:
+    """The design starter has the owner pick by taste between prototypes made for the settled
+    outcome, and the v47 upgrade guide offers that in place of the line that left it to the agent.
     """
-    old = "**Show rendered options for look and flow.**"
+    name = "**Show rendered options for look and flow.**"
+    replaced = "**Decide look and flow in the open.**"
     line = (
-        "Default side: **Decide look and flow in the open.** Settle the overall look and flow from "
-        "what the owner wants to come of the surface, list those choices so one word changes any "
-        "of them, and show a rendered draft to react to where the owner's taste matters"
+        f"Default side: {name} Settle first what a new or reworked surface must do for the people "
+        "who use it and for the project, then show the owner two or three prototypes, each taken "
+        "as far as it can go toward that by a different idea, with one recommended; the owner "
+        "picks one by taste, while what sits inside it, such as where a button goes, is settled "
+        "for them and listed"
     )
     kept = (
-        "Yields when the owner asks to choose, and for calls that change what people can do or "
-        "pay, which go to the owner."
+        "Yields for a part added to or changed within a design that stands, for a one-off page "
+        "made only to explain something, where the owner leaves the look to the agent, and where "
+        "nobody is there to pick, when the recommended one goes ahead; calls that change what people can do or pay still go to the owner."
     )
     references = ("setup-project", "references")
     for base in (
@@ -608,17 +612,18 @@ def test_v47_look_and_flow_starter_line_and_upgrade_are_pinned() -> None:
             (base / "starter-principles" / "design.md").read_text(encoding="utf-8")
         )
         where = base.relative_to(ROOT)
-        assert line in design and kept in design, f"{where} lost the v47 line"
-        assert old not in design, f"{where} still has the owner pick the look"
+        assert line in design and kept in design, f"{where} lost the v48 line"
+        assert replaced not in design, f"{where} still leaves the look to the agent"
         assert "Other side: **Follow the designer's specification.**" in design, where
         guide = flat(
-            (base / "upgrades" / "v46-to-current.md").read_text(encoding="utf-8")
+            (base / "upgrades" / "v47-to-current.md").read_text(encoding="utf-8")
         )
         for marker in (
-            old,
-            "**Decide look and flow in the open.**",
-            "An owner who would rather keep picking keeps the old line.",
-            "Do not offer areas the project lacks or declined as new in `v47`",
+            name,
+            replaced,
+            "An owner who would rather leave the look to the agent keeps the line they have.",
+            "leave out the `v47` offer to replace it",
+            "Do not offer areas the project lacks or declined as new in `v48`",
             "without writing any repository files",
         ):
             assert marker in guide, f"{where} upgrade guide lost {marker!r}"

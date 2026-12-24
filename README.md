@@ -33,7 +33,7 @@ Ask about the bug you keep putting off. When a term or a step is unclear, ask `/
 
 ## One piece of work
 
-**First, it works out what you mean.** Ask it to make or improve something, and `/figure-out` first asks what should come of it. It reads your code, finds the question that decides the work, and asks you only what the code can't answer, with its likely answer first. How the result looks and works is its to settle, and it tells you which choices it made.
+**First, it works out what you mean.** Ask it to make or improve something, and `/figure-out` first asks what should come of it. It reads your code, finds the question that decides the work, and asks you only what the code can't answer, with its likely answer first. For a new page or screen, it then shows you two or three prototypes that each reach that outcome in a different way, recommends one, and you pick. The details inside are its to settle, and it tells you which choices it made.
 
 **Then you agree what done means.** `/define` writes a Manifest: the intended result (Outcome), pieces of work (Deliverables), their acceptance claims (Acceptance Criteria), and rules across the work (Global Invariants). It separates your hard requirements from the agent's working targets and methods.
 

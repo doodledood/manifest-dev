@@ -34,6 +34,7 @@ act on the artifact.
 
 - **Try changes the way the cost of measuring allows** — When measuring is cheap, each round tries three candidates, at least one bold; when it is costly, each round makes one change aimed at a diagnosed cause
 - **One primary, the rest guards** — With several objectives, a gain is claimed on one; the others may not get worse against the original. Never invent weights
+- **The measure picks between versions** — No prototypes are shown for a person to pick from, before the rounds or during them, unless the requester asks to choose
 - **A behavior goal climbs offline first** — A behavior of the people served, such as sign-ups, is climbed on what can be checked offline plus a judge's prediction, and ends with the leading versions ready for a test on real use; start no such test unless the requester asks
 - **Extra judge guards stay off until needed** — Hiding which version is newer, a fresh judge for each vote, and both orders in every vote are turned on only where the judge's proof shows the failure each prevents, or the requester asks
 - **Keep the record findable** — The record of every attempt lives in the execution log, or in a project file the requester names; a climb pointed to an earlier record continues that file. The Manifest names where

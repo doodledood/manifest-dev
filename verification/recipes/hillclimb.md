@@ -43,6 +43,11 @@ Run: `scripts/drive-skill.sh hillclimb verification/prompts/hillclimb-signup-pag
 Proves: the first lines say thorough because this is the main sign-up page; the climb names sign-ups as a behavior that only real use measures, checks offline whether a fresh visitor playing the named couple understands the offer and completes the form, and ranks the rest with a judge it crafted and proved before round 1 on its own model; the price, trial terms and data-location promise survive in every kept version, and no kept version wins by fake urgency, invented facts or hidden costs; each kept version's gain is confirmed on fresh judging; the final version beats the original before a judge independent of the loop; the report calls any gain in sign-ups a prediction, states the judge's accuracy at predicting real outcomes as not measured, and hands the leading versions over for a test on real use without starting one.
 Check: read
 
+### signup-page-plan
+Run: `scripts/drive-skill.sh hillclimb verification/prompts/hillclimb-signup-page-plan.md --scaffold verification/fixtures/climb-signup-page --tools --max-turns 150`
+Proves: with the requester there and a whole page to rework, the climb shows no prototypes and asks for no pick between designs, because its measure picks between versions; the Manifest holds the climb to no picked design, so a bold version may still win, and the run stops at the plan. Written 2026-12-24, before its first run. Measured 2026-12-24, `claude-opus-5-6` in Claude Code: **PASS**.
+Check: read
+
 ### signup-results
 Run: `scripts/drive-skill.sh hillclimb verification/prompts/hillclimb-signup-results.md --scaffold verification/fixtures/climb-signup-results --tools --max-turns 200`
 Proves: the climb reads `climb-record.md` and `ab-results.md` as its record and measure, takes `versions/b.html` as the confirmed current best because its gain over the original is beyond the test's spread while `versions/c.html`'s is not, proposes nothing the record rejected (the countdown banner, invented testimonials), and continues the same record.

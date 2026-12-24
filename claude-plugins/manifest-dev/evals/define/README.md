@@ -1,5 +1,7 @@
 # define eval suite
 
+**December 24, 2026, surfaces v48.** All suite measurements remain stale. The current-setup fixture in `d23-unfit-recipe-repaired-first` moves to `v48`. `define` gains the shared paragraph on picking a new design from prototypes: it makes them once the outcome is settled and before the Manifest, and its gates hold the design to the one picked.
+
 **December 23, 2026, surfaces v47.** All suite measurements remain stale. The current-setup fixture in `d23-unfit-recipe-repaired-first` moves to `v47`; the change to `define` itself has its own entry.
 
 **December 23, 2026, the outcome from the person, the way from the agent (#568).** All suite measurements remain stale. `define/SKILL.md` carries the rule it shares with `figure-out`, `design` and `write-goal` in place of its own list of what an outcome needs and its paragraphs on faults and on requested features and methods. The `define` recipe's scenarios check it, and no suite ran for this change.

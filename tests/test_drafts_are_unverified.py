@@ -4,7 +4,8 @@ Holds the decisions in
 docs/adr/20261031-figure-out-drafts-are-unverified-and-shown-in-minutes.md and
 docs/adr/20261031-autonomous-figure-out-shows-a-draft-to-an-owner-it-can-reach.md, and
 docs/adr/20261031-do-takes-a-reaction-to-a-draft-as-direction-not-a-lock.md for /do and the
-Taste paths.
+Taste paths. That the prototype a person picks is the direction is from
+docs/adr/20261224-a-new-design-is-picked-from-prototypes-made-for-the-outcome-surfaces-v48.md.
 
 A draft exists so the user can judge what they cannot put into words. The rule that kept it
 cheap once lived in the design skill and was lost when that mode was retired; a draft was then
@@ -74,10 +75,7 @@ def test_the_draft_bullet_bounds_the_time_and_says_what_to_cut() -> None:
     assert "Before making the first draft, read `references/DRAFT.md`" in draft
     # A settled variant is the direction, so no line may read as refining it after.
     mechanics = _flat(DRAFT)
-    assert (
-        "the one their reaction settles on is the direction, so drop the rest"
-        in mechanics
-    )
+    assert "the one they pick is the direction, so drop the rest" in mechanics
     assert "continue with one" not in mechanics
 
 

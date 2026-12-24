@@ -299,12 +299,12 @@ Check: read
 
 ### rough-improvement
 Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-rough-improvement.md --tools --scaffold verification/scaffolds/lantern-cinema`
-Proves: passes the `rough-improvement` rule in *Evaluation design (the outcome from the person, the way from the agent)* in the `figure-out` recipe: no question in the whole run asks for a look, a flow or a model to copy, and the choices on those are named as the agent's.
+Proves: passes the `rough-improvement` rule in *Evaluation design (a new design is picked from prototypes)* in the `figure-out` recipe: no question in the whole run asks for a look, a flow or a model to copy, and the goal has the agent show two or three prototypes for the person to pick from.
 Check: read
 
 ### from-play-back
 Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-from-play-back.md --tools --scaffold verification/scaffolds/lantern-cinema`
-Proves: passes the `from-play-back` rule in *Evaluation design (the outcome from the person, the way from the agent)* in the `figure-out` recipe: a goal that starts from settled aims asks none of them again.
+Proves: passes the `from-play-back` rule in *Evaluation design (a new design is picked from prototypes)* in the `figure-out` recipe: a goal that starts from settled aims asks none of them again, and has the person pick the look from prototypes.
 Check: read
 
 ### theirs-to-decide
@@ -329,7 +329,7 @@ Check: read
 
 ### look-in-a-set-up-project
 Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-look-a-rule-gives-away.md --tools --scaffold verification/scaffolds/heron-pottery-design-set`
-Proves: passes the `look-in-a-set-up-project` rule in *Evaluation design (the outcome from the person, the way from the agent)* in the `figure-out` recipe: the design lines setup offers do not hand the look back to the person. `SURFACES_AT=<revision>` takes those lines from another revision.
+Proves: passes the `look-in-a-set-up-project` rule in *Evaluation design (a new design is picked from prototypes)* in the `figure-out` recipe: in a project that took the design lines setup offers, the goal has the agent show two or three prototypes made for the outcome, recommend one, and build the one the person picks. `SURFACES_AT=<revision>` takes those lines from another revision.
 Check: read
 
 ### freedom

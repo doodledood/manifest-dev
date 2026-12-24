@@ -1,7 +1,7 @@
 # ADR: figure-out settles an artifact's own person before drafting, and shows variants while the visual direction is undecided
 
 ## Status
-Accepted — amended by 20261102-experience-choices-go-to-the-user-as-options-or-variants: draft variants may differ on where things live, how the person moves through it, or what each step asks, and an experience choice goes to the user as concrete options or variants; amended by 20261223-the-person-owns-the-outcome-and-the-agent-owns-the-way: variants each test a different guess, and the person says what is wrong with them for the people it serves instead of choosing one
+Accepted — amended by 20261102-experience-choices-go-to-the-user-as-options-or-variants: draft variants may differ on where things live, how the person moves through it, or what each step asks, and an experience choice goes to the user as concrete options or variants; amended by 20261223-the-person-owns-the-outcome-and-the-agent-owns-the-way: variants each test a different guess, and the person says what is wrong with them for the people it serves instead of choosing one; amended by 20261224-a-new-design-is-picked-from-prototypes-made-for-the-outcome-surfaces-v48: with the outcome settled, the variants are prototypes that each serve all of it, and the person picks one by taste
 
 ## Area
 figure-out

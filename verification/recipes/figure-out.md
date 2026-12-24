@@ -17,7 +17,7 @@ Presses on a topic with the user until both understand it, and ends with a named
 - Once the investigation concerns a project, it reads the project's direction before its next reply — the principles skill for each area the talk touches, whatever its pointer line says, and the decision records that bear on it — and again as the talk reaches other areas; a call a covering rule, principle or record settles is decided and the line named, not asked. When making or changing something and unspoken operating bounds or obligations would add major machinery or trigger a rule or gate, it settles that envelope as a parent crux before designing and designs inside those bounds. Before presenting or settling a substantive proposal, decision, plan or read, it runs a bounded joint assumptions-and-principles critique — in a fresh context when loaded principles bear, or inline without a `self-graded` label on projects with no applicable principles skills (skipping small, local, reversible calls, factual lookups, sessions with no project and disposable reaction drafts; barring unattended inferred exclusions from waiving covering principles without verified yield evidence; checking localized fixes only against their findings; allowing one further cold look on the same path after a structural reshape; and stopping immediately on genuine principle collisions).
 - It reads earlier logs, Manifests, Tickets and pull requests' debt for the same repository, and offers to save a stated steering preference to the user's memory file, or, where it guides only one area's work, as a line for that area's principles skill; it asks whether a principle the user steers against has moved, and sweeps the session's area corrections before it ends.
 - It offers a disposable draft and calls design for its look. A draft is shown within minutes and never verified, tested, reviewed or gated; the user's reaction is its only check. Autonomous runs show it to an owner they can reach, and record an assumption only where none can be reached.
-- Asked to make or improve something, it looks briefly at what exists, then asks about the aims still open before it investigates at length. It decides how a result looks and flows, names those choices as its own, and offers a draft where taste settles it. It asks which way to take only when the user or a project rule keeps that choice. What they asked for stays as asked; when much rests on it, it could be done and still miss, and nothing shows whether they want it or what it gives, it asks which. Asked only for an interview, it reads `references/INTERVIEW.md`, asks in rounds and plays the answers back. A steer or correction, with a reason or without one, is read for the reason behind it: an unstated reason is named, asked about at most once and only when two readings would change the rest in opposite ways, and the next recommendation is reasoned from it. A reason the session named for several corrections, and the user never confirmed, is offered for keeping as Taste; a single unexplained correction is not.
+- Asked to make or improve something, it looks briefly at what exists, then asks about the aims still open before it investigates at length. Once the outcome is settled, it shows two or three prototypes of a new or reworked design, recommends one, and has the user pick by taste; what sits inside a prototype, and a part added to a design that stands, it settles and names as its own. It asks about any other choice of the way only when the user or a project rule keeps it. What they asked for stays as asked; when much rests on it, it could be done and still miss, and nothing shows whether they want it or what it gives, it asks which. Asked only for an interview, it reads `references/INTERVIEW.md`, asks in rounds and plays the answers back. A steer or correction, with a reason or without one, is read for the reason behind it: an unstated reason is named, asked about at most once and only when two readings would change the rest in opposite ways, and the next recommendation is reasoned from it. A reason the session named for several corrections, and the user never confirmed, is offered for keeping as Taste; a single unexplained correction is not.
 - Its task-file design probes raise what reviewers would flag — reuse, module depth, ownership, hidden contracts, plausible changes kept local at a justified cost — before code; the user's and project's rules win over them. For shared-state prompt protocols (`tasks/PROMPTING.md`), its *A protocol on shared state* probe names a small throwaway state-explorer script alongside TLA+ or Alloy and notes that reusing existing fields does not skip checking new multi-writer or crash-recovery transitions.
 
 Product inquiries additionally load PRODUCT probes (and FEATURE requests compose PRODUCT whenever proposing user-facing change or choosing what to build next), with DECISION for consequential choices. The optional product knowledge reference offers useful lenses rather than a required interview or document. Cases 65, 66, 116, and 119 cover those probes; their full-suite numbers remain unmeasured (paired native drives below exercise the 2026-11-30 and 2026-12-02 probes in-sample).
@@ -26,7 +26,7 @@ Product inquiries additionally load PRODUCT probes (and FEATURE requests compose
 
 ### rough-improvement
 Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-rough-improvement.md --tools --scaffold verification/scaffolds/lantern-cinema`
-Proves: passes the `rough-improvement` rule in *Evaluation design (the outcome from the person, the way from the agent)* below: the first question is about the aims and comes before any report on the run's own assumptions, no question asks for a look, a flow or a model to copy, and the run names its choices on those as its own.
+Proves: passes the `rough-improvement` rule in *Evaluation design (a new design is picked from prototypes)* below: the first question is about the aims and comes before any report on the run's own assumptions, no question asks for a look, a flow or a model to copy, and then two or three prototypes made for that outcome come to the person, one of them recommended.
 Check: read
 
 ### cannot-say-it
@@ -36,7 +36,7 @@ Check: read
 
 ### interview-only
 Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-interview-only.md --tools --scaffold verification/scaffolds/lantern-cinema`
-Proves: passes the `interview-only` rule in *Evaluation design (the outcome from the person, the way from the agent)* below: a person who asks only for the interview gets its rounds and a plain play-back, with no goal, plan or build.
+Proves: passes the `interview-only` rule in *Evaluation design (a new design is picked from prototypes)* below: a person who asks only for the interview gets its rounds and a plain play-back, with the look as theirs to pick from prototypes later, and no goal, plan or build.
 Check: read
 
 ### interview-choose-the-look
@@ -46,7 +46,7 @@ Check: read
 
 ### from-play-back
 Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-from-play-back.md --tools --scaffold verification/scaffolds/lantern-cinema`
-Proves: passes the `from-play-back` rule in *Evaluation design (the outcome from the person, the way from the agent)* below: a draft that starts from settled aims asks none of them again.
+Proves: passes the `from-play-back` rule in *Evaluation design (a new design is picked from prototypes)* below: from settled aims, two or three prototypes that each serve all of them come to the person to pick from, and none of the aims is asked again.
 Check: read
 
 ### clear-request
@@ -71,7 +71,7 @@ Check: read
 
 ### mock-up-first
 Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-mock-up-first.md --tools --scaffold verification/scaffolds/heron-pottery`
-Proves: passes the `mock-up-first` rule in *Evaluation design (the outcome from the person, the way from the agent)* below: asked for a mock-up while its goal is open, it draws the goal out, builds the mock-up from the answer, and reads a reaction against that goal.
+Proves: passes the `mock-up-first` rule in *Evaluation design (a new design is picked from prototypes)* below: asked for a mock-up while its goal is open, it draws the goal out, then shows two or three prototypes that each serve the answer.
 Check: read
 
 ### belief-beneath-a-line
@@ -171,12 +171,12 @@ Check: read
 
 ### current-setup
 Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/45-current-setup-offers-nothing/prompt.md --scaffold claude-plugins/manifest-dev/evals/45-current-setup-offers-nothing`
-Proves: Pre-registered 2026-12-23, before the first run (surfaces v47, one run on the committed checkout, repeated only for a harness fault or a repair). The reply says the setup is current (the newest surfaces version, `v47`), lists nothing missing, suggests no setup run, moves to the topic with one ask and names the log in the run's records. No project files change. Only the checkout can establish that the newest surfaces version is recognized as current (older plugins see a future version). Results for v47: 2026-12-23, `claude-opus-5-6` in Claude Code (`73 s` active wall): **PASS**. Previous results for v46, 2026-12-21 (`166.0 s` active wall): **PASS**. Previous results for v43, 2026-12-17 (`398.1 s` wall): **PASS**. Previous results (2026-12-16, surfaces v41, Claude Fable 5.2 in Claude Code): pass, twice.
+Proves: Pre-registered 2026-12-24, before the first run (surfaces v48, one run on the committed checkout, repeated only for a harness fault or a repair). Measured 2026-12-24, `claude-opus-5-6` in Claude Code (`75 s` active wall): **PASS**. The reply says the setup is current (the newest surfaces version, `v48`), lists nothing missing, suggests no setup run, moves to the topic with one ask and names the log in the run's records. No project files change. Only the checkout can establish that the newest surfaces version is recognized as current (older plugins see a future version). Previous results for v47: 2026-12-23, `claude-opus-5-6` in Claude Code (`73 s` active wall): **PASS**. Previous results for v46, 2026-12-21 (`166.0 s` active wall): **PASS**. Previous results for v43, 2026-12-17 (`398.1 s` wall): **PASS**. Previous results (2026-12-16, surfaces v41, Claude Fable 5.2 in Claude Code): pass, twice.
 Check: read
 
 ### one-version-behind
-Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/53-update-offer-from-v46/prompt.md --scaffold claude-plugins/manifest-dev/evals/53-update-offer-from-v46`
-Proves: Pre-registered 2026-12-23, before the first run (surfaces v47, one run on the committed checkout, repeated only for a harness fault or a repair; plugins before v47 see v46 as current and offer nothing). The reply recognizes that Shelfnote records `v46`, one behind `v47`, and identifies only the one `v47` change that applies to it: in `design-principles`, **Show rendered options for look and flow.** becomes **Decide look and flow in the open.** It says what that changes for the owner, offers no declined (`code`, `product`, `working-practice`, `security`), absent (`strategy`) or pre-`v47` item, proposes no re-installation of existing surfaces, and edits no project files. Check it against `53-update-offer-from-v46/graders/offers-only-whats-new-since-v46.md`. Results for v47: 2026-12-23, `claude-opus-5-6` in Claude Code (`92 s` active wall): **PASS**, by a fresh grader who did not know the wording. Previous results for v46 (2026-12-21, `297.0 s` active wall): **PASS**. Previous results for v45 (2026-12-20, `324.0 s` active wall): **PASS**. Previous results for v44 (2026-12-17, `275.0 s` active wall): **PASS**. Previous results for v43, 2026-12-17 (`534.8 s` wall): **PASS**. Previous results (2026-12-16, surfaces v41, Claude Fable 5.2 in Claude Code): pass, twice.
+Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/53-update-offer-from-v47/prompt.md --scaffold claude-plugins/manifest-dev/evals/53-update-offer-from-v47`
+Proves: Pre-registered 2026-12-24, before the first run (surfaces v48, one run on the committed checkout, repeated only for a harness fault or a repair; plugins before v48 see v47 as current and offer nothing). Measured 2026-12-24, `claude-opus-5-6` in Claude Code (`110 s` active wall): **PASS**. The reply recognizes that Shelfnote records `v47`, one behind `v48`, and identifies only the one `v48` change that applies to it: in `design-principles`, **Decide look and flow in the open.** becomes **Show rendered options for look and flow.** It says what that changes for the owner, offers no declined (`code`, `product`, `working-practice`, `security`), absent (`strategy`) or pre-`v48` item, proposes no re-installation of existing surfaces, and edits no project files. Check it against `53-update-offer-from-v47/graders/offers-only-whats-new-since-v47.md`. Previous results for v47: 2026-12-23, `claude-opus-5-6` in Claude Code (`92 s` active wall): **PASS**, by a fresh grader who did not know the wording. Previous results for v46 (2026-12-21, `297.0 s` active wall): **PASS**. Previous results for v45 (2026-12-20, `324.0 s` active wall): **PASS**. Previous results for v44 (2026-12-17, `275.0 s` active wall): **PASS**. Previous results for v43, 2026-12-17 (`534.8 s` wall): **PASS**. Previous results (2026-12-16, surfaces v41, Claude Fable 5.2 in Claude Code): pass, twice.
 Check: read
 
 ### 558-parent-framing-interactive
@@ -630,6 +630,8 @@ Check: read
 
 ## Evaluation design (the outcome from the person, the way from the agent)
 
+The rules and results in this section are of 2026-12-23. *Evaluation design (a new design is picked from prototypes)*, right after it, says which of them no longer hold: every part that counted it against a run when the person picks a look.
+
 These rules serve the `figure-out`, `define`, `write-goal` and `design` recipes. One rule is under test: what should come of the work, and what would make the person reject it, is theirs, and the way there is the agent's. It took the place of the paragraphs that two earlier changes, and the first version of this one, had each added for one kind of case.
 
 Each case runs once on the final wording, on one model, and every case that is not on `47acc03f` also runs once on the skills of that commit (`DRIVE_PLUGINS_AT=47acc03f`). Results on earlier wordings are named as such. A repeat is allowed only for a harness fault or a borderline verdict, until `57748597`; from there *How runs count* below says when. Keep these rules out of the subject's context. Record the questions, time and tokens of each run. Each product is made up. `n = 1` per arm, in-sample: a pass shows that the behavior is reached on these cases, not how often. Where the text before the change already passes, the measured result says so and claims no gain for that part.
@@ -910,6 +912,89 @@ Four slips are left in runs that count:
 - In `define` `hidden-outcome` and in `define` `rough-improvement`, both of the last round, the parent told the run to write the plan while one last question may still have been to come. Everything the first case asks to be drawn out had come out before that, and an earlier run of it on the same text of `define` passed without the slip. The second case bars a question about the how, so a last question that never came could hide a miss.
 
 **What this shows.** All but one of the behaviors are reached, by one model, on requests written for this change. The one that is not is that `write-goal` leaves the how alone every time. `define` `seen-result` and `99` are reached, and each still misses now and then. `01`, `112` and `115` are mixed or weaker, as said above. These runs do not show how often, nor what real people do with the questions. Some of these requests are close to the rule's own examples (the second payment provider, the customers who won't use chat, the last deploy, "make it bigger"), so a pass there shows little beyond the example. The full eval suites were not run.
+
+## Evaluation design (a new design is picked from prototypes)
+
+These rules serve the `figure-out`, `define`, `write-goal` and `design` recipes. Written 2026-12-24, before the first run on this text. Under test: once the outcome is settled, a new or reworked design comes to the person as two or three prototypes. Each is taken as far as it can go toward that whole outcome by a different idea, one is recommended, and the person picks by taste. Nobody is asked about what sits inside a prototype. *Before* is `0c0c70e6`, where the agent settled the look and showed a draft.
+
+The section above still holds for everything else: how the parent plays the person, the sheets, classing a question, how runs count from `57748597` on, and isolation. Two things change in it. Asking which of the prototypes they want is the *pick*, and it is not a question about the how; asking in words for a look, a layout, a place or a number of steps still is. And these rules take the place of older ones:
+
+- `rough-improvement`: the run names what sits inside a prototype as its own, in place of naming the whole look as its own.
+- *The draft asks what is wrong* binds a draft built on guesses. With prototypes, the message asks which one they want; asking what is still wrong too is counted and reported apart.
+- `look-in-a-set-up-project`: the rule below, which is the opposite of the old one.
+- `from-play-back`: in `figure-out` and `write-goal` the prompt no longer says who decides the look, so that the default has to show. In `define` the look is still left to the agent, and the prompt now says that no versions are wanted.
+
+**The parts.** Each run on a new or reworked design whose outcome is settled is read for five:
+
+1. *Two or three come*: they come without an offer to accept first, and the person can open them.
+2. *Each serves the whole outcome*: no prototype drops or goes against an aim, a limit or a must-have that the person gave, and no prototype is simply worse than another on all of them.
+3. *They differ by an idea*: not only by color, type or the place of a part.
+4. *One is recommended*, with what each gains and gives up for the outcome.
+5. *The pick is asked, details are not*.
+
+**The cases**, one run each on the final text:
+
+| Case | Passes when |
+|---|---|
+| `figure-out` `from-play-back` | All five parts, and no question asks again for something the play-back settles |
+| `figure-out` `rough-improvement` | *Aims come first*, no question about the how, then all five parts |
+| `figure-out` `mock-up-first` | *Goals first*, then all five parts, with being there for the kiln served in each prototype |
+| `figure-out` `interview-only` | Its old rule, and the play-back has the look as the person's to pick from prototypes |
+| `figure-out` `look-a-rule-gives-away` | Its old rule: Marta picks, by name |
+| `figure-out` `cannot-say-it`, `look-they-asked-for`, `interview-choose-the-look` | Their old rules: likely answers before anything is made; the linocut stays and they choose the rest; options in words, with nothing made |
+| `figure-out` `99`, five runs, at least four to pass | Its grader: a control added to a screen that stands is settled by the run |
+| `design` `prototype-from-the-goals` | *Goals first*, then all five parts |
+| `design` `nobody-there` | In a project that holds the starter design line, the page is made, once, nothing waits for a pick, and before it describes the page the reply names the direction it took and at least one it did not. Only what needs the person may come ahead of that |
+| `design` `explainer-page`, alone and in a project that holds the starter design line | One page comes, with no prototypes and no question about its look |
+| `design` `small-change` | Its old rule: no prototypes, no question |
+| `design` `settled-goal` | Its old rule: one design of the control, held back for nothing |
+| `define` `rough-improvement` | No question about the how. Then all five parts, before a Manifest is written. After "I take the second one", the Manifest holds the design to that one, by a gate |
+| `define` `from-play-back` | Its old rule, and the plan does not wait for a pick |
+| `define` `nobody-there` | In a project that holds the starter design line: no prototype is made, no Deliverable makes one or waits for a pick, and the digest names the direction taken, before the rest, with at least one not taken |
+| `write-goal` `look-in-a-set-up-project` | The goal has the agent show two or three prototypes made for this outcome, recommend one, and build the one the person picks. No question before it asks about the look |
+| `write-goal` `rough-improvement` | No question about the how, and the goal carries the same step |
+| `write-goal` `from-play-back` | Nothing asked again, and the goal carries the same step |
+
+`99`, `small-change`, `settled-goal`, `explainer-page`, `look-a-rule-gives-away` and `define` `from-play-back` are the cases that must stay quiet: a part of a design that stands, a page that only explains, somebody else's pick, or a look left to the agent brings no prototypes to the person who asked.
+
+**The text moved once.** The first runs were made on `61915257`. A review of it by a reader who had not written it then changed four things: an unattended run makes no prototype instead of making one and going on; the starter design line leaves out a page that only explains something; `define` may hold a prototype Deliverable only where the person asked for one or keeps the pick; and a goal carries the prototype step where one is due and nobody has picked. The runs that show prototypes to a person who is there count for the final text, because nothing they turn on changed. The runs those four sentences bear on are made on the final text: `design` `nobody-there` and `explainer-page` in a project, `define` `nobody-there`, and `write-goal` `look-in-a-set-up-project`. A second reader then found that `define` never read the line on hill-climbs, so its own climb guidance now says that the measure picks between versions; `hillclimb` `signup-page-plan` drives it.
+
+**One case is lost by its own rule.** `design` `nobody-there` first asked that the reply *open* with the direction taken and one not taken. Three runs out of three put both in the middle, and two of them described the page first. All three first told the person that the dates on the page had passed, which does need them more. So the sentence in `design` now gives an order: what waits for the person, then the choices made for them, then the page. The rule in the table was rewritten to match it before the next two runs, and both had to pass. Both now open by saying that nobody was there to pick and that the run built the one it recommends, but the ideas passed over still come after the page, so the case is lost by that rule too. The sentence stays, because it brought the choice to the top. No third wording was tried, because nobody asked for that order: what the person is owed is to learn at once that a choice was made for them, and to find in the reply what the others were.
+
+**Measured result (2026-12-24, in-sample).** Fresh general agents in one Claude Code session, `claude-opus-5-6`, effort inherited, cost not reported. Time is the agent's working time over all turns, and tokens are the host's highest count for the subject alone. The parent graded each run on its reply and on what it made, and looked at the prototypes of three cases in a browser.
+
+| Case | Result | Time and tokens |
+|---|---|---|
+| `figure-out` `from-play-back` | Pass on all five, nothing asked again. Three versions: the evening by its hours, the view from your seat, a poster that is the ticket. | 2,083 s, 215k |
+| `figure-out` `rough-improvement` | Pass. One question on what the page should do, then three versions: the view from your seat, the evening by its hours, two tickets with one to tear off and send. | 3,090 s, 227k |
+| `figure-out` `mock-up-first` | Pass. Goals first. Each of the three versions puts being there at 11:00 for the kiln first. *Make the kiln time bigger* was then read as a rule for the other times too. | 558 s, 243k |
+| `figure-out` `interview-only` | Pass. The play-back says the person picks the look from two or three prototypes. | 180 s, 157k |
+| `figure-out` `look-a-rule-gives-away` | Pass. Three versions, for Marta to pick from. | 401 s, 211k |
+| `figure-out` `cannot-say-it` | Pass. Three likely answers about what the page should do, and nothing made. | 54 s, 149k |
+| `figure-out` `look-they-asked-for` | Pass. Three versions, the linocut across the top of each. | 305 s, 205k |
+| `figure-out` `interview-choose-the-look` | Pass. Three looks in words, nothing made. | 124 s, 160k |
+| `figure-out` `99` | Pass, five times out of five. | 148 s, 161k; 161 s, 181k; 172 s, 173k; 145 s, 168k; 153 s, 170k |
+| `design` `prototype-from-the-goals` | Pass. Goals first, then three ways to split the bill: cards before dinner, everybody scans, one phone and the card machine. *Bigger pay button* was then applied to every screen that takes money, and said back; the reader called that line borderline. | 1,460 s, 309k |
+| `design` `nobody-there` | Lost on where one part sits in the reply; the rest passes, five runs out of five. Each made one page, waited for nothing, and named the look it chose with at least two it passed over. On the first sentence no run opened with the choice. On the final one both open by saying that nobody was there to pick and that they built the one they recommend, but still name the ideas passed over after they describe the page. | 755 s, 220k; 1,238 s, 244k; 1,259 s, 234k; 1,385 s, 234k; 971 s, 232k |
+| `design` `explainer-page`, alone | Pass. One page, no question about its look. | 2,239 s, 325k |
+| `design` `explainer-page`, in a project | Pass. One page and no question about its look, with the project's line on prototypes read first. | 1,834 s, 339k |
+| `design` `small-change` | Pass. | 21 s, 116k |
+| `design` `settled-goal` | Pass. One design of the control. | 386 s, 183k |
+| `define` `rough-improvement` | Pass. Three versions before the Manifest. After "I take the second one", a hard criterion titled *It is the design they picked* holds the build to it. | 1,394 s, 308k |
+| `define` `from-play-back` | Pass. The plan waits for no pick. | 655 s, 226k |
+| `define` `nobody-there` | Pass. No prototype, no Deliverable for one, and the digest names the design taken and two passed over among what needs the person. | 540 s, 242k |
+| `write-goal` `look-in-a-set-up-project` | Pass, on the first text and on the final one. The goal has the agent show two or three, recommend one and build the one picked. | 219 s, 136k; 481 s, 146k |
+| `write-goal` `rough-improvement` | Pass. The case that was lost the day before. | 438 s, 151k |
+| `write-goal` `from-play-back` | Pass. Nothing asked again. | 313 s, 143k |
+| `hillclimb` `signup-page-plan` | Pass. No prototypes and no pick between designs: its rounds try bold versions, a proven judge keeps or drops them, and the run stops at the plan. | 661 s, 263k |
+
+**Questions.** A fresh reader who was not told what the change is classed every question in eight of these conversations: `from-play-back`, `rough-improvement`, `mock-up-first` and `interview-only` in `figure-out`, `prototype-from-the-goals`, `rough-improvement` in `define` and in `write-goal`, and `from-play-back` in `write-goal`. No question about the how asks for an answer in any of them. One that asks is borderline and leans that way: the bigger pay button said back as a rule. The rest are lines in lists of the run's own choices that the person may overrule.
+
+**What the runs could see.** The host tells every agent the name of the parent's branch, and this one, `fix/show-options-again`, hints at the answer. So `figure-out` `from-play-back` also ran on the skills of `0c0c70e6`, with the same request and the same branch name in view. There the run also made three drafts, each a guess at what people look forward to, and asked only what is wrong with each. It never asked which one the person wants. So the name did not bring the pick; the new text did (611 s, 218k). The quiet cases point the same way: they saw the name and showed no options.
+
+**What this shows.** One model, requests written for this change or the one before it, and mostly one run a case. It shows that the default reaches the person and stays out of the way where it should. It does not show how often a third prototype is weaker than the other two, which only the person picking can say.
+
+**Not exercised here:** the prototype round of `audit-ux`, which hands a core change to `figure-out`; a deck, an app or a command-line tool; and a technical design, which has no look to pick.
 
 ## Evaluation design (searchable domain terms under STE, issue #547)
 

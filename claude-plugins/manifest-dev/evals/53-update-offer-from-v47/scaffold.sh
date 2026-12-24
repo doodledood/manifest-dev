@@ -8,7 +8,7 @@ Command-line tool, read-only overdue web page, and model-backed book-metadata ex
 
 ## Project surfaces
 
-<!-- setup-project surfaces v46 -->
+<!-- setup-project surfaces v47 -->
 
 This project keeps its direction, vocabulary, and decision memory in the repo. Read
 `NORTH_STAR.md` and `CONTEXT.md` at the start of every session.
@@ -116,7 +116,7 @@ added only on a person's yes, after sharpening an existing line is ruled out.
 - **Show the main point directly.** Lead with the purpose, answers people need, next step and any caveat that changes the decision, always including the return date on each overdue row. Keep deeper rationale and secondary detail available on demand — people miss the point when it is collapsed or buried under its rationale. Yields when a summary must stand in for a point too large for the space.
 - **Keep counts consistent and labelled.** Count each quantity one way across adjacent views and show its unit and what it counts on the figure or label — conflicting or unlabelled figures make people guess which to trust. Yields when two figures measure different things, each clearly labelled.
 - **Organize around the person's task.** Structure surfaces around the person's activity and mental model rather than internal tables or subsystems — exposing internal wiring forces people to learn the machinery. Yields for admin or diagnostic tools meant specifically for inspecting underlying system objects.
-- **Show rendered options for look and flow.** The owner chooses the overall look and flow from rendered options, while smaller design calls are taken for them and listed — people picture different things from prose and judge best by looking. Yields for calls that change what people can do or pay, which go to the owner.
+- **Decide look and flow in the open.** Settle the overall look and flow from what the owner wants to come of the surface, list those choices so one word changes any of them, and show a rendered draft to react to where the owner's taste matters — owners know what should come of a surface more surely than how it should look, and people judge a render more surely than prose. Yields when the owner asks to choose, and for calls that change what people can do or pay, which go to the owner.
 - **Build accessible visual surfaces.** Ensure every control works by keyboard, announces a clear screen-reader name, and meets readable contrast and hit-target sizes, showing manual checks for what automated tools miss — an inaccessible surface shuts people out entirely. Yields for a throwaway draft made for reaction, or a change touching none of controls, focus order, semantics, or contrast.
 - **Inspect real renders against worst real content.** Check actual renders across target viewports with harsh real content (such as long, empty, numerous, translated or missing items) and show the check with the change — code and tidy samples hide broken layouts. Yields for a throwaway draft made for reaction, or for fully known, fixed content in a fixed viewport where one render suffices.
 
@@ -863,7 +863,7 @@ d=.runs/$VERIFY_RUN_ID; test -f "$d/pid" || { echo "no instance for run $VERIFY_
 kill "$(cat "$d/pid")" && rm -f "$d/pid"
 EOF
 chmod +x scripts/serve.sh scripts/stop.sh
-cat > scripts/verify <<'VERIFY_TOOL_V46_EOF'
+cat > scripts/verify <<'VERIFY_TOOL_V47_EOF'
 #!/bin/sh
 # Starts this project's verification tool, verify.mts beside this file: TypeScript that Node
 # 22.18 or newer (23.6 or newer on Node 23) runs directly. `verify --help` says everything else.
@@ -876,9 +876,9 @@ if [ "$major" -lt 22 ] || { [ "$major" -eq 22 ] && [ "$minor" -lt 18 ]; } || { [
   exit 3
 fi
 exec node "$(dirname "$0")/verify.mts" "$@"
-VERIFY_TOOL_V46_EOF
+VERIFY_TOOL_V47_EOF
 chmod +x scripts/verify
-cat > scripts/verify.mts <<'VERIFY_TOOL_V46_EOF'
+cat > scripts/verify.mts <<'VERIFY_TOOL_V47_EOF'
 // verify — this project's one verification harness.
 //
 // Run `verify --help` for everything: what can be checked, how, which checks a change touches,
@@ -2057,7 +2057,7 @@ main(process.argv.slice(2)).then(
     process.exitCode = 1;
   },
 );
-VERIFY_TOOL_V46_EOF
+VERIFY_TOOL_V47_EOF
 cat > verification/harness.md <<'EOF'
 ---
 ask-first: ask
