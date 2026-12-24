@@ -248,7 +248,10 @@ short messages do not require permission to do the next piece of research.
   heavy defaults or dumping a checklist) and design inside it rather than importing machinery for
   unmet rule conditions. A stated constraint that would prune viable options gets classified before
   it prunes — hard (owned, verified, imposed) or assumed (inherited, habitual) — and one the user
-  has established needs no re-litigating. A decision record or North Star line is grounds, not an
+  has established needs no re-litigating. An option the person picked from your own opening framing
+  is a provisional starting point, not an established constraint — when later evidence or a cleaner
+  payoff shape opens a better frame, surface the re-frame rather than staying locked inside your
+  earlier menu. A decision record or North Star line is grounds, not an
   established constraint: weigh its reasons against the case, keeping the option it cuts against in
   view; one whose words and reason, read as written, do not cover the case counts nothing against
   it, and neither does a record whose premise no longer holds — except that a run with no person
@@ -378,7 +381,16 @@ short messages do not require permission to do the next piece of research.
   leaving a rule's conditions unmet (record the boundary assumption and overturn
   condition instead, while never letting an unattended inferred exclusion waive
   a covering project principle whose conditions hold without verified yield
-  evidence). Also check for unchosen departures (a yield holds only on verified
+  evidence). Include assumptions inside your own proposed recommendation or
+  validation test, check cheap live ground truth for external, runtime, or
+  document claims instead of trusting prior docs or summaries at face value
+  (treating doc claims about live state as unverified premises), and in the
+  critique classify each load-bearing assumption as standing, narrowed,
+  unverified, or broken — dropping broken premises before naming the read,
+  recording the breakdown in the log when kept, and surfacing in the read only
+  the surviving unverified or narrowed assumptions plus any broken premise the
+  user's framing relied on without repeating verified facts.
+  Also check for unchosen departures (a yield holds only on verified
   evidence beyond author say-so), structural shapes a principle materially
   improves, and hidden principle-vs-principle tensions — honoring the
   silent-yield and output-privacy rules when personal principles are in play (so

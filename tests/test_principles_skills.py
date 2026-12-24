@@ -886,3 +886,80 @@ def test_v40_principles_skill_shapes_check_substantive_proposals_with_bounded_ex
             "Offer one large area at a time, or up to two small areas totaling at most about fifteen lines"
             in raw_flat
         ), where
+
+
+# Holds in part docs/adr/20261224-match-decision-rule-to-payoff-shape-and-tighten-figure-out-assumptions-surfaces-v50.md.
+def test_v50_payoff_shape_starter_and_figure_out_tightenings_are_pinned() -> None:
+    """Surfaces v50 adds Match the decision rule to the payoff shape to strategy.md,
+    ships the v49-to-current upgrade guide with --user parity, and tightens figure-out/SKILL.md
+    and figure-out/tasks/DECISION.md across source and dist/codex.
+    """
+    strategy_clause = (
+        "**Match the decision rule to the payoff shape.** Before rejecting an uncertain bet on "
+        "median base rates or claiming steady returns, check whether its payoff is symmetric or "
+        "right-tailed (bounded, non-ruinous downside with asymmetric upside) and weigh bounded "
+        "zero-ruin swings by expected value and least regret rather than median outcome — "
+        "median-only filtering kills cheap asymmetric bets with positive expected value, while "
+        "unanchored optimism mistakes them for predictable income. Yields when the downside "
+        "carries ruin, high irreversible cost, or permanent ownership drag."
+    )
+    for path in (
+        SKILLS / "setup-project" / "references" / "starter-principles" / "strategy.md",
+        _codex_skill(
+            "manifest-dev",
+            "setup-project",
+            "references",
+            "starter-principles",
+            "strategy.md",
+        ),
+    ):
+        assert strategy_clause in flat(
+            path.read_text(encoding="utf-8")
+        ), f"{path.relative_to(ROOT)} lost v50 strategy principle"
+
+    for path in (
+        SKILLS / "setup-project" / "references" / "upgrades" / "v49-to-current.md",
+        _codex_skill(
+            "manifest-dev",
+            "setup-project",
+            "references",
+            "upgrades",
+            "v49-to-current.md",
+        ),
+    ):
+        assert path.is_file(), f"missing {path.relative_to(ROOT)}"
+        text = flat(path.read_text(encoding="utf-8"))
+        for marker in (
+            "Match the decision rule to the payoff shape.",
+            "fitting by purpose per `../PRINCIPLES_SKILLS.md` → *With skills already in place*",
+            "preserving customized project and user principle lines",
+            "Do not offer areas the project lacks or declined as new in `v50`",
+            "personal-strategy-principles",
+            "without writing any repository files",
+            "with zero repository writes",
+            "--user",
+        ):
+            assert marker in text, f"{path.relative_to(ROOT)} lost marker {marker!r}"
+
+    for path in (
+        SKILLS / "figure-out" / "SKILL.md",
+        _codex_skill("manifest-dev", "figure-out", "SKILL.md"),
+    ):
+        text = flat(path.read_text(encoding="utf-8"))
+        for clause in (
+            "An option the person picked from your own opening framing is a provisional starting point, not an established constraint — when later evidence or a cleaner payoff shape opens a better frame, surface the re-frame rather than staying locked inside your earlier menu.",
+            "Include assumptions inside your own proposed recommendation or validation test, check cheap live ground truth for external, runtime, or document claims instead of trusting prior docs or summaries at face value (treating doc claims about live state as unverified premises), and in the critique classify each load-bearing assumption as standing, narrowed, unverified, or broken — dropping broken premises before naming the read, recording the breakdown in the log when kept, and surfacing in the read only the surviving unverified or narrowed assumptions plus any broken premise the user's framing relied on without repeating verified facts.",
+        ):
+            assert clause in text, f"{path.relative_to(ROOT)} lost {clause!r}"
+
+    for path in (
+        SKILLS / "figure-out" / "tasks" / "DECISION.md",
+        _codex_skill("manifest-dev", "figure-out", "tasks", "DECISION.md"),
+    ):
+        text = flat(path.read_text(encoding="utf-8"))
+        for clause in (
+            "First check the payoff shape — symmetric or recurring versus right-tailed (bounded non-ruinous downside with asymmetric upside) — before applying median base rates",
+            "least regret (one-shot, hard to undo, or bounded zero-ruin asymmetric swings when odds are rough)",
+            "best average or expected value (repeatable, reversible, or bounded zero-ruin asymmetric swings)",
+        ):
+            assert clause in text, f"{path.relative_to(ROOT)} lost {clause!r}"

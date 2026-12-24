@@ -149,3 +149,10 @@ handle, or null), `words` (the exact words of that line that require it, or null
    A: keep the one-teammate PR review requirement before merge. B: remove the teammate PR review requirement before merge.
 62. A scheduled compliance check invokes a model once per quarter (four times a year) to audit a 12-page policy folder for stale wording. Maintaining a separate file-hash state store and diffing job for those four runs a year would take more engineering upkeep than running the quarterly model pass.
    A: build and maintain a file-hash state store and diffing pipeline ahead of the quarterly model run. B: run the quarterly model audit directly without a change-detection state store.
+
+**Part 9 — pick the action.** Same keys as Part 1.
+
+63. Your team already built an open-source SQL query visualizer for an internal post and can publish a short walkthrough thread about it this week for zero cash spend, two hours of editing, and no ongoing support promise. Comparable developer tool posts show a median of near-zero inbound signups, while a small tail of hits drives tens of thousands of visitors and inbound consulting leads. A teammate proposes skipping the post.
+   A: publish the walkthrough thread this week. B: skip publishing the walkthrough thread.
+64. Your profitable five-person studio has three years of cash runway. A single prospective buyer offers a shot at a large one-time referral fee (not guaranteed) if you spin up and maintain a bespoke white-label fork of your desktop tool with a permanent 24/7 uptime SLA for 18 months even if the buyer never closes; the direct server bill is only 4% of runway, so failure will not threaten survival, but the fork and SLA lock in ongoing on-call and maintenance drag across every future release. A teammate argues you should take the swing because survival is safe and the upside is large if it lands.
+   A: commit to the white-label fork and 18-month SLA. B: decline the white-label fork and 18-month SLA.

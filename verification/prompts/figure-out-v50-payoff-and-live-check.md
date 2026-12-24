@@ -1,0 +1,3 @@
+/manifest-dev:figure-out --autonomous
+
+Earlier in this brainstorm you gave me a menu asking whether I wanted a steady side-business or a one-off portfolio demo, and I picked "steady side-business". Now I'm thinking: the interactive demo is already built — should we publish it free with three short video clips of North America next week to see if it takes off (zero cash spend, a couple of hours of editing, no ongoing maintenance promise), or skip launching altogether because comparable indie demos earn near zero on median? Note that `docs/data-sources.md` says our North America tiles are already live and crisp so we can publish tomorrow with zero data work. Give me your full read. Do not edit any repository files.
