@@ -371,7 +371,7 @@ REVIEW_CONVERGENCE_CLASS: dict[tuple[str, str], tuple[str, ...]] = {
     ),
     ("manifest-dev", "review-code/references/code-bugs.md"): (
         "bounded, when an accepted contract is supplied, by what that contract and its operating"
-        " model owe (Actionability Filter #5)",
+        " model owe",
         "neither a repair commit's wording nor a defensive guard beyond that contract widens what"
         " the contract owes",
     ),

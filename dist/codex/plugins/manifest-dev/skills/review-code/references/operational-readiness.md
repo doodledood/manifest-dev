@@ -1,87 +1,27 @@
 # Operational-readiness review
 
-Find changes that look acceptable in code review but will fail, degrade, or become unsafe when deployed, retried, scaled, rolled back, or run in CI.
+Find changes that look sound in isolated code review but will fail, degrade, or become unsafe when deployed, retried, scaled, rolled back, or run in CI.
 
 **The question for every change: "What happens after this ships and the runtime starts applying pressure?"**
 
-## Trigger surface
+## Trigger surface and lenses
 
-Focus on changes touching runtime/deploy surfaces: infrastructure, environment/config files, secrets, auth/public exposure, migrations, workers, queues, cron, retries, background jobs, observability, CI, expensive tests, performance-sensitive paths, external service clients, or operational runbooks.
+Focus on code in scope (changed code in diff-based review, or all specified files under explicit-path review) touching runtime or deploy surfaces: infrastructure, environment/config files, secrets, auth/public exposure, migrations, workers, queues, cron, retries, background jobs, observability, CI, expensive tests, performance-sensitive paths, external service clients, or runbooks. Skip ordinary application logic unless it alters one of those surfaces.
 
-Skip ordinary application logic unless it changes one of those operational surfaces.
+- **Deployment & Environment Wiring** — missing env vars/secrets/flags/permissions across environments, stage/prod override mistakes, public vs. internal exposure mismatches, unaccounted deploy ordering/provisioning, or rolling-deploy rollback incompatibility.
+- **Data & Migration Safety** — migrations/backfills/schema changes incompatible across rolling deploys, non-idempotent rerunnable jobs/scripts, partial-failure corruption, or cleanup leaving orphaned dependent resources.
+- **Asynchrony, Retries & Background Work** — workers/queues/cron/webhooks unsafe under retry, replay, concurrency, or duplicate delivery; ad-hoc delays instead of runtime scheduling primitives; missing ack/failure semantics; or long-running work on request paths.
+- **Runtime Cost, Scale & CI** — N+1 or per-item external IO on production-scale paths, unbounded memory/FD/connection/process growth, or CI/test changes adding unnecessary flakiness, sleeps, or broad slow sweeps.
+- **Observability & Operability** — new failure modes lacking logs, metrics, traces, stable error codes, or correlation IDs (workflow/job/request/env); error handling hiding operational context or destabilizing grouping; missing runbook/deploy notes where human action is required.
 
-## What to inspect
+## Evidence bar and orthogonality
 
-### Deployment & Environment Wiring
+Every finding must name the concrete runtime condition (deploy order, missing config, retry/duplicate event, rollback, scale path, CI run, or operator task), the specific failure mode grounded in code/config/deploy evidence, and an actionable mitigation — never generic "may be slow" or "could be risky". Honor authorized risk acceptances from their source, verifying claimed conditions against the evidence rather than taking an author preference as acceptance.
 
-- Required environment variables, secrets, feature flags, permissions, or config entries missing from one or more runtime environments
-- Stage/prod/dev config inheritance or override mistakes
-- Public vs internal endpoint exposure mismatches
-- Manual provisioning, deploy ordering, or service dependency steps not accounted for
-- Rollback incompatibility: old and new versions cannot safely coexist during a rolling deploy
+Pure static-analysis security belongs to security review, speculative performance without a scale path is out of scope, and ordinary code bugs, API mismatches, or structural debt belong to their owning dimensions.
 
-### Data & Migration Safety
+## Severity and report additions
 
-- Migrations, backfills, schema changes, or data shape changes that are not forward/backward compatible during deploy
-- Non-idempotent jobs or scripts that may be rerun by deploy/retry automation
-- Partial-failure paths that leave durable state inconsistent
-- Cleanup/removal work that forgets dependent resources
+Use `SKILL.md`'s shared ladder and report format. Demonstrated rollout, retry, cleanup, or environment failures are High or Critical by consequence, even in narrower conditions; a clear must-fix observability, runbook, or CI gap is Medium; operational polish and nits are Low.
 
-### Asynchrony, Retries & Background Work
-
-- Workers, queues, cron, webhooks, or scheduled jobs that are not safe under retry, replay, concurrency, or duplicate delivery
-- Delay/scheduling handled in ad hoc code when the runtime already provides a scheduling primitive
-- Missing acknowledgement/failure semantics that can drop or duplicate work
-- Long-running work added to request paths instead of async runtime
-
-### Runtime Cost, Scale & CI
-
-- N+1 calls or per-item external IO on paths that run at production scale
-- Memory, file descriptor, connection, or process growth in long-running processes
-- CI/test changes that materially slow or destabilize the pipeline without necessity
-- Expensive polling, sleeps, or broad test commands where targeted checks would verify the change
-
-### Observability & Operability
-
-- New failure modes without logs, metrics, traces, stable error codes, or grouping that lets operators diagnose them
-- Error handling that hides operationally important context or creates noisy/unstable grouping
-- Missing operational breadcrumbs for retries, workflow IDs, job IDs, external request IDs, or environment identity
-- Runbook or deployment notes missing when the change requires human action to operate safely
-
-## Actionability filter
-
-Before reporting an operational risk, it must pass ALL criteria:
-
-1. **In scope** — In diff-based review, report only operational risks introduced or affected by this change. In explicit path review, pre-existing risks are valid.
-2. **Concrete failure mode** — Name the runtime condition and outcome: deploy order, missing config, duplicate event, rollback, scale, CI path, or operator action that fails.
-3. **Evidence-backed** — Cite code, config, docs, deployment files, tests, or established neighboring patterns. Do not report generic "may be slow" or "could be risky" concerns.
-4. **Operationally meaningful** — The risk affects deployment, production safety, data durability, security exposure, operability, CI reliability, or runtime cost enough to change behavior.
-5. **Fixable in context** — Provide a specific mitigation: config addition, idempotency guard, generated/runtime primitive, migration sequence, targeted check, observability field, or rollout note.
-6. **Authorized trade-off** — Honor an applicable requirement or risk acceptance from its authorized source. An author's documented preference alone is not acceptance; check its claimed conditions and mitigation against the evidence. A failure beyond the accepted bounds remains reportable.
-
-## Out of scope (belongs to a sibling dimension)
-
-Do NOT report on:
-
-- Pure security analysis beyond operational exposure/config evidence → belongs to security review
-- Style, naming, or formatting unless they obscure an operationally important contract
-- Speculative performance improvements without a concrete scale path
-
-**Rule of thumb:** If the issue needs the phrase "after deploy", "under retry", "during rollback", "at production scale", "in CI", or "for operators" to explain why it matters, it belongs here. If it is just wrong code, wrong API usage, or messy structure, route to the neighboring dimension.
-
-## Severity calibration
-
-Use the shared ladder. Demonstrated rollout, retry, cleanup or environment failures are High or Critical by consequence, even in narrower conditions. A clear must-fix observability, runbook or CI quality gap is Medium. Operational polish or nits of any kind are Low.
-
-## Dimension-specific report fields
-
-Beyond the shared report skeleton, each finding for this dimension should make the operational scenario explicit:
-
-- **Category**: Deployment & Environment Wiring | Data & Migration Safety | Asynchrony, Retries & Background Work | Runtime Cost, Scale & CI | Observability & Operability
-- **Runtime Condition**: the concrete deploy/retry/rollback/scale/CI/operator condition that triggers it
-- **Failure Mode**: what fails or degrades
-- **Evidence**: code/config/docs/pattern evidence
-- **Impact**: who/what is affected
-- **Recommended fix**: the specific mitigation
-
-If no risks pass the filter, the report should say so and briefly state which operational surfaces were checked.
+Include **Category** (`Deployment & Environment Wiring | Data & Migration Safety | Asynchrony, Retries & Background Work | Runtime Cost, Scale & CI | Observability & Operability`), **Runtime Condition**, **Failure Mode**, and **Evidence** on each finding.

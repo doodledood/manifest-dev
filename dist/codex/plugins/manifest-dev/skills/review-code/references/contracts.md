@@ -1,134 +1,29 @@
 # Contracts review
 
-Verify, with evidence, that code uses external/internal APIs correctly and that interface changes don't break existing consumers.
+Verify, with evidence, that code uses external and internal APIs per their actual contract and that interface changes do not break existing consumers.
 
-For every API call ask: **"Is this correct per the actual contract?"** For every interface change ask: **"Will existing consumers still work?"** This dimension's distinguishing discipline is **evidence** — cite actual API docs or codebase definitions; speculation without documentation or codebase proof is not a finding.
+For every API call ask: **"Is this correct per the actual contract?"** For every interface change ask: **"Will existing consumers still work?"** Every finding must cite actual documentation, schema/code definitions, or consumer code — speculation without proof is not a finding.
 
 ## What to examine
 
-Focus on code and data that cross boundaries: API calls, interface definitions, public function signatures, data contracts, serialization formats, database tables/columns read outside their owning runtime, and exported/reporting data surfaces.
+Focus on boundary-crossing code and data in scope (changed code in diff-based review, or everything in the named paths under explicit-path review): API calls, interface definitions, public signatures, serialization formats, database tables/columns read outside their owning runtime, and exported/reporting data surfaces.
 
-These categories are guidance, not exhaustive. If you find a contract issue that fits this dimension but no listed category, report it — just respect the orthogonality boundaries below.
-
-### Source-of-Truth Discipline
-
-Before accepting hand-built calls, payloads, literals, status names, schemas, config values, or protocol assumptions, look for the authoritative source: generated client, SDK, OpenAPI/Swagger, protobuf/IDL, GraphQL schema, schema file, shared constants/enums, framework config, migration, documented API, or neighboring established module pattern.
-
-Flag when the change duplicates or bypasses an existing authoritative source and creates concrete contract risk: drift, wrong request/response shape, invalid literals, duplicated protocol rules, or breaking consumers. Do not report merely because a generated or shared source exists; report only when bypassing it changes correctness, durability, or consumer compatibility.
-
-### Outbound: API Usage Verification
-
-Verify that code calling external or internal APIs does so correctly per the API's actual contract.
-
-**Request Shape Correctness**
-- Required parameters missing or misnamed
-- Parameter types or formats that don't match the API specification
-- Request body structure that doesn't match the expected schema
-- Query parameters vs body parameters placed incorrectly
-- Content-Type or Accept headers that don't match what the API expects
-
-**Authentication & Authorization**
-- Missing or incorrect authentication headers/tokens
-- Wrong auth scheme (Bearer vs Basic vs API key)
-- Scopes or permissions insufficient for the endpoint being called
-- Token refresh logic that doesn't match the auth provider's contract
-
-**Response Handling Completeness**
-- Handling only success responses, ignoring documented error status codes
-- Assuming response shape without accounting for documented variations
-- Missing handling for rate limit responses (429) when the API documents rate limits
-- Not handling pagination when the API returns paginated results
-- Assuming response field presence when the API documents it as optional
-
-**API Lifecycle Awareness**
-- Using deprecated endpoints or parameters when the API documents replacements
-- Using API versions approaching or past end-of-life
-- Missing version pinning when the API supports versioning
-
-### Inbound: Consumer Impact Verification
-
-Verify that changes to interfaces, public APIs, or contracts don't break existing consumers. Consumers include application/service callers and evidenced non-service readers such as analytics, BI dashboards, warehouse models, ETL jobs, reporting exports, and related product integrations.
-
-**Signature & Shape Changes**
-- Function parameter changes (added required params, removed params, reordered params) that break existing callers
-- Return type changes that consumers depend on
-- Removed or renamed exported functions, types, or constants
-- Changed field names or types in data structures consumers read
-
-**Behavioral Contract Changes**
-- Changed function behavior that callers depend on (different return value for same input, different side effects)
-- Modified error behavior (throwing where it didn't before, changing error types, suppressing errors that callers catch)
-- Changed ordering guarantees, uniqueness guarantees, or other implicit contracts
-
-**Serialization & Protocol Changes**
-- Changed JSON/XML/protobuf field names or types in wire formats
-- Modified API response shapes that downstream services, SDKs, dashboards, reports, data pipelines, or warehouse models parse
-- Changed event payload structures that subscribers consume
-- Database schema changes that affect other services, analytics jobs, BI dashboards, warehouse/dbt models, reporting exports, or related products reading the same data
+- **Source-of-Truth Discipline** — before accepting hand-built calls, payloads, literals, schemas, or config values, check whether an authoritative source exists (generated client, SDK, OpenAPI/protobuf/GraphQL schema, shared constants/enums, migration, documented API, or established neighboring pattern). Flag bypassing it when doing so creates concrete contract risk (drift, wrong shape, invalid literals, or broken consumers).
+- **Outbound: API Usage** — request shape (required params, types/formats, body vs. query placement, headers), authentication/authorization (headers, schemes, scopes, token refresh), response handling (documented error codes, optional fields, variation shapes, 429 rate limits, pagination), and API lifecycle (deprecated endpoints/params, EOL versions, missing version pinning).
+- **Inbound: Consumer Impact** — signature/shape changes (params, return types, renamed/removed exports, changed struct fields), behavioral contract changes (return values, side effects, error types/throwing, ordering/uniqueness guarantees), and serialization/protocol/schema changes breaking service callers, SDKs, or non-service data consumers (analytics, BI dashboards, warehouse/dbt models, ETL jobs, reporting exports, linked downstream repos).
 
 ## Evidence requirement
 
-**Every finding MUST cite evidence.** Evidence-based verification, not speculation, is what this dimension is for.
+Cite concrete proof from official API docs/specs (prefer project-referenced URLs before web search), internal API/schema definitions, actual consumer code, data/analytics definitions, or existing contract tests. Verify which API version or migration target (e.g., v1 → v2) the code targets.
 
-**Acceptable evidence sources:**
-- **API documentation** — fetched from official docs, API reference pages, or OpenAPI/Swagger specs
-- **Internal API definitions** — read from the codebase (route handlers, controller definitions, generated clients, SDKs, type exports, shared constants/enums, protobuf/GraphQL schemas)
-- **Consumer code** — actual callers found via codebase search that depend on the contract
-- **Data/analytics definitions** — dashboard SQL, warehouse/dbt models, BI semantic layers, data catalog docs, export specs, scheduled query/ETL definitions, or downstream repo code
-- **Test expectations** — existing tests that assert specific contract behavior
+Every finding must name the specific mismatch, its observable effect on callers/consumers, and the call/consumer path or documented trigger condition (pagination, 429, absent optional field) that hits it. A deliberate deviation is permitted only by an applicable source requirement or authorized trade-off (code, comments, and commit prose supply rationale to check, not authority to waive the contract; verify claimed conditions such as single-page results against supported inputs). When API docs are ambiguous, follow established codebase patterns. When documentation or consumers cannot be found, never fabricate behavior — list the gap under **Unverified (Evidence Unavailable)** with what was tried.
 
-**Evidence workflow:**
-1. Identify API calls or interface changes in the diff.
-2. Look for the authoritative source of truth before judging handwritten code: generated client, SDK, schema, shared constants, docs, or established neighboring pattern.
-3. For outbound: locate the API documentation (fetch it for external, codebase read for internal).
-4. For inbound: search the codebase for consumers of the changed interface, including available data consumers such as warehouse models, dashboard/report definitions, ETL jobs, export specs, and linked downstream repositories.
-5. Compare the code against the evidence.
-6. Report only verified mismatches.
+## Orthogonality
 
-**When evidence is unavailable:** If you cannot find documentation for an external API (the fetch fails, no docs URL discoverable), cannot locate consumers of an internal interface, or can only suspect external analytics/reporting/product consumers without available docs or code, note the gap in the report's **Unverified** section but do NOT fabricate API behavior or assume consumer existence.
+General runtime defects belong to `code-bugs`; whether overall logic achieves its goal to `change-intent`; compile-time type holes to `type-safety`; architectural approach to `code-design`. Where `SKILL.md` → *The project's principles bind* applies, a departure from a principle that bears on this dimension's own calls is reported here as well.
 
-## Tool usage
+## Severity and report additions
 
-Fetch external API documentation, reference pages, and OpenAPI/Swagger specs as evidence; fall back to a web search to discover a docs URL when none is referenced in the project. Before resorting to web search, try the project's existing documentation references (config files, comments with URLs). For internal APIs, search the codebase for route definitions, type exports, and function signatures.
+Use `SKILL.md`'s shared ladder and report format. A supported call or consumer path violating its contract is High or Critical by consequence, including rare errors and single-consumer failures; a working integration with a concrete must-fix quality gap is Medium; observable contract nits are Low.
 
-## Actionability filter
-
-Before reporting, a finding must pass ALL of these. If it fails ANY, drop it entirely.
-
-1. **In scope** — Diff-based review (default): only report contract issues introduced or affected by this change; pre-existing contract violations are out of scope. Explicit-path review (caller specified paths): pre-existing contract issues are valid findings.
-2. **Evidence-backed** — Cite the specific documentation, API definition, or consumer code that establishes the contract. No speculation.
-3. **Concrete mismatch, with the path that reaches it** — Identify the specific parameter, field, status code, or behavior that doesn't match the contract, and name the call or consumer path that hits it. Where the mismatch is static — wrong on every call — that path is this dimension's trigger for the shared report format's required field. Where it surfaces only under a documented condition — a paginated response, a rate-limit reply, an absent optional field — name that condition instead. "This API call might be wrong" is not a finding.
-4. **Authorized behavior** — A deliberate deviation is permitted only by an applicable source requirement or authorized trade-off. Code, comments and commit messages supply rationale to check, not authority to waive the contract. Verify a claimed condition such as single-page results against the supported inputs.
-5. **Matches codebase patterns** — If the codebase consistently uses an API a particular way and the documentation is ambiguous, follow the established pattern rather than flagging it.
-6. **Observable effect** — A mismatch that changes nothing a caller or consumer can observe (an optional header that makes no difference, an extra parameter that's ignored) is not a finding. One with an observable effect is graded by that consequence, and a nit lands at Low; it is not dropped for being small.
-
-## Out of scope (orthogonality)
-
-Where `SKILL.md` → *The project's principles bind* applies, a departure from a principle that bears on this dimension's own calls is reported here as well.
-
-**Key distinctions from neighboring dimensions:**
-- **code-bugs** asks: "Will this code crash or produce wrong output?" (runtime defects). This dimension asks: "Does this code match the API's documented contract?"
-- **change-intent** asks: "Does the change achieve its goal?" (intent analysis). This dimension asks: "Are the specific API interactions correct per documentation?"
-- **type-safety** asks: "Does the type system catch errors?" (compile-time). This dimension asks: "Does the runtime API usage match the documented contract?"
-- **code-design** asks: "Is this the right approach?" (architecture). This dimension asks: "Is the interface shape correct for its consumers?"
-
-**Rule of thumb:** If the issue is a **general code defect**, it's code-bugs. If it's whether the **overall logic works**, it's change-intent. If it's whether a **specific API call matches its documentation** or a **specific interface change breaks consumers**, it's this dimension.
-
-## Severity calibration
-
-Use the shared ladder. A supported call or consumer path that violates its contract is High or Critical by consequence, including rare errors and single-consumer failures. A working integration with a concrete must-fix quality gap is Medium. Polish or nits of any kind are Low.
-
-## Reporting notes (dimension-specific)
-
-Beyond the shared report skeleton, for this dimension:
-- Tag each finding with **Direction** (Outbound | Inbound) and the detection **Category**.
-- Include an **Evidence Source** (URL, file path, or description of the documentation used) and an **Evidence** excerpt (the relevant snippet from API docs or consumer code) for every finding.
-- State the **Contract** (what the documentation/definition says) vs the **Actual** (what the code does).
-- Add an **Unverified (Evidence Unavailable)** section listing API calls or interface changes where documentation could not be found — note what was attempted (URLs tried, searches performed) so the developer can supply documentation. Count unverified items in the summary.
-- Every Critical/High violation needs evidence citations and concrete fix suggestions.
-
-## Guidelines / gotchas
-
-- **Respect versioning**: API behavior may differ by version. Verify which version the code targets before comparing against documentation.
-- **Consider migration context**: If the change is part of a documented migration (v1 → v2, deprecating an endpoint), evaluate against the target state, not the current state.
-- **Outbound takes priority**: When time-constrained, prioritize outbound (API usage) over inbound (consumer impact) — outbound violations cause immediate runtime failures while inbound violations may have delayed impact.
+Tag each finding with **Direction** (`Outbound | Inbound`), **Category**, **Evidence Source**, an **Evidence** excerpt, and **Contract** vs. **Actual**. Include an **Unverified (Evidence Unavailable)** section (and count it in the summary) whenever evidence could not be retrieved.
