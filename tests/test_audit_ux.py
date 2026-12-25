@@ -7,8 +7,10 @@ of each while keeping small fixes, builds no draft during the audit, and offers 
 for each cause whose change reworks a layout, flow or look, Tickets that keep a person's decision on
 a core change open, or fixes through define.
 
-Holds docs/adr/20261129-a-tools-wrapper-audits-an-apps-ui-and-ux.md and
-docs/adr/20261205-a-ux-audit-names-the-design-causes-behind-its-findings-and-proposes-the-change-at-their-core.md.
+Holds docs/adr/20261129-a-tools-wrapper-audits-an-apps-ui-and-ux.md,
+docs/adr/20261205-a-ux-audit-names-the-design-causes-behind-its-findings-and-proposes-the-change-at-their-core.md,
+and in part
+docs/adr/20261225-audit-ux-honors-explicit-prototype-requests-while-staying-draft-free-by-default.md.
 """
 
 from __future__ import annotations
@@ -37,7 +39,8 @@ def _split_brief(text: str) -> str:
     return text.split(marker, 1)[1]
 
 
-# Holds docs/adr/20261129-a-tools-wrapper-audits-an-apps-ui-and-ux.md.
+# Holds docs/adr/20261129-a-tools-wrapper-audits-an-apps-ui-and-ux.md and in part
+# docs/adr/20261225-audit-ux-honors-explicit-prototype-requests-while-staying-draft-free-by-default.md.
 def test_wrapper_runs_autonomous_figure_out_with_docs_off_and_forwards_no_log() -> None:
     text = WRAPPER.read_text(encoding="utf-8")
     invoke = re.search(r"Invoke the `figure-out` skill\b[^.]*\.", text)

@@ -231,6 +231,7 @@ def test_figure_out_and_define_do_not_take_a_draft_reaction_as_taste() -> None:
     )
 
 
+# Holds in part docs/adr/20261225-existing-surface-prototypes-include-today-and-toggleable-subtle-change-markers.md.
 def test_existing_surface_prototypes_include_today_and_subtle_change_toggle() -> None:
     design = _flat(SKILLS / "design" / "SKILL.md")
     draft = _flat(DRAFT)

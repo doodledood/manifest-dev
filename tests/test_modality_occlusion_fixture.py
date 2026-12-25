@@ -1,5 +1,8 @@
 """The modality, occlusion, dark-mode, and narrow-parity fixture renders its four planted defects cleanly.
 
+Holds in part
+docs/adr/20261225-conditional-design-and-review-guidance-for-modality-parity-dark-mode-and-occlusion.md.
+
 `verification/scaffolds/review-modality-occlusion-dark-mode` (review-design
 `modality-occlusion-dark-mode`) builds a release workspace whose four planted defects —
 stacked modal with nested sub-view and silent unsaved-edit loss on dismiss, a 44x44px control
