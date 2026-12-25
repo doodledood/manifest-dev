@@ -3,12 +3,15 @@
 The audit runs unattended with project-document writes off so it writes nothing in the audited
 project, handles both whole-app and focused-target scopes, reuses review-design rather than
 restating its rubric, names the design causes behind its findings with the change at the core
-of each while keeping small fixes, builds no draft during the audit, and offers a prototype round
+of each while keeping small fixes, builds no draft during the audit by default (honoring only an
+explicit prototype request outside the audited project's files), and offers a prototype round
 for each cause whose change reworks a layout, flow or look, Tickets that keep a person's decision on
 a core change open, or fixes through define.
 
-Holds docs/adr/20261129-a-tools-wrapper-audits-an-apps-ui-and-ux.md and
-docs/adr/20261205-a-ux-audit-names-the-design-causes-behind-its-findings-and-proposes-the-change-at-their-core.md.
+Holds docs/adr/20261129-a-tools-wrapper-audits-an-apps-ui-and-ux.md,
+docs/adr/20261205-a-ux-audit-names-the-design-causes-behind-its-findings-and-proposes-the-change-at-their-core.md,
+and in part
+docs/adr/20261225-audit-ux-honors-explicit-prototype-requests-while-staying-draft-free-by-default.md.
 """
 
 from __future__ import annotations
@@ -37,7 +40,8 @@ def _split_brief(text: str) -> str:
     return text.split(marker, 1)[1]
 
 
-# Holds docs/adr/20261129-a-tools-wrapper-audits-an-apps-ui-and-ux.md.
+# Holds docs/adr/20261129-a-tools-wrapper-audits-an-apps-ui-and-ux.md and in part
+# docs/adr/20261225-audit-ux-honors-explicit-prototype-requests-while-staying-draft-free-by-default.md.
 def test_wrapper_runs_autonomous_figure_out_with_docs_off_and_forwards_no_log() -> None:
     text = WRAPPER.read_text(encoding="utf-8")
     invoke = re.search(r"Invoke the `figure-out` skill\b[^.]*\.", text)
@@ -54,8 +58,14 @@ def test_wrapper_runs_autonomous_figure_out_with_docs_off_and_forwards_no_log() 
         "Write no file in the audited project" in brief
     ), "the wrapper must forbid writing files in the audited project"
     assert (
-        "build no prototype or disposable draft during the audit" in brief
-    ), "the audit must build no prototype or disposable draft while it walks the app"
+        "by default, build no prototype or disposable draft during the audit" in brief
+    ), "the audit must stay draft-free by default while it walks the app"
+    assert (
+        "Only when the audit request explicitly asks for a prototype (never by default, and "
+        "never on an unattended run without that explicit request), build the requested "
+        "disposable prototype outside the audited project's files under `figure-out`'s draft "
+        "rules." in brief
+    ), "the audit must honor an explicit prototype request outside project files while staying draft-free by default and unattended"
     assert (
         "irreversible or shared-state mutations" in brief
         and "post-commit states as `BLOCKED`" in brief
