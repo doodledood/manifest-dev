@@ -21,11 +21,11 @@ When the scope writes a state machine, or reads one to decide what happens next 
 
 A machine can also be written as instructions that runs, agents or people follow — a prompt, a skill, a runbook that says who sets a status or a claim, and when. Check it the same way. Its sites are the rules, by file and line, and its writers are the runs that follow them. A counterexample counts once each step of its sequence is either allowed by a rule you quote or an event the environment can produce — a run that stops partway, a second run at the same time — and nothing in the text forbids that step.
 
-A state-machine bug introduced or exposed by the change (including one now reachable only through untouched writers) is reported under Category `State machine`.
+A state-machine bug introduced or exposed by the change (including one now reachable only through untouched writers), or present in scope under explicit-path review, is reported under Category `State machine`.
 
 ## Failure lenses
 
-These lenses are non-exhaustive; any traced mechanical defect in scope counts:
+These lenses are non-exhaustive; any traced mechanical defect introduced or exposed by a diff (or present anywhere in scope under explicit-path review) counts:
 
 - **Race Conditions & Concurrency** — unsynchronized shared state, TOCTOU, deadlocks/livelocks (name writers, readers, and interleaving).
 - **Data Loss** — silent transition failures, unpersisted critical state, unmerged overwrites, partial transactions.

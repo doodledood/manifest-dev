@@ -6,7 +6,7 @@ Find documentation files and code comments that have drifted from what the code 
 
 ## What to audit and evidence bar
 
-Audit documentation files and code comments in changed files against actual code behavior — failing examples or commands, wrong signatures/parameters/return shapes/paths, removed features still documented, missing documentation for new behavior, incorrect setup steps, stale TODO/FIXME comments, and comments describing behavior the code no longer has.
+Audit documentation files and code comments in changed files (or all files in scope under explicit-path review) against actual code behavior — failing examples or commands, wrong signatures/parameters/return shapes/paths, removed features still documented, missing documentation for new behavior, incorrect setup steps, stale TODO/FIXME comments, and comments describing behavior the code no longer has.
 
 Every finding must state a concrete discrepancy ("this doc says X, the code does Y") or a concrete missing explanation that blocks or misleads a reader on an actual task — never "could add more detail" or "unclear whether docs are needed". Calibrate to the repository's existing documentation depth and conventions (format, heading hierarchy, voice, command styling, density), and ensure every suggested update matches the code accurately. Where no docs exist yet, grade only the demonstrated reader gap rather than treating absence alone as Medium. Where no code changes affect docs, say so briefly.
 

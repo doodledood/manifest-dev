@@ -1,6 +1,6 @@
 # Code-testability review
 
-Audit whether changed source code is designed to be verified without excessive mocking, IO entanglement, or hidden non-deterministic state. This dimension judges the **design under test** (skip test files); whether tests exist or validate behavior belongs to `test-quality`.
+Audit whether source code in scope is designed to be verified without excessive mocking, IO entanglement, or hidden non-deterministic state. This dimension judges the **design under test** (skip test files); whether tests exist or validate behavior belongs to `test-quality`.
 
 ## Testability friction lenses
 
@@ -20,7 +20,7 @@ Where extracting isn't appropriate, recommend injecting dependencies, using exis
 
 ## Evidence bar
 
-Report issues in changed source code where you can name the specific test friction, the logic at risk, and how testing materially improves. Minor friction or low-risk utilities land at Low; drop findings where friction is proportionate to complexity or no clear benefit exists.
+Report issues in changed source code (or all source code in scope under explicit-path review) where you can name the specific test friction, the logic at risk, and how testing materially improves. Minor friction or low-risk utilities land at Low; drop findings where friction is proportionate to complexity or no clear benefit exists.
 
 ## Orthogonality
 

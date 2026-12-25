@@ -1,6 +1,6 @@
 # Change-intent review
 
-Reconstruct what the change is trying to achieve from all available sources, then find where the implementation diverges from that intent.
+Reconstruct what the change (or named scope under explicit-path review) is trying to achieve from all available sources, then find where the implementation diverges from that intent.
 
 **The question for every change: "Given what this is trying to do, where will it not do that?"**
 

@@ -8,7 +8,7 @@ Web-specific quality gates, retrieval practices, and failure modes for research 
 
 Instantiates `RESEARCH.md`'s source rigor gates for web sources:
 
-- **Web source authority hierarchy** — Prefer primary sources (official docs, specs, peer-reviewed research) over secondary (established publications, reputable analysis) over tertiary (blogs, forums, outdated posts). Flag claims resting only on tertiary sources as gaps.
+- **Web source authority hierarchy** — Prefer primary sources (official docs, specs, peer-reviewed research) over secondary (established publications, reputable analysis) over tertiary (blogs, forums, outdated posts). Claims on tertiary sources alone are unsubstantiated unless no higher-authority source exists (then flag as a gap).
 - **Lateral reading** — Judge a source's credibility by independent external reputation rather than its own self-presentation.
 - **Web search coverage** — Single keyword passes miss relevant material; use multiple semantically distinct query formulations per research facet.
 - **Citation verification on niche topics** — Verify URLs and attributed claims directly, checking obscure or niche topics more aggressively where citation fabrication risk is highest.

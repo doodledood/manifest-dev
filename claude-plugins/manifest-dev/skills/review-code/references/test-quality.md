@@ -1,6 +1,6 @@
 # Test-quality review
 
-Verify that tests for changed code both **cover** non-trivial behavior and **actually validate** it — catching missing scenarios, tautological tests, weak oracles, and assertions pinned to implementation internals.
+Verify that tests for code in scope (changed code in diff-based review, or all specified files under explicit-path review) both **cover** non-trivial behavior and **actually validate** it — catching missing scenarios, tautological tests, weak oracles, and assertions pinned to implementation internals.
 
 **First test — the counter-implementation test:** *"Would this test fail if the implementation were replaced with one producing a contradictory result for the same input?"* If not, the test is tautological and the scenario is uncovered even though the test runs.
 

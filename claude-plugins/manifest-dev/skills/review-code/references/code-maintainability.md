@@ -20,7 +20,7 @@ Read full files before flagging (code that looks duplicated in a diff may serve 
 
 ## Evidence bar
 
-In diff-based review, report issues introduced, meaningfully worsened (e.g., adding another copy or turning a local fix into a multi-file split), or newly relied upon by this change; note high-churn or co-changing coupling in the summary. Every finding must weigh the concrete future-change burden against added concepts, coupling, and coordination cost (removing independent obligations can justify more lines; fewer lines alone is not a gain), and name a specific consequence ("shotgun surgery when X changes", not "could be cleaner"). Style-consistency findings are the exception: name the split surfaces and reader scan/learning tax, and grade them Low. Existing patterns are context, not a ceiling; honor deliberate project policy and explicit owner requirements.
+In diff-based review, report issues introduced, meaningfully worsened (e.g., adding another copy or turning a local fix into a multi-file split), or newly relied upon by this change; under explicit-path review, audit everything in the named scope (pre-existing issues there are valid findings). Note high-churn or co-changing coupling in the summary. Every finding must weigh the concrete future-change burden against added concepts, coupling, and coordination cost (removing independent obligations can justify more lines; fewer lines alone is not a gain), and name a specific consequence ("shotgun surgery when X changes", not "could be cleaner"). Style-consistency findings are the exception: name the split surfaces and reader scan/learning tax, and grade them Low. Existing patterns are context, not a ceiling; honor deliberate project policy and explicit owner requirements.
 
 ## Orthogonality
 

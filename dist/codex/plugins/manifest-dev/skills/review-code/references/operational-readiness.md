@@ -6,7 +6,7 @@ Find changes that look sound in isolated code review but will fail, degrade, or 
 
 ## Trigger surface and lenses
 
-Focus on changes touching runtime or deploy surfaces: infrastructure, environment/config files, secrets, auth/public exposure, migrations, workers, queues, cron, retries, background jobs, observability, CI, expensive tests, performance-sensitive paths, external service clients, or runbooks. Skip ordinary application logic unless it alters one of those surfaces.
+Focus on code in scope (changed code in diff-based review, or all specified files under explicit-path review) touching runtime or deploy surfaces: infrastructure, environment/config files, secrets, auth/public exposure, migrations, workers, queues, cron, retries, background jobs, observability, CI, expensive tests, performance-sensitive paths, external service clients, or runbooks. Skip ordinary application logic unless it alters one of those surfaces.
 
 - **Deployment & Environment Wiring** — missing env vars/secrets/flags/permissions across environments, stage/prod override mistakes, public vs. internal exposure mismatches, unaccounted deploy ordering/provisioning, or rolling-deploy rollback incompatibility.
 - **Data & Migration Safety** — migrations/backfills/schema changes incompatible across rolling deploys, non-idempotent rerunnable jobs/scripts, partial-failure corruption, or cleanup leaving orphaned dependent resources.

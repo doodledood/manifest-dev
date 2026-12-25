@@ -6,7 +6,7 @@ For every API call ask: **"Is this correct per the actual contract?"** For every
 
 ## What to examine
 
-Focus on boundary-crossing code and data: API calls, interface definitions, public signatures, serialization formats, database tables/columns read outside their owning runtime, and exported/reporting data surfaces.
+Focus on boundary-crossing code and data in scope (changed code in diff-based review, or everything in the named paths under explicit-path review): API calls, interface definitions, public signatures, serialization formats, database tables/columns read outside their owning runtime, and exported/reporting data surfaces.
 
 - **Source-of-Truth Discipline** — before accepting hand-built calls, payloads, literals, schemas, or config values, check whether an authoritative source exists (generated client, SDK, OpenAPI/protobuf/GraphQL schema, shared constants/enums, migration, documented API, or established neighboring pattern). Flag bypassing it when doing so creates concrete contract risk (drift, wrong shape, invalid literals, or broken consumers).
 - **Outbound: API Usage** — request shape (required params, types/formats, body vs. query placement, headers), authentication/authorization (headers, schemes, scopes, token refresh), response handling (documented error codes, optional fields, variation shapes, 429 rate limits, pagination), and API lifecycle (deprecated endpoints/params, EOL versions, missing version pinning).

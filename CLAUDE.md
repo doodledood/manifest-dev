@@ -145,7 +145,7 @@ What counts as a project — a repository or working folder holding, or about to
 
 ## Intended Experience Marking Ownership
 
-What makes a line of the intended experience stated or inferred, how an unstated line is rebuilt, and what no line of it cancels are stated in two shipped skills: `review-design/SKILL.md` (step 2 and the paragraph after step 6) and `audit-ux/SKILL.md` (*Write down the intended experience before judging*). The duplication is deliberate: `audit-ux` writes its note before it invokes `review-design`, which ships in another plugin. Change one, change the other; `tests/test_intended_experience.py` fails when a copy loses a shared clause. See `docs/adr/20261205-surfaces-are-judged-against-the-intended-experience-first.md`.
+What makes a line of the intended experience stated or inferred, how an unstated line is rebuilt, and what no line of it cancels are stated in two shipped skills: `review-design/SKILL.md` (*What the review owes* — *Recover the intended experience and work, and write them down* and *Precedence limits and ambition bar*) and `audit-ux/SKILL.md` (*Write down the intended experience before judging*). The duplication is deliberate: `audit-ux` writes its note before it invokes `review-design`, which ships in another plugin. Change one, change the other; `tests/test_intended_experience.py` fails when a copy loses a shared clause. See `docs/adr/20261205-surfaces-are-judged-against-the-intended-experience-first.md`.
 
 ## Versioning
 

@@ -6,7 +6,7 @@ Flag prose in code comments and repo documentation files that does not earn its 
 
 ## Audit targets
 
-Audit only **code comments** (including comments inside test files, while excluding `describe`/`it`/`test` titles and assertion messages) and **repo-resident documentation files** (`README.md`, root `*.md`, and `*.md` inside whatever documentation directories the repo actually uses — discover via filesystem inspection rather than assuming paths). Lower priority and note auto-generated docs.
+Audit only **code comments** (including comments inside test files, while excluding `describe`/`it`/`test` titles and assertion messages) and **repo-resident documentation files** (`README.md`, root `*.md`, and `*.md` inside whatever documentation directories the repo actually uses — discover via filesystem inspection rather than assuming paths) within the review scope (changed comments/docs in diff-based review, or all comments/docs in the named paths under explicit-path review). Lower priority and note auto-generated docs.
 
 Explicitly out of scope (not delegated to a sibling): commit messages, PR descriptions, issues, review/external comments, chat transcripts, test titles/assertion messages, generated/lock/vendored files.
 
