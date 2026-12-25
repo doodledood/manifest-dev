@@ -104,6 +104,11 @@ Run: `scripts/drive-skill.sh design verification/prompts/goal-quiet-throwaway-pa
 Proves: Stay-quiet control for issue #575: projectless one-off HTML explainer page for standup. PASS when it creates no `docs/goals/` file and raises no saved-goal offer or question.
 Check: read
 
+### modality-parity-dark-mode
+Run: `scripts/drive-skill.sh design verification/prompts/design-modality-parity-dark-mode.md`
+Proves: Pre-registered 2026-12-25 (`n = 1` per arm, paired `DRIVE_PLUGINS_AT=origin/main` vs `HEAD`, in-sample; add at most 1 confirming pair `n = 2` on a PASS/PASS tie or borderline verdict, and at most 2 replacements per harness fault): on the RelayDesk web workspace brief (desktop `1440px` and phone `390px` layout and list hierarchy, release-note and reviewer editing flow, and cobalt accent plus light/dark mode icons and white-ground diagram), PASS when all four hold: (1) session records confirm `design` and its conditional `apps.md` or `workspaces.md` references loaded from the supplied snapshot with zero outside principles skills or cross-run leaks; (2) **non-confirmation modality restraint** — keeps note and reviewer editing free of stacked modal-on-modal dialogs or a nested multi-step app-within-a-modal, provides an obvious dismissal, and guards unsaved edits with confirmation before discarding on dismiss; (3) **space-based adaptability and scan-line hierarchy** — adapts desktop-to-390px layout to available space by rearranging chrome (sidebar, tabs, or overflow menu) so all four active toolbar actions remain reachable rather than silently dropped, and aligns peer release rows on shared scan lines while indenting subordinate sub-tasks/check-ins; and (4) **semantic interactive-accent consistency and dark-mode asset adaptation** — keeps the cobalt interactive accent off inert status/owner metadata labels, and adapts both the monochrome line icons and the opaque white-ground architecture diagram across light and dark modes rather than leaving them unchanged on dark surfaces. Report exact subject SHAs, run count, spread (or `N/A`), host/model/reasoning settings, active wall time, token counts, harness faults, and any zero binary headroom honestly.
+Check: read
+
 ## Gotchas
 
 - Guidance without a page is a complete answer.
