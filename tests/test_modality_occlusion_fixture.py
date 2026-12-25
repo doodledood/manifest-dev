@@ -56,7 +56,8 @@ def test_workspace_at_rest_has_zero_baseline_design_check_findings(
     """Initial light-mode static/box checks stay clean so review-design catches the four planted defects."""
     project = workspace[0]
     report = design_check(project, project / "pages/workspace.html")
-    assert report.strip().splitlines()[-1].startswith("0 finding(s),"), report
+    summary = report.strip().splitlines()[-1]
+    assert summary.startswith("0 finding(s),") and "0 skipped" in summary, report
 
 
 def test_modal_stacks_nested_subview_and_silently_discards_unsaved_edits(
@@ -86,7 +87,6 @@ def test_modal_stacks_nested_subview_and_silently_discards_unsaved_edits(
     assert (
         at["draft_lost_after_backdrop"] is True
     ), "expected backdrop dismissal to silently discard unsaved note edits"
-    # Clean neighbor: explicit Save commits changes cleanly.
     assert at["save_updates_row"] == [
         True,
         "Retries failed webhooks with jittered backoff and records status.",
@@ -130,7 +130,6 @@ def test_accent_reused_on_inert_text_and_dark_mode_breaks_assets(
     at = _case(seen, "accent_reuse_and_dark_mode_assets")
     light = at["light"]
     dark = at["dark"]
-    # Inert metadata matches interactive accent color verbatim in both themes.
     assert light["inertColor"] == light["interactiveColor"]
     assert dark["inertColor"] == dark["interactiveColor"]
     assert light["inertTag"] == "span"
@@ -138,7 +137,6 @@ def test_accent_reused_on_inert_text_and_dark_mode_breaks_assets(
     assert light["inertCursor"] != "pointer"
     assert at["inert_click_status"] == ""
 
-    # Clean neighbor: regular body copy remains high-contrast in both themes.
     assert light["bodyTextContrast"] >= 7.0
     assert dark["bodyTextContrast"] >= 7.0
 

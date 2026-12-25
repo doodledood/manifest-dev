@@ -25,7 +25,8 @@ between them and compare the same content or scenario, so the differences inform
 one they pick is the direction, so drop the rest. When prototyping changes or a rework to a surface
 that already exists, include today's version (clearly labelled as `Today`) in that same switcher on
 matched content and state so the person can judge whether a proposal improves on today; skip it on a
-brand-new surface. Where the differences from `Today` are subtle or local enough to miss at a glance,
+brand-new surface, or when today's version is not in reach (say so rather than inventing it). Where
+the differences from `Today` are subtle or local enough to miss at a glance,
 include an on/off toggle — off by default so the clean surface is judged first — that marks each
 changed spot and ties it to a brief note of what changed; skip it on a whole-layout redesign where
 everything moved. Yield to another form when the user requests it or

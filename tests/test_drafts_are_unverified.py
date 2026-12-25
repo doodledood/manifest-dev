@@ -237,20 +237,24 @@ def test_existing_surface_prototypes_include_today_and_subtle_change_toggle() ->
     draft = _flat(DRAFT)
     for text, label in ((design, "design/SKILL.md"), (draft, "DRAFT.md")):
         assert (
-            "clearly labelled as `Today`" in text
+            "clearly labelled as `Today`" in text and "same switcher" in text
         ), f"{label} must label today's version as Today in the comparison switcher"
         assert (
             "matched content and state" in text
         ), f"{label} must compare Today and proposals on matched content and state"
         assert (
             "skip it on a brand-new surface" in text
-        ), f"{label} must skip Today on brand-new surfaces"
+            and "when today's version is not in reach (say so rather than inventing it)"
+            in text
+        ), f"{label} must skip Today on brand-new surfaces and when today's version is unavailable"
         assert (
             "subtle or local enough to miss at a glance" in text
         ), f"{label} must scope change markers to subtle or local diffs"
         assert (
-            "on/off toggle" in text and "marks each changed spot" in text
-        ), f"{label} must include an on/off toggle marking changed spots"
+            "on/off toggle" in text
+            and "marks each changed spot" in text
+            and "brief note of what changed" in text
+        ), f"{label} must include an on/off toggle marking changed spots linked to brief change notes"
         assert (
             "skip it on a whole-layout redesign where everything moved" in text
         ), f"{label} must skip subtle-change markers on whole-layout redesigns"

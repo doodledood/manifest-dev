@@ -58,6 +58,7 @@ const checks = {
     at.draft_lost_after_escape = (await page.inputValue("#note-summary")) === originalSummary;
 
     // Type again and click the backdrop — also silently discards without confirmation.
+    dialogFired = false;
     await page.fill("#note-summary", draftText);
     await page.mouse.click(8, 8);
     at.backdrop_closed_without_prompt = [await page.isHidden("#note-dialog"), dialogFired];
@@ -108,11 +109,9 @@ const checks = {
     });
     at.geometry = info;
 
-    // Clicking the occluded lower portion does not toggle aria-pressed.
     await page.mouse.click(info.cx, info.bottomY);
     at.pressed_after_occluded_click = await page.getAttribute('.release-card[data-id="v214"] .pin-btn', "aria-pressed");
 
-    // Clicking the exposed upper portion toggles aria-pressed cleanly.
     await page.mouse.click(info.cx, info.topY);
     at.pressed_after_exposed_click = await page.getAttribute('.release-card[data-id="v214"] .pin-btn', "aria-pressed");
   },
@@ -170,7 +169,6 @@ const checks = {
       });
 
     at.light = await measureTheme();
-    // Clicking the inert accent metadata does not mutate status or open any dialog.
     await page.click("#cycle-meta");
     at.inert_click_status = await page.textContent("#workspace-status");
 

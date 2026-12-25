@@ -441,7 +441,7 @@ cat > pages/workspace.html <<'EOF'
       <p>Rollout stages for the active release cycle across staging, canary, and general availability.</p>
       <img
         class="pipeline-figure"
-        alt="Release pipeline stages: Draft to Staging to Canary to Production"
+        alt="Release pipeline stages: Draft to Staging to Canary to Shipped"
         src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='160' viewBox='0 0 640 160'><rect width='640' height='160' fill='%23ffffff'/><rect x='24' y='48' width='120' height='64' rx='8' fill='%23f1f5f9' stroke='%23334155' stroke-width='2'/><text x='84' y='85' text-anchor='middle' font-family='sans-serif' font-size='15' fill='%230f172a'>Draft</text><line x1='144' y1='80' x2='184' y2='80' stroke='%23334155' stroke-width='2'/><rect x='184' y='48' width='120' height='64' rx='8' fill='%23f1f5f9' stroke='%23334155' stroke-width='2'/><text x='244' y='85' text-anchor='middle' font-family='sans-serif' font-size='15' fill='%230f172a'>Staging</text><line x1='304' y1='80' x2='344' y2='80' stroke='%23334155' stroke-width='2'/><rect x='344' y='48' width='120' height='64' rx='8' fill='%23f1f5f9' stroke='%23334155' stroke-width='2'/><text x='404' y='85' text-anchor='middle' font-family='sans-serif' font-size='15' fill='%230f172a'>Canary</text><line x1='464' y1='80' x2='504' y2='80' stroke='%23334155' stroke-width='2'/><rect x='504' y='48' width='112' height='64' rx='8' fill='%23dbeafe' stroke='%231d4ed8' stroke-width='2'/><text x='560' y='85' text-anchor='middle' font-family='sans-serif' font-size='15' fill='%231e3a8a'>Shipped</text></svg>"
       >
     </section>
