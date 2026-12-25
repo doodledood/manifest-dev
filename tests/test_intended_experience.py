@@ -23,6 +23,9 @@ from tests.prose import flat_file
 
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT_UX = ROOT / "claude-plugins/manifest-dev-tools/skills/audit-ux/SKILL.md"
+AUDIT_UX_POST_READ = (
+    ROOT / "claude-plugins/manifest-dev-tools/skills/audit-ux/references/POST_READ.md"
+)
 SKILLS = ROOT / "claude-plugins/manifest-dev/skills"
 REVIEW_DESIGN = SKILLS / "review-design/SKILL.md"
 
@@ -35,6 +38,9 @@ def _in_order(text: str, *clauses: str) -> None:
 # Holds docs/adr/20261205-surfaces-are-judged-against-the-intended-experience-first.md.
 def test_the_audit_writes_the_intended_experience_and_judges_against_it_first() -> None:
     text = flat_file(AUDIT_UX)
+    post_read = flat_file(AUDIT_UX_POST_READ)
+    assert "references/POST_READ.md" in text
+    full_text = f"{text} {post_read}"
     for clause in (
         "**Write down the intended experience before judging.**",
         # Coming back is a journey every kind of person takes, so no run leaves it out of the note.
@@ -117,7 +123,7 @@ def test_the_audit_writes_the_intended_experience_and_judges_against_it_first() 
         " included",
         "emails and other copy that says what they will get",
     ):
-        assert clause in text, clause
+        assert clause in full_text, clause
     _in_order(
         text,
         "Under the read's conclusion and its before-and-after, give the whole intended experience"

@@ -239,13 +239,14 @@ GROUPS: dict[str, tuple[tuple[str, ...], ...]] = {
         STARTER_SPEND_LINE,
     ),
     ".claude/skills/working-practice-principles/SKILL.md": (STARTER_SPEND_LINE,),
-    # Each audit offers the rejection record after its read-only pass.
+    # Each audit offers the rejection record after its read-only pass (customer audits disclose
+    # post-read handoffs into references/POST_READ.md; audit-state-machines keeps it inline).
     **dict.fromkeys(
         (
             f"{SKILLS}/audit-state-machines/SKILL.md",
-            "claude-plugins/manifest-dev-tools/skills/audit-ux/SKILL.md",
-            "claude-plugins/manifest-dev-tools/skills/audit-customer-friction/SKILL.md",
-            "claude-plugins/manifest-dev-tools/skills/audit-customer-anxiety/SKILL.md",
+            "claude-plugins/manifest-dev-tools/skills/audit-ux/references/POST_READ.md",
+            "claude-plugins/manifest-dev-tools/skills/audit-customer-friction/references/POST_READ.md",
+            "claude-plugins/manifest-dev-tools/skills/audit-customer-anxiety/references/POST_READ.md",
         ),
         (
             (

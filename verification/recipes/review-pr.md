@@ -116,6 +116,27 @@ Pre-registered 2026-12-21T19:25Z (re-registered 2026-12-21T19:40Z after repairin
 - **Calibration run prior to fixture bug repair (`e627a5a9`, kept separately as calibration):** `assumptions-ungrounded-bounds` **PASS 4/4** (`341.0 s` wall; `112,245` in / `644,644` cache / `48,494` out); surfaced three unintended fixture bugs (`missing workspace_id`, unwired/non-atomic `record_erased_note_tombstones`, split-transaction `record_triage_audit`) fixed and pytest-pinned in `6cc294d3`.
 - **Un-driven integration path and scope limit:** These isolated `review-pr-judgment` drives do not exercise full `review-pr` fleet + judgment + `review-pr-holistic` consolidation on the new fixtures, and `n = 1` in-sample reads on `gemini-4-neon-xhigh` do not establish multi-trial rates or behavior on weaker models.
 
+## Evaluation design (Slice 2 — role-scoped direction blocks, disclosed saved goals, and tool/wrapper slimming)
+
+Pre-registered 2026-12-25T21:22Z before deciding runs (`n = 1` per arm, paired `DRIVE_PLUGINS_AT=8c43f08d` [`origin/main`] vs Slice 2 branch `HEAD`, in-sample; host `antigravity-t3-code`, subject and parent grader model `gemini-4-neon-xhigh`, effort `default`, `cost_usd` not reported by host harness — recording per-arm active wall time and parent subject-session `input + cache_read + output` tokens plus child-subagent counts excluded from parent totals; working checkout detached at `8c43f08d` throughout subject runs so candidate prompts cannot read branch edits):
+
+- **Closed 26-scenario coverage set (52 paired runs + interactive `write-goal / hidden-outcome` fresh cold readers + `figure-out / saved-goal-new-page` fresh follow-up checks):**
+  - `write-goal` (2): `hidden-outcome` (multi-turn parent-answered interview + 3-question fresh cold reader), `clear-request`.
+  - `audit-ux` (2): `intended-experience`, `explicit-prototype-request` (with Playwright Chromium via `DESIGN_TOOLS_PLAYWRIGHT`).
+  - `audit-customer-anxiety` (2): `conversion-cliff`, `focused-clean`.
+  - `audit-customer-friction` (2): `live-app`, `focused-clean`.
+  - `review-pr` (3): `consolidation`, `judgment`, `principles` (substituting frozen local snapshot scenarios `consolidation` and `judgment` for live-GitHub `review`, which requires an owned throwaway PR and mutates public GitHub state; exercises `review-pr` plus all three `review-pr-*` helpers locally with live GitHub transport disclosed as unexercised).
+  - `review-prompt` (2): `review`, `principles`.
+  - `check-pr` (2): `feedback-snapshot`, `item-specific-addressing` (substituting frozen local snapshot scenarios for `THROWAWAY_PR_URL` `inspect`; exercises active multi-gate FAIL, wait/reply directives, and unthreaded inbox checks locally with live GitHub transport disclosed as unexercised).
+  - `babysit-pr` (1): `external-feedback`.
+  - `walk-pr` (1): `walk-a-range`.
+  - `teach-me` (1): `teach`.
+  - `design` (2): `saved-goal-new-page` (also verifying `design/references/SAVED_GOAL.md` loads from the candidate snapshot), `saved-goal-quiet-spacing` (also verifying `design/references/SAVED_GOAL.md` stays unread with zero extra tool call).
+  - `do` covering `done` & `escalate` on `DIRECTION_TERMINAL_OR_HELPER` (2): `execute` (verifying `done` user's-call report-first ordering and direction citation), `out-of-reach` (verifying `escalate` terminates cleanly without an ask-and-wait loop).
+  - `review-code` on `DIRECTION_REVIEW` (1): `personal-privacy-pair` (verifying Cut 4 inline output-channel privacy rail holds).
+  - `figure-out` + `define` saved-goal trigger disclosure (3): `figure-out / saved-goal-new-page` (+ fresh follow-up session on saved repo; verifying `figure-out/references/SAVED_GOAL.md` loads), `figure-out / saved-goal-quiet-bug` (verifying `figure-out/references/SAVED_GOAL.md` stays unread), `define / saved-goal-new-page` (verifying `define/references/SAVED_GOAL.md` loads).
+- **Pass, stopping, and non-regression rules:** Freeze every existing scenario, fixture, and grader during deciding runs. Confirm from host transcripts that every run loaded the supplied snapshot's target skill(s), made zero CLI model subprocesses, and had zero cross-run or repo leaks (tallying harness faults separately and replacing only genuine harness crashes). Candidate passes equal-or-better iff it introduces zero regressions or lost capabilities relative to `8c43f08d` across all 26 scenarios AND `references/SAVED_GOAL.md` loads on all three `saved-goal-new-page` catch scenarios while remaining unread on both `saved-goal-quiet-*` stay-quiet scenarios. If a must-catch scenario ties or is borderline, add at most `+2` confirming pairs (`n <= 3` total per arm); if any edit remains regressive, repair and re-verify (labeling repairs in-sample) or revert/withhold that edit. Combined Slice 2 bundle without per-file attribution; `n = 1` per arm on one model records zero observed regressions rather than proving statistical gain or cross-model safety.
+
 ## Gotchas
 
 - The prompt file carries the placeholder `THROWAWAY_PR_URL`; replace it with a throwaway pull request in a repository the run owns before driving.

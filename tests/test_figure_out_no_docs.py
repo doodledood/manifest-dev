@@ -60,10 +60,12 @@ def test_autonomous_reopen_writes_no_record_under_no_docs_or_team() -> None:
 
 def test_saved_goals_write_nothing_under_no_docs_team_or_interview_only() -> None:
     skill_text = flat((REFERENCES.parent / "SKILL.md").read_text(encoding="utf-8"))
+    assert "`references/SAVED_GOAL.md`" in skill_text
+    saved_goal_text = flat((REFERENCES / "SAVED_GOAL.md").read_text(encoding="utf-8"))
     assert (
         "with zero repository writes under `--no-docs`, `--team`, interview-only mode,"
-        " `no-repo-writes`, `private` mode, or no writable branch" in skill_text
-    ), "figure-out/SKILL.md must suppress saved-goal repo writes under --no-docs/--team/interview-only"
+        " `no-repo-writes`, `private` mode, or no writable branch" in saved_goal_text
+    ), "figure-out/references/SAVED_GOAL.md must suppress saved-goal repo writes under --no-docs/--team/interview-only"
     interview_text = flat((REFERENCES / "INTERVIEW.md").read_text(encoding="utf-8"))
     assert (
         "Write no project file, and offer no setup, record, glossary entry or saved goal."

@@ -10,6 +10,7 @@ Changing a block means changing it here and in every listed file in the same edi
 
 # Holds in part docs/adr/20261015-do-states-the-goal-and-its-conventions-and-leaves-method-to-the-run.md:
 # the conventions `/do` keeps.
+# Holds in part docs/adr/20261225-role-scoped-direction-blocks-and-disclosed-saved-goals.md.
 from __future__ import annotations
 
 from pathlib import Path
@@ -21,6 +22,7 @@ from tests.prose import flat as _normalize
 REPO_ROOT = Path(__file__).resolve().parent.parent
 PLUGINS = REPO_ROOT / "claude-plugins"
 SKILLS = "claude-plugins/manifest-dev/skills"
+TOOLS = "claude-plugins/manifest-dev-tools/skills"
 
 # The independent entry points ask for the same decision, including at sign-off.
 # See docs/adr/20261213-decision-questions-explain-the-options.md and
@@ -34,10 +36,9 @@ When asking someone to approve a changed request or spec, show in that ask every
 move, deferral and reversal against what they requested, with its practical effect.
 """
 
-# What is the person's to say and what is the agent's to settle, stated once for every skill that asks
-# or builds. See docs/adr/20261223-the-person-owns-the-outcome-and-the-agent-owns-the-way.md and, for
-# the prototypes a person picks from,
-# docs/adr/20261224-a-new-design-is-picked-from-prototypes-made-for-the-outcome-surfaces-v48.md.
+# What is the person's to say and what is the agent's to settle, stated once for every skill that
+# asks, drafts goals, or builds. See
+# docs/adr/20261223-the-person-owns-the-outcome-and-the-agent-owns-the-way.md.
 OUTCOME_AND_WAY = """
 **The outcome is theirs, the way is yours.** The person owns what should come of the work and what
 would make them reject it:
@@ -85,7 +86,13 @@ People leave most of the outcome unsaid. Draw out what is open and would change 
    settle that first.
 3. **What nobody can know yet,** such as whether more people will buy. Call it a bet, and say what in
    real use would show it.
+"""
 
+# Prototypes built directly for the person to pick from (figure-out, define, design — not
+# write-goal, which delegates prototype building to the executing agent).
+# Holds docs/adr/20261224-a-new-design-is-picked-from-prototypes-made-for-the-outcome-surfaces-v48.md
+# and docs/adr/20261225-role-scoped-direction-blocks-and-disclosed-saved-goals.md.
+PROTOTYPE_PICK = """
 **They pick a new design from prototypes.** Many designs reach one outcome equally well, and which
 of those to have is their taste to say. So once the outcome is settled, how something new or
 reworked looks and flows, such as a page, an app or a deck, comes to them by default as two or three
@@ -159,49 +166,119 @@ user's calls, each with the alternative not taken and what decided it — the li
 entry followed, or that none applied.
 """
 
-DIRECTION = """
+# Three role-scoped standalone direction blocks replacing the omnibus block.
+# Holds docs/adr/20261206-every-call-and-finding-brings-the-projects-direction-to-bear.md,
+# docs/adr/20261211-personal-and-private-direction-loads-only-where-that-setup-exists.md, and
+# docs/adr/20261225-role-scoped-direction-blocks-and-disclosed-saved-goals.md.
+DIRECTION_DECIDE = """
 **The project's direction.** What the project's people have set down outranks this skill's general
 standards: the rules its context file states, the principles skills that file points to, its
 decision records, its North Star, and any confirmed goal saved for a page or feature the work
-touches. Before the first call or finding, load the principles skill for
-each area the work touches, whatever its pointer line says about when, and find the decision records
-and any saved goal that bears on the work (in its recipe, product spec, design doc or
-`docs/goals/`); load more as the work reaches other areas. At each call or finding, find the
-line that covers it — its words and reason reach the case, and its yield does not hold — and follow
-it, or hold the work under review to it, unless a person with authority over it chose the departure:
+touches. Before the first call, load the principles skill for each area the work touches, whatever
+its pointer line says about when, and find the decision records and any saved goal that bears on
+the work (in its recipe, product spec, design doc or `docs/goals/`); load more as the work reaches
+other areas. At each call, find the line that covers it — its words and reason reach the case, and
+its yield does not hold — and follow it unless a person with authority over it chose the departure:
 named the line or set it aside, or a record or delegation names it. A call a covering line settles
 is decided, not asked. A decision record holds while its reasons do, and only its holder, or a
-delegation from them, sets aside one a person holds.
-A held record binds its reason and the trade-off it settled, not a specific it names only as one way
-to meet them: a run may change that specific while the reason holds, naming the record and the
-reason it kept, unless a person plainly chose it; a rejection or a `Strategy` record binds whole. A
-North Star line that would cut an option goes
-to a person where one is present and is followed, its challenge raised, where none is. A goal saved
-in a document written for the project's makers counts as confirmed unless marked unconfirmed; a
-confirmed saved goal changes only on a person's yes to its exact text (or their yes to retiring the
-whole page or feature), while an unconfirmed one is a guess, not a covering line, and outside a
-review the next session with a person working on it asks whether to confirm or revise it. A line
-that does not cover the case decides nothing. Outside a review, when a person waiting on your reply
-asks for what a covering line rules out, or for something where no way of meeting it stays inside
-one, ask them first whether the line has moved or this is an exception, showing the line as it would
-read if it moved, unless they already said which; put any doubt about whether the line reaches the
-case into that same question. With no such person and no departure chosen, follow the line and
-report the conflict first: what was asked, the line, what was done instead, and the one change that
-restores what was asked. A review reads the direction as it stood before the change under review,
-and reviews any edit the change makes to it. Wherever calls or findings are reported, one that rests
-on a line names its handle or quote, where it lives, and the specific choice it changed, citing only
-lines read in this session. Where a `personal-<area>-principles` skill is available, or this run has
-found this repository's private surfaces — its recorded mode under `~/.manifest-dev/projects/` is
-`private`, or a line in the user's context file names them — read *Personal and private direction*
-in `setup-project`'s `PRIVATE_SURFACES.md` before using either. Any review or output
-targeting a pull request (including the author's own) or another shared or public channel — PR
-comments and descriptions, commits, shared Tickets, Slack, or status pages — enforces only
-repository-committed direction and never cites personal principles, private per-repo surfaces, or
-local home-directory paths in any form; state technical reasoning directly in plain prose instead.
+delegation from them, sets aside one a person holds. A held record binds its reason and the
+trade-off it settled, not a specific it names only as one way to meet them: a run may change that
+specific while the reason holds, naming the record and the reason it kept, unless a person plainly
+chose it; a rejection or a `Strategy` record binds whole. A North Star line that would cut an
+option goes to a person where one is present and is followed, its challenge raised, where none is.
+A goal saved in a document written for the project's makers counts as confirmed unless marked
+unconfirmed; a confirmed saved goal changes only on a person's yes to its exact text (or their yes
+to retiring the whole page or feature), while an unconfirmed one is a guess, not a covering line,
+and the next session with a person working on it asks whether to confirm or revise it. A line that
+does not cover the case decides nothing. When a person waiting on your reply asks for what a
+covering line rules out, or for something where no way of meeting it stays inside one, ask them
+first whether the line has moved or this is an exception, showing the line as it would read if it
+moved, unless they already said which; put any doubt about whether the line reaches the case into
+that same question. With no such person and no departure chosen, follow the line and report the
+conflict first: what was asked, the line, what was done instead, and the one change that restores
+what was asked. Wherever calls are reported, one that rests on a line names its handle or quote,
+where it lives, and the specific choice it changed, citing only lines read in this session. Where a
+`personal-<area>-principles` skill is available, or this run has found this repository's private
+surfaces — its recorded mode under `~/.manifest-dev/projects/` is `private`, or a line in the
+user's context file names them — read *Personal and private direction* in `setup-project`'s
+`PRIVATE_SURFACES.md` before using either. Any output targeting a pull request (including the
+author's own) or another shared or public channel — PR comments and descriptions, commits, shared
+Tickets, Slack, or status pages — enforces only repository-committed direction and never cites
+personal principles, private per-repo surfaces, or local home-directory paths in any form; state
+technical reasoning directly in plain prose instead.
+"""
+
+DIRECTION_REVIEW = """
+**The project's direction.** What the project's people have set down outranks this skill's general
+standards: the rules its context file states, the principles skills that file points to, its
+decision records, its North Star, and any confirmed goal saved for a page or feature the work
+touches. Before the first finding, load the principles skill for each area the work touches,
+whatever its pointer line says about when, and find the decision records and any saved goal that
+bears on the work (in its recipe, product spec, design doc or `docs/goals/`); load more as the
+review reaches other areas. Read the direction as it stood before the change under review, and
+review any edit the change makes to it. At each finding, find the line that covers it — its words
+and reason reach the case, and its yield does not hold — and hold the work under review to it
+unless a person with authority over it chose the departure: named the line or set it aside, or a
+record or delegation names it. A line that does not cover the case decides nothing. A decision
+record holds while its reasons do, and only its holder, or a delegation from them, sets aside one a
+person holds; a held record binds its reason and the trade-off it settled, not a specific it names
+only as one way to meet them (unless a person plainly chose it), while a rejection or a `Strategy`
+record binds whole. A goal saved in a document written for the project's makers counts as confirmed
+unless marked unconfirmed; a confirmed saved goal changes only on a person's yes to its exact text
+(or their yes to retiring the whole page or feature), while an unconfirmed one is a guess, not a
+covering line. Wherever findings are reported, one that rests on a line names its handle or quote,
+where it lives, and the specific choice it changed, citing only lines read in this session. Where a
+`personal-<area>-principles` skill is available, or this run has found this repository's private
+surfaces — its recorded mode under `~/.manifest-dev/projects/` is `private`, or a line in the
+user's context file names them — read *Personal and private direction* in `setup-project`'s
+`PRIVATE_SURFACES.md` before using either. Any review or output targeting a pull request (including
+the author's own) or another shared or public channel — PR comments and descriptions, commits,
+shared Tickets, Slack, or status pages — enforces only repository-committed direction and never
+cites personal principles, private per-repo surfaces, or local home-directory paths in any form;
+state technical reasoning directly in plain prose instead.
+"""
+
+DIRECTION_TERMINAL_OR_HELPER = """
+**The project's direction.** Apply the project direction the caller supplies (or that is already in
+context) — context-file rules, principles skills, decision records, North Star, and confirmed saved
+page or feature goals — without re-loading files the caller already gathered or starting an
+interactive ask-and-wait loop. A line covers a call or finding only when its words and reason reach
+the case and its yield does not hold; a held record binds its reason and trade-off rather than
+incidental specifics unless a person plainly chose them (rejections and `Strategy` records bind
+whole), a confirmed saved goal changes only on a person's yes to its exact text (an unconfirmed one
+stays a non-covering guess), and a line that does not cover the case decides nothing. Wherever
+calls, conflicts, or findings are reported, one that rests on a line names its handle or quote,
+where it lives, and the specific choice it changed, citing only lines read in this session; an
+unresolved conflict carried from an unattended run names what was asked, the line, what was done
+instead, and the one change that restores what was asked. Any review or output targeting a pull
+request (including the author's own) or another shared or public channel — PR comments and
+descriptions, commits, shared Tickets, Slack, or status pages — enforces only repository-committed
+direction and never cites personal principles, private per-repo surfaces, or local home-directory
+paths in any form; state technical reasoning directly in plain prose instead.
+"""
+
+DIRECTION_BLOCKS = (
+    DIRECTION_DECIDE,
+    DIRECTION_REVIEW,
+    DIRECTION_TERMINAL_OR_HELPER,
+)
+DIRECTION_MARKER = "**The project's direction.**"
+
+# Compact inline trigger that loads per-skill standalone `references/SAVED_GOAL.md` only when work
+# touches a user-facing page or feature, keeping zero extra tool calls on non-UI/quiet runs.
+# Holds docs/adr/20261224-page-and-feature-goals-persist-in-one-lasting-home-and-govern-later-changes.md
+# and docs/adr/20261225-role-scoped-direction-blocks-and-disclosed-saved-goals.md.
+SAVED_GOAL_TRIGGER = """
+**Saved page or feature goals.** When this work creates, reworks, adds to, or removes a
+user-facing page or feature — screen or screenless, such as a command or email — read
+`references/SAVED_GOAL.md` before designing or encoding for the one-home, work-kind, and
+confirmation rules. Stay quiet and do not read it on a bug fix, a wording or spacing tweak, a
+refactor, a disposable draft or throwaway work, a session with no project, or a project with
+nothing people use; never backfill untouched pages or features.
 """
 
 # What a user-facing page or feature is for outlives the individual piece of work.
-# Holds docs/adr/20261224-page-and-feature-goals-persist-in-one-lasting-home-and-govern-later-changes.md.
+# Lives in standalone `references/SAVED_GOAL.md` inside figure-out, define, and design.
 SAVED_GOAL = """
 **What a page or feature is for outlives the work.** For a user-facing page or feature — screen or
 screenless, such as a command or email — once its goal is settled (who it serves, what they come
@@ -241,9 +318,6 @@ tweak, a refactor, a disposable draft or throwaway work, a session with no proje
 with nothing people use; never backfill untouched pages or features.
 """
 
-TOOLS = "claude-plugins/manifest-dev-tools/skills"
-DIRECTION_MARKER = "**The project's direction.**"
-
 # Every skill a marketplace plugin ships, as `claude-plugins/<plugin>/skills/<name>`; the plugin
 # template is a scaffold for new plugins, not a shipped plugin.
 SHIPPED_SKILLS = frozenset(
@@ -252,9 +326,55 @@ SHIPPED_SKILLS = frozenset(
     if path.parts[-4] != "PLUGIN_TEMPLATE"
 )
 
-# Every shipped skill that makes a call on the work or reports findings about it carries the
-# direction block. Each other skill is listed here with why it needs none, so a new skill cannot
-# ship without carrying it or being listed here with a reason.
+# Role-scoped direction block assignments. Every non-exempt shipped skill belongs to exactly one.
+DIRECTION_DECIDE_SKILLS = frozenset(
+    {
+        f"{SKILLS}/figure-out",
+        f"{SKILLS}/define",
+        f"{SKILLS}/design",
+        f"{SKILLS}/do",
+        f"{SKILLS}/next-ticket",
+        f"{SKILLS}/orchestrate",
+        f"{SKILLS}/run-ticket",
+        f"{SKILLS}/ticket-up",
+        f"{TOOLS}/babysit-pr",
+        f"{TOOLS}/prompt-engineering",
+    }
+)
+DIRECTION_REVIEW_SKILLS = frozenset(
+    {
+        f"{SKILLS}/review-code",
+        f"{SKILLS}/review-design",
+        f"{SKILLS}/review-writing",
+        f"{TOOLS}/review-prompt",
+        f"{TOOLS}/review-pr",
+        f"{TOOLS}/walk-pr",
+    }
+)
+DIRECTION_TERMINAL_OR_HELPER_SKILLS = frozenset(
+    {
+        f"{SKILLS}/done",
+        f"{SKILLS}/escalate",
+        f"{TOOLS}/review-pr-holistic",
+        f"{TOOLS}/review-pr-judgment",
+        f"{TOOLS}/review-pr-thread-verify",
+    }
+)
+DIRECTION_ROLES: dict[str, tuple[str, frozenset[str]]] = {
+    "direction-decide": (DIRECTION_DECIDE, DIRECTION_DECIDE_SKILLS),
+    "direction-review": (DIRECTION_REVIEW, DIRECTION_REVIEW_SKILLS),
+    "direction-terminal-or-helper": (
+        DIRECTION_TERMINAL_OR_HELPER,
+        DIRECTION_TERMINAL_OR_HELPER_SKILLS,
+    ),
+}
+ALL_DIRECTION_FILES = frozenset(
+    f"{skill}/SKILL.md" for _, skills in DIRECTION_ROLES.values() for skill in skills
+)
+
+# Every shipped skill that makes a call on the work or reports findings about it carries one of the
+# role-scoped direction blocks above. Each other skill is listed here with why it needs none, so a
+# new skill cannot ship without carrying one or being listed here with a reason.
 NO_DIRECTION_BLOCK: dict[str, str] = {
     f"{SKILLS}/auto": "a wrapper: every call is made by figure-out, define or do, which carry it",
     f"{SKILLS}/create-principles-skill": "a wrapper: figure-out makes every call",
@@ -302,14 +422,36 @@ BLOCKS: dict[str, tuple[str, str, frozenset[str]]] = {
             }
         ),
     ),
-    "saved-goal": (
-        SAVED_GOAL,
-        "**What a page or feature is for outlives the work.**",
+    "prototype-pick": (
+        PROTOTYPE_PICK,
+        "**They pick a new design from prototypes.**",
         frozenset(
             {
                 f"{SKILLS}/figure-out/SKILL.md",
                 f"{SKILLS}/define/SKILL.md",
                 f"{SKILLS}/design/SKILL.md",
+            }
+        ),
+    ),
+    "saved-goal-trigger": (
+        SAVED_GOAL_TRIGGER,
+        "**Saved page or feature goals.**",
+        frozenset(
+            {
+                f"{SKILLS}/figure-out/SKILL.md",
+                f"{SKILLS}/define/SKILL.md",
+                f"{SKILLS}/design/SKILL.md",
+            }
+        ),
+    ),
+    "saved-goal": (
+        SAVED_GOAL,
+        "**What a page or feature is for outlives the work.**",
+        frozenset(
+            {
+                f"{SKILLS}/figure-out/references/SAVED_GOAL.md",
+                f"{SKILLS}/define/references/SAVED_GOAL.md",
+                f"{SKILLS}/design/references/SAVED_GOAL.md",
             }
         ),
     ),
@@ -344,12 +486,20 @@ BLOCKS: dict[str, tuple[str, str, frozenset[str]]] = {
             }
         ),
     ),
-    "direction": (
-        DIRECTION,
-        DIRECTION_MARKER,
-        frozenset(
-            f"{skill}/SKILL.md" for skill in SHIPPED_SKILLS - NO_DIRECTION_BLOCK.keys()
-        ),
+    "direction-decide": (
+        DIRECTION_DECIDE,
+        "Before the first call, load the principles skill",
+        frozenset(f"{skill}/SKILL.md" for skill in DIRECTION_DECIDE_SKILLS),
+    ),
+    "direction-review": (
+        DIRECTION_REVIEW,
+        "Before the first finding, load the principles skill",
+        frozenset(f"{skill}/SKILL.md" for skill in DIRECTION_REVIEW_SKILLS),
+    ),
+    "direction-terminal-or-helper": (
+        DIRECTION_TERMINAL_OR_HELPER,
+        "Apply the project direction the caller supplies",
+        frozenset(f"{skill}/SKILL.md" for skill in DIRECTION_TERMINAL_OR_HELPER_SKILLS),
     ),
 }
 
@@ -367,6 +517,7 @@ def _shipped() -> dict[str, str]:
 # Holds in part docs/adr/20261207-starter-principles-pstack-fit-pass-handles-and-concrete-citation-surfaces-v32.md.
 # Holds in part docs/adr/20261208-user-level-principles-skills-use-personal-prefix-and-yield-to-repos.md.
 # Holds in part docs/adr/20261211-personal-and-private-direction-loads-only-where-that-setup-exists.md.
+# Holds docs/adr/20261225-role-scoped-direction-blocks-and-disclosed-saved-goals.md.
 @pytest.mark.parametrize("name", sorted(BLOCKS))
 def test_block_is_verbatim_in_each_file(name: str) -> None:
     text, _, files = BLOCKS[name]
@@ -375,10 +526,6 @@ def test_block_is_verbatim_in_each_file(name: str) -> None:
     assert not missing, f"{name} differs or is missing in: {missing}"
 
 
-# Holds the decision in docs/adr/20261012-taste-is-checked-per-call-and-captured-from-explained-reversals.md.
-# Holds the decision in docs/adr/20261012-unattended-runs-flag-the-users-calls-by-disagreement-not-confidence.md.
-# Holds the decision in docs/adr/20261206-every-call-and-finding-brings-the-projects-direction-to-bear.md.
-# Holds in part docs/adr/20261207-starter-principles-pstack-fit-pass-handles-and-concrete-citation-surfaces-v32.md.
 @pytest.mark.parametrize("name", sorted(BLOCKS))
 def test_block_lives_only_in_declared_files(name: str) -> None:
     _, marker, files = BLOCKS[name]
@@ -386,29 +533,53 @@ def test_block_lives_only_in_declared_files(name: str) -> None:
     assert stating == files
 
 
-# Holds the decision in docs/adr/20261206-every-call-and-finding-brings-the-projects-direction-to-bear.md.
-# Holds in part docs/adr/20261207-starter-principles-pstack-fit-pass-handles-and-concrete-citation-surfaces-v32.md.
+def test_direction_marker_lives_only_in_role_scoped_carriers() -> None:
+    stating = {path for path, body in _shipped().items() if DIRECTION_MARKER in body}
+    assert stating == ALL_DIRECTION_FILES
+
+
+# Holds the decision in docs/adr/20261206-every-call-and-finding-brings-the-projects-direction-to-bear.md
+# and docs/adr/20261225-role-scoped-direction-blocks-and-disclosed-saved-goals.md.
 def test_every_skill_carries_the_direction_or_says_why_not() -> None:
     gone = sorted(NO_DIRECTION_BLOCK.keys() - SHIPPED_SKILLS)
     assert not gone, f"NO_DIRECTION_BLOCK lists skills that no longer ship: {gone}"
+
+    # Role sets must be pairwise disjoint and contain only real shipped skills.
+    seen: set[str] = set()
+    for role, (_, skills) in DIRECTION_ROLES.items():
+        unknown = sorted(skills - SHIPPED_SKILLS)
+        assert not unknown, f"{role} lists skills that no longer ship: {unknown}"
+        overlap = sorted(seen & skills)
+        assert not overlap, f"{role} overlaps another direction role: {overlap}"
+        seen |= skills
+
     shipped = _shipped()
-    carrying = {
-        skill
-        for skill in SHIPPED_SKILLS
-        if _normalize(DIRECTION) in shipped[f"{skill}/SKILL.md"]
-    }
+    carrying: set[str] = set()
+    for skill in SHIPPED_SKILLS:
+        body = shipped[f"{skill}/SKILL.md"]
+        matched = [
+            role
+            for role, (block, _) in DIRECTION_ROLES.items()
+            if _normalize(block) in body
+        ]
+        assert (
+            len(matched) <= 1
+        ), f"{skill} carries multiple direction blocks: {matched}"
+        if matched:
+            carrying.add(skill)
+
     unaccounted = sorted(SHIPPED_SKILLS - carrying - NO_DIRECTION_BLOCK.keys())
     assert not unaccounted, (
-        "these skills neither carry *The project's direction* word for word nor are listed in "
-        f"NO_DIRECTION_BLOCK with why they need none: {unaccounted}"
+        "these skills neither carry their role-scoped *The project's direction* block word for word "
+        f"nor are listed in NO_DIRECTION_BLOCK with why they need none: {unaccounted}"
     )
     both = sorted(carrying & NO_DIRECTION_BLOCK.keys())
     assert (
         not both
-    ), f"these skills carry the block yet NO_DIRECTION_BLOCK exempts them: {both}"
+    ), f"these skills carry a direction block yet NO_DIRECTION_BLOCK exempts them: {both}"
 
 
 # The user's-call block defers to *The project's direction*, so every file carrying it carries
-# the direction block too.
+# one of the role-scoped direction blocks too.
 def test_the_users_call_rides_with_the_direction() -> None:
-    assert BLOCKS["users-call"][2] <= BLOCKS["direction"][2]
+    assert BLOCKS["users-call"][2] <= ALL_DIRECTION_FILES

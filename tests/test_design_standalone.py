@@ -10,7 +10,7 @@ from urllib.parse import unquote, urlsplit
 import pytest
 
 from tests.prose import flat
-from tests.test_shared_blocks import DIRECTION
+from tests.test_shared_blocks import DIRECTION_BLOCKS
 
 ROOT = Path(__file__).parent.parent
 SKILL_DIRS = (
@@ -24,7 +24,11 @@ SKILL_DIRS = (
 # are exempt: each is checked against that skill, beside this one in the same install, rather than
 # inside the copy, and any other pointer into another skill still fails the isolated install.
 CROSS_SKILL = re.compile(r"`([a-z][a-z0-9-]*)`'s\s+`([^`\n]+\.md)`")
-DIRECTION_POINTERS = frozenset(CROSS_SKILL.findall(flat(DIRECTION)))
+DIRECTION_POINTERS = frozenset(
+    pointer
+    for block in DIRECTION_BLOCKS
+    for pointer in CROSS_SKILL.findall(flat(block))
+)
 
 
 def _local_text(text: str, skills: Path) -> str:

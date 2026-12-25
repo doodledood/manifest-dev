@@ -150,6 +150,10 @@ def test_wrapper_handles_empty_and_focused_scope_and_post_read_handoff() -> None
         "stop and report what is missing" in text
     ), "missing project and live sources must fail loud"
     assert (
+        "references/POST_READ.md" in text
+        and (WRAPPER.parent / "references" / "POST_READ.md").is_file()
+    ), "the wrapper must disclose post-read handoffs into references/POST_READ.md"
+    assert (
         "`ticket-up` skill" in text and "`define` skill" in text
     ), "the wrapper must offer both ticket-up and define after the read"
     assert (

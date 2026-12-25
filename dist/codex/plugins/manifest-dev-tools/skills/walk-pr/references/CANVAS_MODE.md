@@ -1,69 +1,56 @@
 # Canvas Mode — the walk as a picture, not a document
 
-The canvas **is** the walkthrough, and it is a picture: one persistent, PR-specific system map that the whole walk plays out on. It exists to serve the attention contract (see SKILL.md): the reviewer orients visually, meets one idea at a time, and digs into text, rationale, or code only when they choose to. Prose sections, cards and summaries stacked on summaries overload the reviewer, so none of them carries the walk.
-
-## Reader model
-
-SKILL.md's reader model holds. There is no prose primer: the map itself and the first story steps carry all orientation — the intro caption states the problem in one line, map labels establish the cast, and early steps introduce new concepts as the story reaches them. Element blurbs (behind a tap) hold definitions for whoever wants them.
+The canvas **is** the walkthrough: one persistent, PR-specific system map serving `SKILL.md`'s
+attention contract and reader model. Orientation lives in the map, its intro caption, and early
+steps (element blurbs behind a tap hold definitions) — never prose primers, stacked cards, or
+unrequested text walls.
 
 ## Activation gate
 
-Evaluate **immediately** when `--canvas` is set, before opening the first sub-changeset. If any condition holds, skip canvas behavior and fall back to chat-only /walk-pr (first match wins; a trivial diff needs no warning):
+Check immediately on `--canvas` (first match falls back silently on trivial diffs, or naming the
+missing capability otherwise, to chat-only `/walk-pr`):
+1. **Trivial diff** (roughly a single file with tens of net lines) where canvas cost exceeds need.
+2. **No interactive delivery** (browser, artifact surface, or accessible HTML file unavailable).
 
-1. **Trivial diff** — canvas setup cost exceeds the review's information need. Rough threshold: single file with tens of net lines changed.
-2. **No interactive delivery** — the host cannot make an interactive page available to the user through a browser, an artifact surface, or an accessible HTML file. Say which capability is missing.
-
-Otherwise generate one self-contained page, deliver it through the host's browser or artifact capability (an accessible HTML file is sufficient), and disengage until the paste-back. A local file goes in the host's temp directory as `walk-pr-canvas-{ts}.html`, where `{ts}` is the invocation timestamp. A desktop launcher is one delivery method, not a prerequisite.
+Otherwise emit one self-contained HTML page (local temp file `walk-pr-canvas-{ts}.html` when file-backed), deliver it, and disengage until paste-back.
 
 ## The reference shell
 
-`assets/canvas-reference.html` (relative to this skill) is the canonical embodiment of the target UX — a fully working demo canvas for a fictional PR. Read it before generating: its header comment marks which code is the **interaction shell** (navigation, sheets, auto-save, drawer, completion bundle — proven mechanics, each guarding against a real failure) and which is **PR data** to replace wholesale.
+Read `assets/canvas-reference.html` (relative to this skill) before generating: its header marks
+the reusable **interaction shell** (navigation, sheets, auto-save, drawer, completion bundle) vs
+**PR data** to replace wholesale (bespoke map topology, visual vocabulary, story steps/captions/whys,
+element blurbs, pins, diff groups/diffs, and a fresh per-artifact `localStorage` namespace). Depart
+from the shell only when the PR genuinely needs a different picture or interaction serving the
+attention contract (never drifting toward a document). Invoke `design` for the bespoke visual
+direction when available; else hold floors by hand (numeric contrast, one spacing rhythm, uniform
+controls, visible focus).
 
-Default: keep the interaction shell, replace the scene and data. What is always bespoke per PR: the map's topology and layout, its visual vocabulary, the story steps and captions, the whys, the element blurbs, the pins, the diff groups and diffs, and the localStorage namespace (always fresh per artifact). Depart from the shell itself when this PR's shape genuinely calls for a different picture or interaction — judged against the attention contract, never back toward a document. There is no requirement on *how* the HTML is produced; only the resulting artifact matters.
+## Core mechanics
 
-Styling the bespoke parts — the map's visual vocabulary, element and edge treatment, captions, sheets — is design work: invoke the design skill for visual direction, then create the canvas under this mode's one-shot lifecycle. Where that skill is unavailable, hold the floors by hand: contrast by number, one spacing rhythm, uniform control heights, visible focus.
+- **System map:** one viewport-filling spatial diagram (positioned elements + SVG edges) derived
+  from this PR's real components and flows in codebase vocabulary — stays visible beneath every
+  layer.
+- **Stepped story:** vertical narrative chapters (request flow, before/after, safety nets — not
+  file groups) lighting active elements/edges with one ~12-word caption; hidden "why?" rationale
+  and element blurbs stay a tap away.
+- **Pins (review topics):** placed where concerns live; opening a pin's sheet shows one-line
+  question, one-line recommendation, collapsed "why?" with file anchor, one-tap answers
+  (agree/skip), and free-text pushback.
+- **Comment-anywhere:** every element and step caption opens an explainer + auto-saving comment
+  box with a saved-note badge (primary channel for unanticipated review objections).
+- **Diffs as evidence:** dismissable side drawer (backdrop + Esc + visible `✕`, never sticky or
+  full-screen), grouped by chapter, one collapsed row per file, lazily rendered dark line diffs.
 
-## The map
+## Lifecycle and fallbacks
 
-The spine is **one system map**: the PR's components and data flows drawn as a spatial diagram (positioned elements with SVG edges), derived from this PR's actual architecture — not a generic template topology. It fills the viewport and stays on screen for the entire walk; every other surface (story captions, pins, sheets, the diff drawer, the completion panel) plays out on or over it, so the reviewer never loses the spatial context they built.
+Generate once, open immediately, and keep chat silent — zero preflight browser checks, screenshot
+passes, click-throughs, polish loops, or mid-walk regenerations; `localStorage` holds pacing and
+notes under a fresh namespace. Re-engage only when the reviewer pastes the **Copy my review** bundle
+for `SKILL.md`'s triage; treat any pin marked opened-unanswered or unopened as an unsettled topic,
+never agreement. Dispose of the artifact after posting.
 
-## The story
-
-The walkthrough is a **stepped story played on the map**: each step lights the relevant elements, animates the active flow edges, and shows **one caption of roughly a dozen words**. Steps are chapters of a vertical narrative — the life of a request through the changed system, before/after contrasts, the safety nets — not file groups. Rationale is first-class but hidden: each step carries a "why?" a tap away (the author's design reasoning — especially compatibility and surface-reduction decisions), and each map element carries a blurb. The reviewer never faces more than a caption of unrequested text.
-
-## Pins — the review topics
-
-Concerns are **pins placed on the map** where they live. Reaching a pin's step opens its sheet: a one-line question in codebase vocabulary, a one-line recommended call, a collapsed "why?" with the file anchor, **one-tap answers** (agree-as-recommended / skip), and a free-text box. Quick-tap answering is what makes a many-topic walk finishable; the free-text box is where the reviewer pushes back.
-
-## Comment-anywhere
-
-Every map element and every step caption is clickable: a sheet opens with a short explainer and an auto-saving comment box, and a saved-note badge marks it on the map. Empirically this channel carries the highest-value review input — design-deviation questions, objections the authored pins never anticipated — so it is not optional chrome.
-
-## Diffs as evidence
-
-Diffs live in a **dismissable side drawer** (backdrop click + Esc + visible ✕ — never a full-screen overlay), grouped by story chapter, one collapsed row per file, rendered lazily on expand as proper dark-themed line-level diffs. Diff is evidence the reviewer summons to verify a claim, never the default exposition.
-
-## Lifecycle
-
-**One-shot, opened immediately.** Generate the full canvas once — every step, pin, blurb, and diff embedded — open it, and hand it to the reviewer. No preflight browser verification, screenshot pass, agent-side click-through, polish loop, or approval loop: the artifact optimizes time-to-first-review, and the reviewer is its first viewer. No mid-walk regeneration — local JS owns all pacing, and state (current step, answers, notes, open/closed panels) persists in localStorage across reloads under the artifact's own namespace.
-
-Chat stays empty during the walk. The agent re-engages only when the user pastes the **Copy my review** bundle — the consolidated pin answers and free notes with their anchors, each pin the reviewer opened and left unanswered or never opened marked as such — which feeds the end-of-walk triage that SKILL.md owns. A pin so marked is a call the reviewer has not made yet, never an agreement: surface it in chat as a topic. After posting, the artifact is disposable.
-
-## Failure handling
-
-Any canvas-related failure is **non-blocking**:
-
-- File write fails → warn once, fall back to chat-only walkthrough.
-- Opening fails → use another available delivery surface or provide an accessible file link; if the user cannot receive the interactive page, fall back to chat.
-- Clipboard write fails → the artifact pre-selects the bundle in a visible block (the shell already does this).
-- PR-post failure → keep the drafted comments, surface the API error inline, offer retry.
-
-## Anti-patterns
-
-- **Document creep.** A prose primer, per-changeset cards, boundary-view paragraphs, always-visible topic text — any surface where unrequested text carries the walk. The map and its taps carry everything.
-- **Chat duplicating canvas content.** Don't restate captions, whys, pins, or diff content in chat; chat sees only the final bundle.
-- **Generic map.** A template topology with this PR's labels swapped in. The map is derived from this PR's actual components and flows; a reviewer who knows the repo should recognize the system on sight.
-- **Wall of text in a caption.** A caption that needs a second sentence is a caption plus a hidden why, or two steps.
-- **Full-screen or sticky overlays.** Every layer (sheet, drawer, completion panel) dismisses via Esc and a visible control, and the map remains the ground underneath.
-- **Stale or shared state.** Reusing a previous artifact's localStorage namespace, or letting test interactions ship as saved answers.
-- **Invented abstraction in place of codebase vocabulary.** Pins and blurbs name `notifier`, not "the propagation manager", when `notifier` is what the repo calls it.
+Canvas failures are non-blocking: file-write or delivery failure warns once and falls back to chat;
+clipboard failure falls back to the shell's pre-selected text block; PR-post failure retains drafted
+comments, surfaces the error, and offers retry. Never repeat canvas content in chat, reuse a
+`localStorage` namespace, ship test interactions as saved answers, or substitute generic templates
+or invented jargon for codebase vocabulary.

@@ -19,7 +19,7 @@ import re
 from pathlib import Path
 
 from tests.prose import flat
-from tests.test_shared_blocks import DIRECTION
+from tests.test_shared_blocks import DIRECTION_BLOCKS
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "claude-plugins" / "manifest-dev" / "skills"
@@ -83,10 +83,14 @@ def test_the_method_lives_in_one_file() -> None:
 
 
 def without_the_direction(path: Path) -> str:
-    """The file's text with the shared direction block taken out, so a file that carries the block
-    is still held to pointing to the method for anything else it says about principles skills.
+    """The file's text with any shared role-scoped direction block taken out, so a file that
+    carries one is still held to pointing to the method for anything else it says about principles
+    skills.
     """
-    return flat(path.read_text(encoding="utf-8")).replace(flat(DIRECTION), "")
+    text = flat(path.read_text(encoding="utf-8"))
+    for block in DIRECTION_BLOCKS:
+        text = text.replace(flat(block), "")
+    return text
 
 
 def test_every_file_naming_a_principles_skill_points_to_the_method_or_carries_the_direction() -> (

@@ -1,5 +1,7 @@
 # define eval suite
 
+**December 25, 2026, role-scoped direction blocks and disclosed saved goals (Slice 2).** All suite measurements remain stale. `define/SKILL.md` replaces the omnibus `*The project's direction*` block with `DIRECTION_DECIDE` and moves `*What a page or feature is for outlives the work*` plus its Manifest-encoding specifics into standalone `references/SAVED_GOAL.md` behind the shared inline trigger (`SAVED_GOAL_TRIGGER`), keeping the digest confirm-or-veto and cold-review hooks inline. Paired host-owned drives in `verification/recipes/review-pr.md` → *Evaluation design (Slice 2 — role-scoped direction blocks, disclosed saved goals, and tool/wrapper slimming)* check the slice; no full suite ran for it.
+
 **December 25, 2026, legacy review, reference, and task-file de-prescription (Slice 1).** All suite measurements remain stale. `define/tasks/{CODING,BUG,research/RESEARCH,research/sources/SOURCE_WEB}.md` tighten verbose textbook prose and randomized-trial statistics lectures while keeping all quality gates, `mirror-pairs` symmetry, `Fixing a fault`, `v44` observability, and research delegation rules intact; `define/SKILL.md` is unchanged in this slice. Paired host-owned drives in `verification/recipes/review-code.md` → *Evaluation design (Slice 1 — legacy review, reference, and task-file de-prescription)* check the slice; no full suite ran for it.
 
 **December 24, 2026, surfaces v50.** All suite measurements remain stale. The current-setup fixture in `d23-unfit-recipe-repaired-first` moves to `v50`; `define` itself does not change.
