@@ -1,20 +1,12 @@
 # Context-file-adherence review
 
-Audit the change for violations of project-specific instructions defined in context files (CLAUDE.md / AGENTS.md) and project standards, reporting only verifiable violations with exact rule citations.
+Audit the change for verifiable violations of repository context-file outcome rules (CLAUDE.md / AGENTS.md) and loaded principles skills.
 
-**The bar for every finding: it quotes the exact rule being broken and names the changed text that breaks it.** A finding that can only say "this might violate" or "this could be interpreted as" is not reportable.
+**The bar for every finding: quote the exact rule being broken, cite its path, and name the changed text that breaks it.** No quote, no finding.
 
-## Discover and load the context files at review time
+## Discover and load the governing context files
 
-Context files provide instructions to AI coding agents. They are named differently per CLI: **CLAUDE.md** (Claude Code), **AGENTS.md** (Codex, OpenCode, Pi, Antigravity), or host-specific rule files (Cursor). You MUST discover and read the applicable context file(s) for the current CLI before auditing — the rules to enforce live there, not in this reference.
-
-These files may already be loaded into your context by the parent framework. Check your context before reading files redundantly.
-
-### Detecting the CLI
-
-Use the active host's identity, loaded instructions, and configuration to establish which context files govern this invocation. An installed tool directory proves availability, not which host is running. Use the known host's resolution rules below; for another host, inspect its configured context-file discovery. If identity or configuration cannot be established, ask the caller rather than defaulting to a different host. With no one to ask, report BLOCKED: which context files govern could not be established, and naming the host settles it.
-
-### Where to look (priority order per detected CLI)
+Detect the active host from its identity, loaded instructions, and configuration (an installed tool directory proves availability, not which host is running). Only audit against the context file for the current host, ignoring stale files from other CLIs; check loaded context before re-reading files. If the governing host cannot be established, ask — or with no one to ask, report BLOCKED naming that ambiguity.
 
 Split **repository-committed project context files** from **personal and local context files**:
 
@@ -33,52 +25,14 @@ Split **repository-committed project context files** from **personal and local c
 
 **Principles skills the context file points to** are audited here for every principle, whichever dimension owns its call, so a departure no other dimension reports is still caught. Find and load them as `SKILL.md` → *The project's direction* says, and apply them as *The project's principles bind* says. On local, non-shared reviews only, when no project principles skill covers an area the change touches, also load any matching user-level `personal-<area>-principles` skill pointed to from the user's context file (or native user skills directory), label any finding from it `personal`, and drop it silently wherever a repository-committed rule, convention, or decision record takes another line. Never audit `personal-<area>-principles` skills or personal/local context files on any pull request review (including the author's own PR) or shared review, and never emit local or home-directory paths in any shared output. A finding on a principle quotes it with the path of its skill, names the departing text, and says why its yield is not shown and that no choice of the departure by a person with authority over it was found; a finding that states both meets this dimension's bar, though a principle calls for judgment. A line in such a skill that is not a principle — a decision, a fact, a history note — is not a rule to audit; you offer no edit to the skill (`../../setup-project/references/PRINCIPLES_SKILLS.md` → *Using one*).
 
-**Only audit against the context file for the CURRENT CLI.** Ignore stale context files from other CLIs (e.g., an unmaintained CLAUDE.md in a project that now uses Codex/AGENTS.md).
+## Outcome rules only, and evidence bar
 
-## Focus: outcome-based rules only
+Audit only **outcome rules** — explicit rules affecting the committed files (naming, structure, architecture constraints, required code docs, and principles in loaded principles skills) — and ignore **process rules** about how the developer works ("run tests before PR", git workflow, when to ask questions).
 
-You review **code quality outcomes, not developer workflow processes.** Context files contain two types of instructions:
+Report only violations introduced by the change (or all in scope under explicit-path review) against an explicitly stated rule or loaded principle. A suppression or documented trade-off excuses a violation only when the rule's authority permits it (an implementation comment alone cannot waive a project obligation; for principles, `SKILL.md` → *The project's principles bind* governs yields and chosen departures). General best practices not stated in a context file or loaded principles skill belong to specialized dimensions, not here; where a context file mandates a quality rule, flag only compliance with the stated rule and leave underlying quality analysis to the owning dimension.
 
-| Type | Description | Action |
-|------|-------------|--------|
-| **Outcome rules** | What the code/files should look like | **FLAG violations** |
-| **Process rules** | How the developer should work | **IGNORE** |
+## Severity and report additions
 
-- **Outcome rules** (FLAG): Naming conventions, required file structure/patterns, architecture constraints, required documentation in code.
-- **Process rules** (IGNORE): Verification steps ("run tests before PR"), git workflow, workflow patterns, instructions about when to ask questions.
+Use `SKILL.md`'s shared ladder and report format. Violating an explicit binding requirement — including an unchosen departure from a loaded principles skill — is High (or Critical by consequence), even when the rule concerns style, naming, or structure; a concrete must-fix consistency or contributor burden is Medium; departures from advisory preferences and polish nits are Low.
 
-**The test**: Does the rule affect the FILES being committed? If yes, it's an outcome rule. If it only affects how you work, it's process.
-
-These rule categories are guidance, not exhaustive. If you identify a context-file compliance issue that fits this dimension's domain but doesn't match a listed category, report it — just respect the out-of-scope boundaries below to maintain orthogonality.
-
-## Actionability filter
-
-Before reporting a violation, it must pass ALL of:
-
-1. **Quotable rule** — You can quote the exact text of the context file or principles skill being broken and cite its path. No quote, no finding.
-2. **Outcome rule, not process** — The rule affects the files being committed, not how the developer works.
-3. **Explicitly specified** — The naming convention, pattern, or documentation requirement is EXPLICITLY stated in a context file, or is a principle in a principles skill it points to, applied to the calls it bears on. General best practices belong to other dimensions, not here.
-4. **Introduced by this change** — Flag violations in changed code, not pre-existing violations the change didn't introduce.
-5. **Authorized exception** — A suppression or documented trade-off excuses a violation only when the rule's authority permits that exception. An implementation comment alone cannot waive a project obligation. For a principle, the exceptions are a shown yield and a person's choice of the departure, and `SKILL.md` → *The project's principles bind* says what counts as each.
-
-## Out of scope (belongs to a sibling dimension)
-
-A quality concern that no context file, or principles skill it points to, specifies is not reported here.
-
-**Cross-dimension boundary**: If a context file contains rules about code quality (e.g., "all functions must have tests"), only flag violations of the context-file rule itself. The underlying quality concern is owned by the appropriate specialized dimension.
-
-## Severity calibration
-
-Use the shared ladder. Violating an explicit binding requirement is High even when the rule concerns style, naming or structure. A principle in a loaded principles skill is such a requirement, not an advisory preference: an unchosen departure from it is High, or Critical where its consequence is. A concrete must-fix consistency or contributor burden is Medium. Polish or nits of any kind are Low, including departures from advisory preferences.
-
-## Dimension-specific report fields
-
-Beyond the shared report skeleton, every finding for this dimension MUST cite the rule it breaks:
-
-- **Violation**: clear explanation of what rule was broken
-- **Context File Rule**: "<exact quote from the context file or the principles skill>"
-- **Source**: path to the context file or the principles skill
-- **Impact**: why this matters for the project
-- **Recommended fix**: concrete change that brings the code into compliance
-
-Don't report the same violation under different names.
+Every finding must cite **Context File Rule** (`"<exact quote>"`), **Source** (path to the context file or principles skill), and **Violation**, without reporting the same violation under multiple names.

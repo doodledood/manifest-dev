@@ -1,113 +1,31 @@
 # Code-testability review
 
-Audit the change for testability friction — code where important logic is difficult to verify in isolation because it requires excessive mocking, is entangled with IO, or depends on non-deterministic inputs — and suggest ways to reduce that friction.
+Audit whether changed source code is designed to be verified without excessive mocking, IO entanglement, or hidden non-deterministic state. This dimension judges the **design under test** (skip test files); whether tests exist or validate behavior belongs to `test-quality`.
 
-This dimension audits whether code is **designed** to be testable, not whether tests exist or are good — that is the test-quality dimension. Keep the line sharp: testability = design that makes testing hard; test-quality = the tests themselves.
+## Testability friction lenses
 
-## What makes code hard to test
+Calibrate to the codebase's testing philosophy, DI framework, mocking conventions, and language idioms (ordinary logging, 1–2 mocks in orchestration/controllers, or framework-required hooks are normal). Focus on important logic that matters if it breaks:
 
-Code becomes hard to test when you can't verify its behavior without complex setup. The primary indicators:
+- **High friction** — core business rules (pricing, validation, permissions, eligibility) requiring multiple external mocks per edge case, IO inside loops forcing per-iteration mocking, or deep mock chains.
+- **Moderate friction** — network/service IO in constructors, hidden global/singleton dependencies, direct dependence on wall clock/randomness/real timers, or functions mixing return values with external mutation.
 
-1. **High mock count** — Needing disproportionately many mocks relative to the function's complexity and codebase norms.
-2. **Logic buried in IO** — Business rules that can only be exercised by calling databases/APIs.
-3. **Non-deterministic inputs** — Behavior depends on current time, random values, or external state.
-4. **Unrelated dependencies required** — Can't test the code without mocking components irrelevant to the behavior being verified.
+## Pure logic vs. wiring seam
 
-| Test Friction | Consequence |
-|---------------|-------------|
-| High mock count | Tests break on refactors, edge case testing requires repetitive setup |
-| Logic buried in IO | Edge cases don't get tested → bugs ship |
-| Non-deterministic | Tests are flaky or require complex freezing/seeding |
-| Tight coupling | Tests are slow, brittle, and test more than they should |
+Match the recommended seam to where the real risk lives:
 
-## Detection categories
+- **Risk in the rule** (pricing, discount stacking, eligibility) — extract a pure function taking its inputs as parameters so edge cases test exhaustively with simple values while a thin shell fetches data and calls it.
+- **Risk in the wiring** (which value, from where, at what freshness) — do **not** extract the easy logic and leave the risky wiring in an untested shell; concentrate that wiring behind one interface and test through it. Shell code gets a pass on doing IO, not on untestable risky wiring.
 
-These categories are guidance, not exhaustive. If you identify a testability issue that fits this dimension but doesn't match a listed category, report it — just respect the Out of Scope boundaries to maintain orthogonality.
+Where extracting isn't appropriate, recommend injecting dependencies, using existing DI patterns, or accepting proportionate friction with rationale.
 
-**High test friction**
-- **Core logic requiring many mocks** — Important business logic (pricing, validation, permissions, eligibility) that can't be tested without mocking multiple external services. Each edge case needs all mocks set up.
-- **IO in loops** — Database/API calls inside iteration, forcing mock setup per iteration.
-- **Deep mock chains** — Mocks returning mocks, creating brittle test setup even with few top-level dependencies.
+## Evidence bar
 
-**Moderate test friction**
-- **Constructor IO** — Classes that connect to services or fetch data in constructors, preventing simple instantiation.
-- **Hidden singleton dependencies** — Functions that import and use global instances, requiring global mock setup.
-- **Non-deterministic inputs** — Logic depending on current time, random values, or real timers (note: complex control flow itself is a simplicity concern; here the concern is non-determinism).
-- **Side effects mixed with return values** — Functions that both return a value and mutate external state, requiring tests to verify both.
+Report issues in changed source code where you can name the specific test friction, the logic at risk, and how testing materially improves. Minor friction or low-risk utilities land at Low; drop findings where friction is proportionate to complexity or no clear benefit exists.
 
-**Low test friction (often acceptable)**
-- Logging statements (usually side-effect free).
-- 1–2 mocks for orchestration/controller code (expected to have some IO).
-- Framework-required patterns (React hooks, middleware chains have inherent IO patterns).
+## Orthogonality
 
-## Codebase adaptation
+Missing tests, weak assertions, and tautological tests belong to `test-quality`; complex control flow without non-determinism to `code-simplicity`. Where `SKILL.md` → *The project's principles bind* applies, a departure from a principle that bears on this dimension's own calls is reported here as well.
 
-Before flagging issues, observe existing project patterns:
+## Severity and report additions
 
-- **Testing philosophy**: Does the project favor unit tests with mocks, integration tests, or end-to-end? Calibrate expectations accordingly.
-- **Dependency injection**: If the project uses a DI framework (Nest.js, Spring, etc.), multiple constructor parameters may be idiomatic. Focus on whether important logic is testable, not raw dependency count.
-- **Mocking conventions**: Note the project's mocking approach. Recommend solutions compatible with existing patterns.
-- **Language idioms**: Adapt recommendations to the language's testing conventions.
-- **Existing similar code**: If similar code elsewhere follows a testable pattern, reference it. If the codebase consistently uses a less-testable pattern, note friction but acknowledge the consistency tradeoff.
-
-## Actionability filter
-
-Before reporting an issue, it must pass criteria 1 and 4; **if it fails either, drop it.**
-Criteria 2 and 3 set its grade: a finding that fails either is a nit and lands at Low.
-
-1. **In scope** — Only report issues in changed/specified code. (Note: tests are expected to have mocks — skip test files.)
-2. **Significant friction** — Not just normal orchestration-level mocking.
-3. **Important logic** — Business rules that matter if they break (pricing, auth, validation).
-4. **Concrete benefit** — You can articulate exactly how testing becomes easier.
-
-## Out of scope (orthogonality boundaries)
-
-- **Test coverage gaps** (missing tests, weak assertions, the tests themselves) → the test-quality dimension. This dimension judges the design under test.
-
-Where `SKILL.md` → *The project's principles bind* applies, a departure from a principle that bears on this dimension's own calls is reported here as well.
-
-## Severity calibration
-
-Use the shared ladder. Test setup or hidden dependencies that impose a concrete must-fix regression-catching burden are Medium. Name the setup, behavior and simpler seam. A demonstrated correctness or safety failure is High or Critical; test-code polish and nits are Low, including naming and structural nits.
-
-## Report expectations (this dimension)
-
-Beyond the shared report format, each finding should carry:
-- **Test friction**: number of mocks required and what they are.
-- **Logic at risk**: what business rules/behavior is hard to test.
-- In the shared **Impact**: concrete explanation of the testing difficulty and its consequence for THIS code.
-- In the shared **Recommended fix**: how to reduce test friction. **Prefer extracting pure functions where the risk lives in the rule** — the discount stacking, the eligibility check, the pricing logic. There a pure function takes the data it needs as parameters and can be tested exhaustively with simple inputs while a thin shell fetches data and calls it. **Where the risk lives in the wiring instead** — which value, from where, at what freshness — extraction moves the easy part somewhere testable and leaves the failure in an untested shell, while adding a call site per shell for the mistake to be made at; prefer concentrating that wiring behind one interface and testing through it. Other alternatives: passing dependencies as parameters, leveraging the project's DI patterns, or accepting the friction with rationale if the tradeoff is reasonable.
-
-Example finding:
-
-```
-### Finding #1: Discount calculation requires many mocks to test
-- **Location**: `src/services/order-service.ts:45-78`
-- **Severity**: Medium
-- **Description**: The discount calculation runs inside the function that loads its data, so no test can reach the rule without the database.
-- **Test friction**: 3 mocks (db.orders, db.customers, db.promotions)
-- **Logic at risk**: Discount stacking rules (premium tier + promo + bulk discount)
-- **Acceptance basis**: Concrete quality cost: each discount case needs all 3 mocks set up before it can be checked.
-- **Impact**: Discount edge cases (premium customer with promo code on large order)
-  are important to verify but require setting up all 3 mocks correctly for each test case.
-  This makes thorough testing tedious, so edge cases likely won't be covered.
-- **Recommended fix**: Extract the discount calculation into a pure function that takes the
-  data it needs as parameters. The pure function can be tested exhaustively with simple
-  inputs. The shell function fetches data and calls the pure function.
-```
-
-When no issues clear the bar, the code in scope has acceptable testability: business logic is already testable in isolation, or test friction is proportionate to complexity.
-
-## Guidelines
-
-- **Ground issues in impact**: explain WHY the friction matters for THIS code.
-- **Suggest, don't mandate**: offer ways to improve; acknowledge when tradeoffs are acceptable.
-- **Adapt to the codebase**: what's excessive in one project may be normal in another. Calibrate to local norms.
-- **Shell code gets a pass on doing IO**: controller/orchestration code is expected to do it — focus on whether important logic is extractable. The pass covers the IO, not the wiring: where the risk is in which value the shell assembles, from where, at what freshness, that is the wiring case under **Recommended fix** above and stays in scope.
-- **Every Critical/High issue must explain why the logic is important to test.**
-- Statistics must match detailed findings.
-
-## Handling ambiguity
-
-- If you can't tell whether logic is important enough to matter when it breaks, lean toward not reporting.
-- If the friction is proportionate to the code's genuine complexity, it isn't a finding.
+Use `SKILL.md`'s shared ladder and report format. Test setup or hidden dependencies imposing a concrete must-fix regression-catching burden earn Medium (name setup, behavior, and simpler seam); demonstrated correctness or safety failures are High or Critical (explaining why the logic matters); test-friction polish and nits are Low. Include **Test friction** (mocks/setup required) and **Logic at risk** on each finding.

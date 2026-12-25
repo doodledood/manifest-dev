@@ -1,5 +1,7 @@
 # define eval suite
 
+**December 25, 2026, legacy review, reference, and task-file de-prescription (Slice 1).** All suite measurements remain stale. `define/tasks/{CODING,BUG,research/RESEARCH,research/sources/SOURCE_WEB}.md` tighten verbose textbook prose and RCT stats lectures while keeping all quality gates, `mirror-pairs` symmetry, `Fixing a fault`, `v44` observability, and research delegation rules intact; `define/SKILL.md` is unchanged in this slice. Paired host-owned drives in `verification/recipes/review-code.md` → *Evaluation design (Slice 1 — legacy review, reference, and task-file de-prescription)* check the slice; no full suite ran for it.
+
 **December 24, 2026, surfaces v50.** All suite measurements remain stale. The current-setup fixture in `d23-unfit-recipe-repaired-first` moves to `v50`; `define` itself does not change.
 
 **December 24, 2026, saved page and feature goals (#575).** All suite measurements remain stale. `define/SKILL.md`, `tasks/{UI,FEATURE}.md`, and `references/REVIEW.md` encode confirmed saved page and feature goals as `hard` persistence and binding requirements (keeping unattended goals as `working` unconfirmed interpretations and respecting `private`/`no-repo-writes` output-channel boundaries). Paired host-owned drives in `verification/recipes/define.md` and `verification/recipes/figure-out.md` → *Evaluation design (saved page and feature goals, issue #575)* check the change; no full suite ran for it.

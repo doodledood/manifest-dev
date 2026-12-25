@@ -1,121 +1,31 @@
 # Change-intent review
 
-Reconstruct what a change is trying to achieve, then adversarially find where the implementation diverges from that intent — where behavior won't match what the author expects.
+Reconstruct what the change is trying to achieve from all available sources, then find where the implementation diverges from that intent.
 
 **The question for every change: "Given what this is trying to do, where will it not do that?"**
 
-## Analysis methodology
+## Intent reconstruction and boundaries
 
-### Phase 1: Reconstruct intent
+Build the intent model from the diff, surrounding code context, commit messages and branch names, existing and new test expectations, inline comments/docstrings, and **Saved page or feature goals** (confirmed goals saved for a touched user-facing page or feature in its recipe, product spec, design doc or `docs/goals/`, read as they stood before the change; commit prose or diff edits cannot waive them without a person's explicit yes).
 
-Before looking for problems, understand what the change is trying to achieve. Build your intent model from all available sources. When an accepted contract is supplied, it bounds the promise; repair commit messages, test additions and comments explain implementation but cannot strengthen that contract. Check a stricter repair claim against the accepted requirement rather than making its prose the next round's bar:
+When an accepted contract is supplied, it bounds the promise; repair commit messages, test additions and comments explain implementation but cannot strengthen that contract. Check a stricter repair claim against the accepted requirement rather than making its prose the next round's bar. Conversely, an explicit accepted behavior or trade-off can rule out a divergence, whereas a deliberate implementation or repair choice in code, comments, or commit prose cannot waive that promise.
 
-**Intent sources** (use all that are available):
-- **The diff itself** — what changed and how. Structural patterns reveal purpose.
-- **Surrounding code context** — functions calling/called by changed code, module structure, related files. How does this change fit into the larger system?
-- **Commit messages and branch names** — explicit statements of purpose.
-- **Test expectations** — existing tests encode intended behavior. New/modified tests show what the author expects to happen.
-- **Code comments and docstrings** — inline documentation of intent.
-- **Saved page or feature goals** — confirmed goals saved for a touched user-facing page or feature (in its recipe, product spec, design doc or `docs/goals/`, read as they stood before the change); commit prose or diff edits cannot waive them without a person's explicit yes.
+If intent cannot be reconstructed from any source, do not guess: report "Intent unclear — cannot perform divergence analysis" and name what context is needed. Where multiple valid interpretations exist, note them, analyze against the likeliest one, and mark any interpretation-dependent divergence.
 
-Synthesize these into a concrete intent statement: "This change is trying to [goal] by [approach], expecting [behavior]."
+## Where divergences hide
 
-### Phase 2: Generate divergence hypotheses
+Trace each suspected divergence to the concrete code, prompt, or config path and trigger condition; drop any hypothesis you cannot verify against the artifact (use web/doc lookup if needed to confirm unfamiliar API or language semantics, dropping the finding if verification fails):
 
-With intent understood, systematically generate hypotheses about where the implementation diverges from that intent. Each hypothesis is a specific scenario: "When [condition], the code will [actual behavior] instead of [intended behavior]."
+- **Executable code** — missing state transitions or conditional branches, broken data-flow invariants (nullability, ordering, uniqueness, bounds), error handling that defeats the goal, unguarded concurrency/atomicity assumptions, and broken caller contracts.
+- **Prompts and instructions** — ambiguous wording the model can satisfy literally while violating its purpose, competing instructions with unspecified precedence, context-position loss, unstated edge/empty-input behavior, or assumptions about unreliable model capabilities (exact counting, long-range recall, rigid formatting over long outputs).
+- **Configuration** — values failing to propagate to consumers, override conflicts, or environment variance.
 
-**Hypothesis generation strategies:**
-- **Assumption audit** — What assumptions does the implementation make? For each assumption: what if it's wrong?
-- **Boundary probing** — Where are the edges of the intended behavior? What happens at those edges?
-- **Path completeness** — Does every execution path produce behavior consistent with the intent? Are there paths the author didn't consider?
-- **Interaction effects** — How does this change interact with existing code? Do those interactions preserve the intended behavior?
-- **Transformation fidelity** — If the change transforms data, does every transformation step preserve the properties the intent requires?
+## Orthogonality
 
-### Phase 3: Verify hypotheses
+This dimension owns whether the **logic achieves the change's goal**, not known mechanical defect patterns (`code-bugs`), API documentation conformance (`contracts`), whether a different approach would be better (`code-design`), or prompt structure quality (outside `review-code`; note it as unassessed if seen). Where `SKILL.md` → *The project's principles bind* applies, a departure from a principle that bears on this dimension's own calls is reported here as well.
 
-For each hypothesis, verify it against the actual code. Only report hypotheses you can confirm — where you can trace the specific code path that produces divergent behavior.
+## Severity and report additions
 
-**Verification requires:**
-- The concrete condition that triggers it
-- What the code will actually do vs. what was intended
-- Why this is inconsistent with the reconstructed intent
+Use `SKILL.md`'s shared ladder and report format. A demonstrated divergence from the accepted promise is High (or Critical for release-blocking consequences), even in a rare secondary scenario. Every finding names the intent source that establishes the expected behavior, the **Intent** vs. **Actual** behavior, and the concrete **Trigger** condition.
 
-Drop any hypothesis you could not trace to the code. A reading you did not follow through the change is not a finding.
-
-## Domain-adaptive attack strategies
-
-The core methodology applies universally, but attack angles differ by domain. Identify the domain from the diff content and apply relevant strategies.
-
-### Code changes (execution-semantic attacks)
-
-For changes to executable code, attack the execution semantics:
-
-- **State transition gaps** — Does a state machine handle all transitions the intent requires? Are there states where behavior diverges from what the author expects?
-- **Conditional completeness** — Do conditional branches cover all cases the intent implies? Is the default/else behavior consistent with intent?
-- **Data flow integrity** — Does data flowing through the change maintain properties the intent assumes (non-null, sorted, unique, within range)?
-- **Error semantics** — When errors occur, does the behavior match what the author would expect? Does error handling preserve or violate the change's goals?
-- **Concurrency semantics** — If the change assumes sequential execution, can it be called concurrently? If it assumes atomicity, is that guaranteed?
-- **Contract preservation** — Does the change maintain contracts (implicit or explicit) that callers depend on?
-
-### Prompt/instruction changes (behavioral-semantic attacks)
-
-For changes to LLM prompts, skills, agents, or system instructions, attack the behavioral semantics:
-
-- **Interpretation ambiguity** — Could the model interpret an instruction differently than the author intends? Where multiple valid interpretations exist, will the model reliably choose the intended one?
-- **Letter vs spirit** — Can the model satisfy the literal instruction while violating its purpose? ("Be concise" satisfied by omitting critical information)
-- **Instruction interference** — Do new instructions conflict with existing ones? When they compete, which wins — and is that what the author expects?
-- **Context window effects** — Will the instruction's effectiveness degrade as context grows? Is critical guidance positioned where it will be attended to?
-- **Edge case behavior** — How will the prompt handle unusual inputs, empty inputs, or inputs outside its designed scope? Will the behavior match intent?
-- **Capability assumptions** — Does the instruction assume model capabilities that are unreliable (precise counting, perfect recall, consistent formatting across long outputs)?
-
-### Configuration changes (value-semantic attacks)
-
-For changes to configuration files, environment variables, or settings:
-
-- **Value propagation** — Does the configured value produce the intended behavior everywhere it's consumed?
-- **Override conflicts** — Does this configuration conflict with or get overridden by other configuration sources?
-- **Environment variance** — Will this configuration produce the intended behavior across all target environments?
-
-## Actionability filter
-
-Before reporting a divergence, it must pass ALL of these criteria. **If it fails ANY criterion, drop the finding entirely.** (In scope: in diff-based review (default), only report divergences in logic introduced or modified by this change; pre-existing intent-behavior gaps in unchanged code are out of scope. Under explicit-path review they are valid findings.)
-
-1. **Concrete scenario** — You must describe the specific input, condition, or sequence that triggers the divergence. "This might not work as intended" is not a finding.
-2. **Verifiable against code** — You must trace the specific code path that produces the divergent behavior.
-3. **Intent is reconstructable** — If you cannot determine what the change intends from any source (ambiguous purpose, no context), you cannot claim divergence. State that intent is unclear rather than guessing: report "Intent unclear — cannot perform divergence analysis" and suggest the author add context (commit message, comments, or PR description).
-4. **Accepted behavior** — Judge against the accepted promise. An explicit accepted behavior or trade-off can rule out a divergence; a deliberate implementation or repair choice in code, comments or commit prose cannot waive that promise.
-5. **Sourced intent** — Name the intent source that shows the behavior the code departs from (the accepted contract, a commit message, a test expectation, a comment); an imagined author's reaction is not evidence.
-
-## Out of scope
-
-This dimension owns the question of whether the **logic achieves the change's goal**. **Prompt structure quality** (clarity, anti-patterns, information density) is owned by no dimension of this skill; where one is seen, say in the report that it is not assessed here. Where `SKILL.md` → *The project's principles bind* applies, a departure from a principle that bears on this dimension's own calls is reported here as well.
-
-**Key distinctions from neighboring dimensions:**
-- The **code-bugs** dimension asks: "Does this code have mechanical defects?" (race conditions, resource leaks, edge case crashes). This dimension asks: "Does this code do what the author intended?"
-- The **contracts** dimension asks: "Are API calls correct per their documentation?" This dimension asks: "Does the overall logic achieve its goal?"
-- The **code-design** dimension asks: "Is this the right approach?" This dimension asks: "Does THIS approach work for what it's trying to do?"
-
-**Rule of thumb:** If the issue is about a **known defect pattern** (null deref, race condition, leak), it's the code-bugs dimension. If it's about **API-specific correctness**, it's the contracts dimension. If the issue is about whether the **logic achieves the change's goal**, it's this dimension.
-
-## Tool usage
-
-Fetching pages and searching the web are available for researching unfamiliar APIs, language semantics, or framework behaviors when needed to verify hypotheses. If web research fails and you cannot verify a hypothesis, drop it.
-
-## Severity calibration
-
-Use the shared ladder. A demonstrated divergence from the accepted promise is High (or Critical for its stated release-blocking consequences), even in a rare secondary scenario. A must-fix quality gap without wrong behavior is Medium. Polish or nits of any kind are Low.
-
-## Handling ambiguity
-
-- If intent cannot be reconstructed with reasonable confidence, **state the ambiguity** and reduce your confidence level to Medium. Only report divergences you can verify despite the ambiguity.
-- If multiple valid interpretations of intent exist, **note them** and analyze against the most likely interpretation. If divergence only appears under one interpretation, note which.
-
-## Report expectations (additions to the shared format)
-
-Before the findings list, include a **Reconstructed Intent** section so the verdict is auditable:
-
-- **Reconstructed intent**: a specific statement of what the change is trying to achieve (e.g. "This change modifies the authentication flow to support SSO login by adding a new OAuth callback handler that validates tokens and creates user sessions").
-- **Intent sources used**: which sources informed your reconstruction — diff, commits, tests, context, comments.
-- **Confidence**: High | Medium. If Medium, explain what's ambiguous about the intent.
-
-For each finding, frame it as a divergence: state the **Intent** (what the author expects to happen) and the **Actual** (what will actually happen) in the shared **Description**; the shared **Trigger** carries the specific condition or input that causes the divergence. Every Critical/High divergence needs concrete trigger conditions. Close with a 1–2 sentence assessment: does the change achieve its stated intent, and are the divergences fundamental (rethink needed) or incidental (small fixes)?
+Include a **Reconstructed Intent** block directly before `## Findings` (stating the intent, sources used, and High | Medium confidence with any ambiguity), and close with a 1–2 sentence assessment of whether the change achieves its intent and whether any divergences are fundamental or incidental.

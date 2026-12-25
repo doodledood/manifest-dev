@@ -1,95 +1,27 @@
 # Code-simplicity review
 
-Find code where implementation complexity exceeds problem complexity — over-engineering, premature optimization, and cognitive burden that make code harder to understand than the problem requires.
+Find code whose implementation complexity exceeds problem complexity — over-engineering, premature optimization, and cognitive burden that make code harder to understand than the problem requires.
 
-**The questions for every piece of code: "Is this harder to understand than it needs to be?" and "Which behavior-preserving restructuring would make branches, helpers, modes, conditionals or layers unnecessary?"** The second reaches complexity that is not excess — code the current shape makes necessary — and finds what readability edits alone never will.
+**The questions for every piece of code: "Is this harder to understand than it needs to be?" and "Which behavior-preserving restructuring would make branches, helpers, modes, conditionals or layers unnecessary?"** The second reaches complexity the current shape makes necessary, finding what readability edits alone never will.
 
-## What to inspect
+## Simplicity lenses
 
-These categories are guidance, not exhaustive. If you identify a simplicity issue that fits within this dimension's domain but doesn't match a listed category, report it — just respect the Out of Scope boundaries to maintain orthogonality with sibling dimensions.
+These lenses are non-exhaustive; any simplicity issue in scope counts:
 
-### 1. Over-Engineering
+- **Over-Engineering & Missed Structural Simplification** — premature abstractions (factory for one implementation, unused configurability, speculative generality), or a visible behavior-preserving reframing that deletes whole branches, helper layers, modes, or concepts rather than rearranging them. A reshaping reaching beyond the change's scope is reported as its own finding rather than folded into another finding's fix.
+- **Premature Optimization** — micro-optimizations, unprofiled caching/memoization, or specialized data structures without scale evidence.
+- **Cognitive Complexity** — deep nesting where early returns flatten the flow, dense boolean expressions, nested ternaries, long chained one-liners, or long multi-purpose functions.
+- **Clarity Over Cleverness** — cryptic abbreviations, unexplained magic literals, or implicit side effects that hurt comprehension (hidden side effects causing wrong behavior belong to `code-bugs`).
+- **Unnecessary Indirection** — local pass-through wrappers or over-abstracted utilities around already-clear operations (cross-module abstraction layers belong to `code-maintainability`).
 
-Solutions more complex than the problem demands:
+## Evidence bar
 
-- **Premature abstraction**: Generalizing before concrete use cases justify it (factory for one implementation, plugin system for one plugin)
-- **Unnecessary configurability**: Options that never vary in practice
-- **Speculative generality**: Code for hypothetical future requirements ("what if we need to...")
-- **Missed structural simplification**: A concrete behavior-preserving reframing would delete whole branches, helper layers, modes, or concepts rather than merely polish them. Report only when the simpler shape is visible from the code, preserves behavior, and materially reduces what the reader must hold in their head. Count complexity the code needs only because of its current shape, not just excess. A reshaping that reaches beyond the change's scope is reported as its own finding, not folded into the finding's fix.
+Report complexity introduced, worsened, or exposed by a dependency this change adds or extends (or all in scope under explicit-path review). Verify from context and comments that no legitimate scale, constraint, or requirement demands the complexity under any shape, and calibrate to the codebase's scale, maturity, and domain. Every finding must describe a concrete simpler alternative the author can implement directly — preferring changes that delete concepts over changes that move complexity around.
 
-### 2. Premature Optimization
+## Orthogonality
 
-Complexity added for performance without evidence of need:
+DRY violations, dead code, coupling/cohesion, and cross-file consistency belong to `code-maintainability`; wrong approach, misplaced ownership, or under-engineering to `code-design`; runtime failures to `code-bugs`. Where `SKILL.md` → *The project's principles bind* applies, a departure from a principle that bears on this dimension's own calls is reported here as well.
 
-- **Micro-optimizations**: Bit manipulation, manual loop unrolling, avoiding standard library for "speed" — without profiling data
-- **Unnecessary caching**: Memoization without profiled need (cache that never hits)
-- **Complex data structures**: Specialized structures without scale justification (trie for 10 items)
+## Severity and report additions
 
-### 3. Cognitive Complexity
-
-Code that requires excessive mental effort to understand:
-
-- **Deep nesting**: Nesting deep enough that the reader loses track of context — use early returns and flat structure instead
-- **Complex boolean expressions**: Conditions dense enough to require re-reading — extract into named variables
-- **Nested ternaries**: Any ternary within a ternary
-- **Dense one-liners**: Long chained operations that should be broken into named intermediate steps
-- **Long functions**: Functions doing multiple things that could be extracted for clarity
-
-### 4. Clarity Over Cleverness
-
-Code that sacrifices readability for brevity or showing off:
-
-- **Cryptic abbreviations**: Variable/function names that require decoding
-- **Magic numbers/strings**: Unexplained literals in non-obvious contexts
-- **Implicit behavior**: Side effects or behavior not obvious from the signature (note: if the hidden side effect causes *incorrect behavior*, that belongs to the code-bugs dimension; this dimension focuses on *comprehension*)
-
-### 5. Unnecessary Indirection
-
-Layers that add complexity without value. Focus on **local indirection within a module** — cross-module abstraction layers are maintainability's concern.
-
-- **Pass-through wrappers**: Functions that just call another function with no added logic
-- **Over-abstracted utilities**: Wrapping standard operations that are already clear
-
-## Actionability filter
-
-Before reporting an issue, it must pass ALL of these criteria. **If it fails ANY criterion, drop it entirely.** A finding names the complexity and what replaces it: "this might be over-engineered" is not sufficient; "this abstraction serves no purpose and could be replaced with X" is required.
-
-1. **In scope** — Two modes:
-   - **Diff-based review** (default): Report complexity introduced, worsened, or exposed by a dependency this change adds or extends. Name that dependency and its concrete burden; unrelated pre-existing complexity is out of scope.
-   - **Explicit path review** (caller specified paths): Audit everything in scope. Pre-existing complexity is valid to report.
-2. **Actually unnecessary** — The complexity must provide no value, or a behavior-preserving reshaping must make it unnecessary (Missed structural simplification). If a legitimate reason (scale, requirements, constraints) needs it under any shape, it's not over-engineering. Check comments and context for justification before flagging.
-3. **Simpler alternative exists** — You must describe a concrete simpler approach that would work. "This is complex" without a better alternative is not actionable.
-4. **Worth the simplification** — Trivial complexity (an extra variable, one level of nesting) is a nit and lands at Low; it is not dropped for being small. Focus on complexity that meaningfully increases cognitive load.
-5. **Matches codebase context** — A startup MVP can be simpler than enterprise software. A one-off script can be simpler than a shared library. Consider scale, maturity, team size, domain, and performance requirements before flagging.
-
-When looking for simplifications, prefer changes that delete concepts over changes that just rearrange complexity. Do not report speculative "there might be a better design" feedback; the simpler flow must be concrete enough that the author could implement it from the review.
-
-## Out of scope (belongs to a sibling dimension)
-
-- **DRY violations, dead code, coupling/cohesion and consistency issues** → belong to the code-maintainability dimension.
-
-Where `SKILL.md` → *The project's principles bind* applies, a departure from a principle that bears on this dimension's own calls is reported here as well.
-
-**Key distinction from maintainability:**
-
-- **Maintainability** asks: "Is this well-organized for future changes?" (DRY, coupling, cohesion, consistency, dead code)
-- **Simplicity** asks: "Is this harder to understand than the problem requires?" (over-engineering, cognitive complexity, cleverness)
-
-**Rule of thumb:** If the issue is about **duplication, dependencies, or consistency across files**, it's maintainability. If the issue is about **whether this specific code is more complex than needed**, it's simplicity.
-
-## Severity calibration
-
-Use the shared ladder. Complexity earns Medium when the finding names a concrete simpler shape and a must-fix cost: branches a future change must trace, context a reader must hold, or extra edit sites. A demonstrated correctness or safety failure is High or Critical. Simplification nits are Low, including naming and structural nits.
-
-## Dimension-specific report fields
-
-Beyond the shared report skeleton, each finding for this dimension should make the simpler shape explicit:
-
-- **Category**: Over-Engineering | Missed Structural Simplification | Premature Optimization | Cognitive Complexity | Clarity | Unnecessary Indirection
-- **Impact**: how this complexity hinders understanding
-- **Effort**: Quick win (localized change, single file) | Moderate refactor (may affect a few files, backward compatible) | Significant restructuring (may require design discussion)
-- **Simpler Alternative**: a concrete code example of the simpler approach the author could implement directly
-
-The Summary for this dimension answers: **Is the code complexity proportional to the problem complexity?**
-
-If no issues pass the filter, the report should say so, state which files/changes were reviewed and affirm that solutions match the problems they solve.
+Use `SKILL.md`'s shared ladder and report format. Complexity earns Medium when the finding names a concrete simpler shape and a must-fix cost (branches a future change must trace, state a reader must hold, or extra edit sites); demonstrated correctness or safety failures are High or Critical; trivial simplification nits are Low. Tag each finding with its **Category** (`Over-Engineering | Missed Structural Simplification | Premature Optimization | Cognitive Complexity | Clarity | Unnecessary Indirection`) and include a concrete **Simpler Alternative** code example. Close the summary by answering whether the code complexity is proportional to the problem complexity.

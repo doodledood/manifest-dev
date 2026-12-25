@@ -1,50 +1,39 @@
 # RESEARCH Task Guidance
 
-Investigations, analyses, comparisons, technology evaluations. Default posture: **deep, adversarial, multi-angle** — high signal, no stones unturned, conclusions that survive scrutiny and attack.
+Investigations, analyses, comparisons, and technology evaluations. Default posture: deep, adversarial, multi-angle — conclusions that survive scrutiny.
 
 ## Data Sources
 
-Research tasks may span multiple data sources. Each source type has its own credibility model, failure modes, and retrieval techniques. Load the source file for each source type the task draws on, where one exists.
+Load the source file for each source type the task draws on, where one exists; for uncovered source types, apply the general quality gates below against that source type's own failure cases.
 
 | Source Type | Indicators | Source File | Loads when |
 |-------------|------------|-------------|------------|
 | **Web** | Public information, published sources, external research | `sources/SOURCE_WEB.md` | The task draws on the public web, published articles, documentation, or other external sources |
-
-When no source file exists for a source type the task draws on, the general quality gates below still apply, read against that source type's own failure cases.
-
-**Source file note**: Quality gates below reference abstract principles (credibility, cross-referencing, fabrication, etc.). Source files instantiate these for their source type with specific hierarchies, techniques, and rates.
 
 ## Quality Gates
 
 ### Baselines (always enforced)
 
 **Source Rigor**
-- **Source credibility** — Key findings backed by credible, identifiable sources, with authority assessed against the source type's own credibility hierarchy. Higher-stakes claims demand higher-authority sources within that type; when relying below the level the claim demands, flag it
-- **Evidential sufficiency** — Key claims have evidence adequate to their scope and stakes. A source-specific fact may rest on one authoritative source; contested or broader conclusions need the corroboration their uncertainty warrants. When corroboration is claimed, its sources are independent in the relevant organizations, methods or data, not repeated citations of one upstream source
-- **Evidence traceability** — Key claims traceable to specific sources; the chain from raw evidence to conclusion is walkable
-- **Source coverage** — Coverage verified across the source's retrieval mechanisms — single-pass queries risk missing relevant content
-- **External reputation assessment** — When a conclusion relies on a source's credibility beyond its authority to state its own contents, that credibility has external support rather than only the source's self-presentation
-- **Citation verification** — Cited sources verified to exist and actually support the claims attributed to them. AI agents fabricate citations; verification intensity should scale with topic obscurity and claim stakes
-- **Anti-cherry-picking** — Sources meeting inclusion criteria (relevant topic, adequate authority) never excluded solely because findings contradict the emerging narrative. Contradictory sources engaged — either by incorporating contrary evidence or documenting why the source's methodology is flawed
+- **Source credibility** — Back key findings with credible, identifiable sources assessed against the source type's authority hierarchy; higher-stakes claims demand higher authority, and relying below that level is flagged.
+- **Evidential sufficiency** — Match evidence to scope and stakes. A source-specific fact may rest on one authoritative source; contested or broader conclusions need independent corroboration (distinct organizations, methods, or data — never repeated citations of one upstream source).
+- **Evidence traceability & coverage** — Keep the chain from raw evidence to conclusion walkable, and verify coverage beyond single-pass retrieval.
+- **External reputation assessment** — When a conclusion relies on a source's credibility beyond stating its own contents, verify that credibility externally rather than from self-presentation alone.
+- **Citation verification** — Verify cited sources exist and support the attributed claims, scaling verification rigor with topic obscurity and stakes.
+- **Anti-cherry-picking** — Engage relevant contradictory sources meeting authority criteria rather than excluding them — either incorporate contrary evidence or explain concrete methodological flaws.
 
 **Intellectual Rigor**
-- **Counterfactual stress-testing** — Key claims tested against disconfirming evidence — "what would make this wrong?" actively investigated. Conclusions that survive: stated with confidence. Fragile conclusions: flagged with conditions under which they break
-- **Opposing evidence & steelmanning** — Strongest possible counter-argument constructed and engaged directly for each key conclusion. Absence of opposing evidence is itself a finding to explain
-- **Multi-angle investigation** — Research question examined from multiple independent frames (stakeholder perspectives, time horizons, assumption sets, disciplines) — not just multiple sources within the same frame
-- **Investigation depth** — Key claims investigated beyond the first satisfying source; exploration paths documented; depth means multiple independent lines of evidence, not just source count
-- **Argument chain integrity** — Every conclusion walkable from raw evidence through intermediate claims to final recommendation. Each inferential step identified (deduction, induction, analogy, authority). Gaps or unsupported leaps flagged
-- **Warrant identification** — For key conclusions, the reasoning connecting evidence to claim (the warrant) is stated explicitly, not assumed. Hidden warrants are where arguments fail silently — Toulmin-based questioning outperforms chain-of-thought for LLM reasoning
-- **Bipolar calibration** — Confidence calibrated in both directions. Both overconfidence AND underconfidence degrade research quality. When evidence strongly supports a conclusion, stated clearly rather than hedged reflexively. Calibration training that only targets overconfidence risks creating underconfidence (empirically confirmed)
+- **Counterfactual stress-testing & steelmanning** — Actively investigate disconfirming evidence and engage the strongest counter-argument for each key conclusion; note conditions that would overturn fragile conclusions, and explain any absence of opposing evidence.
+- **Multi-angle depth** — Examine the question across independent frames (perspectives, time horizons, assumptions, disciplines) and lines of evidence beyond the first satisfying source.
+- **Argument chain & explicit warrants** — Make every inferential step and the warrant connecting evidence to conclusion explicit, flagging unsupported leaps.
+- **Balanced calibration** — Calibrate confidence in both directions: avoid both overconfidence and reflexive hedging when evidence strongly supports a conclusion.
 
 **Consistency & Transparency**
-- **Internal consistency** — Findings, analysis, and conclusions don't contradict each other; report audited for contradictions between sections, between evidence and conclusions, and between different claims
-- **Assumptions transparency** — Choices and assumptions made during research are explicit and revisable
-- **Gap honesty** — Knowledge gaps explicitly stated, never papered over
-- **Scope boundaries** — What's in and out of scope stated explicitly
-- **Definitional clarity** — Key terms defined and used consistently; comparisons use the same definitions across all options
+- **Internal consistency & definitional clarity** — Audit for contradictions across sections and apply consistent definitions across compared options.
+- **Assumptions, gaps & scope** — State choices, revisable assumptions, knowledge gaps, and scope boundaries explicitly rather than papering over unknowns.
 
 **Comparisons** (when comparing options)
-- **Evaluation symmetry** — Each option evaluated with comparable depth and rigor — no option gets cursory treatment while another gets deep analysis
+- **Evaluation symmetry** — Evaluate every option with comparable depth and rigor.
 
 ### Selectable Gates
 
@@ -52,50 +41,39 @@ When no source file exists for a source type the task draws on, the general qual
 
 | Aspect | Threshold |
 |--------|-----------|
-| Emergent depth | Dedicated sections, follow-up searches, or scope evolution documented for unexpected findings |
-| Question completeness | All dimensions of the research question identified and addressed |
-| Quantification | Claims that could be quantified use numbers, not vague qualitative language — "faster" becomes "~2x faster" when evidence supports it |
-| Recency | Sources published within the topic's relevance window — fast-moving topics demand recent, stable topics tolerate older |
+| Emergent depth | Follow-up searches or scope evolution documented for unexpected findings |
+| Question completeness | Every dimension of the research question addressed |
+| Quantification | Quantify claims with numbers where evidence supports them rather than vague qualitative labels |
+| Recency | Sources fit the topic's relevance window |
 
-#### Output Quality
-
-| Aspect | Threshold |
-|--------|-----------|
-| Synthesis | Findings connected into meaning — "so what?" answered, not just facts listed |
-| Output structure | Report organized for the reader's decision flow — navigable, scannable, key insights surfaced not buried |
-| Prioritization | When multiple options or findings exist, ranked with explicit criteria — not just listed |
-
-#### Utility
+#### Output Quality & Utility
 
 | Aspect | Threshold |
 |--------|-----------|
-| Actionability | Output enables a decision or next step without further research |
-| Follow-up anticipation | Report preempts the reader's likely next questions rather than leaving obvious gaps |
+| Synthesis & actionability | Connect findings into clear implications and a decision-ready next step, anticipating obvious follow-up questions |
+| Structure & prioritization | Organize for the reader's decision flow, ranking options or findings by explicit criteria |
 
 #### Evidence Assessment
 
 | Aspect | Threshold |
 |--------|-----------|
-| GRADE-adapted confidence | Evidence quality assessed beyond source type — a PRIMARY source can be low-confidence if inconsistent with other evidence, indirect to the question, or imprecise. Dimensions: risk of bias, inconsistency, indirectness, imprecision, publication bias |
-| Claim decomposition | Complex claims broken into independently verifiable atoms. Compound claims hide errors — "X reached $500B in 2023 driven by Y" contains three separate verifiable claims |
-| Disagreement classification | Source conflicts classified before resolution: factual conflicts → investigate deeper, favor higher authority; open questions → preserve both positions; methodological differences → present both with framing. Never force false consensus on genuine open questions |
+| Evidence quality | Weigh risk of bias, inconsistency, indirectness, imprecision, and publication bias beyond source type alone |
+| Claim decomposition | Break compound claims into independently verifiable atoms |
+| Disagreement classification | Distinguish factual conflicts (investigate further), open questions (preserve both sides), and methodological differences (frame both) without forcing false consensus |
 
 #### Process Discipline
 
 | Aspect | Threshold |
 |--------|-----------|
-| Protocol deviation tracking | Departures from original research plan documented with rationale — pre-registration's value comes from making deviations visible, not preventing them |
-| Linchpin analysis | Claims whose failure would collapse most conclusions identified and targeted for strongest verification effort |
-| Outside view | Reference class identified — "how often do claims of this sort hold?" applied after initial conclusions to counter anchoring and base rate neglect |
-| Adversarial scrutiny | Material challenges are resolved or reflected honestly in the conclusions and their uncertainty. An initially sound result need not produce findings or a descending sequence of grades; confidence matches the evidence |
+| Protocol deviation tracking | Document departures from the initial research plan with rationale |
+| Linchpin analysis | Identify load-bearing claims whose failure collapses conclusions and focus deepest verification there |
+| Outside view | Check the reference class ("how often do claims like this hold?") to counter anchoring and base-rate neglect |
+| Adversarial scrutiny | Resolve material challenges or reflect them honestly in uncertainty; an initially sound result need not produce findings or descending grades |
 
 ## Defaults
 
 *Domain best practices for this task type.*
 
-- **Research delegation** — Delegate separable questions, substantial source reading, or independent checks when another context helps. Give each delegated part its question, assigned and excluded scope, and needed evidence. The coordinating session may inspect sources directly and keeps tightly coupled reasoning together; when delegation is unavailable or adds no value, work inline
-- **Sycophancy-aware framing** — Frame research questions to avoid implying expected findings. Include explicit counter-hypothesis: "research X, including evidence X does NOT hold"
-- **Rigor-task fit** — Formal rigor for novel, uncertain, or multi-source synthesis. Simpler heuristics for well-structured, single-source tasks
-- **Niche-topic vigilance** — Enhanced verification for less-documented topics where AI fabrication rates are higher
-- **Genuine quality over performative rigor** — Quality measures must reflect genuine quality, not checklist compliance. Process without substance is worse than no process
-- **Preserve genuine disagreement** — Open questions stay open. Don't force false consensus when genuine uncertainty exists. Disagreement is a valid finding
+- **Research delegation** — Delegate separable questions, substantial source reading, or independent checks when another context helps, giving each its question, assigned/excluded scope, and needed evidence. The coordinating session may inspect sources directly and keeps tightly coupled reasoning together; work inline when delegation adds no value.
+- **Sycophancy-aware framing** — Frame queries neutrally with an explicit counter-hypothesis ("including evidence X does not hold").
+- **Rigor-task fit & genuine quality** — Match formal rigor to novelty and uncertainty, verify niche topics more aggressively, optimize for real signal over checklist compliance, and preserve genuine open disagreements.
