@@ -54,8 +54,14 @@ def test_wrapper_runs_autonomous_figure_out_with_docs_off_and_forwards_no_log() 
         "Write no file in the audited project" in brief
     ), "the wrapper must forbid writing files in the audited project"
     assert (
-        "build no prototype or disposable draft during the audit" in brief
-    ), "the audit must build no prototype or disposable draft while it walks the app"
+        "by default, build no prototype or disposable draft during the audit" in brief
+    ), "the audit must stay draft-free by default while it walks the app"
+    assert (
+        "Only when the audit request explicitly asks for a prototype (never by default, and "
+        "never on an unattended run without that explicit request), build the requested "
+        "disposable prototype outside the audited project's files under `figure-out`'s draft "
+        "rules." in brief
+    ), "the audit must honor an explicit prototype request outside project files while staying draft-free by default and unattended"
     assert (
         "irreversible or shared-state mutations" in brief
         and "post-commit states as `BLOCKED`" in brief

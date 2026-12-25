@@ -229,3 +229,33 @@ def test_figure_out_and_define_do_not_take_a_draft_reaction_as_taste() -> None:
         "is about that draft's direction, not such a reversal, unless the user states it as "
         "reaching beyond that artifact." in _flat(DEFINE)
     )
+
+
+def test_existing_surface_prototypes_include_today_and_subtle_change_toggle() -> None:
+    design = _flat(SKILLS / "design" / "SKILL.md")
+    draft = _flat(DRAFT)
+    for text, label in ((design, "design/SKILL.md"), (draft, "DRAFT.md")):
+        assert (
+            "clearly labelled as `Today`" in text
+        ), f"{label} must label today's version as Today in the comparison switcher"
+        assert (
+            "matched content and state" in text
+        ), f"{label} must compare Today and proposals on matched content and state"
+        assert (
+            "skip it on a brand-new surface" in text
+        ), f"{label} must skip Today on brand-new surfaces"
+        assert (
+            "subtle or local enough to miss at a glance" in text
+        ), f"{label} must scope change markers to subtle or local diffs"
+        assert (
+            "on/off toggle" in text and "marks each changed spot" in text
+        ), f"{label} must include an on/off toggle marking changed spots"
+        assert (
+            "skip it on a whole-layout redesign where everything moved" in text
+        ), f"{label} must skip subtle-change markers on whole-layout redesigns"
+    assert (
+        "off at first so the clean surface can be judged before any marks" in design
+    ), "design/SKILL.md must keep subtle-change markers off by default"
+    assert (
+        "off by default so the clean surface is judged first" in draft
+    ), "DRAFT.md must keep subtle-change markers off by default"
