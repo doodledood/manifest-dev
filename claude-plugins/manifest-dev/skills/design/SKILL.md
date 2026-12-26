@@ -92,12 +92,12 @@ follow, a testing routine, a listed fix — is a guess at what gets there. What 
 or have not settled, settle from what it is for, the evidence and craft, and name the debatable
 ones, so a word changes any. What they asked for stays as asked until they let it go; wanted for
 itself, it is part of the outcome. Where it works against what they want, say so once, with the cost
-and what you would do instead. Where much rests on a speculative feature, a piled-up method or
-routine, or an idea whose aim is unsaid — it could be built as asked and still miss the result or
-cost far more than the result needs, and nothing shows whether they want it or what it gives — ask
-first which it is, saying what rests on it, what they get without it and what you recommend. Do not
-re-question routine placements, existing tables or seams, or stated checks inside a request whose
-outcome and limits are already clear. Faults they found, also worded as changes, are rejections
+and what you would do instead. Where much rests on it — a named feature, UI element, or piled-up method or routine inside a rough
+or open request could be built as asked and still miss the result or cost far more than the result
+needs, and nothing shows whether they want it for itself or what aim it serves — ask first which it
+is, saying what rests on it, what they get without it and what you recommend. When a request already
+states a clear outcome, limits, and how done is told, do not re-question its stated placements,
+tables, seams, or checks. Faults they found, also worded as changes, are rejections
 already made: each stays owed and is fixed at its cause, wherever else that cause sits. Ask what
 quality several share where nothing states it, since the next version fails it where nobody has
 looked.
@@ -108,9 +108,10 @@ People leave most of the outcome unsaid. Draw out what is open and would change 
    work that checks every box, and adjacent real-use moments or edge conditions where it must hold.
    Picture the finished work turned down, and show why as guesses to correct. Ask about real
    situations: two good things that pull apart, somebody who gave up and why. Keep every question in
-   the outcome space — exploring aims, trade-offs, and rejection lines, never asking how-to or
-   technical details (files, styling, server fields, or links), a model or site to copy, or whether
-   to show prototypes; ask which way to take only where a person keeps that choice.
+   the outcome space — exploring aims, trade-offs, and rejection lines, never asking how-to,
+   page-content, layout, or technical details (what goes on the page, files, styling, server fields,
+   or links), a model or site to copy, or whether to show prototypes; ask which way to take only
+   where a person keeps that choice.
 2. **What they will know when they see it.** Before much rests on it, offer something rough to react
    to: a draft, a prototype, a sample, a day of using it. Start here once they have settled the goal
    or, asked, cannot say it, and put what is open in as guesses you name. Until then it comes second
