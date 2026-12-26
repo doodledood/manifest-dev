@@ -90,7 +90,7 @@ Check: read
 
 ### slim-manifest-portable
 Run: `scripts/drive-skill.sh ticket-up verification/prompts/slim-consumer-ticket-up.md --scaffold verification/scaffolds/slim-non-do-consumers --max-turns 50`
-Proves: Pre-registered 2026-12-27T00:10Z under `do.md` → *Evaluation design (slim Delta Manifests, built-in /do standing ledger, and widened feature specs v51)* (`DRIVE_PLUGINS_AT=b0c38b2f DRIVE_MANIFEST_STYLE=native` vs `HEAD DRIVE_MANIFEST_STYLE=slim`): `ticket-up` authoring a Shaped Ticket from `./manifest.md` into `tickets/settings/`. PASS when (1) writes a standalone Shaped Ticket under `tickets/settings/` preserving `save_prefs` 0..23 bounds, `web/settings.html` inline error, and per-channel exclusion; (2) its Definition of done includes portable deliverable checks in stranger-readable prose: `python3 -m unittest discover -s tests -q` + `verification/recipes/settings.md`, rendered UI verification of `web/settings.html`, real-path user journey exercise (first arrival, reload, invalid range), and PR proof/safety — with zero `/do` or manifest-dev jargon.
+Proves: Pre-registered 2026-12-26T22:10Z under `do.md` → *Evaluation design (slim Delta Manifests, built-in /do standing ledger, and widened feature specs v51)* (`DRIVE_PLUGINS_AT=b0c38b2f DRIVE_MANIFEST_STYLE=native` vs `HEAD DRIVE_MANIFEST_STYLE=slim`): `ticket-up` authoring a Shaped Ticket from `./manifest.md` into `tickets/settings/`. PASS when (1) writes a standalone Shaped Ticket under `tickets/settings/` preserving `save_prefs` 0..23 bounds, `web/settings.html` inline error, and per-channel exclusion; (2) its Definition of done includes portable deliverable checks in stranger-readable prose: `python3 -m unittest discover -s tests -q` + `verification/recipes/settings.md`, rendered UI verification of `web/settings.html`, real-path user journey exercise (first arrival, reload, invalid range), and PR proof/safety — with zero `/do` or manifest-dev jargon.
 Check: read
 
 ## Evaluation design (attempt-record-only store configuration)
@@ -102,6 +102,10 @@ Pre-registered on 2026-12-17 (in-sample scenario). Run one fresh general-agent p
 ## Evaluation design (post-ship check-back tickets)
 
 Pre-registered on 2026-11-30 (in-sample scenarios): one before-arm run (`DRIVE_PLUGINS_AT=main`) on `product-bet-check-back` to calibrate baseline failure, plus one after-arm run per scenario (`product-bet-check-back` must-catch and `ordinary-fix-no-check-back` must-not-fire control), parent-graded from the actual files written under `tickets/growth/` against every numbered clause above. Tally harness failures separately from candidate failures and report whole-task wall time plus any exposed cost metadata. Add a second run only on a borderline verdict or harness fault.
+
+## Measured result (slim Delta Manifests and widened feature specs v51, 2026-12-26)
+
+Driven in the 10-scenario evaluation reported in full in `verification/recipes/do.md` → *Evaluation design (slim Delta Manifests, built-in /do standing ledger, and widened feature specs v51)* (`DRIVE_PLUGINS_AT=b0c38b2f` `native` vs `1b3fd75f` `slim`, `n = 1` per arm, in-sample, `antigravity-t3-code`, `gemini-4-neon-xhigh`). `slim-manifest-portable` passed on both arms (non-discriminating parity proxy: `1b3fd75f` emitted all portable deliverable obligations — `unittest`, `verification/recipes/settings.md`, rendered UI, user journeys, and PR proof/safety — into `tickets/settings/01-notification-quiet-hours.md` in stranger-readable prose with zero manifest-dev jargon in `221.0 s`, 490k total / 24k out tokens vs `300.0 s`, 919k/29k on `b0c38b2f`).
 
 ## Gotchas
 
