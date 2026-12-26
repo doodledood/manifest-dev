@@ -8,17 +8,20 @@ dry-run: honored
 
 Reviews a digital artifact as delivered — rendered, played or opened in its real medium — against the user's task and direction, and reports evidence-backed graded findings.
 
+## What must hold
+
+- On HTML it runs `claude-plugins/manifest-dev/skills/review-design/scripts/design-check.mjs` (see design-instruments).
+- Grades run CRITICAL to LOW; PASS by default at no MEDIUM or above.
+- In a project, it brings the project's direction to bear as its *The project's direction* and *The project's principles bind* blocks say: it loads the principles skill for each area the work touches, whatever the pointer line says about when, and the decision records and saved feature specs (`## Goal`, `## What must hold`, `## Non-goals`) that bear on it, read as they stood before the change, and holds the work to them. A covering line outranks the shipped standards both ways, an unchosen departure is graded High (or Critical by consequence) with the line quoted and where it lives, a line that does not cover the case decides nothing, and covered reviews include `## Project principles (touched lines only)` (including `trade-off` on genuine collisions); the `principles` and `principles-contract` scenarios show the behavior.
+- Reports only findings in its own scope and stays blind to the caller's review schedule (never telling the caller to launch another fresh look or re-review round).
+- It writes down the intended experience before judging — a line the brief or a project document written for its makers says is marked `stated`, naming it (with a saved feature spec's person-confirmed `## Goal`, `## What must hold`, and `## Non-goals` marked `stated`, and an agent-set `## Goal` under named delegation marked `stated (delegated)`); a line nothing states is rebuilt from the maker's own aims outside the artifact, product copy included, and marked `inferred` — and judges experience fit first; an inferred line never outranks a stated one.
+- A stated rule or design system governs over its shipped defaults; where the rendered evidence shows the rule itself harming the audience in their actual use, it reports a finding on the rule for its owner, and findings sharing one cause in the arrangement are reported once under that cause.
+
 ## How a user reaches it
 
 - `/review-design [artifact] [genre=…]`. Without a named artifact it reviews the most recent one the user can see; `genre=` wins, otherwise the genre is inferred and disclosed.
 - Phrases its description matches: "design review", "is this page accessible".
-- define's UI gates (run under `/do`).
-- On HTML it runs `claude-plugins/manifest-dev/skills/review-design/scripts/design-check.mjs` (see design-instruments).
-- Grades run CRITICAL to LOW; PASS by default at no MEDIUM or above.
-- In a project, it brings the project's direction to bear as its *The project's direction* and *The project's principles bind* blocks say: it loads the principles skill for each area the work touches, whatever the pointer line says about when, and the decision records that bear on it, read as they stood before the change, and holds the work to them. A covering line outranks the shipped standards both ways, an unchosen departure is graded High (or Critical by consequence) with the line quoted and where it lives, a line that does not cover the case decides nothing, and covered reviews include `## Project principles (touched lines only)` (including `trade-off` on genuine collisions); the `principles` and `principles-contract` scenarios show the behavior.
-- Reports only findings in its own scope and stays blind to the caller's review schedule (never telling the caller to launch another fresh look or re-review round).
-- It writes down the intended experience before judging — a line the brief or a project document written for its makers says is marked stated, naming it; a line nothing states is rebuilt from the maker's own aims outside the artifact, product copy included, and marked inferred — and judges experience fit first; an inferred line never outranks a stated one.
-- A stated rule or design system governs over its shipped defaults; where the rendered evidence shows the rule itself harming the audience in their actual use, it reports a finding on the rule for its owner, and findings sharing one cause in the arrangement are reported once under that cause.
+- `/do` (`references/STANDING_REVIEWS.md`) and custom Manifest UI gates; `review-pr` and `audit-ux`.
 
 ## Evaluation design
 

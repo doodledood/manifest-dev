@@ -677,9 +677,9 @@ def test_figure_out_bounds_cold_principles_critique_with_exemptions_and_exit() -
 
 
 def test_define_and_review_bind_task_principles_and_audit_shape_without_loops() -> None:
-    """define binds task-bearing principles directly, ensures bounded coverage across every touched
-    principles skill, handles clean dispositions, and audits Manifest shape and gate coverage in
-    its single cold REVIEW.md pass (including on amendments).
+    """define binds task-bearing principles directly, relies on /do's bounded standing coverage
+    across every touched principles skill, handles clean dispositions, and audits Manifest shape
+    and gate coverage in its single cold REVIEW.md pass (including on amendments).
 
     Holds docs/adr/20261215-bounded-cold-principles-critique-and-checkable-gates-surfaces-v40.md.
     """
@@ -693,9 +693,9 @@ def test_define_and_review_bind_task_principles_and_audit_shape_without_loops() 
             "**Encoding loaded principles.**",
             "**Task-bearing principles bind directly.**",
             "Never cite personal principles or private surfaces in shared or pull-request gates",
-            "**Full touched-area coverage without redundant loops.**",
-            'never a vague `"diff review"` that activates no reviewer',
-            "gets a review gate of its own naming what to review",
+            "**Touched-area principle coverage:**",
+            "`/do`'s standing ledger covers every touched repository principles skill automatically",
+            'never an unbounded `"until none remain"` loop',
             "**Clean dispositions on conflicts and yields.**",
             "principle-vs-principle trade-off explicitly",
             "Task files carry encoder data only",
@@ -713,9 +713,9 @@ def test_define_and_review_bind_task_principles_and_audit_shape_without_loops() 
             "departs from a loaded principle without external yield evidence or a recorded authorized departure",
             "hides a tension where two loaded principles pull against each other",
             "verify that specific task-bearing principles are bound directly on owning gates",
-            "every touched principles skill has explicit, bounded gate coverage",
-            "never citing personal principles on shared or pull-request gates",
-            "the review-gate, omitted-Default, and principles checks above and the wrong-result question for each gate or task surface the amendment touched, and no other",
+            'any explicit principles gate uses bounded checks (never `"until none remain"` or vague `"diff review"`)',
+            "personal principles or private paths never leak onto shared or pull-request gates",
+            "the falsifiability, review-gate, bearer-omission, principles, and saved-spec checks over each touched gate or surface",
         ):
             assert clause in text, f"{where} lost {clause!r}"
 

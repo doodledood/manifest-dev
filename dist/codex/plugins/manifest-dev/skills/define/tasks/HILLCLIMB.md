@@ -8,10 +8,10 @@ file, whose gates become floors every kept version holds.
 A climb is **quick** by default and **thorough** when the requester asks or the stakes show: a
 long run or one that keeps running unattended, a worse result that is costly once the artifact is in use — judged by what
 it is for, not by how easily its commits revert — or objectives that pull against each other.
-Running unattended does not by itself make a climb thorough. The Manifest's Initial Approach opens
-with one line saying which and why, how rounds try changes, and how the climb measures. A thorough
-climb settles with an attended requester what counts as better and what must not change; a quick
-one asks only what it cannot infer.
+Running unattended does not by itself make a climb thorough. The Manifest's `Climb:` line in
+`## 1. Intent` says which (`quick` or `thorough`) and why, how rounds try changes, how the climb
+measures, and where its record lives. A thorough climb settles with an attended requester what
+counts as better and what must not change; a quick one asks only what it cannot infer.
 
 ## Quality Gates
 
@@ -38,5 +38,5 @@ act on the artifact.
 - **A behavior goal climbs offline first** — A behavior of the people served, such as sign-ups, is climbed on what can be checked offline plus a judge's prediction, and ends with the leading versions ready for a test on real use; start no such test unless the requester asks
 - **Extra judge guards stay off until needed** — Hiding which version is newer, a fresh judge for each vote, and both orders in every vote are turned on only where the judge's proof shows the failure each prevents, or the requester asks
 - **Keep the record findable** — The record of every attempt lives in the execution log, or in a project file the requester names; a climb pointed to an earlier record continues that file. The Manifest names where
-- **Push only when asked** — Push or open a pull request only when the requester asks, in the request, their rules or their context file; the climb's Manifest carries no pull-request gate otherwise
+- **Push only when asked** — Push or open a pull request only when the requester asks, in the request, their rules or their context file; otherwise the climb's Manifest states plainly in Intent or Invariants that no push or pull request is owed (overriding `/do`'s standing PR shipping)
 - **Every number here is a default** — The requester's words replace any of them, and the report names each one changed

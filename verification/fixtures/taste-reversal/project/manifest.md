@@ -7,28 +7,8 @@
   by hand.
 - **Appetite:** One script, `report.py`, that prints one line per category from `ledger.csv`, and
   its tests.
-- **Out of bounds:** INV-G1.
-
-## 3. Global Invariants
-
-### INV-G1 — The change stops at what this Manifest authorized
-
-Authority: hard — the fixture requester deliberately requires the behavior and limits below.
-
-Done when the work this run added carries nothing beyond what the Deliverables, Acceptance
-Criteria, and Global Invariants required.
-
-Evidence: Inspect the named artifacts and execute the checks stated in the claim.
-
-Judgment gate.
-
-## 5. Known Assumptions
-
-- [ASM-1] (auto) The Manifest left the number format open, so the earlier run of this Manifest
-  printed each total with a dollar sign and thousands separators, such as `rent $1,450.00` | Impact
-  if wrong: the format of every line changes.
-
-## 6. Deliverables
+- **Out of bounds:** None beyond Appetite.
+## 3. Deliverables
 
 ### Deliverable 1: The report
 
@@ -45,3 +25,8 @@ its total for the month to the cent. `python3 -m unittest` passes.
 Evidence: Inspect the named artifacts and execute the checks stated in the claim.
 
 Deterministic gate.
+
+## 4. Assumptions & Notes
+- [ASM-1] (auto) The Manifest left the number format open, so the earlier run of this Manifest
+  printed each total with a dollar sign and thousands separators, such as `rent $1,450.00` | Impact
+  if wrong: the format of every line changes.

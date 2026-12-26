@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenerate exact ceiling checks and request quotations from their source files."""
+"""Regenerate slim-schema checks, request quotations, and state guards from their source files."""
 
 from __future__ import annotations
 
@@ -14,16 +14,42 @@ ROOT = Path(__file__).resolve().parents[2]
 EVALS = ROOT / "claude-plugins/manifest-dev/evals/define"
 SCHEMA = ROOT / "claude-plugins/manifest-dev/skills/define/references/MANIFEST.md"
 
+# Cross-engine (Python + JS) regex asserting the slim Delta Manifest schema:
+# - rejects retired legacy sections/fields (Initial Approach, Process Guidance, PG-*,
+#   verbatim INV-G1 scope ceiling, verify:, phase:);
+# - requires ## 1. Intent, **Outcome:**, ## 3. Deliverables, explicit Authority:, and
+#   a declared Judgment/Deterministic gate kind.
+SLIM_SCHEMA_PATTERN = (
+    r"^(?![\s\S]*(?:(?:^|\n)##\s+(?:2\.\s+)?Initial\s+Approach\b"
+    r"|(?:^|\n)##\s+(?:4\.\s+)?Process\s+Guidance\b"
+    r"|(?:^|\n)\s*-\s*\[PG-\d+\]"
+    r"|The\s+change\s+stops\s+at\s+what\s+this\s+Manifest\s+authorized"
+    r"|(?:^|\n)[ \t]*(?:verify|phase):))"
+    r"(?=[\s\S]*(?:^|\n)##\s+1\.\s+Intent\b)"
+    r"(?=[\s\S]*\*\*Outcome:\*\*)"
+    r"(?=[\s\S]*(?:^|\n)##\s+3\.\s+Deliverables\b)"
+    r"(?=[\s\S]*(?:^|\n)Authority:\s+(?:hard|working)\b)"
+    r"(?=[\s\S]*(?:^|\n)(?:Judgment|Deterministic)\s+gate\.)"
+)
+
 
 def generated() -> dict[Path, str]:
-    ceiling = SCHEMA.read_text().split("````markdown\n")[-1].split("\n````")[0]
-    pattern = r"\s+".join(re.escape(word) for word in ceiling.split())
+    # Verify the source schema itself still names the slim sections and gate markers.
+    schema_text = SCHEMA.read_text(encoding="utf-8")
+    for marker in (
+        "## 1. Intent",
+        "## 3. Deliverables",
+        "Authority:",
+        "Judgment",
+        "Deterministic",
+    ):
+        assert marker in schema_text, f"schema missing {marker!r}"
     # YAML single quotes are escaped by doubling, independently of regex escaping.
     content = (
         "---\ntype: regex\ntarget:\n  source: file\n  path: manifest.md\n"
-        f"pattern: '{pattern.replace(chr(39), chr(39) * 2)}'\narm: with-only\n---\n"
+        f"pattern: '{SLIM_SCHEMA_PATTERN.replace(chr(39), chr(39) * 2)}'\narm: with-only\n---\n"
     )
-    updates = dict.fromkeys(EVALS.glob("*/graders/ceiling-verbatim.md"), content)
+    updates = dict.fromkeys(EVALS.glob("*/graders/slim-schema.md"), content)
     for name in ("binding-lives-in-gates", "no-invented-thresholds"):
         for path in EVALS.glob(f"*/graders/{name}.md"):
             core = path.read_text().split("\nThe request:\n", 1)[0].rstrip()

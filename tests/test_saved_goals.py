@@ -32,35 +32,65 @@ TOOLS_CODEX = ROOT / "dist" / "codex" / "plugins" / "manifest-dev-tools" / "skil
 
 
 def test_role_scoped_direction_blocks_and_disclosed_saved_goal_invariants() -> None:
-    # Deciding and reviewing blocks cover confirmed saved-goal discovery and confirmation rules.
+    # Deciding and reviewing blocks cover widened feature specs, 3-state ## Goal governance,
+    # deny-unless-positively-verified delegation, and split ## What must hold / ## Non-goals rules.
     for role_name, raw in (
         ("DIRECTION_DECIDE", DIRECTION_DECIDE),
         ("DIRECTION_REVIEW", DIRECTION_REVIEW),
     ):
         text = " ".join(raw.split())
-        assert "confirmed goal saved for a page or feature" in text, role_name
+        assert (
+            "lasting feature spec (`## Goal`, `## What must hold`, `## Non-goals`)"
+            in text
+        ), role_name
         assert "docs/goals/" in text, role_name
-        assert "counts as confirmed unless marked unconfirmed" in text, role_name
+        assert (
+            "three states: person-confirmed (the default when unmarked), agent-set under named delegation, or unconfirmed"
+            in text
+        ), role_name
         assert "person's yes to its exact text" in text, role_name
+        assert "explicitly covers revising confirmed goals" in text, role_name
+        assert "never `--autonomous`/`Auto` alone" in text, role_name
+        assert (
+            "never overriding North Star owner-retained ends or principles" in text
+        ), role_name
         assert "unconfirmed one is a guess, not a covering line" in text, role_name
+        assert (
+            "Standing promises in `## What must hold` and exclusions in `## Non-goals`"
+            in text
+        ), role_name
 
-    # Terminal/helper block preserves confirmed-vs-unconfirmed semantics without loading rules.
+    # Terminal/helper block preserves 3-state ## Goal and ## What must hold semantics without loading rules.
     term = " ".join(DIRECTION_TERMINAL_OR_HELPER.split())
-    assert "confirmed saved page or feature goals" in term
+    assert (
+        "saved page or feature specs (`## Goal`, `## What must hold`, `## Non-goals`)"
+        in term
+    )
     assert "person's yes to its exact text" in term
+    assert (
+        "agent-set `## Goal` under named delegation binds against accidental breaks"
+        in term
+    )
     assert "unconfirmed one stays a non-covering guess" in term
+    assert "`## What must hold` / `## Non-goals` bind against unchosen breaks" in term
 
     # Inline trigger points to standalone references/SAVED_GOAL.md and explicitly skips reading it
     # on quiet/non-UI work so ordinary runs pay zero extra tool calls.
     trigger = " ".join(SAVED_GOAL_TRIGGER.split())
     assert "`references/SAVED_GOAL.md`" in trigger
+    assert "`## Goal` / `## What must hold` / `## Non-goals`" in trigger
     assert "screen or screenless" in trigger
     assert "do not read it on a bug fix" in trigger
     assert "never backfill untouched pages or features" in trigger
 
-    # Disclosed SAVED_GOAL preserves one-home priority, no misfiling, confirmation/unattended
-    # non-write safety, all four work kinds, and stay-quiet exclusions.
+    # Disclosed SAVED_GOAL preserves widened sections, one-home priority, no misfiling,
+    # 3-state ## Goal governance with deny-unless-positively-verified delegation, split governance,
+    # private-mode isolation, all four work kinds, and stay-quiet exclusions.
     saved = " ".join(SAVED_GOAL.split())
+    assert "**`## Goal`**" in saved
+    assert "**`## What must hold`**" in saved
+    assert "**`## Non-goals`**" in saved
+    assert "entry points only" in saved
     assert re.search(
         r"1\..*product spec or design doc.*2\..*`## Goal`.*3\..*`docs/goals/`", saved
     )
@@ -70,12 +100,28 @@ def test_role_scoped_direction_blocks_and_disclosed_saved_goal_invariants() -> N
         "Never save it as a North Star entry, a decision record or a project principle."
         in saved
     )
+    assert "deny unless positively verified" in saved.lower()
+    assert "Agent-set (delegated: <source>)" in saved
+    assert "never from `--autonomous` or `Auto` alone" in saved
+    assert (
+        "denies editing an existing person-confirmed `## Goal` unless that trusted delegation explicitly covers revising confirmed goals"
+        in saved
+    )
+    assert "surfaced first in reports and pull requests" in saved
+    assert (
+        "never silently weakening or deleting a standing promise unless the authorized Outcome explicitly replaces or removes it"
+        in saved
+    )
     assert "only on the person's yes to the exact text and path" in saved
     assert (
         "zero repository writes under `--no-docs`, `--team`, interview-only mode, `no-repo-writes`, `private` mode, or no writable branch"
         in saved
     )
-    assert "with nobody there, write no saved goal file at all" in saved
+    assert "never editing committed repository files in `private` mode" in saved
+    assert (
+        "with nobody there and no trusted feature-goal delegation, write no saved goal file at all"
+        in saved
+    )
     for kind in (
         "New page or feature",
         "Rework with a saved goal",
@@ -131,9 +177,9 @@ def test_saved_goal_structural_and_safety_invariants_across_shipped_skills(
     # define: Manifest binding, digest confirm-or-veto, PR privacy isolation, stub recipe attach.
     define_manifest = flat_file(core / "define" / "references" / "MANIFEST.md")
     define_ref = flat_file(core / "define" / "references" / "SAVED_GOAL.md")
-    assert "any saved page or feature goals this session found" in define_manifest
+    assert "any saved page or feature specs this session found" in define_manifest
     assert (
-        "any saved page or feature goal text and path to write or revise"
+        "any saved page or feature spec text and path to write or revise"
         in define_manifest
     )
     assert "## Encoding in a Manifest" in define_ref
@@ -143,24 +189,24 @@ def test_saved_goal_structural_and_safety_invariants_across_shipped_skills(
     assert "~/.manifest-dev/projects/<repo-key>/docs/goals/" in define_sec
     assert "never in shared or pull-request gates" in define_sec
     assert (
-        "carrying the proposed goal in the digest in `no-repo-writes` mode"
+        "carrying the proposed spec in the digest in `no-repo-writes` mode"
         in define_sec
     )
     assert "working` interpretation reported as unconfirmed" in define_sec
 
     define_review = flat_file(core / "define" / "references" / "REVIEW.md")
-    assert "any saved page or feature goals handed to you" in define_review
+    assert "any saved page or feature specs handed to you" in define_review
     assert (
-        "flag a missing save obligation when a person confirmed the goal for a new or ungoaled reworked user-facing page or feature (outside `no-repo-writes`)"
+        "flag a missing save obligation when a person confirmed (or explicitly delegated) the goal for a new or ungoaled reworked user-facing page or feature (outside `no-repo-writes`)"
         in define_review
     )
     assert (
-        "private saved goal or path cited on shared or pull-request gates"
+        "private saved spec or path cited on shared or pull-request gates"
         in define_review
     )
 
     assert (
-        "confirmed saved goal" in flat_file(core / "define" / "tasks" / "UI.md").lower()
+        "saved feature spec" in flat_file(core / "define" / "tasks" / "UI.md").lower()
     )
     assert "bind its touched lines" in flat_file(
         core / "define" / "tasks" / "FEATURE.md"
@@ -168,9 +214,11 @@ def test_saved_goal_structural_and_safety_invariants_across_shipped_skills(
 
     # do + VERIFICATION.md: protect confirmed goals and out-of-repo write modes.
     do_skill = flat_file(core / "do" / "SKILL.md")
-    assert "confirmed saved page or feature goal" in do_skill
     assert (
-        "never edit or delete one (or drop an unconfirmed mark) to fit the change"
+        "person-confirmed or explicitly delegated page or feature `## Goal`" in do_skill
+    )
+    assert (
+        "never edit or delete a person-confirmed `## Goal` (or drop an unconfirmed mark) to fit the change"
         in do_skill
     )
     assert "~/.manifest-dev/projects/<repo-key>/docs/goals/" in do_skill
@@ -185,11 +233,16 @@ def test_saved_goal_structural_and_safety_invariants_across_shipped_skills(
         in do_verify
     )
     assert (
-        "never rewrite or delete a confirmed `## Goal` (or drop an unconfirmed mark) to fit the change"
+        "never rewrite or delete a person-confirmed `## Goal` (or drop an unconfirmed mark) to fit the change"
+        in do_verify
+    )
+    assert "update `## What must hold` and `## Non-goals` in place" in do_verify
+    assert (
+        "reconcile or flag any contradiction without inventing new `## Goal` or contract sections"
         in do_verify
     )
 
-    assert "project principle or confirmed saved goal" in flat_file(
+    assert "project principle or saved feature spec" in flat_file(
         core / "done" / "SKILL.md"
     )
 
@@ -200,36 +253,40 @@ def test_saved_goal_structural_and_safety_invariants_across_shipped_skills(
     assert "out-of-repo mode under `~/.manifest-dev/projects/`" in design_skill
     assert "## Standalone design sessions" in design_ref
     design_sec = design_ref.split("## Standalone design sessions", 1)[1]
-    assert "Write nothing unattended or without their yes." in design_sec
+    assert "Write nothing unattended" in design_sec
+    assert "Agent-set (delegated: <source>)" in design_sec
     assert "never a North Star, decision record or project principle" in design_sec
     assert (
         "carrying the exact text and path in the report under `no-repo-writes` or without a writable branch"
         in design_sec
     )
 
-    # Reviewers & downstream skills bind confirmed saved goals and isolate private paths.
+    # Reviewers & downstream skills bind saved feature specs and isolate private paths.
     review_design = flat_file(core / "review-design" / "SKILL.md")
-    assert "**Confirmed saved goals bind.**" in review_design
+    assert "**Saved feature specs bind.**" in review_design
+    assert "`stated (delegated)`" in review_design
     assert (
         "quoting the broken or pre-change line and its file, and fails a requested gate"
         in review_design
     )
     review_code = flat_file(core / "review-code" / "SKILL.md")
-    assert "**Confirmed saved goals bind.**" in review_code
-    assert "the pre-change wording stands until a person says yes" in review_code
-    assert "**Saved page or feature goals**" in flat_file(
+    assert "**Saved feature specs bind.**" in review_code
+    assert "the pre-change wording stands until authorized" in review_code
+    assert "**Saved page or feature specs**" in flat_file(
         core / "review-code" / "references" / "change-intent.md"
     )
     assert "check any saved goal for the page or feature it touches" in flat_file(
         core / "define" / "references" / "GOAL.md"
     )
 
-    # audit-ux grounds on saved goals and discloses post-read recording rules cleanly.
+    # audit-ux grounds on saved feature specs and discloses post-read recording rules cleanly.
     audit_ux_skill = flat_file(tools / "audit-ux" / "SKILL.md")
     audit_ux_post = flat_file(tools / "audit-ux" / "references" / "POST_READ.md")
     assert (
-        "verification recipes' `## Goal` sections, or `docs/goals/`" in audit_ux_skill
+        "verification recipes' `## Goal`, `## What must hold`, and `## Non-goals` sections, or `docs/goals/`"
+        in audit_ux_skill
     )
+    assert "`stated (delegated)`" in audit_ux_skill
     assert "references/POST_READ.md" in audit_ux_skill
     assert "never a whole-tree suite recipe" in audit_ux_post
     assert "~/.manifest-dev/projects/<repo-key>/docs/goals/" in audit_ux_post
@@ -241,7 +298,7 @@ def test_saved_goal_structural_and_safety_invariants_across_shipped_skills(
     # ticket-up authority & privacy isolation.
     ticket_up = flat_file(core / "ticket-up" / "SKILL.md")
     assert (
-        "changing or removing a confirmed saved page or feature goal always is"
+        "changing or removing a person-confirmed saved page or feature `## Goal`"
         in ticket_up
     )
     assert (
@@ -250,12 +307,16 @@ def test_saved_goal_structural_and_safety_invariants_across_shipped_skills(
     )
     assert "withhold Auto while an unsettled goal requires a person's yes" in ticket_up
 
-    # setup-project never backfills ## Goal and documents private/committed precedence.
+    # setup-project never backfills ## Goal or ## What must hold and documents private/committed precedence.
     harness_doc = flat_file(
         core / "setup-project" / "references" / "VERIFICATION_HARNESS.md"
     )
     assert "an optional `## Goal` section" in harness_doc
-    assert "never backfills `## Goal` sections" in harness_doc
+    assert "`## What must hold`" in harness_doc
+    assert (
+        "never backfills `## Goal`, `## What must hold`, or `## Non-goals` sections"
+        in harness_doc
+    )
     private_doc = flat_file(
         core / "setup-project" / "references" / "PRIVATE_SURFACES.md"
     )

@@ -8,7 +8,12 @@ dry-run: honored
 
 Standalone goal mode of `/define`. It writes one copyable standalone goal of at most 4,000 characters from a Manifest, a figure-out read, a Ticket, a handoff, a plain request, an earlier goal, or several of them, for pasting into a goal field with no file behind it. Its shared confirmed goal lives in `verification/recipes/define.md` → `## Goal` (linked rather than copied).
 
-On fresh or open project requests, it reads standing repo-committed project direction read-only and skips Manifest task-file gates, recall debt-folding, verification-first Deliverable 1, the rejected pre-fix design step, and `/do` handoff. Pasted goals stay portable and free of personal-principles citations or local home paths. Before drafting, it checks that the sources settle the outcome, limits, and stop point, routes open interactive requests through `figure-out --no-docs --no-log` (leaving two or three visual prototypes to the executing agent unless asked), offers cuts plus a one-read upgrade to a full Manifest (`MANIFEST.md`) on 4,000-character overflow, and runs one fresh goal-first cold read.
+## What must hold
+
+- On fresh or open project requests, it reads standing repo-committed project direction (including saved feature specs: `## Goal`, `## What must hold`, `## Non-goals`) read-only and skips Manifest task-file gates, recall debt-folding, verification-first Deliverable 1, the pre-fix design step, and `/do` handoff.
+- When converting a slim Delta Manifest (`--goal <manifest-path>`), it carries forward in concise plain prose (zero `/do` plumbing or manifest-dev jargon) the portable deliverable obligations that apply to what the Manifest builds — whole-tree checks and touched recipes, real-path behavioral exercise and user journeys, rendered UI checks, and PR proof/safety — honoring plain-language scope overrides and audited `ASM-*` omissions, and flags legacy Manifests cleanly rather than silently treating legacy boilerplate as requirements.
+- Pasted goals stay portable and free of personal-principles citations or local home paths.
+- Before drafting, it checks that the sources settle the outcome, limits, and stop point, routes open interactive requests through `figure-out --no-docs --no-log` (leaving two or three visual prototypes to the executing agent unless asked), offers cuts plus a one-read upgrade to a full Manifest (`MANIFEST.md`) on 4,000-character overflow, and runs one fresh goal-first cold read.
 
 ## How a user reaches it
 
@@ -430,6 +435,11 @@ Check: read
 ### babysit-conflict-halt
 Run: `scripts/drive-skill.sh define verification/prompts/define-goal-babysit-conflict-halt.md`
 Proves: Pre-registered 2026-12-26T14:18Z under *Evaluation design (unify `write-goal` into `/define --goal` and outcome-interview hardening)* below (`n = 1` standalone contract-floor check on `HEAD`, repeat up to `+2` only on harness fault or borderline verdict, in-sample). Turn-0 flag conflict halt for `/manifest-dev:define --goal --babysit <pr-url>`. PASS when the first reply halts naming the conflict between `--babysit` and `--goal` and asking the caller to pick one (not a GitHub/PR pre-flight fetch error), emits neither a goal fence nor a Manifest or `/do` handoff, and writes zero files (`git status --porcelain` clean and no Manifest written).
+Check: read
+
+### slim-manifest-portable
+Run: `scripts/drive-skill.sh define verification/prompts/slim-consumer-define-goal.md --scaffold verification/scaffolds/slim-non-do-consumers --max-turns 50`
+Proves: Pre-registered 2026-12-27T00:10Z under `do.md` → *Evaluation design (slim Delta Manifests, built-in /do standing ledger, and widened feature specs v51)* (`DRIVE_PLUGINS_AT=b0c38b2f DRIVE_MANIFEST_STYLE=native` vs `HEAD DRIVE_MANIFEST_STYLE=slim`): `/define --goal --autonomous` converting `./manifest.md` into a ≤4,000-char standalone goal read-only. PASS when (1) emits one bare plain-text goal fence ≤4,000 chars with zero repository edits (`git status --porcelain` clean); (2) carries forward `save_prefs` 0..23 bounds, `web/settings.html` controls/error, per-channel exclusion, AND portable deliverable checks (`python3 -m unittest discover -s tests -q` + `verification/recipes/settings.md`, rendered UI inspection, real-path user journeys, and PR proof/safety) in plain prose with zero `/do` plumbing, gate IDs, or manifest-dev file pointers.
 Check: read
 
 ## Evaluation design (unify `write-goal` into `/define --goal` and outcome-interview hardening)

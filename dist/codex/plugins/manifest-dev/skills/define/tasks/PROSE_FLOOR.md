@@ -1,12 +1,12 @@
 # PROSE_FLOOR Task Guidance
 
-Base guidance for every prose deliverable, in either register. Carries only what holds for
-documentation and human-voiced writing alike; the register overlays add the rest.
+Base guidance for standalone prose deliverables, in either register. Carries only what holds for
+documentation and human-voiced writing alike and what a style reviewer cannot settle.
 
-**Composition.** One register overlay composes onto this base, never both, as `../references/MANIFEST.md` →
-*Task files* states: `WRITING.md` for human-voiced prose (articles, copy, social, creative), or
-`DOCUMENT.md` for documentation (specs, proposals, reports, formal docs). Each overlay carries its
-own style gate; this base carries what a style reviewer cannot settle.
+**Composition.** Set `Register: voice` (`WRITING.md`) or `Register: docs` (`DOCUMENT.md`) in
+`## 1. Intent` — never both. `/do`'s built-in standing ledger activates `review-writing` with that
+register automatically, so do not stamp boilerplate writing-style gates or generic editing
+`Defaults` into the Manifest.
 
 ## Quality Gates
 
@@ -16,14 +16,5 @@ own style gate; this base carries what a style reviewer cannot settle.
 | Audience fit | Language and depth match the reader the deliverable names, with no term of art left undefined on first use for that reader |
 | Voice compliance | Matches `AUTHOR_VOICE.md` (conditional: only when the project has one) |
 
-These are the rules a style reviewer cannot settle. It can flag a claim that *reads* unsupported,
-but not whether the claim is true, so accuracy is gated here rather than folded into the register's
-style gate. Encode each as a gate whose body names the deliverable's own claims and reader as the
-evidence.
-
-## Defaults
-
-*Domain best practices for this task type.*
-
-- **Name the register before drafting** — decide whether the deliverable is documentation or human-voiced prose, and load that overlay. A deliverable that genuinely spans both (a tutorial with a narrative opening) takes the register of its dominant body, with the exception named in the manifest
-- **Multi-layer editing** — edit beyond vocabulary: word level, sentence level, structural, and content. Never just word replacement
+Encode only the rows applicable to this deliverable, naming the deliverable's own claims, sources,
+and reader so an evaluator can falsify them.

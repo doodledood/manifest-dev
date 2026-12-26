@@ -46,7 +46,7 @@ Write and review prompts:
 | `/prompt-engineering` | Writes, revises, or discusses a prompt — a system prompt, a skill, or an agent. |
 | `/review-prompt` | Reviews a prompt against the prompt-engineering principles and reports what it finds without editing anything. |
 
-> **Migration notice (v9.0.0):** `/write-goal` has been retired from `manifest-dev-tools` with no alias. Use `/define --goal` in the core `manifest-dev` plugin instead. It takes any source (a Manifest, a figure-out read, a Ticket, a handoff, an earlier goal, or a plain request), respects standing project rules read-only, leaves making two or three visual prototypes to the agent that builds the work, and offers cuts or an upgrade to a full Manifest if the work outgrows 4,000 characters.
+> **Migration notice (v10.0.0):** `babysit-pr` and `review-pr --manifest` now expect the slim Delta Manifest schema introduced in `manifest-dev` v16.0.0 (rejecting retired `Initial Approach`, `Process Guidance`/`PG-*`, and verbatim `INV-G1` Manifests cleanly). `review-pr --manifest` runs its own `SCOPE` check and widened review fleet beside the Manifest contract, and `babysit-pr` relies on `/do`'s built-in `PR_SHIPPING.md`. Earlier (v9.0.0): `/write-goal` was retired with no alias — use `/define --goal` in `manifest-dev` instead.
 
 ## People and sessions
 

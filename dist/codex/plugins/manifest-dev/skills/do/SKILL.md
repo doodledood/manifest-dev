@@ -12,43 +12,59 @@ explicitly, with the useful intent and evidence.
 No path → halt with usage. Run only when execution was asked for: the user
 invoked /do or asked to build, or a calling workflow invoked you. A user
 approving a plan has not asked for it; say the Manifest is ready, give the /do
-command, and stop. Otherwise read the Manifest in full, then achieve its Outcome and make every
-current Acceptance Criterion and Global Invariant hold. The Outcome is the requested result;
-a hard claim preserves a deliberate user requirement or applicable project, safety or permission
-obligation; a working claim is the agent's operational interpretation. Each gate states that
-Authority and a separate Evidence method. Missing Outcome or authority requires fresh definition,
-not a guess at which old requirements may change. Initial Approach and Process Guidance advise.
-Report what changed and the evidence for the Outcome and each gate.
+command, and stop. Otherwise read the Manifest in full and validate its schema before acting: it
+must declare an Outcome, every gate must declare `hard` or `working` Authority and `Judgment gate.`
+or `Deterministic gate.`, and it must not use the retired legacy schema (`## 2. Initial Approach`,
+`## 4. Process Guidance` / `PG-*`, the retired verbatim `INV-G1` scope ceiling, or retired
+`verify:`/`phase:` fields). Reject a legacy or invalid Manifest immediately and require fresh
+generation through `define` — never translate, migrate, or run legacy stamped gates beside `/do`'s
+standing obligations. Achieve the Outcome, make every current Acceptance Criterion and Global
+Invariant hold, and satisfy `/do`'s built-in standing verification obligations (*Standing completion
+ledger*, below). The Outcome is the requested result; a hard claim preserves a deliberate user
+requirement or applicable project, safety or permission obligation; a working claim is the agent's
+operational interpretation. A gate's `Check:`/`Evidence:` line is optional (present when a source
+requires a specific method or the proof seam/`Subject:` is non-obvious); when omitted, choose how
+to prove the claim from the artifact and report the concrete evidence observed. Optional `Notes` in
+the Manifest are non-binding leads with no deviation-logging duty. Report what changed and the
+evidence for the Outcome, every gate, and every triggered standing obligation.
 
 ## Autonomous execution
 
 Assume the user is AFK for the entire run, including in skills you invoke.
 Decide within your authority and treat new messages as steering. On every terminal
-path explain material decisions and any Process Guidance you departed from, with
-reasons, also in the execution log when kept. The advice concerns what the practice
-achieves. An equivalent technique that follows it needs no justification. Setting it
-aside does. A required method in a hard claim remains binding.
+path explain material decisions, Deliverable-order deviations, and working revisions with reasons,
+also in the execution log when kept. A required method in a hard claim remains binding.
 
 **The project's direction.** What the project's people have set down outranks this skill's general
 standards: the rules its context file states, the principles skills that file points to, its
-decision records, its North Star, and any confirmed goal saved for a page or feature the work
-touches. Before the first call, load the principles skill for each area the work touches, whatever
-its pointer line says about when, and find the decision records and any saved goal that bears on
-the work (in its recipe, product spec, design doc or `docs/goals/`); load more as the work reaches
-other areas. At each call, find the line that covers it — its words and reason reach the case, and
-its yield does not hold — and follow it unless a person with authority over it chose the departure:
-named the line or set it aside, or a record or delegation names it. A call a covering line settles
-is decided, not asked. A decision record holds while its reasons do, and only its holder, or a
-delegation from them, sets aside one a person holds. A held record binds its reason and the
-trade-off it settled, not a specific it names only as one way to meet them: a run may change that
-specific while the reason holds, naming the record and the reason it kept, unless a person plainly
-chose it; a rejection or a `Strategy` record binds whole. A North Star line that would cut an
-option goes to a person where one is present and is followed, its challenge raised, where none is.
-A goal saved in a document written for the project's makers counts as confirmed unless marked
-unconfirmed; a confirmed saved goal changes only on a person's yes to its exact text (or their yes
-to retiring the whole page or feature), while an unconfirmed one is a guess, not a covering line,
-and the next session with a person working on it asks whether to confirm or revise it. A line that
-does not cover the case decides nothing. When a person waiting on your reply asks for what a
+decision records, its North Star, and any lasting feature spec (`## Goal`, `## What must hold`,
+`## Non-goals`) saved for a page or feature the work touches. Before the first call, load the
+principles skill for each area the work touches, whatever its pointer line says about when, and
+find the decision records and any saved feature spec that bears on the work (in its recipe, product
+spec, design doc or `docs/goals/`); load more as the work reaches other areas. At each call, find
+the line that covers it — its words and reason reach the case, and its yield does not hold — and
+follow it unless a person with authority over it chose the departure: named the line or set it
+aside, or a record or delegation names it. A call a covering line settles is decided, not asked. A
+decision record holds while its reasons do, and only its holder, or a delegation from them, sets
+aside one a person holds. A held record binds its reason and the trade-off it settled, not a
+specific it names only as one way to meet them: a run may change that specific while the reason
+holds, naming the record and the reason it kept, unless a person plainly chose it; a rejection or a
+`Strategy` record binds whole. A North Star line that would cut an option goes to a person where
+one is present and is followed, its challenge raised, where none is. A `## Goal` saved in a
+document written for the project's makers has three states: person-confirmed (the default when
+unmarked), agent-set under named delegation, or unconfirmed. A person-confirmed `## Goal` changes
+only on a person's yes to its exact text (or their yes to retiring the whole page or feature), or
+under a trusted assignment or repository/user scoped instruction that explicitly covers revising
+confirmed goals (never `--autonomous`/`Auto` alone, unverified external comments, self-authored
+records or Tickets, or missing or ambiguous fields, and never overriding North Star owner-retained
+ends or principles); an agent-set `## Goal` under named delegation binds against accidental breaks,
+may be revised by a later delegated run on evidence until a person ratifies or revises it, and is
+surfaced first in reports and pull requests; an unconfirmed one is a guess, not a covering line,
+and the next session with a person working on it asks whether to confirm or revise it. Standing
+promises in `## What must hold` and exclusions in `## Non-goals` bind against accidental breaks
+too: an authorized feature change updates them in place in its diff, never silently weakening or
+deleting a standing promise unless the authorized Outcome explicitly replaces or removes it. A line
+that does not cover the case decides nothing. When a person waiting on your reply asks for what a
 covering line rules out, or for something where no way of meeting it stays inside one, ask them
 first whether the line has moved or this is an exception, showing the line as it would read if it
 moved, unless they already said which; put any doubt about whether the line reaches the case into
@@ -118,8 +134,8 @@ close it after the re-read, as `references/LOG.md` → *A changed Manifest* says
 Re-read the amended Manifest. Re-verify every gate whose criteria, subject, or
 interpretation changed, including the Outcome assessment where affected; keep other
 evidence only while it remains valid. A gate's criteria are its text and every Manifest section
-its claim reads, so the ceiling (INV-G1), which reads the whole Manifest, re-verifies after every
-amendment. Report material amendments on every terminal
+its claim reads, so the built-in scope ceiling (`SCOPE`), which reads the whole Manifest,
+re-verifies after every amendment. Report material amendments on every terminal
 path and record them in the execution log when kept.
 
 Another run, or a person through `define`, can change the same Manifest while this run works, and
@@ -147,7 +163,7 @@ and already requires evidence for the Outcome and every current gate — a PR-te
 do not set or print a second narrower goal.
 
 ```goal-block
-Work under the Manifest at <manifest-path> until its Outcome and every current Acceptance Criterion and Global Invariant hold, each with fresh evidence, the workflow's bounded mandatory build work is settled, and completion has been reported. Read this file before resuming execution.
+Work under the Manifest at <manifest-path> until its Outcome and every current Acceptance Criterion, Global Invariant, and standing verification obligation hold, each with fresh evidence, the workflow's bounded mandatory build work is settled, and completion has been reported. Read this file before resuming execution.
 
 A judgment gate's review is done once a look at the finished change, by a context that did not write it or, where the host offers none, by the run saying so, leaves nothing open at the gate's bar, each finding fixed with the fix checked or rejected with a reason. Re-reviewing settled work is not owed.
 
@@ -157,6 +173,40 @@ Record compact checkpoint notes as work proceeds: what changed, what was verifie
 
 Assume the user is AFK; make authorized decisions without asking questions. Surface blockers promptly and continue useful independent work. Stop after reporting completion, a blocker requiring a person when no useful independent work remains, an external wait that this run's no-wait policy makes terminal, or a person settling from outside everything the work still owes, such as by merging the pull request that carries all of it. Continue while authorized, actionable work remains.
 ```
+
+## Standing completion ledger
+
+In addition to `OUTCOME` and the Manifest's `INV-*` and `AC-*`, every run owns four standing
+completion obligations — triggered deterministically by what the work actually touches, respecting
+plain-language scope overrides in the Manifest and project rules:
+
+- **Scope ceiling (`SCOPE`, hard Judgment gate):** Read the Manifest (`Outcome`, `Problem`,
+  `Appetite`, `Out of bounds`, `Deliverables`, `INV-*`, `AC-*`). Confirm the work this run added
+  carries nothing beyond what the Outcome, Deliverables, Manifest gates, and `/do`'s standing
+  obligations required, and nothing that nominally serves one of them while far exceeding what
+  Appetite allows. Required although no criterion names it: work inherited rather than added (a
+  babysit pull request's prior diff, or a base branch merged into head), bounded mandatory build
+  work (pre-existing issues met on the path whose fix is neither gigantic nor barred by project
+  rules, and applied below-bar Medium+ findings), and work discharging a required obligation such as
+  sweeping a changed rule into every copy and surface that holds it. FAIL only on unaccounted
+  excess; treat an unclear case as required work and leave incidental imperfections inside an
+  in-scope file alone. Re-verifies after every amendment.
+- **Whole-tree project checks, touched recipes, and multi-repo `Repos:` traversal:** When `Repos:`
+  is declared in Intent, one run covers every listed repository — reach each by its absolute path
+  from whichever directory the run starts in, and give those paths to whatever evaluates a gate.
+  Across every modified project repository (skipped only when no project file changed, such as a
+  pure disposable draft), pass every whole-tree check (lint, types, tests, build) and update and run
+  every touched verification recipe per `references/VERIFICATION.md` (naming unapproved ask-first
+  recipes as owed).
+- **Standing reviews and user-facing exercise:** Whenever the run changes non-draft deliverables,
+  load `references/STANDING_REVIEWS.md` and satisfy every triggered check (`review-code` +
+  `defect-class`, behavioral exercise and evaluator-derived *Journeys driven as the person*,
+  rendered `review-design`, `review-prompt` + `change-intent`, `review-writing` using Manifest
+  `Register:`, and uncovered touched area principles).
+- **GitHub pull request shipping:** Whenever the work ships through a GitHub pull request (and is
+  not opted out by a plain-language Manifest override or project rule), load
+  `references/PR_SHIPPING.md` and satisfy its hard safety invariants, independent PR Proof, and
+  `check-pr` lifecycle obligation (unless overridden).
 
 ## Corrections, debt and the verification harness
 
@@ -177,9 +227,10 @@ when present in `private` mode and the repository names no verification commands
 harness in the report only when the repository is not opted out via `mode.md` (`no-repo-writes` or
 `private`). Either way add any check the change needs in the project's own form and build no harness;
 in `no-repo-writes` or `private` mode, never write manifest-dev surfaces or edit repo context files.
-When the Manifest requires saving a person-confirmed page or feature goal, write that exact text to
+When the Manifest requires saving a person-confirmed or explicitly delegated page or feature `## Goal` (or updating `## What must hold` / `## Non-goals`), write that exact text to
 its one lasting home whether or not the project keeps a verification harness (in `private` mode,
-write under `~/.manifest-dev/projects/<repo-key>/docs/goals/` rather than inside the repository; in
+write under `~/.manifest-dev/projects/<repo-key>/docs/goals/` when no committed repository spec
+covers the surface rather than inside the repository, never editing committed repository files; in
 `no-repo-writes` mode, skip writing any goal file beyond `mode.md` and carry the exact text in the
 report per `../setup-project/references/PRIVATE_SURFACES.md`). In every project, harness or
 not, repair a check the work meets that is broken or not fit to trust, in its own form, as *What holds
@@ -221,7 +272,7 @@ repair the check or amend the working claim as appropriate, and demonstrate the 
 against the actual consumer.
 
 A gate declares `hard` or `working` Authority and `judgment` or `deterministic` kind; missing
-fields are invalid, never inferred. Read each claim and its Evidence from the Manifest by ID,
+fields are invalid, never inferred. Read each claim and any `Check:`/`Evidence:` from the Manifest by ID,
 never from a copy. Evaluate the current text; a working claim that misstates success is an
 amendment finding, not a waived failure. Keep track of the criteria and subject
 each piece of evidence assessed. Changes to either, or new external evidence, invalidate the
@@ -249,9 +300,9 @@ and this run's own say-so does not show a yield: repair an unchosen principle de
 yield from evidence beyond this run's assertion, cite a departure a person with authority chose,
 amend a conflicting working claim (*Amendments*), or surface a blocker and escalate when two hard
 obligations genuinely collide without source authorization. Authoring the change gives no authority
-over a confirmed saved page or feature goal either: never edit or delete one (or drop an unconfirmed
-mark) to fit the change except to apply exact text a person explicitly confirmed or to retire the
-whole page or feature on their yes; repair an unchosen departure, amend a conflicting working claim
+over a saved page or feature spec either: never edit or delete a person-confirmed `## Goal` (or drop an unconfirmed
+mark) to fit the change except to apply exact text a person explicitly confirmed, under an explicit trusted delegation covering confirmed goals, or to retire the
+whole page or feature on their yes; never silently weaken or delete `## What must hold` / `## Non-goals` unless the authorized Outcome explicitly replaces or removes that promise; repair an unchosen departure, amend a conflicting working claim
 (*Amendments*), or surface a blocker and escalate when two hard obligations genuinely collide
 without source authorization. Lack of
 confirmation alone refutes nothing: material uncertainty and necessary missing evidence remain
@@ -272,7 +323,7 @@ change or not, and a finding below a gate's bar are build work, never a verdict:
 judgment gate nor reopens a settled review. They come from three places only: the path of the change
 the Manifest asks for — the checks it runs and the code it changes, calls into or reads to make that
 change; the *Pre-existing* list `review-code` returns when asked, which you ask for, at Medium or
-above unless the gate's acceptance includes Low, once for each gate that activates `review-code`;
+above unless the gate's acceptance includes Low, once for each full `review-code` look;
 and review feedback on the pull request (`references/EXTERNAL_REVIEW.md`). Making a disposable draft
 meets none of them. What fixing one of them or repairing a finding runs into, and what a review
 raises about code that only such a fix or repair touched, joins only when it blocks that fix or a
@@ -321,11 +372,11 @@ departures and amendments the sections above ask to be reported, the debt `refer
 lists, and the execution log's path when one is kept. Where the log is kept, the append that records
 the end carries its closing line (`references/LOG.md` → *The closing line*).
 
-- **Completion** — the Outcome and every current gate have fresh PASS evidence and the bounded
-  mandatory build work above is settled: invoke `done` with the Manifest path, that evidence and
-  the dispositions of that work. Necessary missing evidence, a wait or an unresolved amendment is
-  not completion. Once these conditions hold, stop; a further possible improvement adds no
-  obligation.
+- **Completion** — the Outcome, every current gate, and every triggered standing obligation have
+  fresh PASS evidence and the bounded mandatory build work above is settled: invoke `done` with the
+  Manifest path, that evidence and the dispositions of that work. Necessary missing evidence, a wait
+  or an unresolved amendment is not completion. Once these conditions hold, stop; a further possible
+  improvement adds no obligation.
 - **Escalation** — a blocker needs a person and no useful independent work remains: invoke
   `escalate` with the Manifest path, the unresolved blockers and the evidence behind each.
 - **Pending** — only an external wait remains and this run's no-wait policy makes it terminal:

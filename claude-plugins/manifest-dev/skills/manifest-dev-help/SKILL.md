@@ -168,11 +168,12 @@ or `/skill:name`.
 ## How the parts relate
 
 - A Manifest has one or more Deliverables. Each Deliverable has one or more Acceptance Criteria.
-- Global Invariants apply to all Deliverables. Process Guidance is advice and does not bind.
+- Optional Global Invariants apply to all Deliverables. Optional Notes give context and do not bind.
 - Each Acceptance Criterion and Global Invariant is one gate. A gate is a Judgment Gate or a
   Deterministic Gate.
-- `/do` makes each gate pass with evidence. When a gate fails, `/do` repairs the work and examines
-  the gate again.
+- `/do` makes the Outcome, each gate, and its built-in standing checks pass with fresh evidence.
+  Standing checks cover scope, whole-tree checks, triggered reviews, user journeys, and PR proof.
+  When a check fails, `/do` repairs the work and checks it again.
 - A project keeps a North Star, a glossary and decision records. It can also keep a verification
   harness. `/setup-project` installs them, and normal runs keep them current.
 - A verification harness has one Recipe for each feature, skill, document walk or eval suite.

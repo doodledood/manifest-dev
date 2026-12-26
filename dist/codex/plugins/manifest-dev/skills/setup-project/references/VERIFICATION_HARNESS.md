@@ -68,15 +68,24 @@ skills, prompts with behavior cases, and living documents are all recipes in the
   scenarios' commands name), `ask-first` with a one-line reason when it applies, and
   `dry-run: honored` when its commands obey
   `VERIFY_DRY_RUN=1`. Body: a title and one paragraph on what the user sees it do; for a user-facing
-  page or feature that keeps its saved goal in its recipe, an optional `## Goal` section stating
-  who it serves, what they come away with, what the project gets, what counts as failing and which
-  aim wins when aims pull apart (confirmed unless marked unconfirmed; never rewritten or deleted to
-  match a change except to apply exact text a person explicitly confirmed or to remove the recipe
-  when a person confirmed retiring the whole page or feature; one goal per page or feature where a
-  recipe covers several, link to the one home where several recipes share one, never in a whole-tree
-  `suite` recipe, and omit nonexistent `covers:` paths when saved before the artifact exists so
-  `verify check` stays green); *How a user
-  reaches it* — every entry point past the obvious one; *Scenarios* — each a `### name` heading
+  page or feature that keeps its lasting spec in its recipe, an optional `## Goal` section stating
+  who it serves, what they come away with, what the project gets, and which aim wins when aims pull
+  apart — person-confirmed by default (changes only on a person's explicit yes to exact text or
+  retiring the feature, unless a trusted assignment or repository/user scoped instruction explicitly
+  delegates revising confirmed feature goals for that target — never `--autonomous`, `Auto`,
+  unverified comments, self-authored records, or missing/ambiguous fields), or marked as agent-set
+  under a named trusted delegation (binding against accidental breaks and revisable by later
+  delegated runs until ratified), or marked `Unconfirmed` (non-covering guess) — followed by
+  optional concise `## What must hold` (concrete standing user-observable promises tracing to
+  authorized outcomes, never internal wiring, layout coordinates, unit-test mirrors, or
+  agent-invented working bars) and optional concise `## Non-goals` (explicit standing exclusions),
+  both updated in place with authorized feature changes and never silently weakened or deleted
+  unless the authorized outcome explicitly replaces or removes that promise (one spec per page or
+  feature where a recipe covers several, link to the one home where several recipes share one, never
+  in a whole-tree `suite` recipe, and omit nonexistent `covers:` paths when saved before the
+  artifact exists so `verify check` stays green); *How a user reaches it* — entry points only (every
+  entry point past the obvious one, never behavioral spec paragraphs); *Scenarios* — each a
+  `### name` heading
   with `Run:` (the exact command), `Proves:` (what a passing run shows), and `Check: read` when the
   exit code cannot decide; *Gotchas* — traps that waste or invalidate a run. A recipe carries
   what a reader cannot get elsewhere; one that restates a description the artifact already shows
@@ -260,5 +269,5 @@ it runs one scenario end to end and checks the evidence survives cleanup; where 
 report names the recipe it tried and what stopped it, and builds nothing more to get there. A
 harness nobody has run reads as proof it is not, so it is never handed over unsaid. The run that
 first needs to exercise a recipe builds the rest, inside the change that needs it. Setup never
-backfills `## Goal` sections for existing pages or features; a saved goal appears only when a page
-or feature is new or reworked.
+backfills `## Goal`, `## What must hold`, or `## Non-goals` sections for existing untouched pages
+or features; a lasting feature spec appears only when a page or feature is new or reworked.

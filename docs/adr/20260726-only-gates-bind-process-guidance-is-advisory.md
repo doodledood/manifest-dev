@@ -1,7 +1,7 @@
 # ADR: Only gates bind; Process Guidance is advisory
 
 ## Status
-Accepted; amended by 20261106-source-authority-governs-acceptance-and-revision: the Outcome is assessed as well as current gates; Process Guidance remains advisory
+Superseded by 20261226-slim-delta-manifests-and-builtin-do-standing-completion-ledger
 
 ## Area
 do

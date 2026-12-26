@@ -423,11 +423,12 @@ recipes:  {recipes}
 settings: {settings}
 evidence: {evidence} (what runs write, on this machine only; git ignores it)
 
-Every check is a recipe: a Markdown file in the recipes directory naming what it covers, how a
-user reaches it, the scenarios that exercise it (each a command and what it proves), and its
-traps. This tool lists them, names the ones a change touches, and runs them. It is a default shape
-for a harness: adapt it, its settings or its recipes wherever this project is better served
-another way, and say so here.
+Every check is a recipe: a Markdown file in the recipes directory naming what it covers, an
+optional lasting feature spec (\`## Goal\`, optional \`## What must hold\` and \`## Non-goals\`), how
+a user reaches it (entry points), the scenarios that exercise it (each a command and what it
+proves), and its traps. This tool lists them, names the ones a change touches, and runs them. It
+is a default shape for a harness: adapt it, its settings or its recipes wherever this project is
+better served another way, and say so here.
 
 Commands:
   verify list [KIND]          every recipe with its kind and ask-first mark
@@ -446,6 +447,16 @@ When to run it: before saying a change works, when reproducing a reported proble
 change touches what a recipe covers (\`verify affected\` names them). A change that needs a check
 no recipe has adds the recipe. Every check without the ask-first mark is free: run it as often as
 it helps.
+
+Feature specs: a user-facing feature recipe may hold its plain-language lasting spec above
+\`## How a user reaches it\` — \`## Goal\` (who it serves, what they come away with, what the project
+gets, and which aim wins), optional concise \`## What must hold\` (standing user-observable promises
+and invariants, never internal wiring), and optional \`## Non-goals\`. Keep a person-confirmed
+\`## Goal\` fixed unless its owner confirms exact revised text or a trusted assignment explicitly
+delegates revising confirmed goals (mark an agent-set goal with its named delegation; leave an
+\`Unconfirmed\` goal non-binding). Update \`## What must hold\` and \`## Non-goals\` in place when an
+authorized change moves the feature's contract, and never silently weaken or delete a standing
+promise. Do not backfill untouched features.
 
 Keeping checks useful: when a change cannot directly observe or diagnose what it touches (such as
 motion, 3D geometry, audio, timing, or internal state), extend existing commands or recipes with

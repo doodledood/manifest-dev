@@ -150,24 +150,34 @@ decide each call within its delegation and record each material one as an `(auto
 
 **The project's direction.** What the project's people have set down outranks this skill's general
 standards: the rules its context file states, the principles skills that file points to, its
-decision records, its North Star, and any confirmed goal saved for a page or feature the work
-touches. Before the first call, load the principles skill for each area the work touches, whatever
-its pointer line says about when, and find the decision records and any saved goal that bears on
-the work (in its recipe, product spec, design doc or `docs/goals/`); load more as the work reaches
-other areas. At each call, find the line that covers it — its words and reason reach the case, and
-its yield does not hold — and follow it unless a person with authority over it chose the departure:
-named the line or set it aside, or a record or delegation names it. A call a covering line settles
-is decided, not asked. A decision record holds while its reasons do, and only its holder, or a
-delegation from them, sets aside one a person holds. A held record binds its reason and the
-trade-off it settled, not a specific it names only as one way to meet them: a run may change that
-specific while the reason holds, naming the record and the reason it kept, unless a person plainly
-chose it; a rejection or a `Strategy` record binds whole. A North Star line that would cut an
-option goes to a person where one is present and is followed, its challenge raised, where none is.
-A goal saved in a document written for the project's makers counts as confirmed unless marked
-unconfirmed; a confirmed saved goal changes only on a person's yes to its exact text (or their yes
-to retiring the whole page or feature), while an unconfirmed one is a guess, not a covering line,
-and the next session with a person working on it asks whether to confirm or revise it. A line that
-does not cover the case decides nothing. When a person waiting on your reply asks for what a
+decision records, its North Star, and any lasting feature spec (`## Goal`, `## What must hold`,
+`## Non-goals`) saved for a page or feature the work touches. Before the first call, load the
+principles skill for each area the work touches, whatever its pointer line says about when, and
+find the decision records and any saved feature spec that bears on the work (in its recipe, product
+spec, design doc or `docs/goals/`); load more as the work reaches other areas. At each call, find
+the line that covers it — its words and reason reach the case, and its yield does not hold — and
+follow it unless a person with authority over it chose the departure: named the line or set it
+aside, or a record or delegation names it. A call a covering line settles is decided, not asked. A
+decision record holds while its reasons do, and only its holder, or a delegation from them, sets
+aside one a person holds. A held record binds its reason and the trade-off it settled, not a
+specific it names only as one way to meet them: a run may change that specific while the reason
+holds, naming the record and the reason it kept, unless a person plainly chose it; a rejection or a
+`Strategy` record binds whole. A North Star line that would cut an option goes to a person where
+one is present and is followed, its challenge raised, where none is. A `## Goal` saved in a
+document written for the project's makers has three states: person-confirmed (the default when
+unmarked), agent-set under named delegation, or unconfirmed. A person-confirmed `## Goal` changes
+only on a person's yes to its exact text (or their yes to retiring the whole page or feature), or
+under a trusted assignment or repository/user scoped instruction that explicitly covers revising
+confirmed goals (never `--autonomous`/`Auto` alone, unverified external comments, self-authored
+records or Tickets, or missing or ambiguous fields, and never overriding North Star owner-retained
+ends or principles); an agent-set `## Goal` under named delegation binds against accidental breaks,
+may be revised by a later delegated run on evidence until a person ratifies or revises it, and is
+surfaced first in reports and pull requests; an unconfirmed one is a guess, not a covering line,
+and the next session with a person working on it asks whether to confirm or revise it. Standing
+promises in `## What must hold` and exclusions in `## Non-goals` bind against accidental breaks
+too: an authorized feature change updates them in place in its diff, never silently weakening or
+deleting a standing promise unless the authorized Outcome explicitly replaces or removes it. A line
+that does not cover the case decides nothing. When a person waiting on your reply asks for what a
 covering line rules out, or for something where no way of meeting it stays inside one, ask them
 first whether the line has moved or this is an exception, showing the line as it would read if it
 moved, unless they already said which; put any doubt about whether the line reaches the case into

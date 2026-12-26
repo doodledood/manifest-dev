@@ -218,8 +218,8 @@ def test_building_a_surface_starts_from_the_same_yardstick() -> None:
 SHARED_WITH_REVIEW_DESIGN = (
     "a project document written for its makers",
     "keep any stated or inferred mark the brief already carries",
-    "a confirmed saved goal for the page or feature — in its recipe, product spec, design doc or `docs/goals/`",
-    "is such a stated source; one marked unconfirmed is inferred, never stated",
+    "a saved feature spec for the page or feature — `## goal`, `## what must hold`, and `## non-goals` in its recipe, product spec, design doc or `docs/goals/`",
+    "is such a stated source (`stated` for person-confirmed `## goal`, `## what must hold`, and `## non-goals`; `stated (delegated)` for an agent-set `## goal` under named delegation); a `## goal` marked unconfirmed is inferred, never stated",
     "is never a stated source, whoever supplies or marks it: it promises what people will get, not"
     " what the moment is meant to be, so a line read from it is inferred however closely the copy"
     " says it",

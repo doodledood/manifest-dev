@@ -1,64 +1,111 @@
 # Manifest mode (`--manifest <path>`)
 
-In manifest mode the skill re-verifies the manifest's contract instead of running the generic `review-code` reviewer fleet — the reviewer-side assessment of the same Outcome, Acceptance Criteria and Global Invariants that `/do` works to satisfy. Everything else in the SKILL.md one-shot pass — thread advancement, voice profile, the single batched `comment` review, the user-confirmed-only approval path, `--loop` — is unchanged; only the code-verification half of step 2 branches here.
+In manifest mode the skill verifies a slim Delta Manifest against the PR head — checking the
+Manifest's contract (`OUTCOME`, `INV-*`, `AC-*`), `SCOPE` conformance, and `review-pr`'s own
+widened review fleet (since slim Manifests no longer stamp boilerplate `INV-G1` or routine review
+gates), plus the additive `review-pr-judgment` pass. Everything else in the `SKILL.md` one-shot
+pass — thread advancement, voice profile, the single batched `comment` review, the
+user-confirmed-only approval path, `--loop` — is unchanged.
 
-## Verify the manifest
+## Verify the manifest, scope, and widened review fleet
 
-Read and validate the Manifest fully, then assess its Outcome and every current Acceptance
-Criterion and Global Invariant against the PR head. The Outcome is the requested result, assessed
-as judgment ID `OUTCOME`; passing chosen checks alone is insufficient. A gate has a title,
-Authority, claim body, Evidence, optional why and a required kind (`judgment` or `deterministic`).
-Hard authority identifies a deliberately stated user requirement or applicable project, safety
-or permission obligation. Working authority identifies an agent's revisable operational claim.
-Evidence methods are working unless a hard claim explicitly requires them. Missing Outcome,
-authority or kind, or a retired `verify` block or `phase`, requires fresh definition through
-`define`; do not guess permission to weaken an older contract.
+Read and validate the Manifest fully before assessing: it must carry `Outcome` in `## 1. Intent`,
+and every gate must declare a title, `Authority:` (`hard` or `working`), a falsifiable claim body,
+optional `Check:`/`Evidence:`, optional `Why:`, and a required kind (`Judgment gate.` or
+`Deterministic gate.`). Missing `Outcome`, `Authority:`, or kind, or any retired legacy structure
+— `## 2. Initial Approach`, `## 4. Process Guidance` / `PG-*`, the retired verbatim `INV-G1` scope
+ceiling, a `verify:` block, or a `phase:` field — is an incompatible legacy Manifest: stop and
+require fresh definition through `define` rather than guessing permission to weaken or translate an
+older contract.
 
-Follow SKILL.md's review organization rule; related claims and Outcome assessment may share a
-context, but each retains its own verdict and evidence. Read each by ID from the file rather
-than a supplied copy. Inspect the artifact and applicable evidence regardless of how the author
-verified it; an author's verdict is not evidence. Assess the current contract without waiving
-working claims or adding unsupported preferences. Read supported finding dispositions and their
-evidence when supplied; test their grounds, rather than treating reviewer agreement as another
-requirement. A contrary verdict names the new evidence or error in those grounds. A deliberately
-required approval remains separate. A mistaken working claim is an amendment
-finding, with its source and observed conflict; an amended claim needs fresh affected evidence.
-The reviewer context chooses the active model, not the Manifest. Return PASS, FAIL or BLOCKED
-with concrete evidence for each gate and the Outcome.
+Assess three things against the PR head under `SKILL.md`'s review organization rule (related checks
+may share a context, each retaining its own verdict and concrete evidence; the reviewer context
+chooses the active model, never the Manifest):
 
-On a continued loop wake, pass each evaluator its applicable checkpoint: assessed criteria and
+1. **Manifest contract (`OUTCOME` + `INV-*` + `AC-*`):** Read each gate by ID from the file rather
+   than a supplied copy. When `Check:`/`Evidence:` is omitted, assess the falsifiable claim against
+   real evidence at PR head. An author's verdict is not evidence; assess the current contract
+   without waiving working claims or adding unsupported preferences. Read supported finding
+   dispositions and test their grounds; a contrary verdict names new evidence or an error in those
+   grounds. A mistaken working claim is an amendment finding naming its source and observed
+   conflict. Return PASS, FAIL, or BLOCKED with concrete evidence for `OUTCOME` and every gate.
+2. **Scope conformance (`SCOPE`):** Check that the PR's diff stays within what the Manifest
+   authorized (`Outcome`, `Problem`, `Appetite`, `Out of bounds`, `Deliverables`, `INV-*`, `AC-*`).
+   Allow inherited work (base-branch merges, or prior diff on a babysit PR), bounded mandatory
+   build work (pre-existing fixes met on the path, applied Medium+ review findings), and rule
+   sweeps discharging a required obligation; flag unaccounted excess as a FAIL under `SCOPE`.
+3. **Widened review fleet:** Run `review-pr`'s own review fleet across the PR diff — honoring any
+   plain-language Manifest scope boundaries (such as a disposable draft or non-code change) and
+   audited `ASM-*` bearer-test omissions (never omitting defect-finding dimensions):
+   - `review-code` on applicable dimensions (`defect-class` whenever fixing a defect);
+   - `review-prompt` when prompts, skills, or agents change;
+   - rendered `review-design` when visual UI changes (honoring `SKILL.md`'s untrusted-PR render
+     boundary);
+   - `review-writing` using the Manifest's `Register:` (`docs` or `voice`, or the deliverable's
+     dominant register when omitted) when standalone prose deliverables change;
+   - any repository-committed area principles skill (`<area>-principles`) touched by the diff that
+     the activated review skills above do not cover.
+   Never duplicate a specialized review already explicitly run by a custom Manifest gate; combine
+   with `review-pr-holistic` for fleet findings while keeping contract criteria distinct.
+
+On a continued `--loop` wake, pass each evaluator its applicable checkpoint (assessed criteria and
 subject, reporting scope, outstanding findings, supported dispositions and accepted-promise
-history, verified repairs, and intervening changes.
-Judgment gates check those repairs and failures introduced or exposed by the changes; deterministic
-checks run in full. Changed criteria or external evidence invalidate affected results even without
-a new commit. A fresh explicit invocation keeps the independent review scope requested by its caller.
-
-Run only the Manifest's Outcome assessment and gates for contract verification. A specialized quality gate activates its reviewer through that gate; do not add the generic fleet beside it.
+history, verified repairs, and intervening changes). Judgment gates check repairs and failures
+introduced or exposed by changes; deterministic checks run in full. Changed criteria or external
+evidence invalidate affected results even without a new commit.
 
 ## PR-head checkout
 
-Gate bodies execute against the code at PR head (tests, builds, greps). Like `/do` and `babysit-pr`, manifest mode runs against the current working checkout: ensure it is at the PR head SHA before assessing the gates — check the head out if the runner isn't already on it — and derive head from GitHub each run, never from session memory.
+Gate bodies and checks execute against code at PR head (tests, builds, greps). Ensure the working
+checkout matches the PR head SHA derived fresh from GitHub each run, never from session memory.
 
 ## Posting & approval
 
-Surface each FAIL or BLOCKED as one voice-compliant comment naming the failing criterion (its manifest id) and the verifier's concrete finding, anchored to the file:line the finding points at, else file- or PR-level; submit them through the SKILL.md **Posting** path (a single batched review, decision `comment`). Output-channel privacy still holds in manifest mode: withhold any finding grounded solely in user-level `personal-<area>-principles` skills, personal/local context files, or private per-repo surfaces from GitHub PR comments (keeping it in the local cycle summary only), and strip any citation to personal principles, private per-repo records, or local home-directory paths in any form (`~/...`, `$HOME/...`, or resolved absolute home paths) before posting — state technical reasoning directly in plain prose instead. When the Outcome and every criterion PASS there are zero contract comments to post: take the SKILL.md **Zero comments to post** path — manifest-mode "all green" is the approval signal (user-confirmed in interactive sessions, no PR action under `--loop`/CI).
+Surface each contract FAIL or BLOCKED (`OUTCOME`, `SCOPE`, `INV-*`, `AC-*`) as one voice-compliant
+comment naming the failing id and concrete finding (with `<!-- manifest-dev:review-pr ac=AC-1.2 -->`),
+and consolidate surviving widened-fleet findings through `review-pr-holistic` into the same single
+batched `comment` review. Output-channel privacy still holds in manifest mode: withhold any finding
+grounded solely in user-level `personal-<area>-principles` skills, personal/local context files, or
+private per-repo surfaces from GitHub PR comments (keeping it in the local cycle summary only), and
+strip any citation to personal principles, private per-repo records, or local home-directory paths
+in any form (`~/...`, `$HOME/...`, or resolved absolute home paths) before posting — state
+technical reasoning directly in plain prose instead. When `OUTCOME`, `SCOPE`, every Manifest
+criterion, and the widened review fleet are clean (zero blocking/surviving findings and zero
+BLOCKED scopes), take `SKILL.md`'s **Zero comments to post** path as the approval signal
+(user-confirmed in interactive sessions, no PR action under `--loop`/CI).
 
 ## Judgment pass (additive premise check)
 
-Activate the `review-pr-judgment` skill under the same review organization rule. Give it the inputs SKILL.md's **Judgment pass** names, adding the Manifest's Intent as the stated pain; SKILL.md's **Judgment continuation** rule applies unchanged.
+Activate the `review-pr-judgment` skill under the same review organization rule. Give it the inputs
+`SKILL.md`'s **Judgment pass** names, adding the Manifest's Intent as the stated pain; `SKILL.md`'s
+**Judgment continuation** rule applies unchanged.
 
-**Premise-subsumption does not apply here** — there are no fleet findings to subordinate, since the fleet is skipped in manifest mode.
+It is **strictly additive** and never touches contract verdicts:
 
-It is **strictly additive** and never touches the contract:
-
-- The contract verdict — the Outcome and every Acceptance Criterion and Global Invariant — is computed exactly as it would be without the pass. A judgment finding never changes a criterion's PASS/FAIL, never blocks, and never gates approval.
-- Judgment findings are author-answerable questions with no severity, one per root as the pass returns them, posted through the same batched `comment` review and voice. They are **not** criteria, so instead of the `ac=` extension they carry the `judgment` discriminator token (`<!-- manifest-dev:review-pr judgment -->`) and are fingerprinted by finding substance like any other comment.
-- The all-green approval signal stays keyed to the contract: when the Outcome and every criterion PASS, manifest mode is green **even if** the judgment pass posted questions — those are non-blocking and do not withhold the signal. Show the judgment recommendation and any reservation in the approval question and confirmed approval body as SKILL.md requires; contract green alone is not reviewer endorsement.
+- Contract verdicts (`OUTCOME`, `SCOPE`, `INV-*`, `AC-*`) are computed independently of the
+  judgment pass: a judgment finding never changes a criterion's PASS/FAIL, never blocks, and never
+  gates approval (fleet findings may still be subordinated to a premise question during holistic
+  consolidation, never contract criteria).
+- Judgment findings are author-answerable questions with no severity, one per root, posted through
+  the same batched `comment` review carrying `<!-- manifest-dev:review-pr judgment -->` and
+  fingerprinted by finding substance.
+- The all-green approval signal stays keyed to contract + fleet acceptance: manifest mode is green
+  even if the judgment pass posted questions. Show the judgment recommendation and any reservation
+  in the approval question and confirmed approval body as `SKILL.md` requires; contract green alone
+  is not reviewer endorsement.
 
 ## Fingerprint, don't re-post
 
-PASS/FAIL comments recur every push, so track each by a content fingerprint (criterion id + finding substance), not comment id: re-post a criterion's FAIL only when its finding changes, and prune a FAIL whose criterion now PASSes. This keeps the thread free of stale repeats. Carry the criterion id inside the SKILL.md self-marker (e.g. `<!-- manifest-dev:review-pr ac=AC-1.2 -->`) so the criterion half of the fingerprint matches exactly; the finding-substance half still reads the rendered body to decide whether the finding changed.
+Track contract PASS/FAIL comments by content fingerprint (criterion id + finding substance) using
+`<!-- manifest-dev:review-pr ac=AC-1.2 -->` (or `ac=SCOPE` / `ac=OUTCOME`): re-post only when the
+finding changes, and prune when the criterion PASSes. Track widened-fleet comments with `SKILL.md`'s
+standard `<!-- manifest-dev:review-pr -->` deduplication.
 
 ## Cycle summary
 
-The SKILL.md reviewer-fleet and holistic-pass cycle-summary lines do not apply in manifest mode. Instead report, one line for the Outcome and per Acceptance Criterion and Global Invariant: its manifest id, PASS/FAIL/BLOCKED, supporting evidence, and the assessment's short finding. State the actual review context and model; shared context can be reported once for the gates it assessed. Include the judgment assessment where SKILL.md's **Cycle summary** places it. Contract acceptance and the recommendation about shipping stay distinct, including after an informed trade-off settles a thread.
+Report one line for `OUTCOME`, `SCOPE`, and each Acceptance Criterion and Global Invariant
+(manifest id, PASS/FAIL/BLOCKED, supporting evidence, short finding), followed by widened-fleet
+results (and any holistic prunes/merges/BLOCKED scopes), actual review context and model, and the
+judgment assessment where `SKILL.md`'s **Cycle summary** places it. Contract acceptance and the
+recommendation about shipping stay distinct, including after an informed trade-off settles a
+thread.

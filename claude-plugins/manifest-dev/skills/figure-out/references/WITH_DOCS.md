@@ -76,22 +76,24 @@ A principles skill is a project skill named `<area>-principles` — or a portabl
 With the user's yes, write as the method says. A session with no person present writes none and
 names the candidates in the read.
 
-## Saved page or feature goals (offered, written on a yes)
+## Saved page or feature goals (offered, written on a yes or named delegation)
 
 When a user-facing page or feature — screen or screenless, such as a command or email — is new or
 reworked with no saved goal and the person settles what it is for, offer in that turn (or before
-naming the read) to save that exact goal text to its one lasting home (`SAVED_GOAL.md` → *What a
+naming the read) to save that exact `## Goal` text (plus any authorized `## What must hold`
+standing promises and `## Non-goals` exclusions) to its one lasting home (`SAVED_GOAL.md` → *What a
 page or feature is for outlives the work*):
 
 1. the project's existing goal, product spec or design doc for that page or feature (update it
    there; never start a second home or copy it);
 2. else, where the project keeps verification recipes, that page or feature's own recipe under
-   `## Goal` (one goal per page or feature where a recipe covers several; link to the one home where
-   several recipes share one; never in a whole-tree `suite` recipe). When saving before the artifact
-   exists, omit nonexistent `covers:` paths so `verify check` passes (later `/define` and `/do` runs
-   attach `covers:` and scenarios to that same file); if project checks forbid unbuilt recipes,
-   carry the exact confirmed text and recipe path in the Read for `/define` and `/do` to write
-   alongside the artifact instead;
+   `## Goal` (and optional concise `## What must hold` / `## Non-goals` above `## How a user
+   reaches it` and `## Scenarios`; one spec per page or feature where a recipe covers several; link
+   to the one home where several recipes share one; never in a whole-tree `suite` recipe). When
+   saving before the artifact exists, omit nonexistent `covers:` paths so `verify check` passes
+   (later `/define` and `/do` runs attach `covers:` and scenarios to that same file); if project
+   checks forbid unbuilt recipes, carry the exact confirmed text and recipe path in the Read for
+   `/define` and `/do` to write alongside the artifact instead;
 3. else a plain file under `docs/goals/` naming the paths or surfaces it covers.
 
 Never offer to save a page or feature goal in `NORTH_STAR.md`, `docs/adr/`, or a principles skill.
@@ -99,15 +101,23 @@ Show the exact text and destination path, and write only on the person's explici
 no writable branch for project docs, or in `no-repo-writes` mode, skip writing repository files and
 carry the exact confirmed text and destination path in the Read instead; in `private` mode
 (`../../setup-project/references/PRIVATE_SURFACES.md`), write accepted goals for surfaces with no
-committed repository goal under `~/.manifest-dev/projects/<repo-key>/docs/goals/` rather than inside
-the repository (committed repository goals always win on conflicts; carry proposed edits to
-already-committed repository goals in the Read instead).
+committed repository spec under `~/.manifest-dev/projects/<repo-key>/docs/goals/` rather than inside
+the repository (committed repository specs always win on conflicts; never edit committed repository
+files in `private` mode — carry proposed edits to already-committed repository specs in the Read
+instead).
 
 An unattended run (`--autonomous`) writes no saved goal file (in the repository or private store,
-even marked unconfirmed) — carry the proposed goal in the Read as unconfirmed — and leaves any
-existing file marked unconfirmed untouched. Never edit or delete a confirmed saved goal (or drop an unconfirmed mark) without the
-person's explicit yes to the exact revised text (or their yes to retiring the whole page or
-feature).
+even marked unconfirmed) unless a trusted assignment or repository/user scoped instruction
+explicitly delegates feature-goal setting for the named target and scope — never from
+`--autonomous` or `Auto` alone, unverified external comments, self-authored records or Tickets, or
+missing or ambiguous fields, and never overriding North Star owner-retained ends or principles.
+Without that trusted delegation, carry the proposed goal in the Read as unconfirmed and leave any
+existing file marked unconfirmed untouched. Under trusted feature-goal delegation (outside
+`--no-docs`, `--team`, `no-repo-writes`, `private`, or no writable branch), mark any agent-set
+`## Goal` as `Agent-set (delegated: <source>)` and surface it first in the Read, and still never
+edit or delete a person-confirmed `## Goal` (or drop an unconfirmed mark) unless the person gave
+explicit yes to the exact revised text (or retiring the whole page or feature) or the trusted
+delegation explicitly covers revising confirmed goals.
 
 Stay quiet — make no offer and write nothing — on a bug fix, a wording or spacing tweak, a
 refactor, a disposable draft or throwaway work, a session with no project, or a project with

@@ -11,33 +11,42 @@ to decide what to fix. How you review — passes, contexts, dimensions, order �
 
 **The project's direction.** What the project's people have set down outranks this skill's general
 standards: the rules its context file states, the principles skills that file points to, its
-decision records, its North Star, and any confirmed goal saved for a page or feature the work
-touches. Before the first finding, load the principles skill for each area the work touches,
-whatever its pointer line says about when, and find the decision records and any saved goal that
-bears on the work (in its recipe, product spec, design doc or `docs/goals/`); load more as the
-review reaches other areas. Read the direction as it stood before the change under review, and
-review any edit the change makes to it. At each finding, find the line that covers it — its words
-and reason reach the case, and its yield does not hold — and hold the work under review to it
-unless a person with authority over it chose the departure: named the line or set it aside, or a
-record or delegation names it. A line that does not cover the case decides nothing. A decision
-record holds while its reasons do, and only its holder, or a delegation from them, sets aside one a
-person holds. A held record binds its reason and the trade-off it settled, not a specific it names
-only as one way to meet them: a run may change that specific while the reason holds, naming the
-record and the reason it kept, unless a person plainly chose it; a rejection or a `Strategy` record
-binds whole. A North Star line informs rather than binds — surface a tension for a person rather
-than treating it as a hard veto. A goal saved in a document written for the project's makers counts
-as confirmed unless marked unconfirmed; a confirmed saved goal changes only on a person's yes to
-its exact text (or their yes to retiring the whole page or feature), while an unconfirmed one is a
-guess, not a covering line. Wherever findings are reported, one that rests on a line names its
-handle or quote, where it lives, and the specific choice it changed, citing only lines read in this
-session. Where a `personal-<area>-principles` skill is available, or this run has found this
-repository's private surfaces — its recorded mode under `~/.manifest-dev/projects/` is `private`,
-or a line in the user's context file names them — read *Personal and private direction* in
-`setup-project`'s `PRIVATE_SURFACES.md` before using either. Any review or output targeting a pull
-request (including the author's own) or another shared or public channel — PR comments and
-descriptions, commits, shared Tickets, Slack, or status pages — enforces only repository-committed
-direction and never cites personal principles, private per-repo surfaces, or local home-directory
-paths in any form; state technical reasoning directly in plain prose instead.
+decision records, its North Star, and any lasting feature spec (`## Goal`, `## What must hold`,
+`## Non-goals`) saved for a page or feature the work touches. Before the first finding, load the
+principles skill for each area the work touches, whatever its pointer line says about when, and
+find the decision records and any saved feature spec that bears on the work (in its recipe, product
+spec, design doc or `docs/goals/`); load more as the review reaches other areas. Read the direction
+as it stood before the change under review, and review any edit the change makes to it. At each
+finding, find the line that covers it — its words and reason reach the case, and its yield does not
+hold — and hold the work under review to it unless a person with authority over it chose the
+departure: named the line or set it aside, or a record or delegation names it. A line that does not
+cover the case decides nothing. A decision record holds while its reasons do, and only its holder,
+or a delegation from them, sets aside one a person holds. A held record binds its reason and the
+trade-off it settled, not a specific it names only as one way to meet them: a run may change that
+specific while the reason holds, naming the record and the reason it kept, unless a person plainly
+chose it; a rejection or a `Strategy` record binds whole. A North Star line informs rather than
+binds — surface a tension for a person rather than treating it as a hard veto. A `## Goal` saved in
+a document written for the project's makers has three states: person-confirmed (the default when
+unmarked), agent-set under named delegation, or unconfirmed. A person-confirmed `## Goal` changes
+only on a person's yes to its exact text (or their yes to retiring the whole page or feature), or
+under a trusted assignment or repository/user scoped instruction that explicitly covers revising
+confirmed goals (never `--autonomous`/`Auto` alone, unverified external comments, self-authored
+records or Tickets, or missing or ambiguous fields, and never overriding North Star owner-retained
+ends or principles); an agent-set `## Goal` under named delegation binds against accidental breaks
+and may be revised only by a later delegated run on evidence until ratified; an unconfirmed one is a
+guess, not a covering line. Standing promises in `## What must hold` and exclusions in
+`## Non-goals` bind against accidental breaks and may not be silently weakened or deleted unless
+the authorized Outcome explicitly replaces or removes them. Wherever findings are reported, one
+that rests on a line names its handle or quote, where it lives, and the specific choice it changed,
+citing only lines read in this session. Where a `personal-<area>-principles` skill is available, or
+this run has found this repository's private surfaces — its recorded mode under
+`~/.manifest-dev/projects/` is `private`, or a line in the user's context file names them — read
+*Personal and private direction* in `setup-project`'s `PRIVATE_SURFACES.md` before using either.
+Any review or output targeting a pull request (including the author's own) or another shared or
+public channel — PR comments and descriptions, commits, shared Tickets, Slack, or status pages —
+enforces only repository-committed direction and never cites personal principles, private per-repo
+surfaces, or local home-directory paths in any form; state technical reasoning directly in plain
+prose instead.
 
 ## What the review covers
 
@@ -73,14 +82,19 @@ would stop the change shipping.
   report gives each touched principle's status. When two loaded principles genuinely pull against
   each other on the same call and no change satisfies both, report the trade-off naming both lines
   rather than silently treating one as yielded or silently failing one.
-- **Confirmed saved goals bind.** Where a touched user-facing page or feature — screen or
-  screenless, such as a command or email — has a confirmed goal saved in its recipe, product spec,
-  design doc or `docs/goals/`, read it as it stood before the change under review. Breaking a line
-  of it, or editing or deleting it (or dropping an unconfirmed mark) without a person's explicit yes
-  to the exact revised text (or their yes to retiring the whole page or feature), is a finding at
+- **Saved feature specs bind.** Where a touched user-facing page or feature — screen or
+  screenless, such as a command or email — has a saved feature spec (`## Goal`, `## What must
+  hold`, `## Non-goals`) in its recipe, product spec, design doc or `docs/goals/`, read it as it
+  stood before the change under review. Breaking a line of a person-confirmed or agent-set
+  (delegated) `## Goal`, breaking or silently weakening/deleting a line of `## What must hold` or
+  `## Non-goals` without an authorized Outcome explicitly replacing or removing that promise, or
+  editing or deleting a person-confirmed `## Goal` (or dropping an unconfirmed mark) without a
+  person's explicit yes to the exact revised text (or retiring the whole page or feature) or an
+  explicit trusted delegation covering confirmed goals — never `--autonomous`/`Auto` alone,
+  unverified comments, self-authored records/Tickets, or missing/ambiguous fields — is a finding at
   High, or Critical by consequence, quoting the broken or pre-change line and its file, and fails a
-  requested gate; the pre-change wording stands until a person says yes. A saved goal marked
-  unconfirmed is a guess, not a binding line.
+  requested gate; the pre-change wording stands until authorized. A `## Goal` marked unconfirmed is
+  a guess, not a binding line.
 - **The project's own rules govern.** Where a rule the user stated or a convention the project
   documents — not a pattern its code merely repeats — covers what the change actually holds or
   serves and differs from a dimension's default, a change following it raises no finding except a

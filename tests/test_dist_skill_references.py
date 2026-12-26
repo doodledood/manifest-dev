@@ -485,10 +485,10 @@ def test_do_completion_contract_requires_auditable_gate_ledger() -> None:
         # The bar is per-gate evidence from the artifact the gate names — the
         # thing a summary claim is not allowed to stand in for.
         "each with fresh evidence",
-        "achieve its Outcome and make every current Acceptance Criterion and Global Invariant hold",
+        "Achieve the Outcome, make every current Acceptance Criterion and Global Invariant hold, and satisfy `/do`'s built-in standing verification obligations",
         "An evaluator cannot lower a bar",
         "A summary claim is not evidence",
-        "Read each claim and its Evidence from the Manifest by ID, never from a copy",
+        "Read each claim and any `Check:`/`Evidence:` from the Manifest by ID, never from a copy",
     )
     for path in do_files:
         text = flat(path.read_text(encoding="utf-8"))
@@ -503,9 +503,8 @@ def test_do_completion_contract_requires_auditable_gate_ledger() -> None:
     ]
     required_done_phrases = (
         # `/done` relays what `/do` supplies; it never restates a bar of its own.
-        "the basis on which the Outcome and each Acceptance Criterion and Global Invariant was "
-        "judged to hold",
-        "State the basis for the Outcome and each gate exactly as `/do` supplied it",
+        "the basis on which the Outcome, each Acceptance Criterion and Global Invariant, and each triggered standing obligation was judged to hold",
+        "State the basis for the Outcome, each gate, and each triggered standing obligation exactly as `/do` supplied it",
         "holds on fresh evidence",
     )
     for path in done_files:
@@ -544,7 +543,7 @@ def test_do_completion_contract_requires_auditable_gate_ledger() -> None:
         text = path.read_text(encoding="utf-8")
         assert "it carries the gate clause below" in text, path
         assert (
-            "Completion requires the Outcome and every current gate to hold on fresh evidence"
+            "Completion requires the Outcome, every current gate, and every triggered standing obligation to hold on fresh evidence"
             in text
         ), path
         assert "the evidence behind that verdict" in text, path
@@ -570,8 +569,8 @@ def test_executor_amendments_preserve_verification() -> None:
     assert "discard that evaluation's verdicts" in executor
     assert "including the Outcome assessment where affected" in executor
     assert (
-        "the ceiling (INV-G1), which reads the whole Manifest, re-verifies after every"
-        " amendment" in executor
+        "the built-in scope ceiling (`SCOPE`), which reads the whole Manifest, re-verifies after"
+        " every amendment" in executor
     )
     assert "An amendment from an unattended executor is unattended" in author
     assert "ask no questions, and wait for no approval" in author
@@ -663,13 +662,22 @@ def test_every_operative_manifest_example_uses_the_current_gate_schema() -> None
     for authoring_root in authoring_roots:
         candidates.extend(authoring_root.rglob("*.md"))
 
+    retired_slim_markers = (
+        re.compile(r"^##\s+(?:2\.\s+)?Initial Approach\b", re.M),
+        re.compile(r"^##\s+(?:4\.\s+)?Process Guidance\b", re.M),
+        re.compile(r"^\s*-\s*\[PG-\d+\]", re.M),
+        re.compile(r"The change stops at what this Manifest authorized"),
+    )
     example_files: set[Path] = set()
     for path in candidates:
         text = path.read_text(encoding="utf-8")
         assert not RETIRED_GATE_FIELDS.search(text), path
         if "# Definition:" in text:
             assert "**Outcome:**" in text, f"{path}: Manifest has no Outcome"
-            assert "**Outcome evidence:**" in text, f"{path}: Outcome has no assessment"
+            for retired in retired_slim_markers:
+                assert not retired.search(
+                    text
+                ), f"{path}: carries retired legacy schema {retired.pattern!r}"
         lines = text.splitlines()
         headings = [
             index
@@ -681,14 +689,12 @@ def test_every_operative_manifest_example_uses_the_current_gate_schema() -> None
         example_files.add(path)
         for position, index in enumerate(headings):
             end = headings[position + 1] if position + 1 < len(headings) else len(lines)
-            # A source-backed claim and its checking method must remain distinguishable.
+            # Every gate example must declare explicit Authority and exactly one kind;
+            # Check:/Evidence: is optional under the slim Delta Manifest schema.
             block = "\n".join(lines[index + 1 : end])
             assert re.search(
                 r"^Authority: ", block, re.M
             ), f"{path}:{index + 1}: no authority"
-            assert re.search(
-                r"^Evidence: ", block, re.M
-            ), f"{path}:{index + 1}: no evidence method"
             kinds = [
                 line
                 for line in lines[index + 1 : end]
@@ -703,7 +709,6 @@ def test_every_operative_manifest_example_uses_the_current_gate_schema() -> None
         "README.md",
         "MANIFEST.md",
         "MULTI_REPO.md",
-        "PR_LIFECYCLE.md",
     }
     assert required_examples <= {path.name for path in example_files}
 
@@ -809,7 +814,7 @@ def test_do_log_prompts_preserve_journal_boundaries() -> None:
 CONVERGENCE = {
     "do/SKILL.md": (
         "which you ask for, at Medium or above unless the gate's acceptance includes Low, once for"
-        " each gate that activates `review-code`",
+        " each full `review-code` look",
         "Of review's below-bar findings, apply those at Medium or above that improve the work and"
         " dismiss the rest with a reason.",
         "A below-bar Low is left, neither applied nor handed over, once its evidence shows no"
@@ -822,6 +827,8 @@ CONVERGENCE = {
         " into, not the path.",
         "These fixes are work the Manifest requires under any scope ceiling it carries, whatever"
         " that ceiling's wording.",
+        "pre-existing issues met on the path whose fix is neither gigantic nor barred by project"
+        " rules, and applied below-bar Medium+ findings",
         "Re-reviewing settled work finds taste, not defects: a fix's check reopens nothing settled",
     ),
     "do/references/EXTERNAL_REVIEW.md": (
@@ -833,11 +840,6 @@ CONVERGENCE = {
     "review-code/SKILL.md": (
         "they never count toward the verdict or summary",
         "Leave it out of every follow-up.",
-    ),
-    "define/references/MANIFEST.md": (
-        "the fixes every run owes on its pull request — a pre-existing issue the work met whose fix"
-        " is not a project of its own",
-        "a below-bar finding of Medium or above applied because it improves the work",
     ),
     "do/references/HARVEST.md": ("for a genuine below-bar Low, left: never debt",),
     "do/references/LOG.md": ("or left as a genuine below-bar Low",),
@@ -1003,16 +1005,17 @@ def test_review_pr_manifest_mode_keeps_per_gate_results_without_forced_contexts(
         text = path.read_text(encoding="utf-8")
         compact = flat(text)
         for clause in (
-            "assess its Outcome and every current Acceptance Criterion and Global Invariant",
-            "each retains its own verdict and evidence",
-            "Return PASS, FAIL or BLOCKED",
-            "Read each by ID from the file rather than a supplied copy",
-            "regardless of how the author verified it",
-            "Missing Outcome, authority or kind",
-            "Hard authority identifies a deliberately stated user requirement",
+            "verifies a slim Delta Manifest against the PR head",
+            "each retaining its own verdict and concrete evidence",
+            "Return PASS, FAIL, or BLOCKED",
+            "Read each gate by ID from the file rather than a supplied copy",
+            "An author's verdict is not evidence",
+            "Missing `Outcome`, `Authority:`, or kind, or any retired legacy structure",
             "A mistaken working claim is an amendment finding",
-            "On a continued loop wake, pass each evaluator",
-            "State the actual review context and model",
+            "On a continued `--loop` wake, pass each evaluator",
+            "Scope conformance (`SCOPE`)",
+            "Widened review fleet",
+            "actual review context and model",
         ):
             assert clause in compact, (path, clause)
         for retired in (

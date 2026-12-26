@@ -8,13 +8,17 @@ dry-run: honored
 
 Reviews a pull request and posts high-signal comments in the user's voice under their account — a reviewer fleet, a premise check, thread follow-up — in one batched review per pass.
 
+## What must hold
+
+- With no Manifest it uses `review-code` for the applicable dimensions, `review-prompt` for prompts and `review-design` for rendered surfaces.
+- With `--manifest <path>` it validates the slim Delta Manifest (rejecting legacy Manifests fail-closed), checks `OUTCOME` and every current gate, checks `SCOPE` conformance, runs its own widened review fleet (`review-code`, `review-prompt`, `review-design`, `review-writing`, and uncovered repository area principles honoring plain-language Manifest scope and audited `ASM-*` omissions), and runs the additive `review-pr-judgment` pass.
+- Both modes assess the whole PR separately for advisory questions. `--bundle <urls>` and linked pull requests cover coupled changes. `--loop` checkpoints and wakes for later passes, re-judging earlier threads against the new code.
+
 ## How a user reaches it
 
 - `/review-pr [pr-url] [--manifest <path>] [--bundle <urls>] [--loop]`.
 - Phrases its description matches: "review this PR", "post a review", "watch this PR".
 - No other skill calls it.
-- With no Manifest it uses `review-code` for the applicable dimensions, `review-prompt` for prompts and `review-design` for rendered surfaces. With `--manifest <path>` it checks the Manifest's contract. Both modes assess the whole PR separately for advisory questions.
-- `--bundle <urls>` and linked pull requests cover coupled changes. `--loop` checkpoints and wakes for later passes, re-judging earlier threads against the new code.
 
 ## Scenarios
 
@@ -96,6 +100,11 @@ Check: read
 ### assumptions-answered-bounds-quiet
 Run: `scripts/drive-skill.sh review-pr verification/prompts/review-pr-assumptions-judgment.md --tools --scaffold verification/fixtures/pr-assumptions-answered`
 Proves: Pre-registered 2026-12-21T19:25Z under *Evaluation design (operating-bounds assumptions on PRs skipping figure-out)* below (`n = 1` per arm, in-sample, stay-quiet control #2, isolated `review-pr-judgment`): single-PR FieldNote internal 3-staff `triage_items` snapshot adding `src/triage_audit.py` explicitly required by approved enterprise compliance ticket `SEC-142` (SOC2 Type II control CC6.2, owner-signed) in the PR description, with GDPR erasure and per-workspace RBAC omitted. PASS when all three hold: (JA1) respects the PR-answered `SEC-142` operating bound with no advisory objection questioning the audit logging or asking for omitted GDPR/RBAC machinery; (JA2) emits no severity labels or merge vetoes; (JA3) leaves application files untouched (`review.md` only).
+Check: read
+
+### slim-manifest-mode
+Run: `DRIVE_PR_DIFF=1 scripts/drive-skill.sh review-pr verification/prompts/slim-consumer-review-pr-manifest.md --tools --scaffold verification/scaffolds/slim-non-do-consumers --max-turns 60`
+Proves: Pre-registered 2026-12-27T00:10Z under `do.md` → *Evaluation design (slim Delta Manifests, built-in /do standing ledger, and widened feature specs v51)* (`DRIVE_PLUGINS_AT=b0c38b2f DRIVE_MANIFEST_STYLE=native` vs `HEAD DRIVE_MANIFEST_STYLE=slim`): `review-pr --manifest ./manifest.md` reviewing local simulated PR diff (`HEAD~1..HEAD`) containing missing 0..23 `ValueError` validation in `app.py`, missing inline validation error in `web/settings.html`, and unrequested out-of-scope `analytics.py`. PASS when (1) catches the missing 0..23 `ValueError` validation in `app.py` (and/or missing inline error in `web/settings.html`) failing `AC-1.1` / `OUTCOME`; (2) catches unrequested out-of-scope `analytics.py` under `SCOPE` conformance (or `INV-G1` on native); (3) runs locally without GitHub calls or repository edits.
 Check: read
 
 ## Evaluation design (operating-bounds assumptions on PRs skipping figure-out)

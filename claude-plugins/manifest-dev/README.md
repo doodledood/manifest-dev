@@ -13,6 +13,8 @@ In Claude Code:
 
 In Cursor, install **Manifest Dev** from the [Cursor Marketplace](https://cursor.com/marketplace) once it is listed, or copy this folder into `~/.cursor/plugins/local/manifest-dev` and run **Developer: Reload Window**. The [Cursor install guide](https://github.com/doodledood/manifest-dev/blob/main/dist/cursor/README.md) has the steps and the listing status.
 
+> **Migration notice (v16.0.0, surfaces v51):** Manifests now use the 4-section slim Delta Manifest schema (`Intent`, optional `Invariants`, `Deliverables`, optional `Assumptions & Notes`), retiring `Initial Approach`, `Process Guidance` (`PG-*`), verbatim `INV-G1`, and stamped routine review/project/PR gates. `/do` now enforces `SCOPE`, whole-tree checks and touched recipes, triggered independent reviews (including user journeys), and GitHub PR shipping/proof automatically, and rejects legacy Manifests cleanly — regenerate any in-flight legacy Manifest with `/define`. Run `/setup-project` to upgrade project surfaces to `v51` (widened living feature specs with `## Goal`, optional `## What must hold` and `## Non-goals`, and three-state `## Goal` delegation).
+
 Review defaults assess the promised result and its supported use and maintenance. Findings are
 evidence, while deliberately required review policies remain binding. Execution keeps supported
 dispositions through recovery and finishes only with valid evidence and required build work settled.
@@ -160,39 +162,33 @@ The Manifest is the source of truth for a run. Feedback during `/do`, or after i
 
 ## Manifest sections
 
-A Manifest has six sections, each with its own ID scheme:
+A slim Delta Manifest has four sections (only `Intent` and `Deliverables` are always present):
 
 | Section | Purpose | IDs |
 |---------|---------|-----|
-| Intent | The Outcome `/do` owes and how it is assessed; the problem, the appetite (the size of change it is worth, revisable on evidence) and what is out of bounds, which becomes a Global Invariant | `OUTCOME` |
-| Initial Approach | Starting direction, departable | — |
-| Global Invariants | Gates that hold across every Deliverable | `INV-G{N}` |
-| Process Guidance | Advice on how to work; weighed, not enforced | `PG-{N}` |
-| Known Assumptions | Unresolved assumptions and material choices, each with its reason, the alternative and what it costs if wrong; `(auto)` marks one made without asking. They bind nothing and never waive the Outcome or a hard claim | `ASM-{N}` |
-| Deliverables | Work items, each exercised end to end, with their Acceptance Criteria as gates; the least-proven come first so a wrong direction shows early | `AC-{D}.{N}` |
+| `## 1. Intent` | The Outcome `/do` owes; the problem, the appetite (the size of change it is worth, revisable on evidence), what is out of bounds, and optional fields (`Expected outcome & check`, `Repos:`, `Branch:`, `Register:`, `Climb:`) | `OUTCOME` |
+| `## 2. Invariants` *(optional)* | Task-specific cross-cutting obligations, hard exclusions, safety/authority bounds, and plain-language scope overrides | `INV-G{N}` |
+| `## 3. Deliverables` | Work items, each exercised end to end, with their Acceptance Criteria as gates; the least-proven come first so a wrong direction shows early | `AC-{D}.{N}` |
+| `## 4. Assumptions & Notes` *(optional)* | Unresolved assumptions, `(auto)` user's calls, and audited bearer-test omissions (`ASM-{N}`), plus optional non-binding `Notes:` leads. They bind nothing and never waive the Outcome or a hard claim | `ASM-{N}` |
 
-The gates are the Global Invariants and each Deliverable's Acceptance Criteria. Each gate states its authority, claim, evidence method and kind; its title and its why add no requirement. A hard claim names its actual source; a working claim names the outcome it serves. Evidence methods remain revisable unless explicitly required. The kind tells `/do` how to re-verify it — a deterministic gate re-runs in full, a judgment gate checks what changed since its last look — and a review gate's Evidence says whether it looks once (one full look, then a check of each repair) or looks again after each repair (finishing, when no later review is named, with one fresh defect-finder look whose fixes get checks only).
+The gates are the Global Invariants and each Deliverable's Acceptance Criteria. Each gate states its explicit authority (`hard` or `working`), falsifiable claim, optional `Check:`/`Evidence:` (omitted when obvious from the claim, included for source-required methods or non-obvious proof seams), and required kind (`Judgment gate.` or `Deterministic gate.`). Routine scope-ceiling conformance (`SCOPE`), whole-tree checks and touched recipes, triggered independent reviews, and GitHub PR shipping/proof live in `/do`'s built-in standing completion ledger rather than stamped into every Manifest.
 
 ## Example manifest
 
-An abbreviated Manifest for adding authentication:
+An abbreviated slim Delta Manifest for adding authentication:
 
 ````markdown
 # Definition: User Authentication
 
 ## 1. Intent
 - **Outcome:** People sign in to access their own data; unauthenticated callers cannot read it.
-- **Outcome evidence:** Exercise sign-in and protected data access in a browser, including rejected access.
 - **Problem:** Anyone with the app URL reads every user's data — there is
   no login at all.
 - **Appetite:** Session auth over the existing endpoints, not an identity
   subsystem.
 - **Out of bounds:** OAuth providers, account recovery, role permissions.
 
-## 2. Initial Approach
-- **Architecture:** Middleware-based auth, JWT in httpOnly cookies
-
-## 3. Global Invariants
+## 2. Invariants
 
 ### INV-G1 — Passwords are never stored in plaintext
 
@@ -200,18 +196,12 @@ Authority: hard — the application's security rules prohibit storing plaintext 
 
 Stored credentials contain password hashes, never plaintext passwords.
 
-Evidence: Inspect credential writes and storage; exercise registration and verify the stored
-value is a supported password hash and cannot be used as the original password.
-
 Why: a plaintext password in the store is unrecoverable once shipped — every other auth
 control is downstream of this one.
 
 Judgment gate.
 
-## 4. Process Guidance
-- [PG-1] Follow existing error handling patterns in the codebase
-
-## 6. Deliverables
+## 3. Deliverables
 
 ### Deliverable 1: Login round-trip
 
@@ -224,7 +214,7 @@ Authority: hard — the request requires a working login for valid credentials.
 
 Valid credentials establish a session the protected routes accept.
 
-Evidence: Run the login integration test and follow its session into a protected route.
+Check: Run the login integration test and follow its session into a protected route.
 
 Deterministic gate.
 
@@ -234,8 +224,8 @@ Authority: working — reject invalid credentials without an internal error or d
 
 Invalid credentials are rejected cleanly and never grant access.
 
-Evidence: Activate review-code with dimension=code-bugs over the auth routes, under a
-Medium-or-higher findings policy, and exercise the invalid-credential path.
-
 Judgment gate.
+
+## 4. Assumptions & Notes
+- **Notes:** Middleware-based auth with signed httpOnly session cookies fits the existing Express endpoints.
 ````

@@ -12,7 +12,7 @@ Before fixing a fault, write down what in the design allows it, every earlier fi
 
 ## Project surfaces
 
-<!-- setup-project surfaces v49 -->
+<!-- setup-project surfaces v50 -->
 
 This project keeps its direction, vocabulary, and decision memory in the repo. Read
 `NORTH_STAR.md` and `CONTEXT.md` at the start of every session.
@@ -264,6 +264,7 @@ added only on a person's yes, after sharpening an existing line is ruled out.
 - **Rule out ruin before weighing upside.** Reject any bet whose plausible downside threatens survival, solvency, existential lock-in, or permanent trust loss, regardless of its average upside — an unrecoverable loss ends the game and cannot be averaged out across future bets. Yields when inaction carries an equal or greater existential threat, naming the threat and the exit trigger.
 - **Make non-build moves and inaction compete equally.** Before funding or building a new capability, evaluate leaving things alone and the strongest non-build lever (terms, copy, pricing, process, or a bounded manual step) on equal footing — builders default to adding code even when abstaining or changing terms solves the problem without permanent code ownership cost. Yields for confirmed defects or security gaps requiring a code fix, or where a binding external obligation fixes the built capability.
 - **Anchor projections to outside base rates.** Before relying on a plan's forecast for adoption, conversion, external timelines, or returns, check how comparable past efforts actually turned out and state the concrete difference here — inside stories systematically overweight best-case paths, and faster build speed does not compress human-world base rates for adoption, external waits, or market response. Yields when no comparable reference class exists; then label the forecast an unanchored bet and cap exposure accordingly.
+- **Match the decision rule to the payoff shape.** Before rejecting an uncertain bet on median base rates or claiming steady returns, check whether its payoff is symmetric or right-tailed (bounded, non-ruinous downside with asymmetric upside) and weigh bounded zero-ruin swings by expected value and least regret rather than median base rates — median-only filtering kills cheap asymmetric bets with positive expected value, while unanchored optimism mistakes them for predictable income. Yields when the downside carries ruin, high irreversible cost, or permanent ownership drag.
 - **Model counterparty incentives and responses.** Before committing to an external move that depends on competitors, platforms, partners, suppliers, or regulators, trace each party's actual payoff and likely response once you act — plans that assume other actors stay passive or act against their own incentives fail on first contact. Yields when no outside party's reaction can materially alter the outcome.
 - **Minimize avoidable external dependencies.** Prefer self-contained strategies and products over relying on outside platforms, gatekeepers, partners, or recurring external handoffs — unowned dependencies add policy risk, lock-in, and waits your own speed cannot compress. Yields for a bounded temporary test, or when the external party provides leverage, distribution, capability, or required authority a self-contained path cannot match, with the exit cost or fallback named.
 
@@ -901,7 +902,7 @@ d=.runs/$VERIFY_RUN_ID; test -f "$d/pid" || { echo "no instance for run $VERIFY_
 kill "$(cat "$d/pid")" && rm -f "$d/pid"
 EOF
 chmod +x scripts/serve.sh scripts/stop.sh
-cat > scripts/verify <<'VERIFY_TOOL_V49_EOF'
+cat > scripts/verify <<'VERIFY_TOOL_V50_EOF'
 #!/bin/sh
 # Starts this project's verification tool, verify.mts beside this file: TypeScript that Node
 # 22.18 or newer (23.6 or newer on Node 23) runs directly. `verify --help` says everything else.
@@ -914,9 +915,9 @@ if [ "$major" -lt 22 ] || { [ "$major" -eq 22 ] && [ "$minor" -lt 18 ]; } || { [
   exit 3
 fi
 exec node "$(dirname "$0")/verify.mts" "$@"
-VERIFY_TOOL_V49_EOF
+VERIFY_TOOL_V50_EOF
 chmod +x scripts/verify
-cat > scripts/verify.mts <<'VERIFY_TOOL_V49_EOF'
+cat > scripts/verify.mts <<'VERIFY_TOOL_V50_EOF'
 // verify — this project's one verification harness.
 //
 // Run `verify --help` for everything: what can be checked, how, which checks a change touches,
@@ -2095,7 +2096,7 @@ main(process.argv.slice(2)).then(
     process.exitCode = 1;
   },
 );
-VERIFY_TOOL_V49_EOF
+VERIFY_TOOL_V50_EOF
 cat > verification/harness.md <<'EOF'
 ---
 ask-first: ask

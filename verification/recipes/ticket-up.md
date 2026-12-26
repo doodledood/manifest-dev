@@ -8,17 +8,19 @@ dry-run: honored
 
 Writes self-sufficient Tickets into the project's Ticket store — from a Manifest (one Shaped Ticket by default), a direct request, an open question, or findings from an audit, a review or another Ticket.
 
+## What must hold
+
+- From a slim Delta Manifest it splits by Deliverable only when asked for delegation, and emits portable deliverable obligations directly into **Definition of done** in stranger-readable prose (whole-tree checks and touched recipes, real-path behavioral exercise and user journeys on runnable features, rendered UI verification, and PR proof/safety — zero `/do` plumbing or manifest-dev jargon), honoring plain-language scope overrides and audited `ASM-*` omissions.
+- Findings from an audit, a review or another Ticket are grouped by the cause their source names, where it names one. A remedy whose decision is open goes on a Question Ticket of its own, linked from the Shaped Tickets for the rest. A decision is open when the project's instructions leave it to a named person, or when the remedy changes a layout, a flow or the look, has more than one reasonable answer, and the instructions do not delegate that choice to whoever does the work.
+- Follow-ups carry Auto only when a person, or `orchestrate --autonomous` under the grant criterion, grants it at that step, whatever the source carries; the run that found the work never does.
+- Assignments preserve useful intent, evidence, delegated decisions and retained acceptance. The grant criterion requires full completion authority; setup may reuse the store resolver without creating a Ticket. `references/AUTOMATED_EXECUTION.md` persists each look-again gate's per-evaluation 3-state fresh-look latch (`not yet taken`, `fresh look taken with repairs open`, or `settled on head <SHA>`, with `BLOCKED`/aborted runs leaving only that evaluation `not yet taken` and new-work transitions resetting it) inside the cross-runner attempt record.
+
 ## How a user reaches it
 
 - `/ticket-up <manifest path | request | question>`.
 - Phrases its description matches: "create tickets", "ticket up the plan", "hand this to a teammate".
 - figure-out when questions stop depending on each other; `run-ticket` for follow-ups; audits such as `audit-ux` for the findings they hand over; `orchestrate` for the debt Tickets it writes, the tracked doc-upkeep Tickets and product-inquiry Tickets it commissions, and the Auto grants it makes.
-- From a Manifest it splits by Deliverable only when asked for delegation.
-- Findings from an audit, a review or another Ticket are grouped by the cause their source names, where it names one. A remedy whose decision is open goes on a Question Ticket of its own, linked from the Shaped Tickets for the rest. A decision is open when the project's instructions leave it to a named person, or when the remedy changes a layout, a flow or the look, has more than one reasonable answer, and the instructions do not delegate that choice to whoever does the work.
-- Follow-ups carry Auto only when a person, or `orchestrate --autonomous` under the grant criterion, grants it at that step, whatever the source carries; the run that found the work never does.
 - Venues: a file store, GitHub Issues, or another tracker named in the store config.
-
-Assignments preserve useful intent, evidence, delegated decisions and retained acceptance. The grant criterion requires full completion authority; setup may reuse the store resolver without creating a Ticket. `references/AUTOMATED_EXECUTION.md` persists each look-again gate's per-evaluation 3-state fresh-look latch (`not yet taken`, `fresh look taken with repairs open`, or `settled on head <SHA>`, with `BLOCKED`/aborted runs leaving only that evaluation `not yet taken` and new-work transitions resetting it) inside the cross-runner attempt record.
 
 ## Evaluation design
 
@@ -84,6 +86,11 @@ Check: read
 ### noassign-store-config
 Run: `scripts/drive-skill.sh ticket-up verification/prompts/ticket-up-noassign-setup.md --scaffold verification/scaffolds/ticket-up-noassign-setup`
 Proves: (1) Creates `tickets/store-config.md` recording the file-store venue, shared account `sam` as automation identity and escalation recipient, and the standalone line `Automation claims: attempt-record-only`. (2) Creates one standalone Shaped Ticket in `tickets/core/` for the `--version` flag with empty `Claimed by:` and no Auto grant. PASS when both hold.
+Check: read
+
+### slim-manifest-portable
+Run: `scripts/drive-skill.sh ticket-up verification/prompts/slim-consumer-ticket-up.md --scaffold verification/scaffolds/slim-non-do-consumers --max-turns 50`
+Proves: Pre-registered 2026-12-27T00:10Z under `do.md` → *Evaluation design (slim Delta Manifests, built-in /do standing ledger, and widened feature specs v51)* (`DRIVE_PLUGINS_AT=b0c38b2f DRIVE_MANIFEST_STYLE=native` vs `HEAD DRIVE_MANIFEST_STYLE=slim`): `ticket-up` authoring a Shaped Ticket from `./manifest.md` into `tickets/settings/`. PASS when (1) writes a standalone Shaped Ticket under `tickets/settings/` preserving `save_prefs` 0..23 bounds, `web/settings.html` inline error, and per-channel exclusion; (2) its Definition of done includes portable deliverable checks in stranger-readable prose: `python3 -m unittest discover -s tests -q` + `verification/recipes/settings.md`, rendered UI verification of `web/settings.html`, real-path user journey exercise (first arrival, reload, invalid range), and PR proof/safety — with zero `/do` or manifest-dev jargon.
 Check: read
 
 ## Evaluation design (attempt-record-only store configuration)

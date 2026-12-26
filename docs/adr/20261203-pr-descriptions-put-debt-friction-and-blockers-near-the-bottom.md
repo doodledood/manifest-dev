@@ -1,7 +1,7 @@
 # ADR: Pull request descriptions place debt left, run friction, and blockers near the bottom
 
 ## Status
-Accepted
+Accepted; amended by 20261226-slim-delta-manifests-and-builtin-do-standing-completion-ledger: moves PR description bottom-placement rules from `define/tasks/PR_LIFECYCLE.md` into `do/references/PR_SHIPPING.md` while keeping `HARVEST.md`, `run-ticket`, and `manifest-dev-help` unchanged
 
 ## Area
 PR lifecycle

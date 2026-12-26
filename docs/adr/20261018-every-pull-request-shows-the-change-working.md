@@ -1,7 +1,7 @@
 # ADR: Every pull request shows the change working
 
 ## Status
-Accepted; amended by 20261107-a-pull-request-shows-one-example-before-and-after: the description also shows one short example of the change before and after; amended by 20261203-pr-descriptions-put-debt-friction-and-blockers-near-the-bottom: removes debt left from the one-minute top and places debt left, run friction, blockers encountered, incidental fixes, and removed tests near the bottom after what changed, before-and-after, proof, and decisions
+Accepted; amended by 20261107-a-pull-request-shows-one-example-before-and-after: the description also shows one short example of the change before and after; amended by 20261203-pr-descriptions-put-debt-friction-and-blockers-near-the-bottom: removes debt left from the one-minute top and places debt left, run friction, blockers encountered, incidental fixes, and removed tests near the bottom after what changed, before-and-after, proof, and decisions; amended by 20261226-slim-delta-manifests-and-builtin-do-standing-completion-ledger: moves the independent PR Proof gate from a stamped `define/tasks/PR_LIFECYCLE.md` template into `/do`'s built-in `do/references/PR_SHIPPING.md` while keeping all proof clauses and lifecycle independence intact
 
 ## Area
 PR lifecycle

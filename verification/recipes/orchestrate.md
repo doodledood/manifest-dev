@@ -8,15 +8,17 @@ dry-run: honored
 
 Runs an effort's ready Tickets, or the whole store's, each through run-ticket in its own session; lands finished work one Ticket at a time, tickets up the debt runs leave, and keeps a status page and one list of what waits on the person. By default it proposes a plan and waits; `--autonomous` works through the queue and stays with owned pull requests until merge or recorded closure.
 
+## What must hold
+
+- It reads the shared automation reference in ticket-up's `references/AUTOMATED_EXECUTION.md`, which owns the records on each Ticket and the one landing procedure.
+- Even with no ready Ticket it checks for owned open requests before ending a queue assignment.
+- It reads each deferred Ticket's `Revisit when` condition once all of its open dependencies have closed (leaving `Revisit when` unread while any dependency stays open), and reads each strategy signpost in the North Star at the source the line names.
+- An explicitly assigned outcome additionally uses the outcome reference: commission independently managed inquiry through Tickets, distinguish delivery from outcome evidence, and preserve waits and a real continuation route in the effort record. The `ranked-store` replay checks the optional shared order. The `plan`, `deferred`, `red-base` and `acceptance-before-landing` scenarios are finite queue checks. `commission-from-inquiry` and `no-commission-unaccepted-read` check single-round outcome commissioning and provenance guards; `doc-upkeep-from-closed-question` and `no-doc-upkeep-unaccepted-closed-question` check *Check in* step 4's closed-Question-Ticket doc-upkeep reconciliation and its provenance guard without establishing sustained multi-round outcome coordination.
+
 ## How a user reaches it
 
 - `/orchestrate [<effort>]`, by hand; a scheduler the user already runs may start `/orchestrate --autonomous`.
 - Phrases its description matches: "work through the queue", "run many Tickets at once".
-- It reads the shared automation reference in ticket-up's `references/AUTOMATED_EXECUTION.md`, which owns the records on each Ticket and the one landing procedure.
-- Even with no ready Ticket it checks for owned open requests before ending a queue assignment.
-- It reads each deferred Ticket's `Revisit when` condition once all of its open dependencies have closed (leaving `Revisit when` unread while any dependency stays open), and reads each strategy signpost in the North Star at the source the line names.
-
-An explicitly assigned outcome additionally uses the outcome reference: commission independently managed inquiry through Tickets, distinguish delivery from outcome evidence, and preserve waits and a real continuation route in the effort record. The `ranked-store` replay checks the optional shared order. The `plan`, `deferred`, `red-base` and `acceptance-before-landing` scenarios are finite queue checks. `commission-from-inquiry` and `no-commission-unaccepted-read` check single-round outcome commissioning and provenance guards; `doc-upkeep-from-closed-question` and `no-doc-upkeep-unaccepted-closed-question` check *Check in* step 4's closed-Question-Ticket doc-upkeep reconciliation and its provenance guard without establishing sustained multi-round outcome coordination.
 
 ## Scenarios
 

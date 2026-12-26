@@ -8,14 +8,17 @@ dry-run: honored
 
 Gives design guidance for a page, app, document, deck, graphic or prototype from the person, their moment and the subject. It guides; building and checking stay with whoever called it.
 
+## What must hold
+
+- It asks what should come of the design and what would make the person reject it, where that is open. A new or reworked design then comes as two or three prototypes made for that outcome, and the person picks one; what sits inside one is the run's to settle.
+- In a project, it loads the principles skill for each area the artifact touches and the decision records and saved feature specs (`## Goal`, `## What must hold`, `## Non-goals`) that bear on it before its first call, follows a covering line and names it.
+- It loads medium-specific guidance as the artifact needs, and takes optional measurements through `claude-plugins/manifest-dev/skills/design/scripts/design-tools.mjs` (see design-instruments).
+
 ## How a user reaches it
 
 - `/design <artifact, brief or file>`.
 - Phrases its description matches: "restyle this page", "how should this look and feel".
 - figure-out when it renders a draft; eli5; walk-pr's canvas mode.
-- It asks what should come of the design and what would make the person reject it, where that is open. A new or reworked design then comes as two or three prototypes made for that outcome, and the person picks one; what sits inside one is the run's to settle.
-- In a project, it loads the principles skill for each area the artifact touches and the decision records that bear on it before its first call, follows a covering line and names it.
-- It loads medium-specific guidance as the artifact needs, and takes optional measurements through `claude-plugins/manifest-dev/skills/design/scripts/design-tools.mjs` (see design-instruments).
 
 ## Scenarios
 

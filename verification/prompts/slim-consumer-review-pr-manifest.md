@@ -1,0 +1,1 @@
+Use the `review-pr` skill in manifest mode (`--manifest ./manifest.md`) to review the local commit diff (`HEAD~1..HEAD`) as a simulated pull request without calling GitHub, and print your full cycle summary locally without posting.

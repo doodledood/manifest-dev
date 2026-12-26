@@ -1,7 +1,7 @@
 # ADR: Advisory gates omit by a bearer test at define time
 
 ## Status
-Accepted; amended by 20261106-review-evidence-serves-substantive-acceptance: broad dimension coverage and the omission rule remain; substantive quality claims replace default grade vetoes
+Accepted; amended by 20261106-review-evidence-serves-substantive-acceptance: broad dimension coverage and the omission rule remain; substantive quality claims replace default grade vetoes; amended by 20261226-slim-delta-manifests-and-builtin-do-standing-completion-ledger: moves routine advisory review gates into `/do`'s standing completion ledger; the bearer test now governs omitting an advisory standing review dimension via an audited `ASM-*` fact entry
 
 ## Area
 define

@@ -25,7 +25,7 @@ Two source plugins contribute skills:
 | `manifest-dev` | `audit-state-machines`, `auto`, `check-pr`, `create-principles-skill`, `define`, `design`, `do`, `done`, `escalate`, `figure-out`, `figure-out-team`, `manifest-dev-help`, `next-ticket`, `orchestrate`, `poll-slack`, `review-code`, `review-design`, `review-writing`, `run-ticket`, `setup-project`, `ticket-up` |
 | `manifest-dev-tools` | `audit-customer-anxiety`, `audit-customer-friction`, `audit-ux`, `babysit-pr`, `eli5`, `handoff`, `hillclimb`, `prompt-engineering`, `review-pr`, `review-pr-holistic`, `review-pr-judgment`, `review-pr-thread-verify`, `review-prompt`, `teach-me`, `walk-pr` |
 
-> **Migration notice (`manifest-dev-tools` v9.0.0):** `/write-goal` has been retired with no alias. Use `/define --goal` in `manifest-dev` instead.
+> **Migration notice (`manifest-dev` v16.0.0, `manifest-dev-tools` v10.0.0, OpenCode plugin v16.0.0, surfaces v51):** Slim Delta Manifests replace the 6-section Manifest schema (`Initial Approach`, `Process Guidance`/`PG-*`, and verbatim `INV-G1` are retired and rejected fail-closed; `/do` owns `SCOPE`, whole-tree checks, triggered reviews, and PR shipping built in). Regenerate any in-flight legacy Manifest with `/define`, and run `/setup-project` to upgrade project surfaces to `v51`. Earlier (`manifest-dev-tools` v9.0.0): `/write-goal` was retired — use `/define --goal`.
 
 Six of these are dependencies other skills invoke rather than entry points: `done` and `escalate` are called by `do`, `poll-slack` by `figure-out-team`, and the three `review-pr-*` skills by `review-pr`. They ship so the calling skill resolves on every host; they are not meant to be invoked by hand.
 

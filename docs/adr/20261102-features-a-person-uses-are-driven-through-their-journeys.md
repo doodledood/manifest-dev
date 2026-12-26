@@ -1,7 +1,7 @@
 # ADR: A feature a person uses is gated on being driven through that person's journeys, which the evaluator derives
 
 ## Status
-Accepted
+Accepted; amended by 20261226-slim-delta-manifests-and-builtin-do-standing-completion-ledger: moves evaluator-derived *Journeys driven as the person* from stamped Manifest gates into `/do`'s built-in `STANDING_REVIEWS.md` and portable `ticket-up`/`define --goal` deliverable obligations
 
 ## Area
 define

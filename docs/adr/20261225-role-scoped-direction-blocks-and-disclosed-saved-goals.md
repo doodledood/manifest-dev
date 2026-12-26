@@ -1,7 +1,7 @@
 # ADR: Role-scoped direction blocks, disclosed saved goals, and anti-prescription locks
 
 ## Status
-Accepted; amended by 20261226-unify-write-goal-into-define-goal-and-move-outcome-interview-into-figure-out: retires `write-goal` into `/define --goal` (`define/references/GOAL.md`), keeps `DIRECTION_DECIDE` in `define/SKILL.md` (with mode-scoped read-only reconciliation for `--goal`), moves `PROTOTYPE_PICK` and `SAVED_GOAL_TRIGGER` into `define/references/MANIFEST.md`, and places `OUTCOME_INTERVIEW` in `figure-out/SKILL.md` beside `define/SKILL.md`
+Accepted; amended by 20261226-unify-write-goal-into-define-goal-and-move-outcome-interview-into-figure-out: retires `write-goal` into `/define --goal` (`define/references/GOAL.md`), keeps `DIRECTION_DECIDE` in `define/SKILL.md` (with mode-scoped read-only reconciliation for `--goal`), moves `PROTOTYPE_PICK` and `SAVED_GOAL_TRIGGER` into `define/references/MANIFEST.md`, and places `OUTCOME_INTERVIEW` in `figure-out/SKILL.md` beside `define/SKILL.md`; amended by 20261226-widened-living-feature-specs-and-three-state-goal-delegation-surfaces-v51: updates all three role-scoped direction blocks, `SAVED_GOAL_TRIGGER`, and `SAVED_GOAL.md` for widened living feature specs (`## Goal`, `## What must hold`, `## Non-goals`) and three-state `## Goal` authority
 
 ## Area
 Project context

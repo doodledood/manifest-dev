@@ -1,28 +1,39 @@
 # UI Task Guidance
 
-User-visible artifact work of any genre — anything a person will see and judge rather than call. Composes onto `CODING.md` when the artifact is code, alongside FEATURE/BUG/REFACTOR as relevant; applies on its own when the deliverable is a non-code visual artifact.
+User-visible artifact work of any genre — anything a person will see and judge rather than call.
+Composes onto `CODING.md` when the artifact is code, alongside FEATURE/BUG/REFACTOR as relevant;
+applies on its own when the deliverable is a non-code visual artifact.
 
-## Quality Gates
+## Contract specifics and Quality Gates
 
-| Aspect | Skill | Threshold |
-|--------|-------|-----------|
-| Design quality (UX, usability, visual design) | `review-design` | The intended audience can use and understand the artifact in its actual medium and gets the experience the project means it to give them, with composition and craft serving its purpose |
-| Reference fidelity | — | Faithful to any mocks, references, or reaction-pinned criteria the manifest carries |
+`/do`'s built-in standing ledger activates `review-design` automatically on visual UI diffs
+(covering experience fit (whether the person gets what they came for, the project gets what it
+wants from them, and the moment feels the way it should) and, within it, task fit, register fit,
+functional states and error-proofing, composition and hierarchy, craft consistency, copy, and
+viewport behavior; one gate holds them). Do **not** stamp boilerplate `review-design` text or
+generic UI `Defaults` into the Manifest.
 
-The design claim names the audience, purpose and use it serves. Evidence activates
-`review-design` with that claim, any deliberately required policy, the artifact surface and
-the genre where known, as `../references/MANIFEST.md` → *Specialized gates activate a skill* says. Reviewer
-standards stay with the skill. It covers experience fit (whether the person gets what they came for, the project gets what it wants from them, and the moment feels the way it should) and, within it, task fit (whether the arrangement lets the artifact's repeated loop run, with what that loop needs together visible together, and whether screens and controls match the person's activity and conceptual model), register fit, functional state and error-proofing coverage (first-use empty hiding dead chrome vs. filtered zero-results keeping filters, loading, error, happy path, forgiving input, persistent inline recovery, quiet routine feedback, undo or exact-target irreversible commitments, destructive-control separation with non-primary destructive restraint, and visible modes), composition and hierarchy (where the eye lands first, the path it follows, and task-first content over competing chrome), craft consistency (including user-uploaded media framing), copy, and viewport behavior; one gate holds them. Where the manifest knows the loop the artifact serves — who is at it and what they repeat — and the experience it should give them — what they come for, and what the project wants them to do and feel at each step — name them in the gate body, each line marked stated, naming its source, or inferred, naming what it rests on, as the read, Ticket or interview gave it — a line read from the product's own copy stays inferred, and a line nothing rests on stays out — since they are what the evaluator judges the artifact against and deriving them is weaker than being told. A confirmed saved goal for the surface (in its recipe, product spec, design doc or `docs/goals/`) counts as a stated source, while one marked unconfirmed stays inferred. It is a Judgment Gate.
+Encode in the Manifest the concrete inputs `review-design` cannot invent on its own:
 
-**Rendered evidence is the floor**: `review-design` renders and exercises the artifact or returns BLOCKED rather than judging from source, so an unrenderable surface stays visible and routed instead of silently passing on code inspection. A manifest whose artifact needs a build step, fixture data, or a running service to render names it in the gate body so the evaluator can reach a verdict.
+| Aspect | Threshold |
+|--------|-----------|
+| Intended Experience & render setup | Name the audience, genre (when known), repeated loop, and the experience it should give them — each line marked `stated` (naming its source), `stated (delegated)` (for an agent-set `## Goal` under named delegation), or `inferred` (naming what it rests on) — plus any build step, fixture data, or running service needed to render the artifact |
+| Reference fidelity | Faithful to any mocks, references, picked prototypes, or reaction-pinned criteria the Manifest carries |
 
-Pinned mocks, references, and reaction-pinned criteria land on the fidelity gate, per the pinning rules in `../references/MANIFEST.md`.
+Where the Manifest knows the loop the artifact serves — who is at it and what they repeat — and the
+experience it should give them — what they come for, and what the project wants them to do and feel
+at each step — name them in the gate body, each line marked stated, naming its source, or inferred,
+naming what it rests on, as the read, Ticket or interview gave it — a line read from the product's
+own copy stays inferred, and a line nothing rests on stays out — since they are what the evaluator
+judges the artifact against and deriving them is weaker than being told. A saved feature spec for
+the surface (`## Goal`, `## What must hold`, `## Non-goals` in its recipe, product spec, design doc
+or `docs/goals/`) counts as a stated source (`stated` for person-confirmed `## Goal`, `## What must
+hold`, and `## Non-goals`; `stated (delegated)` for an agent-set `## Goal` under named delegation),
+while a `## Goal` marked unconfirmed stays inferred. Preserve any deliberately required policy in
+the gate claim with its source. It is a Judgment Gate.
 
-## Defaults
-
-*Domain best practices for this task type.*
-
-- **Ground the design** — Invoke the `design` skill for audience-centered visual direction when creating or restyling the artifact; implementation stays with the executor
-- **Screenshot as you build** — Render and look at each changed surface during development, not only at review time; a layout defect caught mid-build costs a tweak, one caught at the gate costs a repair round
-- **Develop against realistic content** — Real-length text, real data shapes, non-square images; placeholder-sized content hides the truncation, wrapping, and spacing defects the review will find
-- **Keep pinned references in view** — Where the user reacted to a mock, reference, or option during definition, keep that artifact at hand while implementing rather than reconstructing it from memory
+**Rendered evidence is the floor**: `review-design` renders and exercises the artifact or returns
+BLOCKED rather than judging from source. A Manifest whose artifact needs a build step, fixture
+data, or a running service to render names it in the gate body or `Check:` so the evaluator can
+reach a verdict. Pinned mocks, references, and reaction-pinned criteria land on a fidelity gate per
+`../references/MANIFEST.md`.

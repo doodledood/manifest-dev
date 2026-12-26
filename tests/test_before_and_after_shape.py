@@ -22,7 +22,7 @@ SHARED_CLAUSE = "from that person's side, what they do and what they get or noti
 CARRIERS = (
     "figure-out/SKILL.md",
     "define/references/MANIFEST.md",
-    "define/tasks/PR_LIFECYCLE.md",
+    "do/references/PR_SHIPPING.md",
 )
 
 

@@ -8,12 +8,15 @@ dry-run: honored
 
 Inspects one GitHub pull request — CI, review feedback (threads, review bodies, top-level comments), description sync, mergeability — and returns PASS or FAIL per gate, with the next action for each wait. It never merges and never writes.
 
+## What must hold
+
+- Steering in the request adds gates, approvers, flaky-check guidance and wait overrides.
+
 ## How a user reaches it
 
 - `/check-pr <pr-url | owner/repo#N>`.
 - Phrases its description matches: "is this PR ready to merge", "check mergeability".
-- `babysit-pr` for its read-only lifecycle check; `run-ticket` before merge; `/do` through a pull-request lifecycle gate.
-- Steering in the request adds gates, approvers, flaky-check guidance and wait overrides.
+- `babysit-pr` for its read-only lifecycle check; `run-ticket` before merge; `/do` through `references/PR_SHIPPING.md`.
 
 ## Scenarios
 

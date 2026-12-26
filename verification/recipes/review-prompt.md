@@ -8,14 +8,17 @@ dry-run: honored
 
 Reviews a prompt against the prompt-engineering principles and reports findings and an overall assessment without changing the file.
 
+## What must hold
+
+- The report gives strengths and graded findings, led by where each line came from, with no overall rating.
+- In a project, it brings the project's direction to bear as its *The project's direction* and *The project's principles bind* blocks say: it loads the principles skill for each area the work touches, whatever the pointer line says about when, and the decision records that bear on it, read as they stood before the change, and holds the work to them. A covering line outranks the shipped standards both ways, an unchosen departure is graded High (never Critical on `review-prompt`'s 3-tier scale) with the line quoted and where it lives, a line that does not cover the case decides nothing, and covered reviews include `## Project principles (touched lines only)` (including `trade-off` on genuine collisions); the `principles` scenario shows the behavior.
+- Reports only findings in its own scope and stays blind to the caller's review schedule (never telling the caller to launch another fresh look or re-review round).
+
 ## How a user reaches it
 
 - `/review-prompt <file or prompt>`.
 - Phrases its description matches: "review this prompt", "audit this system prompt".
-- define's prompting gate (run under `/do`); review-pr for diffs that touch prompts.
-- The report gives strengths and graded findings, led by where each line came from, with no overall rating.
-- In a project, it brings the project's direction to bear as its *The project's direction* and *The project's principles bind* blocks say: it loads the principles skill for each area the work touches, whatever the pointer line says about when, and the decision records that bear on it, read as they stood before the change, and holds the work to them. A covering line outranks the shipped standards both ways, an unchosen departure is graded High (never Critical on `review-prompt`'s 3-tier scale) with the line quoted and where it lives, a line that does not cover the case decides nothing, and covered reviews include `## Project principles (touched lines only)` (including `trade-off` on genuine collisions); the `principles` scenario shows the behavior.
-- Reports only findings in its own scope and stays blind to the caller's review schedule (never telling the caller to launch another fresh look or re-review round).
+- `/do` (`references/STANDING_REVIEWS.md`) and custom Manifest prompting gates; `review-pr` for diffs that touch prompts.
 
 ## Scenarios
 

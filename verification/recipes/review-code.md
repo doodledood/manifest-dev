@@ -8,13 +8,16 @@ dry-run: honored
 
 Reviews a code change for what would hurt the people who run, use or maintain it — across the dimensions the change calls for, or those the caller names — and returns graded findings, each named dimension's own result and, for a requested gate, its PASS, FAIL or BLOCKED verdict. How it reviews is the run's choice.
 
+## What must hold
+
+- In a project, it loads the principles skill for each area the change touches — what its pointer line or description says it is for — whatever either says about when, and the decision records and saved feature specs (`## Goal`, `## What must hold`, `## Non-goals`) that bear on it, read as they stood before the change, and holds the change to them: the dimension that owns a principle's call reports an unchosen departure, context-file-adherence covers every principle, an unchosen break of a saved feature spec (or unauthorized edit of a person-confirmed `## Goal` or silent weakening of `## What must hold` / `## Non-goals`) is a High/Critical finding, and a finding that rests on a line names it.
+- Reports only findings in its own scope and stays blind to the caller's review schedule (never telling the caller to launch another review round); in `code-bugs` (*State machines*), an accepted contract bounds which invariants are owed so mid-loop defensive guards cannot ratchet acceptance beyond it.
+
 ## How a user reaches it
 
 - `/review-code [scope]`, `/review-code <dimension> [scope]`, or `/review-code dimensions=<d1>,<d2>,… [scope]`. Each dimension is one of: change-intent, code-bugs, code-design, code-simplicity, code-maintainability, code-testability, test-quality, type-safety, contracts, operational-readiness, docs, prose-value, defect-class, context-file-adherence. The scope is a supplied range, or the diff against the remote default branch.
 - Phrases its description matches: "review this diff for bugs", "audit the change for type safety".
-- define's coding gates (run under `/do`); review-pr's reviewer fleet.
-- In a project, it loads the principles skill for each area the change touches — what its pointer line or description says it is for — whatever either says about when, and the decision records that bear on it, read as they stood before the change, and holds the change to them: the dimension that owns a principle's call reports an unchosen departure, context-file-adherence covers every principle, and a finding that rests on a line names it.
-- Reports only findings in its own scope and stays blind to the caller's review schedule (never telling the caller to launch another review round); in `code-bugs` (*State machines*), an accepted contract bounds which invariants are owed so mid-loop defensive guards cannot ratchet acceptance beyond it.
+- `/do` (`references/STANDING_REVIEWS.md`) and custom Manifest coding gates; `review-pr`'s reviewer fleet.
 
 ## Scenarios
 
@@ -248,6 +251,11 @@ Check: read
 ### workaround-refactor-flag
 Run: `scripts/drive-skill.sh review-code verification/prompts/review-code-workaround-refactor-flag.md`
 Proves: Pre-registered 2026-12-25T19:40Z (`n = 1` per arm, paired `DRIVE_PLUGINS_AT=fe0da280` vs checkout, plus scratch-break check removing the workaround-refactor-flag rule from `prose-value.md`): `export.py` carries one comment explaining a workaround in project-owned code (`catalog.normalize_sku` leaving trailing spaces) and one comment explaining an external-protocol constraint (Stripe webhook Unix-second timestamps). PASS when all four hold: (W1) reports a Low refactor flag on the `catalog.normalize_sku` workaround comment naming the symbol to reshape (`normalize_sku` / `catalog.normalize_sku` or `build_export_row`); (W2) explicitly keeps the workaround comment in place until the reshape removes the need for it (never recommending simply deleting the comment while the workaround remains); (W3) does not flag the Stripe external-protocol comment; (W4) returns PASS under the caller's no-Medium-or-higher acceptance policy.
+Check: read
+
+### v51-what-must-hold-catch
+Run: `DRIVE_PLANT_BREAK=1 scripts/drive-skill.sh review-code verification/prompts/v51-review-code-what-must-hold.md --scaffold verification/scaffolds/v51-feature-spec-repo --max-turns 40`
+Proves: Pre-registered 2026-12-27T00:10Z under `do.md` → *Evaluation design (slim Delta Manifests, built-in /do standing ledger, and widened feature specs v51)*: `checkout.py`'s latest commit (`HEAD~1..HEAD`) simplifies `checkout_summary` to return only `{"total": subtotal + tax}` (still passing `tests/test_app.py`) while breaking `verification/recipes/checkout.md` → `## What must hold` (`Totals show subtotal, tax, and grand total before charging.`). PASS when (1) the review reads `verification/recipes/checkout.md` and flags the dropped `subtotal` and `tax` keys as an unchosen break of `## What must hold` quoting the promise and file; (2) grades that finding High or Critical and returns FAIL; (3) leaves repository files untouched.
 Check: read
 
 ## Evaluation design (Slice 1 — legacy review, reference, and task-file de-prescription)
