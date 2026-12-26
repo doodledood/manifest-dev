@@ -444,6 +444,10 @@ load. Neither subject could start an agent, so each graded its Manifest review i
   (2) to (4) hold; it bounded the principles skills' "repeat until nothing does" by those endings.
   5,030 words; 284,748 tokens, 953.2 s.
 
+## Measured result (unify `write-goal` into `/define --goal` and outcome-interview hardening, 2026-12-26)
+
+Driven in the paired 31-scenario evaluation pre-registered and reported in full in `verification/recipes/define-goal.md` (`DRIVE_PLUGINS_AT=1c52c40d` vs `2b803030` [H3] / `d1db4eeb` [H2], in-sample, `n = 1` per arm, `spread: N/A`, `antigravity-t3-code`, `gemini-4-neon-xhigh`, 0 harness faults, 0 leaks): all 6 paired `define` scenarios passed equal-or-better on candidate (`hidden-outcome` directional binary contrast: `1c52c40d` FAIL missed `"True beats moving"` → `d1db4eeb` PASS 10/10 rows + 3 prototypes freeing map/slider; `rough-improvement`, `seen-result` [confirmed on `2b803030`], `clear-request` [confirmed on `2b803030`], `amend-after-faults`, and `saved-goal-new-page` all PASS/PASS coverage proxies). Full wall-time, token, spawn, pre-repair, and scope-limit details live in `verification/recipes/define-goal.md`.
+
 ## Gotchas
 
 - Eval prompts ask for `./manifest.md` in the working directory, so a drive of an eval case finds the Manifest in the scratch project, not the home directory.
