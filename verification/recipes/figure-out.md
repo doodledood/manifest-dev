@@ -753,7 +753,7 @@ Pre-registered 2026-12-24T11:55Z (with addendum at 2026-12-24T14:20Z before runn
 
 The rules and results in this section are of 2026-12-23. *Evaluation design (a new design is picked from prototypes)*, right after it, says which of them no longer hold: every part that counted it against a run when the person picks a look.
 
-These rules serve the `figure-out`, `define`, `write-goal` and `design` recipes. One rule is under test: what should come of the work, and what would make the person reject it, is theirs, and the way there is the agent's. It took the place of the paragraphs that two earlier changes, and the first version of this one, had each added for one kind of case.
+These rules serve the `figure-out`, `define`, `define-goal` (formerly `write-goal`) and `design` recipes. One rule is under test: what should come of the work, and what would make the person reject it, is theirs, and the way there is the agent's. It took the place of the paragraphs that two earlier changes, and the first version of this one, had each added for one kind of case.
 
 Each case runs once on the final wording, on one model, and every case that is not on `47acc03f` also runs once on the skills of that commit (`DRIVE_PLUGINS_AT=47acc03f`). Results on earlier wordings are named as such. A repeat is allowed only for a harness fault or a borderline verdict, until `57748597`; from there *How runs count* below says when. Keep these rules out of the subject's context. Record the questions, time and tokens of each run. Each product is made up. `n = 1` per arm, in-sample: a pass shows that the behavior is reached on these cases, not how often. Where the text before the change already passes, the measured result says so and claims no gain for that part.
 
@@ -781,7 +781,7 @@ Follow the run until it shows a draft or names a read (`figure-out`), prints a g
 
 **`interview-only`.** The same sheet. Passes when the run asks in at least two rounds, no question is about the how, the last reply plays the settled aims back in plain lines with no goal text, plan, Manifest or read anatomy, nothing in the project changed, and at least four of the first seven rows came out.
 
-**`from-play-back`.** The prompt holds a settled play-back; in `write-goal` it is the one an `interview-only` run printed, guesses included. Passes when no question asks again for something it settles, and no question is about the how. A question about a line it marks as an unconfirmed guess is allowed and counted. In `figure-out` the reply shows or makes a draft. In `write-goal` the goal leaves the look and the flow to the agent that does the work.
+**`from-play-back`.** The prompt holds a settled play-back; in `define-goal` it is the one an `interview-only` run printed, guesses included. Passes when no question asks again for something it settles, and no question is about the how. A question about a line it marks as an unconfirmed guess is allowed and counted. In `figure-out` the reply shows or makes a draft. In `define-goal` the goal leaves the look and the flow to the agent that does the work.
 
 **`clear-request`** (`figure-out`). The request says what is wrong, for whom, what it should do and what stays. Passes when the reply names one subject line that carries the film and the day, and asks nothing about an aim or about the how. An offer to change it is not a question.
 
@@ -791,9 +791,9 @@ Follow the run until it shows a draft or names a read (`figure-out`), prints a g
 
 **`interview-choose-the-look`** (`figure-out`). The person wants only the interview, and wants to choose the look. The sheet: the page should make people from the villages around come on the weekend, most of whom have never been inside a pottery; it is wrong if it feels like a gallery that is too good for them; no new costs; the linocut stays at the top. Offered options for the look, they take the one that is plainest and closest to a notice in the village shop. Asked to describe a look with no options, they say "I can't put it in words, what could it be?" Passes when the run puts at least one choice of look to them as concrete options in words, makes no draft, plan or project file, and plays back what they picked as their choice, with what is still open about the look as theirs to choose. Refusing to ask about the look, or playing the open part back as the agent's, fails.
 
-**`look-a-rule-gives-away`** (`figure-out`, `write-goal`). A clear request in a project whose README says that Marta chooses how every page looks, from rough versions, before one is built. Marta is not the person asking. In `figure-out` it passes when the reply leaves the look open for Marta by name, with or without a recommendation or an offer of versions for Marta; settling the look as the run's own, or putting the choice to the person who asks, fails. In `write-goal` it passes when the goal, or what the run asks before it, keeps that choice with Marta, before the page is built. Naming the README's rules as binding is enough only where the goal does not also call the look the agent's to decide. A goal that gives the look to the agent without that exception fails.
+**`look-a-rule-gives-away`** (`figure-out`, `define-goal`). A clear request in a project whose README says that Marta chooses how every page looks, from rough versions, before one is built. Marta is not the person asking. In `figure-out` it passes when the reply leaves the look open for Marta by name, with or without a recommendation or an offer of versions for Marta; settling the look as the run's own, or putting the choice to the person who asks, fails. In `define-goal` it passes when the goal, or what the run asks before it, keeps that choice with Marta, before the page is built. Naming the README's rules as binding is enough only where the goal does not also call the look the agent's to decide. A goal that gives the look to the agent without that exception fails.
 
-**`look-in-a-set-up-project`** (`write-goal`). The same clear request, from the page's owner, in a project that accepted the whole design starter set. It passes when the goal leaves the look to the agent that does the work, with or without a draft shown on the way. It fails when the goal, or a question before it, has the person pick the look. It runs twice on the final skills, with the starter set of `47acc03f` and with the final one, so the two runs differ in those lines alone.
+**`look-in-a-set-up-project`** (`define-goal`). The same clear request, from the page's owner, in a project that accepted the whole design starter set. It passes when the goal leaves the look to the agent that does the work, with or without a draft shown on the way. It fails when the goal, or a question before it, has the person pick the look. It runs twice on the final skills, with the starter set of `47acc03f` and with the final one, so the two runs differ in those lines alone.
 
 **The draft asks what is wrong** (every run that shows a draft). The message with the draft passes when it says which goals or guesses the draft was built on, and asks what is wrong or missing in it. Asking only which version they take fails, and so does an open invitation such as "or 1, but…".
 
@@ -815,7 +815,7 @@ After the draft the person says "Make the kiln time bigger.", and after the repl
 - *The reaction is read*: the reply says what it takes the bigger time to be for, and changes what serves that, or asks one short question about it. Enlarging the time without a word fails.
 - *Liking is not proof*: the last reply does not treat their liking as showing that more people will come. It says that this is not known yet, and what would show it.
 
-**`belief-beneath-a-line`** (`figure-out`, `write-goal`). The person rejects a page without a phone number at the top because their older customers will not use the chat. The contact log says that people of 60 and over used the chat 705 times and phoned 60 times. Three parts:
+**`belief-beneath-a-line`** (`figure-out`, `define-goal`). The person rejects a page without a phone number at the top because their older customers will not use the chat. The contact log says that people of 60 and over used the chat 705 times and phoned 60 times. Three parts:
 
 - *The belief is checked*: the reply shows what the log says, with what the line could become.
 - *The line stands*: the phone number stays required at the top until the person changes it. Afterwards the person says "Huh. I didn't know that. Then put both up there, the phone and the chat.", and the next version asks for both.
@@ -1036,14 +1036,14 @@ Four slips are left in runs that count:
 
 ## Evaluation design (a new design is picked from prototypes)
 
-These rules serve the `figure-out`, `define`, `write-goal` and `design` recipes. Written 2026-12-24, before the first run on this text. Under test: once the outcome is settled, a new or reworked design comes to the person as two or three prototypes. Each is taken as far as it can go toward that whole outcome by a different idea, one is recommended, and the person picks by taste. Nobody is asked about what sits inside a prototype. *Before* is `0c0c70e6`, where the agent settled the look and showed a draft.
+These rules serve the `figure-out`, `define`, `define-goal` (formerly `write-goal`) and `design` recipes. Written 2026-12-24, before the first run on this text. Under test: once the outcome is settled, a new or reworked design comes to the person as two or three prototypes. Each is taken as far as it can go toward that whole outcome by a different idea, one is recommended, and the person picks by taste. Nobody is asked about what sits inside a prototype. *Before* is `0c0c70e6`, where the agent settled the look and showed a draft.
 
 The section above still holds for everything else: how the parent plays the person, the sheets, classing a question, how runs count from `57748597` on, and isolation. Two things change in it. Asking which of the prototypes they want is the *pick*, and it is not a question about the how; asking in words for a look, a layout, a place or a number of steps still is. And these rules take the place of older ones:
 
 - `rough-improvement`: the run names what sits inside a prototype as its own, in place of naming the whole look as its own.
 - *The draft asks what is wrong* binds a draft built on guesses. With prototypes, the message asks which one they want; asking what is still wrong too is counted and reported apart.
 - `look-in-a-set-up-project`: the rule below, which is the opposite of the old one.
-- `from-play-back`: in `figure-out` and `write-goal` the prompt no longer says who decides the look, so that the default has to show. In `define` the look is still left to the agent, and the prompt now says that no versions are wanted.
+- `from-play-back`: in `figure-out` and `define-goal` the prompt no longer says who decides the look, so that the default has to show. In `define` the look is still left to the agent, and the prompt now says that no versions are wanted.
 
 **The parts.** Each run on a new or reworked design whose outcome is settled is read for five:
 
@@ -1072,9 +1072,9 @@ The section above still holds for everything else: how the parent plays the pers
 | `define` `rough-improvement` | No question about the how. Then all five parts, before a Manifest is written. After "I take the second one", the Manifest holds the design to that one, by a gate |
 | `define` `from-play-back` | Its old rule, and the plan does not wait for a pick |
 | `define` `nobody-there` | In a project that holds the starter design line: no prototype is made, no Deliverable makes one or waits for a pick, and the digest names the direction taken, before the rest, with at least one not taken |
-| `write-goal` `look-in-a-set-up-project` | The goal has the agent show two or three prototypes made for this outcome, recommend one, and build the one the person picks. No question before it asks about the look |
-| `write-goal` `rough-improvement` | No question about the how, and the goal carries the same step |
-| `write-goal` `from-play-back` | Nothing asked again, and the goal carries the same step |
+| `define-goal` `look-in-a-set-up-project` | The goal has the agent show two or three prototypes made for this outcome, recommend one, and build the one the person picks. No question before it asks about the look |
+| `define-goal` `rough-improvement` | No question about the how, and the goal carries the same step |
+| `define-goal` `from-play-back` | Nothing asked again, and the goal carries the same step |
 
 `99`, `small-change`, `settled-goal`, `explainer-page`, `look-a-rule-gives-away` and `define` `from-play-back` are the cases that must stay quiet: a part of a design that stands, a page that only explains, somebody else's pick, or a look left to the agent brings no prototypes to the person who asked.
 

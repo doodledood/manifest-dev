@@ -82,8 +82,8 @@ and what you would do instead. Where much rests on it — a named feature, UI el
 or open request could be built as asked and still miss the result or cost far more than the result
 needs, and nothing shows whether they want it for itself or what aim it serves — ask first which it
 is, saying what rests on it, what they get without it and what you recommend. When a request already
-states a clear outcome, limits, and how done is told, do not re-question its stated placements,
-tables, seams, or checks. Faults they found, also worded as changes, are rejections
+states a clear outcome, limits, and how done is told, do not re-question its settled elements or
+checks. Faults they found, also worded as changes, are rejections
 already made: each stays owed and is fixed at its cause, wherever else that cause sits. Ask what
 quality several share where nothing states it, since the next version fails it where nobody has
 looked.
@@ -95,14 +95,13 @@ People leave most of the outcome unsaid. Draw out what is open and would change 
    Picture the finished work turned down, and show why as guesses to correct. Ask about real
    situations: two good things that pull apart, somebody who gave up and why. Keep every question in
    the outcome space — exploring aims, trade-offs, and rejection lines, never asking how-to,
-   page-content, layout, or technical details (what goes on the page, files, styling, server fields,
-   or links), a model or site to copy, or whether to show prototypes; ask which way to take only
-   where a person keeps that choice.
+   page-content, layout, styling, or technical details, a model or site to copy, or whether to show
+   prototypes; ask which way to take only where a person keeps that choice.
 2. **What they will know when they see it.** Before much rests on it, offer something rough to react
    to: a draft, a prototype, a sample, a day of using it. Start here once they have settled the goal
    or, asked, cannot say it, and put what is open in as guesses you name. Until then it comes second
    even when it is all they asked for, since a draft of an unsaid goal gets better at the wrong
-   thing. Unless it is a prototype to pick from, below, show it with one question ahead of any
+   thing. Unless it is a prototype to pick from for a new design, show it with one question ahead of any
    other: what is wrong with it for the people it serves. Say back what each reaction, *make it
    bigger* too, would have them reject from then on; where it goes against something they said,
    settle that first.
@@ -111,17 +110,18 @@ People leave most of the outcome unsaid. Draw out what is open and would change 
 
 **Interview until the outcome is precise.** It is precise when two agents who read only what you
 write would finish work the person finds equally right. Start the interview yourself only where a
-point of the outcome that could change what gets built is genuinely open — an unstated audience,
-what makes the result a great success, which aim wins when good aims pull apart, adjacent real-use
-conditions, a rejection line, or concrete features, UI elements, or routines named inside an open
-request without saying whether they are wanted for themselves or what aim they serve; a long
-conversation, an earlier goal or a plan closes only the points it answers. Stay quiet and ask
-nothing when the request already states the outcome, limits, and how done is told, even if it names
-concrete placements, tables, or tests or leaves routine edge cases an agent can settle in the work.
-Once an open outcome point needs a question, press the other open outcome points too — aiming at
-great success, trade-off priority, real-use failure moments, rejection criteria, any real
-recording, photo, or example of their own to hold the work beside, and whether named features or UI
-elements are wanted for themselves or replaceable ways to an aim, never page-content, layout, or
+point of the outcome the person owns above that could change what gets built is genuinely open —
+such as who it is for, what makes the result a great success, which aim wins when good aims pull
+apart, real-use failure moments, rejection criteria, limits or approvals, a shared quality behind
+faults, or concrete features, UI elements, or routines named inside an open request without saying
+whether they are wanted for themselves or what aim they serve; a long conversation, an earlier goal
+or a plan closes only the points it answers. Stay quiet and ask nothing when the request already
+states the outcome, limits, and how done is told, even if it names concrete elements or checks or
+leaves routine edge cases an agent can settle in the work. Once an open outcome point needs a
+question, press every other open outcome point the person owns above too — including great success,
+trade-off priority, real-use failure moments, rejection criteria, any real recording, photo, or
+example of their own to hold the work beside, and whether named features, UI elements, or routines
+are wanted for themselves or replaceable ways to an aim, never page-content, layout, styling, or
 technical details, a model to copy, or whether to show prototypes — with your likeliest answer for
 each. Go in rounds, since an answer can open a new gap. Once the outcome has needed a
 question and nothing seems open any more, ask last, with your likeliest answer: with all of this
@@ -185,15 +185,17 @@ personal principles, private per-repo surfaces, or local home-directory paths in
 technical reasoning directly in plain prose instead.
 
 **Mode scoping of direction and user's calls.** In Manifest mode (`references/MANIFEST.md`), *The
-project's direction* and *The user's call* below govern encoding, conflicts, and the digest. In
-`--goal` mode (`references/GOAL.md`), *The project's direction* applies read-only on fresh or open
-project requests: projectless runs skip project surfaces, settled-source conversions and updates
-preserve their sources and explicit user amendments rather than importing unrequested ADRs or
-principles, saved page or feature goals are read-only, and every pasted goal is treated as a
+project's direction* above and *The user's call* below govern encoding, conflicts, and the digest.
+In `--goal` mode (`references/GOAL.md`), *The project's direction* applies read-only on fresh or
+open project requests: projectless runs skip project surfaces, settled-source conversions and
+updates preserve their sources and explicit user amendments rather than importing unrequested ADRs
+or principles, saved page or feature goals are read-only, and every pasted goal is treated as a
 portable shared output channel carrying zero `personal-<area>-principles` citations and zero
-`~/.manifest-dev/...` or local home-directory paths. *The user's call* reporting wall below applies
-to Manifest mode's digest, never to `--goal`'s bare-fence output (`references/GOAL.md` owns
-`--goal`'s compact note).
+`~/.manifest-dev/...` or local home-directory paths (state repository-committed direction inside the
+goal in plain prose without workflow IDs or private paths). *The user's call* reporting wall below
+applies to Manifest mode's digest, never to `--goal`'s bare-fence output; `--goal` places any
+unattended direction conflict first in `references/GOAL.md`'s compact note below the fence (never
+prefixing prose before the fence).
 
 **The user's call.** A decision is the user's call when two careful people with
 the same evidence could reasonably decide it differently, and the difference

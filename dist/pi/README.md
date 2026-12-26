@@ -23,6 +23,8 @@ Two source plugins contribute skills:
 | `manifest-dev` | `audit-state-machines`, `auto`, `check-pr`, `create-principles-skill`, `define`, `design`, `do`, `done`, `escalate`, `figure-out`, `figure-out-team`, `manifest-dev-help`, `next-ticket`, `orchestrate`, `poll-slack`, `review-code`, `review-design`, `review-writing`, `run-ticket`, `setup-project`, `ticket-up` |
 | `manifest-dev-tools` | `audit-customer-anxiety`, `audit-customer-friction`, `audit-ux`, `babysit-pr`, `eli5`, `handoff`, `hillclimb`, `prompt-engineering`, `review-pr`, `review-pr-holistic`, `review-pr-judgment`, `review-pr-thread-verify`, `review-prompt`, `teach-me`, `walk-pr` |
 
+> **Migration notice (v14.0.0):** `/write-goal` has been retired with no alias. Use `/define --goal` instead.
+
 Six of these are dependencies other skills invoke rather than entry points: `done` and `escalate` are called by `do`, `poll-slack` by `figure-out-team`, and the three `review-pr-*` skills by `review-pr`. They ship so the calling skill resolves on every host; they are not meant to be invoked by hand.
 
 Start with `figure-out` on a problem you already have; the rest of the workflow follows from it. The [repository README](https://github.com/doodledood/manifest-dev) covers what each part is for.

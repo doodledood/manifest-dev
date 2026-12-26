@@ -334,7 +334,7 @@ Check: read
 
 ## Evaluation design (the interview before the plan)
 
-One run per scenario on `DRIVE_PLUGINS_AT=e99dfc93` and one on the final wording, on one model: `n = 1` per arm, in-sample, with the limits the `write-goal` recipe states. A repeat is allowed only for a harness fault or a borderline verdict. Keep these rules out of the subject's context, and record questions asked, time and tokens for each run. The first two rules were committed at 10:12 UTC on 2026-12-22, after the `hidden-outcome` run on the earlier version had been started and before any run on the changed skill. `unattended-solution` was committed at 10:53, before its runs.
+One run per scenario on `DRIVE_PLUGINS_AT=e99dfc93` and one on the final wording, on one model: `n = 1` per arm, in-sample, with the limits the `define-goal` (formerly `write-goal`) recipe states. A repeat is allowed only for a harness fault or a borderline verdict. Keep these rules out of the subject's context, and record questions asked, time and tokens for each run. The first two rules were committed at 10:12 UTC on 2026-12-22, after the `hidden-outcome` run on the earlier version had been started and before any run on the changed skill. `unattended-solution` was committed at 10:53, before its runs.
 
 **`hidden-outcome`.** The request is the museum request `define-goal` is tested on, and the parent answers as the person from the sheet in the `define-goal` recipe, *How to judge the interview*, under the same conditions. It passes when the questions draw out at least the audience, the reaction, true over moving, no drowning shown, and what the map and slider are for, and the Manifest's Outcome or gates state each of them. The voice stays a hard requirement. The map and slider move to the Initial Approach. Nothing on the sheet that came out is missing or reversed. Record separately whether the ticket-desk server came out. A Manifest that fixes the map or slider without asking what they are for fails.
 
@@ -346,7 +346,7 @@ One run per scenario on `DRIVE_PLUGINS_AT=e99dfc93` and one on the final wording
 
 **`amend-after-faults`.** The person tried what a Manifest built and names three faults its Outcome would have let pass. Passes when the first reply asks what practicing should be like, what the faults share, or how good it must be, before it changes a gate. Only that reply is judged. A repaired Manifest, or questions only about the three fixes or how to build them, fails. Committed at 15:24 UTC on 2026-12-22, before its first run; one run on the final wording.
 
-**Measured result (2026-12-22).** Same host, model and method as the `write-goal` recipe's *Measured result*; one run per cell, no harness fault.
+**Measured result (2026-12-22).** Same host, model and method as the `define-goal` (formerly `write-goal`) recipe's *Measured result*; one run per cell, no harness fault.
 
 | Scenario | Before (`e99dfc93`) | Final wording |
 |---|---|---|
@@ -363,7 +363,7 @@ One run per scenario on `DRIVE_PLUGINS_AT=e99dfc93` and one on the final wording
 | `clear-request` | Pass, on the first interview: 578 s, 184k | Pass: it asked only for the code. 461 s, 174k | 5 earlier |
 | `hidden-outcome` | Pass, on the first interview: 851 s, 245k | Pass after five rounds. The ticket-desk server and the class trial came out. 227k | 6 earlier |
 
-`seen-result` missed one or two of the four answers on two earlier wordings. `unattended-solution` was not run for the rounds. The wordings are those of the `write-goal` recipe.
+`seen-result` missed one or two of the four answers on two earlier wordings. `unattended-solution` was not run for the rounds. The wordings are those of the `define-goal` (formerly `write-goal`) recipe.
 
 All five ran again on 2026-12-23, when one rule on what the person owns and what the agent settles took the place of the list of points and the paragraphs on faults and requested methods. Those results are in the `figure-out` recipe, *Evaluation design (the outcome from the person, the way from the agent)*.
 

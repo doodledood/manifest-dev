@@ -39,7 +39,7 @@ the one you would recommend and say so first, unless they or a rule keep the pic
 With nothing open and nothing working against what they want, raise nothing and go on.
 
 **Saved page or feature goals.** When this work creates, reworks, adds to, or removes a
-user-facing page or feature — screen or screenless, such as a command or email — read
+user-facing page or feature — screen or screenless, such as a command or email — read this skill's
 `references/SAVED_GOAL.md` before designing or encoding for the one-home, work-kind, and
 confirmation rules. Stay quiet and do not read it on a bug fix, a wording or spacing tweak, a
 refactor, a disposable draft or throwaway work, a session with no project, or a project with
@@ -424,7 +424,7 @@ ambiguity by writing one reading into the gate. No second review follows.
 
 Give a plain-language digest. Open it with what needs the person, set apart from the rest: a
 conflict with a principle or confirmed saved goal, as *The project's direction* in `SKILL.md` says; then the user's calls, as *The user's call*
-in `SKILL.md` says; then what is theirs to confirm or veto, including the changes to their request when seeking approval as above, any saved page or feature goal text and path to write or revise, what a rework or removal takes away from people or the goal, and each answer about the outcome that is your guess. First the pain and the intended result for the
+in `SKILL.md` says; then what is theirs to confirm or veto, including the changes to their request when seeking approval (as `SKILL.md` says), any saved page or feature goal text and path to write or revise, what a rework or removal takes away from people or the goal, and each answer about the outcome that is your guess. First the pain and the intended result for the
 person the work is for: a line `Task: <a task that person does>`, then a table with a Before row,
 the pain, and an After row, the intended result, each saying, from that person's side, what they
 do and what they get or notice. The pain matters most, being the one thing only the user can

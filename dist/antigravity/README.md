@@ -37,6 +37,8 @@ once.
 
 ## Update
 
+> **Migration notice (`manifest-dev-tools` v9.0.0):** `/write-goal` has been retired with no alias. Use `/define --goal` in `manifest-dev` instead.
+
 In the checkout, run `git pull --ff-only`. Linked folders already point at the
 new files. Use **View → Reload** or relaunch Antigravity, then start a new
 chat; an existing chat may still know the older skill set. If you installed separate

@@ -8,7 +8,7 @@ manifest-dev provides manifest-driven workflows for AI coding agents. The core f
 /define → manifest → /do (executes + verifies inline) → /done
 ```
 
-- **/define** — Contract builder for Manifests (default, with deliverables, acceptance criteria, and global invariants for /do) and standalone copyable goals of at most 4,000 characters (`--goal`, replacing retired `/write-goal`). Probes outcome, priority, and rejection lines where open.
+- **/define** — Contract builder for Manifests (default, with deliverables, acceptance criteria, and global invariants for /do) and standalone copyable goals of at most 4,000 characters (`--goal`). Probes outcome, priority, and rejection lines where open.
 - **/do** — Manifest executor. Reads the Manifest in full, then pursues a state where every Acceptance Criterion and Global Invariant holds as written, deciding order, method and amount of checking for itself. Every gate declares its kind: a deterministic gate re-runs in full, a judgment gate reads the full change once and then judges only prior findings' repairs and the delta. It fixes failures, amends through /define rather than editing the Manifest, keeps a default-on execution log keyed to the Manifest, and stops via /done, /escalate, or a pending summary. Caller overlays can narrow retry cadence, e.g. CI one-shot runs report wait-only states instead of sleeping.
 - **/done** — Plain-prose completion summary called by /do once every criterion holds on fresh evidence.
 - **/escalate** — Structured blocker handoff for unrecoverable failures or pending external action.

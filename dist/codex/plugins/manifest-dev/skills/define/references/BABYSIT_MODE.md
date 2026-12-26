@@ -33,7 +33,7 @@ Do not fuzzy-pick a repository manifest when confidence is low; synthesize from 
 After pre-flight succeeds, read PR title and body:
 
 - **Outcome:** this pull request is ready for maintainer review and merge, with its intended change intact; stop before merging. Assess the live PR state and the work the tending run changes, without claiming to revalidate inherited feature work beyond the commissioned scope.
-- **Problem:** the pain the PR describes — what was broken or missing before it. Fall back to the linked issue, then to the PR's own framing, recording thinness as a Known Assumption. SKILL.md's stop-on-no-pain does not apply here: the PR already exists, so synthesis records the motivation the evidence supports rather than halting.
+- **Problem:** the pain the PR describes — what was broken or missing before it. Fall back to the linked issue, then to the PR's own framing, recording thinness as a Known Assumption. `MANIFEST.md`'s stop-on-no-pain does not apply here: the PR already exists, so synthesis records the motivation the evidence supports rather than halting.
 - **Appetite:** bounded by the PR as it stands — lifecycle work drives this diff to mergeable.
 - **Out of bounds:** feature work beyond what the pull request already sets out to do. Phrase it that way rather than as "no scope beyond the existing diff" — the ceiling invariant reads Out of bounds from the Manifest, and that phrasing would read the tending run's own CI fixes, review responses, and description syncs as excess.
 

@@ -100,7 +100,7 @@ uncertainty, amendment, completion and recovery boundaries in source and Codex m
 `tests/test_ticket_automation_prompts.py` protects attempt-state continuity;
 `tests/test_check_pr_feedback_gate.py` protects item-specific addressing.
 `tests/test_acceptance_fixtures.py` establishes seeded failures and controls independently of
-agent output. Native scenarios in the define, do, review-code, run-ticket, ticket-up, write-goal,
+agent output. Native scenarios in the define, do, review-code, run-ticket, ticket-up, define-goal,
 handoff, check-pr and orchestrate recipes exercise the decision boundaries. The
 [behavior report](../research/review-acceptance-20261106.md) records their results and limits;
 no full paid eval or general convergence measurement is claimed.

@@ -11,7 +11,7 @@ files, zero decision records, glossary entries, or drift markers, zero `/do` han
 running host continuation goal. Never edit or mutate a passed `<manifest-path>`. Do not load task
 files under `tasks/` for quality gates, run `RECALL.md` debt-folding, cut a verification-first
 Deliverable 1, or inject `BUG.md`'s pre-fix design step (faults stay fixed at their cause wherever
-sits). Treat every pasted goal as a portable shared output channel: never cite
+that cause sits). Treat every pasted goal as a portable shared output channel: never cite
 `personal-<area>-principles` skills, never cite or include `~/.manifest-dev/...` private surfaces or
 local home-directory paths, and never leak private instructions into goal text; state technical
 reasoning directly in plain prose.
@@ -24,8 +24,8 @@ from suggestions still under discussion.
 
 - **In-project direction on fresh or open requests:** Inside a project (per `SKILL.md`'s project
   definition; projectless runs skip project surfaces), on a fresh or open request honor standing
-  repository-committed direction read-only — context-file rules, principles skills
-  (`../../setup-project/references/PRINCIPLES_SKILLS.md`), decision records, North Star, and check
+  repository-committed direction read-only per `../SKILL.md` → *The project's direction* —
+  context-file rules, repository area principles, decision records, North Star, and check
   any saved goal for the page or feature it touches (in its recipe, product spec, design doc, or
   `docs/goals/`): confirmed lines hold unless the person confirms moving them (surface any conflict
   or loss rather than re-asking settled lines), while an unconfirmed saved goal stays a guess to
@@ -114,8 +114,10 @@ not emit a goal block; ask the user before drafting, doing both:
 2. offer to upgrade directly to a full Manifest (`MANIFEST.md`) carrying everything already settled
    with zero re-interviewing.
 
-If the user accepts upgrading to a full Manifest, read `MANIFEST.md` and encode the Manifest
-directly from what is already settled without re-asking settled questions.
+If the user accepts upgrading to a full Manifest, switch to full Manifest mode (`MANIFEST.md`,
+leaving `--goal`'s read-only and no-task-file limits behind) and encode a new Manifest directly
+from what is already settled without editing any read-only input source or re-asking settled
+questions.
 
 Draft from the list: open with the finished outcome, then preserve each item's exact force in plain
 language (fixed, revisable on evidence, or advisory) with zero IDs, workflow jargon, or source
@@ -157,8 +159,10 @@ fix exceeds 4,000 characters. No second review follows. Without an isolated cont
 readings yourself, goal first, and label the review self-graded.
 
 **Output.** Return the goal as one paragraph inside a single bare plain-text code fence (no `/goal`
-or command prefix). Add a brief note below only if a reference file must be sent alongside the goal,
-a finding was rejected (with reason), something stayed unconfirmed, or the review was self-graded;
-otherwise return the fence alone. Apart from drafts or prototypes explicitly requested outside the
-project's files, this mode drafts text only — never editing sources, emitting a `/do` handoff,
-setting a running goal, or starting the work.
+or command prefix). Add a brief note below only if an unattended request conflicted with standing
+repository-committed direction (reported first in that note: what was asked, the covering
+repository-committed line, what was done instead, and the one change that restores what was asked),
+a reference file must be sent alongside the goal, a finding was rejected (with reason), something
+stayed unconfirmed, or the review was self-graded; otherwise return the fence alone. Apart from
+drafts or prototypes explicitly requested outside the project's files, this mode drafts text only —
+never editing sources, emitting a `/do` handoff, setting a running goal, or starting the work.

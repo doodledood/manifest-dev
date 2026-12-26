@@ -120,8 +120,8 @@ The rule replaces, and this change deletes:
 partly — `tests/test_shared_blocks.py` holds the rule (`OUTCOME_AND_WAY`) the same in `figure-out`, `define`, and `design`, `OUTCOME_INTERVIEW`
 in `figure-out/SKILL.md` and `define/SKILL.md`, and the sentence on what the careful-people test decides. The scenarios of
 *Evaluation design (the outcome from the person, the way from the agent)* in
-`verification/recipes/figure-out.md` exercise the rule in the four skills, with the interview
-scenarios of the `write-goal` and `define` recipes, and eval cases `99`, `110`, `111`, `112` and
+`verification/recipes/figure-out.md` exercise the rule in the three skills (including `/define --goal`), with the interview
+scenarios of the `define-goal` and `define` recipes, and eval cases `99`, `110`, `111`, `112` and
 `115`. Whether a question is about the outcome or the way stays judgment.
 
 ## Source

@@ -59,7 +59,7 @@ fastest or the cheapest result.
 project needs this sequence. You can take a Read straight to `/ticket-up`, or assign direct work.
 
 `/define` starts `/figure-out` first when you and the agent do not yet agree on the problem. Then it
-can ask questions until the result that you want is clear. Use `/define --goal` for one short copyable goal of at most 4,000 characters without `/do`. It replaces the retired `/write-goal` skill.
+can ask questions until the result that you want is clear. Use `/define --goal` for one short copyable goal of at most 4,000 characters without `/do`.
 
 You own the outcome: what the work must give people, and what would make you reject it. The agent
 decides the way there: the structure, the method and the details. It tells you which choices

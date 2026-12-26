@@ -65,9 +65,11 @@ def test_define_turn_0_mode_precedence_and_isolation(core: Path) -> None:
     assert "## Manifest Schema" not in skill
     assert "## Task files" not in skill
     assert "Manifest complete: <manifest-path>" not in skill
-    assert (
-        "references/RECALL.md" in skill
-    )  # named only in the explicit do-not-read list
+    assert skill.count("RECALL.md") == 1
+    goal_dispatch = skill.split("2. **`--goal`**", 1)[1].split(
+        "3. **`<manifest-path>`", 1
+    )[0]
+    assert "../figure-out/references/RECALL.md" in goal_dispatch
     assert "Before encoding a new Manifest" not in skill
 
     # Post-interview task-file deferral in MANIFEST.md.
@@ -122,7 +124,10 @@ def test_define_goal_read_only_privacy_and_overflow_invariants(core: Path) -> No
         "offer to upgrade directly to a full Manifest (`MANIFEST.md`) carrying everything already settled with zero re-interviewing"
         in goal
     )
-    assert "without re-asking settled questions" in goal
+    assert (
+        "without editing any read-only input source or re-asking settled questions"
+        in goal
+    )
 
     # Unified open-request routing via figure-out --no-docs --no-log + stay-direct seams.
     assert "Invoke `figure-out --no-docs --no-log`" in goal
@@ -155,7 +160,7 @@ def test_figure_out_outcome_interview_reconciliation_and_caller_agnostic_suppres
     # figure-out/SKILL.md reconciles OUTCOME_INTERVIEW with 20261018, stay-quiet guards,
     # --autonomous override, and caller-agnostic downstream prototype delegation.
     for clause in (
-        "use the host's question-selection capability by default to batch independent open outcome asks",
+        "using the host's question-selection capability by default to batch independent open outcome asks",
         "Stay quiet and skip the interview — including its closing rejection question — on clear requests, plain single-cause bugs, factual lookups, already-settled aims (such as a settled play-back), and active live harm",
         'Under `--autonomous`, where no person is present to answer, `"Only their answer closes it"` yields to `references/autonomous.md`',
         "When a caller's assignment delegates visual prototypes to a downstream executing agent, settle the outcome and return the Read without building prototypes in this session unless the person explicitly asks for them now.",

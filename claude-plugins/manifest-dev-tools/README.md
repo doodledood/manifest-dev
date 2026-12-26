@@ -46,7 +46,7 @@ Write and review prompts:
 | `/prompt-engineering` | Writes, revises, or discusses a prompt — a system prompt, a skill, or an agent. |
 | `/review-prompt` | Reviews a prompt against the prompt-engineering principles and reports what it finds without editing anything. |
 
-> **Migration notice (v9.0.0):** `/write-goal` has been retired from `manifest-dev-tools` with no alias. Use `/define --goal` in the core `manifest-dev` plugin instead — it supports every source type (`Manifest`, Read, Ticket, handoff, earlier goal, or plain request), honors standing project direction read-only, delegates 2–3 visual prototypes downstream, and offers named cuts or an upgrade to a full Manifest on 4,000-character overflow.
+> **Migration notice (v9.0.0):** `/write-goal` has been retired from `manifest-dev-tools` with no alias. Use `/define --goal` in the core `manifest-dev` plugin instead. It takes any source (a Manifest, a figure-out read, a Ticket, a handoff, an earlier goal, or a plain request), respects standing project rules read-only, leaves making two or three visual prototypes to the agent that builds the work, and offers cuts or an upgrade to a full Manifest if the work outgrows 4,000 characters.
 
 ## People and sessions
 
