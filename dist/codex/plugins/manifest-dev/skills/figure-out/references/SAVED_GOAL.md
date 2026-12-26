@@ -16,7 +16,7 @@ Never save it as a North Star entry, a decision record or a project principle.
 
 Apply it by kind of work:
 - **New page or feature, or a rework with no saved goal:** settle the goal before designing as part
-  of the outcome conversation above — never a second interview — and persist it to its one home (or,
+  of the skill's outcome conversation — never a second interview — and persist it to its one home (or,
   in a plan or Manifest, encode saving it as a hard requirement) only on the person's yes to the
   exact text and path, following this skill's project-write rules (with zero repository writes under
   `--no-docs`, `--team`, interview-only mode, `no-repo-writes`, `private` mode, or no writable

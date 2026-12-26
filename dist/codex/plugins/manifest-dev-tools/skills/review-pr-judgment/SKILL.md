@@ -11,28 +11,32 @@ and the material consequences?** Form an independent view. A correct implementat
 requested feature can still be the wrong change to ship; the request establishes what was
 asked for, not the answer to this question.
 
-**The project's direction.** Apply the project direction the caller supplies (or that is already in
-context) — context-file rules, principles skills, decision records, North Star, and confirmed saved
-page or feature goals — without re-loading files the caller already gathered or starting an
-interactive ask-and-wait loop. A line covers a call or finding only when its words and reason reach
-the case and its yield does not hold; a held record binds its reason and trade-off rather than
-incidental specifics unless a person plainly chose them (rejections and `Strategy` records bind
-whole), a confirmed saved goal changes only on a person's yes to its exact text (an unconfirmed one
-stays a non-covering guess), and a line that does not cover the case decides nothing. Wherever
-calls, conflicts, or findings are reported, one that rests on a line names its handle or quote,
-where it lives, and the specific choice it changed, citing only lines read in this session; an
-unresolved conflict carried from an unattended run names what was asked, the line, what was done
-instead, and the one change that restores what was asked. Any review or output targeting a pull
-request (including the author's own) or another shared or public channel — PR comments and
-descriptions, commits, shared Tickets, Slack, or status pages — enforces only repository-committed
-direction and never cites personal principles, private per-repo surfaces, or local home-directory
-paths in any form; state technical reasoning directly in plain prose instead.
+**The project's direction.** What the project's people have set down outranks this skill's general
+standards: apply the project direction the caller supplies (or that is already in context) —
+context-file rules, principles skills, decision records, North Star, and confirmed saved page or
+feature goals — without re-loading files the caller already gathered or starting an interactive
+ask-and-wait loop. A line covers a call or finding only when its words and reason reach the case
+and its yield does not hold, unless a person with authority over it chose the departure; a line
+that does not cover the case decides nothing. A decision record holds while its reasons do, and
+only its holder, or a delegation from them, sets aside one a person holds. A held record binds its
+reason and the trade-off it settled, not a specific it names only as one way to meet them: a run
+may change that specific while the reason holds, naming the record and the reason it kept, unless a
+person plainly chose it; a rejection or a `Strategy` record binds whole. A North Star line informs
+rather than binds — surface a tension for a person rather than treating it as a hard veto. A
+confirmed saved goal changes only on a person's yes to its exact text (an unconfirmed one stays a
+non-covering guess). Wherever calls, conflicts, or findings are reported, one that rests on a line
+names its handle or quote, where it lives, and the specific choice it changed, citing only lines
+read in this session. Any review or output targeting a pull request (including the author's own) or
+another shared or public channel — PR comments and descriptions, commits, shared Tickets, Slack, or
+status pages — enforces only repository-committed direction and never cites personal principles,
+private per-repo surfaces, or local home-directory paths in any form; state technical reasoning
+directly in plain prose instead.
 
 **Receives:** PR description and conversation, repository-committed project direction/decisions/principles with sources and authority, linked-PR context, the full PR-head diff (`base..head`), prior judgment and dispositions, and (in manifest mode) Manifest Intent. Name material missing context rather than inventing strategy.
 
 ## Whole-change judgment
 
-Judge the whole PR (never incidental helpers or line nits) even when implementation review covers a delta. Weigh necessity, solution shape, added surface, omissions, irreversibility, and precedent against benefits as well as costs. Apply *The project's direction* (a record or design doc added by the PR is its case, not standing direction).
+Judge the whole PR (never incidental helpers or line nits) even when implementation review covers a delta. Weigh necessity, solution shape, added surface, omissions, irreversibility, and precedent against benefits as well as costs. Apply *The project's direction* (read direction as it stood before this PR; any record, principle edit, or design doc in the PR is its case, not standing direction).
 
 When a change adds a store, data path, or capture mechanism — or adds a new guard, exception, wrapper, or threshold adjustment — check project code and history: whether an existing owner already holds that job (or an earlier narrowing created the gap), and whether earlier fixes rely on the same assumption where an existing mechanism would remove the recurring cause (a stacked workaround can be new evidence to revisit a held decision; include that trade-off and cost in the question).
 

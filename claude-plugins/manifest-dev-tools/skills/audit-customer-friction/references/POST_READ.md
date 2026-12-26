@@ -1,7 +1,8 @@
 # Post-read handoff and records (`audit-customer-friction`)
 
-Load after `figure-out` returns its read and the read has been presented to the person. Execute
-neither offer until the person chooses — or, with no person to answer (such as another workflow
+Post-read follow-up offers and rejection-record rules for after `figure-out`'s read has been
+presented to the person. Execute neither offer until the person chooses — or, with no person to
+answer (such as another workflow
 running this skill), list applicable offers in the result and invoke `ticket-up` or `define` only
 after the read returns and only where that caller's assignment explicitly authorizes it; any other
 post-read action belongs to the caller after this skill returns.

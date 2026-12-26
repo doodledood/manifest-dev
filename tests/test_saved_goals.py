@@ -110,6 +110,7 @@ def test_saved_goal_structural_and_safety_invariants_across_shipped_skills(
     # figure-out docs & team safety rails (unattended non-write, no misfiling, private store).
     with_docs = flat_file(core / "figure-out" / "references" / "WITH_DOCS.md")
     assert "## Saved page or feature goals" in with_docs
+    assert "omit nonexistent `covers:` paths so `verify check` passes" in with_docs
     assert (
         "Never offer to save a page or feature goal in `NORTH_STAR.md`, `docs/adr/`, or a principles skill."
         in with_docs
@@ -129,15 +130,23 @@ def test_saved_goal_structural_and_safety_invariants_across_shipped_skills(
         in define_skill
     )
     assert "## Encoding in a Manifest" in define_ref
-    assert "attaching `covers:` and scenarios to any existing stub recipe" in define_ref
-    assert "never on shared or pull-request gates" in define_ref
-    assert "~/.manifest-dev/projects/<repo-key>/docs/goals/" in define_ref
-    assert "never in shared or pull-request gates" in define_ref
-    assert "no-repo-writes" in define_ref
-    assert "working` interpretation reported as unconfirmed" in define_ref
+    define_sec = define_ref.split("## Encoding in a Manifest", 1)[1]
+    assert "attaching `covers:` and scenarios to any existing stub recipe" in define_sec
+    assert "never on shared or pull-request gates" in define_sec
+    assert "~/.manifest-dev/projects/<repo-key>/docs/goals/" in define_sec
+    assert "never in shared or pull-request gates" in define_sec
+    assert (
+        "carrying the proposed goal in the digest in `no-repo-writes` mode"
+        in define_sec
+    )
+    assert "working` interpretation reported as unconfirmed" in define_sec
 
     define_review = flat_file(core / "define" / "references" / "REVIEW.md")
     assert "any saved page or feature goals handed to you" in define_review
+    assert (
+        "flag a missing save obligation when a person confirmed the goal for a new or ungoaled reworked user-facing page or feature (outside `no-repo-writes`)"
+        in define_review
+    )
     assert (
         "private saved goal or path cited on shared or pull-request gates"
         in define_review
@@ -182,17 +191,25 @@ def test_saved_goal_structural_and_safety_invariants_across_shipped_skills(
     design_ref = flat_file(core / "design" / "references" / "SAVED_GOAL.md")
     assert "never when another workflow calls this skill" in design_skill
     assert "out-of-repo mode under `~/.manifest-dev/projects/`" in design_skill
-    assert "Write nothing unattended or without their yes." in design_ref
-    assert "never a North Star, decision record or project principle" in design_ref
-    assert "`no-repo-writes`" in design_ref
+    assert "## Standalone design sessions" in design_ref
+    design_sec = design_ref.split("## Standalone design sessions", 1)[1]
+    assert "Write nothing unattended or without their yes." in design_sec
+    assert "never a North Star, decision record or project principle" in design_sec
+    assert (
+        "carrying the exact text and path in the report under `no-repo-writes` or without a writable branch"
+        in design_sec
+    )
 
     # Reviewers & downstream skills bind confirmed saved goals and isolate private paths.
-    assert "**Confirmed saved goals bind.**" in flat_file(
-        core / "review-design" / "SKILL.md"
+    review_design = flat_file(core / "review-design" / "SKILL.md")
+    assert "**Confirmed saved goals bind.**" in review_design
+    assert (
+        "quoting the broken or pre-change line and its file, and fails a requested gate"
+        in review_design
     )
-    assert "**Confirmed saved goals bind.**" in flat_file(
-        core / "review-code" / "SKILL.md"
-    )
+    review_code = flat_file(core / "review-code" / "SKILL.md")
+    assert "**Confirmed saved goals bind.**" in review_code
+    assert "the pre-change wording stands until a person says yes" in review_code
     assert "**Saved page or feature goals**" in flat_file(
         core / "review-code" / "references" / "change-intent.md"
     )
@@ -220,7 +237,10 @@ def test_saved_goal_structural_and_safety_invariants_across_shipped_skills(
         "changing or removing a confirmed saved page or feature goal always is"
         in ticket_up
     )
-    assert "never cite private `~/.manifest-dev/projects/...` goal paths" in ticket_up
+    assert (
+        "never cite private `~/.manifest-dev/projects/...` goal paths or emit private-only goal writes into shared Tickets"
+        in ticket_up
+    )
     assert "withhold Auto while an unsettled goal requires a person's yes" in ticket_up
 
     # setup-project never backfills ## Goal and documents private/committed precedence.

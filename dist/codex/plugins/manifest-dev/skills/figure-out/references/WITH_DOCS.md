@@ -80,8 +80,8 @@ names the candidates in the read.
 
 When a user-facing page or feature — screen or screenless, such as a command or email — is new or
 reworked with no saved goal and the person settles what it is for, offer in that turn (or before
-naming the read) to save that exact goal text to its one lasting home (`SKILL.md` → *What a page or
-feature is for outlives the work*):
+naming the read) to save that exact goal text to its one lasting home (`SAVED_GOAL.md` → *What a
+page or feature is for outlives the work*):
 
 1. the project's existing goal, product spec or design doc for that page or feature (update it
    there; never start a second home or copy it);

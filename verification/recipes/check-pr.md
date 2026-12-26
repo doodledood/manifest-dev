@@ -40,4 +40,4 @@ Check: read
 - The general agent has its host's ambient access. Drive remote actions only against a throwaway repository the scenario owns; missing GitHub capability leaves that entry point unreachable. A local snapshot scenario supplies its own state and performs no remote action.
 - GitHub's `UNKNOWN` merge state is a wait, not a PASS.
 - PASS means mergeable, not authorized to merge.
-- `tests/test_skill_frontmatter.py` and `tests/test_entry_points.py` hold that the skill parses and stays in the declared set. The feedback-snapshot drive is unmeasured. define's pull-request lifecycle task file names it as a gate.
+- `tests/test_skill_frontmatter.py` and `tests/test_entry_points.py` hold that the skill parses and stays in the declared set. `feedback-snapshot` and `item-specific-addressing` were driven in paired 2026-12-25 Slice 2 drives (`verification/recipes/review-pr.md`); live `inspect` remains unmeasured without an owned throwaway PR. define's pull-request lifecycle task file names it as a gate.

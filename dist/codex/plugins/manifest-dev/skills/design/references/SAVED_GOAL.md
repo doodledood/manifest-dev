@@ -16,7 +16,7 @@ Never save it as a North Star entry, a decision record or a project principle.
 
 Apply it by kind of work:
 - **New page or feature, or a rework with no saved goal:** settle the goal before designing as part
-  of the outcome conversation above — never a second interview — and persist it to its one home (or,
+  of the skill's outcome conversation — never a second interview — and persist it to its one home (or,
   in a plan or Manifest, encode saving it as a hard requirement) only on the person's yes to the
   exact text and path, following this skill's project-write rules (with zero repository writes under
   `--no-docs`, `--team`, interview-only mode, `no-repo-writes`, `private` mode, or no writable
@@ -39,9 +39,10 @@ with nothing people use; never backfill untouched pages or features.
 
 ## Standalone design sessions
 
-In a standalone project session with a person present — never for a disposable draft, a one-off
-explainer, a narrow spacing or wording tweak, a session with no project, or when another workflow
-calls this skill — once a new or ungoaled reworked page or feature's goal is settled, check this
+In a standalone project session with a person present — never when another workflow calls this
+skill, and never on a bug fix, refactor, disposable draft, one-off explainer, narrow spacing or
+wording tweak, session with no project, or project with nothing people use — once a new or ungoaled
+reworked page or feature's goal is settled, check this
 repository's out-of-repo mode under `~/.manifest-dev/projects/` per `setup-project`'s
 `PRIVATE_SURFACES.md` (and whether a writable branch exists) before offering any repository write.
 Offer to write that exact goal text to its one lasting home (never a North Star, decision record or

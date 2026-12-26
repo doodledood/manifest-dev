@@ -1,7 +1,8 @@
 # Post-read handoff and records (`audit-ux`)
 
-Load after `figure-out` returns its read and the full read (including the intended experience) has
-been presented to the person. Start none of the actions below until the person chooses — or, with
+Post-read follow-up offers, intended-experience recording, and rejection-record rules for after
+`figure-out`'s full read (including the intended experience) has been presented to the person. Start
+none of the actions below until the person chooses — or, with
 no person to answer (such as another workflow calling this skill), list applicable offers in the
 result and invoke `ticket-up` or `define` only where that caller's assignment explicitly authorizes
 it.

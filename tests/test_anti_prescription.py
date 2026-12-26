@@ -21,17 +21,17 @@ from pathlib import Path
 import pytest
 
 from tests.prose import flat
+from tests.test_shared_blocks import DIRECTION_TERMINAL_OR_HELPER_SKILLS
 
 ROOT = Path(__file__).resolve().parents[1]
 CORE = ROOT / "claude-plugins" / "manifest-dev" / "skills"
 TOOLS = ROOT / "claude-plugins" / "manifest-dev-tools" / "skills"
 
-TERMINAL_AND_HELPER_SKILLS = (
-    CORE / "done" / "SKILL.md",
-    CORE / "escalate" / "SKILL.md",
-    TOOLS / "review-pr-holistic" / "SKILL.md",
-    TOOLS / "review-pr-judgment" / "SKILL.md",
-    TOOLS / "review-pr-thread-verify" / "SKILL.md",
+TERMINAL_AND_HELPER_FILES = sorted(
+    path
+    for skill in DIRECTION_TERMINAL_OR_HELPER_SKILLS
+    for path in (ROOT / skill).rglob("*.md")
+    if "/evals/" not in path.as_posix()
 )
 
 REVIEW_SKILL_FILES = sorted(
@@ -39,9 +39,13 @@ REVIEW_SKILL_FILES = sorted(
     for root in (CORE, TOOLS)
     for path in root.glob("review-*/**/*.md")
     if "/evals/" not in path.as_posix()
-) + [TOOLS / "walk-pr" / "SKILL.md"]
+) + sorted((TOOLS / "walk-pr").rglob("*.md"))
 
 CHECK_PR = CORE / "check-pr" / "SKILL.md"
+
+_NEGATION_BEFORE = re.compile(
+    r"\b(?:never|not|don't|do not|without|no|avoid)\s+(?:\w+\s+){0,3}$", re.I
+)
 
 TERMINAL_ASK_WAIT_PATTERNS: dict[str, re.Pattern[str]] = {
     "ask-moved-or-exception": re.compile(
@@ -54,8 +58,16 @@ TERMINAL_ASK_WAIT_PATTERNS: dict[str, re.Pattern[str]] = {
     "ask-confirm-or-revise": re.compile(
         r"\basks whether to confirm or revise it\b", re.I
     ),
-    "pause-and-wait-for-user": re.compile(
-        r"\b(?:pause|stop) and wait for (?:the )?(?:user|person)'s (?:reply|answer|confirmation)\b",
+    "wait-for-user-response": re.compile(
+        r"\bwait for (?:the )?(?:user|person)(?:'s)? (?:reply|answer|confirmation|input)\b",
+        re.I,
+    ),
+    "wait-for-user-to-act": re.compile(
+        r"\bwait for (?:the )?(?:user|person) to (?:reply|answer|confirm)\b",
+        re.I,
+    ),
+    "ask-user-to-confirm": re.compile(
+        r"\bask (?:the )?(?:user|person) to confirm\b",
         re.I,
     ),
 }
@@ -77,11 +89,19 @@ REVIEW_PROCEDURE_PATTERNS: dict[str, re.Pattern[str]] = {
     ),
 }
 
+_DURATION = r"~?\b\d+\s*(?:s|sec|secs|seconds?|m|min|mins|minutes?)\b"
+_POLL_CONTEXT = (
+    r"\b(?:wait(?:ing|s)?|poll(?:ing)?|cycle|pending|flight|scanner|reinvok(?:e|ing))\b"
+)
+
 CHECK_PR_HARDCODED_WAIT_PATTERNS: dict[str, re.Pattern[str]] = {
-    "hardcoded-wait-directive": re.compile(r"\bwait\s+\d+\s*;\s*reinvoke\b", re.I),
-    "hardcoded-wait-seconds-table": re.compile(
-        r"(?:~?\b(?:60|120|180|240|300|600|900|1200|1800)s\b.*(?:wait|cycle|pending|flight|scanner)"
-        r"|(?:wait|cycle|pending|flight|scanner).*~?\b(?:60|120|180|240|300|600|900|1200|1800)s\b)",
+    "hardcoded-wait-directive": re.compile(
+        r"\bwait\s+\d+\s*(?:s|sec|secs|seconds?|m|min|mins|minutes?)?\s*;\s*reinvoke\b",
+        re.I,
+    ),
+    "hardcoded-wait-duration": re.compile(
+        rf"(?:{_DURATION}[^.;!?\n]{{0,80}}{_POLL_CONTEXT}"
+        rf"|{_POLL_CONTEXT}[^.;!?\n]{{0,80}}{_DURATION})",
         re.I,
     ),
 }
@@ -89,11 +109,13 @@ CHECK_PR_HARDCODED_WAIT_PATTERNS: dict[str, re.Pattern[str]] = {
 
 def find_terminal_ask_wait(text: str) -> list[str]:
     norm = flat(text)
-    return [
-        f"{kind}: {m.group(0)!r}"
-        for kind, pat in TERMINAL_ASK_WAIT_PATTERNS.items()
-        for m in pat.finditer(norm)
-    ]
+    hits: list[str] = []
+    for kind, pat in TERMINAL_ASK_WAIT_PATTERNS.items():
+        for m in pat.finditer(norm):
+            if _NEGATION_BEFORE.search(norm[: m.start()]):
+                continue
+            hits.append(f"{kind}: {m.group(0)!r}")
+    return hits
 
 
 def find_review_procedures(text: str) -> list[str]:
@@ -105,15 +127,16 @@ def find_review_procedures(text: str) -> list[str]:
 
 
 def find_hardcoded_waits(text: str) -> list[str]:
+    norm = flat(text)
     return [
         f"{kind}: {m.group(0)!r}"
         for kind, pat in CHECK_PR_HARDCODED_WAIT_PATTERNS.items()
-        for m in pat.finditer(text)
+        for m in pat.finditer(norm)
     ]
 
 
 @pytest.mark.parametrize(
-    "path", TERMINAL_AND_HELPER_SKILLS, ids=lambda p: p.relative_to(ROOT).as_posix()
+    "path", TERMINAL_AND_HELPER_FILES, ids=lambda p: p.relative_to(ROOT).as_posix()
 )
 def test_terminal_and_helper_skills_forbid_interactive_ask_and_wait(path: Path) -> None:
     hits = find_terminal_ask_wait(path.read_text(encoding="utf-8"))
@@ -139,18 +162,48 @@ def test_check_pr_carries_no_hardcoded_polling_wait_seconds() -> None:
     ), f"{CHECK_PR.relative_to(ROOT)} hardcodes polling wait seconds: {hits}"
 
 
-# Positive and negative detector fixtures proving each lock fails on real violations and passes
-# legitimate outcome prose.
+# Positive and negative detector fixtures proving each lock rule fires on its own violation
+# and passes legitimate outcome prose.
 @pytest.mark.parametrize(
-    "bad",
+    ("expected_kind", "bad"),
     [
-        "When a person waiting on your reply asks for what a covering line rules out, ask them first whether the line has moved or this is an exception.",
-        "Outside a review the next session with a person working on it asks whether to confirm or revise it.",
-        "Pause and wait for the user's reply before ending the run.",
+        (
+            "ask-moved-or-exception",
+            "Ask them first whether the line has moved or this is an exception.",
+        ),
+        (
+            "person-waiting-on-reply",
+            "When a person waiting on your reply asks for a change, check the line.",
+        ),
+        (
+            "ask-confirm-or-revise",
+            "Outside a review the next session with a person working on it asks whether to confirm or revise it.",
+        ),
+        (
+            "wait-for-user-response",
+            "Wait for the user's reply before ending the run.",
+        ),
+        (
+            "wait-for-user-response",
+            "Wait for user confirmation before finishing.",
+        ),
+        (
+            "wait-for-user-to-act",
+            "Wait for the user to reply before closing.",
+        ),
+        (
+            "ask-user-to-confirm",
+            "Ask the user to confirm before finishing.",
+        ),
     ],
 )
-def test_terminal_detector_catches_interactive_ask_and_wait(bad: str) -> None:
-    assert find_terminal_ask_wait(bad), f"missed violation: {bad!r}"
+def test_terminal_detector_catches_interactive_ask_and_wait(
+    expected_kind: str, bad: str
+) -> None:
+    hits = find_terminal_ask_wait(bad)
+    assert any(
+        h.startswith(f"{expected_kind}:") for h in hits
+    ), f"missed {expected_kind} in {bad!r}; got {hits}"
 
 
 @pytest.mark.parametrize(
@@ -159,6 +212,7 @@ def test_terminal_detector_catches_interactive_ask_and_wait(bad: str) -> None:
         "Report it without starting a question-and-wait loop.",
         "Carry any drafted Taste entry `/do` supplies verbatim, with its question for the user's yes.",
         "Apply the project direction the caller supplies without starting an interactive ask-and-wait loop.",
+        "Never wait for the user's reply in a terminal report.",
     ],
 )
 def test_terminal_detector_allows_terminal_reporting(good: str) -> None:
@@ -166,17 +220,31 @@ def test_terminal_detector_allows_terminal_reporting(good: str) -> None:
 
 
 @pytest.mark.parametrize(
-    "bad",
+    ("expected_kind", "bad"),
     [
-        "## Procedure\n\n1. Read the diff.",
-        "Run the loop from step 2 yourself, twice, before returning.",
-        "Perform a two-pass check over every test file.",
-        "### Phase 1: Reconstruct intent\n\n### Phase 2: Check code",
-        "Repeat the review until zero findings remain.",
+        ("procedure-heading", "## Procedure\n\n1. Read the diff."),
+        (
+            "fixed-loop-twice",
+            "Run the loop from step 2 yourself, twice, before returning.",
+        ),
+        ("fixed-two-pass-check", "Perform a two-pass check over every test file."),
+        (
+            "numbered-phase-waterfall",
+            "### Phase 1: Reconstruct intent\n\n### Phase 2: Check code",
+        ),
+        (
+            "unbounded-repeat-until-clean",
+            "Repeat the review until zero findings remain.",
+        ),
     ],
 )
-def test_review_procedure_detector_catches_prescribed_procedures(bad: str) -> None:
-    assert find_review_procedures(bad), f"missed violation: {bad!r}"
+def test_review_procedure_detector_catches_prescribed_procedures(
+    expected_kind: str, bad: str
+) -> None:
+    hits = find_review_procedures(bad)
+    assert any(
+        h.startswith(f"{expected_kind}:") for h in hits
+    ), f"missed {expected_kind} in {bad!r}; got {hits}"
 
 
 @pytest.mark.parametrize(
@@ -192,15 +260,23 @@ def test_review_procedure_detector_allows_outcome_led_reviews(good: str) -> None
 
 
 @pytest.mark.parametrize(
-    "bad",
+    ("expected_kind", "bad"),
     [
-        "- Mergeable: FAIL — wait 600; reinvoke",
-        "| CI in flight | ~300s |",
-        "- Reviewer pending: 1800s per cycle",
+        ("hardcoded-wait-directive", "- Mergeable: FAIL — wait 600; reinvoke"),
+        ("hardcoded-wait-directive", "- CI pending — wait 45s; reinvoke"),
+        ("hardcoded-wait-duration", "| CI in flight | ~300s |"),
+        ("hardcoded-wait-duration", "| CI in flight | 5 minutes |"),
+        ("hardcoded-wait-duration", "Wait for CI in flight\n~300s before reinvoking."),
+        ("hardcoded-wait-duration", "- Reviewer pending: 1800s per cycle"),
     ],
 )
-def test_check_pr_wait_detector_catches_hardcoded_seconds(bad: str) -> None:
-    assert find_hardcoded_waits(bad), f"missed violation: {bad!r}"
+def test_check_pr_wait_detector_catches_hardcoded_seconds(
+    expected_kind: str, bad: str
+) -> None:
+    hits = find_hardcoded_waits(bad)
+    assert any(
+        h.startswith(f"{expected_kind}:") for h in hits
+    ), f"missed {expected_kind} in {bad!r}; got {hits}"
 
 
 @pytest.mark.parametrize(

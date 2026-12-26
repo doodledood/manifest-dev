@@ -19,7 +19,7 @@ SKILL_DIRS = (
 )
 
 # Holds in part docs/adr/20261211-personal-and-private-direction-loads-only-where-that-setup-exists.md.
-# The pointers the shared *The project's direction* block carries name their file by the skill
+# The pointers the role-scoped *The project's direction* blocks carry name their file by the skill
 # holding it — `setup-project`'s `PRIVATE_SURFACES.md` — and leave the skill on purpose. Only those
 # are exempt: each is checked against that skill, beside this one in the same install, rather than
 # inside the copy, and any other pointer into another skill still fails the isolated install.
@@ -32,8 +32,8 @@ DIRECTION_POINTERS = frozenset(
 
 
 def _local_text(text: str, skills: Path) -> str:
-    """`text` without the direction block's cross-skill pointers, each checked to resolve in the
-    skill it names."""
+    """`text` without the role-scoped direction blocks' cross-skill pointers, each checked to
+    resolve in the skill it names."""
     for skill, name in set(CROSS_SKILL.findall(text)) & DIRECTION_POINTERS:
         assert list(
             (skills / skill).rglob(name)

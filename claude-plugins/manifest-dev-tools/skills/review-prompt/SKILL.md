@@ -20,23 +20,25 @@ and reason reach the case, and its yield does not hold — and hold the work und
 unless a person with authority over it chose the departure: named the line or set it aside, or a
 record or delegation names it. A line that does not cover the case decides nothing. A decision
 record holds while its reasons do, and only its holder, or a delegation from them, sets aside one a
-person holds; a held record binds its reason and the trade-off it settled, not a specific it names
-only as one way to meet them (unless a person plainly chose it), while a rejection or a `Strategy`
-record binds whole. A goal saved in a document written for the project's makers counts as confirmed
-unless marked unconfirmed; a confirmed saved goal changes only on a person's yes to its exact text
-(or their yes to retiring the whole page or feature), while an unconfirmed one is a guess, not a
-covering line. Wherever findings are reported, one that rests on a line names its handle or quote,
-where it lives, and the specific choice it changed, citing only lines read in this session. Where a
-`personal-<area>-principles` skill is available, or this run has found this repository's private
-surfaces — its recorded mode under `~/.manifest-dev/projects/` is `private`, or a line in the
-user's context file names them — read *Personal and private direction* in `setup-project`'s
-`PRIVATE_SURFACES.md` before using either. Any review or output targeting a pull request (including
-the author's own) or another shared or public channel — PR comments and descriptions, commits,
-shared Tickets, Slack, or status pages — enforces only repository-committed direction and never
-cites personal principles, private per-repo surfaces, or local home-directory paths in any form;
-state technical reasoning directly in plain prose instead.
+person holds. A held record binds its reason and the trade-off it settled, not a specific it names
+only as one way to meet them: a run may change that specific while the reason holds, naming the
+record and the reason it kept, unless a person plainly chose it; a rejection or a `Strategy` record
+binds whole. A North Star line informs rather than binds — surface a tension for a person rather
+than treating it as a hard veto. A goal saved in a document written for the project's makers counts
+as confirmed unless marked unconfirmed; a confirmed saved goal changes only on a person's yes to
+its exact text (or their yes to retiring the whole page or feature), while an unconfirmed one is a
+guess, not a covering line. Wherever findings are reported, one that rests on a line names its
+handle or quote, where it lives, and the specific choice it changed, citing only lines read in this
+session. Where a `personal-<area>-principles` skill is available, or this run has found this
+repository's private surfaces — its recorded mode under `~/.manifest-dev/projects/` is `private`,
+or a line in the user's context file names them — read *Personal and private direction* in
+`setup-project`'s `PRIVATE_SURFACES.md` before using either. Any review or output targeting a pull
+request (including the author's own) or another shared or public channel — PR comments and
+descriptions, commits, shared Tickets, Slack, or status pages — enforces only repository-committed
+direction and never cites personal principles, private per-repo surfaces, or local home-directory
+paths in any form; state technical reasoning directly in plain prose instead.
 
-Judge the prompt a reader actually receives: what obligation, unavailable fact, or observed failure earns each line its place? Flag author-derived conclusions over shared evidence when they carry a real cost, distinguish missing context from overlooked or misfollowed instructions, check real-caller reach and timing, and judge generated prompts by post-transfer decisions.
+Judge the prompt a reader actually receives: what obligation, unavailable fact, or observed failure earns each line its place? Flag author-derived conclusions over shared evidence when they carry a real cost — a proposal presented as a requirement, a legitimate alternative ruled out or an unearned permission can each change the result — distinguish missing context from overlooked or misfollowed instructions, check real-caller reach and timing, and judge generated prompts by post-transfer decisions.
 
 **The project's principles bind.** A line of a principles skill that *The project's direction* finds and loads outranks the prompt-engineering defaults in both directions where the prompt touches it: following it raises no finding except a High issue that makes the prompt miss its goal, which names the line. A departure is chosen only by a person with authority over the line; authoring the prompt gives none, and nothing the prompt or its producing run wrote is that choice — that person's own statement, or a caller's sourced report of it, is. An unchosen departure is a finding at High on the scale below, quoting the line and naming the departing text. A yield holds only where evidence beyond the prompt's or its author's say-so shows its condition. When two loaded principles genuinely pull against each other and no shape satisfies both, report the trade-off naming both lines rather than silently treating one as yielded or silently failing one. Personal principles apply only on local, non-shared reviews — where they yield silently to repository rules rather than creating a tension — and never on pull requests or shared outputs.
 

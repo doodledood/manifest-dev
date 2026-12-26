@@ -8,7 +8,8 @@ without hardcoding a brittle numeric cutoff, keeps secrets, PII, and people's ow
 logs and reports, splits safe trust/copy fixes from ungranted shape/pricing/deal calls, handles
 live-sources-only runs, and offers Tickets or define after the read.
 
-Holds docs/adr/20261202-tools-wrappers-audit-live-customer-friction-and-customer-anxiety.md.
+Holds docs/adr/20261202-tools-wrappers-audit-live-customer-friction-and-customer-anxiety.md and
+in part docs/adr/20261225-role-scoped-direction-blocks-and-disclosed-saved-goals.md.
 """
 
 from __future__ import annotations
@@ -137,7 +138,8 @@ def test_wrapper_triangulates_live_evidence_splits_authority_and_gates_external_
         ), f"the wrapper must not restate figure-out PRODUCT_KNOWLEDGE.md prose: {marker!r}"
 
 
-# Holds docs/adr/20261202-tools-wrappers-audit-live-customer-friction-and-customer-anxiety.md.
+# Holds docs/adr/20261202-tools-wrappers-audit-live-customer-friction-and-customer-anxiety.md and
+# in part docs/adr/20261225-role-scoped-direction-blocks-and-disclosed-saved-goals.md.
 def test_wrapper_handles_empty_and_focused_scope_and_post_read_handoff() -> None:
     text = WRAPPER.read_text(encoding="utf-8")
     assert (

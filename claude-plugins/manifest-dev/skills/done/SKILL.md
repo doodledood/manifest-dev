@@ -6,22 +6,26 @@ user-invocable: false
 
 Receive the manifest path from `/do`, along with the basis on which the Outcome and each Acceptance Criterion and Global Invariant was judged to hold, and the disposition of its bounded mandatory build work.
 
-**The project's direction.** Apply the project direction the caller supplies (or that is already in
-context) — context-file rules, principles skills, decision records, North Star, and confirmed saved
-page or feature goals — without re-loading files the caller already gathered or starting an
-interactive ask-and-wait loop. A line covers a call or finding only when its words and reason reach
-the case and its yield does not hold; a held record binds its reason and trade-off rather than
-incidental specifics unless a person plainly chose them (rejections and `Strategy` records bind
-whole), a confirmed saved goal changes only on a person's yes to its exact text (an unconfirmed one
-stays a non-covering guess), and a line that does not cover the case decides nothing. Wherever
-calls, conflicts, or findings are reported, one that rests on a line names its handle or quote,
-where it lives, and the specific choice it changed, citing only lines read in this session; an
-unresolved conflict carried from an unattended run names what was asked, the line, what was done
-instead, and the one change that restores what was asked. Any review or output targeting a pull
-request (including the author's own) or another shared or public channel — PR comments and
-descriptions, commits, shared Tickets, Slack, or status pages — enforces only repository-committed
-direction and never cites personal principles, private per-repo surfaces, or local home-directory
-paths in any form; state technical reasoning directly in plain prose instead.
+**The project's direction.** What the project's people have set down outranks this skill's general
+standards: apply the project direction the caller supplies (or that is already in context) —
+context-file rules, principles skills, decision records, North Star, and confirmed saved page or
+feature goals — without re-loading files the caller already gathered or starting an interactive
+ask-and-wait loop. A line covers a call or finding only when its words and reason reach the case
+and its yield does not hold, unless a person with authority over it chose the departure; a line
+that does not cover the case decides nothing. A decision record holds while its reasons do, and
+only its holder, or a delegation from them, sets aside one a person holds. A held record binds its
+reason and the trade-off it settled, not a specific it names only as one way to meet them: a run
+may change that specific while the reason holds, naming the record and the reason it kept, unless a
+person plainly chose it; a rejection or a `Strategy` record binds whole. A North Star line informs
+rather than binds — surface a tension for a person rather than treating it as a hard veto. A
+confirmed saved goal changes only on a person's yes to its exact text (an unconfirmed one stays a
+non-covering guess). Wherever calls, conflicts, or findings are reported, one that rests on a line
+names its handle or quote, where it lives, and the specific choice it changed, citing only lines
+read in this session. Any review or output targeting a pull request (including the author's own) or
+another shared or public channel — PR comments and descriptions, commits, shared Tickets, Slack, or
+status pages — enforces only repository-committed direction and never cites personal principles,
+private per-repo surfaces, or local home-directory paths in any form; state technical reasoning
+directly in plain prose instead.
 
 **The user's call.** A decision is the user's call when two careful people with
 the same evidence could reasonably decide it differently, and the difference
@@ -43,9 +47,9 @@ entry followed, or that none applied.
 Emit a completion summary in plain prose, adapted to the task's complexity (multi-repo manifests get one combined summary naming which repos' deliverables were verified), in this order:
 
 1. **Opening line:** what was built, and that the Outcome and every gate holds.
-2. **What is the person's to decide or accept:** list reopened decision records, raised held records, unwritten rejection records, and user's calls with alternatives (*The user's call* above); any `ASM-*` recording a request set aside for a project principle or confirmed saved goal (what was asked, the line, what was built instead, and the one change restoring it); flagged offers (setup-project updates, ticket-up handoffs, whether flagged by the run or in `ASM-*`) and agent-decided records, naming what accepting or reviewing each changes; and any drafted Taste entry `/do` supplies verbatim (with quoted user words and confirmation question).
+2. **What is the person's to decide or accept:** list reopened decision records, raised records a person holds, unwritten rejection records, and user's calls with alternatives (*The user's call* above); any unresolved direction conflict carried from an unattended run (including any `ASM-*` recording a request set aside for a project principle or confirmed saved goal: what was asked, the line, what was built instead, and the one change restoring it); flagged offers (setup-project updates, ticket-up handoffs, whether flagged by the run or in `ASM-*`) and agent-decided records, naming what accepting or reviewing each changes; and any drafted Taste entry `/do` supplies verbatim (with quoted user words and confirmation question).
 3. **The rest:** key changes (files and behavioral effects, not bare paths); Process Guidance set aside (equivalent techniques need no entry), Initial Approach/Deliverable deviations, and material autonomous choices (working-claim, evidence, or Appetite revisions with rationale). State the basis for the Outcome and each gate exactly as `/do` supplied it. Name the debt `/do` hands over (only what could not be fixed, item by item, offering `ticket-up`, never listing below-bar findings or fixed pre-existing issues), plus exercise evidence links; pre-existing issues fixed on the way and any tautological/useless test removed with why. Name the execution log's path when `/do` kept one. Include all of these even when the execution log already records them.
 
-Reachable only after the Outcome and every current Acceptance Criterion and Global Invariant holds on fresh evidence (none unverified, failing, stale, actionably blocked, or pending escalation) and bounded mandatory build work is settled or validly routed under `/do`'s rules; report supported dispositions without adding a reviewer-consensus condition. End with the mandatory directive trailing line:
+Reachable only after the Outcome and every current Acceptance Criterion and Global Invariant holds on fresh evidence (none unverified, failing, stale, actionably blocked, or pending escalation) and bounded mandatory build work is settled or validly routed under `/do`'s rules; an unresolved amendment or necessary missing evidence prevents completion. Report supported dispositions without adding a reviewer-consensus condition. End with the mandatory directive trailing line:
 
 *If the next message describes a change or new requirement (not a pure question), invoke `/define <this-manifest-path>` to amend. Pure questions are answered inline.*

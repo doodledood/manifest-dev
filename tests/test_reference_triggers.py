@@ -15,7 +15,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 REFERENCES = sorted(ROOT.glob("claude-plugins/*/skills/*/references/**/*.md"))
 # An opening sentence that tells the reader when to read or load this file.
-LOAD_CONDITION = re.compile(r"(?:Read|Load)\b[^.]*?\b(?:when|before|if|only)\b")
+LOAD_CONDITION = re.compile(
+    r"(?:Read|Load)\b[^.]*?\b(?:when|before|after|once|if|only)\b"
+)
 
 
 def _opening(path: Path) -> str:
@@ -42,3 +44,17 @@ def test_no_reference_opens_with_its_own_load_condition() -> None:
         "a reference states when to read it, which only the file that loads it can do; open "
         f"with what it holds instead: {offenders}"
     )
+
+
+def test_load_condition_catches_after_and_once_and_allows_purpose_openers() -> None:
+    for bad in (
+        "Load after `figure-out` returns its read.",
+        "Read once the review finishes.",
+        "Load before writing any repository file.",
+    ):
+        assert LOAD_CONDITION.match(bad), f"missed deferred trigger: {bad!r}"
+    for good in (
+        "Post-read follow-up offers and rejection-record rules for after `figure-out`'s read.",
+        "Standards for reviewing code bugs and state transitions.",
+    ):
+        assert not LOAD_CONDITION.match(good), f"false positive: {good!r}"

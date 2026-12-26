@@ -1,7 +1,7 @@
 # ADR: A new design is picked from prototypes made for the outcome (surfaces v48)
 
 ## Status
-Accepted
+Accepted; amended by 20261225-role-scoped-direction-blocks-and-disclosed-saved-goals: splits the prototype-building paragraph (`PROTOTYPE_PICK`) out of `write-goal` so `figure-out`, `define`, and `design` share it while `write-goal` carries downstream-agent prototype delegation
 
 ## Area
 define / figure-out
@@ -81,8 +81,9 @@ ships as surfaces v48. This repository takes both lines, design and product, int
   possible.
 
 ## Enforced by
-partly — `tests/test_shared_blocks.py` holds the paragraph the same in all four skills,
-`tests/test_drafts_are_unverified.py` holds that the picked one is the direction, and
+partly — `tests/test_shared_blocks.py` holds the paragraph (`PROTOTYPE_PICK`) the same in
+`figure-out`, `define`, and `design` (while `write-goal` keeps downstream-agent prototype
+delegation), `tests/test_drafts_are_unverified.py` holds that the picked one is the direction, and
 `tests/test_principles_skills.py::test_v48_look_and_flow_starter_line_and_upgrade_are_pinned` holds the
 starter line and its upgrade guide. The scenarios of *Evaluation design (a new design is picked from
 prototypes)* in `verification/recipes/figure-out.md` exercise it. Whether the prototypes are equally

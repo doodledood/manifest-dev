@@ -42,5 +42,5 @@ Check: read
 ## Gotchas
 
 - It loads prompt-engineering first; if that skill is missing the review is shallower and should say so.
-- `tests/test_skill_frontmatter.py` and `tests/test_entry_points.py` hold that the skill parses and stays in the declared set. No behavior case measures it.
+- `tests/test_skill_frontmatter.py` and `tests/test_entry_points.py` hold that the skill parses and stays in the declared set. `review` and `principles` were driven in paired 2026-12-25 Slice 2 drives (`verification/recipes/review-pr.md`, in addition to the 2026-12-15 `principles` drives above).
 - Not yet driven: the description phrases, define's prompting gate, review-pr's fleet.

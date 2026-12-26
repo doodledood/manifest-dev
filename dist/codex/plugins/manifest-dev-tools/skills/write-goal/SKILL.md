@@ -36,7 +36,7 @@ What each source owes:
   person's updates leave it; ideas stay ideas, revisable choices stay revisable, and suggestions
   owe nothing.
 
-**Settle gaps.** A reader of the goal alone must know the outcome, how to tell done from not done,
+**Settle gaps.** Resolve contradictions before drafting. A reader of the goal alone must know the outcome, how to tell done from not done,
 scope and exclusions, approval or irreversible boundaries (a PR never grants merge authority), and
 where work stops. Leave open methods and verification techniques where the outcome already states
 what must hold, and invent no numbers for a rough aim. For a gap requiring investigation or not yet
@@ -133,7 +133,8 @@ item, ask the user which to cut before drafting.
 Draft from the list: open with the finished outcome, then preserve each item's exact force in plain
 language (fixed, revisable on evidence, or advisory) with zero IDs, workflow jargon, or source
 pointers — except reference files the result will be held beside, which the goal names and instructs
-the agent to open. Keep guiding purpose, boundary examples, and qualified assumptions. State that
+the agent to open. Concrete commands, skills and artifact names may define success when the source
+requires them. Keep guiding purpose, boundary examples, and qualified assumptions. State that
 done means everything required is seen to hold by agent-chosen evidence plus any source-required
 checks and bounded build work (passing a proxy alone never suffices; material working revisions are
 explained with affected evidence refreshed; supplied continuation dispositions and reopen rules
@@ -148,7 +149,9 @@ testing routine, review step, or destination-supplied policy. Count characters p
 as the standard — reviewing only, drafting nothing — and ask what it would build, its limits, a
 substantially different valid solution it could still choose, and how it would judge done. Then
 supply the sources as text (Manifest file, read text + log path, or quoted settling conversation
-messages), user amendments, and your list (as a claim to check, not truth) and ask it to check for:
+messages), user amendments, and your list (as a claim to check, not truth, and the sources as the
+reference rather than the subject of review) and ask it to work out from the sources what the goal
+owes and check for:
 - dropped or weakened obligations, invented requirements, or flipped hard/working authority;
 - review grades turned into vetoes, erased required approvals, lost disposition authority, advice
   stated as obligation, revived removed scope, or stray source IDs/pointers;

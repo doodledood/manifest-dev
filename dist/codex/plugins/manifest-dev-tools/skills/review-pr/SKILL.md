@@ -19,21 +19,23 @@ and reason reach the case, and its yield does not hold — and hold the work und
 unless a person with authority over it chose the departure: named the line or set it aside, or a
 record or delegation names it. A line that does not cover the case decides nothing. A decision
 record holds while its reasons do, and only its holder, or a delegation from them, sets aside one a
-person holds; a held record binds its reason and the trade-off it settled, not a specific it names
-only as one way to meet them (unless a person plainly chose it), while a rejection or a `Strategy`
-record binds whole. A goal saved in a document written for the project's makers counts as confirmed
-unless marked unconfirmed; a confirmed saved goal changes only on a person's yes to its exact text
-(or their yes to retiring the whole page or feature), while an unconfirmed one is a guess, not a
-covering line. Wherever findings are reported, one that rests on a line names its handle or quote,
-where it lives, and the specific choice it changed, citing only lines read in this session. Where a
-`personal-<area>-principles` skill is available, or this run has found this repository's private
-surfaces — its recorded mode under `~/.manifest-dev/projects/` is `private`, or a line in the
-user's context file names them — read *Personal and private direction* in `setup-project`'s
-`PRIVATE_SURFACES.md` before using either. Any review or output targeting a pull request (including
-the author's own) or another shared or public channel — PR comments and descriptions, commits,
-shared Tickets, Slack, or status pages — enforces only repository-committed direction and never
-cites personal principles, private per-repo surfaces, or local home-directory paths in any form;
-state technical reasoning directly in plain prose instead.
+person holds. A held record binds its reason and the trade-off it settled, not a specific it names
+only as one way to meet them: a run may change that specific while the reason holds, naming the
+record and the reason it kept, unless a person plainly chose it; a rejection or a `Strategy` record
+binds whole. A North Star line informs rather than binds — surface a tension for a person rather
+than treating it as a hard veto. A goal saved in a document written for the project's makers counts
+as confirmed unless marked unconfirmed; a confirmed saved goal changes only on a person's yes to
+its exact text (or their yes to retiring the whole page or feature), while an unconfirmed one is a
+guess, not a covering line. Wherever findings are reported, one that rests on a line names its
+handle or quote, where it lives, and the specific choice it changed, citing only lines read in this
+session. Where a `personal-<area>-principles` skill is available, or this run has found this
+repository's private surfaces — its recorded mode under `~/.manifest-dev/projects/` is `private`,
+or a line in the user's context file names them — read *Personal and private direction* in
+`setup-project`'s `PRIVATE_SURFACES.md` before using either. Any review or output targeting a pull
+request (including the author's own) or another shared or public channel — PR comments and
+descriptions, commits, shared Tickets, Slack, or status pages — enforces only repository-committed
+direction and never cites personal principles, private per-repo surfaces, or local home-directory
+paths in any form; state technical reasoning directly in plain prose instead.
 
 **Inputs.** `pr-url` from the argument or the current branch's upstream PR. `--manifest <path>` switches to **manifest mode** (never auto-discovered from folders): skip the generic fleet and load `references/MANIFEST_MODE.md` to verify only the Manifest contract; without `--manifest`, never read that reference. `--bundle <urls>` and PR-description links (`Depends on #N`, `Stack:`, `Co-changes:`, GitHub PR URLs) supply cross-PR context. Ground every pass in live GitHub state (PR head SHA, prior reviews/comments/replies, open threads, commits, description, linked PRs) and the checkout before deciding.
 
@@ -72,7 +74,7 @@ Post a drafted reply only when, read fresh just before posting, our latest messa
 
 **Caller policy.** In no-manifest mode, assess whether the change fulfills its stated purpose and applicable obligations without demonstrated defects or material quality costs in its supported use and expected maintenance. Pass those claims to each inspection. Grades describe evidence rather than setting the default acceptance condition; publication selects Medium+ findings by default unless the invocation specifies another acceptance or publication policy (including Low — pass both separately to inspection and consolidation). Manifest mode uses the Manifest's current claims and required policies instead. A finding omitted from publication does not thereby become resolved or cease to count against acceptance.
 
-**Reviewer fleet.** No-manifest mode only (skipped in manifest mode). Activate the `review-code` skill on the required dimensions against the review range per `review-code`'s own catalog — retaining each dimension's findings and verdict — including `defect-class` whenever the PR description, commits, or linked issues show the range fixes a defect. Add `review-prompt` when prompts, skills, or agents change. Add `review-design` when the range changes something a person sees and judges (a screen, page, rendered email, or slide — not Markdown prose or prompts), rendered at the head commit in a scratch worktree or matching checkout: open static files, or run the project's documented preview/build only for a PR whose branch lives in this repository or one the caller explicitly trusts, in an environment holding no credentials or tokens; if no render is reachable, report that scope BLOCKED naming what enables it.
+**Reviewer fleet.** No-manifest mode only (skipped in manifest mode). Activate the `review-code` skill on the required dimensions for the change from its `references/` standards against the review range (retaining each dimension's findings and verdict, including `context-file-adherence` when project rules or principles apply and `defect-class` whenever the PR description, commits, or linked issues show the range fixes a defect). Add `review-prompt` when prompts, skills, or agents change. Add `review-design` when the range changes something a person sees and judges (a screen, page, rendered email, or slide — not Markdown prose or prompts), rendered at the head commit in a scratch worktree or matching checkout: open static files, or run the project's documented preview/build only for a PR whose branch lives in this repository or one the caller explicitly trusts, in an environment holding no credentials or tokens; if no render is reachable, report that scope BLOCKED naming what enables it.
 
 **Evidence and scope.** Keep each inspection focused on its standard. Pass binding requirements, explicit exclusions, and permission limits (not author preferences) alongside the code and evidence, and pass only repository-committed project direction and principles — never user-level `personal-<area>-principles`, personal/local context files, or private per-repo surfaces, even when reviewing the author's own PR. The author's explanation or success report does not establish correct behavior.
 
@@ -86,9 +88,9 @@ Post a drafted reply only when, read fresh just before posting, our latest messa
 
 Target voice: *"Empty input skips the null check — `if (input?.value)` at `parser.ts:42` short-circuits before the parse at `parser.ts:47`, so `{}` reaches `parse()` without the guard. Tighten to `if (input?.value != null)`, or move the `parse()` call inside the existing branch."*
 
-**Posting.** Submit all surviving comments from `review-pr-holistic` in one atomic `comment` review. Just before submitting, re-read the PR's comments carrying our marker and drop any comment whose concern one posted since this pass read the PR already raises, so a second invocation running on the same PR at once does not post the same findings twice; name the drops in the cycle summary. In CI or non-interactive contexts, take no approval action.
+**Posting.** Submit all surviving comments from `review-pr-holistic` in one atomic `comment` review. Just before submitting, re-read the PR's comments carrying our marker and drop any comment whose concern one posted since this pass read the PR already raises, so a second invocation running on the same PR at once does not post the same findings twice; name the drops in the cycle summary. In CI or non-interactive contexts, post without waiting for approval.
 
-**Zero comments to post.** Report implementation clean only when required assessments support acceptance, no supported failure or material verification uncertainty remains, no required dimension was BLOCKED, and all our defect threads reached terminal disposition; a holistic prune needs an evidenced disposition, and a publication filter alone cannot clear a failure. Report pending judgment discussion and settled advisory disagreements separately from implementation acceptance (neither changes implementation acceptance, nor counts as unqualified endorsement). Only after clean acceptance in interactive sessions, offer approval showing any retained adverse judgment or material limit — or with none, ask `"Looks good to me. Post as approval on the PR?"`. Submit `approve` (preserving any stated reservation) only on explicit confirmation; decline leaves GitHub untouched. Never submit `request_changes`, repost an unchanged pruned finding, or relax deduplication to force output; advance existing threads even when the code range is empty.
+**Zero comments to post.** Report implementation clean only when required assessments support acceptance, no supported failure or material verification uncertainty remains, no required dimension was BLOCKED, and all our defect threads reached terminal disposition; a holistic prune needs an evidenced disposition, and a publication filter alone cannot clear a failure. Report pending judgment discussion and settled advisory disagreements separately from implementation acceptance (neither changes implementation acceptance, nor counts as unqualified endorsement). Only after clean acceptance in interactive sessions, offer approval showing any retained adverse judgment or material limit — or with none, ask `"Looks good to me. Post as approval on the PR?"`. Submit `approve` (preserving any stated reservation) only on explicit confirmation; decline leaves GitHub untouched. In CI or non-interactive contexts, take no approval action. Never submit `request_changes`, repost an unchanged pruned finding, or relax deduplication to force output; advance existing threads even when the code range is empty.
 
 **Cycle summary.** End every pass with an operator-only summary (never pasted into PR bodies, replies, or approvals). Lead with what the operator must decide or act on: the judgment recommendation, implementation acceptance or blocking findings/missing evidence, and any approval question. Follow concisely with the judgment pass outcome (grounds, limits, settled disagreements, fresh vs carried forward), review context and reviewed range/head (on a same-head re-review, splitting newly surfaced findings from already-covered drops), per-thread dispositions, fleet/manifest results (with BLOCKED missing evidence/authority), holistic prunes/merges/truncations, and concrete PR actions taken.
 
