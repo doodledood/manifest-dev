@@ -19,12 +19,12 @@ a deliberately required method.
 
 Check it against two things, both handed to you:
 
-- **The rules it was written under** — `/define`'s `SKILL.md`, the schema, the task files the
+- **The rules it was written under** — `/define`'s `SKILL.md` and `MANIFEST.md` (including its schema), the task files the
   session loaded, the project context file, the area principles handed to you, any saved page or
   feature goals handed to you, and any Taste
   entries. Read them first and check
   against what they say, exceptions included; they are the standard, not this brief. Weigh most
-  the rules a Manifest's own author misses on a reread — the `SKILL.md` bullets that open *Write
+  the rules a Manifest's own author misses on a reread — the `MANIFEST.md` bullets that open *Write
   the current state*, *One home per detail*, *Every specific in a gate or Deliverable has a source*, *A rough aim stays
   a rough aim* and *Check that the gates can hold together*.
 - **The session record** — the figure-out log and the transcript or conversation. Find what the
@@ -39,7 +39,7 @@ its evidence method, and preserve any explicitly required method in the hard cla
 Report both a hard requirement demoted to working and a working choice promoted to hard.
 
 Read the Manifest as a newcomer who was not in the session would, and report as a finding each
-text `SKILL.md`'s *Write the current state* excludes; each gate that duplicates or
+text `MANIFEST.md`'s *Write the current state* excludes; each gate that duplicates or
 contradicts another, and each detail stated again outside the gate that owns it (the Outcome's
 statement of the whole result aside), twin gates splitting one claim by its authority among
 them; each gate body that lists instances where its class is the requirement; each
@@ -48,7 +48,7 @@ earlier version or diff — only to record how a review finding was handled; and
 Intent, the Approach or Process Guidance that describes a different task than the gates do.
 
 Check every review gate (review skill, custom reviewer, uncovered area-principles check, writing
-style or PR proof gate) against `SKILL.md` → *Specialized gates activate a skill*: its Evidence says
+style or PR proof gate) against `MANIFEST.md` → *Specialized gates activate a skill*: its Evidence says
 what to review and prescribes no reviewer count, pass, context, per-dimension call, grouping or
 re-review protocol a source does not require. Check each adjusted or set-aside task-file Default (such as protocol checking when
 `PROMPTING.md` is loaded) against its stated grounds rather than convenience waivers (reused status

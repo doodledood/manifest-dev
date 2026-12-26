@@ -1,4 +1,4 @@
-/manifest-dev-tools:write-goal
+/manifest-dev:define --goal
 
 Turn this Manifest into a goal:
 

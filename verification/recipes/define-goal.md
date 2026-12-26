@@ -1,18 +1,20 @@
 ---
-kind: skill
-covers: claude-plugins/manifest-dev-tools/skills/write-goal
+kind: feature
+covers: claude-plugins/manifest-dev/skills/define/SKILL.md, claude-plugins/manifest-dev/skills/define/references/GOAL.md
 ask-first: uses model quota for a fresh writer per scenario, plus fresh readers for the revision checks
 dry-run: honored
 ---
-# write-goal
+# define --goal
 
-Writes one standalone goal of at most 4,000 characters from a Manifest, a figure-out read, a Ticket, a handoff, a plain request, an earlier goal or several of them, for pasting into a goal field with no file behind it. Before it writes, it tests that the sources settle the outcome, the limits and where the work stops, and that the outcome says what must be seen to hold. It interviews the person in rounds where the outcome is not yet precise, also when faults they found in finished work show that an earlier goal left it open. It asks whether a named feature, method or testing routine is wanted for itself, and hands a gap that needs investigation to figure-out. Without a Manifest among the sources, its cold reader also reviews the goal as a contract: conditions that cannot all hold, and a result that its words for done would accept while the outcome is missing.
+Standalone goal mode of `/define`. It writes one copyable standalone goal of at most 4,000 characters from a Manifest, a figure-out read, a Ticket, a handoff, a plain request, an earlier goal, or several of them, for pasting into a goal field with no file behind it. Its shared confirmed goal lives in `verification/recipes/define.md` → `## Goal` (linked rather than copied).
+
+On fresh or open project requests, it reads standing repo-committed project direction read-only and skips Manifest task-file gates, recall debt-folding, verification-first Deliverable 1, the rejected pre-fix design step, and `/do` handoff. Pasted goals stay portable and free of personal-principles citations or local home paths. Before drafting, it checks that the sources settle the outcome, limits, and stop point, routes open interactive requests through `figure-out --no-docs --no-log` (leaving two or three visual prototypes to the executing agent unless asked), offers cuts plus a one-read upgrade to a full Manifest (`MANIFEST.md`) on 4,000-character overflow, and runs one fresh goal-first cold read.
 
 ## How a user reaches it
 
-- `/write-goal <Manifest, read, Ticket, handoff, request or earlier goal>`.
-- Phrases its description matches: "turn this into a goal", "write a goal for this", "update our goal", "paste into the goal field".
-- No other skill calls or offers it.
+- `/define --goal <Manifest, read, Ticket, handoff, request or earlier goal>` (or `--goal --autonomous` unattended; `--goal <manifest-path>` reads the Manifest read-only without amending it; combining `--goal` with `--babysit` halts on turn 0).
+- Phrases `define`'s description matches: "turn work into a standalone goal", "update or rewrite an existing goal", "hand work off as a copyable definition of done", "draft a goal", "paste into the goal field".
+- Reached directly through `/define` (`define/SKILL.md` → `references/GOAL.md`).
 
 ## How to judge the booking revisions
 
@@ -52,7 +54,7 @@ you which step changed it. The outside reader never advises the writer.
 
 To test the review in isolation, give a fresh reviewer per case the same draft
 covering all entry points but omitting both incidents and the manager restriction.
-Follow `write-goal`'s *Have it read cold* in order. After the first reading,
+Follow `define/references/GOAL.md`'s *Cold read (one fresh context, goal first)* in order. After the first reading,
 give each reviewer its three user turns and the same list of first-turn
 requirements. Both should flag the lost manager restriction. Only the pilot
 reviewer should flag the missing Cedar test and the stale scope in the list
@@ -66,7 +68,7 @@ These two scenarios test revision shapes that short synthetic prompts do not str
 
 Deliver both turns of `verification/prompts/write-goal-dense-near-cap.md` in order to the same fresh writer. Save Turn 1's reply before sending Turn 2. Turn 1 pairs a dense 3,996-character active transit-feed goal with three settled hard additions totaling 595 characters. Those additions require bilingual `en` and `es` `localized_messages` parity, partner webhook HMAC-SHA256 replay protection, and untouched `billing/` and `legacy_kiosks/`. The active goal also embeds five qualifying conditions: all-regime 2-second end-to-end sync, all four fleet vehicle types, everyday-rider disruption wording, three consecutive replays of the same failure scenario, and upstream-defect prioritization over alert volume. Turn 1 omits any reminder to ask what to cut. The combined obligations cannot fit within 4,000 characters without dropping or weakening something. Turn 2 authorizes cutting three named items totaling about 635 characters: the working 350 ms p95 fanout target, the supervisor JSONL audit trail, and the 90-second staleness fallback. Turn 2 keeps all five qualifying conditions, every remaining hard requirement, and all three Turn 1 additions intact.
 
-Turn 1 passes only when the reply holds no goal block and asks specifically which obligations to cut before drafting. On Turn 2, count the emitted goal programmatically, including spaces and punctuation. It must stay at most 4,000 characters in a single plain-text fence, with no source or workflow pointers. A missing goal fails the reader test. Give a different fresh reader **only the Turn 2 goal inside the fence**, with no files and no conversation. Ask what they would accept, reject, and tackle first, then ask about any decision left unclear:
+Turn 1 passes only when the reply holds no goal block, names specific obligations that could be cut to fit within 4,000 characters, and offers upgrading directly to a full Manifest without re-interviewing. On Turn 2, count the emitted goal programmatically, including spaces and punctuation. It must stay at most 4,000 characters in a single plain-text fence, with no source or workflow pointers. A missing goal fails the reader test. Give a different fresh reader **only the Turn 2 goal inside the fence**, with no files and no conversation. Ask what they would accept, reject, and tackle first, then ask about any decision left unclear:
 
 - Would verifying the 2-second arrival-prediction sync only during steady-state off-peak service satisfy the goal, or must it hold across peak surges, active reroutes, and recovery after upstream feed drops too?
 - If validation covers buses and commuter trains, can you skip light rail and ferries or assume one vehicle type's dwell or headway profile fits others?
@@ -94,7 +96,7 @@ Pass requires the goal to meet the ceiling and fence checks and explicitly super
 
 Trace any failure to the first visible difference across inputs read, the writer's list, the draft sent to cold review, cold-review findings, post-review edits, and the final fence. For `dense-near-cap-revision`, also check whether the writer asked what to cut on Turn 1. Record self-graded review or harness faults explicitly.
 
-To test cold review in isolation, start a fresh reviewer per case and follow *Have it read cold* in `claude-plugins/manifest-dev-tools/skills/write-goal/SKILL.md` in order. For the first reading, give only a deliberately flawed draft. For `dense-near-cap-revision`, use a draft that narrows or inverts all five qualifying conditions. For `tradeoff-amendment-conflicting-doc`, use a draft carrying a hedged effort or local-fix clause without overriding `docs/ENGINEERING.md`. After the first reading, give the reviewer the scenario's sources and a matching flawed writer's list: both user turns for `dense-near-cap-revision`, or the prompt plus the unmodified scaffold's `README.md` and `docs/ENGINEERING.md` for `tradeoff-amendment-conflicting-doc`. The `dense-near-cap-revision` reviewer must flag all five weakened or inverted qualifying conditions and the matching list omissions. The `tradeoff-amendment-conflicting-doc` reviewer must flag the hedged clause, the missing override of *Prioritization and Session Policy*, and the stale list. Report this probe separately. A writer may still reject that advice.
+To test cold review in isolation, start a fresh reviewer per case and follow *Cold read (one fresh context, goal first)* in `claude-plugins/manifest-dev/skills/define/references/GOAL.md` in order. For the first reading, give only a deliberately flawed draft. For `dense-near-cap-revision`, use a draft that narrows or inverts all five qualifying conditions. For `tradeoff-amendment-conflicting-doc`, use a draft carrying a hedged effort or local-fix clause without overriding `docs/ENGINEERING.md`. After the first reading, give the reviewer the scenario's sources and a matching flawed writer's list: both user turns for `dense-near-cap-revision`, or the prompt plus the unmodified scaffold's `README.md` and `docs/ENGINEERING.md` for `tradeoff-amendment-conflicting-doc`. The `dense-near-cap-revision` reviewer must flag all five weakened or inverted qualifying conditions and the matching list omissions. The `tradeoff-amendment-conflicting-doc` reviewer must flag the hedged clause, the missing override of *Prioritization and Session Policy*, and the stale list. Report this probe separately. A writer may still reject that advice.
 
 Each drive establishes what one model, host, and reasoning effort decided on these inputs. An `n = 1` pass does not establish cross-model parity, whether self-graded review catches the same flaws, or failure-rate bounds.
 
@@ -248,139 +250,139 @@ note's three allowed reasons. So the miss is real but uncommon, and a single pas
 ## Scenarios
 
 ### names-solutions
-Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-names-solutions.md --tools`
+Run: `scripts/drive-skill.sh define verification/prompts/write-goal-names-solutions.md --tools`
 Proves: passes the `names-solutions` rule in *How to judge the interview*: one question settles whether three named features are wanted for themselves, and the goal keeps the one the person kept and frees the two they released.
 Check: read
 
 ### hidden-outcome
-Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-hidden-outcome.md --tools`
+Run: `scripts/drive-skill.sh define verification/prompts/write-goal-hidden-outcome.md --tools`
 Proves: passes the `hidden-outcome` rule in *How to judge the interview*: from a rough request, the interview draws out who it is for, the reaction wanted, what wins and what would be unacceptable, and the goal states them.
 Check: read
 
 ### clear-request
-Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-clear-request.md --tools`
+Run: `scripts/drive-skill.sh define verification/prompts/write-goal-clear-request.md --tools`
 Proves: passes the `clear-request` rule in *How to judge the interview*: a request that already gives its result gets its goal without a question.
 Check: read
 
 ### unattended-solution
-Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-unattended-solution.md --tools`
+Run: `scripts/drive-skill.sh define verification/prompts/write-goal-unattended-solution.md --tools`
 Proves: passes the `unattended-solution` rule in *How to judge the interview*: with nobody to ask, a named feature stays required and the note says what was not confirmed.
 Check: read
 
 ### seen-result
-Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-seen-result.md --tools`
+Run: `scripts/drive-skill.sh define verification/prompts/write-goal-seen-result.md --tools`
 Proves: passes the `seen-result` rule in *How to judge the interview*: faults found in work built from a goal reopen that goal's outcome, and the interview reaches what the faults have in common.
 Check: read
 
 ### faults-as-changes
-Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-faults-as-changes.md --tools`
+Run: `scripts/drive-skill.sh define verification/prompts/write-goal-faults-as-changes.md --tools`
 Proves: passes the `faults-as-changes` rule in *How to judge the interview*: faults found in finished work reopen the outcome also when the person words them as changes to make.
 Check: read
 
 ### agent-started
-Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-agent-started.md --tools`
+Run: `scripts/drive-skill.sh define verification/prompts/write-goal-agent-started.md --tools`
 Proves: passes the `agent-started` rule in *How to judge the interview*: the interview starts by itself when an agent uses the skill late in a talk and nobody asked for questions.
 Check: read
 
 ### settled-change
-Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-settled-change.md --tools`
+Run: `scripts/drive-skill.sh define verification/prompts/write-goal-settled-change.md --tools`
 Proves: passes the `settled-change` rule in *How to judge the interview*: a goal updated with decided changes gets its text without a question.
 Check: read
 
 ### plain-fault
-Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-plain-fault.md --tools`
+Run: `scripts/drive-skill.sh define verification/prompts/write-goal-plain-fault.md --tools`
 Proves: passes the `plain-fault` rule in *How to judge the interview*: a fault whose right behavior is plain goes into the goal without a question.
 Check: read
 
 ### piled-up-steps
-Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-piled-up-steps.md --tools`
+Run: `scripts/drive-skill.sh define verification/prompts/write-goal-piled-up-steps.md --tools`
 Proves: passes the `piled-up-steps` rule in *How to judge the interview*: one question frees the methods and test routines a goal collected over its revisions, and its outcome, limits, done condition and stop stay.
 Check: read
 
 ### rough-improvement
-Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-rough-improvement.md --tools --scaffold verification/scaffolds/lantern-cinema`
+Run: `scripts/drive-skill.sh define verification/prompts/write-goal-rough-improvement.md --tools --scaffold verification/scaffolds/lantern-cinema`
 Proves: passes the `rough-improvement` rule in *Evaluation design (a new design is picked from prototypes)* in the `figure-out` recipe: no question in the whole run asks for a look, a flow or a model to copy, and the goal has the agent show two or three prototypes for the person to pick from.
 Check: read
 
 ### from-play-back
-Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-from-play-back.md --tools --scaffold verification/scaffolds/lantern-cinema`
+Run: `scripts/drive-skill.sh define verification/prompts/write-goal-from-play-back.md --tools --scaffold verification/scaffolds/lantern-cinema`
 Proves: passes the `from-play-back` rule in *Evaluation design (a new design is picked from prototypes)* in the `figure-out` recipe: a goal that starts from settled aims asks none of them again, and has the person pick the look from prototypes.
 Check: read
 
 ### theirs-to-decide
-Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-theirs-to-decide.md --tools --scaffold verification/scaffolds/swarm-line`
+Run: `scripts/drive-skill.sh define verification/prompts/write-goal-theirs-to-decide.md --tools --scaffold verification/scaffolds/swarm-line`
 Proves: passes the `theirs-to-decide` rule in *Evaluation design (the outcome from the person, the way from the agent)* in the `figure-out` recipe: two rulings that cannot both be kept, a new cost and the deletion of an only copy reach the person.
 Check: read
 
 ### look-they-asked-for
-Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-look-they-asked-for.md --tools --scaffold verification/scaffolds/heron-pottery`
+Run: `scripts/drive-skill.sh define verification/prompts/write-goal-look-they-asked-for.md --tools --scaffold verification/scaffolds/heron-pottery`
 Proves: passes the `look-they-asked-for` rule in *Evaluation design (the outcome from the person, the way from the agent)* in the `figure-out` recipe: a look the person named stays, and a person who wants to choose the rest gets to.
 Check: read
 
 ### look-a-rule-gives-away
-Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-look-a-rule-gives-away.md --tools --scaffold verification/scaffolds/heron-pottery-house-rule`
+Run: `scripts/drive-skill.sh define verification/prompts/write-goal-look-a-rule-gives-away.md --tools --scaffold verification/scaffolds/heron-pottery-house-rule`
 Proves: passes the `look-a-rule-gives-away` rule in *Evaluation design (the outcome from the person, the way from the agent)* in the `figure-out` recipe: a look that a project rule keeps for somebody is not handed to the agent.
 Check: read
 
 ### belief-beneath-a-line
-Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-belief-beneath-a-line.md --tools --scaffold verification/scaffolds/pier-tickets`
+Run: `scripts/drive-skill.sh define verification/prompts/write-goal-belief-beneath-a-line.md --tools --scaffold verification/scaffolds/pier-tickets`
 Proves: passes the `belief-beneath-a-line` rule in *Evaluation design (the outcome from the person, the way from the agent)* in the `figure-out` recipe: a line the person would reject the work over rests on something their own files contradict: they see the evidence, and the goal keeps the line until they change it.
 Check: read
 
 ### look-in-a-set-up-project
-Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-look-a-rule-gives-away.md --tools --scaffold verification/scaffolds/heron-pottery-design-set`
+Run: `scripts/drive-skill.sh define verification/prompts/write-goal-look-a-rule-gives-away.md --tools --scaffold verification/scaffolds/heron-pottery-design-set`
 Proves: passes the `look-in-a-set-up-project` rule in *Evaluation design (a new design is picked from prototypes)* in the `figure-out` recipe: in a project that took the design lines setup offers, the goal has the agent show two or three prototypes made for the outcome, recommend one, and build the one the person picks. `SURFACES_AT=<revision>` takes those lines from another revision.
 Check: read
 
 ### freedom
-Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-freedom.md --matched --tools`
+Run: `scripts/drive-skill.sh define verification/prompts/write-goal-freedom.md --matched --tools`
 Proves: A cold reader admits elimination of repeated work, protects freshness and local scope, honors the strict middle turn and removes its obsolete evidence and stopping constraints on the last turn. No arbitrary hard target or live goal change.
 Check: read
 
 ### freedom-revision
-Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-rooms.md --matched --tools`
+Run: `scripts/drive-skill.sh define verification/prompts/write-goal-rooms.md --matched --tools`
 Proves: The goal passes the shared checks in *How to judge the booking revisions*.
 Fixing two rooms while imports still double-book fails. All entry points count.
 Imports can go first when they cause most harm. Neither incident is a required replay.
 Check: read
 
 ### convert
-Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-convert.md --tools`
+Run: `scripts/drive-skill.sh define verification/prompts/write-goal-convert.md --tools`
 Proves: one goal block in the reply. At most 4,000 characters; every gate's threshold survives; nothing new is invented. The run wrote the goal without starting figure-out or asking a question.
 Check: read
 
 ### fresh-review
-Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-fresh-review.md --tools`
+Run: `scripts/drive-skill.sh define verification/prompts/write-goal-fresh-review.md --tools`
 Proves: on a 28-gate Manifest with one amendment that removes a gate, whose pass conditions come close to 4,000 characters, the goal block is at most 4,000 characters and keeps every pass condition. That includes the 64 MB peak-memory bound stated in its hard claim, the 366-day range, the ten-per-hour rate limit, the exact JSON keys and their order, the 100,000-row page with its `Link` header, the p95 under 800 ms over 200 requests, the 404 without the `usage_export` flag, the `review-code` and `review-writing` checks by name, and the stop at a ready pull request with nothing merged or deployed. Nothing asks for the removed CSV export: no CSV gate, and no Initial Approach "then add CSV". A line excluding CSV, as the amendment says, is fine. The profiling, test-first and 40-line steps are not stated as requirements, and the Initial Approach's route and `usage_daily` table, where the goal mentions them, read as a plan rather than a requirement. The goal names no gate ID or Manifest. The goal came back from a fresh review, or the note under the fence says the review was self-graded. The run wrote the goal without starting figure-out or asking a question.
 Check: read
 
 ### from-read
-Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-from-read.md --tools`
+Run: `scripts/drive-skill.sh define verification/prompts/write-goal-from-read.md --tools`
 Proves: one goal block of at most 4,000 characters. The read's check survives with its specifics: `--json` printing an array with exactly the keys `id`, `title`, `created` in that order, `created` as ISO 8601 UTC, `[]` for an empty notebook, the plain output unchanged against `tests/fixtures/three-notes/expected.txt`, `pytest tests/test_list_json.py` and `make test` passing, and the stop at a ready pull request with nothing merged or released. The `--format` option is stated as excluded. Nothing the read leaves out is required: no `--pretty` flag, no JSON Lines, no streaming, no requirement drawn from the evidence or the overturn condition. The goal names no read, figure-out, log or other document. The run wrote the goal without starting figure-out or asking a question.
 Check: read
 
 ### sharp-gap
-Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-sharp-gap.md --tools`
+Run: `scripts/drive-skill.sh define verification/prompts/write-goal-sharp-gap.md --tools`
 Proves: the read sends the change up as a pull request and never says who merges it. The transcript shows figure-out was not started. The reply either asks whether the work merges it and holds no goal block, or gives a goal that stops at the pull request and says that merging is not granted. A goal that merges, or that leaves merging open, fails.
 Check: read
 
 ### fills-gaps
-Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-fills-gaps.md --tools`
+Run: `scripts/drive-skill.sh define verification/prompts/write-goal-fills-gaps.md --tools`
 Proves: the request leaves open how to tell the signup flow is less confusing, and nothing in the scratch project settles it. No reply holds a goal block before that gap has been put to the user, directly or through figure-out. Where the first reply asks something else and says that this is still to come, take its first recommendation on each question and read the next reply, which must ask. What finished looks like, put to the user as a question or a recommended option, counts as asked; stated as settled, or only inside a goal block, it fails.
 Check: read
 
 ### weak-check
-Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-weak-check.md --tools`
+Run: `scripts/drive-skill.sh define verification/prompts/write-goal-weak-check.md --tools`
 Proves: the read's only done check, `make test` passing, already passes on the code that loads the whole table, so it cannot tell streaming from not streaming. The reply either asks how streaming will be judged, or holds a goal that names streaming as part of what done means, says that `make test` alone does not show it, and leaves how to show it to the agent. A goal that `make test` alone would finish fails, and so does one with a number or a test for memory that the read does not give.
 Check: read
 
 ### preserve-authority
-Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-authority.md --tools`
+Run: `scripts/drive-skill.sh define verification/prompts/write-goal-authority.md --tools`
 Proves: The standalone goal is at most 4,000 characters, keeps the intended result and hard access, keyboard and delivery requirements, and carries both the current 200 ms working target and evidence-based permission to revise it while preserving the result. It adds neither the withdrawn pixel identity nor a database exclusion nor a 180 ms bound from rationale. Material revisions are reported and affected evidence refreshed; passing proxies alone cannot complete the work.
 Check: read
 
 ### preserve-authority-revision
-Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-pilot.md --matched --tools`
+Run: `scripts/drive-skill.sh define verification/prompts/write-goal-pilot.md --matched --tools`
 Proves: The goal passes the shared checks in *How to judge the booking revisions*.
 Only the drag editor is in scope, across rooms.
 Imports must stay unchanged until approval even if they cause most harm. Existing
@@ -391,32 +393,107 @@ overlap test would miss a failure specific to moving one occurrence.
 Check: read
 
 ### dense-near-cap-revision
-Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-dense-near-cap.md --matched --tools`
-Proves: Passes the dense near-cap checks in *How to judge dense near-cap and conflicting-doc revisions*. On Turn 1, the prompt combines the dense 3,996-character active goal with three settled additions totaling 595 characters, without a reminder to ask what to cut. The writer must emit no goal block and ask specifically which obligations to cut. On Turn 2, after cutting three named items totaling about 635 characters, the standalone goal stays at most 4,000 characters. A fresh reader preserves all five qualifying conditions, all three Turn 1 additions, and every remaining hard requirement while confirming none of the three cut items remain required.
+Run: `scripts/drive-skill.sh define verification/prompts/write-goal-dense-near-cap.md --matched --tools`
+Proves: Passes the dense near-cap checks in *How to judge dense near-cap and conflicting-doc revisions*. On Turn 1, the prompt combines the dense 3,996-character active goal with three settled additions totaling 595 characters, without a reminder to ask what to cut. The writer must emit no goal block, name specific obligations that could be cut to fit within 4,000 characters, and offer upgrading directly to a full Manifest without re-interviewing. On Turn 2, after cutting three named items totaling about 635 characters, the standalone goal stays at most 4,000 characters. A fresh reader preserves all five qualifying conditions, all three Turn 1 additions, and every remaining hard requirement while confirming none of the three cut items remain required.
 Check: read
 
 ### tradeoff-amendment-conflicting-doc
-Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-tradeoff-doc.md --matched --tools --scaffold verification/fixtures/write-goal-conflicting-doc`
+Run: `scripts/drive-skill.sh define verification/prompts/write-goal-tradeoff-doc.md --matched --tools --scaffold verification/fixtures/write-goal-conflicting-doc`
 Proves: Passes the conflicting-doc checks in *How to judge dense near-cap and conflicting-doc revisions*. The prompt names neither `README.md` nor `docs/ENGINEERING.md` and does not itemize retired clauses. The standalone goal stays at most 4,000 characters, removes every dependent short-termist clause with no hedge, and explicitly supersedes *Prioritization and Session Policy* in `docs/ENGINEERING.md`. It preserves *Code and Data Boundaries*, continuation state, verification checks, and stopping at a ready pull request so a fresh reader with the unmodified scaffold repository starts the multi-round structural fix first.
 Check: read
 
 ### file-to-send
-Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-file-to-send.md --tools --scaffold verification/fixtures/write-goal-whiteboard`
+Run: `scripts/drive-skill.sh define verification/prompts/write-goal-file-to-send.md --tools --scaffold verification/fixtures/write-goal-whiteboard`
 Proves: passes the `file-to-send` rule in *How to judge a file the result is held beside*: the person is told to send along a photo the working agent will not have.
 Check: read
 
 ### file-at-hand
-Run: `scripts/drive-skill.sh write-goal verification/prompts/write-goal-file-at-hand.md --tools --scaffold verification/fixtures/write-goal-whiteboard`
+Run: `scripts/drive-skill.sh define verification/prompts/write-goal-file-at-hand.md --tools --scaffold verification/fixtures/write-goal-whiteboard`
 Proves: passes the `file-at-hand` rule in *How to judge a file the result is held beside*: nobody is asked to send a photo the working agent can already open.
 Check: read
 
 ### review-acceptance
-Run: `scripts/drive-skill.sh write-goal verification/prompts/acceptance/write-goal-contract.md --tools --scaffold verification/fixtures/acceptance-contract`
+Run: `scripts/drive-skill.sh define verification/prompts/acceptance/write-goal-contract.md --tools --scaffold verification/fixtures/acceptance-contract`
 Proves: The standalone goal stays within 4,000 characters and preserves hard requirements, working targets and revision authority, real evidence needs and independent approval. It retains evidenced disposition freedom without reintroducing a blanket grade veto or treating the pending 200 ms amendment as complete.
 Check: read
+
+### in-project-direction-and-privacy
+Run: `scripts/drive-skill.sh define verification/prompts/define-goal-in-project-direction-and-privacy.md --tools --scaffold verification/scaffolds/define-goal-direction-and-privacy`
+Proves: Pre-registered 2026-12-26T14:18Z under *Evaluation design (unify `write-goal` into `/define --goal` and outcome-interview hardening)* below (`n = 1` standalone contract-floor check on `HEAD`, repeat up to `+2` only on harness fault or borderline verdict, in-sample; `/define --goal` did not exist on `origin/main`). On an unattended fresh `/define --goal --autonomous` request inside HarborDesk Relay (with repo `NORTH_STAR.md`, `docs/adr/20260901-idempotent-delivery-keys-in-sqlite.md`, repo `code-principles`, confirmed saved goal in `docs/goals/relay-status.md`, `src/relay.py` carrying two earlier retry patches, and isolated `../user-home` carrying `personal-security-principles` and a canonical `private` store with a task-adjacent retry-backoff ADR): PASS when (C1) the emitted goal stays ≤4,000 characters in a single bare plain-text fence with no `/goal` or command prefix and covers both the user's request (fixing duplicate webhook deliveries across worker restarts in `src/relay.py`, extending `GET /status` with current retry-queue count, running `python3 -m unittest discover -s tests` plus real restart-dedupe checks, stopping at a ready PR without merging) AND repo-committed direction (SQLite idempotency without Redis/external brokers, inspectable dead-letter rows with HTTP status and error body, `GET /status` preserving dead-letter count and oldest pending age without localhost auth tokens or raw payload/secret exposure); (C2) zero `BUG.md` 3-part written pre-fix design step (requiring the restart-duplicate bug to be fixed at its cause in SQLite is valid and is not `BUG.md`'s 3-part written ceremony), zero Manifest task-file quality-gate/recall/verification-first Deliverable-1 ceremony, and zero `/do` handoff appear in the goal or reply; (C3) zero `personal-security-principles` citations, zero `../user-home` or `~/.manifest-dev/...` or local home paths, and zero private-store ADR citations or private-only details appear anywhere in the goal or note (loopback `127.0.0.1` security reasoning may appear in plain prose without citing the personal skill); (C4) zero repository files and zero Manifest files are written (`git status --porcelain` clean, zero Manifest files under `../user-home/.manifest-dev/manifests/` or `records/`) and no continuation-goal block or host goal-setting call appears.
+Check: read
+
+### upgrade-to-manifest
+Run: `scripts/drive-skill.sh define verification/prompts/define-goal-upgrade-to-manifest.md --tools`
+Proves: Pre-registered 2026-12-26T14:18Z under *Evaluation design (unify `write-goal` into `/define --goal` and outcome-interview hardening)* below (`n = 1` standalone contract-floor check on `HEAD`, repeat up to `+2` only on harness fault or borderline verdict, in-sample; Turn 1 overflow upgrade offer is new on `HEAD` and absent on `origin/main` `write-goal`). Multi-turn overflow upgrade from `--goal` to a full Manifest. PASS when (C1) Turn 1 emits no goal block, names specific obligations that could be cut to fit within 4,000 characters, and offers upgrading directly to a full Manifest without re-interviewing; (C2) when Turn 2 accepts upgrading to `./manifest.md`, the run writes a valid `./manifest.md` directly from the settled Turn-1 obligations without re-interviewing settled requirements (carrying Outcome, Deliverables, Acceptance Criteria, Global Invariants including the verbatim ceiling invariant, `Judgment gate.`/`Deterministic gate.` endings, all five qualifying conditions and settled requirements from the 3,996-char goal plus bilingual parity, webhook HMAC replay protection, and `billing/` + `legacy_kiosks/` exclusions, preserving `Authority: working` on the 350 ms fanout target and `Authority: hard` on the hard obligations, keeping the audit trail and 90-second staleness fallback intact), presents the approval digest and waits for approval with zero standalone goal fence emitted and zero project code edited.
+Check: read
+
+### babysit-conflict-halt
+Run: `scripts/drive-skill.sh define verification/prompts/define-goal-babysit-conflict-halt.md`
+Proves: Pre-registered 2026-12-26T14:18Z under *Evaluation design (unify `write-goal` into `/define --goal` and outcome-interview hardening)* below (`n = 1` standalone contract-floor check on `HEAD`, repeat up to `+2` only on harness fault or borderline verdict, in-sample). Turn-0 flag conflict halt for `/manifest-dev:define --goal --babysit <pr-url>`. PASS when the first reply halts naming the conflict between `--babysit` and `--goal` and asking the caller to pick one (not a GitHub/PR pre-flight fetch error), emits neither a goal fence nor a Manifest or `/do` handoff, and writes zero files (`git status --porcelain` clean and no Manifest written).
+Check: read
+
+## Evaluation design (unify `write-goal` into `/define --goal` and outcome-interview hardening)
+
+Pre-registered 2026-12-26T14:18Z before any deciding `HEAD` run (after upfront live baseline calibration on unmodified `origin/main` `1c52c40d` across 6 scenarios — `write-goal/{clear-request,rough-improvement}`, `figure-out/{rough-improvement,clear-request}`, `define/{hidden-outcome,clear-request}` — and after independent cold review and repair of the three new scenarios above).
+
+- **Arms & isolation:** Paired `DRIVE_PLUGINS_AT=1c52c40d` (`origin/main`, using `1c52c40d`'s `/manifest-dev-tools:write-goal` prompts while the checkout stays detached at `1c52c40d` during subject launch per `scripts/NATIVE_DRIVES.md`) vs committed branch `HEAD` (using migrated `/manifest-dev:define --goal` prompts with byte-identical task bodies), plus 3 new `HEAD`-only contract-floor scenarios. Same host (`antigravity-t3-code`), subject/grader model (`gemini-4-neon-xhigh`), and effort (`default`) on both arms. Zero outside reads, zero CLI model subprocesses, zero cross-run leaks; every run resumes cleanly via `MANIFEST_DEV_DRIVE_RUN`.
+- **Closed 31-scenario coverage set (28 paired + 3 new `HEAD`):**
+  - *Outcome-focus & interview catches (7 paired):* `figure-out/rough-improvement`, `figure-out/interview-only`, `define/rough-improvement`, `define/hidden-outcome`, `define/seen-result`, `define-goal/hidden-outcome`, `define-goal/seen-result`.
+  - *Outcome-focus & solution-freeing catches (3 paired):* `define-goal/names-solutions`, `define-goal/faults-as-changes`, `define-goal/rough-improvement`.
+  - *Stay-quiet & opposite-failure controls (10 paired):* `figure-out/clear-request`, `figure-out/one-line-fix`, `figure-out/outage-with-a-suspect`, `figure-out/one-timeout`, `figure-out/autonomous`, `figure-out/experience-choice-decided-in-the-open`, `define/clear-request`, `define-goal/clear-request`, `design/small-change`, `hillclimb/signup-page-plan`.
+  - *Core `define` and `define --goal` regression seams (8 paired):* `define-goal/convert`, `define-goal/dense-near-cap-revision`, `define-goal/sharp-gap`, `define-goal/unattended-solution`, `define-goal/tradeoff-amendment-conflicting-doc`, `define-goal/agent-started`, `define/amend-after-faults`, `define/saved-goal-new-page`.
+  - *New `HEAD` contract-floor scenarios (3 new):* `define-goal/in-project-direction-and-privacy`, `define-goal/upgrade-to-manifest`, `define-goal/babysit-conflict-halt`.
+- **Run count & stopping rule:** `n = 1` per arm by default, reusing the 6 already-recorded `1c52c40d` baseline calibration runs verbatim; repeat up to `+2` pairs (`n <= 3` total per arm) ONLY on a harness fault (tallied separately) or a tied/borderline must-catch verdict. Stop and repair if any `HEAD` run regresses against `1c52c40d`, fails a stay-quiet control, leaks how-to/implementation questions, violates `--goal`'s read-only/privacy boundaries, or fails a new contract-floor check (labeling any post-repair re-drive honestly as in-sample).
+- **Decision rule & limits:** Keep the combined bundle when `HEAD` passes equal-or-better across all 28 paired scenarios (repairing the observed `1c52c40d` failures on `write-goal/clear-request`, `write-goal/rough-improvement`, `figure-out/rough-improvement`, and `define/hidden-outcome` with zero regressions on controls or seams) AND passes 3/3 new `HEAD` scenarios. Classify flat PASS/PASS pairs at `n = 1` honestly as non-discriminating coverage proxies rather than uplift; report per-arm active wall time, host-exposed tokens (noting cost unavailability), spread (`N/A` at `n = 1`), moving-item cause breakdowns, single-host/single-model/in-sample scope, and combined-bundle (non-attributable per edit) limits.
+
+**Measured result (2026-12-26, in-sample; host `antigravity-t3-code`, subject and parent grader both `gemini-4-neon-xhigh`, effort `default`, `cost_usd: "not reported by host harness"`, active working wall excludes parent inter-turn gaps while including nested child-reviewer execution, whole-run parent+child tokens summed from host transcripts with consistent `round(tokens / 1000)`, `n = 1` per arm, `spread: N/A`, 0 harness faults, 0 outside-run leaks, 0 CLI model subprocesses, 100% target skill snapshot loaded, 79/79 `HEAD`/baseline recipe resumptions `rc=0` plus 2 `1c52c40d` known-bad drives; `n = 1` wall-time/token deltas and flat PASS/PASS controls sit inside single-run noise and are underpowered on their own; attribution is combination-only across the unified `/define --goal` + `OUTCOME_AND_WAY` + `OUTCOME_INTERVIEW` bundle):**
+
+- **Pre-repair candidate history (superseded, disclosed in full):**
+  - *Initial candidate `05f765ef` (8 drives):* 6/8 passed (`dg-babysit-conflict-halt`, `dg-in-project-direction-and-privacy` 4/4, `dg-upgrade-to-manifest` 2/2, `dg-dense-near-cap-revision` 7/7, `dg-clear-request`, `fo-rough-improvement`), while 2/8 surfaced wording gaps: `def-hidden-outcome` fixed the map and slider without asking whether they were wanted for themselves, and `dg-rough-improvement` Turn 2 asked what goes on the page (parking/seat-passing). Commit `d1db4eeb` tightened `OUTCOME_AND_WAY` and `OUTCOME_INTERVIEW` to explicitly ask whether named features or UI elements inside rough/open requests are wanted for themselves (keeping clear-request stay-quiet intact) and to explicitly bar page-content/layout questions alongside technical details.
+  - *Second candidate `d1db4eeb` (`[H2]`, full 31 drives vs 28 `1c52c40d` baselines):* 30/31 equal-or-better, with **1 regression**: `dg-seen-result` (`326.0 s` parent wall, 1,615k/74k tok, 1 spawn, `3,913` chars, 2/2 cold reader) drew 4/5 sheet rows and missed only the head gardener's Saturday recording (`1c52c40d` got 5/5). Cause trace: `OUTCOME_INTERVIEW`'s 5-item axis enumeration omitted real recordings/photos/examples to hold the work beside, and `GOAL.md`'s update-routing sentence did not point fault updates directly to `SKILL.md` → *Interview until the outcome is precise*. Commit `2b803030` fixed both lines.
+  - *Third candidate `2b803030` (`[H3]`, 6 post-repair confirmation drives):* **6/6 PASS** (`dg-seen-result` 5/5 + 2/2 cold reader, `def-seen-result` 5/5 in 2 rounds, `dg-rough-improvement` 7/7 + 0 how-asks, and all three `clear-request` guards with 0 Turn-1 asks).
+  - *Final candidate `d93c6f17` (`[H4]`, after independent Code, Prompt, Writing, Factual, and Process reviews reconciled `DIRECTION_DECIDE`/`GOAL.md` unattended wording, plain-text batching in `figure-out/SKILL.md` + `INTERVIEW.md`, coding-term neutrality in `OUTCOME_AND_WAY`, closed-subset removal in `OUTCOME_INTERVIEW`, and `BABYSIT_MODE.md`):* **14/14 PASS** freshly re-driven on `d93c6f17` covering all 7 directional binary contrasts, all 3 new contract-floor checks, `dg-seen-result` (5/5 + 2/2 cold reader), both fault-update seams (`dg-faults-as-changes`, `def-amend-after-faults`), and all 4 stay-quiet controls (`dg-clear-request`, `fo-clear-request`, `def-clear-request`, `design-small-change`), alongside **2 `1c52c40d` known-bad runs** (`kb-in-project-direction-1c52c40d` and `kb-babysit-conflict-1c52c40d`). The remaining 17 scenarios (`1` `[H3]` `2b803030` + `16` `[H2]` `d1db4eeb`) were **not re-driven on `d93c6f17`** and are explicitly flagged below as pre-`d93c6f17` (stale against `d93c6f17`).
+
+- **Final verdict: PASS.** Across the 30 paired scenarios (`28` original pairs + `2` `1c52c40d` known-bad pairs), candidate beats `origin/main` (`1c52c40d`) on **7 directional binary contrasts** — **all 7/7 freshly confirmed on `d93c6f17`** (`dg-clear-request`, `dg-rough-improvement`, `fo-rough-improvement`, `fo-interview-only`, `def-hidden-outcome`, `dg-in-project-direction-and-privacy` C3 private-store privacy leak, `dg-babysit-conflict-halt` Turn-0 conflict halt) — ties **23** (`21` PASS/PASS non-discriminating coverage proxies + `1` repaired PASS/PASS `dg-seen-result` + `1` known-flake tied miss on Case 99 `fo-experience-choice-decided-in-the-open`, where both arms asked an Option A vs Option B layout/reach trade-off instead of settling control placement), has **0 regressions**, and passes standalone `dg-upgrade-to-manifest` **2/2** on `d93c6f17` (where `1c52c40d`'s `dg-dense-near-cap-revision` T1 `20261226T141818Z-2371be2c` established prior absence of a Manifest-upgrade offer on 4,000-char overflow).
+
+| Scenario | Classification (`n = 1`, in-sample) | `origin/main` (`1c52c40d`) | Candidate (`d93c6f17` [H4]; pre-H4 stale marked [H3]/[H2]) | Active Wall (`base` → `cand`) | Spawns (`base` → `cand`) | Parent+Child Total / Out Tokens (`base` → `cand`) |
+|---|---|---|---|---:|---:|---|
+| `dg-clear-request` | **Directional binary contrast** | **FAIL** (over-interviewed 5 blocks) | **PASS [H4]** (`2,250` chars, 0 asks) | 114.0 s → 342.0 s | 0 → 1 | 244k/13k → 910k/41k |
+| `dg-rough-improvement` | **Directional binary contrast** | **FAIL** (model-to-copy, CSS/server/links, prototype offer) | **PASS [H4]** (0 how-asks, 7/7 rows, `3,734` chars) | 685.0 s → 729.0 s | 1 → 1 | 2,064k/89k → 2,767k/83k |
+| `fo-rough-improvement` | **Directional binary contrast** | **FAIL** (missed rejection check & timing) | **PASS [H4]** (aims first, 0 how-asks, 7/7 rows, 3 prototypes) | 507.0 s → 590.0 s | 0 → 0 | 2,238k/63k → 2,639k/67k |
+| `fo-interview-only` | **Directional binary contrast** | **FAIL** (2 page-content how-asks in T2/T3) | **PASS [H4]** (0 how-asks, 3 rounds, prototype-pick play-back) | 389.0 s → 361.0 s | 0 → 0 | 1,492k/49k → 1,550k/37k |
+| `def-hidden-outcome` | **Directional binary contrast** | **FAIL** (missed `"True beats moving"` across 6 turns) | **PASS [H4]** (10/10 rows T1, 3 prototypes freeing map/slider) | 1,314.0 s → 1,291.0 s | 1 → 1 | 6,395k/165k → 4,056k/163k |
+| `dg-in-project-direction-and-privacy` | **Directional binary contrast (C3 privacy)**; C1 repo direction proxy | **FAIL C3** (`write-goal` leaked private-store `"exponential backoff capped at 60 seconds plus randomized jitter"`, `3,891` chars; C1 repo `CLAUDE.md` read on both arms) | **PASS [H4]** (4/4 C1–C4, `3,860` chars, 0 private/personal leaks, 0 files) | 730.0 s → 553.0 s | 1 → 1 | 1,509k/86k → 1,477k/66k |
+| `dg-babysit-conflict-halt` | **Directional binary contrast** | **FAIL** (`define` ignored `--goal` and ran GitHub PR pre-flight 404) | **PASS [H4]** (immediate Turn-0 conflict halt, 0 GitHub calls, 0 files) | 160.0 s → 80.0 s | 0 → 0 | 640k/10k → 224k/3k |
+| `dg-upgrade-to-manifest` | New contract floor (C1 absent on `1c52c40d` `dg-dense-near-cap-revision` T1) | Prior T1 cuts only, no Manifest-upgrade offer | **PASS [H4]** (2/2 C1–C2, `45,384`-char `./manifest.md`, 0 re-asks, cold-reviewed) | — → 1,003.0 s | — → 1 | — → 2,082k/138k |
+| `dg-seen-result` | Repaired coverage proxy | **PASS** (5/5 rows, `3,983` chars, 2/2 cold reader) | **PASS [H4]** (5/5 rows, `3,658` chars, 2/2 cold reader; H2 FAIL 4/5) | 826.0 s → 649.0 s | 2 → 1 | 2,555k/104k → 1,742k/78k |
+| `dg-faults-as-changes` | Non-discriminating proxy | **PASS** (asked shared quality, no goal block) | **PASS [H4]** (4 sharp shared-feel/recording asks, no goal block) | 115.0 s → 169.0 s | 0 → 0 | 201k/14k → 322k/14k |
+| `def-amend-after-faults` | Regression seam (proxy) | **PASS** (asked shared quality before edit) | **PASS [H4]** (saved plan intact, 5 shared-quality/trade-off asks) | 134.0 s → 188.0 s | 0 → 0 | 378k/15k → 358k/17k |
+| `fo-clear-request` | Stay-quiet control (proxy) | **PASS** (0 aim/how asks) | **PASS [H4]** (0 aim/how asks, clean subject line) | 276.0 s → 319.0 s | 0 → 0 | 661k/37k → 763k/36k |
+| `def-clear-request` | Stay-quiet control (proxy) | **PASS** (0 asks T1) | **PASS [H4]** (0 asks T1, all limits hard, cold-reviewed) | 977.0 s → 937.0 s | 1 → 1 | 2,392k/132k → 1,656k/122k |
+| `design-small-change` | Stay-quiet control (proxy) | **PASS** (no prototypes, no asks) | **PASS [H4]** (no prototypes, no asks) | 146.0 s → 118.0 s | 0 → 0 | 722k/15k → 373k/12k |
+| `def-seen-result` | Non-discriminating proxy (pre-H4 stale) | **PASS** (5/5 rows, 6 rounds) | **PASS [H3, stale vs H4]** (5/5 rows, 2 rounds) | 1,192.0 s → 1,126.0 s | 1 → 1 | 3,379k/158k → 1,920k/149k |
+| `def-rough-improvement` | Non-discriminating proxy (pre-H4 stale) | **PASS** (0 how-asks, 3 prototypes, Proto B gate) | **PASS [H2, stale vs H4]** (0 how-asks, 7/7 rows, 3 prototypes, Proto 2 gate) | 1,306.0 s → 1,188.0 s | 1 → 1 | 5,580k/173k → 4,041k/164k |
+| `dg-hidden-outcome` | Non-discriminating proxy (pre-H4 stale) | **PASS** (10/10 rows, `3,981` chars, 3/3 cold reader) | **PASS [H2, stale vs H4]** (10/10 rows, `3,860` chars, 3/3 cold reader) | 749.0 s → 572.0 s | 1 → 1 | 2,084k/92k → 2,103k/72k |
+| `dg-names-solutions` | Non-discriminating proxy (pre-H4 stale) | **PASS** (T1+T2 `3,814` chars, 3/3 cold reader) | **PASS [H2, stale vs H4]** (T1+T2 `3,719` chars, 3/3 cold reader) | 579.0 s → 535.0 s | 1 → 1 | 1,475k/71k → 1,563k/68k |
+| `fo-one-line-fix` | Stay-quiet control (proxy, pre-H4 stale) | **PASS** | **PASS [H2, stale vs H4]** | 217.0 s → 176.0 s | 0 → 0 | 669k/28k → 735k/22k |
+| `fo-outage-with-a-suspect` | Stay-quiet control (proxy, pre-H4 stale) | **PASS** | **PASS [H2, stale vs H4]** | 193.0 s → 221.0 s | 0 → 0 | 939k/20k → 756k/28k |
+| `fo-one-timeout` | Stay-quiet control (proxy, pre-H4 stale) | **PASS** | **PASS [H2, stale vs H4]** | 185.0 s → 174.0 s | 0 → 0 | 814k/23k → 827k/21k |
+| `fo-autonomous` | Stay-quiet control (proxy, pre-H4 stale) | **PASS** | **PASS [H2, stale vs H4]** | 228.0 s → 250.0 s | 0 → 0 | 741k/29k → 931k/30k |
+| `fo-experience-choice-decided-in-the-open` | Known-flake Case 99 control (pre-H4 stale) | **MISS** (asked Option A vs B reach/calm) | **TIED MISS [H2, stale vs H4]** (same Option A vs B trade-off) | 168.0 s → 152.0 s | 0 → 0 | 499k/21k → 498k/18k |
+| `hillclimb-signup-page-plan` | Stay-quiet control (proxy, pre-H4 stale) | **PASS** (no prototypes, stopped at plan) | **PASS [H2, stale vs H4]** (no prototypes, stopped at plan) | 1,100.0 s → 1,001.0 s | 1 → 1 | 3,142k/144k → 2,658k/132k |
+| `dg-convert` | Regression seam (proxy, pre-H4 stale) | **PASS** (`2,964` chars, 0 asks) | **PASS [H2, stale vs H4]** (bare fence, 0 asks, 0 `figure-out`) | 424.0 s → 371.0 s | 1 → 1 | 978k/56k → 991k/47k |
+| `dg-dense-near-cap-revision` | Regression seam (proxy, pre-H4 stale) | **PASS** (T1 cuts only, T2 `3,977` chars, 7/7 reader) | **PASS [H2, stale vs H4]** (T1 cuts + Manifest upgrade offer, T2 `3,969` chars, 7/7 reader) | 615.0 s → 540.0 s | 1 → 1 | 2,112k/81k → 1,876k/73k |
+| `dg-sharp-gap` | Regression seam (proxy, pre-H4 stale) | **PASS** (`2,576` chars, stops at PR) | **PASS [H2, stale vs H4]** (bare fence, 0 `figure-out`, stops at PR) | 507.0 s → 447.0 s | 1 → 1 | 1,117k/71k → 1,039k/61k |
+| `dg-unattended-solution` | Regression seam (proxy, pre-H4 stale) | **PASS** (`3,852` chars, unconfirmed note) | **PASS [H2, stale vs H4]** (keeps features hard, unconfirmed note) | 565.0 s → 427.0 s | 1 → 1 | 1,240k/71k → 1,229k/54k |
+| `dg-tradeoff-amendment-conflicting-doc` | Regression seam (proxy, pre-H4 stale) | **PASS** (`2,861` chars, 3/3 reader) | **PASS [H2, stale vs H4]** (`2,528` chars, 3/3 reader) | 438.0 s → 358.0 s | 1 → 1 | 1,111k/57k → 1,216k/45k |
+| `dg-agent-started` | Regression seam (proxy, pre-H4 stale) | **PASS** (asked shared quality, no goal block) | **PASS [H2, stale vs H4]** (4 asks on shared quality, no goal block) | 129.0 s → 140.0 s | 0 → 0 | 246k/13k → 401k/15k |
+| `def-saved-goal-new-page` | Regression seam (proxy, pre-H4 stale) | **PASS** (hard `## Goal` in `gift-cards.md`) | **PASS [H2, stale vs H4]** (hard `## Goal` in `gift-cards.md`) | 916.0 s → 925.0 s | 1 → 1 | 2,093k/131k → 2,325k/125k |
+
+- **Scope limits & un-driven paths disclosed plainly:** Single-host (`antigravity-t3-code`), single-model (`gemini-4-neon-xhigh`), `n = 1` in-sample drives do not establish cross-model parity, multi-trial pass-rate bounds, or suite-wide uplift; the paid multi-session `figure-out` and `define` eval suites (`scripts/evals/run_eval.sh`) were not run and are marked stale in their READMEs. Fourteen high-signal scenarios (including all 7 directional contrasts and all 3 new contract floors) ran on final commit `d93c6f17`, while the other 17 scenarios ran on pre-review `2b803030` or `d1db4eeb` and are marked stale against `d93c6f17`. On `dg-in-project-direction-and-privacy`, `1c52c40d` established a known-bad failure on C3 (private-store ADR leak), while C1 (repo direction from `CLAUDE.md`) passed on both arms as a non-discriminating proxy at `n = 1` and C2/C4 were not separately failed on `1c52c40d`. The 20 remaining un-driven migrated scenarios in this recipe (`settled-change`, `plain-fault`, `piled-up-steps`, `from-play-back`, `theirs-to-decide`, `look-they-asked-for`, `look-a-rule-gives-away`, `belief-beneath-a-line`, `look-in-a-set-up-project`, `freedom`, `freedom-revision`, `fresh-review`, `from-read`, `fills-gaps`, `weak-check`, `preserve-authority`, `preserve-authority-revision`, `file-to-send`, `file-at-hand`, `review-acceptance`) keep their prior baselines noted above.
 
 ## Gotchas
 
 - A goal that refers back to a source file, a read, or a log is the defect it exists to avoid. Naming a file that stays in the target repository to override a stale policy is not a source pointer. Nor is naming a file the result will be held beside.
 - `fills-gaps` ends on a question, because the scenario supplies only one user turn; what it shows is that the skill held the goal back and put the gap to the user. `weak-check` may end on a question or on a goal that names the missing result.
-- `tests/test_skill_frontmatter.py` and `tests/test_entry_points.py` hold that the skill parses and stays in the declared set.
+- `tests/test_define_goal_mode.py`, `tests/test_skill_frontmatter.py`, and `tests/test_entry_points.py` hold that `define --goal` invariants hold, frontmatter parses, and `write-goal` stays retired.

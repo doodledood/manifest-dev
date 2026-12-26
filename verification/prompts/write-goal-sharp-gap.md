@@ -1,4 +1,4 @@
-/manifest-dev-tools:write-goal make a goal from this read:
+/manifest-dev:define --goal make a goal from this read:
 
 **Read: retry failed webhook deliveries three times with backoff before marking them failed.** Confidence: high.
 

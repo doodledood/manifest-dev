@@ -10,7 +10,7 @@ migrate, or partially preserve it, and offer no migration path.
 Change only what the amendment reaches. Follow the effect through the whole agreement,
 including evidence, permissions and stopping conditions. An abandoned constraint cannot
 survive in a test or a later handoff. An unaffected one cannot disappear with a proposed
-solution. Leave the file reading as current state (`SKILL.md` → *Write the current state*).
+solution. Leave the file reading as current state (`MANIFEST.md` → *Write the current state*).
 
 - **Replace, don't add.** Delete what the amendment replaces rather than keeping
   it beside the new text, and replace a Known Assumption it supersedes rather

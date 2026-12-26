@@ -1,7 +1,7 @@
 # ADR: The interview can be had alone, and it is reached through figure-out
 
 ## Status
-Accepted
+Accepted; amended by 20261226-unify-write-goal-into-define-goal-and-move-outcome-interview-into-figure-out: `OUTCOME_INTERVIEW` moves from `figure-out/references/INTERVIEW.md` into `figure-out/SKILL.md` beside `define/SKILL.md`, while `INTERVIEW.md` keeps the interview-only overrides and `write-goal` is retired into `/define --goal`
 
 ## Area
 figure-out
@@ -46,8 +46,8 @@ ended in a report on its findings.
 - Someone who looks for an interview skill by name does not find one.
 
 ## Enforced by
-partly — `tests/test_shared_blocks.py` holds the interview text the same in all three places. The
-`interview-only` and `from-play-back` scenarios in the `figure-out`, `define` and `write-goal`
+partly — `tests/test_shared_blocks.py` holds the interview text (`OUTCOME_INTERVIEW`) the same in `figure-out/SKILL.md` and `define/SKILL.md` while `figure-out/references/INTERVIEW.md` defers to `figure-out/SKILL.md`. The
+`interview-only` and `from-play-back` scenarios in the `figure-out`, `define` and `define-goal`
 recipes exercise the rest, and whether a request is for the interview alone stays judgment.
 
 ## Source

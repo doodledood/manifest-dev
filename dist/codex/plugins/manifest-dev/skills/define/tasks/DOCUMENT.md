@@ -18,7 +18,7 @@ finding here.
 | Scope clarity | — | What's covered and what's not stated explicitly |
 
 The style claim names the readers and use it serves. Evidence activates `review-writing`
-with `register=docs`, that claim and any deliberately required policy, as `SKILL.md` →
+with `register=docs`, that claim and any deliberately required policy, as `../references/MANIFEST.md` →
 *Specialized gates activate a skill* says. Reviewer standards and the shared prose floor stay
 with the skill; findings supply evidence for the claim. It is a Judgment Gate.
 

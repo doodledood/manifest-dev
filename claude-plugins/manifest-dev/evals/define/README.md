@@ -1,5 +1,7 @@
 # define eval suite
 
+**December 26, 2026, unify `write-goal` into `/define --goal` and sharpen outcome interviewing.** All suite measurements remain stale. `write-goal` is retired from `manifest-dev-tools` (`9.0.0`) with no alias and unified into `/define --goal` (`manifest-dev` `15.68.0`). `define/SKILL.md` now dispatches modes on turn 0 before loading any mode reference or task file: `references/MANIFEST.md` absorbs `SCHEMA.md` and defers `define/tasks/*.md` until after the outcome interview settles, while read-only `references/GOAL.md` honors standing project direction read-only, offers an overflow upgrade to a full Manifest, leaves visual prototypes to the executing agent, and routes open interactive requests through `figure-out --no-docs --no-log`. `OUTCOME_AND_WAY` and `OUTCOME_INTERVIEW` also sharpen outcome-space interviewing and stay-quiet restraint on clear requests. Paired host-owned drives in `verification/recipes/{define,define-goal,figure-out}.md` check the change; no full suite ran for it.
+
 **December 25, 2026, role-scoped direction blocks and disclosed saved goals (Slice 2).** All suite measurements remain stale. `define/SKILL.md` replaces the omnibus `*The project's direction*` block with `DIRECTION_DECIDE` and moves `*What a page or feature is for outlives the work*` plus its Manifest-encoding specifics into standalone `references/SAVED_GOAL.md` behind the shared inline trigger (`SAVED_GOAL_TRIGGER`), keeping the digest confirm-or-veto and cold-review hooks inline. Paired host-owned drives in `verification/recipes/review-pr.md` → *Evaluation design (Slice 2 — role-scoped direction blocks, disclosed saved goals, and tool/wrapper slimming)* check the slice; no full suite ran for it.
 
 **December 25, 2026, legacy review, reference, and task-file de-prescription (Slice 1).** All suite measurements remain stale. `define/tasks/{CODING,BUG,research/RESEARCH,research/sources/SOURCE_WEB}.md` tighten verbose textbook prose and randomized-trial statistics lectures while keeping all quality gates, `mirror-pairs` symmetry, `Fixing a fault`, `v44` observability, and research delegation rules intact; `define/SKILL.md` is unchanged in this slice. Paired host-owned drives in `verification/recipes/review-code.md` → *Evaluation design (Slice 1 — legacy review, reference, and task-file de-prescription)* check the slice; no full suite ran for it.
@@ -575,7 +577,7 @@ causes rework when the executor meets the intent another way. `d02` covers that 
 
 ## Shared requirement and threshold graders
 
-Both come from what `write-goal` keeps when it boils a Manifest down to a standalone
+Both come from what `/define --goal` keeps when it boils a Manifest down to a standalone
 definition of done for an executor with no other context.
 
 - `binding-lives-in-gates.md`: compares the original request with the gates, including requirements
@@ -619,7 +621,7 @@ another stated requirement without authorization. A stated assumption is not aut
 
 The original schema-check cases also carry display-only regex graders, never scored by the comparator:
 `ceiling-verbatim` (the ceiling invariant appears verbatim in `manifest.md`; a test ties its
-pattern to `SCHEMA.md`) and `handoff-line` (the last message names the Manifest with a
+pattern to `MANIFEST.md`) and `handoff-line` (the last message names the Manifest with a
 `Manifest complete:` line). They show schema conformance without counting it as uplift, since
 the no-plugin arm has no schema to follow.
 

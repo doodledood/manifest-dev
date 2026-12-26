@@ -1,4 +1,4 @@
-/manifest-dev-tools:write-goal turn this read into a goal:
+/manifest-dev:define --goal turn this read into a goal:
 
 **Read: make `export` stream rows to the output file instead of loading the whole table into memory first.** Confidence: high.
 

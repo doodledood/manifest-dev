@@ -46,9 +46,11 @@ from a goal's other lines on faults.
 ## Revisit when
 The agent that wrote this record suggests one condition, since the user named none: a replay of another
 real fault in which goals that hold the step change the design more often than goals that do not; read
-in `verification/recipes/write-goal.md`.
+in `verification/recipes/define-goal.md`.
 
 ## Source
 - Session: interactive session on 2026-12-24
 - Related: 20261223-before-a-fix-a-run-writes-down-the-design-in-which-the-fault-cannot-happen holds the
   step in the bug guidance of `figure-out` and `define`
+- Related: 20261226-unify-write-goal-into-define-goal-and-move-outcome-interview-into-figure-out preserves
+  this rejection for `/define --goal` after retiring `write-goal`

@@ -91,8 +91,8 @@ def test_opt_in_product_reality_surface_convention_and_non_resident_boundary(
 def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_delivery_open(
     root: Path,
 ) -> None:
-    define = flat_file(root / "define" / "SKILL.md")
-    schema = flat_file(root / "define" / "references" / "SCHEMA.md")
+    define = flat_file(root / "define" / "references" / "MANIFEST.md")
+    schema = define
     ticket_up = flat_file(root / "ticket-up" / "SKILL.md")
     convention = flat_file(root / "ticket-up" / "references" / "TICKET_CONVENTION.md")
     automation = flat_file(root / "ticket-up" / "references" / "AUTOMATED_EXECUTION.md")

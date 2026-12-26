@@ -67,7 +67,7 @@ Deterministic gate.
 
 ## Cross-repo gates
 
-Cross-repo verification often depends on prerequisites the user controls ("all PRs deployed to staging"). Such a criterion stays an AC, as `SCHEMA.md` → *Verdicts* says of every criterion that waits on outside action, and its Evidence names the prerequisite, so an evaluation that cannot reach it can report the wait and what is pending.
+Cross-repo verification often depends on prerequisites the user controls ("all PRs deployed to staging"). Such a criterion stays an AC, as `MANIFEST.md` → *Verdicts* says of every criterion that waits on outside action, and its Evidence names the prerequisite, so an evaluation that cannot reach it can report the wait and what is pending.
 
 The path map lives in `Repos:` and is put to use by the Process Guidance entry above. It is never part of a gate's own text, and changes no gate's threshold.
 

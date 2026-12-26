@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 EVALS = ROOT / "claude-plugins/manifest-dev/evals/define"
-SCHEMA = ROOT / "claude-plugins/manifest-dev/skills/define/references/SCHEMA.md"
+SCHEMA = ROOT / "claude-plugins/manifest-dev/skills/define/references/MANIFEST.md"
 
 
 def generated() -> dict[Path, str]:

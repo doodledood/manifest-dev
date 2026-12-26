@@ -368,9 +368,9 @@ def test_no_repo_writes_and_private_mode_guarded_across_all_writers() -> None:
             "ticket-up/references/AUTHORITY.md",
             "PRIVATE_SURFACES.md`) is `no-repo-writes`",
         ),
-        ("define/SKILL.md", "For a project not opted out via `mode.md`"),
+        ("define/references/MANIFEST.md", "For a project not opted out via `mode.md`"),
         (
-            "define/SKILL.md",
+            "define/references/MANIFEST.md",
             "skip editing repository-committed records' `Enforced by` lines",
         ),
         (

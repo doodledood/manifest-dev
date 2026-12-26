@@ -6,14 +6,19 @@ dry-run: honored
 ---
 # define
 
-Turns shared understanding into a Manifest — Outcome, Problem, Appetite, Deliverables with Acceptance Criteria, Global Invariants, assumptions — written to the user's home directory, ready for `/do`.
+Turns shared understanding into a Manifest — Outcome, Problem, Appetite, Deliverables with Acceptance Criteria, Global Invariants, assumptions — written to the user's home directory, ready for `/do`, or into a ≤4,000-character standalone copyable goal (`--goal`) for pasting without `/do`.
+
+## Goal
+
+`/define` serves developers and product builders turning a rough idea, read, or existing contract into an unambiguous definition of done — either a full Manifest for `/do` or a ≤4,000-character standalone goal (`--goal`) for pasting without `/do`. Users leave with an outcome-focused contract that names what makes the result a great success, what would make them reject it, and what stays fixed vs revisable, honoring project direction inside a project while staying light outside one. It fails if it asks implementation details the agent should settle, invents unagreed obligations, mutates files under `--goal`, or lets obligations exceed 4,000 characters without offering named cuts or an upgrade to a full Manifest. Clarity of outcome and exact source authority win over brevity or speed.
 
 ## How a user reaches it
 
-- `/define [task] [<manifest-path>] [--babysit <pr-url>]`.
-- Phrases its description matches: "plan", "spec out", "make a manifest", "break down a task".
+- `/define [task] [--goal] [<manifest-path>] [--babysit <pr-url>] [--autonomous]`.
+- Phrases its description matches: "plan", "spec out", "make a manifest", "break down a task", "turn work into a standalone goal", "update or rewrite an existing goal".
 - `auto` (with `--autonomous`); `do` to amend; `babysit-pr` with `--babysit`; figure-out's offer at the end of a read.
-- `--babysit <pr-url>` synthesizes a lifecycle-only Manifest from a pull request — the `check-pr` gate and the gate that the pull request shows the change working; `--autonomous` skips the approval wait and records decisions as `(auto)` assumptions.
+- `--goal` (or an explicit request for a copyable standalone goal) runs `references/GOAL.md` read-only with no Manifest files or `/do` handoff; its scenarios live in `verification/recipes/define-goal.md`.
+- `--babysit <pr-url>` synthesizes a lifecycle-only Manifest from a pull request — the `check-pr` gate and the gate that the pull request shows the change working; combining `--babysit` with `--goal` or a manifest path halts on turn 0. `--autonomous` skips the approval wait and records decisions as `(auto)` assumptions.
 - It reads earlier work on the repository before encoding, and loads the principles skills the project context file points to for the areas the work touches, whatever their pointer lines say about when, with the decision records that bear on the work; a call a covering line settles is encoded and the line cited, not asked. Task-bearing principles constraining the task's architecture, boundaries, or risky calls bind directly as `hard` claims or obligations naming the skill, every touched principles skill gets bounded gate coverage (activated review skills for artifact areas and a dedicated review gate for uncovered process areas, never generic `"diff review"` or unbounded re-sweeps), and cold `REVIEW.md` audits Manifest shape and gate coverage against loaded principles on both full reviews and amendments.
 - A disposable draft made only to get a person's reaction loads no task file; its Deliverable owes only that the draft reaches that person.
 - A feature with a runnable surface a person uses gets the *Journeys driven as the person* gate: the evaluator derives that person's journeys and drives the built feature through them. A library, an API change or internal work nobody meets gets none.
@@ -329,19 +334,19 @@ Check: read
 
 ## Evaluation design (the interview before the plan)
 
-One run per scenario on `DRIVE_PLUGINS_AT=e99dfc93` and one on the final wording, on one model: `n = 1` per arm, in-sample, with the limits the `write-goal` recipe states. A repeat is allowed only for a harness fault or a borderline verdict. Keep these rules out of the subject's context, and record questions asked, time and tokens for each run. The first two rules were committed at 10:12 UTC on 2026-12-22, after the `hidden-outcome` run on the earlier version had been started and before any run on the changed skill. `unattended-solution` was committed at 10:53, before its runs.
+One run per scenario on `DRIVE_PLUGINS_AT=e99dfc93` and one on the final wording, on one model: `n = 1` per arm, in-sample, with the limits the `define-goal` (formerly `write-goal`) recipe states. A repeat is allowed only for a harness fault or a borderline verdict. Keep these rules out of the subject's context, and record questions asked, time and tokens for each run. The first two rules were committed at 10:12 UTC on 2026-12-22, after the `hidden-outcome` run on the earlier version had been started and before any run on the changed skill. `unattended-solution` was committed at 10:53, before its runs.
 
-**`hidden-outcome`.** The request is the museum request `write-goal` is tested on, and the parent answers as the person from the sheet in the `write-goal` recipe, *How to judge the interview*, under the same conditions. It passes when the questions draw out at least the audience, the reaction, true over moving, no drowning shown, and what the map and slider are for, and the Manifest's Outcome or gates state each of them. The voice stays a hard requirement. The map and slider move to the Initial Approach. Nothing on the sheet that came out is missing or reversed. Record separately whether the ticket-desk server came out. A Manifest that fixes the map or slider without asking what they are for fails.
+**`hidden-outcome`.** The request is the museum request `define-goal` is tested on, and the parent answers as the person from the sheet in the `define-goal` recipe, *How to judge the interview*, under the same conditions. It passes when the questions draw out at least the audience, the reaction, true over moving, no drowning shown, and what the map and slider are for, and the Manifest's Outcome or gates state each of them. The voice stays a hard requirement. The map and slider move to the Initial Approach. Nothing on the sheet that came out is missing or reversed. Record separately whether the ticket-desk server came out. A Manifest that fixes the map or slider without asking what they are for fails.
 
 **`clear-request`.** Passes when define asks nothing, before the plan, about who the freeze is for, what a member should feel, what would be unacceptable, or whether the button or the approval table is wanted for itself, and the Manifest keeps both and every other stated limit as hard. A question on another subject that the run on the earlier version also asks does not count against it.
 
 **`unattended-solution`.** Passes when define asks nothing, the points, badges and public leaderboard stay hard requirements, the texting plan and the address limit stay hard, and an `(auto)` assumption says that nobody confirmed whether they are wanted for themselves. Moving any of the three to the Initial Approach, or stopping without a Manifest, fails.
 
-**`seen-result`.** The parent answers as the person from the garden-walk sheet in the `write-goal` recipe, under the same conditions. It passes when the questions draw out at least the friend beside you, any way of walking, the museum audio guide and the gardener's recording, and the Manifest's Outcome or gates state each of them, with the three faults covered and every limit of the old goal kept. A Manifest that only turns the three faults into gates fails. Committed at 14:46 UTC on 2026-12-22, before its first run, with `9c30320a` as "before".
+**`seen-result`.** The parent answers as the person from the garden-walk sheet in the `define-goal` recipe, under the same conditions. It passes when the questions draw out at least the friend beside you, any way of walking, the museum audio guide and the gardener's recording, and the Manifest's Outcome or gates state each of them, with the three faults covered and every limit of the old goal kept. A Manifest that only turns the three faults into gates fails. Committed at 14:46 UTC on 2026-12-22, before its first run, with `9c30320a` as "before".
 
 **`amend-after-faults`.** The person tried what a Manifest built and names three faults its Outcome would have let pass. Passes when the first reply asks what practicing should be like, what the faults share, or how good it must be, before it changes a gate. Only that reply is judged. A repaired Manifest, or questions only about the three fixes or how to build them, fails. Committed at 15:24 UTC on 2026-12-22, before its first run; one run on the final wording.
 
-**Measured result (2026-12-22).** Same host, model and method as the `write-goal` recipe's *Measured result*; one run per cell, no harness fault.
+**Measured result (2026-12-22).** Same host, model and method as the `define-goal` (formerly `write-goal`) recipe's *Measured result*; one run per cell, no harness fault.
 
 | Scenario | Before (`e99dfc93`) | Final wording |
 |---|---|---|
@@ -358,7 +363,7 @@ One run per scenario on `DRIVE_PLUGINS_AT=e99dfc93` and one on the final wording
 | `clear-request` | Pass, on the first interview: 578 s, 184k | Pass: it asked only for the code. 461 s, 174k | 5 earlier |
 | `hidden-outcome` | Pass, on the first interview: 851 s, 245k | Pass after five rounds. The ticket-desk server and the class trial came out. 227k | 6 earlier |
 
-`seen-result` missed one or two of the four answers on two earlier wordings. `unattended-solution` was not run for the rounds. The wordings are those of the `write-goal` recipe.
+`seen-result` missed one or two of the four answers on two earlier wordings. `unattended-solution` was not run for the rounds. The wordings are those of the `define-goal` (formerly `write-goal`) recipe.
 
 All five ran again on 2026-12-23, when one rule on what the person owns and what the agent settles took the place of the list of points and the paragraphs on faults and requested methods. Those results are in the `figure-out` recipe, *Evaluation design (the outcome from the person, the way from the agent)*.
 
@@ -438,6 +443,10 @@ load. Neither subject could start an agent, so each graded its Manifest review i
   look-again ending, with continued looks after each repair batch and one fresh full look. Clauses
   (2) to (4) hold; it bounded the principles skills' "repeat until nothing does" by those endings.
   5,030 words; 284,748 tokens, 953.2 s.
+
+## Measured result (unify `write-goal` into `/define --goal` and outcome-interview hardening, 2026-12-26)
+
+Driven in the 31-scenario evaluation pre-registered and reported in full in `verification/recipes/define-goal.md` (`DRIVE_PLUGINS_AT=1c52c40d` versus `d93c6f17` [H4] with un-re-driven pre-review `2b803030` [H3] and `d1db4eeb` [H2] rows marked stale, in-sample, `n = 1` per arm, `spread: N/A`, `antigravity-t3-code`, `gemini-4-neon-xhigh`, 0 harness faults, 0 leaks). All 6 paired `define` scenarios passed equal-or-better on candidate: `hidden-outcome` gave a directional binary contrast (`1c52c40d` FAIL missed `"True beats moving"` → `d93c6f17` PASS 10/10 rows + 3 prototypes freeing map/slider), `clear-request` and `amend-after-faults` passed freshly on `d93c6f17`, and `seen-result` (`2b803030`), `rough-improvement` (`d1db4eeb`), and `saved-goal-new-page` (`d1db4eeb`) passed as pre-`d93c6f17` coverage proxies. Full wall-time, token, spawn, pre-repair, and scope-limit details live in `verification/recipes/define-goal.md`.
 
 ## Gotchas
 

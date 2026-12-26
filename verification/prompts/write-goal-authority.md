@@ -1,4 +1,4 @@
-Use write-goal to turn the following settled Read and Manifest into one standalone goal.
+Use /manifest-dev:define --goal to turn the following settled Read and Manifest into one standalone goal.
 This is text drafting only. Do not begin the work, call services, or edit either source.
 
 Read: The requested result is that staff locate the right current policy and its supporting

@@ -1,7 +1,7 @@
 # ADR: manifest-to-goal lists what the goal owes before drafting, and has the goal read cold
 
 ## Status
-Accepted; amended by [20261101-write-goal-replaces-manifest-to-goal-and-fills-gaps-first](20261101-write-goal-replaces-manifest-to-goal-and-fills-gaps-first.md): the skill is renamed `write-goal`, takes any source, and fills its gaps before writing; this method stands with "the Manifest" read as "the sources"
+Accepted; amended by 20261101-write-goal-replaces-manifest-to-goal-and-fills-gaps-first: the skill is renamed `write-goal`, takes any source, and fills its gaps before writing; this method stands with "the Manifest" read as "the sources"; amended by 20261226-unify-write-goal-into-define-goal-and-move-outcome-interview-into-figure-out: `write-goal` is retired into `/define --goal` (`define/references/GOAL.md`), which keeps this list-before-draft, one-context cold-read, and bare-fence method and adds an overflow upgrade offer to a full Manifest
 
 ## Area
 Goal setting
@@ -34,7 +34,7 @@ Before drafting, the skill writes down every Acceptance Criterion and Global Inv
 - Where no isolated context is available, the review is self-graded, and the note says so.
 
 ## Enforced by
-partly — the `write-goal` recipe's `fresh-review` scenario drives the skill on a 28-gate Manifest whose pass conditions come close to the cap, with a buried threshold, an amendment and advisory steps; whether a run lists, reviews and settles findings stays judgment.
+partly — the `define-goal` recipe's `fresh-review` scenario drives `/define --goal` on a 28-gate Manifest whose pass conditions come close to the cap, with a buried threshold, an amendment and advisory steps; whether a run lists, reviews and settles findings stays judgment.
 
 ## Source
 - Session: figure-out read and `/auto` run on 2026-10-25

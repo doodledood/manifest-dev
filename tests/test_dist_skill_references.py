@@ -429,7 +429,7 @@ def test_goal_setting_backstop_is_universal_across_source_and_dist() -> None:
     """
     source_skill_files = [
         ROOT / "claude-plugins/manifest-dev/skills/figure-out/references/autonomous.md",
-        ROOT / "claude-plugins/manifest-dev/skills/define/SKILL.md",
+        ROOT / "claude-plugins/manifest-dev/skills/define/references/MANIFEST.md",
         ROOT / "claude-plugins/manifest-dev/skills/do/SKILL.md",
     ]
     slash_goal = re.compile(r"(?<![A-Za-z0-9_.-])/goal\b")
@@ -438,6 +438,11 @@ def test_goal_setting_backstop_is_universal_across_source_and_dist() -> None:
         assert "goal-setting" in text, path
         assert "completion contract" in text, path
         assert not slash_goal.search(text), path
+    assert not slash_goal.search(
+        (ROOT / "claude-plugins/manifest-dev/skills/define/SKILL.md").read_text(
+            encoding="utf-8"
+        )
+    )
 
     # The root README introduces the workflow and leaves the backstop to the plugin README; it
     # may still never describe it as a literal /goal rule.
@@ -452,7 +457,7 @@ def test_goal_setting_backstop_is_universal_across_source_and_dist() -> None:
 
     dist_skill_files = [
         DIST / "codex/plugins/manifest-dev/skills/figure-out/references/autonomous.md",
-        DIST / "codex/plugins/manifest-dev/skills/define/SKILL.md",
+        DIST / "codex/plugins/manifest-dev/skills/define/references/MANIFEST.md",
         DIST / "codex/plugins/manifest-dev/skills/do/SKILL.md",
     ]
     stale_phrases = (
@@ -696,7 +701,7 @@ def test_every_operative_manifest_example_uses_the_current_gate_schema() -> None
 
     required_examples = {
         "README.md",
-        "SCHEMA.md",
+        "MANIFEST.md",
         "MULTI_REPO.md",
         "PR_LIFECYCLE.md",
     }
@@ -786,8 +791,8 @@ def test_do_log_prompts_preserve_journal_boundaries() -> None:
         assert "not carried into the active run" not in text, path
 
     define_files = [
-        ROOT / "claude-plugins/manifest-dev/skills/define/SKILL.md",
-        DIST / "codex/plugins/manifest-dev/skills/define/SKILL.md",
+        ROOT / "claude-plugins/manifest-dev/skills/define/references/MANIFEST.md",
+        DIST / "codex/plugins/manifest-dev/skills/define/references/MANIFEST.md",
     ]
     for path in define_files:
         text = path.read_text(encoding="utf-8")
@@ -829,7 +834,7 @@ CONVERGENCE = {
         "they never count toward the verdict or summary",
         "Leave it out of every follow-up.",
     ),
-    "define/references/SCHEMA.md": (
+    "define/references/MANIFEST.md": (
         "the fixes every run owes on its pull request — a pre-existing issue the work met whose fix"
         " is not a project of its own",
         "a below-bar finding of Medium or above applied because it improves the work",
@@ -1105,8 +1110,8 @@ def test_autonomous_diagnosis_goal_requires_mechanism_or_earned_underdeterminati
 def test_continuation_ownership_preserves_babysit_parent() -> None:
     """Nested workflow skills should not set competing narrower goals."""
     define_files = [
-        ROOT / "claude-plugins/manifest-dev/skills/define/SKILL.md",
-        DIST / "codex/plugins/manifest-dev/skills/define/SKILL.md",
+        ROOT / "claude-plugins/manifest-dev/skills/define/references/MANIFEST.md",
+        DIST / "codex/plugins/manifest-dev/skills/define/references/MANIFEST.md",
     ]
     for path in define_files:
         text = path.read_text(encoding="utf-8")

@@ -77,7 +77,12 @@ def test_each_climb_and_measure_file_has_its_mirror_and_composes_onto_measure() 
             assert "`MEASURE.md`" in flat_file(
                 skill / "tasks" / name
             ), f"{skill.name}/tasks/{name} no longer composes onto MEASURE.md"
-        index = flat_file(skill / "SKILL.md")
+        index_file = (
+            skill / "references" / "MANIFEST.md"
+            if skill == DEFINE
+            else skill / "SKILL.md"
+        )
+        index = flat_file(index_file)
         for name in ("MEASURE.md", "HILLCLIMB.md"):
             assert f"`{name}`" in index, f"{skill.name}'s task index omits {name}"
 

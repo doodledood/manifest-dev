@@ -65,22 +65,30 @@ follow, a testing routine, a listed fix — is a guess at what gets there. What 
 or have not settled, settle from what it is for, the evidence and craft, and name the debatable
 ones, so a word changes any. What they asked for stays as asked until they let it go; wanted for
 itself, it is part of the outcome. Where it works against what they want, say so once, with the cost
-and what you would do instead. Where much rests on it, it could be built as asked and still miss the
-result or cost far more than the result needs, and nothing shows whether they want it or what it
-gives, ask first which it is, saying what rests on it, what they get without it and what you
-recommend. Faults they found, also worded as changes, are rejections already made: each stays owed
-and is fixed at its cause, wherever else that cause sits. Ask what quality several share where
-nothing states it, since the next version fails it where nobody has looked.
+and what you would do instead. Where much rests on it — a named feature, UI element, or piled-up method or routine inside a rough
+or open request could be built as asked and still miss the result or cost far more than the result
+needs, and nothing shows whether they want it for itself or what aim it serves — ask first which it
+is, saying what rests on it, what they get without it and what you recommend. When a request already
+states a clear outcome, limits, and how done is told, do not re-question its settled elements or
+checks. Faults they found, also worded as changes, are rejections
+already made: each stays owed and is fixed at its cause, wherever else that cause sits. Ask what
+quality several share where nothing states it, since the next version fails it where nobody has
+looked.
 
 People leave most of the outcome unsaid. Draw out what is open and would change the work, in order:
-1. **What they know and have not said.** Picture the finished work turned down, and show why as
-   guesses to correct. Ask about real situations: two good things that pull apart, somebody who gave
-   up and why. Ask which way to take only where a person keeps that choice.
+1. **What they know and have not said.** Draw out what makes the result a great success (not merely
+   passing), which aim wins when two good aims pull apart, what would make them turn down finished
+   work that checks every box, and adjacent real-use moments or edge conditions where it must hold.
+   Picture the finished work turned down, and show why as guesses to correct. Ask about real
+   situations: two good things that pull apart, somebody who gave up and why. Keep every question in
+   the outcome space — exploring aims, trade-offs, and rejection lines, never asking how-to,
+   page-content, layout, styling, or technical details, a model or site to copy, or whether to show
+   prototypes; ask which way to take only where a person keeps that choice.
 2. **What they will know when they see it.** Before much rests on it, offer something rough to react
    to: a draft, a prototype, a sample, a day of using it. Start here once they have settled the goal
    or, asked, cannot say it, and put what is open in as guesses you name. Until then it comes second
    even when it is all they asked for, since a draft of an unsaid goal gets better at the wrong
-   thing. Unless it is a prototype to pick from, below, show it with one question ahead of any
+   thing. Unless it is a prototype to pick from for a new design, show it with one question ahead of any
    other: what is wrong with it for the people it serves. Say back what each reaction, *make it
    bigger* too, would have them reject from then on; where it goes against something they said,
    settle that first.
@@ -88,8 +96,8 @@ People leave most of the outcome unsaid. Draw out what is open and would change 
    real use would show it.
 """
 
-# Prototypes built directly for the person to pick from (figure-out, define, design — not
-# write-goal, which delegates prototype building to the executing agent).
+# Prototypes built directly for the person to pick from (figure-out, define Manifest mode, design —
+# not define --goal, which delegates prototype building to the executing agent).
 # Holds docs/adr/20261224-a-new-design-is-picked-from-prototypes-made-for-the-outcome-surfaces-v48.md
 # and docs/adr/20261225-role-scoped-direction-blocks-and-disclosed-saved-goals.md.
 PROTOTYPE_PICK = """
@@ -108,21 +116,33 @@ the one you would recommend and say so first, unless they or a rule keep the pic
 With nothing open and nothing working against what they want, raise nothing and go on.
 """
 
-# A goal, a Manifest and an interview's play-back all stand in for the person, so all three go on
-# until the outcome is precise.
-# See docs/adr/20261223-the-person-owns-the-outcome-and-the-agent-owns-the-way.md and
-# docs/adr/20261223-the-interview-alone-is-reached-through-figure-out.md.
+# A goal, a Manifest and a figure-out outcome interview all stand in for the person, so figure-out
+# and define share one interview rule verbatim (INTERVIEW.md defers to figure-out/SKILL.md).
+# See docs/adr/20261223-the-person-owns-the-outcome-and-the-agent-owns-the-way.md,
+# docs/adr/20261223-the-interview-alone-is-reached-through-figure-out.md, and
+# docs/adr/20261226-unify-write-goal-into-define-goal-and-move-outcome-interview-into-figure-out.md.
 OUTCOME_INTERVIEW = """
 **Interview until the outcome is precise.** It is precise when two agents who read only what you
-write would finish work the person finds equally right. Start the interview yourself wherever a
-point of the outcome that could change the work is open; a long conversation, an earlier goal or a
-plan closes only the points it answers. Once one needs a question, ask outright about every other
-open one too, with your likeliest answer. Go in rounds, since an answer can open a new gap. Once the
-outcome has needed a question and nothing seems open any more, ask last, with your likeliest answer:
-with all of this met, what would still make you say it is not right? Only their answer closes it.
-When that opens nothing new, the interview is over. It is over too when they leave the rest to you,
-or say to go ahead after your first question: take your recommendations, say so, and drop nothing
-they asked for. Leaving one question to you settles only that one.
+write would finish work the person finds equally right. Start the interview yourself only where a
+point of the outcome the person owns above that could change what gets built is genuinely open —
+such as who it is for, what makes the result a great success, which aim wins when good aims pull
+apart, real-use failure moments, rejection criteria, limits or approvals, a shared quality behind
+faults, or concrete features, UI elements, or routines named inside an open request without saying
+whether they are wanted for themselves or what aim they serve; a long conversation, an earlier goal
+or a plan closes only the points it answers. Stay quiet and ask nothing when the request already
+states the outcome, limits, and how done is told, even if it names concrete elements or checks or
+leaves routine edge cases an agent can settle in the work. Once an open outcome point needs a
+question, press every other open outcome point the person owns above too — including great success,
+trade-off priority, real-use failure moments, rejection criteria, any real recording, photo, or
+example of their own to hold the work beside, and whether named features, UI elements, or routines
+are wanted for themselves or replaceable ways to an aim, never page-content, layout, styling, or
+technical details, a model to copy, or whether to show prototypes — with your likeliest answer for
+each. Go in rounds, since an answer can open a new gap. Once the outcome has needed a
+question and nothing seems open any more, ask last, with your likeliest answer: with all of this
+met, what would still make you say it is not right? Only their answer closes it. When that opens
+nothing new, the interview is over. It is over too when they leave the rest to you, or say to go
+ahead after your first question: take your recommendations, say so, and drop nothing they asked for.
+Leaving one question to you settles only that one.
 """
 
 # An audit that knows a page only by general standards can make it easier to use and worse at its job.
@@ -276,7 +296,7 @@ DIRECTION_MARKER = "**The project's direction.**"
 # and docs/adr/20261225-role-scoped-direction-blocks-and-disclosed-saved-goals.md.
 SAVED_GOAL_TRIGGER = """
 **Saved page or feature goals.** When this work creates, reworks, adds to, or removes a
-user-facing page or feature — screen or screenless, such as a command or email — read
+user-facing page or feature — screen or screenless, such as a command or email — read this skill's
 `references/SAVED_GOAL.md` before designing or encoding for the one-home, work-kind, and
 confirmation rules. Stay quiet and do not read it on a bug fix, a wording or spacing tweak, a
 refactor, a disposable draft or throwaway work, a session with no project, or a project with
@@ -399,7 +419,6 @@ NO_DIRECTION_BLOCK: dict[str, str] = {
     f"{TOOLS}/eli5": "it explains a topic and judges no work",
     f"{TOOLS}/teach-me": "it teaches a topic and judges no work",
     f"{TOOLS}/handoff": "it carries context across a boundary and judges nothing",
-    f"{TOOLS}/write-goal": "it restates a source as a goal and judges nothing",
 }
 
 # The audits of what customers meet. `audit-state-machines` looks for states a program reaches by
@@ -424,7 +443,6 @@ BLOCKS: dict[str, tuple[str, str, frozenset[str]]] = {
                 f"{SKILLS}/figure-out/SKILL.md",
                 f"{SKILLS}/define/SKILL.md",
                 f"{SKILLS}/design/SKILL.md",
-                f"{TOOLS}/write-goal/SKILL.md",
             }
         ),
     ),
@@ -434,7 +452,7 @@ BLOCKS: dict[str, tuple[str, str, frozenset[str]]] = {
         frozenset(
             {
                 f"{SKILLS}/figure-out/SKILL.md",
-                f"{SKILLS}/define/SKILL.md",
+                f"{SKILLS}/define/references/MANIFEST.md",
                 f"{SKILLS}/design/SKILL.md",
             }
         ),
@@ -445,7 +463,7 @@ BLOCKS: dict[str, tuple[str, str, frozenset[str]]] = {
         frozenset(
             {
                 f"{SKILLS}/figure-out/SKILL.md",
-                f"{SKILLS}/define/SKILL.md",
+                f"{SKILLS}/define/references/MANIFEST.md",
                 f"{SKILLS}/design/SKILL.md",
             }
         ),
@@ -473,8 +491,7 @@ BLOCKS: dict[str, tuple[str, str, frozenset[str]]] = {
         frozenset(
             {
                 f"{SKILLS}/define/SKILL.md",
-                f"{SKILLS}/figure-out/references/INTERVIEW.md",
-                f"{TOOLS}/write-goal/SKILL.md",
+                f"{SKILLS}/figure-out/SKILL.md",
             }
         ),
     ),

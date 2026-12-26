@@ -11,7 +11,7 @@ Creating or updating LLM prompts, skills, agents, system instructions.
 
 Claims state these qualities for the prompt's intended use. Evidence activates `review-code`
 with dimension `change-intent` and `review-prompt` for prompt quality, passing the claims and any
-deliberately required policy, as `SKILL.md` → *Specialized gates activate a skill* says. Reviewer
+deliberately required policy, as `../references/MANIFEST.md` → *Specialized gates activate a skill* says. Reviewer
 grades inform those judgments. Both are Judgment Gates, assessed from findings and evidence
 rather than a command outcome.
 

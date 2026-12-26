@@ -22,7 +22,7 @@ from tests.prose import flat
 
 ROOT = Path(__file__).resolve().parent.parent
 EVALS = ROOT / "claude-plugins/manifest-dev/evals"
-SCHEMA = ROOT / "claude-plugins/manifest-dev/skills/define/references/SCHEMA.md"
+SCHEMA = ROOT / "claude-plugins/manifest-dev/skills/define/references/MANIFEST.md"
 
 TOP_KEYS = {"schema_version", "name", "description", "tags", "plugins", "runs"}
 TOP_KEYS |= {"expected_outcome"}

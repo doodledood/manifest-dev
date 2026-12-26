@@ -96,16 +96,23 @@ def test_role_scoped_direction_blocks_and_disclosed_saved_goal_invariants() -> N
 def test_saved_goal_structural_and_safety_invariants_across_shipped_skills(
     core: Path, tools: Path
 ) -> None:
-    # Each of figure-out, define, and design keeps SAVED_GOAL out of SKILL.md and inside its own
-    # standalone references/SAVED_GOAL.md.
-    for skill in ("figure-out", "define", "design"):
-        skill_text = flat_file(core / skill / "SKILL.md")
+    # Each of figure-out, define (Manifest mode), and design keeps SAVED_GOAL out of its entry file
+    # and inside its own standalone references/SAVED_GOAL.md (define/SKILL.md stays clean for --goal).
+    for skill, trigger_rel in (
+        ("figure-out", "SKILL.md"),
+        ("define", "references/MANIFEST.md"),
+        ("design", "SKILL.md"),
+    ):
+        trigger_text = flat_file(core / skill / trigger_rel)
         ref_path = core / skill / "references" / "SAVED_GOAL.md"
         assert ref_path.is_file(), f"missing standalone {ref_path.relative_to(ROOT)}"
-        assert "`references/SAVED_GOAL.md`" in skill_text, skill
+        assert "`references/SAVED_GOAL.md`" in trigger_text, skill
         assert (
-            "**What a page or feature is for outlives the work.**" not in skill_text
-        ), f"{skill}/SKILL.md still inlines full SAVED_GOAL body"
+            "**What a page or feature is for outlives the work.**" not in trigger_text
+        ), f"{skill}/{trigger_rel} still inlines full SAVED_GOAL body"
+    assert "**What a page or feature is for outlives the work.**" not in flat_file(
+        core / "define" / "SKILL.md"
+    )
 
     # figure-out docs & team safety rails (unattended non-write, no misfiling, private store).
     with_docs = flat_file(core / "figure-out" / "references" / "WITH_DOCS.md")
@@ -122,12 +129,12 @@ def test_saved_goal_structural_and_safety_invariants_across_shipped_skills(
     )
 
     # define: Manifest binding, digest confirm-or-veto, PR privacy isolation, stub recipe attach.
-    define_skill = flat_file(core / "define" / "SKILL.md")
+    define_manifest = flat_file(core / "define" / "references" / "MANIFEST.md")
     define_ref = flat_file(core / "define" / "references" / "SAVED_GOAL.md")
-    assert "any saved page or feature goals this session found" in define_skill
+    assert "any saved page or feature goals this session found" in define_manifest
     assert (
         "any saved page or feature goal text and path to write or revise"
-        in define_skill
+        in define_manifest
     )
     assert "## Encoding in a Manifest" in define_ref
     define_sec = define_ref.split("## Encoding in a Manifest", 1)[1]
@@ -214,7 +221,7 @@ def test_saved_goal_structural_and_safety_invariants_across_shipped_skills(
         core / "review-code" / "references" / "change-intent.md"
     )
     assert "check any saved goal for the page or feature it touches" in flat_file(
-        tools / "write-goal" / "SKILL.md"
+        core / "define" / "references" / "GOAL.md"
     )
 
     # audit-ux grounds on saved goals and discloses post-read recording rules cleanly.

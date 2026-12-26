@@ -92,22 +92,30 @@ follow, a testing routine, a listed fix — is a guess at what gets there. What 
 or have not settled, settle from what it is for, the evidence and craft, and name the debatable
 ones, so a word changes any. What they asked for stays as asked until they let it go; wanted for
 itself, it is part of the outcome. Where it works against what they want, say so once, with the cost
-and what you would do instead. Where much rests on it, it could be built as asked and still miss the
-result or cost far more than the result needs, and nothing shows whether they want it or what it
-gives, ask first which it is, saying what rests on it, what they get without it and what you
-recommend. Faults they found, also worded as changes, are rejections already made: each stays owed
-and is fixed at its cause, wherever else that cause sits. Ask what quality several share where
-nothing states it, since the next version fails it where nobody has looked.
+and what you would do instead. Where much rests on it — a named feature, UI element, or piled-up method or routine inside a rough
+or open request could be built as asked and still miss the result or cost far more than the result
+needs, and nothing shows whether they want it for itself or what aim it serves — ask first which it
+is, saying what rests on it, what they get without it and what you recommend. When a request already
+states a clear outcome, limits, and how done is told, do not re-question its settled elements or
+checks. Faults they found, also worded as changes, are rejections
+already made: each stays owed and is fixed at its cause, wherever else that cause sits. Ask what
+quality several share where nothing states it, since the next version fails it where nobody has
+looked.
 
 People leave most of the outcome unsaid. Draw out what is open and would change the work, in order:
-1. **What they know and have not said.** Picture the finished work turned down, and show why as
-   guesses to correct. Ask about real situations: two good things that pull apart, somebody who gave
-   up and why. Ask which way to take only where a person keeps that choice.
+1. **What they know and have not said.** Draw out what makes the result a great success (not merely
+   passing), which aim wins when two good aims pull apart, what would make them turn down finished
+   work that checks every box, and adjacent real-use moments or edge conditions where it must hold.
+   Picture the finished work turned down, and show why as guesses to correct. Ask about real
+   situations: two good things that pull apart, somebody who gave up and why. Keep every question in
+   the outcome space — exploring aims, trade-offs, and rejection lines, never asking how-to,
+   page-content, layout, styling, or technical details, a model or site to copy, or whether to show
+   prototypes; ask which way to take only where a person keeps that choice.
 2. **What they will know when they see it.** Before much rests on it, offer something rough to react
    to: a draft, a prototype, a sample, a day of using it. Start here once they have settled the goal
    or, asked, cannot say it, and put what is open in as guesses you name. Until then it comes second
    even when it is all they asked for, since a draft of an unsaid goal gets better at the wrong
-   thing. Unless it is a prototype to pick from, below, show it with one question ahead of any
+   thing. Unless it is a prototype to pick from for a new design, show it with one question ahead of any
    other: what is wrong with it for the people it serves. Say back what each reaction, *make it
    bigger* too, would have them reject from then on; where it goes against something they said,
    settle that first.
@@ -129,7 +137,7 @@ the one you would recommend and say so first, unless they or a rule keep the pic
 With nothing open and nothing working against what they want, raise nothing and go on.
 
 **Saved page or feature goals.** When this work creates, reworks, adds to, or removes a
-user-facing page or feature — screen or screenless, such as a command or email — read
+user-facing page or feature — screen or screenless, such as a command or email — read this skill's
 `references/SAVED_GOAL.md` before designing or encoding for the one-home, work-kind, and
 confirmation rules. Stay quiet and do not read it on a bug fix, a wording or spacing tweak, a
 refactor, a disposable draft or throwaway work, a session with no project, or a project with

@@ -3,7 +3,7 @@
 Base guidance for every prose deliverable, in either register. Carries only what holds for
 documentation and human-voiced writing alike; the register overlays add the rest.
 
-**Composition.** One register overlay composes onto this base, never both, as `SKILL.md` →
+**Composition.** One register overlay composes onto this base, never both, as `../references/MANIFEST.md` →
 *Task files* states: `WRITING.md` for human-voiced prose (articles, copy, social, creative), or
 `DOCUMENT.md` for documentation (specs, proposals, reports, formal docs). Each overlay carries its
 own style gate; this base carries what a style reviewer cannot settle.
