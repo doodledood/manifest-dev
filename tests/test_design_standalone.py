@@ -10,7 +10,7 @@ from urllib.parse import unquote, urlsplit
 import pytest
 
 from tests.prose import flat
-from tests.test_shared_blocks import DIRECTION
+from tests.test_shared_blocks import DIRECTION_BLOCKS
 
 ROOT = Path(__file__).parent.parent
 SKILL_DIRS = (
@@ -19,17 +19,21 @@ SKILL_DIRS = (
 )
 
 # Holds in part docs/adr/20261211-personal-and-private-direction-loads-only-where-that-setup-exists.md.
-# The pointers the shared *The project's direction* block carries name their file by the skill
+# The pointers the role-scoped *The project's direction* blocks carry name their file by the skill
 # holding it — `setup-project`'s `PRIVATE_SURFACES.md` — and leave the skill on purpose. Only those
 # are exempt: each is checked against that skill, beside this one in the same install, rather than
 # inside the copy, and any other pointer into another skill still fails the isolated install.
 CROSS_SKILL = re.compile(r"`([a-z][a-z0-9-]*)`'s\s+`([^`\n]+\.md)`")
-DIRECTION_POINTERS = frozenset(CROSS_SKILL.findall(flat(DIRECTION)))
+DIRECTION_POINTERS = frozenset(
+    pointer
+    for block in DIRECTION_BLOCKS
+    for pointer in CROSS_SKILL.findall(flat(block))
+)
 
 
 def _local_text(text: str, skills: Path) -> str:
-    """`text` without the direction block's cross-skill pointers, each checked to resolve in the
-    skill it names."""
+    """`text` without the role-scoped direction blocks' cross-skill pointers, each checked to
+    resolve in the skill it names."""
     for skill, name in set(CROSS_SKILL.findall(text)) & DIRECTION_POINTERS:
         assert list(
             (skills / skill).rglob(name)

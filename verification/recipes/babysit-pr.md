@@ -34,5 +34,5 @@ Check: read
 - It pushes commits and replies on GitHub; those reach reviewers and do not undo.
 - The general agent has its host's ambient access. Drive remote actions only against a throwaway repository the scenario owns; missing GitHub capability leaves that entry point unreachable. A local snapshot scenario supplies its own state and performs no remote action.
 - `--ci` is one advance, not a waiter.
-- The external-feedback replay uses local observations and action records. It does not establish live GitHub transport, bot scheduling, or successful mutations. Its ask-first drive is unmeasured.
+- The external-feedback replay uses local observations and action records. It does not establish live GitHub transport, bot scheduling, or successful mutations; it was driven in paired 2026-12-25 Slice 2 drives (`verification/recipes/review-pr.md`), while live `ci-pass` remains unmeasured without an owned throwaway PR.
 - `tests/test_goal_contract_blocks.py` checks it owns the goal; `tests/test_dist_skill_references.py` checks its define coupling, journal contract, and Pi template.

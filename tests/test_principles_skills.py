@@ -2,9 +2,9 @@
 
 The method — what a line must be, the skill's shape, the pointer line, which areas are worth a
 skill, and how lines are written and pruned — lives in setup-project's PRINCIPLES_SKILLS.md
-alone. Every other shipped file that works with a principles skill points there or carries the
-shared *The project's direction* block (kept word for word by `test_shared_blocks.py`), so the
-copies cannot drift. create-principles-skill stays a thin wrapper over figure-out that points
+alone. Every other shipped file that works with a principles skill points there or carries one of
+the role-scoped *The project's direction* blocks (kept word for word by `test_shared_blocks.py`),
+so the copies cannot drift. create-principles-skill stays a thin wrapper over figure-out that points
 there too.
 The review rule is stated twice on purpose: the method carries it in full, and all four standalone
 review skills (`review-code`, `review-design`, `review-writing`, and `review-prompt`) state its
@@ -19,7 +19,7 @@ import re
 from pathlib import Path
 
 from tests.prose import flat
-from tests.test_shared_blocks import DIRECTION
+from tests.test_shared_blocks import DIRECTION_BLOCKS
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "claude-plugins" / "manifest-dev" / "skills"
@@ -83,10 +83,14 @@ def test_the_method_lives_in_one_file() -> None:
 
 
 def without_the_direction(path: Path) -> str:
-    """The file's text with the shared direction block taken out, so a file that carries the block
-    is still held to pointing to the method for anything else it says about principles skills.
+    """The file's text with any shared role-scoped direction block taken out, so a file that
+    carries one is still held to pointing to the method for anything else it says about principles
+    skills.
     """
-    return flat(path.read_text(encoding="utf-8")).replace(flat(DIRECTION), "")
+    text = flat(path.read_text(encoding="utf-8"))
+    for block in DIRECTION_BLOCKS:
+        text = text.replace(flat(block), "")
+    return text
 
 
 def test_every_file_naming_a_principles_skill_points_to_the_method_or_carries_the_direction() -> (
@@ -148,8 +152,8 @@ def test_this_repositorys_principles_skills_keep_the_shape() -> None:
 
 def test_a_principle_holds_unless_the_person_chose_the_departure() -> None:
     """The method, figure-out and define each say what happens when a request conflicts with a
-    principle: figure-out and define run without the method loaded, so each carries the rule, in the
-    shared *The project's direction* block.
+    principle: figure-out and define run without the method loaded, so each carries the rule in its
+    role-scoped *The project's direction* block (`DIRECTION_DECIDE`).
 
     Holds docs/adr/20261109-an-unattended-run-keeps-to-a-principle-over-a-conflicting-request.md.
     """

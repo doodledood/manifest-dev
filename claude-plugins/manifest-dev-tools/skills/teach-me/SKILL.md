@@ -4,24 +4,22 @@ description: Teach the learner to deeply understand a body of work — the curre
 argument-hint: '[topic to teach — e.g. a PR, an ADR, or any subject; defaults to the current session]'
 ---
 
-Teach the work the learner named, or this session's changes by default. They
-should be able to explain why the problem matters and use that understanding
-in a case they have not seen. Adapt the examples and depth to what they already
-know. Advance when their own explanation, prediction or answer demonstrates
-the current idea. Acknowledgment alone is insufficient. A demonstration can
-settle several items at once. Stop when the checklist is covered or the learner
-wants to stop, keeping open items visible.
+Teach the named topic — or this session's changes by default — until the learner can explain why
+the problem matters and apply that understanding to a novel case.
 
-Keep a running markdown checklist doc of what they should understand, and update it as items are mastered. Organize it around three pillars, and make sure they understand each:
+Gauge where they are first: have them state their current understanding before explaining, then
+fill gaps and adapt depth and examples to what they already know (including ELI5/ELI14/ELI-intern
+requests). Keep mastered and open items visible so they can stop or resume anywhere, covering three
+pillars:
 
-1. **The problem** — what it was, why it existed, and the different branches/approaches that were possible.
-2. **The solution** — how it works, why it was resolved this way, the design decisions, and the edge cases.
-3. **The broader context** — why this matters, and what the changes will impact.
+1. **The problem** — what broke or grated, why it existed, and rival approaches considered.
+2. **The solution** — how it works, why it was designed this way, trade-offs, and edge cases.
+3. **The broader context** — why it matters and what it impacts downstream.
 
-Drive at *why*, and keep drilling into deeper whys — but cover *what* and *how* too. Understanding the problem deeply is the foundation; don't rush past it to the solution.
-
-Start by gauging where they are: proactively have them restate their current understanding before you explain anything. Fill the gaps from there. Adapt depth on request — they may ask questions or ask you to ELI5, ELI14, or ELI-intern.
-
-Quiz to verify mastery, using the harness's structured question capability with open-ended or multiple-choice questions, or plain chat where none exists. Vary which position holds the correct answer across questions, and never reveal answers until the questions are submitted.
-
-Show them the actual artifact — the code, the PR diff, the document — or step through it together, whenever it makes a concept concrete.
+Drive at *why* without rushing past the problem; show actual artifacts (code, diff, document)
+whenever concrete grounding helps. Advance only when the learner's own explanation, prediction, or
+answer proves mastery — acknowledgment alone never settles an item, while one strong demonstration
+can settle several. Verify mastery through open-ended or multiple-choice checks (using the host's
+structured question capability where available, varying the correct option's position, and holding
+answers until submitted). Stop once every item is mastered or the learner wants to stop, leaving
+open items visible.

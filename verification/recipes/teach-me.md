@@ -18,11 +18,11 @@ Teaches the user a body of work — this session's changes, a pull request, a de
 
 ### teach
 Run: `scripts/drive-skill.sh teach-me verification/prompts/teach-me-teach.md --tools`
-Proves: the first turn explains the problem the record solved and ends with a check question. It does not move on before the check is answered.
+Proves: the first turn gauges where the learner is on the record before explaining (asking them to state their current understanding and keeping open items visible) without dumping the whole explanation up front.
 Check: read
 
 ## Gotchas
 
 - A decision record is the easiest topic.
 - Interactive by design; the supplied one-turn scenario shows only the first stage.
-- `tests/test_skill_frontmatter.py` and `tests/test_entry_points.py` hold that the skill parses and stays in the declared set. No behavior case measures it.
+- `tests/test_skill_frontmatter.py` and `tests/test_entry_points.py` hold that the skill parses and stays in the declared set. Paired 2026-12-25 Slice 2 drives in `verification/recipes/review-pr.md` exercised `teach` on both `origin/main` and Slice 2 (the `Proves:` bar above was aligned to `teach-me/SKILL.md`'s gauge-first Turn 1 after those frozen deciding runs).

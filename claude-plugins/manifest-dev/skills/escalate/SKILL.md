@@ -4,53 +4,32 @@ description: 'Terminal escalation for do when unresolved blockers require outsid
 user-invocable: false
 ---
 
-This is a terminal handoff, called only after useful independent work is exhausted.
-An earlier blocker notice belongs in the executor's progress report; it does not
-end the run. If useful independent work remains, return to the calling executor
-to continue it before escalating.
+Terminal handoff called only after useful independent work is exhausted (if independent work remains, return to the executor first).
 
-Receive the Manifest path from `/do`, along with the affected gates and the actual evidence behind each. Relay that evidence as supplied, without inventing verification the run did not perform. Open the report with the intervention needed — unavailable knowledge or access, new authority, or a change to the Outcome or a hard requirement — and the resolution you recommend; report it without starting a question-and-wait loop. Surface it with the blocker evidence: the Outcome or criterion (OUTCOME, INV-G or AC ID) that can't be met, and the credible recovery paths investigated and why they failed. Name what independent work completed and why the remainder depends on that intervention. Name the execution log's path when `/do` kept one, so the run that resumes reads what this one tried.
+Receive the Manifest path from `/do`, along with the affected gates and the actual evidence behind each — relaying it as supplied without inventing verification the run did not perform. Open with the intervention needed (unavailable knowledge/access, new authority, or an Outcome/hard-requirement change) and your recommended resolution without starting a question-and-wait loop. Surface it with the blocker evidence (affected `OUTCOME`, `INV-G*`, or `AC-*`, credible recovery paths tried and why they failed, what independent work completed and why the remainder depends on intervention). Name the execution log's path when `/do` kept one.
 
-Also name material autonomous decisions and their rationale, including material working-claim and evidence revisions with their basis, and Appetite revisions and the benefit that justified their added complexity or maintenance; any Process Guidance set aside and why (an equivalent way of following it needs no entry); any deviation from the Initial Approach or the Deliverable order; the issues fixed on the way; the debt `/do` hands over, which is only what the run could not fix, item by item as supplied, offering `ticket-up` for any the user wants worked, never a finding below a gate's bar or a pre-existing issue fixed on the way; and each offer flagged for a person rather than accepted — whether the run flagged it or the Manifest's `ASM-*` entries carry it — and each decision record written with an agent as its decider, with what accepting the offer or reviewing the record would change. Include these even when the execution log already holds them. Carry any drafted Taste entry `/do` supplies verbatim (with its quoted user words), with its question for the user's yes.
+Also include (even when recorded in the log): decisions ordered per *The user's call* below; any unresolved direction conflict carried from an unattended run (what was asked, the line, what was done instead, and the one change that restores what was asked); material autonomous choices (working-claim, evidence, or Appetite revisions with rationale), Process Guidance set aside, and Initial Approach/Deliverable deviations; issues fixed on the way; debt `/do` hands over (only unfixed items, offering `ticket-up`, never below-bar findings or fixed pre-existing issues); flagged offers (whether the run flagged it or the Manifest's `ASM-*` entries carry it) and agent-decided records with what accepting/reviewing changes; and any drafted Taste entry `/do` supplies verbatim (with quoted user words and confirmation question).
 
 **The project's direction.** What the project's people have set down outranks this skill's general
-standards: the rules its context file states, the principles skills that file points to, its
-decision records, its North Star, and any confirmed goal saved for a page or feature the work
-touches. Before the first call or finding, load the principles skill for
-each area the work touches, whatever its pointer line says about when, and find the decision records
-and any saved goal that bears on the work (in its recipe, product spec, design doc or
-`docs/goals/`); load more as the work reaches other areas. At each call or finding, find the
-line that covers it — its words and reason reach the case, and its yield does not hold — and follow
-it, or hold the work under review to it, unless a person with authority over it chose the departure:
-named the line or set it aside, or a record or delegation names it. A call a covering line settles
-is decided, not asked. A decision record holds while its reasons do, and only its holder, or a
-delegation from them, sets aside one a person holds.
-A held record binds its reason and the trade-off it settled, not a specific it names only as one way
-to meet them: a run may change that specific while the reason holds, naming the record and the
-reason it kept, unless a person plainly chose it; a rejection or a `Strategy` record binds whole. A
-North Star line that would cut an option goes
-to a person where one is present and is followed, its challenge raised, where none is. A goal saved
-in a document written for the project's makers counts as confirmed unless marked unconfirmed; a
-confirmed saved goal changes only on a person's yes to its exact text (or their yes to retiring the
-whole page or feature), while an unconfirmed one is a guess, not a covering line, and outside a
-review the next session with a person working on it asks whether to confirm or revise it. A line
-that does not cover the case decides nothing. Outside a review, when a person waiting on your reply
-asks for what a covering line rules out, or for something where no way of meeting it stays inside
-one, ask them first whether the line has moved or this is an exception, showing the line as it would
-read if it moved, unless they already said which; put any doubt about whether the line reaches the
-case into that same question. With no such person and no departure chosen, follow the line and
-report the conflict first: what was asked, the line, what was done instead, and the one change that
-restores what was asked. A review reads the direction as it stood before the change under review,
-and reviews any edit the change makes to it. Wherever calls or findings are reported, one that rests
-on a line names its handle or quote, where it lives, and the specific choice it changed, citing only
-lines read in this session. Where a `personal-<area>-principles` skill is available, or this run has
-found this repository's private surfaces — its recorded mode under `~/.manifest-dev/projects/` is
-`private`, or a line in the user's context file names them — read *Personal and private direction*
-in `setup-project`'s `PRIVATE_SURFACES.md` before using either. Any review or output
-targeting a pull request (including the author's own) or another shared or public channel — PR
-comments and descriptions, commits, shared Tickets, Slack, or status pages — enforces only
-repository-committed direction and never cites personal principles, private per-repo surfaces, or
-local home-directory paths in any form; state technical reasoning directly in plain prose instead.
+standards: apply the project direction the caller supplies (or that is already in context) —
+context-file rules, principles skills, decision records, North Star, and confirmed saved page or
+feature goals — without re-loading files the caller already gathered or starting an interactive
+ask-and-wait loop. A line covers a call or finding only when its words and reason reach the case
+and its yield does not hold, unless a person with authority over it chose the departure; a line
+that does not cover the case decides nothing. A decision record holds while its reasons do, and
+only its holder, or a delegation from them, sets aside one a person holds. A held record binds its
+reason and the trade-off it settled, not a specific it names only as one way to meet them: a run
+may change that specific while the reason holds, naming the record and the reason it kept, unless a
+person plainly chose it; a rejection or a `Strategy` record binds whole. A North Star line informs
+rather than binds — surface a tension for a person rather than treating it as a hard veto. A
+confirmed saved goal changes only on a person's yes to its exact text (an unconfirmed one stays a
+non-covering guess). Wherever calls, conflicts, or findings are reported, one that rests on a line
+names its handle or quote, where it lives, and the specific choice it changed, citing only lines
+read in this session. Any review or output targeting a pull request (including the author's own) or
+another shared or public channel — PR comments and descriptions, commits, shared Tickets, Slack, or
+status pages — enforces only repository-committed direction and never cites personal principles,
+private per-repo surfaces, or local home-directory paths in any form; state technical reasoning
+directly in plain prose instead.
 
 **The user's call.** A decision is the user's call when two careful people with
 the same evidence could reasonably decide it differently, and the difference
@@ -69,20 +48,6 @@ rejection record the run could not write, with its exact text, then the
 user's calls, each with the alternative not taken and what decided it — the line or
 entry followed, or that none applied.
 
-A false hard premise outside the caller's amendment authority can arrive here
-even when its gate passed. Quote the report or name what execution showed in place
-of attempts a passing gate does not have. A costly bar alone is not a blocker
-while repairs remain viable, and this skill never lowers a bar.
+A false hard premise outside amendment authority can escalate even when its gate passed (quote what execution showed in place of failed attempts); a costly bar with viable repairs is not a blocker, and this skill never lowers a bar. Quote any remaining `BLOCKED` note and name the outside action needed after the executor has exhausted recovery and independent work (a stalled wait with no viable recovery path names the intervention needed here; pure external waits report pending under a no-wait policy; pure user questions stay inline with the executor).
 
-A BLOCKED verifier verdict is not sufficient on its own: the executor first
-investigates what it can recover and completes useful independent work. Quote the
-remaining BLOCKED note and name the required outside action. A pure external wait
-reports as pending under a no-wait policy; otherwise the executor waits and
-re-verifies. A stalled wait with no viable recovery path names the intervention
-needed here. Pure user questions about the manifest or process are answered inline
-by the executor.
-
-**If the user later supplies a scope or requirement change**, invoke `define`
-with the Manifest path, then resume the executor on the Manifest with the log path this report
-named. If they clear the blocker or supply the missing context, resume it the same way. Their response is steering;
-resumed execution remains unattended.
+**If the user later supplies a scope or requirement change**, invoke `define` with the Manifest path, then resume the executor on the Manifest with the log path this report named (or resume directly if they clear the blocker or supply context); resumed execution remains unattended.

@@ -1,7 +1,7 @@
 # ADR: Personal and private direction loads only where that setup exists
 
 ## Status
-Accepted
+Accepted; amended by 20261225-role-scoped-direction-blocks-and-disclosed-saved-goals: drops the `PRIVATE_SURFACES.md` trigger from the five `DIRECTION_TERMINAL_OR_HELPER` carriers while keeping the trigger in the 16 deciding and reviewing carriers and keeping the inline output-channel privacy sentence in all 21 carriers
 
 ## Area
 Project context
@@ -111,10 +111,13 @@ The output-channel sentence stays in every carrier unchanged.
   copy; any other pointer into another skill still fails.
 
 ## Enforced by
-partly — `tests/test_shared_blocks.py::test_block_is_verbatim_in_each_file` holds the trigger and the
-output-channel sentence word for word in every carrier;
+partly — `tests/test_shared_blocks.py::test_block_is_verbatim_in_each_file` holds the trigger word
+for word in the 16 deciding and reviewing carriers (`DIRECTION_DECIDE` and `DIRECTION_REVIEW`) and
+the output-channel sentence word for word in all 21 carriers (including the five
+`DIRECTION_TERMINAL_OR_HELPER` carriers);
 `tests/test_personal_principles_and_private_surfaces.py::test_direction_block_triggers_the_personal_rules_and_keeps_the_privacy_boundary`
-pins the trigger and that the moved clauses left the block,
+pins the trigger on deciding and reviewing blocks, keeps the output-channel privacy boundary across
+all three role-scoped direction blocks, and ensures the moved clauses stay out of all three,
 `::test_every_writer_of_private_mode_writes_the_private_notes_line` holds every skill that records
 `private` mode to writing the context-file line, and
 `::test_private_surfaces_carries_the_personal_fallback_and_silent_yield` reads the section's title

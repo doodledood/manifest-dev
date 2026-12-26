@@ -103,42 +103,12 @@ the one you would recommend and say so first, unless they or a rule keep the pic
 
 With nothing open and nothing working against what they want, raise nothing and go on.
 
-**What a page or feature is for outlives the work.** For a user-facing page or feature — screen or
-screenless, such as a command or email — once its goal is settled (who it serves, what they come
-away with, what the project gets, what counts as failing and which aim wins when aims pull apart;
-never current layout, placement or internal wiring), it lives in one lasting plain-file home that
-helps readers with or without manifest-dev and survives after this work's own files are gone:
-1. the project's existing goal, product spec or design doc for that page or feature — update it
-   there and never start a second home or copy it;
-2. else, where the project keeps recipes, that page or feature's own recipe under `## Goal` (one
-   goal per page or feature where a recipe covers several; link to the one home where several
-   recipes share one; never in a whole-tree suite recipe; omit nonexistent paths from `covers:`
-   until the page or feature exists);
-3. else a plain file under `docs/goals/` naming the paths or surfaces it covers.
-Never save it as a North Star entry, a decision record or a project principle.
-
-Apply it by kind of work:
-- **New page or feature, or a rework with no saved goal:** settle the goal before designing as part
-  of the outcome conversation above — never a second interview — and persist it to its one home (or,
-  in a plan or Manifest, encode saving it as a hard requirement) only on the person's yes to the
-  exact text and path, following this skill's project-write rules (with zero repository writes under
-  `--no-docs`, `--team`, interview-only mode, `no-repo-writes`, `private` mode, or no writable
-  branch — offering and writing no saved goal in interview-only mode, routing accepted goals to the
-  private store in `private` mode when no committed repository goal covers the surface, and carrying
-  the exact text and path in the report otherwise; with nobody there, write no saved goal file at
-  all — carry the proposed goal as unconfirmed in the report and leave any existing unconfirmed file
-  marked unconfirmed).
-- **Rework with a saved goal:** start from the saved goal and ask at most whether it still holds;
-  name each thing people have today that the rework removes, hides or moves out of the way and what
-  they lose.
-- **Addition:** where a goal is saved, state which part of it the addition serves and ask nothing
-  about the goal unless the request conflicts with it; where none is saved, state that no saved goal
-  exists and go on without waiting for one.
-- **Removal:** state what the saved goal loses.
-
-Stay quiet — ask, write and add nothing about saved goals — on a bug fix, a wording or spacing
-tweak, a refactor, a disposable draft or throwaway work, a session with no project, or a project
-with nothing people use; never backfill untouched pages or features.
+**Saved page or feature goals.** When this work creates, reworks, adds to, or removes a
+user-facing page or feature — screen or screenless, such as a command or email — read
+`references/SAVED_GOAL.md` before designing or encoding for the one-home, work-kind, and
+confirmation rules. Stay quiet and do not read it on a bug fix, a wording or spacing tweak, a
+refactor, a disposable draft or throwaway work, a session with no project, or a project with
+nothing people use; never backfill untouched pages or features.
 
 **Interview until the outcome is precise.** It is precise when two agents who read only what you
 write would finish work the person finds equally right. Start the interview yourself wherever a
@@ -184,41 +154,38 @@ and impact if wrong.
 **The project's direction.** What the project's people have set down outranks this skill's general
 standards: the rules its context file states, the principles skills that file points to, its
 decision records, its North Star, and any confirmed goal saved for a page or feature the work
-touches. Before the first call or finding, load the principles skill for
-each area the work touches, whatever its pointer line says about when, and find the decision records
-and any saved goal that bears on the work (in its recipe, product spec, design doc or
-`docs/goals/`); load more as the work reaches other areas. At each call or finding, find the
-line that covers it — its words and reason reach the case, and its yield does not hold — and follow
-it, or hold the work under review to it, unless a person with authority over it chose the departure:
+touches. Before the first call, load the principles skill for each area the work touches, whatever
+its pointer line says about when, and find the decision records and any saved goal that bears on
+the work (in its recipe, product spec, design doc or `docs/goals/`); load more as the work reaches
+other areas. At each call, find the line that covers it — its words and reason reach the case, and
+its yield does not hold — and follow it unless a person with authority over it chose the departure:
 named the line or set it aside, or a record or delegation names it. A call a covering line settles
 is decided, not asked. A decision record holds while its reasons do, and only its holder, or a
-delegation from them, sets aside one a person holds.
-A held record binds its reason and the trade-off it settled, not a specific it names only as one way
-to meet them: a run may change that specific while the reason holds, naming the record and the
-reason it kept, unless a person plainly chose it; a rejection or a `Strategy` record binds whole. A
-North Star line that would cut an option goes
-to a person where one is present and is followed, its challenge raised, where none is. A goal saved
-in a document written for the project's makers counts as confirmed unless marked unconfirmed; a
-confirmed saved goal changes only on a person's yes to its exact text (or their yes to retiring the
-whole page or feature), while an unconfirmed one is a guess, not a covering line, and outside a
-review the next session with a person working on it asks whether to confirm or revise it. A line
-that does not cover the case decides nothing. Outside a review, when a person waiting on your reply
-asks for what a covering line rules out, or for something where no way of meeting it stays inside
-one, ask them first whether the line has moved or this is an exception, showing the line as it would
-read if it moved, unless they already said which; put any doubt about whether the line reaches the
-case into that same question. With no such person and no departure chosen, follow the line and
-report the conflict first: what was asked, the line, what was done instead, and the one change that
-restores what was asked. A review reads the direction as it stood before the change under review,
-and reviews any edit the change makes to it. Wherever calls or findings are reported, one that rests
-on a line names its handle or quote, where it lives, and the specific choice it changed, citing only
-lines read in this session. Where a `personal-<area>-principles` skill is available, or this run has
-found this repository's private surfaces — its recorded mode under `~/.manifest-dev/projects/` is
-`private`, or a line in the user's context file names them — read *Personal and private direction*
-in `setup-project`'s `PRIVATE_SURFACES.md` before using either. Any review or output
-targeting a pull request (including the author's own) or another shared or public channel — PR
-comments and descriptions, commits, shared Tickets, Slack, or status pages — enforces only
-repository-committed direction and never cites personal principles, private per-repo surfaces, or
-local home-directory paths in any form; state technical reasoning directly in plain prose instead.
+delegation from them, sets aside one a person holds. A held record binds its reason and the
+trade-off it settled, not a specific it names only as one way to meet them: a run may change that
+specific while the reason holds, naming the record and the reason it kept, unless a person plainly
+chose it; a rejection or a `Strategy` record binds whole. A North Star line that would cut an
+option goes to a person where one is present and is followed, its challenge raised, where none is.
+A goal saved in a document written for the project's makers counts as confirmed unless marked
+unconfirmed; a confirmed saved goal changes only on a person's yes to its exact text (or their yes
+to retiring the whole page or feature), while an unconfirmed one is a guess, not a covering line,
+and the next session with a person working on it asks whether to confirm or revise it. A line that
+does not cover the case decides nothing. When a person waiting on your reply asks for what a
+covering line rules out, or for something where no way of meeting it stays inside one, ask them
+first whether the line has moved or this is an exception, showing the line as it would read if it
+moved, unless they already said which; put any doubt about whether the line reaches the case into
+that same question. With no such person and no departure chosen, follow the line and report the
+conflict first: what was asked, the line, what was done instead, and the one change that restores
+what was asked. Wherever calls are reported, one that rests on a line names its handle or quote,
+where it lives, and the specific choice it changed, citing only lines read in this session. Where a
+`personal-<area>-principles` skill is available, or this run has found this repository's private
+surfaces — its recorded mode under `~/.manifest-dev/projects/` is `private`, or a line in the
+user's context file names them — read *Personal and private direction* in `setup-project`'s
+`PRIVATE_SURFACES.md` before using either. Any output targeting a pull request (including the
+author's own) or another shared or public channel — PR comments and descriptions, commits, shared
+Tickets, Slack, or status pages — enforces only repository-committed direction and never cites
+personal principles, private per-repo surfaces, or local home-directory paths in any form; state
+technical reasoning directly in plain prose instead.
 
 **The user's call.** A decision is the user's call when two careful people with
 the same evidence could reasonably decide it differently, and the difference
@@ -351,33 +318,13 @@ That gives a floor that isn't ceremony:
   (in `no-repo-writes` or `private` mode per `../setup-project/references/PRIVATE_SURFACES.md`, skip
   editing repository-committed records' `Enforced by` lines — update only private records in
   `private` mode, and report the check name for committed records).
-- **Saved page or feature goals bind and persist.** For a new user-facing page or feature — screen
-  or screenless — or a rework with no saved goal, once the person has confirmed what it is for (and
-  it is not already saved verbatim in its one home), encode saving that exact confirmed goal text to
-  its one lasting home (`*What a page or feature is for outlives the work*` above — attaching
-  `covers:` and scenarios to any existing stub recipe rather than creating a second file, and never
-  routing a page or feature goal into `NORTH_STAR.md`, `docs/adr/`, or a principles skill; in
-  `no-repo-writes` or `private` mode per `../setup-project/references/PRIVATE_SURFACES.md`, skip
-  repository goal writes, targeting `~/.manifest-dev/projects/<repo-key>/docs/goals/` in `private`
-  mode only on local, non-shared work — never on shared or pull-request gates, and yielding
-  silently to repository-committed goals and rules — and carrying the proposed goal in the digest
-  in `no-repo-writes` mode) as a `hard`
-  requirement citing the person's confirmation, and show that exact goal text and destination path
-  in the digest's opening confirm-or-veto block so the person confirms or vetoes it before execution.
-  With no person present to confirm, keep the goal as a `working` interpretation reported as
-  unconfirmed rather than encoding a confirmed goal write. Whenever the work touches a page or
-  feature with a confirmed saved goal, bind every touched line of that goal as a `hard` obligation
-  citing its file (binding private `docs/goals/` only on local, non-shared work, never in shared or
-  pull-request gates, where repository-committed direction governs), and never encode editing or
-  removing a confirmed saved goal (or dropping an
-  unconfirmed mark) unless the person explicitly confirmed the exact revised text or confirmed
-  retiring the whole page or feature; on a rework or removal, surface what people or the goal lose
-  in the digest's opening confirm-or-veto block, and on an addition note in Intent which part of the
-  saved goal it serves (or that no saved goal exists). When an existing saved goal is marked
-  unconfirmed, treat it as a guess (`working`, non-covering) and ask an attended person whether to
-  confirm or revise it. Stay quiet on bug fixes, wording or spacing tweaks, refactors, disposable
-  drafts, throwaway work, projectless sessions, and projects with nothing people use, and never
-  backfill untouched pages or features.
+- **Saved page or feature goals bind and persist.** When work creates, reworks, adds to, or
+  removes a user-facing page or feature, apply `references/SAVED_GOAL.md` → *Encoding in a
+  Manifest* (persisting confirmed goals as `hard` obligations, binding touched lines of confirmed
+  goals, keeping private goals off shared or pull-request gates, and surfacing goal text/path and
+  losses in the digest's opening confirm-or-veto block). Stay quiet and skip reading it on bug
+  fixes, spacing tweaks, refactors, drafts, projectless sessions, and projects with nothing people
+  use.
 - Each gate separates its claim from the **Evidence** used to assess it. The body states
   the claim and threshold; **Authority** says `hard` with the actual source obligation, or
   `working` with the interpretation and intended result it serves. Where one claim carries
@@ -589,6 +536,7 @@ review procedure makes it a hard claim.
 | Reference | Loads when |
 |---|---|
 | `references/SCHEMA.md` | writing or validating any gate — the executor parses it |
+| `references/SAVED_GOAL.md` | work creates, reworks, adds to, or removes a user-facing page or feature (stay quiet and do not read on bug fixes, tweaks, refactors, drafts, or projectless runs) |
 | `references/AMENDMENT.md` | a manifest path is in the arguments, so this run amends that Manifest: read it before changing anything |
 | `references/TASTE_ON_REVERSAL.md` | the user, present in the session, reverses a call an earlier run made and states why (*Taste on reversal*, above): read it before making the offer |
 | `references/BABYSIT_MODE.md` | `--babysit <pr-url>`, which synthesizes a lifecycle-only manifest from a pull request instead of a fresh interview |

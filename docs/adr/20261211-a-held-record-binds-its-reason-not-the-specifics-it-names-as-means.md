@@ -80,7 +80,8 @@ guiding choice is the specific it names.
 ## Enforced by
 partly — `tests/test_held_decisions.py` pins the full statement in `AUTHORITY.md` and both
 conventions copies and the short clause on each short-form surface, and `tests/test_shared_blocks.py`
-holds the shared block word for word in every carrier. Whether a specific is named only as a means
+holds the role-scoped direction blocks (each carrying the short clause) word for word in every
+carrier. Whether a specific is named only as a means
 stays judgment, driven through `verification/recipes/figure-out.md` (`held-means-changed`) and
 `verification/recipes/review-code.md` (`held-means-no-finding`).
 

@@ -23,6 +23,9 @@ from tests.prose import flat_file
 
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT_UX = ROOT / "claude-plugins/manifest-dev-tools/skills/audit-ux/SKILL.md"
+AUDIT_UX_POST_READ = (
+    ROOT / "claude-plugins/manifest-dev-tools/skills/audit-ux/references/POST_READ.md"
+)
 SKILLS = ROOT / "claude-plugins/manifest-dev/skills"
 REVIEW_DESIGN = SKILLS / "review-design/SKILL.md"
 
@@ -35,6 +38,8 @@ def _in_order(text: str, *clauses: str) -> None:
 # Holds docs/adr/20261205-surfaces-are-judged-against-the-intended-experience-first.md.
 def test_the_audit_writes_the_intended_experience_and_judges_against_it_first() -> None:
     text = flat_file(AUDIT_UX)
+    post_read = flat_file(AUDIT_UX_POST_READ)
+    assert "references/POST_READ.md" in text
     for clause in (
         "**Write down the intended experience before judging.**",
         # Coming back is a journey every kind of person takes, so no run leaves it out of the note.
@@ -97,16 +102,6 @@ def test_the_audit_writes_the_intended_experience_and_judges_against_it_first() 
         "say what it breaks in the intended experience",
         "which part of the intended experience it restores",
         "A finding, cause or core change that rests only on inferred lines says so.",
-        "Hand it too the lines of the intended experience each finding and cause rests on, with"
-        " their marks and what each names, so its Ticket carries an inferred line as a working"
-        " interpretation its owner can correct, not as a requirement.",
-        "through the `define` skill, handing it the same lines with their marks.",
-        "showing the exact text and writing it only on their yes to that text",
-        "where the project keeps no such document, say so and offer to start one at a path you"
-        " name, written only on a yes to both",
-        "never write it into a principles skill or a decision record",
-        "a line that bears on the North Star goes through a `figure-out` session with project"
-        " docs",
         # Principles skills ground the note whatever area word a project gives them.
         "the project context file, its principles skills, design guides",
         # The owner corrects the note in one pass only where the report carries all of it.
@@ -118,6 +113,19 @@ def test_the_audit_writes_the_intended_experience_and_judges_against_it_first() 
         "emails and other copy that says what they will get",
     ):
         assert clause in text, clause
+    for clause in (
+        "Hand it too the lines of the intended experience each finding and cause rests on, with"
+        " their marks and what each names, so its Ticket carries an inferred line as a working"
+        " interpretation its owner can correct, not as a requirement.",
+        "through the `define` skill, handing it the same lines with their marks.",
+        "showing the exact text and writing it only on their yes to that text",
+        "where the project keeps no such document, say so and offer to start one at a path you"
+        " name, written only on a yes to both",
+        "never write it into a principles skill or a decision record",
+        "a line that bears on the North Star goes through a `figure-out` session with project"
+        " docs",
+    ):
+        assert clause in post_read, clause
     _in_order(
         text,
         "Under the read's conclusion and its before-and-after, give the whole intended experience"

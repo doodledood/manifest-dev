@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 WRAPPER = (
     ROOT / "claude-plugins" / "manifest-dev-tools" / "skills" / "audit-ux" / "SKILL.md"
 )
+POST_READ = WRAPPER.parent / "references" / "POST_READ.md"
 REVIEW_DESIGN_DIR = (
     ROOT / "claude-plugins" / "manifest-dev" / "skills" / "review-design"
 )
@@ -246,7 +247,9 @@ def test_offers_a_prototype_round_for_a_layout_flow_or_look_cause_and_hands_the_
     brief = _split_brief(WRAPPER.read_text(encoding="utf-8"))
     marker = "\n\nWhen `figure-out` returns its read"
     assert marker in brief, "the wrapper must say what follows the read"
-    offers = brief.split(marker, 1)[1]
+    trigger = brief.split(marker, 1)[1]
+    assert "references/POST_READ.md" in trigger
+    offers = " ".join(POST_READ.read_text(encoding="utf-8").split())
     for clause, why in (
         (
             "For each cause whose core change reworks a layout, a flow or the look as a whole, offer a prototype round",

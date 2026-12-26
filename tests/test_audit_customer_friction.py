@@ -6,7 +6,8 @@ against raw events and code, marks unreachable live sources UNOBSERVED, surfaces
 keeps secrets, PII, and personal user text out of logs and reports, handles live-sources-only runs,
 and offers Tickets or define after the read.
 
-Holds docs/adr/20261202-tools-wrappers-audit-live-customer-friction-and-customer-anxiety.md.
+Holds docs/adr/20261202-tools-wrappers-audit-live-customer-friction-and-customer-anxiety.md and
+in part docs/adr/20261225-role-scoped-direction-blocks-and-disclosed-saved-goals.md.
 """
 
 from __future__ import annotations
@@ -103,7 +104,8 @@ def test_wrapper_enforces_live_evidence_lead_verification_and_visibility_gaps() 
     ), "the wrapper must spare clean flows from padded findings"
 
 
-# Holds docs/adr/20261202-tools-wrappers-audit-live-customer-friction-and-customer-anxiety.md.
+# Holds docs/adr/20261202-tools-wrappers-audit-live-customer-friction-and-customer-anxiety.md and
+# in part docs/adr/20261225-role-scoped-direction-blocks-and-disclosed-saved-goals.md.
 def test_wrapper_handles_empty_and_focused_scope_and_post_read_handoff() -> None:
     text = WRAPPER.read_text(encoding="utf-8")
     assert (
@@ -115,6 +117,10 @@ def test_wrapper_handles_empty_and_focused_scope_and_post_read_handoff() -> None
     assert (
         "stop and report what is missing" in text
     ), "missing project and live sources must fail loud"
+    assert (
+        "references/POST_READ.md" in text
+        and (WRAPPER.parent / "references" / "POST_READ.md").is_file()
+    ), "the wrapper must disclose post-read handoffs into references/POST_READ.md"
     assert (
         "`ticket-up` skill" in text and "`define` skill" in text
     ), "the wrapper must offer both ticket-up and define after the read"

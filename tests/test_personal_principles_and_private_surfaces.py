@@ -10,7 +10,11 @@ import re
 from pathlib import Path
 
 from tests.prose import flat, section
-from tests.test_shared_blocks import DIRECTION
+from tests.test_shared_blocks import (
+    DIRECTION_BLOCKS,
+    DIRECTION_DECIDE,
+    DIRECTION_REVIEW,
+)
 
 ROOT = Path(__file__).resolve().parent.parent
 CORE = ROOT / "claude-plugins" / "manifest-dev" / "skills"
@@ -24,26 +28,39 @@ def _read(path: Path) -> str:
 def test_direction_block_triggers_the_personal_rules_and_keeps_the_privacy_boundary() -> (
     None
 ):
-    # Holds docs/adr/20261211-personal-and-private-direction-loads-only-where-that-setup-exists.md:
-    # the load-and-yield rules load only on facts a run already has — a personal skill in its skill
-    # list, or private surfaces it has found — while the output-channel sentence stays in every
-    # carrier because every run may write to a shared channel.
-    block = flat(DIRECTION)
-    for clause in (
+    # Holds docs/adr/20261211-personal-and-private-direction-loads-only-where-that-setup-exists.md
+    # and docs/adr/20261225-role-scoped-direction-blocks-and-disclosed-saved-goals.md:
+    # deciding and reviewing blocks carry the load trigger on facts a run already has, while the
+    # output-channel privacy sentence stays inline in all three role-scoped direction blocks.
+    trigger = (
         "Where a `personal-<area>-principles` skill is available, or this run has found this "
         "repository's private surfaces — its recorded mode under `~/.manifest-dev/projects/` is "
         "`private`, or a line in the user's context file names them — read *Personal and private "
-        "direction* in `setup-project`'s `PRIVATE_SURFACES.md` before using either.",
-        "targeting a pull request (including the author's own)",
-        "enforces only repository-committed direction",
-        "never cites personal principles, private per-repo surfaces, or local home-directory paths in any form",
+        "direction* in `setup-project`'s `PRIVATE_SURFACES.md` before using either."
+    )
+    for role_name, block_raw in (
+        ("DIRECTION_DECIDE", DIRECTION_DECIDE),
+        ("DIRECTION_REVIEW", DIRECTION_REVIEW),
     ):
-        assert clause in block, f"DIRECTION lost {clause!r}"
-    for moved in (
-        "on local, non-shared work and reviews",
-        "yields silently to any rule, convention, or record the repository commits",
-    ):
-        assert moved not in block, f"DIRECTION still carries the moved rule {moved!r}"
+        assert trigger in flat(
+            block_raw
+        ), f"{role_name} lost PRIVATE_SURFACES.md trigger"
+
+    for block_raw in DIRECTION_BLOCKS:
+        block = flat(block_raw)
+        for clause in (
+            "targeting a pull request (including the author's own)",
+            "enforces only repository-committed direction",
+            "never cites personal principles, private per-repo surfaces, or local home-directory paths in any form",
+        ):
+            assert clause in block, f"direction block lost {clause!r}"
+        for moved in (
+            "on local, non-shared work and reviews",
+            "yields silently to any rule, convention, or record the repository commits",
+        ):
+            assert (
+                moved not in block
+            ), f"direction block still carries moved rule {moved!r}"
 
 
 # Holds in part docs/adr/20261211-personal-and-private-direction-loads-only-where-that-setup-exists.md.
@@ -53,10 +70,19 @@ def test_private_surfaces_carries_the_personal_fallback_and_silent_yield() -> No
     )
     # The carriers name the section in prose the section-pointer check cannot see, so its title is
     # read from the trigger itself: renaming the heading without the trigger fails here.
-    title = re.search(
-        r"read \*([^*]+)\* in `setup-project`'s `PRIVATE_SURFACES\.md`", flat(DIRECTION)
+    decide_title = re.search(
+        r"read \*([^*]+)\* in `setup-project`'s `PRIVATE_SURFACES\.md`",
+        flat(DIRECTION_DECIDE),
     )
-    assert title, "DIRECTION no longer points to a section of PRIVATE_SURFACES.md"
+    review_title = re.search(
+        r"read \*([^*]+)\* in `setup-project`'s `PRIVATE_SURFACES\.md`",
+        flat(DIRECTION_REVIEW),
+    )
+    assert (
+        decide_title and review_title
+    ), "DIRECTION_DECIDE or DIRECTION_REVIEW no longer points to PRIVATE_SURFACES.md"
+    assert decide_title[1] == review_title[1]
+    title = decide_title
     body = flat(section(raw, title[1]))
     for clause in (
         "For any area the project's own principles skills do not cover, load the user's matching "
@@ -372,16 +398,20 @@ def test_no_repo_writes_and_private_mode_guarded_across_all_writers() -> None:
         assert needle in text, f"{rel} lost {needle!r}"
 
     for audit_skill in (
-        "audit-ux/SKILL.md",
-        "audit-customer-friction/SKILL.md",
-        "audit-customer-anxiety/SKILL.md",
+        "audit-ux",
+        "audit-customer-friction",
+        "audit-customer-anxiety",
     ):
-        text = _read(TOOLS / audit_skill)
+        skill_text = _read(TOOLS / audit_skill / "SKILL.md")
         assert (
-            "out-of-repo `no-repo-writes` mode" in text
+            "references/POST_READ.md" in skill_text
+        ), f"{audit_skill}/SKILL.md lost trigger to references/POST_READ.md"
+        post_read_text = _read(TOOLS / audit_skill / "references" / "POST_READ.md")
+        assert (
+            "out-of-repo `no-repo-writes` mode" in post_read_text
             and "write an accepted rejection record under `~/.manifest-dev/projects/<repo-key>/docs/adr/` rather than inside the repository"
-            in text
-        ), f"{audit_skill} lost out-of-repo rejection-record guard"
+            in post_read_text
+        ), f"{audit_skill}/references/POST_READ.md lost out-of-repo rejection-record guard"
 
 
 def test_every_skill_referencing_repo_key_or_mode_points_to_private_surfaces_spec() -> (

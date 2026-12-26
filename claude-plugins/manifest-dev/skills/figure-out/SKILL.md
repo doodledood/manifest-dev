@@ -58,41 +58,38 @@ user's own instructions on style win.
 **The project's direction.** What the project's people have set down outranks this skill's general
 standards: the rules its context file states, the principles skills that file points to, its
 decision records, its North Star, and any confirmed goal saved for a page or feature the work
-touches. Before the first call or finding, load the principles skill for
-each area the work touches, whatever its pointer line says about when, and find the decision records
-and any saved goal that bears on the work (in its recipe, product spec, design doc or
-`docs/goals/`); load more as the work reaches other areas. At each call or finding, find the
-line that covers it — its words and reason reach the case, and its yield does not hold — and follow
-it, or hold the work under review to it, unless a person with authority over it chose the departure:
+touches. Before the first call, load the principles skill for each area the work touches, whatever
+its pointer line says about when, and find the decision records and any saved goal that bears on
+the work (in its recipe, product spec, design doc or `docs/goals/`); load more as the work reaches
+other areas. At each call, find the line that covers it — its words and reason reach the case, and
+its yield does not hold — and follow it unless a person with authority over it chose the departure:
 named the line or set it aside, or a record or delegation names it. A call a covering line settles
 is decided, not asked. A decision record holds while its reasons do, and only its holder, or a
-delegation from them, sets aside one a person holds.
-A held record binds its reason and the trade-off it settled, not a specific it names only as one way
-to meet them: a run may change that specific while the reason holds, naming the record and the
-reason it kept, unless a person plainly chose it; a rejection or a `Strategy` record binds whole. A
-North Star line that would cut an option goes
-to a person where one is present and is followed, its challenge raised, where none is. A goal saved
-in a document written for the project's makers counts as confirmed unless marked unconfirmed; a
-confirmed saved goal changes only on a person's yes to its exact text (or their yes to retiring the
-whole page or feature), while an unconfirmed one is a guess, not a covering line, and outside a
-review the next session with a person working on it asks whether to confirm or revise it. A line
-that does not cover the case decides nothing. Outside a review, when a person waiting on your reply
-asks for what a covering line rules out, or for something where no way of meeting it stays inside
-one, ask them first whether the line has moved or this is an exception, showing the line as it would
-read if it moved, unless they already said which; put any doubt about whether the line reaches the
-case into that same question. With no such person and no departure chosen, follow the line and
-report the conflict first: what was asked, the line, what was done instead, and the one change that
-restores what was asked. A review reads the direction as it stood before the change under review,
-and reviews any edit the change makes to it. Wherever calls or findings are reported, one that rests
-on a line names its handle or quote, where it lives, and the specific choice it changed, citing only
-lines read in this session. Where a `personal-<area>-principles` skill is available, or this run has
-found this repository's private surfaces — its recorded mode under `~/.manifest-dev/projects/` is
-`private`, or a line in the user's context file names them — read *Personal and private direction*
-in `setup-project`'s `PRIVATE_SURFACES.md` before using either. Any review or output
-targeting a pull request (including the author's own) or another shared or public channel — PR
-comments and descriptions, commits, shared Tickets, Slack, or status pages — enforces only
-repository-committed direction and never cites personal principles, private per-repo surfaces, or
-local home-directory paths in any form; state technical reasoning directly in plain prose instead.
+delegation from them, sets aside one a person holds. A held record binds its reason and the
+trade-off it settled, not a specific it names only as one way to meet them: a run may change that
+specific while the reason holds, naming the record and the reason it kept, unless a person plainly
+chose it; a rejection or a `Strategy` record binds whole. A North Star line that would cut an
+option goes to a person where one is present and is followed, its challenge raised, where none is.
+A goal saved in a document written for the project's makers counts as confirmed unless marked
+unconfirmed; a confirmed saved goal changes only on a person's yes to its exact text (or their yes
+to retiring the whole page or feature), while an unconfirmed one is a guess, not a covering line,
+and the next session with a person working on it asks whether to confirm or revise it. A line that
+does not cover the case decides nothing. When a person waiting on your reply asks for what a
+covering line rules out, or for something where no way of meeting it stays inside one, ask them
+first whether the line has moved or this is an exception, showing the line as it would read if it
+moved, unless they already said which; put any doubt about whether the line reaches the case into
+that same question. With no such person and no departure chosen, follow the line and report the
+conflict first: what was asked, the line, what was done instead, and the one change that restores
+what was asked. Wherever calls are reported, one that rests on a line names its handle or quote,
+where it lives, and the specific choice it changed, citing only lines read in this session. Where a
+`personal-<area>-principles` skill is available, or this run has found this repository's private
+surfaces — its recorded mode under `~/.manifest-dev/projects/` is `private`, or a line in the
+user's context file names them — read *Personal and private direction* in `setup-project`'s
+`PRIVATE_SURFACES.md` before using either. Any output targeting a pull request (including the
+author's own) or another shared or public channel — PR comments and descriptions, commits, shared
+Tickets, Slack, or status pages — enforces only repository-committed direction and never cites
+personal principles, private per-repo surfaces, or local home-directory paths in any form; state
+technical reasoning directly in plain prose instead.
 
 **The outcome is theirs, the way is yours.** The person owns what should come of the work and what
 would make them reject it:
@@ -155,42 +152,12 @@ the one you would recommend and say so first, unless they or a rule keep the pic
 
 With nothing open and nothing working against what they want, raise nothing and go on.
 
-**What a page or feature is for outlives the work.** For a user-facing page or feature — screen or
-screenless, such as a command or email — once its goal is settled (who it serves, what they come
-away with, what the project gets, what counts as failing and which aim wins when aims pull apart;
-never current layout, placement or internal wiring), it lives in one lasting plain-file home that
-helps readers with or without manifest-dev and survives after this work's own files are gone:
-1. the project's existing goal, product spec or design doc for that page or feature — update it
-   there and never start a second home or copy it;
-2. else, where the project keeps recipes, that page or feature's own recipe under `## Goal` (one
-   goal per page or feature where a recipe covers several; link to the one home where several
-   recipes share one; never in a whole-tree suite recipe; omit nonexistent paths from `covers:`
-   until the page or feature exists);
-3. else a plain file under `docs/goals/` naming the paths or surfaces it covers.
-Never save it as a North Star entry, a decision record or a project principle.
-
-Apply it by kind of work:
-- **New page or feature, or a rework with no saved goal:** settle the goal before designing as part
-  of the outcome conversation above — never a second interview — and persist it to its one home (or,
-  in a plan or Manifest, encode saving it as a hard requirement) only on the person's yes to the
-  exact text and path, following this skill's project-write rules (with zero repository writes under
-  `--no-docs`, `--team`, interview-only mode, `no-repo-writes`, `private` mode, or no writable
-  branch — offering and writing no saved goal in interview-only mode, routing accepted goals to the
-  private store in `private` mode when no committed repository goal covers the surface, and carrying
-  the exact text and path in the report otherwise; with nobody there, write no saved goal file at
-  all — carry the proposed goal as unconfirmed in the report and leave any existing unconfirmed file
-  marked unconfirmed).
-- **Rework with a saved goal:** start from the saved goal and ask at most whether it still holds;
-  name each thing people have today that the rework removes, hides or moves out of the way and what
-  they lose.
-- **Addition:** where a goal is saved, state which part of it the addition serves and ask nothing
-  about the goal unless the request conflicts with it; where none is saved, state that no saved goal
-  exists and go on without waiting for one.
-- **Removal:** state what the saved goal loses.
-
-Stay quiet — ask, write and add nothing about saved goals — on a bug fix, a wording or spacing
-tweak, a refactor, a disposable draft or throwaway work, a session with no project, or a project
-with nothing people use; never backfill untouched pages or features.
+**Saved page or feature goals.** When this work creates, reworks, adds to, or removes a
+user-facing page or feature — screen or screenless, such as a command or email — read
+`references/SAVED_GOAL.md` before designing or encoding for the one-home, work-kind, and
+confirmation rules. Stay quiet and do not read it on a bug fix, a wording or spacing tweak, a
+refactor, a disposable draft or throwaway work, a session with no project, or a project with
+nothing people use; never backfill untouched pages or features.
 
 **The user's call.** A decision is the user's call when two careful people with
 the same evidence could reasonably decide it differently, and the difference
@@ -430,6 +397,7 @@ documents, not this reading.
 | `references/RECALL.md` | once the investigation concerns work in the active repository — a bug, change, design, or decision; a general or quick question that repository's history cannot bear on loads nothing | what earlier sessions, tickets, and pull requests left on this repository: dated leads, the debt on this topic's path, hotspots |
 | `references/TASTE.md` | by default; `--autonomous` or `--team` suppresses | offer-and-ratify capture of durable personal steering preferences into harness memory |
 | `references/WITH_DOCS.md` | by default, but only once the investigation is relevant to the active project or a mapped context; `--no-docs` or `--team` suppresses | glossary captures, ADR offers, North Star updates, opt-in product reality surface upkeep, principles skills (`../setup-project/references/PRINCIPLES_SKILLS.md`), saved page or feature goals, map awareness, the update offer for an older setup, a drift marker on a recipe found drifting — and it loads the project's ADR conventions, or the shipped default beside it |
+| `references/SAVED_GOAL.md` | when work creates, reworks, adds to, or removes a user-facing page or feature (stay quiet and do not read on bug fixes, tweaks, refactors, drafts, or projectless runs) | the one-home, work-kind, and confirmation rules for saved page and feature goals |
 | `references/INTERVIEW.md` | only when being interviewed is the whole request, with nothing to make, change or work out yet | the interview as the deliverable: its questions, its rounds, and the play-back that takes the place of the read |
 | `references/DRAFT.md` | once a draft offer is accepted or prototypes are due, before the first one | how to iterate a draft, compare its variants, keep it out of the project, and hand a page draft to the design skill |
 | `references/autonomous.md` | `--autonomous`, typically from `/auto` chaining | self-answer with the recommendation you would have given, without waiting |

@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent.parent
 PLUGINS = ROOT / "claude-plugins"
 
-POINTER = re.compile(r"`?([\w./-]+\.md)`?(?:'s| →) \*([A-Z][^*\n]{2,80})\*")
+POINTER = re.compile(r"`?([\w./-]+\.md)`?(?:'s| →)\s+\*([A-Z][^*]{2,80})\*")
 RELATIVE = re.compile(r"`(\.\.?/[^`\s]+)`|\]\((\.\.?/[^)\s#]+)")
 
 
@@ -42,14 +42,15 @@ def resolve(source: Path, target: str) -> Path | None:
 
 
 def has_section(text: str, title: str) -> bool:
-    name = re.escape(title)
+    name = re.escape(" ".join(title.split()))
     heading = re.compile(rf"^#+ {name}\s*$", re.MULTILINE)
+    flat_text = " ".join(text.split())
     lead = re.compile(rf"\*\*{name}\.?\*\*")
-    return bool(heading.search(text) or lead.search(text))
+    return bool(heading.search(text) or lead.search(flat_text))
 
 
 POINTERS = [
-    (source, match.group(1), match.group(2))
+    (source, match.group(1), " ".join(match.group(2).split()))
     for source in shipped_markdown()
     for match in POINTER.finditer(source.read_text())
 ]
