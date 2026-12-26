@@ -1,4 +1,4 @@
-/manifest-dev-tools:write-goal Write me a goal I can paste for this.
+/manifest-dev:define --goal Write me a goal I can paste for this.
 
 I want people in our town who have never been to the library to come in for a first visit. Put a big photo carousel of new books at the top of the home page, add a chatbot in the corner, and send a digest email every Monday. It has to keep working with a screen reader, and nobody may ever see what someone else borrowed. The hosting bill stays where it is.
 

@@ -1,7 +1,7 @@
 # ADR: The person owns the outcome, and the agent owns the way
 
 ## Status
-Accepted; amended by 20261223-before-a-fix-a-run-writes-down-the-design-in-which-the-fault-cannot-happen: from the second fault of a kind on, the design that prevents it is the fix, and not only every place its cause sits; amended by 20261224-a-new-design-is-picked-from-prototypes-made-for-the-outcome-surfaces-v48: once the outcome is settled, the person picks a new or reworked design from two or three prototypes; what sits inside one stays the agent's; amended by 20261224-page-and-feature-goals-persist-in-one-lasting-home-and-govern-later-changes: adds a companion shared block (`*What a page or feature is for outlives the work*`) across `figure-out`, `define` and `design` so settled user-facing page and feature goals persist in one lasting home and govern later additions, reworks and removals
+Accepted; amended by 20261223-before-a-fix-a-run-writes-down-the-design-in-which-the-fault-cannot-happen: from the second fault of a kind on, the design that prevents it is the fix, and not only every place its cause sits; amended by 20261224-a-new-design-is-picked-from-prototypes-made-for-the-outcome-surfaces-v48: once the outcome is settled, the person picks a new or reworked design from two or three prototypes; what sits inside one stays the agent's; amended by 20261224-page-and-feature-goals-persist-in-one-lasting-home-and-govern-later-changes: adds a companion shared block (`*What a page or feature is for outlives the work*`) across `figure-out`, `define` and `design` so settled user-facing page and feature goals persist in one lasting home and govern later additions, reworks and removals; amended by 20261226-unify-write-goal-into-define-goal-and-move-outcome-interview-into-figure-out: retires `write-goal` into `/define --goal` (so `OUTCOME_AND_WAY` lives in `figure-out`, `define`, and `design`) and sharpens outcome-space elicitation and stay-quiet restraint on clear requests
 
 ## Area
 define / figure-out
@@ -117,8 +117,8 @@ The rule replaces, and this change deletes:
   this costs a question, not the wish.
 
 ## Enforced by
-partly — `tests/test_shared_blocks.py` holds the rule the same in all four skills, the interview text
-in its three places, and the sentence on what the careful-people test decides. The scenarios of
+partly — `tests/test_shared_blocks.py` holds the rule (`OUTCOME_AND_WAY`) the same in `figure-out`, `define`, and `design`, `OUTCOME_INTERVIEW`
+in `figure-out/SKILL.md` and `define/SKILL.md`, and the sentence on what the careful-people test decides. The scenarios of
 *Evaluation design (the outcome from the person, the way from the agent)* in
 `verification/recipes/figure-out.md` exercise the rule in the four skills, with the interview
 scenarios of the `write-goal` and `define` recipes, and eval cases `99`, `110`, `111`, `112` and

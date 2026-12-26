@@ -116,17 +116,25 @@ follow, a testing routine, a listed fix — is a guess at what gets there. What 
 or have not settled, settle from what it is for, the evidence and craft, and name the debatable
 ones, so a word changes any. What they asked for stays as asked until they let it go; wanted for
 itself, it is part of the outcome. Where it works against what they want, say so once, with the cost
-and what you would do instead. Where much rests on it, it could be built as asked and still miss the
-result or cost far more than the result needs, and nothing shows whether they want it or what it
-gives, ask first which it is, saying what rests on it, what they get without it and what you
-recommend. Faults they found, also worded as changes, are rejections already made: each stays owed
-and is fixed at its cause, wherever else that cause sits. Ask what quality several share where
-nothing states it, since the next version fails it where nobody has looked.
+and what you would do instead. Where much rests on a speculative feature, a piled-up method or
+routine, or an idea whose aim is unsaid — it could be built as asked and still miss the result or
+cost far more than the result needs, and nothing shows whether they want it or what it gives — ask
+first which it is, saying what rests on it, what they get without it and what you recommend. Do not
+re-question routine placements, existing tables or seams, or stated checks inside a request whose
+outcome and limits are already clear. Faults they found, also worded as changes, are rejections
+already made: each stays owed and is fixed at its cause, wherever else that cause sits. Ask what
+quality several share where nothing states it, since the next version fails it where nobody has
+looked.
 
 People leave most of the outcome unsaid. Draw out what is open and would change the work, in order:
-1. **What they know and have not said.** Picture the finished work turned down, and show why as
-   guesses to correct. Ask about real situations: two good things that pull apart, somebody who gave
-   up and why. Ask which way to take only where a person keeps that choice.
+1. **What they know and have not said.** Draw out what makes the result a great success (not merely
+   passing), which aim wins when two good aims pull apart, what would make them turn down finished
+   work that checks every box, and adjacent real-use moments or edge conditions where it must hold.
+   Picture the finished work turned down, and show why as guesses to correct. Ask about real
+   situations: two good things that pull apart, somebody who gave up and why. Keep every question in
+   the outcome space — exploring aims, trade-offs, and rejection lines, never asking how-to or
+   technical details (files, styling, server fields, or links), a model or site to copy, or whether
+   to show prototypes; ask which way to take only where a person keeps that choice.
 2. **What they will know when they see it.** Before much rests on it, offer something rough to react
    to: a draft, a prototype, a sample, a day of using it. Start here once they have settled the goal
    or, asked, cannot say it, and put what is open in as guesses you name. Until then it comes second
@@ -151,6 +159,36 @@ leave the look to you or have settled it. With nobody there to pick, show none: 
 the one you would recommend and say so first, unless they or a rule keep the pick.
 
 With nothing open and nothing working against what they want, raise nothing and go on.
+
+**Interview until the outcome is precise.** It is precise when two agents who read only what you
+write would finish work the person finds equally right. Start the interview yourself only where a
+point of the outcome that could change what gets built is genuinely open — an unstated audience,
+what makes the result a great success, which aim wins when good aims pull apart, adjacent real-use
+conditions, a rejection line, or speculative features or routines whose purpose is unsaid; a long
+conversation, an earlier goal or a plan closes only the points it answers. Stay quiet and ask
+nothing when the request already states the outcome, limits, and how done is told, even if it names
+concrete placements, tables, or tests or leaves routine edge cases an agent can settle in the work.
+Once an open outcome point needs a question, press the other open outcome points too — aiming at
+great success, trade-off priority, real-use failure moments, and rejection criteria, never
+implementation details, a model to copy, or whether to show prototypes — with your likeliest answer
+for each. Go in rounds, since an answer can open a new gap. Once the outcome has needed a question
+and nothing seems open any more, ask last, with your likeliest answer: with all of this met, what
+would still make you say it is not right? Only their answer closes it. When that opens nothing new,
+the interview is over. It is over too when they leave the rest to you, or say to go ahead after your
+first question: take your recommendations, say so, and drop nothing they asked for. Leaving one
+question to you settles only that one.
+
+Apply that interview discipline inside this skill's rules: use the host's question-selection
+capability by default to batch independent open outcome asks (recommended answer first), and in
+plain text keep asks crisp (one crux per turn for sequential investigative cruxes whose answers
+shift the next question, or compact independent outcome points in an outcome interview round). Stay
+quiet and skip the interview — including its closing rejection question — on clear requests, plain
+single-cause bugs, factual lookups, already-settled aims (such as a settled play-back), and active
+live harm where stopping the harm is the outcome. Under `--autonomous`, where no person is present
+to answer, `"Only their answer closes it"` yields to `references/autonomous.md`'s self-answering
+rule while keeping unreleased requirements hard. When a caller's assignment delegates visual
+prototypes to a downstream executing agent, settle the outcome and return the Read without building
+prototypes in this session unless the person explicitly asks for them now.
 
 **Saved page or feature goals.** When this work creates, reworks, adds to, or removes a
 user-facing page or feature — screen or screenless, such as a command or email — read
@@ -398,7 +436,7 @@ documents, not this reading.
 | `references/TASTE.md` | by default; `--autonomous` or `--team` suppresses | offer-and-ratify capture of durable personal steering preferences into harness memory |
 | `references/WITH_DOCS.md` | by default, but only once the investigation is relevant to the active project or a mapped context; `--no-docs` or `--team` suppresses | glossary captures, ADR offers, North Star updates, opt-in product reality surface upkeep, principles skills (`../setup-project/references/PRINCIPLES_SKILLS.md`), saved page or feature goals, map awareness, the update offer for an older setup, a drift marker on a recipe found drifting — and it loads the project's ADR conventions, or the shipped default beside it |
 | `references/SAVED_GOAL.md` | when work creates, reworks, adds to, or removes a user-facing page or feature (stay quiet and do not read on bug fixes, tweaks, refactors, drafts, or projectless runs) | the one-home, work-kind, and confirmation rules for saved page and feature goals |
-| `references/INTERVIEW.md` | only when being interviewed is the whole request, with nothing to make, change or work out yet | the interview as the deliverable: its questions, its rounds, and the play-back that takes the place of the read |
+| `references/INTERVIEW.md` | only when being interviewed is the whole request, with nothing to make, change or work out yet | the interview as the deliverable: its interview-only overrides and the play-back that takes the place of the read (`SKILL.md` carries the shared interview discipline) |
 | `references/DRAFT.md` | once a draft offer is accepted or prototypes are due, before the first one | how to iterate a draft, compare its variants, keep it out of the project, and hand a page draft to the design skill |
 | `references/autonomous.md` | `--autonomous`, typically from `/auto` chaining | self-answer with the recommendation you would have given, without waiting |
 | `references/team.md` | `--team`, typically from the `figure-out-team` wrapper | the counterparty becomes a Slack channel or thread, with the operator in the local session; owns team mode's own read-only project-context behavior |

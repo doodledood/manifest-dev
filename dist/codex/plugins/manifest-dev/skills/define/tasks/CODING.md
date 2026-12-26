@@ -8,7 +8,7 @@ The project context file (resolved by detection rather than assumed by name) may
 
 ### Base Gates (always applicable)
 
-Each row names a quality to assess through a **dimension** of `review-code`. Express the claim for the work's supported use and useful life. Only advisory dimensions are eligible for `/define`'s bearer-test omission valve (`define/SKILL.md` → *The omission valve*); defect-finding coverage always remains.
+Each row names a quality to assess through a **dimension** of `review-code`. Express the claim for the work's supported use and useful life. Only advisory dimensions are eligible for `/define`'s bearer-test omission valve (`../references/MANIFEST.md` → *The omission valve*); defect-finding coverage always remains.
 
 | Aspect | Dimension | Quality owed |
 |--------|-----------|-----------|
@@ -31,7 +31,7 @@ Each row names a quality to assess through a **dimension** of `review-code`. Exp
 | Contract correctness | contracts | Producers and consumers satisfy their actual interface and data obligations | When code calls external/internal APIs, changes public interfaces, crosses service boundaries, or changes durable data contracts (API/event payloads, database schema/table-field semantics, exports, analytics feeds) |
 | Type safety | type-safety | Types and boundary checks preserve required guarantees without unchecked escape paths | When using typed languages (TypeScript, Python with type hints, Java/Kotlin, Go, Rust, C#) |
 
-**Encoding:** claims state the relevant qualities grounded in this work. Evidence activates `review-code` on the applicable dimensions with the claims each assesses, as `define/SKILL.md` → *Specialized gates activate a skill* says. Coverage stays broad even when several dimensions share one claim. Preserve a deliberately required review policy with its source.
+**Encoding:** claims state the relevant qualities grounded in this work. Evidence activates `review-code` on the applicable dimensions with the claims each assesses, as `../references/MANIFEST.md` → *Specialized gates activate a skill* says. Coverage stays broad even when several dimensions share one claim. Preserve a deliberately required review policy with its source.
 
 **Kind:** these quality claims are **Judgment Gates**, assessed from concrete findings and evidence rather than a command outcome. Defect-finding dimensions run alongside the project's mechanical gates below (typecheck, lint, test, format), which are Deterministic Gates. An overlay may add a dimension, as `BUG.md` adds `defect-class`.
 

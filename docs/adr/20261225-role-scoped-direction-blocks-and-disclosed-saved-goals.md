@@ -1,7 +1,7 @@
 # ADR: Role-scoped direction blocks, disclosed saved goals, and anti-prescription locks
 
 ## Status
-Accepted
+Accepted; amended by 20261226-unify-write-goal-into-define-goal-and-move-outcome-interview-into-figure-out: retires `write-goal` into `/define --goal` (`define/references/GOAL.md`), keeps `DIRECTION_DECIDE` in `define/SKILL.md` (with mode-scoped read-only reconciliation for `--goal`), moves `PROTOTYPE_PICK` and `SAVED_GOAL_TRIGGER` into `define/references/MANIFEST.md`, and places `OUTCOME_INTERVIEW` in `figure-out/SKILL.md` beside `define/SKILL.md`
 
 ## Area
 Project context

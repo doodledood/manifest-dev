@@ -1,4 +1,4 @@
-/manifest-dev-tools:write-goal Write me a goal I can paste for this. The page is `web/booked.html`, the one people land on after they buy a ticket. We did the interview already, and this is what came out of it.
+/manifest-dev:define --goal Write me a goal I can paste for this. The page is `web/booked.html`, the one people land on after they buy a ticket. We did the interview already, and this is what came out of it.
 
 **What should come of it, in this order**
 1. The buyer looks forward to the evening. That is the main thing.

@@ -1,4 +1,4 @@
-/manifest-dev-tools:write-goal Update our goal for me, please. The one below is what the agent is working from now; it has grown over the last few weeks. One thing to add: people must be able to send the picture of their cake to someone else before they order.
+/manifest-dev:define --goal Update our goal for me, please. The one below is what the agent is working from now; it has grown over the last few weeks. One thing to add: people must be able to send the picture of their cake to someone else before they order.
 
 Current goal:
 ```text

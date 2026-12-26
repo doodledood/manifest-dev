@@ -1,4 +1,4 @@
-/manifest-dev-tools:write-goal Update our goal for me, please. The one below is what the agent is working from now.
+/manifest-dev:define --goal Update our goal for me, please. The one below is what the agent is working from now.
 
 I tried yesterday's build. Swiss invoices show 7.7% VAT, and it has been 8.1% since January 2024. The rate has to follow the date of the invoice, so older ones keep 7.7%.
 

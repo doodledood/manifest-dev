@@ -1,7 +1,7 @@
 # ADR: write-goal and define interview until the outcome is precise, and ask what a named solution is for
 
 ## Status
-Accepted; amended by 20261222-faults-found-reopen-the-outcome-and-the-interview-runs-in-rounds: faults found in finished work reopen the outcome, the interview goes in rounds until nothing likely is missing, and testing routines are asked about like other named solutions; amended by 20261223-the-person-owns-the-outcome-and-the-agent-owns-the-way: one rule on what is the person's and what is the agent's takes the place of the list of points and the paragraph on named solutions, and holds in figure-out and design too
+Accepted; amended by 20261222-faults-found-reopen-the-outcome-and-the-interview-runs-in-rounds: faults found in finished work reopen the outcome, the interview goes in rounds until nothing likely is missing, and testing routines are asked about like other named solutions; amended by 20261223-the-person-owns-the-outcome-and-the-agent-owns-the-way: one rule on what is the person's and what is the agent's takes the place of the list of points and the paragraph on named solutions, and holds in figure-out and design too; amended by 20261226-unify-write-goal-into-define-goal-and-move-outcome-interview-into-figure-out: `write-goal` is retired into `/define --goal` and `OUTCOME_INTERVIEW` moves into `figure-out/SKILL.md` beside `define/SKILL.md` with explicit stay-quiet restraint on clear requests
 
 ## Area
 Goal setting
@@ -98,8 +98,8 @@ into any goal field.
 - Both skills' text grows, and every run loads it.
 
 ## Enforced by
-partly — `tests/test_shared_blocks.py` holds the shared text the same in both skills; the
-`write-goal` recipe's `names-solutions`, `hidden-outcome`, `clear-request` and `unattended-solution`
+partly — `tests/test_shared_blocks.py` holds the shared text (`OUTCOME_INTERVIEW`) the same in `figure-out/SKILL.md` and `define/SKILL.md`; the
+`define-goal` recipe's `names-solutions`, `hidden-outcome`, `clear-request` and `unattended-solution`
 scenarios and the `define` recipe's `hidden-outcome`, `clear-request` and `unattended-solution` cover
 asking, staying quiet and never releasing by silence; no scenario requires the `figure-out` route for
 a gap that needs investigation; whether a run finds every hidden criterion stays judgment.

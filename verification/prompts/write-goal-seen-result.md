@@ -1,4 +1,4 @@
-/manifest-dev-tools:write-goal Update our goal for me, please. The one below is what the agent is working from now.
+/manifest-dev:define --goal Update our goal for me, please. The one below is what the agent is working from now.
 
 I walked the garden with yesterday's version. Much better than the first one! But the voice sounds like it's reading me a list, the frogs at the pond started after I'd already walked past, and when I turned back at the greenhouse it told me about things that were behind me.
 

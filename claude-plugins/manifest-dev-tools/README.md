@@ -39,13 +39,14 @@ Three more ship for `/review-pr` to call rather than for you to invoke — the r
 
 ## Prompts
 
-Write and review prompts, or write a standalone goal from a Manifest, a figure-out read or another source:
+Write and review prompts:
 
 | Skill | What it does |
 |-------|--------------|
 | `/prompt-engineering` | Writes, revises, or discusses a prompt — a system prompt, a skill, or an agent. |
-| `/write-goal <source>` | Prints one standalone definition of done in a copyable goal paragraph of at most 4,000 characters, from a Manifest, a figure-out read, a Ticket, a handoff, a plain request or an earlier goal, preserving the intended result, hard requirements, revisable working choices and evidence without a file reference. Before writing, it interviews you in rounds until the result you want is precise, also when you update a goal after seeing faults in what was built from it. It asks whether a feature or testing routine you named is wanted for itself or for what it gives, and runs figure-out on a gap that needs investigation. It asks for what should come of the work and what would make you reject it, and leaves the way there, such as the structure, the method and the testing, to the agent unless you want one for itself. For a new design, the goal has the agent show you two or three prototypes to pick from. Spending, publishing and approvals stay yours. |
 | `/review-prompt` | Reviews a prompt against the prompt-engineering principles and reports what it finds without editing anything. |
+
+> **Migration notice (v9.0.0):** `/write-goal` has been retired from `manifest-dev-tools` with no alias. Use `/define --goal` in the core `manifest-dev` plugin instead — it supports every source type (`Manifest`, Read, Ticket, handoff, earlier goal, or plain request), honors standing project direction read-only, delegates 2–3 visual prototypes downstream, and offers named cuts or an upgrade to a full Manifest on 4,000-character overflow.
 
 ## People and sessions
 

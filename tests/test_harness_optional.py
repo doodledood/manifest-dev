@@ -19,7 +19,7 @@ SKILLS = Path(__file__).resolve().parent.parent / "claude-plugins/manifest-dev/s
 # Per file: the clause making harness work conditional on the project's choice, and the clause
 # naming the project's own way as the other path.
 CONDITIONS = {
-    "define/SKILL.md": (
+    "define/references/MANIFEST.md": (
         "harness is the project's choice, never the run's",
         "no gate or Deliverable builds a harness the project did not choose",
     ),
@@ -53,7 +53,7 @@ CONDITIONS = {
 # Per file: the clause keeping the project's own checks sound. The line is build versus maintain,
 # so dropping repair for checks outside a harness reopens the class the record closed.
 REPAIR = {
-    "define/SKILL.md": "Building is the choice's; keeping sound is every run's",
+    "define/references/MANIFEST.md": "Building is the choice's; keeping sound is every run's",
     "do/SKILL.md": "repair a check the work meets that is broken or not fit to trust, in its own form",
     "figure-out/tasks/CODING.md": (
         "A check of theirs that is broken or not fit to trust is repaired as part of the work, in "

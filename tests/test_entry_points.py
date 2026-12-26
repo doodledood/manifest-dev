@@ -60,7 +60,6 @@ USER_INVOCABLE = {
         "review-prompt",
         "teach-me",
         "walk-pr",
-        "write-goal",
     },
 }
 

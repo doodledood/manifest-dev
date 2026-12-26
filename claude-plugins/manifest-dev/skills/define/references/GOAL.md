@@ -1,0 +1,163 @@
+# Standalone Goal Mode (`--goal`)
+
+Turn the supplied sources or request into one standalone copyable goal of at most 4,000 characters.
+The goal replaces them: the executing agent has none of the sources or this conversation, so any
+obligation you drop vanishes and any requirement you invent becomes binding.
+
+**Read-only and zero-bloat boundary.** Apart from a throwaway draft or prototype explicitly
+requested outside the project's files, this mode drafts text only: write zero repository files,
+zero Manifest files (unless the user accepts an overflow upgrade to `MANIFEST.md`), zero saved-goal
+files, zero decision records, glossary entries, or drift markers, zero `/do` handoff, and set no
+running host continuation goal. Never edit or mutate a passed `<manifest-path>`. Do not load task
+files under `tasks/` for quality gates, run `RECALL.md` debt-folding, cut a verification-first
+Deliverable 1, or inject `BUG.md`'s pre-fix design step (faults stay fixed at their cause wherever
+sits). Treat every pasted goal as a portable shared output channel: never cite
+`personal-<area>-principles` skills, never cite or include `~/.manifest-dev/...` private surfaces or
+local home-directory paths, and never leak private instructions into goal text; state technical
+reasoning directly in plain prose.
+
+**Sources.** Read every source named in the request or conversation — a Manifest (read-only), a
+figure-out read (in conversation or its log), a Ticket, a handoff, a plain request, an earlier
+goal, or several together — plus references needed to understand their intent; ask if missing or
+ambiguous. Apply explicit user amendments across dependencies, keeping settled decisions distinct
+from suggestions still under discussion.
+
+- **In-project direction on fresh or open requests:** Inside a project (per `SKILL.md`'s project
+  definition; projectless runs skip project surfaces), on a fresh or open request honor standing
+  repository-committed direction read-only — context-file rules, principles skills
+  (`../../setup-project/references/PRINCIPLES_SKILLS.md`), decision records, North Star, and check
+  any saved goal for the page or feature it touches (in its recipe, product spec, design doc, or
+  `docs/goals/`): confirmed lines hold unless the person confirms moving them (surface any conflict
+  or loss rather than re-asking settled lines), while an unconfirmed saved goal stays a guess to
+  confirm.
+- **Settled sources and explicit amendments:** When converting a settled Manifest or Read, or
+  updating an earlier goal with explicit user amendments, preserve the sources and the user's
+  amendments without importing unrequested ADRs or principles. When a user amendment conflicts with
+  a stale policy section inside the target repository, explicitly name that file and section in the
+  goal as superseded so the executing agent obeys the amendment.
+
+What each source owes:
+- **Manifest:** its Outcome and every current Acceptance Criterion and Global Invariant with exact
+  authority preserved. Hard claims (stated user requirements or applicable project, safety, or
+  permission obligations) change only with their source's authorization; working claims and working
+  evidence methods remain revisable on evidence while preserving the Outcome and hard requirements.
+  Preserve whether review findings are evidence the executor adjudicates or a deliberately required
+  threshold/approval, and carry granted disposition authority with its duty to record support (real
+  unmet claims and material uncertainty stay unresolved). Rationale, Process Guidance, and Initial
+  Approach bind nothing; overall plan approval never hardens working choices, and missing authority
+  is a source gap rather than a license to reclassify.
+- **Read:** its conclusion, intended result, settled requirements, and proposed assessment, keeping
+  hard vs working force intact. Carry only authorized delivery exclusions (not excluded
+  investigation branches); evidence, rival explanations, overturn conditions, unaccepted offers, and
+  illustrative before/after examples are grounds, not requirements.
+- **Earlier goal or other source:** every settled requirement with its original force as the
+  person's updates leave it; ideas stay ideas, revisable choices stay revisable, and suggestions
+  owe nothing.
+
+**Settle gaps and route cleanly.** Resolve contradictions before drafting. A reader of the goal
+alone must know the outcome, how to tell done from not done, scope and exclusions, approval or
+irreversible boundaries (a PR never grants merge authority), and where work stops. Leave open
+methods and verification techniques where the outcome already states what must hold, and invent no
+numbers for a rough aim. Never invent missing answers.
+
+Choose the direct path vs `figure-out` deliberately:
+- **Stay direct here (do not start `figure-out`)** when converting a settled source (Manifest,
+  Read, Ticket, handoff, or settled play-back), resolving a single sharp gap (such as an unsettled
+  stop/merge point), updating an earlier goal (including faults found after seeing work,
+  piled-up steps, or explicit amendments), running unattended (`--autonomous` or prompt says nobody
+  is there), or handling a clear, self-contained request whose outcome, limits, and how done is told
+  are already stated (stay quiet, ask nothing, and draft straight away).
+- **Invoke `figure-out --no-docs --no-log`** on an open, rough, or investigative interactive request
+  where the outcome, trade-offs, project evidence, or problem space needs exploration before locking
+  down a goal. Hand `figure-out` this explicit caller scope: the assignment is understanding the
+  outcome for a text-only standalone goal (write zero project files and set no running continuation
+  goal), and visual prototypes for a new or reworked design are delegated to the executing agent
+  downstream (do not build prototypes during this session unless the person explicitly asks for them
+  now). Use its Read directly as your settled source without repeating settled questions. If
+  `figure-out` is unavailable, say so and interview directly here per `SKILL.md` → *Interview until
+  the outcome is precise* (or stop without a goal if investigation cannot proceed).
+
+**How `--goal` delegates method and prototypes.** Leave execution method open to the agent that does
+the work. New or reworked look-and-flow prototypes belong to that executing agent too: where look
+and flow are open and nobody has picked yet (and it is not a narrow tweak within an existing design,
+a one-off explainer, explicitly left to the agent, or kept for a named person by a project rule),
+write the goal so the executing agent shows the person two or three distinct prototypes — each taken
+as far as it can go toward the whole outcome, recommending one with trade-offs — and builds the
+picked one (or, unattended, builds the recommended one and names it first). Build prototypes
+yourself only when the person explicitly asks you to (kept outside the project's files). On updates,
+ask only where the outcome changes (or where faults share an unstated quality); treat a Manifest's
+hard claims as settled unless flagged unconfirmed. Turn a released feature or method into a
+replaceable idea beside its purpose, omit a released testing routine once its outcome is stated, and
+state required-for-itself choices explicitly so later runs do not re-ask. Ask in plain words with
+recommendations (using structured options where offered, grouping independent outcome asks).
+
+After an interview that shaped the outcome — whether conducted directly here or through `figure-out`
+— unless the person already explicitly confirmed a play-back of the settled picture (or left the
+rest to you, or said to write the goal now), play it back in a few plain lines — outcome points,
+user moments in order, requested items as fixed or free, open look-and-flow delegated to prototypes
+unless settled, and your guesses — and end the turn for correction before drafting. When nobody can
+answer (`--autonomous` or unattended), ask nothing, keep every unreleased requirement and check,
+encode your recommendations as revisable working choices, and list what stayed unconfirmed in the
+note below the goal. Stop without a goal if the outcome remains too open to judge done or lacks an
+approval boundary.
+
+**List, then draft.** Before drafting, list every obligation, scope limit, exclusion, stopping
+condition, and approval boundary the sources owe (applying amendments across dependencies, dropping
+removed items and checks that would revive them, merging items sharing one check only if every
+condition survives).
+
+**Overflow or high-complexity valve.** If the list cannot fit in 4,000 characters without dropping
+or weakening an item (or when complex multi-stage obligations outgrow one 4,000-character goal), do
+not emit a goal block; ask the user before drafting, doing both:
+1. name the specific obligations that could be cut to fit within 4,000 characters; and
+2. offer to upgrade directly to a full Manifest (`MANIFEST.md`) carrying everything already settled
+   with zero re-interviewing.
+
+If the user accepts upgrading to a full Manifest, read `MANIFEST.md` and encode the Manifest
+directly from what is already settled without re-asking settled questions.
+
+Draft from the list: open with the finished outcome, then preserve each item's exact force in plain
+language (fixed, revisable on evidence, or advisory) with zero IDs, workflow jargon, or source
+pointers — except reference files the result will be held beside (which the goal names and instructs
+the agent to open) and target-repo files explicitly named to override stale policy. Concrete
+commands, skills, and artifact names may define success when the source requires them. Keep guiding
+purpose, boundary examples, and qualified assumptions. State that done means everything required is
+seen to hold by agent-chosen evidence plus any source-required checks and bounded build work
+(passing a proxy alone never suffices; material working revisions are explained with affected
+evidence refreshed; supplied continuation dispositions and reopen rules stay intact). Explicitly
+leave open methods, suggestions, and internal design choices free to replace unasked with anything
+serving the outcome better (putting each idea beside its purpose), while preserving human-picked
+prototypes, retained choices, spending/publishing/removal/irreversible boundaries, and
+evidence-backed working-claim rules. Add no unrequested metric, budget, format, testing routine,
+review step, or destination-supplied policy. Count characters programmatically (spaces and
+punctuation included) to at most 4,000; the ceiling is not a target.
+
+**Cold read (one fresh context, goal first).** Give one fresh context the goal alone plus
+`../SKILL.md` and this file (`GOAL.md`) as the standard — reviewing only, drafting nothing — and ask
+what it would build, its limits, a substantially different valid solution it could still choose, and
+how it would judge done. Then supply the sources as text (Manifest file, read text + log path, or
+quoted settling conversation messages), user amendments, and your list (as a claim to check, not
+truth, and the sources as the reference rather than the subject of review) and ask it to work out
+from the sources what the goal owes and check for:
+- dropped or weakened obligations, invented requirements, or flipped hard/working authority;
+- review grades turned into vetoes, erased required approvals, lost disposition authority, advice
+  stated as obligation, revived removed scope, stray source IDs/pointers, or leaked personal
+  principles or local home paths;
+- conditions the sources settle that the goal leaves unjudgeable, or plausible wrong results the
+  goal allows that a source check or requester would reject;
+- when no Manifest is among the sources, contradictions across conditions and contract holes
+  (requirements omitted from done, or checks passing already while the outcome is missing; note that
+  a command-verifiable requirement counts as settled).
+
+Settle every finding in one pass (fix or reject with reason) and recount — closing holes by naming
+the missing result in done rather than prescribing method, filling genuine source gaps without
+invention, and applying the overflow valve above (named cuts plus the Manifest upgrade offer) if a
+fix exceeds 4,000 characters. No second review follows. Without an isolated context, run both
+readings yourself, goal first, and label the review self-graded.
+
+**Output.** Return the goal as one paragraph inside a single bare plain-text code fence (no `/goal`
+or command prefix). Add a brief note below only if a reference file must be sent alongside the goal,
+a finding was rejected (with reason), something stayed unconfirmed, or the review was self-graded;
+otherwise return the fence alone. Apart from drafts or prototypes explicitly requested outside the
+project's files, this mode drafts text only — never editing sources, emitting a `/do` handoff,
+setting a running goal, or starting the work.

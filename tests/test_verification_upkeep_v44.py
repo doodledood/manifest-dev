@@ -96,7 +96,9 @@ def test_fit_to_trust_stays_observability_while_cleanup_lives_in_upkeep_and_do()
         in def_coding
     )
 
-    define_skill = flat((SOURCE_SKILLS / "define/SKILL.md").read_text("utf-8"))
+    define_skill = flat(
+        (SOURCE_SKILLS / "define/references/MANIFEST.md").read_text("utf-8")
+    )
     assert "cannot directly observe or diagnose what the work changes" in define_skill
     assert "general harness clutter stays outside Deliverable-1 gating" in define_skill
     assert (

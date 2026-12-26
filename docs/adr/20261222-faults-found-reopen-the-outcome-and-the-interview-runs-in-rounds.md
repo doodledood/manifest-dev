@@ -1,7 +1,7 @@
 # ADR: Faults found in finished work reopen its outcome, and the interview runs in rounds without being asked for
 
 ## Status
-Accepted; amended by 20261223-the-person-owns-the-outcome-and-the-agent-owns-the-way: the same rule takes the place of the paragraphs on faults and on testing routines, and which example to learn from is the agent's to choose; the rounds, the last question and starting unasked stand
+Accepted; amended by 20261223-the-person-owns-the-outcome-and-the-agent-owns-the-way: the same rule takes the place of the paragraphs on faults and on testing routines, and which example to learn from is the agent's to choose; the rounds, the last question and starting unasked stand; amended by 20261226-unify-write-goal-into-define-goal-and-move-outcome-interview-into-figure-out: `write-goal` is retired into `/define --goal` and `OUTCOME_INTERVIEW` moves into `figure-out/SKILL.md` beside `define/SKILL.md` with stay-quiet and `--autonomous` reconciliation
 
 ## Area
 Goal setting
@@ -104,8 +104,8 @@ so that updating one starts the skill.
 - A goal says less about how to test, so more rests on the agent's own judgment there.
 
 ## Enforced by
-partly — `tests/test_shared_blocks.py` holds the shared text the same in both skills. The
-`write-goal` recipe's `seen-result`, `faults-as-changes`, `agent-started`, `piled-up-steps`,
+partly — `tests/test_shared_blocks.py` holds the shared text (`OUTCOME_INTERVIEW`) the same in `figure-out/SKILL.md` and `define/SKILL.md`. The
+`define-goal` recipe's `seen-result`, `faults-as-changes`, `agent-started`, `piled-up-steps`,
 `settled-change` and `plain-fault` scenarios, and the `define` recipe's `seen-result` and
 `amend-after-faults`, cover asking after faults, starting without being asked, freeing collected
 steps and staying quiet. Whether an interview finds every hidden criterion stays judgment.

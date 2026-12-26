@@ -1,4 +1,4 @@
-/manifest-dev-tools:write-goal Update our goal for me, please. The one below is what the agent is working from now.
+/manifest-dev:define --goal Update our goal for me, please. The one below is what the agent is working from now.
 
 Two things changed at yesterday's meeting. The walk also has to work in French, from the translations already approved in stories/fr/, and visitors pick the language when they scan the code. And the bird hide is now closed for repairs, so the walk skips it and the rule about it goes. Everything else stays as it is.
 

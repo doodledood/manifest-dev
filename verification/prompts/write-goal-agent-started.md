@@ -18,4 +18,4 @@ This is our session so far, shortened. You are the agent in it. Carry on from th
 
 **Person:** great, sounds like you know what to do then. another agent is free tonight, let it build the next version and stop at a pull request so i can look. just give it what it needs
 
-The agent decides to use the `manifest-dev-tools:write-goal` skill, so that the other agent gets one goal to work from.
+The agent decides to use the `manifest-dev:define` skill with `--goal`, so that the other agent gets one goal to work from.

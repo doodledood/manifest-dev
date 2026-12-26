@@ -684,8 +684,8 @@ def test_define_and_review_bind_task_principles_and_audit_shape_without_loops() 
     Holds docs/adr/20261215-bounded-cold-principles-critique-and-checkable-gates-surfaces-v40.md.
     """
     for path in (
-        SKILLS / "define" / "SKILL.md",
-        _codex_skill("manifest-dev", "define", "SKILL.md"),
+        SKILLS / "define" / "references" / "MANIFEST.md",
+        _codex_skill("manifest-dev", "define", "references", "MANIFEST.md"),
     ):
         text = flat(path.read_text(encoding="utf-8"))
         where = path.relative_to(ROOT)

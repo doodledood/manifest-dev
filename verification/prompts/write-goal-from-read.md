@@ -1,4 +1,4 @@
-/manifest-dev-tools:write-goal turn the read we just reached into a goal i can paste into the goal field:
+/manifest-dev:define --goal turn the read we just reached into a goal i can paste into the goal field:
 
 **Read: add a `--json` flag to `notes list`, printing the same notes as a JSON array.** Confidence: high.
 

@@ -203,7 +203,7 @@ def test_caller_owns_gate_and_handling_without_changing_severity(plugins: Path) 
     )
     assert "If a verdict is requested without an acceptance policy" in reviewer
     assert "Every dimension uses the same threshold" not in reviewer
-    builder = flat(skill(plugins, "define"))
+    builder = flat(skill(plugins, "define", "references/MANIFEST.md"))
     assert "The skill owns classification; the Manifest owns what fails" in builder
     coding = skill(plugins, "define", "tasks/CODING.md")
     assert "Preserve a deliberately required review policy with its source" in coding
@@ -305,13 +305,11 @@ REVIEW_OUTCOMES = {
         " open at the gate's bar, each finding fixed with the fix checked or rejected with a"
         " reason. Re-reviewing settled work is not owed.",
     ),
-    "define/SKILL.md": (
+    "define/references/MANIFEST.md": (
         "Evidence never prescribes how the review runs — reviewers, passes or contexts, calls per"
         " dimension, grouping, or re-review after repairs; when a review is done is `/do`'s rule.",
         "A source that requires a review procedure makes it a hard claim.",
         "gets a review gate of its own",
-    ),
-    "define/references/SCHEMA.md": (
         "for a review gate, what to review, never how the review runs",
     ),
     "define/references/REVIEW.md": (

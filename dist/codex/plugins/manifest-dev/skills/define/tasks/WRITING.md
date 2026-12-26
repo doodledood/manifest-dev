@@ -15,7 +15,7 @@ instead, which judges whether its readers can find, understand and use the infor
 | Readability | — | Accessible to the target audience; structured for scanning where that reader scans rather than reads through |
 
 The style claim names the audience and effect it serves. Evidence activates `review-writing`
-with `register=voice`, that claim and any deliberately required policy, as `SKILL.md` →
+with `register=voice`, that claim and any deliberately required policy, as `../references/MANIFEST.md` →
 *Specialized gates activate a skill* says. Reviewer standards and the shared prose floor stay
 with the skill; findings supply evidence for the claim. It is a Judgment Gate.
 

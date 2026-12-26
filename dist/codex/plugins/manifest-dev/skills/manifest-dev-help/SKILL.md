@@ -59,7 +59,7 @@ fastest or the cheapest result.
 project needs this sequence. You can take a Read straight to `/ticket-up`, or assign direct work.
 
 `/define` starts `/figure-out` first when you and the agent do not yet agree on the problem. Then it
-can ask questions until the result that you want is clear.
+can ask questions until the result that you want is clear. Use `/define --goal` for one short copyable goal of at most 4,000 characters without `/do`. It replaces the retired `/write-goal` skill.
 
 You own the outcome: what the work must give people, and what would make you reject it. The agent
 decides the way there: the structure, the method and the details. It tells you which choices
@@ -71,7 +71,7 @@ and for you. Then it shows you two or three prototypes. Each one gets that resul
 in a different way. The agent recommends one, and you pick by your taste. It does not ask you about
 details, such as the place of a button.
 
-This rule is the same in `/figure-out`, `/define`, `/design` and `/write-goal`. These skills ask for
+This rule is the same in `/figure-out`, `/define` (Manifests and `--goal`), and `/design`. These skills ask for
 what you did not say. They show you something rough when you can only judge by a look at it. They
 also check the beliefs below your aims, because a wrong belief gives a wrong result.
 
@@ -155,7 +155,6 @@ time, install it as well. When it is not installed, these skills are not availab
 | `/hillclimb` | Make an existing artifact better, round by round, toward a goal. |
 | `/prompt-engineering` | Write, change or discuss a prompt, a skill or an agent. |
 | `/review-prompt` | Review a prompt and get findings. It does not change the file. |
-| `/write-goal` | It can ask you about the result that you want. Get one short goal that says what "done" means, to paste into a goal field. You can also use it to change a goal that you have. |
 | `/handoff` | Give a new session or another agent the context it needs to continue. |
 | `/teach-me` | Learn a change, a pull request or a topic, one step at a time. |
 | `/eli5` | Get a very simple explanation of a topic, with pictures. |

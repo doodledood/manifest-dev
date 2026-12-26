@@ -35,7 +35,7 @@ Ask about the bug you keep putting off. When a term or a step is unclear, ask `/
 
 **First, it works out what you mean.** Ask it to make or improve something, and `/figure-out` first asks what should come of it. It reads your code, finds the question that decides the work, and asks you only what the code can't answer, with its likely answer first. For a new page or screen, it then shows you two or three prototypes that each reach that outcome in a different way, recommends one, and you pick. The details inside are its to settle, and it tells you which choices it made.
 
-**Then you agree what done means.** `/define` writes a Manifest: the intended result (Outcome), pieces of work (Deliverables), their acceptance claims (Acceptance Criteria), and rules across the work (Global Invariants). It separates your hard requirements from the agent's working targets and methods.
+**Then you agree what done means.** `/define` writes a Manifest: the intended result (Outcome), pieces of work (Deliverables), their acceptance claims (Acceptance Criteria), and rules across the work (Global Invariants). It separates your hard requirements from the agent's working targets and methods. Pass `--goal` (`/define --goal`) when you want a standalone copyable goal of at most 4,000 characters without `/do`.
 
 **It builds toward the agreed result.** `/do` requires fresh evidence for the Outcome and every current check. It can correct its own working targets on evidence, reporting the change; your hard requirements need your authorization to change. `/do` assumes you are away: it decides without asking, reports the decisions it made for you, and raises a blocker as soon as it finds one.
 
@@ -107,8 +107,8 @@ Two plugins ship from this repository:
 
 | Plugin | What it covers |
 |--------|----------------|
-| [`manifest-dev`](claude-plugins/manifest-dev) | Standalone inquiry, finite work, optional outcome coordination, project setup, ticket authoring and execution, first-principles design with composable guides and optional measurement tools (`/design`), artifact review, a state-machine audit of existing code (`/audit-state-machines`), per-area principles skills a team's agents load before design, product or architecture work (`/create-principles-skill`), and the review skills the criteria call on |
-| [`manifest-dev-tools`](claude-plugins/manifest-dev-tools) | Pull-request collaboration, hill-climbing an existing artifact toward a goal (`/hillclimb`), UI/UX auditing across an app or subsystem (`/audit-ux`), live customer operational friction (`/audit-customer-friction`) and Jobs-to-be-Done trust and conversion anxiety (`/audit-customer-anxiety`) audits, prompt work, standalone goals from a Manifest, a figure-out read or a request (`/write-goal`), teaching, explaining, and handoff between sessions |
+| [`manifest-dev`](claude-plugins/manifest-dev) | Standalone inquiry, finite work (Manifests via `/define` and standalone copyable goals via `/define --goal`), optional outcome coordination, project setup, ticket authoring and execution, first-principles design with composable guides and optional measurement tools (`/design`), artifact review, a state-machine audit of existing code (`/audit-state-machines`), per-area principles skills a team's agents load before design, product or architecture work (`/create-principles-skill`), and the review skills the criteria call on |
+| [`manifest-dev-tools`](claude-plugins/manifest-dev-tools) | Pull-request collaboration, hill-climbing an existing artifact toward a goal (`/hillclimb`), UI/UX auditing across an app or subsystem (`/audit-ux`), live customer operational friction (`/audit-customer-friction`) and Jobs-to-be-Done trust and conversion anxiety (`/audit-customer-anxiety`) audits, prompt work, teaching, explaining, and handoff between sessions |
 
 Each plugin's README lists what it ships.
 

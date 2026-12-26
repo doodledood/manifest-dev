@@ -1,7 +1,7 @@
 # ADR: A new design is picked from prototypes made for the outcome (surfaces v48)
 
 ## Status
-Accepted; amended by 20261225-role-scoped-direction-blocks-and-disclosed-saved-goals: splits the prototype-building paragraph (`PROTOTYPE_PICK`) out of `write-goal` so `figure-out`, `define`, and `design` share it while `write-goal` carries downstream-agent prototype delegation
+Accepted; amended by 20261225-role-scoped-direction-blocks-and-disclosed-saved-goals: splits the prototype-building paragraph (`PROTOTYPE_PICK`) out of `write-goal` so `figure-out`, `define`, and `design` share it while `write-goal` carries downstream-agent prototype delegation; amended by 20261226-unify-write-goal-into-define-goal-and-move-outcome-interview-into-figure-out: retires `write-goal` into `/define --goal`, moves `PROTOTYPE_PICK` into `define/references/MANIFEST.md` (with `figure-out/SKILL.md` and `design/SKILL.md`), and keeps downstream prototype delegation in `define/references/GOAL.md` with caller-agnostic respect in `figure-out/SKILL.md`
 
 ## Area
 define / figure-out
@@ -82,7 +82,7 @@ ships as surfaces v48. This repository takes both lines, design and product, int
 
 ## Enforced by
 partly — `tests/test_shared_blocks.py` holds the paragraph (`PROTOTYPE_PICK`) the same in
-`figure-out`, `define`, and `design` (while `write-goal` keeps downstream-agent prototype
+`figure-out/SKILL.md`, `define/references/MANIFEST.md`, and `design/SKILL.md` (while `define/references/GOAL.md` keeps downstream-agent prototype
 delegation), `tests/test_drafts_are_unverified.py` holds that the picked one is the direction, and
 `tests/test_principles_skills.py::test_v48_look_and_flow_starter_line_and_upgrade_are_pinned` holds the
 starter line and its upgrade guide. The scenarios of *Evaluation design (a new design is picked from

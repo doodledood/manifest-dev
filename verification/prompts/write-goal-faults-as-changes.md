@@ -1,4 +1,4 @@
-/manifest-dev-tools:write-goal Update our goal for me, please. The one below is what the agent is working from now.
+/manifest-dev:define --goal Update our goal for me, please. The one below is what the agent is working from now.
 
 I walked yesterday's version and want three changes. The frogs at the pond should start before people reach it. The voice should sound less like a list. And when someone turns back at the greenhouse, it shouldn't talk about things behind them.
 
