@@ -85,8 +85,9 @@ write the goal so the executing agent shows the person two or three distinct pro
 as far as it can go toward the whole outcome, recommending one with trade-offs — and builds the
 picked one (or, unattended, builds the recommended one and names it first). Build prototypes
 yourself only when the person explicitly asks you to (kept outside the project's files). On updates,
-ask only where the outcome changes (or where faults share an unstated quality); treat a Manifest's
-hard claims as settled unless flagged unconfirmed. Turn a released feature or method into a
+ask only where the outcome changes — or where faults share an unstated quality, following
+`SKILL.md` → *Interview until the outcome is precise* across the open outcome points those faults
+reopen; treat a Manifest's hard claims as settled unless flagged unconfirmed. Turn a released feature or method into a
 replaceable idea beside its purpose, omit a released testing routine once its outcome is stated, and
 state required-for-itself choices explicitly so later runs do not re-ask. Ask in plain words with
 recommendations (using structured options where offered, grouping independent outcome asks).

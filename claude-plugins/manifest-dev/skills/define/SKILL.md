@@ -119,10 +119,11 @@ conversation, an earlier goal or a plan closes only the points it answers. Stay 
 nothing when the request already states the outcome, limits, and how done is told, even if it names
 concrete placements, tables, or tests or leaves routine edge cases an agent can settle in the work.
 Once an open outcome point needs a question, press the other open outcome points too — aiming at
-great success, trade-off priority, real-use failure moments, rejection criteria, and whether named
-features or UI elements are wanted for themselves or replaceable ways to an aim, never page-content,
-layout, or technical details, a model to copy, or whether to show prototypes — with your likeliest
-answer for each. Go in rounds, since an answer can open a new gap. Once the outcome has needed a
+great success, trade-off priority, real-use failure moments, rejection criteria, any real
+recording, photo, or example of their own to hold the work beside, and whether named features or UI
+elements are wanted for themselves or replaceable ways to an aim, never page-content, layout, or
+technical details, a model to copy, or whether to show prototypes — with your likeliest answer for
+each. Go in rounds, since an answer can open a new gap. Once the outcome has needed a
 question and nothing seems open any more, ask last, with your likeliest answer: with all of this
 met, what would still make you say it is not right? Only their answer closes it. When that opens
 nothing new, the interview is over. It is over too when they leave the rest to you, or say to go
