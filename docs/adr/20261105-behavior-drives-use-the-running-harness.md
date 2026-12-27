@@ -1,7 +1,7 @@
 # ADR: The host owns general-agent drives with the scenario as the brief
 
 ## Status
-Accepted
+Accepted; amended by 20261227-clean-up-do-define-design-audit-holdovers-and-upgrade-15-recipes: relocates `manifest-dev`-specific copied-skill and plugin-registration drive prose out of shipped `do/references/VERIFICATION.md` (which keeps a concise repo-agnostic `Agent-driven recipes:` floor while `scripts/NATIVE_DRIVES.md` remains this repository's full protocol)
 
 ## Area
 Verification harness

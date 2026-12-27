@@ -1,7 +1,7 @@
 # ADR: Design exposes optional instruments with bounded evidence
 
 ## Status
-Accepted; narrowed by 20261106-hill-climbing-runs-through-figure-out-define-and-do: a design may be improved in a loop when a person asks for a hill-climb, against a measure designed for that task; the design skill still supplies no universal score, required suite, pass threshold or fixed loop of its own
+Accepted; narrowed by 20261106-hill-climbing-runs-through-figure-out-define-and-do: a design may be improved in a loop when a person asks for a hill-climb, against a measure designed for that task; the design skill still supplies no universal score, required suite, pass threshold or fixed loop of its own; amended by 20261227-clean-up-do-define-design-audit-holdovers-and-upgrade-15-recipes: `design-tools.mjs` (`catalog` and `--help`) emits exact JSON input field schemas directly and `design/references/instruments/usage.md` delegates schema details to it while retaining evidence semantics and missing-data limits
 
 ## Area
 Design skills

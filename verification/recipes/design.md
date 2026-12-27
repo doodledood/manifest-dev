@@ -8,11 +8,20 @@ dry-run: honored
 
 Gives design guidance for a page, app, document, deck, graphic or prototype from the person, their moment and the subject. It guides; building and checking stay with whoever called it.
 
+## Goal
+
+Agent-set (delegated: owner instruction in #583): Give grounded visual and interaction design guidance — or concrete prototypes to react to — anchored in the person, their moment, the intended experience, and the project's direction, without substituting generic taste or taking over implementation or verification from the caller.
+
 ## What must hold
 
-- It asks what should come of the design and what would make the person reject it, where that is open. A new or reworked design then comes as two or three prototypes made for that outcome, and the person picks one; what sits inside one is the run's to settle.
-- In a project, it loads the principles skill for each area the artifact touches and the decision records and saved feature specs (`## Goal`, `## What must hold`, `## Non-goals`) that bear on it before its first call, follows a covering line and names it.
-- It loads medium-specific guidance as the artifact needs, and takes optional measurements through `claude-plugins/manifest-dev/skills/design/scripts/design-tools.mjs` (see design-instruments).
+- Draws out what should come of the design and what would make the person reject it where open; presents two or three distinct prototypes made for that outcome on a new or reworked design so the person picks one while keeping internal details with the run.
+- Inside a project, loads applicable area principles, decision records, and saved feature specs (`## Goal`, `## What must hold`, `## Non-goals`) before its first design call, following and citing covering lines.
+- Composes medium-specific craft guidance as needed and uses optional local measurement instruments only when measurements help, keeping guidance distinct from building or reviewing.
+
+## Non-goals
+
+- Implementing production code, verifying shipped builds, or replacing an independent design review.
+- Offering generic redesign advice disconnected from the user's moment or the project's direction.
 
 ## How a user reaches it
 

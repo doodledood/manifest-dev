@@ -8,6 +8,19 @@ dry-run: honored
 
 Explains a topic as a dead-simple picture explainer page: big pictures, few words.
 
+## Goal
+
+Agent-set (delegated: owner instruction in #583): Turn any complex topic into one standalone, visually clear, dead-simple picture explainer page that a newcomer can grasp at a glance without jargon or hidden interactive controls.
+
+## What must hold
+
+- Produces one self-contained visual explainer page whose path or rendered output is returned directly, using clear visuals and short plain language.
+- Keeps everything the reader needs to understand the topic immediately visible on the page rather than hidden behind clicks, tabs, or collapsible widgets, with readable contrast even if design guidance is unavailable.
+
+## Non-goals
+
+- Dense reference documentation, multi-page essays, or interactive dashboards that hide the explanation behind controls.
+
 ## How a user reaches it
 
 - `/eli5 <topic>`.

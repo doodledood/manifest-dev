@@ -8,6 +8,21 @@ dry-run: honored
 
 Audits why real customers hesitate, stall, drop off, or decline to pay or return by triangulating live funnels, customer words (surveys, feedback, support), billing timelines, session journeys (AI replay summaries verified as leads), and shipped copy/flows through JTBD forces, marking unreachable live sources `UNOBSERVED`, splitting safe trust/copy fixes from ungranted product-shape/pricing/deal calls, writing nothing into the audited project during the audit pass, and offering Tickets or `define`.
 
+## Goal
+
+Agent-set (delegated: owner instruction in #583): Explain why real customers hesitate, drop off, or decline to pay or return by triangulating live customer signals against shipped copy and flows, cleanly separating safe trust/clarity fixes from owner-retained pricing or product-shape decisions while leaving the audited project and live systems untouched.
+
+## What must hold
+
+- Grounds in project strategy and deal docs, triangulates live funnels, customer words, billing timelines, and replays against shipped code (treating AI replay summaries strictly as unverified leads), and marks unreachable live sources `UNOBSERVED` rather than grading clean from code.
+- Weighs rival explanations and forces of progress, holds every proposed fix to what the scope is for, and splits safe copy/trust fixes from ungranted product-shape, pricing, or deal calls flagged for a human.
+- Keeps live data read-only, strips PII and verbatim customer words from reports and logs, writes no files in the audited project, and presents follow-up offers only after the audit report returns.
+
+## Non-goals
+
+- Modifying code, contacting customers, mutating live data, or autonomously deciding pricing, deal, or product-shape changes.
+- Routine operational bug triage or synthetic visual design critiques.
+
 ## How a user reaches it
 
 - `/audit-customer-anxiety [scope, funnel, or window] [--no-log]`; with no target, audits core acquisition, activation, repeat-use, and conversion funnels over a multi-week window; with a target, stays focused on that funnel, offer, or window.

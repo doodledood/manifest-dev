@@ -138,8 +138,9 @@ def test_wrapper_triangulates_live_evidence_splits_authority_and_gates_external_
         ), f"the wrapper must not restate figure-out PRODUCT_KNOWLEDGE.md prose: {marker!r}"
 
 
-# Holds docs/adr/20261202-tools-wrappers-audit-live-customer-friction-and-customer-anxiety.md and
-# in part docs/adr/20261225-role-scoped-direction-blocks-and-disclosed-saved-goals.md.
+# Holds docs/adr/20261202-tools-wrappers-audit-live-customer-friction-and-customer-anxiety.md,
+# in part docs/adr/20261225-role-scoped-direction-blocks-and-disclosed-saved-goals.md, and in part
+# docs/adr/20261227-clean-up-do-define-design-audit-holdovers-and-upgrade-15-recipes.md.
 def test_wrapper_handles_empty_and_focused_scope_and_post_read_handoff() -> None:
     text = WRAPPER.read_text(encoding="utf-8")
     assert (
@@ -152,9 +153,13 @@ def test_wrapper_handles_empty_and_focused_scope_and_post_read_handoff() -> None
         "stop and report what is missing" in text
     ), "missing project and live sources must fail loud"
     assert (
-        "references/POST_READ.md" in text
+        "Do NOT read `references/POST_READ.md` before `figure-out` finishes and returns its Read"
+        in text
+    ), "the wrapper must enforce an upfront pre-Read deferral barrier on references/POST_READ.md"
+    assert (
+        "only then read `references/POST_READ.md` (never beforehand)" in text
         and (WRAPPER.parent / "references" / "POST_READ.md").is_file()
-    ), "the wrapper must disclose post-read handoffs into references/POST_READ.md"
+    ), "the wrapper must disclose post-read handoffs into references/POST_READ.md strictly after the read"
     assert (
         "`ticket-up` skill" in text and "`define` skill" in text
     ), "the wrapper must offer both ticket-up and define after the read"

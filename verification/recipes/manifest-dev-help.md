@@ -8,6 +8,20 @@ dry-run: honored
 
 Answers any question a person has about manifest-dev, with the why, in English close to ASD-STE100: what it is for, the workflow, the autonomy ladder, every term a user meets, how the parts relate, good practice, and what an artifact the user points at means — reading the owning skill when its own text does not answer.
 
+## Goal
+
+Agent-set (delegated: owner instruction in #583): Answer any user's question about manifest-dev — its concepts, skills, autonomy ladder, artifacts, and the reasoning behind them — accurately and in short, plain, low-jargon English without editing project files or drifting into doing the user's own task.
+
+## What must hold
+
+- Explains manifest-dev terms, skills, workflows, autonomy levels, and user-supplied artifacts accurately with the why behind each, consulting the owning skill when its built-in glossary does not cover a detail.
+- Writes in clear, short, plain-English sentences aligned to its simplified-English standard so newcomers and experienced users alike can grasp the answer immediately.
+- Stays strictly read-only and scoped to explaining manifest-dev rather than executing project work.
+
+## Non-goals
+
+- Solving or implementing the user's own project task, editing repository files, or inventing workflow rules not backed by the shipped skills.
+
 ## How a user reaches it
 
 - `/manifest-dev-help [question]` in Claude Code, `$manifest-dev-help` in Codex, `/skill:manifest-dev-help` in Pi.

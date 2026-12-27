@@ -8,6 +8,20 @@ dry-run: honored
 
 Improves an existing artifact round after round toward a goal, keeping a change only on a confirmed gain, until rounds bring no confirmed gain; a thin command over figure-out, define and do.
 
+## Goal
+
+Agent-set (delegated: owner instruction in #583): Iteratively improve an existing artifact toward a stated goal using a validated measure and explicit stop rule — keeping only changes confirmed better beyond measurement noise without breaking guardrails, and stopping cleanly once distinct attempts no longer bring real gain.
+
+## What must hold
+
+- Establishes quick or thorough rigor, validates the measure (spread, known-worse separation, and guardrails) before round 1, tries genuinely distinct high-signal candidates informed by raw failure evidence, and keeps a candidate only on fresh confirmed gain beyond spread.
+- Records every attempt so a resumed climb continues without retrying rejected ideas, stops honestly when already at best or after consecutive flat rounds (never claiming noise as gain), and leaves existing tests and constraints intact.
+- Pushes nothing and opens no pull request unless explicitly asked, and labels proxy or judge improvements honestly rather than claiming unmeasured real-world lift.
+
+## Non-goals
+
+- Optimizing against an uncalibrated or gamed metric, relaxing tests or guardrails to score higher, or pushing unrequested changes.
+
 ## How a user reaches it
 
 - `/hillclimb <target> [goal and measure] [--autonomous]`; the Pi template `dist/pi/prompts/hillclimb.md`.

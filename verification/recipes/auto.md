@@ -10,6 +10,21 @@ Carries the request through understanding, definition and execution within
 the user's grant. A finding can settle an investigation. An outstanding
 delivery still needs its result or a supported blocker.
 
+## Goal
+
+Agent-set (delegated: owner instruction in #583): Chain understanding, contract definition, and autonomous execution end-to-end without manual planning gates, carrying the user's exact request, authority, and retained decisions intact through every handoff until the work is verified complete, cleanly settled without a build, or honestly escalated on a blocker.
+
+## What must hold
+
+- Carries the latest request, authority, and retained decisions intact across understanding, definition, and execution without turning estimates into hard limits or mistaking agreement for permission.
+- Runs understanding autonomously when shared understanding is missing, stops cleanly when an investigation settles the request with no build owed, and otherwise passes the exact Manifest path into execution in the same flow.
+- Works identically inside or outside a project, letting each underlying skill decide whether project surfaces apply, and leaves continuation-goal arming to execution rather than printing a premature goal during planning.
+
+## Non-goals
+
+- Asking manual approval gates mid-chain or bypassing a user's retained decision boundaries.
+- Silently swallowing a missing Manifest path or starting execution when no build is owed.
+
 ## How a user reaches it
 
 - `/auto <task>`; the Pi template `dist/pi/prompts/auto.md`.

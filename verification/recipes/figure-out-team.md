@@ -8,6 +8,20 @@ dry-run: honored
 
 Runs a figure-out investigation in a Slack channel or thread with several people, owner by Slack handle overruling, with the operator in the local session.
 
+## Goal
+
+Agent-set (delegated: owner instruction in #583): Orchestrate an asynchronous multi-person deliberation in Slack to reach shared understanding — pressing evidence, surfacing trade-offs and disagreements clearly, respecting owner overrides, and never posting beyond the agreed channel or treating unapproved drafts as consent.
+
+## What must hold
+
+- Keeps each posted message concise, clear, and focused on one intelligible ask or decision at a time, staying strictly inside the named Slack channel or thread.
+- Surfaces every cut, move, deferral, or trade-off plainly when seeking group alignment, never treating silence or a draft as consent, and respects the named owner's overruling authority.
+- Forwards caller flags cleanly and hands off to the operator when external posting is unavailable or waits on replies.
+
+## Non-goals
+
+- Posting to unrelated channels, spamming rapid polls, or taking unilateral decisions without owner alignment.
+
 ## How a user reaches it
 
 - `/figure-out-team [topic] [--no-docs] [--no-log]`; `--no-docs` and `--no-log` are forwarded unchanged to figure-out.

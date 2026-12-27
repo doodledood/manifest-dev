@@ -10,6 +10,20 @@ Audits a codebase for implicit and explicit state machines, models each one, and
 
 <!-- The courier scenario holds docs/adr/20261107-a-figure-out-wrapper-sweeps-existing-code-for-state-machines.md. -->
 
+## Goal
+
+Agent-set (delegated: owner instruction in #583): Discover implicit and explicit state machines across a codebase or target area, model their transitions to find real lifecycle bugs confirmed in code (unreachable exits, forbidden transitions, stuck or contradictory states), and recommend explicit-state fixes without modifying code during the audit.
+
+## What must hold
+
+- Searches the declared scope for both explicit and implicit status/flag state machines, models their transitions, and reports only bugs confirmed by actual code sites and concrete reaching sequences.
+- Distinguishes buggy machines from sound ones (sparing sound logic from fabricated findings), recommends making buggy implicit machines explicit, keeps models outside the repository, and leaves project files untouched.
+- Offers turning findings into Tickets without writing them until asked.
+
+## Non-goals
+
+- Editing source files during the audit or inventing bugs for clean state machines.
+
 ## How a user reaches it
 
 - `/audit-state-machines [path or area] [--no-log]`; with no argument the whole repository.

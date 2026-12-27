@@ -175,21 +175,25 @@ def test_do_reads_the_draft_rule_when_a_reaction_arrives() -> None:
     assert "draft a Taste entry in three parts" in taste
     assert '"this case only" is a no' in taste
     assert "Write nothing: only the user's explicit yes to that text writes it" in taste
-    # Taste on reversal points to the rule rather than restating it, and does not refuse what the
-    # rule routes there.
+    # Taste on reversal points to the rule in DISPOSABLE_DRAFT.md rather than restating it,
+    # and does not refuse what the rule routes there.
     assert (
         "A reaction to a disposable draft drafts an entry exactly when "
-        "`HARVEST.md` → *A reaction to a draft* says, whether or not it reverses an "
+        "`DISPOSABLE_DRAFT.md` → *A reaction to a draft* says, whether or not it reverses an "
         "earlier call." in taste
     )
+    # HARVEST.md stays lean on routine runs and points to DISPOSABLE_DRAFT.md for draft reactions.
+    harvest = _flat(HARVEST)
+    assert "`DISPOSABLE_DRAFT.md` → *A reaction to a draft*" in harvest
 
 
-def test_harvest_takes_a_reaction_to_a_draft_as_direction_and_captures_it() -> None:
-    rule = flat(section(HARVEST.read_text(encoding="utf-8"), "A reaction to a draft"))
+def test_disposable_draft_takes_a_reaction_to_a_draft_as_direction_and_captures_it() -> (
+    None
+):
+    rule = flat(section(DO_DRAFT.read_text(encoding="utf-8"), "A reaction to a draft"))
     assert "A reaction to it is not a correction" in rule
-    # The routes out of the harvest name the references that load, not SKILL.md sections whose
-    # bodies moved there.
-    assert "(`DISPOSABLE_DRAFT.md` says how one is made)" in rule
+    # The routes out of DISPOSABLE_DRAFT.md name the references that load, not SKILL.md sections.
+    assert "take it through `HARVEST.md` → *The harvest*" in rule
     assert "the way `TASTE_ON_REVERSAL.md` describes — read it then" in rule
     assert (
         "By default the reaction steers the direction the draft was made to settle, and the "
@@ -213,8 +217,8 @@ def test_harvest_takes_a_reaction_to_a_draft_as_direction_and_captures_it() -> N
     )
 
 
-def test_harvest_gives_an_example_of_each_case() -> None:
-    rule = flat(section(HARVEST.read_text(encoding="utf-8"), "A reaction to a draft"))
+def test_disposable_draft_gives_an_example_of_each_case() -> None:
+    rule = flat(section(DO_DRAFT.read_text(encoding="utf-8"), "A reaction to a draft"))
     assert '"Go with B, but less dense." Direction only' in rule
     assert "A requirement on the real work" in rule
     assert "A personal lean with a reason, reaching past this draft" in rule

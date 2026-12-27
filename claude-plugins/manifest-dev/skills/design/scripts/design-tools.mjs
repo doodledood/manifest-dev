@@ -28,6 +28,50 @@ const structured = {
   viewing,
   palette,
 };
+const inputSchemas = {
+  inspect: {
+    observations: {
+      scope: "optional {artifact, coordinateUnits, method, ...}",
+      viewport:
+        "required for visibility: {x, y, width>0, height>0} in shared pixel units",
+      plan: "optional (or --spec plan.json): {links?:[{id?,from,to,competitors?}], groups?:[{id,members}], alignments?:[{id,members,axis?:'left'|'right'|'top'|'bottom'|'width'|'height' (default 'left')}]}",
+      instruments: {
+        geometry:
+          "entities:{[id]:{box:{x,y,width,height}, fontSize?>0, visible?}} + optional plan",
+        visibility:
+          "viewport:{x,y,width>0,height>0}, entities:{[id]:{box:{x,y,width,height}, visible:boolean, visibleBox?, contentClipCandidate?}}, documentSize? + optional plan.groups",
+        copy: "nodes:[{text, ...}]; optional headings, controls",
+        typography:
+          "nodes:[{text, lines:int>=0, fontSize>0, font?, weight?, lineHeight?, box?}]; optional glyphWidths",
+        color:
+          "nodes:[{id?, text?, color:'rgb(...)|rgba(...)', backgrounds:['rgb(...)|rgba(...)'], paintEffects:[...], fontSize?, weight?}]",
+        access: "controls:[{...}]; optional headings, media, languages",
+        targets:
+          "controls:[{id?, box:{x,y,width,height}, points?:[{x,y,receivesPointer:boolean}]}]",
+        media: "media:[{...}] asset records",
+        motion: "animations:[{...}] timing records",
+      },
+    },
+  },
+  image:
+    "raster PNG|JPEG|WebP|GIF path, or bounded RGBA JSON {width:1..512, height:1..512, data:[4*width*height ints 0..255]}",
+  appearance:
+    "raster image path, or {features:{...}} matching scripts/appearance-profile.json",
+  structured: {
+    journey:
+      "{nodes:[{id}], edges:[{from,to,cost?>=0 (default 1)}], tasks:[{id?,from,to}]}",
+    data: "{series:[{id, source:[nums], display:[nums], axis?:[min,max] (max>min), axisPx?:[start,end], marks?:[{value,position}] (needs axis+axisPx), proportional?:{kind:'length'|'area'|'count', observedQuantity?:'amount'|'radius' (radius requires area), referenceValue>0, referenceAmount>0, marks:[{value>=0,amount>=0}]}, units?, sourceReference?}]}",
+    timeline:
+      "{events:[{id, start>=0, end>=start, text?}], links?:[{from,to}]} (milliseconds)",
+    content: "{items:[{id, role?, prerequisites?:[ids]}], order:[ids]}",
+    survey:
+      "{minimum, maximum (>minimum), items:[{id, axis?:string, reverse?:boolean}], responses:[{[itemId]:value}]}",
+    viewing: "{distanceMm>0, elements:[{id, sizeMm>=0}]}",
+    palette:
+      "{colors:[{id, hex:'#RRGGBB'}], pairs?:[[id,id]], order?:[ids]}",
+  },
+  compare: "<report.json> --other <report.json>",
+};
 const help = `Optional design instruments ${VERSION}
 node scripts/design-tools.mjs catalog
 node scripts/design-tools.mjs inspect <HTML|text|observations.json> [--tools copy,geometry,...] [--spec plan.json]
@@ -39,7 +83,28 @@ Options: --output report.json --edge-threshold 0.08 --tile-size 16
 JSON/text input may be '-' for stdin. No capture, rendering, network or interaction.
 Node 20+ for JSON/text; Python 3 for HTML; Python + Pillow for raster images.
 DESIGN_TOOLS_PYTHON selects the interpreter. Supplied RGBA JSON needs only Node.
-See references/instruments/usage.md for supported evidence and missing-data limits.
+
+JSON input field schemas (run 'catalog' for machine-readable JSON):
+  inspect observations:
+    geometry:   entities.{id}.{box:{x,y,width,height}, fontSize?} + optional plan {links?,groups?,alignments?}
+    visibility: viewport:{x,y,width,height}, entities.{id}.{box, visible:bool, visibleBox?} + plan.groups?
+    copy:       nodes:[{text}], optional headings, controls
+    typography: nodes:[{text, lines:int>=0, fontSize>0}], optional glyphWidths
+    color:      nodes:[{id?, text?, color, backgrounds:['rgb(...)|rgba(...)'], paintEffects:[...], fontSize?, weight?}]
+    access:     controls:[...], optional headings, media, languages
+    targets:    controls:[{box, points?:[{x,y,receivesPointer:bool}]}]
+    media:      media:[...]
+    motion:     animations:[...]
+  image:      raster path or RGBA JSON {width:1..512, height:1..512, data:[4*width*height ints]}
+  appearance: raster path or {features:{...}}
+  journey:  {nodes:[{id}], edges:[{from,to,cost?}], tasks:[{id?,from,to}]}
+  data:     {series:[{id,source,display,axis?,axisPx?,marks?,proportional?:{kind,observedQuantity?,referenceValue,referenceAmount,marks},units?,sourceReference?}]}
+  timeline: {events:[{id,start>=0,end>=start,text?}], links?:[{from,to}]} (ms)
+  content:  {items:[{id,role?,prerequisites?}], order:[ids]}
+  survey:   {minimum, maximum, items:[{id,axis?,reverse?}], responses:[{itemId:value}]}
+  viewing:  {distanceMm, elements:[{id,sizeMm}]}
+  palette:  {colors:[{id,hex:'#RRGGBB'}], pairs?:[[id,id]], order?:[ids]}
+See references/instruments/usage.md for evidence semantics and missing-data limits.
 `;
 async function source(file) {
   if (!file) throw new Error("An input file is required");
@@ -172,6 +237,7 @@ async function main() {
             raster: ["image", "appearance"],
             observations: "choose fields needed by the question",
           },
+          inputSchemas,
         },
         null,
         2,

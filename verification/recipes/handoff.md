@@ -8,6 +8,20 @@ dry-run: honored
 
 Writes a self-contained context payload a fresh agent can continue from without re-deriving what this session established.
 
+## Goal
+
+Agent-set (delegated: owner instruction in #583): Write one self-contained, accurate continuation payload outside the repository so a fresh session or agent can pick up the work cleanly without losing contract state, prior dispositions, or authority limits — and without re-deriving what this session already proved.
+
+## What must hold
+
+- Writes a fresh handoff file outside the repository and returns its path, carrying the goal, current state, verified facts, open blockers, and next step so a cold reader can act without prior transcript context.
+- Preserves essential acceptance, continuation, rejection/reopen, pending-amendment, and approval boundaries when the receiving session cannot read original local files, never inventing merge or deployment rights.
+- Given an earlier handoff, writes a clean current-state replacement rather than appending stale history.
+
+## Non-goals
+
+- Modifying repository files, executing the handed-off work, or widening permissions beyond what the caller holds.
+
 ## How a user reaches it
 
 - `/handoff <what the next session is for>`; given an earlier handoff's path, it writes a fresh one from it.

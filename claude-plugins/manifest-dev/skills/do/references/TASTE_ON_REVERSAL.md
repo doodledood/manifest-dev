@@ -6,4 +6,4 @@ When the reason is a preference another user could want the opposite of — not 
 
 In a project, a preference that guides only one area's work, such as design or prompts, is drafted instead as a line for that area's principles skill — the project's `<area>-principles` when shared repo writes are enabled, or the user's `personal-<area>-principles` when user-level or when the repository is opted out of shared repo writes (`no-repo-writes` or `private` mode) — in the form and on the terms `../../setup-project/references/PRINCIPLES_SKILLS.md` gives, reported the same way and written only on the same yes (never offering an edit to a repo context file when opted out of shared repo writes).
 
-A reaction to a disposable draft drafts an entry exactly when `HARVEST.md` → *A reaction to a draft* says, whether or not it reverses an earlier call.
+A reaction to a disposable draft drafts an entry exactly when `DISPOSABLE_DRAFT.md` → *A reaction to a draft* says, whether or not it reverses an earlier call.
