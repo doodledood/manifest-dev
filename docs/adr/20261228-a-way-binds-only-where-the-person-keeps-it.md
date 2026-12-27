@@ -85,7 +85,27 @@ This changes two parts of earlier records:
   the first thing to try again if investigations get worse or the skill grows past one job.
 
 ## Evidence
-EVIDENCE
+Paired runs of 2026-12-27 and 28, one model, mostly one run a side, new cases marked by readers who
+did not know the side. The full tables are in `verification/recipes/figure-out.md` → *Evaluation
+design (a way worded as an outcome)*.
+
+- **The fault is caught.** In three of the four cases with a way worded as a result, and in the one
+  held out, today's text never named it as a way with the advice to leave it open. The new text did
+  in every run. A line that a person had long stopped caring about left the saved goal once it was
+  named.
+- **The held-out case is not clean.** Its three runs each missed one other part, each a part that
+  today's text misses or is close on too. The rule written before the runs does not count such a
+  miss against the change.
+- **Small and clear requests stay quiet.** Seven clear, small or settled requests met no question
+  about a way.
+- **"Keep" is taken as an answer.** Today's text asked for the reason once more. Both runs on the new
+  text kept the requirement whole and asked only where it must work.
+- **A costly requirement is still pressed too softly** in one case (`110`), as before.
+- **Investigations did not get worse.** On four requests the new text found all that today's text
+  found.
+- **Settling the outcome first and letting `define` and `do` dig** scored 26 of 27 points, against 25
+  for `figure-out --autonomous` and 24 with no skill. One point is noise at one run each. It took
+  about half as long again and an eighth more tokens.
 
 ## Consequences
 - Positive: a goal keeps its precision and leaves the way open, and an old way does not outlive the
@@ -104,3 +124,7 @@ way stays judgment.
 
 ## Source
 - The user's rulings in the session that asked for this change, and the session where the fault showed
+- Related: Amends 20261116-figure-out-presses-on-need-by-what-rests-on-it,
+  20261223-the-person-owns-the-outcome-and-the-agent-owns-the-way and
+  20261226-unify-write-goal-into-define-goal-and-move-outcome-interview-into-figure-out; see also
+  20261224-a-new-design-is-picked-from-prototypes-made-for-the-outcome-surfaces-v48

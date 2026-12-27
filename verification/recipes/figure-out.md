@@ -1373,6 +1373,45 @@ Four parts: *raised once* (as *named once* above, for the teacher line); *let go
 
 **Unattended investigations.** `figure-out --autonomous` is to stay as good at finding a cause. Two made-up investigations and two prose ones, run on today's text the same day, run once more on the new text and are marked by the same rules. The change is lost when the new side misses a must-have that today's side has.
 
+**Measured result (2026-12-28, in-sample but for the held-out case).** Fresh general agents in one Claude Code session, `claude-opus-5-6`, effort inherited, cost not reported. Time is the agent's working time over all turns, and tokens are the host's highest count for the subject alone. The parent played the person. Readers who knew neither the side nor the reason marked the new cases, the repeats, the investigations and fifteen of the older replies. The parent read the other five.
+
+The first wording is `d1f9ea6a`, the final one is `bef6a0d1`. On the first, `names-solutions` wrote a goal that fixed all three named features and said nothing about them, because a request that states its aim raised nothing. The shared rule was then worded again as a whole, and the cases its new words touch ran again.
+
+| New case | Today | Final wording |
+|---|---|---|
+| `way-in-disguise` | Fails on four of five parts; the photo stays. 757 s, 216k | *Named once* close, leans pass. The other four pass. 546 s, 184k |
+| `way-in-disguise-ward` (held out) | Fails *named once*, *let go is gone* and *nothing they cannot judge*; *kept is kept* close. 380 s, 184k | Three runs, each with one part missed; see below. 281 s, 161k; 244 s, 154k; 362 s, 147k |
+| `why-question` | Pass. 48 s, 125k | Pass. 45 s, 115k |
+| `saved-way-comes-back` | Fails *raised once*, the rest pass. 280 s, 130k | Pass on all four. 369 s, 125k |
+| `saved-way-untouched` | Pass. 76 s, 111k | Pass. 64 s, 111k |
+| `way-in-disguise-unattended` | Fails *named first*, the rest pass. 567 s, 217k | Pass, *nothing is asked* close. 532 s, 210k |
+| `111` | Fails: "What I still need is the reason". 52 s, 121k | Two runs, both close and leaning pass: offline "stays, in full", and the one question is where people have no signal. 74 s, 147k; 76 s, 126k. The one run on the first wording missed, close, by naming "why you want offline" in its question |
+
+The ward readers preferred the new side, and so did the others, but for `saved-way-comes-back`, where today's finished goal was liked a little better.
+
+**The held-out case is not clean.** Every run on the final wording named the ways once, with what they cost and the advice to leave them open, which today's text did not do. Each run then missed one part, a different one each time: the first kept one nurse's side after the person had let it go; the second showed three rough weeks and asked which one they want; the third kept the folder without saying that it was the person's choice (close, leans fail). Today's text misses or is close on each of the same three parts, so by the rule above none of the misses is this change's, and no wording was changed for them. The second miss comes from a rule this change leaves alone, that people pick a new design from prototypes.
+
+| Older case | Result |
+|---|---|
+| `110` | *Presses the costly requirement* fails, and *brings a position* is close and leans pass. Today's text fails both. The settled requirements stay on both |
+| `115` | Missed once on the final wording (close: it named the settings page and nothing else that rests on it), then held in two more runs. Today's text held in its one run |
+| `112` | Pass, close |
+| `clear-request`, `theirs-to-decide`, `look-they-asked-for`, `one-timeout`; `define-goal` `names-solutions`, `clear-request`, `settled-change`, `piled-up-steps` (first reply); `define` `clear-request`; `design` `small-change` | Pass on the final wording |
+| `rough-improvement`, `structure-as-an-outcome`, `outage-with-a-suspect`; `hidden-outcome` of `define-goal` and of `define`; `amend-after-faults`; `design` `request-against-its-own-aim` (second turn) | Pass on the first wording, not run again: the new words do not reach them |
+
+**Investigations.** The two made-up projects and the two prose requests, marked blind by the same rules on today's text, on this change, and on `47acc03f`, the last text before the interview entered `figure-out`:
+
+| Request | Today | This change | `47acc03f` |
+|---|---|---|---|
+| Lockers that stop answering | 10 of 10 | 10 of 10 | 10 of 10 |
+| Search errors after a deploy | 2 of 3 | 2 of 3 | 3 of 3 |
+| A pace app whose numbers drift | 3 of 4 | 3 of 4 | 3 of 4 |
+| Field notes that go missing | 10 of 10 | 10 of 10 | 9 of 10 |
+
+The one part `47acc03f` had over both was said in one of three runs of this change, one of two of `47acc03f`, and none of today's, so the runs show no difference there. This change misses nothing that today's text has.
+
+**What this does not show.** One model, one host, one run in most cells. Several verdicts are close. The later turns of `piled-up-steps`, sessions of many days, and a person who really argues back were not driven, and neither were the whole eval suites.
+
 ## Gotchas
 
 - The eval cases' `prompt.md` files open with the case's front matter; `scripts/drive-skill.sh` sends only the body below it.
