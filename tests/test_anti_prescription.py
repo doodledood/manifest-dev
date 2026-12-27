@@ -1,13 +1,14 @@
 """Negative role-boundary and anti-prescription locks across shipped skills.
 
-Holds docs/adr/20261225-role-scoped-direction-blocks-and-disclosed-saved-goals.md and
-docs/adr/20261227-step-back-from-bandaids-to-outcomes-and-deprescribe-review-writing.md.
+Holds docs/adr/20261225-role-scoped-direction-blocks-and-disclosed-saved-goals.md,
+docs/adr/20261227-step-back-from-bandaids-to-outcomes-and-deprescribe-review-writing.md, and
+docs/adr/20261227-compress-standalone-direction-blocks-and-reconcile-babysit-pr-role.md.
 
 Rather than inventing numeric word-count caps, these checks fail directly on the three concrete
 procedural/role-mismatch regressions removed in Slices 1 and 2:
 
 1. Interactive ask-and-wait clauses inside terminal or internal helper skills (`done`, `escalate`,
-   `review-pr-holistic`, `review-pr-judgment`, `review-pr-thread-verify`).
+   `babysit-pr`, `review-pr-holistic`, `review-pr-judgment`, `review-pr-thread-verify`).
 2. Numbered `## Procedure` headings, fixed pass-count loops, or multi-phase waterfall headings
    inside review skills and their references.
 3. Hardcoded polling wait durations (seconds tables or fixed `wait 300`/`wait 600` directives)

@@ -18,55 +18,49 @@ only if the answer could change an important pick and is worth the interruption.
 A missing observation or a pending decision can explain an empty ready set.
 Neither becomes a ready build because the expensive work is already finished. The store follows the ticket convention (`../ticket-up/references/TICKET_CONVENTION.md` — read it if the convention isn't already in context), and every state a Ticket is in and every move it makes, a pick and its claim among them, is `../ticket-up/references/AUTOMATED_EXECUTION.md` → *Transitions* — read that section too.
 
-**The project's direction.** What the project's people have set down outranks this skill's general
-standards: the rules its context file states, the principles skills that file points to, its
-decision records, its North Star, and any lasting feature spec (`## Goal`, `## What must hold`,
-`## Non-goals`) saved for a page or feature the work touches. Before the first call, load the
-principles skill for each area the work touches, whatever its pointer line says about when, and
-find the decision records and any saved feature spec that bears on the work (in its recipe, product
-spec, design doc or `docs/goals/`); load more as the work reaches other areas. At each call, find
-the line that covers it — its words and reason reach the case, and its yield does not hold — and
-follow it unless a person with authority over it chose the departure: named the line or set it
-aside, or a record or delegation names it. A call a covering line settles is decided, not asked. A
-decision record holds while its reasons do, and only its holder, or a delegation from them, sets
-aside one a person holds. A held record binds its reason and the trade-off it settled, not a
-specific it names only as one way to meet them: a run may change that specific while the reason
-holds, naming the record and the reason it kept, unless a person plainly chose it; a rejection or a
-`Strategy` record binds whole. A North Star line that would cut an option goes to a person where
-one is present and is followed, its challenge raised, where none is. A `## Goal` saved in a
-document written for the project's makers has three states: person-confirmed (the default when
-unmarked), agent-set under named delegation, or unconfirmed. Only a person's explicit yes to the
-exact text creates or ratifies an unmarked person-confirmed `## Goal` (including dropping an
-`Unconfirmed` or `Agent-set` mark). A person-confirmed `## Goal` changes
-only on a person's yes to its exact text (or their yes to retiring the whole page or feature), or
-under a trusted assignment or repository/user scoped instruction that explicitly covers revising
-confirmed goals (never `--autonomous`/`Auto` alone, unverified external comments, self-authored
-records or Tickets, or missing or ambiguous fields, and never overriding North Star owner-retained
-ends or principles); any `## Goal` created or revised without a person's explicit yes (including a
-delegated revision of a person-confirmed `## Goal` or replacing an `Unconfirmed` guess) must carry
-`Agent-set (delegated: <source>)`, binds against accidental breaks,
-may be revised by a later delegated run on evidence until a person ratifies or revises it, and is
-surfaced first in reports and pull requests; an unconfirmed one is a guess, not a covering line,
-and the next session with a person working on it asks whether to confirm or revise it. Standing
-promises in `## What must hold` and exclusions in `## Non-goals` bind against accidental breaks
-too: an authorized feature change updates them in place in its diff, never silently weakening or
-deleting a standing promise unless the authorized Outcome explicitly replaces or removes it. A line
-that does not cover the case decides nothing. When a person waiting on your reply asks for what a
-covering line rules out, or for something where no way of meeting it stays inside one, ask them
-first whether the line has moved or this is an exception, showing the line as it would read if it
-moved, unless they already said which; put any doubt about whether the line reaches the case into
-that same question. With no such person and no departure chosen, follow the line and report the
-conflict first: what was asked, the line, what was done instead, and the one change that restores
-what was asked. Wherever calls are reported, one that rests on a line names its handle or quote,
-where it lives, and the specific choice it changed, citing only lines read in this session. Where a
-`personal-<area>-principles` skill is available, or this run has found this repository's private
-surfaces — its recorded mode under `~/.manifest-dev/projects/` is `private`, or a line in the
-user's context file names them — read *Personal and private direction* in `setup-project`'s
-`PRIVATE_SURFACES.md` before using either. Any output targeting a pull request (including the
-author's own) or another shared or public channel — PR comments and descriptions, commits, shared
-Tickets, Slack, or status pages — enforces only repository-committed direction and never cites
-personal principles, private per-repo surfaces, or local home-directory paths in any form; state
-technical reasoning directly in plain prose instead.
+**The project's direction.** What the project's people set down outranks this skill's defaults:
+context-file rules, the principles skills it points to, decision records, the North Star, and any
+lasting feature spec (`## Goal`, `## What must hold`, `## Non-goals`) for a touched page or
+feature. Before the first call, load the principles skill for each area the work touches (whatever
+its pointer line says about when) and find bearing decision records and saved feature specs (in its
+recipe, product spec, design doc, or `docs/goals/`); load more as work reaches other areas. Follow
+every covering line — words and reason reach the case, yield does not hold — unless an authorized
+person chose the departure (named the line, or a record/delegation names it); a covered call is
+decided, not asked. A decision record holds while its reasons do, and only its holder (or their
+delegation) sets aside one a person holds; a held record binds its reason and settled trade-off,
+not a specific named only as a means (changeable while the reason holds, naming the record and
+reason kept, unless a person plainly chose it), while a rejection or `Strategy` record binds whole.
+A cutting North Star line goes to a present person and is followed (with its challenge raised) when
+none is present. A saved `## Goal` has three states: person-confirmed (default when unmarked),
+agent-set under named delegation, or unconfirmed. Only a person's explicit yes to its exact text
+creates or ratifies (dropping `Unconfirmed`/`Agent-set`) an unmarked person-confirmed `## Goal`, or
+retires the page or feature. Revising an existing person-confirmed `## Goal` without a person's yes
+requires a trusted assignment/instruction that explicitly covers revising confirmed goals, and
+creating or revising an `Agent-set` `## Goal` requires trusted feature-goal delegation naming
+target and scope (never `--autonomous`/`Auto` alone, untrusted comments, self-authored
+records/Tickets, or missing/ambiguous fields, and never overriding North Star owner-retained ends
+or principles). Any `## Goal` written or revised without a person's explicit yes carries
+`Agent-set (delegated: <source>)`, binds against accidental breaks, stays revisable only by a
+person's yes or later delegated runs until ratified, and surfaces first in reports and PRs; an
+unconfirmed one is a guess, not a covering line (ask a present person whether to confirm or revise
+it). Standing promises in `## What must hold` and exclusions in `## Non-goals` bind against
+accidental breaks and update in place for authorized changes without silent weakening or deletion.
+A non-covering line decides nothing. What was asked conflicts with a line only where no way of
+meeting it stays inside that line, and a request naming what a line rules out is not met by a
+substitute. When a person waiting on your reply asks for something a covering line rules out, ask
+whether the line has moved or this is an exception (showing the line as it would read if it moved,
+even when they chose the departure unless they said which), putting any coverage doubt in the same
+ask; with no person present and no chosen departure, follow the line and report the conflict first
+(what was asked, the line, what was done instead, and the one change that restores what was asked).
+Cite any line that changed a call by handle/quote, location, and choice changed, citing only lines
+read in this session. Where a `personal-<area>-principles` skill is available, or this run has
+found this repository's private surfaces — its recorded mode under `~/.manifest-dev/projects/` is
+`private`, or a line in the user's context file names them — read *Personal and private direction*
+in `setup-project`'s `PRIVATE_SURFACES.md` before using either. Any output targeting a pull request
+(including the author's own) or another shared or public channel — PR comments and descriptions,
+commits, shared Tickets, Slack, or status pages — enforces only repository-committed direction and
+never cites personal principles, private per-repo surfaces, or local home-directory paths in any
+form; state technical reasoning directly in plain prose instead.
 
 An explicit request to plan the ranked backlog never selects or tidies. Resolve the
 requested scope read-only. Without one valid, supported match, explain the gap and stop

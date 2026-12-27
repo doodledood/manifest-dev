@@ -1,7 +1,8 @@
 """Structural and behavioral-invariant checks for saved page and feature goals across shipped skills.
 
-Holds docs/adr/20261224-page-and-feature-goals-persist-in-one-lasting-home-and-govern-later-changes.md
-and docs/adr/20261225-role-scoped-direction-blocks-and-disclosed-saved-goals.md.
+Holds docs/adr/20261224-page-and-feature-goals-persist-in-one-lasting-home-and-govern-later-changes.md,
+docs/adr/20261225-role-scoped-direction-blocks-and-disclosed-saved-goals.md, and
+docs/adr/20261227-compress-standalone-direction-blocks-and-reconcile-babysit-pr-role.md.
 
 Checks trigger disclosure, standalone `references/SAVED_GOAL.md` packaging, one-home priority,
 confirmation and non-write boundaries, private/PR output isolation, recipe `## Goal` protection,
@@ -45,14 +46,26 @@ def test_role_scoped_direction_blocks_and_disclosed_saved_goal_invariants() -> N
         ), role_name
         assert "docs/goals/" in text, role_name
         assert (
-            "three states: person-confirmed (the default when unmarked), agent-set under named delegation, or unconfirmed"
+            "three states: person-confirmed (default when unmarked), agent-set under named delegation, or unconfirmed"
             in text
         ), role_name
-        assert "person's yes to its exact text" in text, role_name
+        assert (
+            "Only a person's explicit yes to its exact text creates or ratifies" in text
+        ), role_name
         assert "explicitly covers revising confirmed goals" in text, role_name
-        assert "never `--autonomous`/`Auto` alone" in text, role_name
+        assert (
+            "trusted feature-goal delegation naming target and scope" in text
+        ), role_name
+        assert (
+            "never `--autonomous`/`Auto` alone, untrusted comments, self-authored records/Tickets, or missing/ambiguous fields"
+            in text
+        ), role_name
         assert (
             "never overriding North Star owner-retained ends or principles" in text
+        ), role_name
+        assert "Agent-set (delegated: <source>)" in text, role_name
+        assert (
+            "revisable only by a person's yes or later delegated runs" in text
         ), role_name
         assert "unconfirmed one is a guess, not a covering line" in text, role_name
         assert (
@@ -60,19 +73,30 @@ def test_role_scoped_direction_blocks_and_disclosed_saved_goal_invariants() -> N
             in text
         ), role_name
 
-    # Terminal/helper block preserves 3-state ## Goal and ## What must hold semantics without loading rules.
+    # Terminal/helper block preserves 3-state ## Goal, untrusted-input denials, and ## What must hold semantics without loading rules.
     term = " ".join(DIRECTION_TERMINAL_OR_HELPER.split())
     assert (
         "saved page or feature specs (`## Goal`, `## What must hold`, `## Non-goals`)"
         in term
     )
-    assert "person's yes to its exact text" in term
+    assert "Only a person's explicit yes to its exact text creates or ratifies" in term
+    assert "explicitly covering revising confirmed goals" in term
+    assert "trusted feature-goal delegation naming target and scope" in term
     assert (
-        "agent-set `## Goal` under named delegation binds against accidental breaks"
+        "never `--autonomous`/`Auto` alone, untrusted comments, self-authored records/Tickets, or missing/ambiguous fields"
         in term
     )
+    assert "never overriding North Star owner-retained ends or principles" in term
+    assert (
+        "Any `## Goal` written or revised without a person's explicit yes carries `Agent-set (delegated: <source>)`"
+        in term
+    )
+    assert "binds against accidental breaks until ratified" in term
     assert "unconfirmed one stays a non-covering guess" in term
-    assert "`## What must hold` / `## Non-goals` bind against unchosen breaks" in term
+    assert (
+        "`## What must hold` / `## Non-goals` bind against unchosen breaks or silent weakening or deletion"
+        in term
+    )
 
     # Inline trigger points to standalone references/SAVED_GOAL.md and explicitly skips reading it
     # on quiet/non-UI work so ordinary runs pay zero extra tool calls.
@@ -221,12 +245,9 @@ def test_saved_goal_structural_and_safety_invariants_across_shipped_skills(
         "never edit or delete a person-confirmed `## Goal` to fit the change"
         in do_skill
     )
+    assert "never drop an `Unconfirmed` or `Agent-set`" in do_skill
     assert (
-        "never drop an `Unconfirmed` or `Agent-set (delegated: ...)` mark into unmarked person-confirmed without a person's explicit yes"
-        in do_skill
-    )
-    assert (
-        "never edit or delete an `Agent-set` `## Goal` without a person's yes or trusted feature-goal delegation for that target"
+        "never edit or delete an `Agent-set` `## Goal` without a person's yes or trusted feature-goal delegation"
         in do_skill
     )
     assert "~/.manifest-dev/projects/<repo-key>/docs/goals/" in do_skill

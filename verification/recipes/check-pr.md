@@ -8,9 +8,19 @@ dry-run: honored
 
 Inspects one GitHub pull request — CI, review feedback (threads, review bodies, top-level comments), description sync, mergeability — and returns PASS or FAIL per gate, with the next action for each wait. It never merges and never writes.
 
+## Goal
+
+Agent-set (delegated: owner instruction in #583)
+
+`/check-pr` serves authors and automated workflows needing an honest, read-only snapshot of whether a GitHub pull request is actually ready to merge. They leave with an exact PASS or FAIL verdict across CI, unresolved review feedback, description sync, and mergeability — naming every unresolved thread ID, failing check, or missing approval with the concrete next action. It fails if it writes to GitHub, merges, counts stale local dispositions over live remote threads, hardcodes arbitrary wait seconds instead of adapting to observed state, or reports PASS while any gate is pending or failing. Truthful live GitHub state wins over optimism or convenience.
+
 ## What must hold
 
 - Steering in the request adds gates, approvers, flaky-check guidance and wait overrides.
+
+## Non-goals
+
+- Modifying GitHub state (comments, replies, labels, commits, or merges) or judging the technical merits of review comments.
 
 ## How a user reaches it
 

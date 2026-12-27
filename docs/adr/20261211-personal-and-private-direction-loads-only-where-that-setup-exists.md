@@ -1,7 +1,7 @@
 # ADR: Personal and private direction loads only where that setup exists
 
 ## Status
-Accepted; amended by 20261225-role-scoped-direction-blocks-and-disclosed-saved-goals: drops the `PRIVATE_SURFACES.md` trigger from the five `DIRECTION_TERMINAL_OR_HELPER` carriers while keeping the trigger in the 16 deciding and reviewing carriers and keeping the inline output-channel privacy sentence in all 21 carriers
+Accepted; amended by 20261225-role-scoped-direction-blocks-and-disclosed-saved-goals: drops the `PRIVATE_SURFACES.md` trigger from the five `DIRECTION_TERMINAL_OR_HELPER` carriers while keeping the trigger in the 16 deciding and reviewing carriers and keeping the inline output-channel privacy sentence in all 21 carriers; amended by 20261227-compress-standalone-direction-blocks-and-reconcile-babysit-pr-role: moves AFK PR wrapper `babysit-pr` to `DIRECTION_TERMINAL_OR_HELPER`, shifting the split to 15 deciding/reviewing carriers carrying the `PRIVATE_SURFACES.md` trigger and six `DIRECTION_TERMINAL_OR_HELPER` carriers keeping the inline output-channel privacy sentence
 
 ## Area
 Project context
@@ -112,8 +112,8 @@ The output-channel sentence stays in every carrier unchanged.
 
 ## Enforced by
 partly — `tests/test_shared_blocks.py::test_block_is_verbatim_in_each_file` holds the trigger word
-for word in the 16 deciding and reviewing carriers (`DIRECTION_DECIDE` and `DIRECTION_REVIEW`) and
-the output-channel sentence word for word in all 21 carriers (including the five
+for word in the 15 deciding and reviewing carriers (`DIRECTION_DECIDE` and `DIRECTION_REVIEW`) and
+the output-channel sentence word for word in all 21 carriers (including the six
 `DIRECTION_TERMINAL_OR_HELPER` carriers);
 `tests/test_personal_principles_and_private_surfaces.py::test_direction_block_triggers_the_personal_rules_and_keeps_the_privacy_boundary`
 pins the trigger on deciding and reviewing blocks, keeps the output-channel privacy boundary across

@@ -8,11 +8,21 @@ dry-run: honored
 
 Reviews a pull request and posts high-signal comments in the user's voice under their account — a reviewer fleet, a premise check, thread follow-up — in one batched review per pass.
 
+## Goal
+
+Agent-set (delegated: owner instruction in #583)
+
+`/review-pr` serves reviewers who want an autonomous, precision-tuned pull-request review posted in their own voice under their GitHub account. They leave with one high-signal batched review covering real defects, premise-level judgment questions, and verified follow-up on earlier threads — enforcing only repository-committed direction and never duplicating what the PR already resolves. It fails if it spams low-value nits, duplicates prior comments, leaks personal principles or local paths into public PR comments, invents merge blocks on advisory questions, or silently approves broken work. Signal-to-noise precision and human-voiced restraint win over comment volume.
+
 ## What must hold
 
 - With no Manifest it activates standalone `review-code` (passing defect-fix context when the PR fixes a defect), `review-prompt` (with `review-code` `focus=change-intent`) when prompts/skills/agents change, and `review-design` for rendered surfaces.
 - With `--manifest <path>` it validates the single-contract slim Delta Manifest (rejecting pre-slim legacy Manifests fail-closed), assesses `OUTCOME` and the Manifest's own gates directly across the reviewed range without triggering self-referential `check-pr` loops or double-running `review-*` gates, enforces only repository-committed direction on PRs (zero personal-principles or local-path leaks), and runs the additive `review-pr-judgment` pass.
 - Both modes assess the whole PR separately for advisory questions. `--bundle <urls>` and linked pull requests cover coupled changes. `--loop` checkpoints and wakes for later passes, re-judging earlier threads against the new code.
+
+## Non-goals
+
+- Editing the author's branch, pushing commits, or merging the pull request.
 
 ## How a user reaches it
 
