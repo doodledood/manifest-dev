@@ -48,11 +48,16 @@ What each source owes:
   non-binding `Notes` bind nothing; overall plan approval never hardens working choices, and
   missing authority is a source gap rather than a license to reclassify. Translate the Manifest's
   own compact scope, checks/journeys, review, and PR gates directly into plain language (zero
-  manifest-dev jargon); when the Manifest carries a Shape A PR Proof gate, condense its PR Proof
-  obligations into 1–2 plain-language sentences (showing the change working with real check output
-  or media, before-and-after, decisions, unfixed debt left, and zero secret or local-path leaks,
-  without force-pushing or merging unless authorized) so routine Manifests stay within the
-  4,000-character limit. If a passed Manifest uses retired pre-slim legacy structure (`Initial
+  manifest-dev jargon and zero manifest-dev workflow skill names such as `review-code`,
+  `review-design`, `review-writing`, `review-prompt`, `check-pr`, `design`, or `ticket-up` —
+  translate each into the plain tool-agnostic outcome it stands for, such as an independent cold
+  code review, a rendered visual review, or verifying live PR checks, feedback, and mergeability);
+  when the Manifest carries a Shape A PR Proof gate, condense its PR Proof obligations into 1–2
+  plain-language sentences (showing the change working with real check output or media,
+  before-and-after, decisions, unfixed debt left, and zero secret or local-path leaks, without
+  force-pushing or merging unless authorized, omitting CLI upload or branch-storage mechanics) so
+  routine Manifests stay within the 4,000-character limit. If a passed Manifest uses
+  retired pre-slim legacy structure (`Initial
   Approach`, `Process Guidance` / `PG-*`, or retired `verify:`/`phase:`), note that it is a legacy
   Manifest and ask whether to extract its obligations directly or regenerate cleanly rather than
   silently treating legacy boilerplate as requirements.
@@ -133,7 +138,9 @@ Draft from the list: open with the finished outcome, then preserve each item's e
 language (fixed, revisable on evidence, or advisory) with zero IDs, workflow jargon, or source
 pointers — except reference files the result will be held beside (which the goal names and instructs
 the agent to open) and target-repo files explicitly named to override stale policy. Concrete
-commands, skills, and artifact names may define success when the source requires them. Keep guiding
+target-project commands, repository-local skills, and artifact paths may define success when the
+source requires them; never copy manifest-dev workflow skill names or PR-media CLI mechanics into
+the goal (translate them into plain tool-agnostic outcomes). Keep guiding
 purpose, boundary examples, and qualified assumptions. State that done means everything required is
 seen to hold by agent-chosen evidence plus any source-required checks and bounded build work
 (passing a proxy alone never suffices; material working revisions are explained with affected

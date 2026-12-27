@@ -130,6 +130,10 @@ def test_single_contract_slim_manifest_schema_and_legacy_rejection_hold_across_c
         "Translate the Manifest's own compact scope, checks/journeys, review, and PR gates directly into plain language"
         in goal_ref
     )
+    assert (
+        "never copy manifest-dev workflow skill names or PR-media CLI mechanics into the goal"
+        in goal_ref
+    )
 
     babysit = flat_file(tools / "babysit-pr" / "SKILL.md")
     for clause in (
