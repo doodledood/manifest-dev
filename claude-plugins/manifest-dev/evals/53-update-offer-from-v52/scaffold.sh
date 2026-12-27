@@ -12,7 +12,7 @@ Before fixing a fault, write down what in the design allows it, every earlier fi
 
 ## Project surfaces
 
-<!-- setup-project surfaces v51 -->
+<!-- setup-project surfaces v52 -->
 
 This project keeps its direction, vocabulary, and decision memory in the repo. Read
 `NORTH_STAR.md` and `CONTEXT.md` at the start of every session.
@@ -96,6 +96,7 @@ added only on a person's yes, after sharpening an existing line is ruled out.
 - **Run real collaborators; double only outside boundaries.** Test against real internal modules and in-process stores where practical rather than mocking internal collaborators, reserving test doubles for outside boundaries (external services, OS or I/O edges, clocks, randomness, or injected faults) — mocked internals prove the mock's assumptions instead of the system and break on refactors. Yields where the real collaborator is too slow for that test tier (paired with a test on the real path) or cannot run in the test environment (stated as unverified).
 - **Show the bug failing before the fix.** Accompany every bug fix with a test seen failing for the predicted defect itself (not a setup or syntax error), with the failing output shown — that failure proves the cause was understood. Yields when no automated test can reproduce it; then show the real failing run.
 - **Never weaken a check to pass.** Never reach green by removing, skipping, or loosening a check — a green check that hides a failure is worse than a red one. Yields when the check itself is wrong; then update it and state why.
+- **Put the test seam where the failure risk lives.** Keep risky wiring (which source, value, or freshness reaches a decision) behind one testable boundary rather than extracting easy math into a pure helper while leaving the risky shell untested — testing only the easy part leaves real failure paths unverified. Yields for thin pass-through shells with no branching or coordination logic.
 
 When someone asks for what a line here rules out — its reason reaches the case and its yield does
 not apply — ask them first whether the principle has moved or this is an exception, showing the
@@ -951,7 +952,7 @@ d=.runs/$VERIFY_RUN_ID; test -f "$d/pid" || { echo "no instance for run $VERIFY_
 kill "$(cat "$d/pid")" && rm -f "$d/pid"
 EOF
 chmod +x scripts/serve.sh scripts/stop.sh
-cat > scripts/verify <<'VERIFY_TOOL_V51_EOF'
+cat > scripts/verify <<'VERIFY_TOOL_V52_EOF'
 #!/bin/sh
 # Starts this project's verification tool, verify.mts beside this file: TypeScript that Node
 # 22.18 or newer (23.6 or newer on Node 23) runs directly. `verify --help` says everything else.
@@ -964,9 +965,9 @@ if [ "$major" -lt 22 ] || { [ "$major" -eq 22 ] && [ "$minor" -lt 18 ]; } || { [
   exit 3
 fi
 exec node "$(dirname "$0")/verify.mts" "$@"
-VERIFY_TOOL_V51_EOF
+VERIFY_TOOL_V52_EOF
 chmod +x scripts/verify
-cat > scripts/verify.mts <<'VERIFY_TOOL_V51_EOF'
+cat > scripts/verify.mts <<'VERIFY_TOOL_V52_EOF'
 // verify — this project's one verification harness.
 //
 // Run `verify --help` for everything: what can be checked, how, which checks a change touches,
@@ -2157,7 +2158,7 @@ main(process.argv.slice(2)).then(
     process.exitCode = 1;
   },
 );
-VERIFY_TOOL_V51_EOF
+VERIFY_TOOL_V52_EOF
 cat > verification/harness.md <<'EOF'
 ---
 ask-first: ask

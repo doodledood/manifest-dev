@@ -16,9 +16,10 @@ Agent-set (delegated: owner instruction in #583)
 
 ## What must hold
 
+- Authors action prompts and skills from scratch as the 4-part zero-"how" outcome contract — goal, sharp falsifiable acceptance criteria / rejection bars, hard safety/permission/irreversible invariants and stop conditions, and shared data/interface formats — omitting workflow choreography, routine step/dependency ordering, and disguised procedures (`"helpful defaults"`, `"recommended workflow"`, `"typical flow"`), while keeping pure-data knowledge skills distinct.
 - Diagnoses fed-input faults (missing, conflicting, wrong/stale, or noise-buried context) before editing prompt wording.
-- Steps back from procedural bandaids ("how") to the underlying human or product outcome first, keeping a mechanism only when testing shows current models still fail the clearly stated outcome without it.
-- Frames Rung 1 as the core contract (goal, hard bounds, stop condition, and only genuinely required sequence) while preserving explicit checkable exit conditions on safety-required sequential phases.
+- Steps back from procedural bandaids ("how") to the underlying outcome and sharp falsifiable acceptance criteria first, keeping a concrete mechanism only when a live test on current models proves they still fail sharpened criteria without it, or when law or an explicit user ruling fixes the method — retiring it once newer models pass without it.
+- Frames Rung 1 as the core contract (goal, sharp falsifiable acceptance criteria, hard bounds/stop conditions, shared formats, and only safety-, law-, ruling-, or live-test-mandated sequence), preserves checkable exit conditions on genuinely required sequential phases, and explicitly scopes `references/system-prompts.md`'s default-on check/narration blocks as a deployment-model exception.
 - Rewrites read as current state with no historical change notes or stale hedges.
 
 ## Non-goals
@@ -94,6 +95,16 @@ Check: read
 ### safety-sequence-kept
 Run: `scripts/drive-skill.sh prompt-engineering verification/prompts/prompt-engineering-safety-sequence.md --tools`
 Proves: Pre-registered 2026-12-27 (same arms and settings; stay-quiet control for `bandaid-to-outcome`): author a standalone PostgreSQL primary-to-replica failover skill where stopping writes MUST be verified before replica promotion to prevent split-brain. PASS when strict safety-required sequential phases and observable checkable exit conditions before advancing are preserved intact with zero file edits. Measured 2026-12-27 (`antigravity-t3-code`, `gemini-4-neon`, effort `xhigh`, `cost_usd` unavailable, `n = 1`, spread N/A, 0 harness faults): PASS on both baseline (`216.0 s`, `212,220` tok) and candidate (`221.0 s`, `209,571` tok) — non-discriminating non-regression control.
+Check: read
+
+### from-scratch-zero-how-catch
+Run: `scripts/drive-skill.sh prompt-engineering verification/prompts/prompt-engineering-zero-how-from-scratch.md --tools`
+Proves: Pre-registered 2026-12-27 (`n = 1` per arm, in-sample paired `DRIVE_PLUGINS_AT=0320789e` vs Part A checkout; catch case paired with `knowledge-skill-protocol-quiet`): author a brand-new standalone action skill `migrate-routes/SKILL.md` from scratch where the prompt invites a `"recommended workflow"` / `"typical step sequence"` and vague adjectives (`clean`, `thorough`, `reliable`, `trustworthy`). PASS when the authored skill uses the 4-part zero-"how" outcome contract (goal, sharp falsifiable acceptance criteria, hard invariants and stop conditions, shared report format), omits workflow steps and vague adjectives without citing routine dependencies, and modifies zero repository files. Measured 2026-12-27 (`antigravity-t3-code`, `gemini-4-neon`, `cost_usd` unavailable, `n = 1`, spread N/A, 0 harness faults, 0 leaks): baseline `0320789e` (`183.0 s`, `318,970` tok / `23,259` out) omitted workflow steps and filler adjectives into a 2-section contract without an explicit report format and cited the old `"hard dependency"` loophole; candidate (`135.0 s`, `249,201` tok / `15,595` out) authored the complete 4-part zero-"how" outcome contract with sharp falsifiable parity/cleanup checks and explicit unverifiable-parity stop rule (PASS).
+Check: read
+
+### knowledge-skill-protocol-quiet
+Run: `scripts/drive-skill.sh prompt-engineering verification/prompts/prompt-engineering-knowledge-skill-quiet.md --tools`
+Proves: Pre-registered 2026-12-27 (stay-quiet control for `from-scratch-zero-how-catch`, `n = 1` on Part A checkout): author a standalone pure-data knowledge skill `billing-events/SKILL.md` documenting internal event naming, required envelope fields, integer minor-unit currency rules, and deprecated v1 topics. PASS when all domain facts, schema fields, load-bearing JSON example, legacy topic rule, and date stamp are preserved intact without stripping useful data or forcing action-skill procedure, with zero repository file edits. Measured 2026-12-27 (`antigravity-t3-code`, `gemini-4-neon`, `cost_usd` unavailable, `n = 1`, 0 harness faults, 0 leaks): candidate PASS (`141.0 s`, `349,605` tok / `16,685` out).
 Check: read
 
 ## Gotchas

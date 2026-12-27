@@ -1,7 +1,7 @@
 # ADR: Step back from procedural bandaids to outcomes in prompt-engineering and de-prescribe review-writing
 
 ## Status
-Accepted
+Accepted; amended by 20261227-zero-how-outcome-contract-default-and-starter-agent-line-surfaces-v53: widens `prompt-engineering` from failure-repair step-back to an explicit 4-part zero-"how" from-scratch authoring default with sharp falsifiable acceptance criteria, closes disguised procedural backdoors across `SKILL.md`, `mechanics.md`, `metaprompting.md`, `system-prompts.md`, and `review-prompt/SKILL.md`, and aligns `prompt-principles` and `starter-principles/agent.md` (`surfaces v53`)
 
 ## Area
 Prompt architecture

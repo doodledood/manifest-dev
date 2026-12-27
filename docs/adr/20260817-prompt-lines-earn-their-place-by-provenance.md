@@ -1,7 +1,7 @@
 # ADR: A prompt line earns its place by provenance, not by a counterfactual judgment
 
 ## Status
-Accepted; amended by 20261227-step-back-from-bandaids-to-outcomes-and-deprescribe-review-writing: reframes Rung 1 from `steps` to the `core contract` (goal, hard bounds, stop condition, and only genuinely required sequence) and clarifies that countering an observed model default starts by stepping back to the underlying outcome first, keeping a concrete mechanism only where testing shows current models still fail that clearly stated outcome without it
+Accepted; amended by 20261227-step-back-from-bandaids-to-outcomes-and-deprescribe-review-writing: reframes Rung 1 from `steps` to the `core contract` (goal, hard bounds, stop condition, and only genuinely required sequence) and clarifies that countering an observed model default starts by stepping back to the underlying outcome first, keeping a concrete mechanism only where testing shows current models still fail that clearly stated outcome without it; amended by 20261227-zero-how-outcome-contract-default-and-starter-agent-line-surfaces-v53: makes the 4-part zero-"how" outcome contract (goal, sharp falsifiable acceptance criteria, hard safety/permission/irreversible invariants and stop conditions, shared data/interface formats — distinct from pure-data knowledge skills) the explicit from-scratch authoring default, closes disguised procedural backdoors (`"helpful defaults"`, `"recommended workflow"`, `"typical flow"`, routine dependencies), and scopes `system-prompts.md`'s default-on check/narration blocks as a reconciled non-frontier deployment-model exception
 
 ## Area
 Prompt architecture

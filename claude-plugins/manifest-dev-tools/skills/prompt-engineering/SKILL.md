@@ -5,7 +5,7 @@ argument-hint: '<request>'
 user-invocable: true
 ---
 
-A prompt states a goal and gets out of the way. Everything else in it is load — spent on every run, taken from the attention the model would otherwise put on the work — so each line has to buy more than it costs. What follows decides four things: what the run is given, whether a line exists, where it sits, and how it is worded.
+An action prompt states a goal, sharp falsifiable acceptance criteria, hard bounds, and shared formats — with zero procedural "how" by default — and gets out of the way. Everything else in it is load — spent on every run, taken from the attention the model would otherwise put on the work — so each line has to buy more than it costs. What follows decides four things: what the run is given, whether a line exists, where it sits, and how it is worded. (Pure-data knowledge skills invert the data trade-off; see `references/mechanics.md`.)
 
 **The project's direction.** What the project's people set down outranks this skill's defaults:
 context-file rules, the principles skills it points to, decision records, the North Star, and any
@@ -66,14 +66,14 @@ Complete means complete for the task: the fix usually trades noise for the missi
 
 ## Where a line came from
 
-Start from the goal. Each line beyond it needs a source.
+Start from the 4-part zero-"how" outcome contract for action prompts and skills: (1) **goal**, (2) **sharp falsifiable acceptance criteria / rejection bars** (concrete failure checks a reader could see fail — *every migrated route returns 200 with zero stale imports*, not vague adjectives like *clean*, *complete*, or *trustworthy*), (3) **hard safety, permission, and irreversible invariants plus stop/abstain conditions**, and (4) **shared data or interface formats**. Each line beyond that contract needs a source:
 
 - Preserve the requester's rulings and the limits on who may decide. A choice delegated
   to the executor remains open to them. A proposal, default or overall approval gives
   nobody permission to change an end or commit someone else's resources.
-- Supply facts the run will lack. Prefer a durable pointer where the run can actually
+- Supply facts the run will lack (or reserve them for a pure-data knowledge skill). Prefer a durable pointer where the run can actually
   follow it in time. Availability in a catalogue says little about what the run reads.
-- Counter a default someone observed — starting from the outcome, not the bandaid. Locate the failure first: a missing input, a missed pointer, and a rule read too late need different repairs. Before adding or keeping a procedural mechanism ("how") to patch a model failure (a fixed sequence, an extra review pass, a strict turn-by-turn rule), step back one level and ask what human or product outcome that bandaid was trying to buy; state that underlying outcome clearly first, and keep a concrete mechanism only where testing shows current models still fail the clearly stated outcome without it. Preserve the trigger and timing that made a surviving correction work.
+- Counter a default someone observed — starting from the outcome and sharpened criteria, not the bandaid. Locate the failure first: a missing input, a missed pointer, and a rule read too late need different repairs. Before adding or keeping any procedural mechanism ("how") to patch a model failure (a fixed sequence, an extra review pass, a strict turn-by-turn rule), step back one level, state the underlying human or product outcome and sharp falsifiable acceptance criteria first, and keep a concrete mechanism only where a live test on current models proves they still fail sharpened criteria without it, or where law or an explicit user ruling fixes the method — removing the mechanism once newer models pass without it. Preserve the trigger and timing that made a surviving correction work.
 
 Cut a conclusion supported only by your reasoning over what the run itself will read.
 A documented failure to reach or apply that conclusion is independent evidence.
@@ -82,15 +82,12 @@ do this anyway?” can remove an otherwise justified line, never supply its prov
 
 ## Author upward
 
-Build outward from the requested result. State what counts as success, the real
-constraints and when to stop. Leave technique open where different approaches can
-serve them. Require a sequence only where the source, safety or a dependency demands
-it, or the order itself prevents an observed failure.
+Author every action skill or prompt from scratch as the 4-part zero-"how" outcome contract: goal, sharp falsifiable acceptance criteria / rejection bars, hard safety/permission/irreversible invariants and stop conditions, and shared data/interface formats — omitting workflow steps, passes, routine step ordering, and disguised procedures (*"helpful defaults"*, *"recommended workflow"*, *"typical flow"*). Turn every vague quality adjective (*thorough*, *reliable*, *maintainable*, *trustworthy*) into a falsifiable rejection check before keeping it. Leave technique open where different approaches can serve the outcome. Require a sequence only where hard safety or irreversibility, law, an explicit user ruling, or a live test on current models failing sharpened criteria demands it — never for routine causal dependencies a model can derive from the contract.
 
 Where the choice matters, see what a fresh reader does with the generated prompt.
 A useful comparison holds the task and available inputs fixed, tries a valid alternative
 and a tempting failure, and checks the result and actions. Include a case where
-the instruction should stay quiet. Keep rare protections when evidence is weak.
+the instruction should stay quiet. When evidence is weak, keep rare protections only for hard safety, permission, or irreversible invariants — never for unproven workflow steps.
 Length alone settles nothing.
 
 ## Two budgets
@@ -104,7 +101,7 @@ Material behind a pointer escapes context load for the price of the pointer's ow
 
 ## Where a line sits
 
-Three rungs, ordered by how immediately the run needs the material: the **core contract** (goal, hard bounds, stop condition, and only genuinely required sequence), **reference** it consults on demand, and **disclosed reference** in a separate file reached by a pointer. Moving material down keeps the top legible; moving too much down hides what the run actually needs. Branching decides it — inline what every path needs, disclose what only some paths reach.
+Three rungs, ordered by how immediately the run needs the material: the **core contract** (goal, sharp falsifiable acceptance criteria, hard safety/permission bounds and stop conditions, shared formats, and only safety-, law-, ruling-, or live-test-mandated sequence), **reference** it consults on demand, and **disclosed reference** in a separate file reached by a pointer. Moving material down keeps the top legible; moving too much down hides what the run actually needs. Branching decides it — inline what every path needs, disclose what only some paths reach.
 
 Keep a rule's statement, its bounds, and its exceptions together under one heading, so reading one brings the others. A rule split across a document is one rule that can drift into two.
 
@@ -118,7 +115,7 @@ A **pointer** is the line naming out-of-context material and the condition for r
 
 **State the target, not the ban.** A prohibition names the behaviour it forbids and thereby makes it available — the negation is a weak modifier on a strongly activated concept. *Write one-line comments* beats *don't write long comments*. Keep a prohibition only as a guardrail that cannot be phrased positively, and pair it with the positive target.
 
-**End any genuinely required phase on a condition the run can check.** Where safety, a hard dependency, or a proven failure demands sequential phases, *understanding reached* invites stopping early, because later phases still visible ahead pull attention toward being done. Sharpen the bound first; splitting the sequence only helps across a real context boundary, since an inline mention leaves the later phases in view. Wording also sets how much work the phase demands: *every caller enumerated* forces the sweep that *list the callers* does not.
+**End any genuinely required phase on a condition the run can check.** Where hard safety or irreversibility, law, an explicit user ruling, or a live-tested failure demands sequential phases, *understanding reached* invites stopping early, because later phases still visible ahead pull attention toward being done. Sharpen the bound first; splitting the sequence only helps across a real context boundary, since an inline mention leaves the later phases in view. Wording also sets how much work the phase demands: *every caller enumerated* forces the sweep that *list the callers* does not.
 
 **Give judgment calls a rule, not an absolute.** *Always ask before assuming* over-fires; *when the missing fact would change the action, ask — otherwise proceed and label the assumption* can be applied. Reserve MUST and NEVER for real invariants.
 
@@ -139,7 +136,7 @@ A line can earn its place and still break where the prompt actually runs. Check 
 
 - Naming a harness-bound primitive — a specific tool, scheduler, or CLI — where the capability should be stated in plain language and the model left to find it.
 - A qualifier that quietly excludes cases the principle covers (*under mode X*, *by another reviewer*).
-- A mechanism stated as the only path — a fixed sequence, a hardcoded number — where the principle should stand and the number be a default.
+- A mechanism stated as the only path — or disguised as a *"helpful default"*, *"recommended workflow"*, or *"typical flow"* — where the outcome and sharp falsifiable acceptance criteria should stand; reserve defaults strictly for concrete parameter values, never workflow sequences.
 
 ## Updating
 

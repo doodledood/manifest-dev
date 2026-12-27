@@ -1,6 +1,6 @@
 {
   "name": "manifest-dev-tools",
-  "version": "11.2.0",
+  "version": "11.3.0",
   "description": "manifest-dev companion tooling for Codex: /audit-ux methodical UI/UX auditing over figure-out and review-design, /audit-customer-friction live operational friction and visibility-gap auditing over figure-out, /audit-customer-anxiety live Jobs-to-be-Done trust and conversion anxiety auditing over figure-out, /babysit-pr with verification-policy forwarding, /hillclimb over figure-out, define and do, per-gate /review-pr manifest verification, /walk-pr, /teach-me, /handoff, /eli5, and prompt engineering.",
   "skills": "./skills/",
   "keywords": [
