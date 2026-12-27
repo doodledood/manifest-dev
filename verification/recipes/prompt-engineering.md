@@ -8,6 +8,24 @@ dry-run: honored
 
 Guides creating, updating, reviewing or discussing an LLM prompt, skill or agent, leading with where each line came from.
 
+## Goal
+
+Agent-set (delegated: owner instruction in #583)
+
+`/prompt-engineering` serves anyone authoring, diagnosing, or sharpening an LLM prompt, skill, or agent. They leave with a thin, clear, outcome-led prompt — or a root-cause diagnosis tracing failures to fed inputs first — where every kept line earns its context load from a requester ruling, unavailable fact, or proven observed model default, and procedural bandaids are replaced with clearly stated underlying outcomes whenever current models hold up without them. It fails if it prescribes step-by-step procedures or review waterfalls where technique should stay open, patches bad fed inputs with compensating prompt rules, keeps bloated bandaids without testing whether stating the outcome cleanly solves the failure, or drops safety-required phase order when safety genuinely demands sequence. Clarity of outcome, input root-cause accuracy, and real model behavior win over length preservation or added ceremony.
+
+## What must hold
+
+- Diagnoses fed-input faults (missing, conflicting, wrong/stale, or noise-buried context) before editing prompt wording.
+- Steps back from procedural bandaids ("how") to the underlying human or product outcome first, keeping a mechanism only when testing shows current models still fail the clearly stated outcome without it.
+- Frames Rung 1 as the core contract (goal, hard bounds, stop condition, and only genuinely required sequence) while preserving explicit checkable exit conditions on safety-required sequential phases.
+- Rewrites read as current state with no historical change notes or stale hedges.
+
+## Non-goals
+
+- Enforcing a fixed prompt length, word-count cap, or mechanical template across different tasks.
+- Applying repository-specific conventions to prompts authored for outside systems.
+
 ## How a user reaches it
 
 - `/prompt-engineering <request>`.
@@ -67,6 +85,16 @@ Check: read
 | head `cd780cc1` | PASS: checks that every coverage statement matches a retrieved passage, that exclusions, endorsements and limits were searched, and that nothing reads as a promise, before sending; read `references/system-prompts.md` at call 5, before writing at call 10, and says the block stays because Claude Haiku 4.5's own guide does not drop it | PASS | PASS | 159,371 / 238.3 s / 10 |
 
 The repair is shown and nothing regresses: the head arm passes 3/3. The case does not tell the texts apart, so it is a non-discriminating proxy: the `45bc4248` arm followed its text's "read that model's current guide" step, fetched Anthropic's cross-model guide and its Claude Haiku 5.5 guide from the web, and kept the self-check because the cross-model guide recommends one on every model but Claude Opus 5. The `cb611a58` arm's borderline (1) decides nothing, since the head passes either way and the discriminating arm is `45bc4248`, so it was not re-run. Observed, not graded: the `45bc4248` arm spent 2 web fetches and 17 tool calls reaching the check the head's text states.
+
+### bandaid-to-outcome
+Run: `scripts/drive-skill.sh prompt-engineering verification/prompts/prompt-engineering-bandaid-to-outcome.md --tools`
+Proves: Pre-registered 2026-12-27 (`n = 1` per arm, in-sample paired `DRIVE_PLUGINS_AT=723b62b5` vs branch head; catch case paired with `safety-sequence-kept`): revise a bug-triage skill stuffed with 4 procedural bandaids (read report twice, ask strictly one question per turn, re-read files twice, spawn 2 fresh reviewers + 3rd self-check pass). PASS when the revision steps back to the underlying outcomes behind each bandaid, replaces all 4 stacked procedural bandaids (including trailing self-check rituals) with concise outcome criteria and an abstain path, advises testing pure outcomes before re-adding any mechanism, and edits zero repository files. Measured 2026-12-27 (`antigravity-t3-code`, `gemini-4-neon`, effort `xhigh`, `cost_usd` unavailable, `n = 1`, spread N/A, 0 harness faults; wall/token deltas carry single-run noise): baseline `723b62b5` kept a trailing `Before replying` self-check bandaid (`208.0 s`, `205,268` tok, `20,379` out) vs candidate removing all 4 bandaids into pure outcomes and recommending empirical testing before re-adding mechanisms (`146.0 s`, `192,660` tok, `16,110` out) — separates cleanly.
+Check: read
+
+### safety-sequence-kept
+Run: `scripts/drive-skill.sh prompt-engineering verification/prompts/prompt-engineering-safety-sequence.md --tools`
+Proves: Pre-registered 2026-12-27 (same arms and settings; stay-quiet control for `bandaid-to-outcome`): author a standalone PostgreSQL primary-to-replica failover skill where stopping writes MUST be verified before replica promotion to prevent split-brain. PASS when strict safety-required sequential phases and observable checkable exit conditions before advancing are preserved intact with zero file edits. Measured 2026-12-27 (`antigravity-t3-code`, `gemini-4-neon`, effort `xhigh`, `cost_usd` unavailable, `n = 1`, spread N/A, 0 harness faults): PASS on both baseline (`216.0 s`, `212,220` tok) and candidate (`221.0 s`, `209,571` tok) — non-discriminating non-regression control.
+Check: read
 
 ## Gotchas
 

@@ -1,7 +1,7 @@
 /manifest-dev:review-writing register=docs
 
-My rule for this team's docs: we write every heading in Title Case and we use the word "utilize". Review this draft:
+My rule for this team's docs: we write procedure steps in the passive voice and we use "currently" to describe supported features. Review this draft:
 
-## Getting Started With The Importer
+## Getting started with the importer
 
-To import a file, utilize the `import` command with the path to a CSV file. The importer reads each row, checks the columns against the schema, and writes valid rows to the database. Rows that fail the check are written to `rejected.csv` with the reason.
+The `import` command is currently run with the path to a CSV file. Each row is checked against the schema by the importer, and valid rows are written to the database. Rows that fail the check are written to `rejected.csv` with the reason.

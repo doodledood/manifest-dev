@@ -1,6 +1,6 @@
 # Metaprompting
 
-Diagnose-then-revise for a failing prompt: feed the current prompt plus logged failure traces — each carrying what the run actually saw (`SKILL.md` → *What the run has in front of it*) — into a diagnosis pass first, then fix each cause where it lives (fed material at its source; prompt faults by surgical edits).
+Diagnose-then-revise for a failing prompt: feed the current prompt plus logged failure traces — each carrying what the run actually saw (`SKILL.md` → *What the run has in front of it*) — into a diagnosis pass first, then fix each cause where it lives (fed material at its source; prompt faults by surgical edits or structural simplification).
 
 Keep diagnosis and revision as **two separate calls**: asking for a fix directly produces vague rewrites that miss root causes.
 
@@ -20,9 +20,9 @@ Pass the current prompt and a small coherent batch of logged failures — each w
 ## Step 2 — Fix each cause where it lives
 
 - **Input faults** — fix at their source (template assembly, retrieval, upstream record) and rerun. For a prompt-vs-input conflict, pick the right source and correct or remove the other; when the prompt loses, edit that line directly. Never add a compensating prompt rule over an input fault.
-- **Prompt failure modes** — in a fresh call (passing the updated prompt with input-fault fixes already applied plus Step 1's analysis, leaving input faults out), propose surgical edits with concise patch notes:
-  - Do not redesign from scratch; keep overall structure and length similar unless removing obvious duplication.
-  - Clarify competing rules, drop redundant or contradictory lines, and make trade-offs explicit (when X outranks Y; when a tool must vs. must not run).
+- **Prompt failure modes** — in a fresh call (passing the updated prompt with input-fault fixes already applied plus Step 1's analysis, leaving input faults out), propose surgical edits or structural simplification with concise patch notes:
+  - Prefer surgical edits when the prompt's structure is sound; step back to the underlying outcome and delete procedural bloat or simplify structurally when stacked bandaids or competing rules are the root cause.
+  - Check whether a failing procedural guard can be replaced by a clearer statement of the outcome it was buying, clarify competing rules, drop redundant or contradictory lines, and make trade-offs explicit (when X outranks Y; when a tool must vs. must not run).
   - Return the full updated prompt ready to drop in.
 
 Re-run failing cases after patching. **Never stack patches:** if a patch creates new failures, restart at Step 1 with the new trace. **Stop if it does not converge:** repeated flat cycles usually mean an input fault, missing goal, or capability gap rather than a wording problem.

@@ -1,6 +1,7 @@
 """Negative role-boundary and anti-prescription locks across shipped skills.
 
-Holds docs/adr/20261225-role-scoped-direction-blocks-and-disclosed-saved-goals.md.
+Holds docs/adr/20261225-role-scoped-direction-blocks-and-disclosed-saved-goals.md and
+docs/adr/20261227-step-back-from-bandaids-to-outcomes-and-deprescribe-review-writing.md.
 
 Rather than inventing numeric word-count caps, these checks fail directly on the three concrete
 procedural/role-mismatch regressions removed in Slices 1 and 2:
@@ -83,6 +84,8 @@ REVIEW_PROCEDURE_PATTERNS: dict[str, re.Pattern[str]] = {
         r"\b(?:two-pass|three-pass|\d+-pass)\s+(?:check|review|workflow)\b", re.I
     ),
     "numbered-phase-waterfall": re.compile(r"^#{1,4}\s+Phase\s+[1-9]\b", re.M | re.I),
+    "review-passes-heading": re.compile(r"^#{1,4}\s+Review\s+passes\b", re.M | re.I),
+    "numbered-pass-heading": re.compile(r"^#{1,4}\s+Pass\s+[1-9]\b", re.M | re.I),
     "unbounded-repeat-until-clean": re.compile(
         r"\brepeat (?:the review |passes |this )?until (?:no|zero) findings remain\b",
         re.I,
@@ -233,6 +236,14 @@ def test_terminal_detector_allows_terminal_reporting(good: str) -> None:
             "### Phase 1: Reconstruct intent\n\n### Phase 2: Check code",
         ),
         (
+            "review-passes-heading",
+            "## Review passes\n\n1. **Word level** — inspect stock wording.",
+        ),
+        (
+            "numbered-pass-heading",
+            "### Pass 1: Word level\n\n### Pass 2: Sentence level",
+        ),
+        (
             "unbounded-repeat-until-clean",
             "Repeat the review until zero findings remain.",
         ),
@@ -252,6 +263,7 @@ def test_review_procedure_detector_catches_prescribed_procedures(
     [
         "## What the review owes\n\nInspect rendered evidence and report findings.",
         "How you review — passes, contexts, dimensions, order — is yours.",
+        "How you inspect the text — order and passes — is yours.",
         "A judgment gate's review is done once a look at the finished change leaves nothing open.",
     ],
 )

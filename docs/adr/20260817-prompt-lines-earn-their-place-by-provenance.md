@@ -1,7 +1,7 @@
 # ADR: A prompt line earns its place by provenance, not by a counterfactual judgment
 
 ## Status
-Accepted
+Accepted; amended by 20261227-step-back-from-bandaids-to-outcomes-and-deprescribe-review-writing: reframes Rung 1 from `steps` to the `core contract` (goal, hard bounds, stop condition, and only genuinely required sequence) and clarifies that countering an observed model default starts by stepping back to the underlying outcome first, keeping a concrete mechanism only where testing shows current models still fail that clearly stated outcome without it
 
 ## Area
 Prompt architecture
