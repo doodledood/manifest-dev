@@ -142,11 +142,13 @@ can resume from it without repeating settled research.
 
 **A Shaped Ticket** commissions its defined work. Follow the Manifest path below when it exists.
 
-When the attempt record carries a Manifest, validate it against the current slim schema first: if
-it uses a retired legacy schema (`## 2. Initial Approach`, `## 4. Process Guidance` / `PG-*`, the
-retired verbatim `INV-G1` scope-ceiling invariant `"The change stops at what this Manifest
-authorized"` — task-specific invariants may still use `INV-G1`/`INV-*` IDs — or retired
-`verify:`/`phase:` fields), do not pass it to `do` — regenerate a
+When the attempt record carries a Manifest, validate it against the current slim schema first: it
+must declare an `Outcome` in `## 1. Intent` and `Authority:` plus `Judgment gate.` /
+`Deterministic gate.` on every gate, and must not use retired pre-slim legacy structure (`## 2.
+Initial Approach`, `## 4. Process Guidance` / `PG-*`, the retired verbatim `INV-G1` scope-ceiling
+wall `"The change stops at what this Manifest authorized"` — compact plain-language scope-ceiling
+invariants may still use `INV-G1`/`INV-*` IDs — or retired `verify:`/`phase:` fields). If it is
+missing required fields or uses retired legacy structure, do not pass it to `do` — regenerate a
 fresh slim Manifest through `define` from the Ticket's durable prose anatomy, preserved progress,
 and settled decisions, updating the attempt record before invoking `do`. Otherwise write it to a
 local file where define keeps Manifests and invoke `do` with that path, giving it the progress

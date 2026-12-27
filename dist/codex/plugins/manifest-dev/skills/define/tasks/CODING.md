@@ -5,7 +5,7 @@ Base guidance for code-change tasks (features, bugs, refactors).
 ## Quality Gates
 
 Encode compact, falsifiable project-checks and cold-review rejection bars directly in the Manifest
-(no 13-row dimension tables, no default grade vetoes, and no `PG-*` craft bullets):
+(concise outcome-first gates, no default grade vetoes, and no per-dimension review matrices):
 
 - **Whole-tree checks and touched recipes:** every whole-tree project check (lint, types, tests,
   build) and every touched verification recipe passes (`../references/MANIFEST.md` → *Verification

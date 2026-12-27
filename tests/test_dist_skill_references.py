@@ -20,7 +20,7 @@ Verify each CLI distribution carries the surviving skill set in the right shape.
 Skill text is host-neutral (tests/test_skill_frontmatter.py enforces it), so every
 surface reads the same words: no per-host rewrite exists.
 
-Reviewers are dimensions of the review-code skill, not standalone agents.
+Code review ships as the standalone 3-file review-code skill, not standalone agents.
 """
 
 # Holds in part docs/adr/20261015-do-states-the-goal-and-its-conventions-and-leaves-method-to-the-run.md:
@@ -180,7 +180,7 @@ def test_codex_plugin_versions_match_sources() -> None:
 
 # Holds docs/adr/20260811-a-review-dimension-may-take-a-defect-as-input.md and
 # docs/adr/20261227-lean-standalone-outcome-first-review-code-retiring-bearer-test.md.
-def test_codex_code_review_skill_carries_every_dimension() -> None:
+def test_codex_code_review_skill_ships_standalone_references() -> None:
     refs = (
         DIST
         / "codex"
@@ -1005,7 +1005,7 @@ def test_review_pr_required_inspections_keep_context_choice() -> None:
 
 # Holds the decisions in docs/adr/20260619-manifest-aware-review-pr.md,
 # docs/adr/20261024-pr-review-chooses-its-internal-contexts.md, and
-# docs/adr/20261227-single-contract-manifests-thin-do-and-four-layer-skill-boundaries.md.
+# docs/adr/20261227-single-contract-manifests-and-thin-do.md.
 def test_review_pr_manifest_mode_keeps_per_gate_results_without_forced_contexts() -> (
     None
 ):

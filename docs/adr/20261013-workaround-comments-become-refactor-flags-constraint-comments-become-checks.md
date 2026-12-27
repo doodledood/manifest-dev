@@ -33,7 +33,7 @@ Agents copy what they find, including workarounds that a comment explains, and t
 - Telling a comment about an external constraint from one about the project's own code takes judgment.
 
 ## Enforced by
-not yet — a behavior check must show that `review-code` flags an own-code workaround comment as a Low refactor flag without deleting its explanation, and that `/do` then reshapes it and deletes the comment, reporting it as debt only when the reshape is gigantic. The former define case `d19` asked definition to perform an execution-time review and was retired before measurement; telling an external constraint from the project's own stays judgment.
+partly — `tests/test_slim_manifest_and_standing_ledger.py` locks the own-code workaround-comment Low refactor flag (without deleting the comment) in `review-code/SKILL.md` across source and Codex copies, and `verification/recipes/review-code.md` (`workaround-refactor-flag`) drives it against a project-owned workaround beside an external-API comment; telling an external constraint from the project's own and `/do`'s downstream reshape remain judgment.
 
 ## Source
 - Session: figure-out investigation of steering agents toward maintainable first versions.

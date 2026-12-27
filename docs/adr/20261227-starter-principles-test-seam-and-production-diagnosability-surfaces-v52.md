@@ -7,7 +7,7 @@ Accepted
 Project context
 
 ## Decided by
-The user, for approving both verbatim starter-principle lines (**Put the test seam where the failure risk lives.** in `starter-principles/code.md` and **Make failures diagnosable without local reproduction.** in `starter-principles/operations.md`) as surfaces `v52` and assigning the cumulative surfaces rollout through `v52` across `manifest-dev`, `trueelo`, `second-brain`, `dotfiles`, and `aviramk.dev`. An agent in an unattended run, with no review, for `changes/v52.md`, `upgrades/v51-to-current.md`, and moving Case 53 to `53-update-offer-from-v51`.
+The user, for approving both verbatim starter-principle lines (**Put the test seam where the failure risk lives.** in `starter-principles/code.md` and **Make failures diagnosable without local reproduction.** in `starter-principles/operations.md`) as surfaces `v52` and applying `v52` to this repository. An agent in an unattended run, with no review, for `changes/v52.md`, `upgrades/v51-to-current.md`, and moving Case 53 to `53-update-offer-from-v51`.
 
 ## Context
 Auditing every line of `review-code`'s 14 retired dimension references against `setup-project/references/starter-principles/` (`20261227-lean-standalone-outcome-first-review-code-retiring-bearer-test`) showed that almost every general craft rule already had an authoritative home in `starter-principles/`. Exactly two high-value failure modes had no covering starter line:
@@ -47,7 +47,7 @@ Paired drives or real reviews show either line causing false positives on thin p
 
 ## Source
 - Related: 20261227-lean-standalone-outcome-first-review-code-retiring-bearer-test
-- Related: 20261227-single-contract-manifests-thin-do-and-four-layer-skill-boundaries
+- Related: 20261227-single-contract-manifests-and-thin-do
 - Related: 20261226-widened-living-feature-specs-and-three-state-goal-delegation-surfaces-v51
 - Related: 20261217-starter-principles-attention-budget-and-new-areas-surfaces-v42
 - Related: 20261013-set-up-projects-receive-updates-through-a-version-marker

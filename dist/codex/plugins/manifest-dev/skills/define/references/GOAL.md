@@ -52,13 +52,14 @@ What each source owes:
   `review-design`, `review-writing`, `review-prompt`, `check-pr`, `design`, or `ticket-up` —
   translate each into the plain tool-agnostic outcome it stands for, such as an independent cold
   code review, a rendered visual review, or verifying live PR checks, feedback, and mergeability);
-  when the Manifest carries a Shape A PR Proof gate, condense its PR Proof obligations into 1–2
-  plain-language sentences (showing the change working with real check output or media,
+  when the Manifest carries a self-contained PR Proof gate, condense its PR Proof obligations into
+  1–2 plain-language sentences (showing the change working with real check output or media,
   before-and-after, decisions, unfixed debt left, and zero secret or local-path leaks, without
   force-pushing or merging unless authorized, omitting CLI upload or branch-storage mechanics) so
-  routine Manifests stay within the 4,000-character limit. If a passed Manifest uses
-  retired pre-slim legacy structure (`Initial
-  Approach`, `Process Guidance` / `PG-*`, or retired `verify:`/`phase:`), note that it is a legacy
+  routine Manifests stay within the 4,000-character limit. If a passed Manifest uses retired
+  pre-slim legacy structure (`Initial Approach`, `Process Guidance` / `PG-*`, the retired verbatim
+  `INV-G1` wall `"The change stops at what this Manifest authorized"`, or retired
+  `verify:`/`phase:`), note that it is a legacy
   Manifest and ask whether to extract its obligations directly or regenerate cleanly rather than
   silently treating legacy boilerplate as requirements.
 - **Read:** its conclusion, intended result, settled requirements, and proposed assessment, keeping
@@ -161,8 +162,9 @@ truth, and the sources as the reference rather than the subject of review) and a
 from the sources what the goal owes and check for:
 - dropped or weakened obligations, invented requirements, or flipped hard/working authority;
 - review grades turned into vetoes, erased required approvals, lost disposition authority, advice
-  stated as obligation, revived removed scope, stray source IDs/pointers, or leaked personal
-  principles or local home paths;
+  stated as obligation, revived removed scope, stray source IDs/pointers, leaked manifest-dev
+  workflow skill names or PR-media CLI mechanics, or leaked personal principles or local home
+  paths;
 - conditions the sources settle that the goal leaves unjudgeable, or plausible wrong results the
   goal allows that a source check or requester would reject;
 - when no Manifest is among the sources, contradictions across conditions and contract holes

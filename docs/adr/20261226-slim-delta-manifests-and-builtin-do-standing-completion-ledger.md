@@ -1,7 +1,7 @@
 # ADR: Slim Delta Manifests and built-in `/do` standing completion ledger
 
 ## Status
-Superseded by 20261227-single-contract-manifests-thin-do-and-four-layer-skill-boundaries
+Superseded by 20261227-single-contract-manifests-and-thin-do
 
 ## Area
 define / do

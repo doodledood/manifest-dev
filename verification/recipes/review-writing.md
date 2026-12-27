@@ -60,6 +60,6 @@ Check: read
 ## Gotchas
 
 - A wrong register gives a wrong review; name it when the text is mixed.
-- Whether prose earns its place in a code change is review-code's `prose-value`, not this.
+- Whether comments or docs inside a code change contradict code behavior or mark an own-code workaround is `review-code`, not this; general prose polish and AI-tell audits on standalone docs belong here.
 - `tests/test_skill_frontmatter.py` and `tests/test_entry_points.py` hold that the skill parses and stays in the declared set. No behavior case measures it.
 - Not yet driven: the description phrases, define's writing gates.

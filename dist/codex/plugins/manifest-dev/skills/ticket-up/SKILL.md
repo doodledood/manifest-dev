@@ -99,7 +99,8 @@ A Ticket is a contract with a stranger who may not have manifest-dev. Rewrite th
 
 For Manifest input, translate the full coherent Outcome into one Ticket. If the passed Manifest
 uses retired pre-slim legacy structure (`## 2. Initial Approach`, `## 4. Process Guidance` / `PG-*`,
-or retired `verify:`/`phase:` fields), note that it is a legacy Manifest and ask whether to extract
+the retired verbatim `INV-G1` wall `"The change stops at what this Manifest authorized"`, or
+retired `verify:`/`phase:` fields), note that it is a legacy Manifest and ask whether to extract
 only its durable obligations without legacy boilerplate or regenerate cleanly through `define`
 (never copying retired boilerplate into a Ticket). Outcome and Problem become Why; Appetite, Out of
 bounds, and any plain-language scope boundaries become Scope. Carry hard obligations with their
@@ -107,7 +108,7 @@ actual sources into Rules that must hold. Carry working acceptance claims and an
 check/evidence methods into the Definition of done with their authority to change on evidence while
 preserving the requested result and hard requirements. Translate the Manifest's own compact scope,
 checks/journeys, review, and PR Proof/Lifecycle gates directly into plain, stranger-readable prose
-(zero manifest-dev jargon or gate codes, condensing Shape A PR Proof cleanly while preserving real
+(zero manifest-dev jargon or gate codes, condensing self-contained PR Proof cleanly while preserving real
 check output/media, before-and-after, decisions, unfixed debt left, and zero secret or local-path
 leaks without force-pushing or merging unless authorized). Keep deliberately required proof, review
 policies and retained acceptance; evaluator instructions are omitted only where they are incidental

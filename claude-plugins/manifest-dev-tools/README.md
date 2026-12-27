@@ -10,7 +10,7 @@ In Claude Code:
 
 In Cursor, install **Manifest Dev Tools** from the [Cursor Marketplace](https://cursor.com/marketplace) once it is listed, or copy this folder into `~/.cursor/plugins/local/manifest-dev-tools` and run **Developer: Reload Window**. The [Cursor install guide](https://github.com/doodledood/manifest-dev/blob/main/dist/cursor/README.md) has the steps and the listing status.
 
-> **Migration notice (v11.0.0):** `babysit-pr` and `review-pr` align with `manifest-dev` v17.0.0's single-contract slim Delta Manifests and 3-file standalone `review-code`: `review-pr --manifest` assesses the Manifest's own gates directly (preventing self-referential `check-pr` loops and double-running `review-*` gates) while keeping its output-channel privacy boundary, and `babysit-pr` executes PR-tending Manifests carrying Scope + Shape A PR Proof + PR Lifecycle directly (rejecting pre-slim legacy Manifests without running). Earlier (v9.0.0): `/write-goal` was retired with no alias — use `/define --goal` in `manifest-dev` instead.
+> **Migration notice (v11.0.0):** `babysit-pr` and `review-pr` align with `manifest-dev` v17.0.0's single-contract slim Delta Manifests and 3-file standalone `review-code`: `review-pr --manifest` assesses the Manifest's own gates directly (preventing self-referential `check-pr` loops and double-running `review-*` gates) while keeping its output-channel privacy boundary, and `babysit-pr` executes PR-tending Manifests carrying Scope + self-contained PR Proof + PR Lifecycle directly (rejecting pre-slim legacy Manifests without running). Regenerate any in-flight `16.0.0` or earlier Manifest with `/define`. Earlier (v9.0.0): `/write-goal` was retired with no alias — use `/define --goal` in `manifest-dev` instead.
 
 ## Pull requests
 

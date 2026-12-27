@@ -7,7 +7,7 @@ Babysit takes one URL; multi-repo changesets use fresh `/define` with `Repos:` d
 
 Babysit is manifest-aware but manifest-optional. A user-authored Manifest is the strongest
 grounding source when supplied to the caller; otherwise this mode synthesizes a minimal slim
-lifecycle Manifest from PR state carrying the compact scope ceiling, Shape A PR Proof, and
+lifecycle Manifest from PR state carrying the compact scope ceiling, self-contained PR Proof, and
 `check-pr` PR Lifecycle gates directly (`../tasks/PR_LIFECYCLE.md`) while `/do` provides the
 execution loop and permanent runtime GitHub safety floor.
 
@@ -51,8 +51,9 @@ intent sources by recency.
 ## Minimal lifecycle Manifest shape
 
 Emit a slim Delta Manifest (`MANIFEST.md` schema) with NO `Initial Approach`, NO `Process
-Guidance`, and NO `verify:`/`phase:` fields, encoding the compact scope ceiling, Shape A PR Proof,
-and `check-pr` PR Lifecycle gates directly (`../tasks/PR_LIFECYCLE.md`):
+Guidance`, NO retired verbatim `INV-G1` (`"The change stops at what this Manifest authorized"`),
+and NO `verify:`/`phase:` fields, encoding the compact scope ceiling, self-contained PR Proof, and
+`check-pr` PR Lifecycle gates directly (`../tasks/PR_LIFECYCLE.md`):
 
 - **`## 1. Intent`:**
   - **Outcome:** this pull request is ready for maintainer review and merge, with its intended
@@ -75,12 +76,14 @@ and `check-pr` PR Lifecycle gates directly (`../tasks/PR_LIFECYCLE.md`):
 - **`## 3. Deliverables`:** one Deliverable (`Tend PR #<N> to mergeable`) carrying two independent
   compact gates per `../tasks/PR_LIFECYCLE.md` (with `Subject:` naming the pull request's live
   GitHub state and description read fresh from GitHub on every evaluation, `Judgment gate.`):
-  - `AC-1.1` — Shape A PR Proof (shows the change working, before-and-after, real check output or
-    media, decisions, bottom `"Debt left"`, zero secrets/private paths).
-  - `AC-1.2` — PR Lifecycle via `check-pr` (CI green, review threads verified and settled against
-    the contract without scope creep, stale-base-before-flake, mergeable, carrying any custom
-    steering — initially `baseline`, amended by the user when needed for custom labels, named
-    approvers, or flaky-job overrides).
+  - `AC-1.1` — Self-contained PR Proof (`Authority: hard` for the PR Proof and output-privacy
+    contract, `working` for proof methods: shows the change working, before-and-after, real check
+    output or media, decisions, bottom `"Debt left"`, zero secrets/private paths).
+  - `AC-1.2` — PR Lifecycle via `check-pr` (`Authority: hard` for explicit stop-before-merge and
+    required repo checks/approvals; `Authority: working` for baseline tending steering — CI green,
+    review threads verified and settled against the contract without scope creep,
+    stale-base-before-flake, mergeable, carrying any custom steering, initially `baseline`, amended
+    by the user when needed for custom labels, named approvers, or flaky-job overrides).
 - **`## 4. Assumptions & Notes`:** `ASM-*` entries only for real synthesis gaps (thin or stale PR
   description lowering autonomy for ambiguous code changes, fork detection, etc.).
 

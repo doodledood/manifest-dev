@@ -121,8 +121,8 @@ policy. With no focus named, review for whatever would stop the change shipping.
     sequence — never a category label. An implementation choice cannot waive the accepted contract,
     and neither a repair commit's wording nor a defensive guard beyond an accepted contract widens
     what the contract owes. When the change writes or branches on a lifecycle or state machine
-    (explicit, implicit across writers/flags, or written as instructions), load
-    `references/state-machines.md`.
+    (explicit, implicit across writers/flags, or written as instructions) or `focus=state-machines`
+    is set, load `references/state-machines.md`.
   - **Contracts and consumers:** Verify outbound APIs, schemas, and options against real docs,
     specs, or installed definitions (required params, auth, optional fields, error codes, 429s,
     pagination, deprecations) and inbound interface, behavioral, or data-shape changes against real
@@ -144,7 +144,8 @@ policy. With no focus named, review for whatever would stop the change shipping.
   tests (`assert(true)`, mocked subject, expectations recomputed from production logic), or easy
   logic extracted out of an untested risky wiring shell; dead code, orphaned references to deleted
   files, or unexplained/broad lint or type suppressions; deployment, environment, secret,
-  migration, retry, or CI sleep/flakiness hazards on touched runtime/deploy surfaces; docs or
+  migration, retry, missing structured error context on production or background failure paths, or
+  CI sleep/flakiness hazards on touched runtime/deploy surfaces; docs or
   comments contradicting actual code behavior; and speculative complexity, wrong ownership, or
   boundary leakage with a concrete simpler alternative. **Workaround in project-owned code:** flag a
   comment explaining why code the project owns works around itself as a Low refactor target naming

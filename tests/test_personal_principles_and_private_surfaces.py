@@ -120,6 +120,7 @@ def test_context_file_adherence_splits_repo_from_personal_and_excludes_personal_
     # a list goes stale with every host added or moved, and a home-directory path in the
     # repo-committed section would put personal files under pull-request review.
     for home_ref in (
+        "~/",
         "~/.claude/CLAUDE.md",
         "~/.codex/AGENTS",
         "~/.config/opencode/AGENTS.md",

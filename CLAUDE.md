@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-manifest-dev marketplace — manifest-driven workflows for Claude Code. `/define` interviews and writes a finite Manifest (or a standalone copyable goal with `--goal`) holding the Outcome and every rejection bar (scope ceiling, project checks and user-facing exercise, substantive cold review, and Shape A PR Proof plus independent PR Lifecycle where applicable); `/do` is a thin execution loop that establishes the Outcome and every current Acceptance Criterion and Global Invariant on fresh evidence while keeping permanent GitHub runtime safety and `Repos:` traversal, preserving hard requirements while revising working choices through amendment. Ships skills, not custom agents.
+manifest-dev marketplace — manifest-driven workflows for Claude Code. `/define` interviews and writes a finite Manifest (or a standalone copyable goal with `--goal`) holding the Outcome and every rejection bar (scope ceiling, project checks and user-facing exercise, substantive cold review, and self-contained PR Proof plus independent PR Lifecycle where applicable); `/do` is a thin execution loop that establishes the Outcome and every current Acceptance Criterion and Global Invariant on fresh evidence while keeping permanent GitHub runtime safety and `Repos:` traversal, preserving hard requirements while revising working choices through amendment. Ships skills, not custom agents.
 
 ## Fixing a fault
 
@@ -177,7 +177,7 @@ When adding agents or skills:
 
 Task files provide domain-specific hints, kept as **two parallel sets** with different consumers:
 
-- **`/define`'s task files** (`skills/define/tasks/`) carry **compact rejection bars, domain Quality Gates, and Defaults** — encoder data for the single-contract Manifest (scope ceiling, project checks and runnable user-facing exercise/journeys, substantive cold principles/soundness review, Shape A PR Proof and independent `check-pr` PR Lifecycle, UI `design` non-binding `Notes:` lead, and specialized domain bars).
+- **`/define`'s task files** (`skills/define/tasks/`) carry **compact rejection bars, domain Quality Gates, and Defaults** — encoder data for the single-contract Manifest (scope ceiling, project checks and runnable user-facing exercise/journeys, substantive cold principles/soundness review, self-contained PR Proof and independent `check-pr` PR Lifecycle, UI `design` non-binding `Notes:` lead, and specialized domain bars).
 - **figure-out's task files** (`skills/figure-out/tasks/`) carry **probing fuel** — non-natural angles (`## Blind-spot probes`, `## Forced trade-offs`) that figure-out surfaces during understanding.
 
 Each skill carries its own task-type detection index inline (`define/references/MANIFEST.md` and `figure-out/SKILL.md`, not a separate `tasks/README.md`) and loads its own set. The two are deliberately decoupled so figure-out runs standalone — figure-out never reads define's task files, and vice versa.
@@ -185,7 +185,7 @@ Each skill carries its own task-type detection index inline (`define/references/
 **Composition** (within each set): base files provide domain-common content (e.g., `CODING.md` for code); overlay files add content-type specificity (`FEATURE` / `BUG` / `REFACTOR` compose onto `CODING`; `PERF` and `HILLCLIMB` compose onto `MEASURE`, and `HILLCLIMB` onto the artifact's own file too; in /define's set, `WRITING` / `DOCUMENT` compose onto `PROSE_FLOOR` — never with each other — and Research composes `research/RESEARCH.md` with `research/sources/`).
 
 **/define content types**:
-- *Quality Gates & rejection bars* (compact falsifiable bars for scope ceiling, whole-tree checks and touched recipes, runnable user-facing exercise and journeys, substantive cold review across touched areas, Shape A PR Proof and independent `check-pr` PR Lifecycle, plus task-specific thresholds and `Register:`/`Climb:` fields) — encoded by `/define` directly into the Manifest when applicable so the Manifest is the single complete rejection contract.
+- *Quality Gates & rejection bars* (compact falsifiable bars for scope ceiling, whole-tree checks and touched recipes, runnable user-facing exercise and journeys, substantive cold review across touched areas, self-contained PR Proof and independent `check-pr` PR Lifecycle, plus task-specific thresholds and `Register:`/`Climb:` fields) — encoded by `/define` directly into the Manifest when applicable so the Manifest is the single complete rejection contract.
 - *Defaults* — domain rules encoded as gates, plain-language Intent/Invariants bounds, or non-binding `Notes` as appropriate; a safety rule whose violation would be unsafe or irreversible always becomes a Global Invariant so it binds.
 - *Reference files* (`references/*.md`) — lookup data for gate evaluators. Not loaded during `/define`.
 

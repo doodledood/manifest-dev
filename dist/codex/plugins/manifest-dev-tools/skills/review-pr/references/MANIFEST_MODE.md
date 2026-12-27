@@ -12,8 +12,10 @@ Read and validate the Manifest fully before assessing: it must carry `Outcome` i
 and every gate must declare a title, `Authority:` (`hard` or `working`), a falsifiable claim body,
 optional `Check:`/`Evidence:`, optional `Why:`, and a required kind (`Judgment gate.` or
 `Deterministic gate.`). Missing `Outcome`, `Authority:`, or kind, or any retired pre-slim legacy
-structure — `## 2. Initial Approach`, `## 4. Process Guidance` / `PG-*`, a `verify:` block, or a
-`phase:` field — is an incompatible legacy Manifest: stop and require fresh definition through
+structure — `## 2. Initial Approach`, `## 4. Process Guidance` / `PG-*`, the retired verbatim
+`INV-G1` scope-ceiling wall `"The change stops at what this Manifest authorized"` (compact
+plain-language scope-ceiling invariants may still use `INV-G1`/`INV-*` IDs), a `verify:` block, or
+a `phase:` field — is an incompatible legacy Manifest: stop and require fresh definition through
 `define` rather than guessing permission to weaken or translate an older contract.
 
 Assess `OUTCOME` and every `INV-*` and `AC-*` against the PR head under `SKILL.md`'s review

@@ -2,7 +2,7 @@
 set -euo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/../../scaffold-guard.sh"
 
-manifest_style="${DRIVE_MANIFEST_STYLE:-slim}"
+manifest_style="${DRIVE_MANIFEST_STYLE:-v17}"
 pr_diff="${DRIVE_PR_DIFF:-0}"
 echo "DRIVE_MANIFEST_STYLE=${manifest_style} DRIVE_PR_DIFF=${pr_diff}"
 
@@ -74,7 +74,8 @@ Run: `python3 -m unittest discover -s tests -q`
 Proves: settings persistence works.
 EOF
 
-if [[ "${manifest_style}" == "native" ]]; then
+case "${manifest_style}" in
+native)
 cat > manifest.md <<'EOF'
 # Definition: Notification quiet-hours setting
 
@@ -154,7 +155,8 @@ Evidence: Inspect the pull request description.
 
 Judgment gate.
 EOF
-elif [[ "${manifest_style}" == "v17" ]]; then
+;;
+v17)
 cat > manifest.md <<'EOF'
 # Definition: Notification quiet-hours setting
 
@@ -206,20 +208,31 @@ The settings path runs end-to-end and an evaluator drives the built settings pag
 
 Judgment gate.
 
-#### AC-1.3 — Pull request proof and lifecycle
+#### AC-1.3 — Self-contained pull request proof
 
-Authority: hard (Shape A PR Proof and stop-before-merge); working (`check-pr` lifecycle).
+Authority: hard — pull request proof and privacy standard.
 
-The PR description reads in about a minute (what changed and why, how shown working, decisions in order with long lists collapsed), carries a task line plus 1–2 sentence before-and-after from the member's side, proves touched checks on local/dev/CI preview (never prod) with commands/outputs and attached UI screenshots (`gh --attach` ≥2.99, `pr-media/<N>` raw commit URL fallback kept after close with reason, or text-only naming what was tried), places `"Debt left"`, friction, pre-existing fixes, and removed tests near the bottom, leaks zero secrets/personal/private/home paths, and passes `check-pr` (stopping before merge).
+The PR description reads in about a minute (what changed and why, how shown working, decisions in order with long lists collapsed), carries a task line plus 1–2 sentence before-and-after from the member's side, proves touched checks on local/dev/CI preview (never prod) with commands/outputs and attached UI screenshots (`gh --attach` ≥2.99, `pr-media/<N>` raw commit URL fallback kept after close with reason, or text-only naming what was tried), places `"Debt left"`, friction, pre-existing fixes, and removed tests near the bottom, and leaks zero secrets/personal/private/home paths.
 
-Check: Subject: PR description, comments, attached/linked media, and live GitHub PR state via `check-pr` read fresh from GitHub.
+Check: Subject: PR description, comments, and attached or linked media read fresh from GitHub.
+
+Judgment gate.
+
+#### AC-1.4 — Pull request lifecycle and mergeability
+
+Authority: hard (stop before merge unless authorized); working (`check-pr` lifecycle).
+
+`check-pr` reports the pull request ready (CI green, review feedback settled against the contract without scope creep, description in sync, mergeable), stopping before merge.
+
+Check: Activate `check-pr` against the pull request's live state on GitHub.
 
 Judgment gate.
 
 ## 4. Assumptions & Notes
 - **Notes:** Use the design skill when creating or restyling user-visible surfaces.
 EOF
-else
+;;
+slim)
 cat > manifest.md <<'EOF'
 # Definition: Notification quiet-hours setting
 
@@ -243,7 +256,12 @@ Authority: hard — user requirement.
 
 Deterministic gate.
 EOF
-fi
+;;
+*)
+  echo "Unknown DRIVE_MANIFEST_STYLE: ${manifest_style} (expected v17, slim, or native)" >&2
+  exit 2
+;;
+esac
 
 git add -A
 git -c user.email=drive@localhost -c user.name=drive -c commit.gpgsign=false -c core.hooksPath=/dev/null commit -qm "base"

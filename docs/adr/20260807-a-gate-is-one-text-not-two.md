@@ -1,7 +1,7 @@
 # ADR: A gate is one text, not two
 
 ## Status
-Accepted; amended by 20261226-slim-delta-manifests-and-builtin-do-standing-completion-ledger: keeps one gate text per gate with explicit `Authority:` and kind while making `Check:`/`Evidence:` optional when proof is obvious from the falsifiable claim; carried forward by 20261227-single-contract-manifests-thin-do-and-four-layer-skill-boundaries: preserves one gate text per gate with explicit `Authority:`, declared kind, and optional `Check:`/`Evidence:`
+Accepted; amended by 20261226-slim-delta-manifests-and-builtin-do-standing-completion-ledger: keeps one gate text per gate with explicit `Authority:` and kind while making `Check:`/`Evidence:` optional when proof is obvious from the falsifiable claim; carried forward by 20261227-single-contract-manifests-and-thin-do: preserves one gate text per gate with explicit `Authority:`, declared kind, and optional `Check:`/`Evidence:`
 
 ## Area
 define / do

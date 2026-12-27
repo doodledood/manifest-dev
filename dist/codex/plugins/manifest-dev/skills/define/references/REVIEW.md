@@ -11,7 +11,9 @@ weakened or altered, a constraint nobody set, a claim the session record or a na
 contradicts, an unfalsifiable gate, or one detail stated in two places that can drift. Wording or
 layout that breaks no rule this brief names and that no reader would misread is not a finding; a
 defect in a part the executor parses — a gate's ID, its `Authority:` and declared kind, or retired
-pre-slim legacy sections (`## 2. Initial Approach`, `## 4. Process Guidance` / `PG-*`, or retired
+pre-slim legacy sections (`## 2. Initial Approach`, `## 4. Process Guidance` / `PG-*`, the retired
+verbatim `INV-G1` scope-ceiling wall `"The change stops at what this Manifest authorized"` —
+compact plain-language scope-ceiling invariants may still use `INV-G1`/`INV-*` IDs — or retired
 `verify:`, `phase:`) — is.
 
 Before relying on the conversation, judge the agreement a new executor would receive. Would it
@@ -28,9 +30,8 @@ Check it against two things, both handed to you:
   this brief. Weigh most what authors miss on a reread: current-state prose, one home per detail,
   sourced specifics, rough aims left uninvented, gates holding together, compact universal
   rejection bars present when applicable (scope ceiling, checks/journeys, substantive cold review,
-  and Shape A PR Proof plus independent PR Lifecycle when shipping to GitHub — omitted on
-  disposable drafts or explicit overrides), and zero retired `Initial Approach` / `PG-*` /
-  13-row dimension tables.
+  and self-contained PR Proof plus independent PR Lifecycle when shipping to GitHub — omitted on
+  disposable drafts or explicit overrides), and zero retired legacy sections or dimension matrices.
 - **The session record** — the figure-out log and the transcript or conversation. Find what the
   session settled — a requirement, an exclusion, a decision, a reaction to something concrete —
   that the Manifest leaves out, weakens or alters.
@@ -43,7 +44,8 @@ choice promoted to hard.
 
 Read the Manifest as a newcomer who was not in the session would, and report as a finding:
 - any retired pre-slim legacy section or boilerplate (`Initial Approach`, `Process Guidance` /
-  `PG-*`, `verify:`/`phase:`, or 13-row dimension tables);
+  `PG-*`, the retired verbatim `INV-G1` wall `"The change stops at what this Manifest authorized"`,
+  `verify:`/`phase:`, or per-dimension review matrices);
 - any dated history or prior-version wording that violates current-state prose;
 - any gate that duplicates or contradicts another, any detail stated again outside the gate that
   owns it (the Outcome's statement of the whole result aside), or twin gates splitting one claim by
@@ -69,7 +71,7 @@ Read the Manifest as a newcomer who was not in the session would, and report as 
   crash-recovery transitions — not waived on convenience grounds such as an out-of-scope `.tla`
   file or absent checker runtime — and `MEASURE.md`, `PERF.md`, `HILLCLIMB.md`, `MARKETING.md`,
   `TECH_DESIGN.md`, or `RESEARCH.md` Defaults encoded into owning gates, plain-language overrides,
-  or non-binding `Notes` rather than dropped or emitted as retired `PG-*`).
+  or non-binding `Notes` rather than dropped or emitted as a separate process-guidance section).
 
 **Principles and saved feature specs:** Check the Manifest's shape and gates against every loaded
 principles skill handed to you (`../../setup-project/references/PRINCIPLES_SKILLS.md`): (1) flag

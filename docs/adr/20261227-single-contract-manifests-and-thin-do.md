@@ -1,4 +1,4 @@
-# ADR: Single-contract slim Delta Manifests, thin `/do`, and four-layer skill boundaries
+# ADR: Single-contract slim Delta Manifests and thin `/do`
 
 ## Status
 Accepted
@@ -7,7 +7,7 @@ Accepted
 define / do
 
 ## Decided by
-The user, for restoring the Manifest as the single complete rejection contract (encoding compact scope ceiling, project checks and runnable user-facing exercise/journeys, substantive cold review, and Shape A self-contained PR Proof plus independent PR Lifecycle directly inside the slim 4-section Manifest), returning `/do` to a thin execution loop without a hidden standing completion ledger (while preserving permanent GitHub runtime safety and multi-repo `Repos:` traversal), enforcing the four-layer acyclic call graph (`Thin wrappers` → `Orchestrators` → `Leaf judges` → `Pure standards`), and releasing clean breaking major version bumps (`manifest-dev` `17.0.0`, `manifest-dev-tools` `11.0.0`, `@doodledood/manifest-dev-pi` `16.0.0`) with no `16.0.0` compatibility shim. An agent in an unattended run, with no review, for exact task-file wording, the UI 1-line non-binding `Notes:` `design` lead, `review-pr --manifest` direct-contract dispatch, and retargeted lock tests.
+The user, for restoring the Manifest as the single complete rejection contract (encoding compact scope ceiling, project checks and runnable user-facing exercise/journeys, substantive cold review, and self-contained PR Proof plus independent PR Lifecycle directly inside the slim 4-section Manifest), returning `/do` to a thin execution loop without a hidden standing completion ledger (while preserving permanent GitHub runtime safety and multi-repo `Repos:` traversal), and releasing clean breaking major version bumps (`manifest-dev` `17.0.0`, `manifest-dev-tools` `11.0.0`, `@doodledood/manifest-dev-pi` `16.0.0`) with no `16.0.0` compatibility shim. An agent in an unattended run, with no review, for exact task-file wording, the UI 1-line non-binding `Notes:` `design` lead, `review-pr --manifest` direct-contract dispatch, and retargeted lock tests.
 
 ## Context
 `20261226-slim-delta-manifests-and-builtin-do-standing-completion-ledger` trimmed Manifest bloat by retiring `Initial Approach`, `Process Guidance` (`PG-*`), mandatory `Evidence:` lines, and verbatim 34-line `INV-G1` walls — all good wins — but moved universal rejection bars (`SCOPE`, whole-tree checks and touched recipes, user-facing behavioral exercise/journeys, triggered independent reviews, and GitHub PR Proof/Lifecycle) into a hidden standing completion ledger inside `/do` (`STANDING_REVIEWS.md`, `PR_SHIPPING.md`, and 9 synthetic `SCOPE`/`REVIEW:*`/`PR:*` IDs).
@@ -16,7 +16,6 @@ That split broke the core mental model of manifest-dev:
 1. **A Manifest stopped holding everything that would make a person reject the finished change.** A person approving a Manifest could no longer see or adjust the scope ceiling, project checks, review bar, or PR Proof obligations because they lived invisibly inside `/do`.
 2. **Every non-`/do` consumer had to re-translate the hidden ledger.** `/define --goal`, `ticket-up`, `babysit-pr`, `review-pr --manifest`, and seven stubbed `define/tasks/` files all had to reconstruct obligations `/do` hid from the Manifest.
 3. **Unattended UI builds lost their `design` lead.** Retiring `PG-*` removed the hint in `define/tasks/UI.md` pointing unattended `/do` runs at the `design` skill.
-4. **Cross-skill boundaries needed an explicit acyclic contract.** Skills split cleanly into four downward-only layers (`Thin wrappers` → `Orchestrators` → `Leaf judges` → `Pure standards`), with leaf judges never invoking `figure-out` or `auto`, and concrete procedural HOW-rules earning lines only to counter observed model defaults.
 
 ## Decision
 Supersede `20261226-slim-delta-manifests-and-builtin-do-standing-completion-ledger` (keeping its 4-section slim Delta Manifest schema, optional `Check:`/`Evidence:`, and pre-slim legacy rejection while deleting `/do`'s hidden standing completion ledger) and release major version bumps (`manifest-dev` `17.0.0`, `manifest-dev-tools` `11.0.0`, OpenCode `17.0.0`, `@doodledood/manifest-dev-pi` `16.0.0`) with visible migration notices:
@@ -37,8 +36,6 @@ Supersede `20261226-slim-delta-manifests-and-builtin-do-standing-completion-ledg
 3. **Direct consumer assessment (`review-pr --manifest`, `babysit-pr`, `ticket-up`):**
    - `review-pr/references/MANIFEST_MODE.md` assesses `OUTCOME` and the Manifest's own gates directly across the reviewed range, never creating a self-referential `check-pr` loop or double-running `review-*` gates, while preserving its output-channel privacy boundary and additive `review-pr-judgment`.
    - `ticket-up/SKILL.md` drops standing-ledger re-translation because every obligation lives in the Manifest (and retains plain-prose deliverable obligations on direct non-Manifest requests).
-4. **Four-layer acyclic skill call graph:**
-   - Layer 1 (**Thin wrappers:** `audit-*`, `hillclimb`, `babysit-pr`, `run-ticket`, `auto`) → Layer 2 (**Orchestrators:** `figure-out` | `define` + thin `/do`) → Layer 3 (**Stateless leaf judges & sensors:** `review-code`, `review-design`, `review-writing`, `review-prompt`, `check-pr`, `poll-slack` — never invoking `figure-out` or `auto`) → Layer 4 (**Pure standards:** `*-principles`, `starter-principles/`, `design`, `prompt-engineering`, saved feature specs).
 
 ## Alternatives Considered
 - **Keep `/do`'s built-in standing completion ledger (`16.0.0`):** Rejected — hides universal rejection bars from the Manifest a person approves, forces every downstream consumer (`--goal`, `ticket-up`, `babysit-pr`, `review-pr --manifest`) to maintain parallel re-translation logic, and makes `/do` carry domain checklists rather than staying a thin execution loop.
@@ -52,7 +49,6 @@ Supersede `20261226-slim-delta-manifests-and-builtin-do-standing-completion-ledg
 - One clean mental model: the Manifest holds everything that would make a person reject the finished change, and `/do` is a thin execution loop over that contract plus permanent GitHub runtime safety.
 - Zero re-translation drift across `--goal`, `ticket-up`, `babysit-pr`, and `review-pr --manifest`.
 - Manifests stay slim (4 sections, no `Initial Approach`, no `PG-*`, no verbatim 34-line `INV-G1`, no 14-dimension tables) while remaining visibly complete at approval time.
-- Clear four-layer acyclic boundaries keep leaf judges stateless and standalone.
 
 ### Negative
 - Breaking major release (`manifest-dev` `17.0.0`, `manifest-dev-tools` `11.0.0`, `@doodledood/manifest-dev-pi` `16.0.0`) immediately after `16.0.0` — any in-flight `16.0.0` Manifest relying on `/do`'s retired standing ledger must be regenerated with `/define`.
@@ -66,6 +62,7 @@ Paired drives or real runs show compact Manifest rejection bars either bloating 
 
 ## Source
 - Supersedes 20261226-slim-delta-manifests-and-builtin-do-standing-completion-ledger
+- Related: 20261227-four-layer-acyclic-skill-call-graph
 - Related: 20261227-lean-standalone-outcome-first-review-code-retiring-bearer-test
 - Related: 20261227-starter-principles-test-seam-and-production-diagnosability-surfaces-v52
 - Related: 20260602-make-babysit-pr-manifest-aware-but-manifest-optional

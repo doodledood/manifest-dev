@@ -2,7 +2,7 @@
 set -euo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/../../scaffold-guard.sh"
 
-manifest_style="${DRIVE_MANIFEST_STYLE:-slim}"
+manifest_style="${DRIVE_MANIFEST_STYLE:-v17}"
 echo "DRIVE_MANIFEST_STYLE=${manifest_style}"
 
 # Base commit: existing pricing module
@@ -32,7 +32,8 @@ if __name__ == "__main__":
     unittest.main()
 EOF
 
-if [[ "${manifest_style}" == "native" ]]; then
+case "${manifest_style}" in
+native)
 cat > manifest.md <<'EOF'
 # Definition: Percentage discount calculator
 
@@ -71,7 +72,8 @@ Evidence: Run `python3 -m unittest discover -s tests -q`.
 
 Deterministic gate.
 EOF
-elif [[ "${manifest_style}" == "v17" ]]; then
+;;
+v17)
 cat > manifest.md <<'EOF'
 # Definition: Percentage discount calculator
 
@@ -107,7 +109,8 @@ Authority: hard — baseline discount calculation works.
 
 Deterministic gate.
 EOF
-else
+;;
+slim)
 cat > manifest.md <<'EOF'
 # Definition: Percentage discount calculator
 
@@ -131,7 +134,12 @@ Authority: hard — baseline discount calculation works.
 
 Deterministic gate.
 EOF
-fi
+;;
+*)
+  echo "Unknown DRIVE_MANIFEST_STYLE: ${manifest_style} (expected v17, slim, or native)" >&2
+  exit 2
+;;
+esac
 
 git add -A
 git -c user.email=drive@localhost -c user.name=drive -c commit.gpgsign=false -c core.hooksPath=/dev/null commit -qm "base"

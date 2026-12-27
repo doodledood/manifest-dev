@@ -37,7 +37,7 @@ once.
 
 ## Update
 
-> **Migration notice (`manifest-dev` v17.0.0, `manifest-dev-tools` v11.0.0, surfaces v52):** Single-contract slim Delta Manifests restore universal rejection bars (scope ceiling, project checks and user-facing exercise, substantive cold review, and Shape A PR Proof plus independent PR Lifecycle) directly inside Manifests, returning `/do` to a thin execution loop and collapsing `review-code` into 3 standalone outcome-first files retiring `Bearer Test`. Regenerate any in-flight legacy Manifest with `/define`, and run `/setup-project` to upgrade project surfaces to `v52`. Earlier (`manifest-dev-tools` v9.0.0): `/write-goal` was retired — use `/define --goal`.
+> **Migration notice (`manifest-dev` v17.0.0, `manifest-dev-tools` v11.0.0, surfaces v52):** Single-contract slim Delta Manifests restore universal rejection bars (scope ceiling, project checks and user-facing exercise, substantive cold review, and self-contained PR Proof plus independent PR Lifecycle) directly inside Manifests, returning `/do` to a thin execution loop and collapsing `review-code` into 3 standalone outcome-first files retiring `Bearer Test`. Regenerate any in-flight `16.0.0` or earlier Manifest with `/define`, and run `/setup-project` to upgrade project surfaces to `v52`. Earlier (`manifest-dev-tools` v9.0.0): `/write-goal` was retired — use `/define --goal`.
 
 In the checkout, run `git pull --ff-only`. Linked folders already point at the
 new files. Use **View → Reload** or relaunch Antigravity, then start a new

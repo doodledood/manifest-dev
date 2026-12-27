@@ -1,7 +1,7 @@
 # ADR: A feature a person uses is gated on being driven through that person's journeys, which the evaluator derives
 
 ## Status
-Accepted; amended by 20261226-slim-delta-manifests-and-builtin-do-standing-completion-ledger: moves evaluator-derived *Journeys driven as the person* from stamped Manifest gates into `/do`'s built-in `STANDING_REVIEWS.md` and portable `ticket-up`/`define --goal` deliverable obligations; amended by 20261227-single-contract-manifests-thin-do-and-four-layer-skill-boundaries: restores compact runnable user-facing exercise and evaluator-derived *Journeys driven as the person* directly inside Manifest gates via `define/tasks/FEATURE.md` (retiring `do/references/STANDING_REVIEWS.md`)
+Accepted; amended by 20261226-slim-delta-manifests-and-builtin-do-standing-completion-ledger: moves evaluator-derived *Journeys driven as the person* from stamped Manifest gates into `/do`'s built-in `STANDING_REVIEWS.md` and portable `ticket-up`/`define --goal` deliverable obligations; amended by 20261227-single-contract-manifests-and-thin-do: restores compact runnable user-facing exercise and evaluator-derived *Journeys driven as the person* directly inside Manifest gates via `define/tasks/FEATURE.md` (retiring `do/references/STANDING_REVIEWS.md`)
 
 ## Area
 define
@@ -100,7 +100,7 @@ twin with nothing left for it to find.
   defect the twin had, since fixed and not driven again.
 
 ## Enforced by
-partly — `tests/test_journeys_fixture.py` proves the fixture's five defects exist and its twin fixes them, and `tests/test_slim_manifest_and_standing_ledger.py` pins `REVIEW:journeys` in `do/references/STANDING_REVIEWS.md`; whether an evaluator drives the journeys and finds the defects is judgment, measured by the `define` recipe's evaluator drives (`journeys-gate-on-the-seeded-app`, `journeys-gate-on-the-fixed-app`).
+partly — `tests/test_journeys_fixture.py` proves the fixture's five defects exist and its twin fixes them, and `tests/test_slim_manifest_and_standing_ledger.py` pins compact runnable user-facing exercise and evaluator-derived journeys in `define/tasks/FEATURE.md`; whether an evaluator drives the journeys and finds the defects is judgment, measured by the `define` recipe's evaluator drives (`journeys-gate-on-the-seeded-app`, `journeys-gate-on-the-fixed-app`, `v17-define-github-taste`, `v17-define-library-quiet`).
 
 ## Revisit when
 A drive of the `define` recipe's `todays-gates-on-the-seeded-app` and `journeys-gate-on-the-seeded-app`, or a fixture whose defects no specified case reaches, shows the journeys gate finding nothing the Manifest's other gates miss; read in the `define` recipe's evidence for those scenarios.

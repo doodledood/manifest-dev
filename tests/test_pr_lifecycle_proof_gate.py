@@ -4,7 +4,7 @@ PR Lifecycle (`check-pr`), while do/references/PR_SHIPPING.md is retired.
 Holds docs/adr/20261018-every-pull-request-shows-the-change-working.md,
 docs/adr/20261107-a-pull-request-shows-one-example-before-and-after.md,
 docs/adr/20261203-pr-descriptions-put-debt-friction-and-blockers-near-the-bottom.md, and
-docs/adr/20261227-single-contract-manifests-thin-do-and-four-layer-skill-boundaries.md.
+docs/adr/20261227-single-contract-manifests-and-thin-do.md.
 """
 
 from __future__ import annotations

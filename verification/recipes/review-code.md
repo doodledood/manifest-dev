@@ -676,11 +676,11 @@ Driven in the 10-scenario evaluation reported in full in `verification/recipes/d
 ## Gotchas
 
 - Each prompt builds its own scratch repository state: a commit on a branch ahead of its default branch.
-- Each dimension the caller names gets a result of its own; one finding two of them own is written once and counted in each.
+- Optional `focus=` narrows the review without splitting into legacy dimension files; each finding is reported once.
 - `defect-class` needs a change that fixes a defect, or it reports none found.
 - No comparison base resolves to BLOCKED.
 - `tests/test_review_scope.py` holds the scope's outcome (every change state reached); `tests/test_drive_scripts.py` checks convergence fixtures. The fresh drive is unmeasured (follow-up was driven in-sample on 2026-12-25); fixture checks do not measure review behavior.
-- Not yet driven: the description phrases, define's coding gates. review-pr's fleet runs these dimensions in the review-pr recipe's `principles` and `existing-owner` scenarios.
+- Not yet driven: the description phrases, define's coding gates. review-pr's fleet runs `review-code` in the review-pr recipe's `principles` and `existing-owner` scenarios.
 - The Presswork scaffolds (`widen-presswork*`) and Waymark scaffolds (`compose-catalog*`) read the architecture and code starter sets from the checkout, or from the revision `STARTER_SETS_AT` names, so a drive with `STARTER_SETS_AT=<rev>` against one without compares two sets on one change. Presswork's quiet-change scaffold uses `tomllib` (Python 3.11 or newer).
 - The Ledgerline scaffolds (`ledgerline*`) read the set each one names to the base scaffold, as its argument, from the drive's own plugins — the revision `DRIVE_PLUGINS_AT` names, else the checkout — and every other set and template from the revision their base scaffold pins, so a paired drive differs in that set alone. `tests/test_ledgerline_fixtures.py` builds each and checks it.
 - The Shelfmark scaffolds (`principles-shelfmark-departs`, `principles-shelfmark-holds`, used by the `principles-depart` and `principles-hold` scenarios) use `tomllib`, so their own tests need Python 3.11 or newer; the reviews do not depend on running them.

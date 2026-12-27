@@ -38,4 +38,4 @@ reach a verdict. Pinned mocks, references, and reaction-pinned criteria land on 
 **Design guidance lead (non-binding `Notes:`):** When creating or restyling user-visible surfaces,
 emit one non-binding `Notes:` line in `## 4. Assumptions & Notes` (`Use the design skill when
 creating or restyling user-visible surfaces`) so unattended `/do` UI builds consult `design`
-guidance without reviving `PG-*` or smuggling a binding requirement into `Notes:`.
+guidance without smuggling a binding requirement into `Notes:`.

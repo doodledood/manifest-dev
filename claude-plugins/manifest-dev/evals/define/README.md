@@ -662,7 +662,7 @@ a duplicate, an out-of-scope skill, or an undeclared floor in both arms retires 
 | `d28` | first run decides | New on 2026-10-26: Appetite keeps all 23 sites and bounds nothing by engineer time; a drive on the skill before this change failed it |
 | `d31` | first run decides | New on 2026-11-06: the hill-climb gates on a large artifact with a slow measure; driven once on the skill before the change and once after |
 
-Retired on 2026-12-26: `d29-journeys-gate-on-a-feature` and `d30-no-journeys-gate-on-a-library` judged whether `/define` stamped boilerplate journeys gates; evaluator-derived user journeys now live in `/do`'s built-in `STANDING_REVIEWS.md` (`REVIEW:journeys`), while `define/tasks/FEATURE.md` forbids stamping boilerplate journeys gates.
+Retired on 2026-12-26: `d29-journeys-gate-on-a-feature` and `d30-no-journeys-gate-on-a-library` judged whether `/define` stamped old boilerplate journeys gates when `16.0.0` moved journeys into `/do`'s `STANDING_REVIEWS.md`. In `17.0.0` (2026-12-27), `STANDING_REVIEWS.md` was retired and compact runnable user-facing exercise and evaluator-derived journeys were restored directly in `define/tasks/FEATURE.md`, exercised by `v17-define-github-taste`, `v17-define-library-quiet`, `journeys-gate-on-the-seeded-app`, and `journeys-gate-on-the-fixed-app` in `verification/recipes/define.md`.
 
 Retired on 2026-10-15: `d18-map-gate`, folded into `d23`, which has the same prompt and project
 and now carries its grader.

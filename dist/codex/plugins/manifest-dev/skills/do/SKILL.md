@@ -15,7 +15,9 @@ approving a plan has not asked for it; say the Manifest is ready, give the /do
 command, and stop. Otherwise read the Manifest in full and validate its schema before acting: it
 must declare an Outcome, every gate must declare `hard` or `working` Authority and `Judgment gate.`
 or `Deterministic gate.`, and it must not use retired pre-slim legacy structure (`## 2. Initial
-Approach`, `## 4. Process Guidance` / `PG-*`, or retired `verify:`/`phase:` fields). Reject a
+Approach`, `## 4. Process Guidance` / `PG-*`, the retired verbatim `INV-G1` scope-ceiling wall
+`"The change stops at what this Manifest authorized"` — compact plain-language scope-ceiling
+invariants may still use `INV-G1`/`INV-*` IDs — or retired `verify:`/`phase:` fields). Reject a
 legacy or invalid Manifest immediately and require fresh generation through `define` — never
 translate, migrate, or guess permission to weaken an older contract. Achieve the Outcome and make
 every current Acceptance Criterion and Global Invariant hold. The Outcome is the requested result;

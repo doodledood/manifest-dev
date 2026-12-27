@@ -81,8 +81,8 @@ The Manifest is the single complete contract of everything that would make its o
 finished work — encoded in compact, falsifiable outcome gates with no hidden executor ledger behind
 it. Keep the slim 4-section schema (`## 1. Intent`, optional `## 2. Invariants`, `## 3. Deliverables`,
 optional `## 4. Assumptions & Notes`) with explicit `Authority:` and `Judgment gate.` /
-`Deterministic gate.` on every gate; omit `Initial Approach`, `Process Guidance` (`PG-*`),
-13-row dimension tables, and 60-line boilerplate templates.
+`Deterministic gate.` on every gate; keep each gate concise and outcome-first rather than pasting
+dimension matrices or boilerplate walls.
 
 Encode these compact universal rejection bars directly in the Manifest whenever they apply to what
 the change touches (skipping them on a pure disposable draft kept outside project files, or
@@ -107,11 +107,11 @@ narrowing/omitting a bar when an explicit scope override or project rule/Taste d
   for standalone prose, and any uncovered touched repository principles skill).
 - **GitHub pull request shipping (`../tasks/PR_LIFECYCLE.md`):** whenever any modified project
   repository's `origin` points at `github.com` (per repo in `Repos:` when multi-repo) unless opted
-  out, encode two independent compact gates: (1) self-contained **PR Proof** (all 12 clauses plus
-  live-GitHub fresh-read `Subject:`), and (2) **PR Lifecycle & comment discipline** (`check-pr`
-  live GitHub state green, mergeable, stopping before merge unless authorized, settling review
-  threads against the contract without scope creep; omitted when a project rule, Taste entry, or
-  scope note drops `check-pr`, without dropping PR Proof).
+  out, encode two independent compact gates: (1) self-contained **PR Proof** (the proof
+  requirements in `../tasks/PR_LIFECYCLE.md` plus live-GitHub fresh-read `Subject:`), and (2) **PR
+  Lifecycle & comment discipline** (`check-pr` live GitHub state green, mergeable, stopping before
+  merge unless authorized, settling review threads against the contract without scope creep; omitted
+  when a project rule, Taste entry, or scope note drops `check-pr`, without dropping PR Proof).
 
 - **Express scope or authority overrides in plain language.** When a task, project rule, or Taste
   entry narrows or drops a default bar (such as a disposable draft kept outside project files, push
@@ -221,8 +221,9 @@ narrowing/omitting a bar when an explicit scope override or project rule/Taste d
     claim (the executor chooses how to prove it and reports concrete evidence). Include it ONLY
     when a source requires a specific method, the proof seam or `Subject:` is non-obvious (such as
     a live GitHub PR state, a specific fixture/mock/reference file, or a render/build setup), or a
-    specialized gate activates a skill/dimension with custom policy. An explicitly required method
-    belongs in the hard claim itself; otherwise `Check:`/`Evidence:` stays a working method.
+    gate activates a review or lifecycle skill (with optional `focus=`, `register=`, or custom
+    policy). An explicitly required method belongs in the hard claim itself; otherwise
+    `Check:`/`Evidence:` stays a working method.
   - Every gate ends with `Judgment gate.` or `Deterministic gate.` — never inferred. A gate mixing
     a command with a judgment is a `Judgment gate.`.
 - **Bind the outcome, not the mechanism:** if the executor met the intent a better way and the gate
@@ -289,7 +290,7 @@ the Manifest also holds work beyond the draft, keep the draft's Deliverable outs
 | Bug | Defects, regressions (repro seam, defect-class repair coverage; pre-fix design stays in `figure-out`) | `BUG.md` |
 | Refactor | Restructuring without behavior change (exact preserved behavior contract) | `REFACTOR.md` |
 | UI | Anything a person sees and judges (*Intended Experience*, rendered `review-design`, `design` `Notes:` lead, reaction-pinned fidelity) | `UI.md` |
-| PR lifecycle | GitHub PR Proof (Shape A) + independent `check-pr` lifecycle, overrides (push-only, skip `check-pr`, merge authority), or `--babysit` | `PR_LIFECYCLE.md` |
+| PR lifecycle | Self-contained GitHub PR Proof + independent `check-pr` lifecycle, overrides (push-only, skip `check-pr`, merge authority), or `--babysit` | `PR_LIFECYCLE.md` |
 | Prompting | LLM prompts, skills, agents (`review-prompt` + change-intent check, shared-protocol scratch modeling, blind behavior checks) | `PROMPTING.md` |
 | Prose floor | Standalone prose deliverables (`review-writing`, accuracy, audience fit, conditional `AUTHOR_VOICE.md`) | `PROSE_FLOOR.md` |
 | Writing | Human-voice register (`Register: voice`, readability) | `WRITING.md` |
@@ -316,8 +317,8 @@ sources. `PR_LIFECYCLE.md` loads whenever the work ships through a GitHub pull r
 `research/sources/SOURCE_WEB.md`) carries a `## Defaults` section, encode each applicable Default
 into its owning gate (`working` claim, or `hard` Global Invariant when violating it is unsafe or
 permanent), into a plain-language `Intent`/`Invariants` scope override (such as `../tasks/HILLCLIMB.md`'s
-*Push only when asked*), or into non-binding `Notes` when purely advisory — never as a retired
-`Process Guidance` / `PG-*` section.
+*Push only when asked*), or into non-binding `Notes` when purely advisory — never as a separate
+process-guidance section.
 
 **Selectable task-file gates.** Where a specialized task file splits **Baselines** and **Selectable
 Gates**, baselines hold whenever their subject exists, while selectable gates omit with stated

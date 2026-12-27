@@ -366,7 +366,11 @@ def test_user_level_principles_shape_and_rules_are_pinned() -> None:
     """
     raw = METHOD.read_text(encoding="utf-8")
     assert "## User-level principles skills" in raw
-    section = flat(raw.split("## User-level principles skills", 1)[1])
+    section = flat(
+        raw.split("## User-level principles skills", 1)[1].split(
+            "\n## Active-host repository context files", 1
+        )[0]
+    )
     for marker in (
         "personal-<area>-principles",
         "<!-- starter-principles vN -->",
@@ -403,7 +407,11 @@ def test_user_level_any_change_wording_and_migration_sharpening_are_pinned() -> 
         raw = path.read_text(encoding="utf-8")
         where = path.relative_to(ROOT)
         assert "## User-level principles skills" in raw, where
-        user_section = flat(raw.split("## User-level principles skills", 1)[1])
+        user_section = flat(
+            raw.split("## User-level principles skills", 1)[1].split(
+                "\n## Active-host repository context files", 1
+            )[0]
+        )
         for clause in (
             "personal-working-practice-principles",
             "how I want any change done across projects",
@@ -653,7 +661,7 @@ def test_define_and_review_bind_task_principles_and_audit_shape_without_loops() 
     and gate coverage in its single cold REVIEW.md pass (including on amendments).
 
     Holds docs/adr/20261215-bounded-cold-principles-critique-and-checkable-gates-surfaces-v40.md
-    and docs/adr/20261227-single-contract-manifests-thin-do-and-four-layer-skill-boundaries.md.
+    and docs/adr/20261227-single-contract-manifests-and-thin-do.md.
     """
     for path in (
         SKILLS / "define" / "references" / "MANIFEST.md",
@@ -837,7 +845,11 @@ def test_v40_principles_skill_shapes_check_substantive_proposals_with_bounded_ex
         raw = path.read_text(encoding="utf-8")
         where = path.relative_to(ROOT)
         shape = flat(raw.split("## The shape", 1)[1].split("## ", 1)[0])
-        user_shape = flat(raw.split("## User-level principles skills", 1)[1])
+        user_shape = flat(
+            raw.split("## User-level principles skills", 1)[1].split(
+                "\n## Active-host repository context files", 1
+            )[0]
+        )
         for section_name, section_text in (
             ("The shape", shape),
             ("User-level shape", user_shape),

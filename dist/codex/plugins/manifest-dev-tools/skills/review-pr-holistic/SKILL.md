@@ -36,7 +36,7 @@ pages — enforces only repository-committed direction and never cites personal 
 per-repo surfaces, or local home-directory paths in any form; state technical reasoning directly in
 plain prose instead.
 
-**Receives.** Severity-graded fleet findings (dimension and severity retained), caller acceptance and publication policies (with correctness or safety failures and broken binding promises received as Low regraded from evidence before policy filtering), the non-severity judgment assessment and findings (`../review-pr-judgment/SKILL.md`, already one question per root), PR history (comments, threads, recent branch commits, PR description), linked-PR context (diff, description, top-level conversation), optional Manifest, reviewed range, voice profile, and any caller truncation.
+**Receives.** Severity-graded fleet findings (area/category and severity retained), caller acceptance and publication policies (with correctness or safety failures and broken binding promises received as Low regraded from evidence before policy filtering), the non-severity judgment assessment and findings (`../review-pr-judgment/SKILL.md`, already one question per root), PR history (comments, threads, recent branch commits, PR description), linked-PR context (diff, description, top-level conversation), optional Manifest, reviewed range, voice profile, and any caller truncation.
 
 Preserve Low findings retained by the caller's chosen policy; consolidation does not impose its own severity cutoff.
 
