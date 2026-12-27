@@ -64,7 +64,7 @@ Read the reference whose condition holds before authoring.
 |---|---|---|
 | `references/FROM_A_MANIFEST.md` | the input is a Manifest | how it splits, and what each of its parts becomes in the Ticket |
 | `references/FROM_FINDINGS.md` | the input is findings from an audit, a review or a source Ticket; or a Ticket would put a decision to a person, or a decision record covers the proposed work | grouping findings, which remedies are a person's decision, and how a rejection or a held record comes back to its person |
-| `references/PRODUCT_BET.md` | the work is a product bet with an expected outcome that only real use can show | the outcome on the delivery Ticket, and the paired Question Ticket that checks it after shipping |
+| `references/PRODUCT_BET.md` | the input predicts a result to check after release: a signal, where it is read, and by when | the outcome on the delivery Ticket, and the paired Question Ticket that checks it after shipping |
 | `references/AUTOMATED_EXECUTION.md` | you grant, withhold or record Auto | whose grant counts and who may make it |
 
 ## Resolve the input and Ticket units

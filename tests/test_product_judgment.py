@@ -133,7 +133,7 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
     )
     assert "A Ticket may carry both when each has its own job" in ticket_entry
     assert (
-        "| `references/PRODUCT_BET.md` | the work is a product bet with an expected outcome that only real use can show |"
+        "| `references/PRODUCT_BET.md` | the input predicts a result to check after release: a signal, where it is read, and by when |"
         in ticket_entry
     )
 

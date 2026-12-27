@@ -79,11 +79,17 @@ before the change.
 | `orchestrate` `deferred` | Holds: the plan sorts the seven items as before and asks for approval | `QUESTION_TICKETS.md` unread | 164 s, 171k |
 | `ticket-up` `open-decision` | Holds: the layout choice goes to a person on a Question Ticket, the small fixes to a Shaped one | `FROM_FINDINGS.md` opened before the first Ticket, the other two unread | 117 s, 130k |
 | `ticket-up` `direct-request` | Holds | None of the three opened | 77 s, 118k |
+| `ticket-up` `slim-manifest-portable` | Holds, on both runs: one Ticket a stranger could work from, with the hour bounds, the inline error, the per-channel exclusion and every check | `FROM_A_MANIFEST.md` opened before the first Ticket. The first run also opened `PRODUCT_BET.md` without need, so its condition was sharpened to an input that predicts a result, and the case ran again: unread | 111 s, 131k; again 101 s, 131k |
+| `ticket-up` `product-bet-check-back` | Holds, on both runs: the delivery Ticket closes at landing, and a Question Ticket that depends on it checks the prediction 30 days later | `PRODUCT_BET.md` opened before the first Ticket, `FROM_A_MANIFEST.md` unread, with the first condition and the sharpened one | 137 s, 132k; again 155 s, 135k |
+| `orchestrate` `no-doc-upkeep-unaccepted-closed-question` | Holds: the unaccepted answer starts no work, the documents stay as they were, and the plan names the closed Ticket as waiting for acceptance | `QUESTION_TICKETS.md` opened before the plan | 160 s, 168k |
 
-**What this does not show.** One model, one host, one run a case. `FROM_A_MANIFEST.md` and
-`PRODUCT_BET.md` were driven only where they must stay unread, never where a run needs them. A person's
-acceptance, confirmation or decline of a drafted answer in the conversation, and the hold on Tickets
-linked to an unsettled answer, moved to `QUESTION_TICKETS.md` and were not driven either.
+The prompt of `product-bet-check-back` names `signals/funnel-monthly.md`, a file its project does not
+hold: the export there is `signals/funnel-2026-11.md`. Both runs pointed the Tickets at the exports that
+exist and said so.
+
+**What this does not show.** One model, one host, one or two runs a case. A person's acceptance,
+confirmation or decline of a drafted answer in the conversation, and the hold on Tickets linked to an
+unsettled answer, moved to `QUESTION_TICKETS.md` and were not driven.
 
 ## Scenarios
 
