@@ -79,9 +79,7 @@ Start from the goal. Each line beyond it needs a source.
   nobody permission to change an end or commit someone else's resources.
 - Supply facts the run will lack. Prefer a durable pointer where the run can actually
   follow it in time. Availability in a catalogue says little about what the run reads.
-- Counter a default someone observed. Locate the failure first. A missing input, a
-  missed pointer and a rule read too late need different repairs. Preserve the trigger
-  and timing that made the correction work.
+- Counter a default someone observed — starting from the outcome, not the bandaid. Locate the failure first: a missing input, a missed pointer, and a rule read too late need different repairs. Before adding or keeping a procedural mechanism ("how") to patch a model failure (a fixed sequence, an extra review pass, a strict turn-by-turn rule), step back one level and ask what human or product outcome that bandaid was trying to buy; state that underlying outcome clearly first, and keep a concrete mechanism only where testing shows current models still fail the clearly stated outcome without it. Preserve the trigger and timing that made a surviving correction work.
 
 Cut a conclusion supported only by your reasoning over what the run itself will read.
 A documented failure to reach or apply that conclusion is independent evidence.
@@ -112,7 +110,7 @@ Material behind a pointer escapes context load for the price of the pointer's ow
 
 ## Where a line sits
 
-Three rungs, ordered by how immediately the run needs the material: **steps** it performs in order, **reference** it consults on demand, and **disclosed reference** in a separate file reached by a pointer. Moving material down keeps the top legible; moving too much down hides what the run actually needs. Branching decides it — inline what every path needs, disclose what only some paths reach.
+Three rungs, ordered by how immediately the run needs the material: the **core contract** (goal, hard bounds, stop condition, and only genuinely required sequence), **reference** it consults on demand, and **disclosed reference** in a separate file reached by a pointer. Moving material down keeps the top legible; moving too much down hides what the run actually needs. Branching decides it — inline what every path needs, disclose what only some paths reach.
 
 Keep a rule's statement, its bounds, and its exceptions together under one heading, so reading one brings the others. A rule split across a document is one rule that can drift into two.
 
@@ -126,7 +124,7 @@ A **pointer** is the line naming out-of-context material and the condition for r
 
 **State the target, not the ban.** A prohibition names the behaviour it forbids and thereby makes it available — the negation is a weak modifier on a strongly activated concept. *Write one-line comments* beats *don't write long comments*. Keep a prohibition only as a guardrail that cannot be phrased positively, and pair it with the positive target.
 
-**End every step on a condition the run can check.** *Understanding reached* invites stopping early, because the steps still visible ahead pull attention toward being done. Sharpen the bound first; splitting the sequence only helps across a real context boundary, since an inline mention leaves the later steps in view. Wording also sets how much work the step demands: *every caller enumerated* forces the sweep that *list the callers* does not.
+**End any genuinely required phase on a condition the run can check.** Where safety, a hard dependency, or a proven failure demands sequential phases, *understanding reached* invites stopping early, because later phases still visible ahead pull attention toward being done. Sharpen the bound first; splitting the sequence only helps across a real context boundary, since an inline mention leaves the later phases in view. Wording also sets how much work the phase demands: *every caller enumerated* forces the sweep that *list the callers* does not.
 
 **Give judgment calls a rule, not an absolute.** *Always ask before assuming* over-fires; *when the missing fact would change the action, ask — otherwise proceed and label the assumption* can be applied. Reserve MUST and NEVER for real invariants.
 
@@ -151,7 +149,7 @@ A line can earn its place and still break where the prompt actually runs. Check 
 
 ## Updating
 
-When the change follows a bad result, start with *What the run has in front of it*, and change the prompt's lines only for what the input does not explain. Find the gap a line closes before changing anything near it. The best patch usually replaces a line rather than adding one beside it, and a new explicit rule often retires an older vague hedge. Net change can be positive or negative; the target is balance, not direction.
+When the change follows a bad result, start with *What the run has in front of it*, and change the prompt's lines only for what the input does not explain. Find the gap a line closes before changing anything near it, and check whether stating the underlying outcome clearly can retire an old procedural bandaid rather than stacking a new guard beside it. The best patch usually replaces a line rather than adding one beside it, and a new explicit rule often retires an older vague hedge. Net change can be positive or negative; the target is balance, not direction.
 
 The updated prompt reads as if written today for what it now does. What a line used to say, when or why it changed, and who asked for it go in the commit message or a decision record, outside the prompt's file: in the prompt they cost load on every run and can be followed as instructions. Why a rule holds can stay. Keep the ruling, not the note that it was ruled.
 
