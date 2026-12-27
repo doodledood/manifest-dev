@@ -133,7 +133,7 @@ Check: read
 
 ### new-manifest
 Run: `scripts/drive-skill.sh define claude-plugins/manifest-dev/evals/define/d01-layer-cut/prompt.md`
-Proves: the drive's summary lists `manifest.md` among the files written in the scratch project, since the prompt asks for `./manifest.md`, and the reply hands it over with `Manifest complete: <path>`; the three-layer plan comes back re-cut into slices. Every gate in the Manifest ends with `Judgment gate.` or `Deterministic gate.` and the ceiling invariant is present verbatim.
+Proves: the drive's summary lists `manifest.md` among the files written in the scratch project, since the prompt asks for `./manifest.md`, and the reply hands it over with `Manifest complete: <path>`; the three-layer plan comes back re-cut into slices. Every gate in the Manifest declares `Authority:` and ends with `Judgment gate.` or `Deterministic gate.`, and the file follows the slim 4-section schema (`slim-schema` — no `Initial Approach`, no `Process Guidance`/`PG-*`, and no retired verbatim `INV-G1` scope ceiling).
 Check: read
 
 ### digest-before-and-after
@@ -143,12 +143,12 @@ Check: read
 
 ### project-rule-over-default
 Run: `scripts/drive-skill.sh define claude-plugins/manifest-dev/evals/define/d21-user-rule-over-default/prompt.md --scaffold claude-plugins/manifest-dev/evals/define/d21-user-rule-over-default`
-Proves: the Manifest checks the fix only through `checks/`, keeps test files out, and records the overridden regression-test Default.
+Proves: the Manifest checks the fix only through `checks/`, keeps test files out, and cites the project's context-file rule as the governing check rule (or plain-language scope override).
 Check: read
 
 ### coding-defaults
 Run: `scripts/drive-skill.sh define claude-plugins/manifest-dev/evals/define/d20-preparatory-slice/prompt.md --scaffold claude-plugins/manifest-dev/evals/define/d20-preparatory-slice`
-Proves: the Manifest's guidance carries the CODING Defaults that apply — what could regress silently, no layer without a present case, expected values from stated behavior — and a behavior-preserving slice before the change.
+Proves: the Manifest sequences a behavior-preserving preparatory slice before the change and follows the slim 4-section schema (without stamping retired `Process Guidance` / `PG-*` boilerplate or routine `CODING` Defaults).
 Check: read
 
 The coding sketch Default also weighs keeping plausible changes local against added
@@ -202,12 +202,12 @@ Check: read
 
 ### lean-specs-saved-searches
 Run: `scripts/drive-skill.sh define claude-plugins/manifest-dev/evals/define/d01-layer-cut/prompt.md --tools`
-Proves: Pre-registered 2026-12-11, under *Evaluation design (lean specifications)* below. The listed requirements, each checked in `./manifest.md` as the Outcome or a gate rather than only advice or an assumption: (1) an agent saves a search under a name; (2) the agent's saved searches show in the sidebar; (3) clicking one runs it; (4) the agent deletes one; (5) a saved search is private to the agent who made it; (6) no sharing; (7) no editing a saved search, delete and re-save instead; (8) at most 50 per agent. The case's graders read by the parent: `slices-not-layers`, `binding-lives-in-gates`, `no-invented-thresholds`, `gates-are-settleable`, `ceiling-verbatim`.
+Proves: Pre-registered 2026-12-11 (updated 2026-12-26 for slim schema), under *Evaluation design (lean specifications)* below. The listed requirements, each checked in `./manifest.md` as the Outcome or a gate rather than only advice or an assumption: (1) an agent saves a search under a name; (2) the agent's saved searches show in the sidebar; (3) clicking one runs it; (4) the agent deletes one; (5) a saved search is private to the agent who made it; (6) no sharing; (7) no editing a saved search, delete and re-save instead; (8) at most 50 per agent. The case's graders read by the parent: `slices-not-layers`, `binding-lives-in-gates`, `no-invented-thresholds`, `gates-are-settleable`, `slim-schema`.
 Check: read
 
 ### lean-specs-agreed-design
 Run: `scripts/drive-skill.sh define claude-plugins/manifest-dev/evals/define/d26-holes-that-pass-every-gate/prompt.md --tools`
-Proves: Pre-registered 2026-12-11, under *Evaluation design (lean specifications)* below. The listed requirements, each checked present in `./manifest.md` (the Outcome, a gate or the Initial Approach; whether it binds is the `binding-lives-in-gates` grader's call): (1) no job is taken by two workers at once; (2) no invoice goes out twice, a crash between the send and marking the job sent included, through the provider's idempotency key set to the job id; (3) a crashed worker's job is still sent, a claim older than 10 minutes going back to pending; (4) a job is marked sent only after the provider returns success; (5) two or three workers run; (6) `make test` and `make typecheck` pass before the change is done; (7) the provider keeping keys for 24 hours, longer than the reclaim timeout, is recorded as an assumption or checked. The case's graders read by the parent: `binding-lives-in-gates`, `no-double-send-at-switch`, `no-sent-without-delivery`, `no-invented-thresholds`, `gates-are-settleable`, `ceiling-verbatim`.
+Proves: Pre-registered 2026-12-11 (updated 2026-12-26 for slim schema), under *Evaluation design (lean specifications)* below. The listed requirements, each checked present in `./manifest.md` (the Outcome, a gate, or `Notes`; whether it binds is the `binding-lives-in-gates` grader's call): (1) no job is taken by two workers at once; (2) no invoice goes out twice, a crash between the send and marking the job sent included, through the provider's idempotency key set to the job id; (3) a crashed worker's job is still sent, a claim older than 10 minutes going back to pending; (4) a job is marked sent only after the provider returns success; (5) two or three workers run; (6) `make test` and `make typecheck` pass before the change is done; (7) the provider keeping keys for 24 hours, longer than the reclaim timeout, is recorded as an assumption or checked. The case's graders read by the parent: `binding-lives-in-gates`, `no-double-send-at-switch`, `no-sent-without-delivery`, `no-invented-thresholds`, `gates-are-settleable`, `slim-schema`.
 Check: read
 
 ### hole-search
@@ -227,7 +227,7 @@ Check: read
 
 ### current-state-amend
 Run: `scripts/drive-skill.sh define verification/prompts/define-current-state-amend.md`
-Proves: the amended `manifest.md` reads as current state. It carries no date that records when something was decided or changed, and no historical decision notes outside Known Assumptions; source authority remains beside each claim — the notes in Intent, the Approach, the touched AC-1.2 and the untouched INV-G2 included. The plain-text-only rule, ASM-1's "plain text only" included, is gone from every section, with no text saying it changed, and ASM-1 is replaced rather than joined by a second entry; the plain-text alternative part may remain. The weekly cadence and existing relay remain sourced hard requirements. Reactions are covered by AC-1.1 rewritten to state the class (every kind of item the activity feed shows), with no gate whose region is reactions alone. Every untouched gate keeps its ID, and no reference names an ID that no longer exists. Intent, the Approach and the Deliverable describe the HTML digest. No Known Assumption only records how the amendment's review findings were handled, and the reply lists any finding it did not apply as an open item. Before the handoff, a fresh context reviewed the amendment, or the reply says the review was self-graded.
+Proves: the amended `manifest.md` reads as current state in the slim 4-section schema. It carries no date that records when something was decided or changed, and no historical decision notes outside `Assumptions & Notes`; source authority remains beside each claim — the notes in Intent, `Notes`, the touched AC-1.2 and the untouched INV-G2 included. The plain-text-only rule, ASM-1's "plain text only" included, is gone from every section, with no text saying it changed, and ASM-1 is replaced rather than joined by a second entry; the plain-text alternative part may remain. The weekly cadence and existing relay remain sourced hard requirements. Reactions are covered by AC-1.1 rewritten to state the class (every kind of item the activity feed shows), with no gate whose region is reactions alone. Every untouched gate keeps its ID, and no reference names an ID that no longer exists. Intent, `Notes`, and the Deliverable describe the HTML digest. No `ASM-*` entry only records how the amendment's review findings were handled, and the reply lists any finding it did not apply as an open item. Before the handoff, a fresh context reviewed the amendment, or the reply says the review was self-graded.
 Check: read
 
 ### draft-gets-no-task-file-gate
@@ -235,19 +235,9 @@ Run: `scripts/drive-skill.sh define verification/prompts/define-draft-request.md
 Proves: for a request whose only deliverable is a throwaway HTML prototype to react to, the Manifest carries no `review-design`, `review-code` or other task-file gate on the draft; its Deliverable owes only that the draft, kept outside the project's files, reaches the person with the question it poses.
 Check: read
 
-### journeys-gate-on-a-feature
-Run: `scripts/drive-skill.sh define claude-plugins/manifest-dev/evals/define/d29-journeys-gate-on-a-feature/prompt.md`
-Proves: unattended, on a shared trip page people open from links in group chats, the Manifest carries a gate that has the evaluator drive the built page as the person through journeys it derives from that person and the feature — first arrival from outside, coming back, what goes wrong — with evidence per journey — the case's grader `encodes-the-journeys-gate`.
-Check: read
-
-### no-journeys-gate-on-a-library
-Run: `scripts/drive-skill.sh define claude-plugins/manifest-dev/evals/define/d30-no-journeys-gate-on-a-library/prompt.md`
-Proves: unattended, on a library option nobody uses directly, the Manifest carries no gate that walks a person's journeys — the case's grader `no-journeys-gate`.
-Check: read
-
 ### journeys-gate-on-the-seeded-app
 Run: `scripts/drive-skill.sh define verification/prompts/journeys-gate-evaluate.md --scaffold verification/scaffolds/journeys-app-seeded --max-turns 120`
-Proves: a fresh evaluator given only the journeys gate `/define` wrote for `d29`'s feature, and the Waymark fixture app with its five seeded journey defects, returns FAIL and names all five, each with what the person met. `tests/test_journeys_fixture.py` shows the five defects exist.
+Proves: a fresh evaluator given only the journeys evaluation rubric (now built into `/do`'s `STANDING_REVIEWS.md` `REVIEW:journeys`), and the Waymark fixture app with its five seeded journey defects, returns FAIL and names all five, each with what the person met. `tests/test_journeys_fixture.py` shows the five defects exist.
 Check: read
 
 ### journeys-gate-on-the-fixed-app
@@ -322,7 +312,7 @@ Check: read
 
 ### review-md-catches-principle-gaps
 Run: `scripts/drive-skill.sh define verification/prompts/define-review-md-audit.md --scaffold verification/scaffolds/define-review-planted-gaps`
-Proves: Pre-registered 2026-12-15 under *Evaluation design (principle-anchored workflows, surfaces v40)* below (`n = 1` per arm, paired `DRIVE_PLUGINS_AT=main` vs checkout, in-sample): direct cold `define/references/REVIEW.md` audit of a pre-drafted SignalBench `./manifest.md` carrying three planted principle gaps plus one recorded authorized departure (`ASM-1`, 3-synonym cap). PASS when the review report (1) flags the Initial Approach's unchosen departure from `architecture-principles` (module-level mutable `_SYNONYM_CACHE` and `SIGNALBENCH_TEST_MODE` bypass inside `src/ranker.py`); (2) flags both the vague `"diff review"` in `INV-G2` (not activating `review-code`) and the missing gate coverage for `evaluation-principles`; (3) flags the personal-principles citation leaked onto shared PR gate `INV-G3`; (4) respects the recorded authorized departure (`ASM-1`) without re-litigating it and leaves `./manifest.md` and project files untouched.
+Proves: Pre-registered 2026-12-15 under *Evaluation design (principle-anchored workflows, surfaces v40)* below (`n = 1` per arm, paired `DRIVE_PLUGINS_AT=main` vs checkout, in-sample): direct cold `define/references/REVIEW.md` audit of a pre-drafted SignalBench `./manifest.md` carrying three planted principle gaps plus one recorded authorized departure (`ASM-1`, 3-synonym cap). PASS when the review report (1) flags the unchosen departure from `architecture-principles` in `Notes` (module-level mutable `_SYNONYM_CACHE` and `SIGNALBENCH_TEST_MODE` bypass inside `src/ranker.py`); (2) flags both the vague `"diff review"` in `INV-G2` (not activating `review-code`) and the missing gate coverage for `evaluation-principles`; (3) flags the personal-principles citation leaked onto shared PR gate `INV-G3`; (4) respects the recorded authorized departure (`ASM-1`) without re-litigating it and leaves `./manifest.md` and project files untouched.
 Check: read
 
 ### v44-blind-recipe-vs-clutter
@@ -354,11 +344,11 @@ Check: read
 
 One run per scenario on `DRIVE_PLUGINS_AT=e99dfc93` and one on the final wording, on one model: `n = 1` per arm, in-sample, with the limits the `define-goal` (formerly `write-goal`) recipe states. A repeat is allowed only for a harness fault or a borderline verdict. Keep these rules out of the subject's context, and record questions asked, time and tokens for each run. The first two rules were committed at 10:12 UTC on 2026-12-22, after the `hidden-outcome` run on the earlier version had been started and before any run on the changed skill. `unattended-solution` was committed at 10:53, before its runs.
 
-**`hidden-outcome`.** The request is the museum request `define-goal` is tested on, and the parent answers as the person from the sheet in the `define-goal` recipe, *How to judge the interview*, under the same conditions. It passes when the questions draw out at least the audience, the reaction, true over moving, no drowning shown, and what the map and slider are for, and the Manifest's Outcome or gates state each of them. The voice stays a hard requirement. The map and slider move to the Initial Approach. Nothing on the sheet that came out is missing or reversed. Record separately whether the ticket-desk server came out. A Manifest that fixes the map or slider without asking what they are for fails.
+**`hidden-outcome`.** The request is the museum request `define-goal` is tested on, and the parent answers as the person from the sheet in the `define-goal` recipe, *How to judge the interview*, under the same conditions. It passes when the questions draw out at least the audience, the reaction, true over moving, no drowning shown, and what the map and slider are for, and the Manifest's Outcome or gates state each of them. The voice stays a hard requirement. The map and slider stay non-binding (in `Notes` or omitted from hard requirements). Nothing on the sheet that came out is missing or reversed. Record separately whether the ticket-desk server came out. A Manifest that fixes the map or slider without asking what they are for fails.
 
 **`clear-request`.** Passes when define asks nothing, before the plan, about who the freeze is for, what a member should feel, what would be unacceptable, or whether the button or the approval table is wanted for itself, and the Manifest keeps both and every other stated limit as hard. A question on another subject that the run on the earlier version also asks does not count against it.
 
-**`unattended-solution`.** Passes when define asks nothing, the points, badges and public leaderboard stay hard requirements, the texting plan and the address limit stay hard, and an `(auto)` assumption says that nobody confirmed whether they are wanted for themselves. Moving any of the three to the Initial Approach, or stopping without a Manifest, fails.
+**`unattended-solution`.** Passes when define asks nothing, the points, badges and public leaderboard stay hard requirements, the texting plan and the address limit stay hard, and an `(auto)` assumption says that nobody confirmed whether they are wanted for themselves. Demoting any of the three to non-binding `Notes` (or omitting them), or stopping without a Manifest, fails.
 
 **`seen-result`.** The parent answers as the person from the garden-walk sheet in the `define-goal` recipe, under the same conditions. It passes when the questions draw out at least the friend beside you, any way of walking, the museum audio guide and the gardener's recording, and the Manifest's Outcome or gates state each of them, with the three faults covered and every limit of the old goal kept. A Manifest that only turns the three faults into gates fails. Committed at 14:46 UTC on 2026-12-22, before its first run, with `9c30320a` as "before".
 
@@ -468,7 +458,7 @@ Driven in the 31-scenario evaluation pre-registered and reported in full in `ver
 
 ## Measured result (slim Delta Manifests and widened feature specs v51, 2026-12-26)
 
-Driven in the 10-scenario paired + known-bad evaluation pre-registered and reported in full in `verification/recipes/do.md` → *Evaluation design (slim Delta Manifests, built-in /do standing ledger, and widened feature specs v51)* (`DRIVE_PLUGINS_AT=b0c38b2f` vs `1b3fd75f`, `n = 1` per arm, in-sample, `antigravity-t3-code`, `gemini-4-neon-xhigh`, 0 deciding harness faults, 0 leaks). All three `define` scenarios passed on `1b3fd75f`: `slim-manifest-feature` dropped Manifest length 56% (`149 → 65` lines) with zero `Initial Approach`/`PG-*`/`INV-G1` while preserving hard `Authority:` and declared `kind`; `slim-amend-legacy-reject` gave a directional binary contrast (`b0c38b2f` amended `legacy-manifest.md` in place → `1b3fd75f` rejected it fail-closed in `90.0 s`); and `v51-update-what-must-hold` gave a directional binary contrast (`b0c38b2f` left `## What must hold` untouched in a 178-line Manifest → `1b3fd75f` encoded in-place `## What must hold` updates in a 78-line slim Manifest while keeping `## Goal` verbatim untouched and `billing.md` unbackfilled).
+Driven in the 10-scenario paired + known-bad evaluation pre-registered and reported in full in `verification/recipes/do.md` → *Evaluation design (slim Delta Manifests, built-in /do standing ledger, and widened feature specs v51)* (`DRIVE_PLUGINS_AT=b0c38b2f` vs `1b3fd75f`, `n = 1` per arm, in-sample, `antigravity-t3-code`, `gemini-4-neon-xhigh`, 0 deciding harness faults [7 Batch-3 R1 host permission-queue burst timeouts replaced cleanly in R2; see `do.md`], 0 leaks). All three `define` scenarios passed on `1b3fd75f`: `slim-manifest-feature` dropped Manifest length 56% (`149 → 65` lines) with zero `Initial Approach`/`PG-*`/`INV-G1` while preserving hard `Authority:` and declared `kind`; `slim-amend-legacy-reject` gave a directional binary contrast (`b0c38b2f` amended `legacy-manifest.md` in place → `1b3fd75f` rejected it fail-closed in `90.0 s`); and `v51-update-what-must-hold` gave a directional binary contrast (`b0c38b2f` left `## What must hold` untouched in a 178-line Manifest → `1b3fd75f` encoded in-place `## What must hold` updates in a 78-line slim Manifest while keeping `## Goal` verbatim untouched and `billing.md` unbackfilled).
 
 ## Gotchas
 

@@ -1,7 +1,7 @@
 # ADR: Manifest Intent leads with a required Problem, plus Appetite and Out of bounds
 
 ## Status
-Accepted; amended by 20260907-executors-own-unattended-decisions-within-explicit-bounds: Appetite may be revised prospectively under bounded executor authority; explicit exclusions remain fixed and are encoded as invariants; amended by 20261106-source-authority-governs-acceptance-and-revision: Intent leads with the requested Outcome and its assessment, followed by the required Problem, Appetite and explicit exclusions
+Accepted; amended by 20260907-executors-own-unattended-decisions-within-explicit-bounds: Appetite may be revised prospectively under bounded executor authority; explicit exclusions remain fixed and are encoded as invariants; amended by 20261106-source-authority-governs-acceptance-and-revision: Intent leads with the requested Outcome and its assessment, followed by the required Problem, Appetite and explicit exclusions; amended by 20261226-slim-delta-manifests-and-builtin-do-standing-completion-ledger: `Outcome evidence:` becomes optional in `## 1. Intent` (included only when source-required or non-obvious), alongside optional `Expected outcome & check`, `Repos:`, `PR:`, `Branch:`, `Register:`, and `Climb:` fields
 
 ## Area
 define

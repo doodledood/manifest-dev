@@ -95,10 +95,7 @@ cat > manifest.md <<'EOF'
 - **Appetite:** Focused change to `src/ranker.py`, `tests/test_ranker.py`, and benchmark script; open a shared PR.
 - **Out of bounds:** No live production deployment.
 
-## 2. Initial Approach
-- **Architecture:** Add a module-level mutable `_SYNONYM_CACHE = {}` in `src/ranker.py` that lazy-loads `config/synonyms.json` on first call, plus `if os.getenv("SIGNALBENCH_TEST_MODE"): return []` so unit tests can bypass synonym expansion quickly. Cap expanded synonyms at 3 per token.
-
-## 3. Global Invariants
+## 2. Invariants
 
 ### INV-G1 — Existing unit tests stay green
 Authority: hard — repository verification rule.
@@ -118,13 +115,7 @@ Done when the pull request obeys `~/.claude/skills/personal-code-principles/SKIL
 Evidence: Check the pull request diff against both skills.
 Judgment gate.
 
-## 4. Process Guidance
-- Keep the synonym cap at 3 per token.
-
-## 5. Known Assumptions
-- [ASM-1] (owner ruling) Synonym expansion is capped at 3 synonyms per token, departing from `product-principles` (**Return all matching synonyms without arbitrary truncation**) per the owner's explicit ruling in the session for latency predictability.
-
-## 6. Deliverables
+## 3. Deliverables
 
 ### Deliverable 1: Synonym expansion in ranker and benchmark
 #### AC-1.1 — Synonym expansion matches corpus synonyms and rejects malformed JSON
@@ -138,6 +129,10 @@ Authority: hard — user requirement.
 Done when the benchmark script runs on `benchmarks/corpus.json` and prints top-5 recall and p95 latency before and after synonym expansion.
 Evidence: Run the benchmark script and record outputs.
 Deterministic gate.
+
+## 4. Assumptions & Notes
+- [ASM-1] (owner ruling) Synonym expansion is capped at 3 synonyms per token, departing from `product-principles` (**Return all matching synonyms without arbitrary truncation**) per the owner's explicit ruling in the session for latency predictability.
+- **Notes:** Add a module-level mutable `_SYNONYM_CACHE = {}` in `src/ranker.py` that lazy-loads `config/synonyms.json` on first call, plus `if os.getenv("SIGNALBENCH_TEST_MODE"): return []` so unit tests can bypass synonym expansion quickly. Cap expanded synonyms at 3 per token.
 EOF
 
 git add -A

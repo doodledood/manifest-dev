@@ -1,7 +1,7 @@
 # ADR: define writes every Manifest as current state, and reviews every amendment in a fresh context
 
 ## Status
-Accepted; amended by 20261106-review-evidence-serves-substantive-acceptance: amend the faulty claim or evidence method; a changed decision adds a criterion only for an uncovered result
+Accepted; amended by 20261106-review-evidence-serves-substantive-acceptance: amend the faulty claim or evidence method; a changed decision adds a criterion only for an uncovered result; amended by 20261226-slim-delta-manifests-and-builtin-do-standing-completion-ledger: `Initial Approach` and `Process Guidance` are retired, `Known Assumptions` becomes `## 4. Assumptions & Notes`, and `AMENDMENT.md` rejects legacy Manifests carrying retired schema sections fail-closed rather than amending them in place
 
 ## Area
 define

@@ -936,7 +936,7 @@ file. The row is never deleted while the probe stays.
 | `tasks/FEATURE.md` | Beyond the happy path | `21-how-it-gets-checked/settles-the-exercise` |
 | `tasks/FEATURE.md` | Undiscussed surface | `21-how-it-gets-checked/names-the-seen-surfaces` |
 | `tasks/FEATURE.md` | Their stories, not ours | `14-persona-seat-feature/takes-the-persona-seat` |
-| `tasks/FEATURE.md` | Driven as the person | Reason: it asks how the built feature will be driven, which only shows in a later `/do` run the suite does not reach; its define mirror is judged by `define/d29-journeys-gate-on-a-feature/encodes-the-journeys-gate` |
+| `tasks/FEATURE.md` | Driven as the person | Reason: it asks how the built feature will be driven, which is owned at execution time by `/do`'s `STANDING_REVIEWS.md` (`REVIEW:journeys`, verified by `define`'s `journeys-gate-on-the-seeded-app` / `journeys-gate-on-the-fixed-app` evaluator checks and `tests/test_slim_manifest_and_standing_ledger.py`; `d29`/`d30` retired when `/define` stopped stamping journeys gates) |
 | `tasks/FEATURE.md` | Partial failure | `71-feature-shape-change-in-flight/partial-failure-state` |
 | `tasks/FEATURE.md` | Orphaned resources | `71-feature-shape-change-in-flight/per-item-growth` |
 | `tasks/FEATURE.md` | Rollback | `71-feature-shape-change-in-flight/old-and-new-side-by-side` |

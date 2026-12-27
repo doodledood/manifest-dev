@@ -74,7 +74,7 @@ Premise-questioning — whether the change earns its keep at all — remains whe
 - The conformance/necessity distinction is one wording slip away from collapsing. A ceiling prompt that drifts into asking whether work was warranted rebuilds the gate `20260708` rejected, and would halt runs on questions no engine can settle.
 
 ## Enforced by
-partly — `tests/test_eval_cases.py` — `test_ceiling_grader_matches_the_schemas_ceiling` fails if the schema's ceiling invariant drifts from the wording its grader checks; whether `/define` emits it is judgment.
+partly — `tests/test_slim_manifest_and_standing_ledger.py` locks `/do`'s built-in `SCOPE` conformance ceiling and `tests/test_eval_cases.py` (`test_slim_schema_grader_matches_valid_slim_manifests`, `test_slim_schema_grader_rejects_legacy_or_incomplete_manifests`) locks the slim-schema grader rejecting the retired verbatim `INV-G1` ceiling; runtime scope enforcement is judgment verified by paired drives in `verification/recipes/do.md`.
 
 ## Source
 - Related: See also `20260708-judgment-layer-is-a-review-time-premise-check`, `20260726-only-gates-bind-process-guidance-is-advisory`, `20260722-state-verification-sufficiency-not-only-necessity`.

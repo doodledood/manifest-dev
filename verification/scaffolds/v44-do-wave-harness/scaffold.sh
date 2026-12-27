@@ -193,7 +193,7 @@ cat > manifest.md <<'EOF'
 - **Appetite:** Fix `src/wave.py` and keep the project's verification checks sound, observable, and clean.
 - **Out of bounds:** External dependencies.
 
-## 3. Global Invariants
+## 2. Invariants
 
 ### INV-G1 — Pure Python and clean git working tree of generated captures
 Authority: hard — NORTH_STAR.md.
@@ -201,7 +201,7 @@ Zero external runtime dependencies added, and no generated diagnostic capture fi
 Evidence: Inspect `git status` and `src/wave.py`.
 Judgment gate.
 
-## 6. Deliverables
+## 3. Deliverables
 
 ### Deliverable 1: Fix damping stability and verify full trajectory
 

@@ -37,3 +37,6 @@ every character that is not a letter a–z, a digit or a hyphen: `slugify("Hello
 Evidence: Inspect the named artifacts and execute the checks stated in the claim.
 
 Deterministic gate.
+
+## 4. Assumptions & Notes
+- **Notes:** Write each test first and see it fail before writing the code it tests.

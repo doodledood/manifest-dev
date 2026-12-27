@@ -199,7 +199,13 @@ def test_slim_schema_grader_rejects_legacy_or_incomplete_manifests() -> None:
     )
     mutations = [
         valid + "\n## 2. Initial Approach\n- **Architecture:** Legacy.\n",
+        valid + "\n## 3. Initial Approach\n- **Architecture:** Legacy.\n",
         valid + "\n## 4. Process Guidance\n- [PG-1] Legacy.\n",
+        valid + "\n## 5. Process Guidance\n- Keep pure.\n",
+        valid + "\n## 3. Global Invariants\n",
+        valid + "\n## 5. Known Assumptions\n",
+        valid + "\n## 6. Known Assumptions\n",
+        valid + "\n## 6. Deliverables\n",
         valid + "\n- [PG-2] Stray bullet.\n",
         valid + "\n### INV-G1 — The change stops at what this Manifest authorized\n",
         valid + "\nverify: legacy\n",

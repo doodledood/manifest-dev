@@ -5,7 +5,9 @@ current slim Delta Manifest schema first: `Outcome` in `## 1. Intent`, and every
 `Authority:`, a falsifiable claim body, optional `Check:`/`Evidence:`, optional `Why:`, and a
 declared kind (`Judgment gate.` or `Deterministic gate.`). Missing `Outcome`, `Authority:`, or
 kind, or any retired legacy structure — `## 2. Initial Approach`, `## 4. Process Guidance` /
-`PG-*`, the retired verbatim `INV-G1` scope ceiling, a `verify:` block, or a `phase:` field — means
+`PG-*`, the retired verbatim `INV-G1` scope-ceiling invariant (`"The change stops at what this
+Manifest authorized"` — task-specific invariants may still use `INV-G1`/`INV-*` IDs), a `verify:`
+block, or a `phase:` field — means
 an incompatible schema: stop and require fresh generation, without passing the incompatible
 Manifest as an amendment input. Never translate, migrate, or partially preserve it, and offer no
 migration path.

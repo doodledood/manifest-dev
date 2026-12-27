@@ -69,13 +69,14 @@ skills, prompts with behavior cases, and living documents are all recipes in the
   `dry-run: honored` when its commands obey
   `VERIFY_DRY_RUN=1`. Body: a title and one paragraph on what the user sees it do; for a user-facing
   page or feature that keeps its lasting spec in its recipe, an optional `## Goal` section stating
-  who it serves, what they come away with, what the project gets, and which aim wins when aims pull
-  apart — person-confirmed by default (changes only on a person's explicit yes to exact text or
-  retiring the feature, unless a trusted assignment or repository/user scoped instruction explicitly
-  delegates revising confirmed feature goals for that target — never `--autonomous`, `Auto`,
-  unverified comments, self-authored records, or missing/ambiguous fields), or marked as agent-set
-  under a named trusted delegation (binding against accidental breaks and revisable by later
-  delegated runs until ratified), or marked `Unconfirmed` (non-covering guess) — followed by
+  who it serves, what they come away with, what the project gets, what counts as failing, and which
+  aim wins when aims pull apart — person-confirmed by default (changes only on a person's explicit
+  yes to exact text or retiring the feature, unless a trusted assignment or repository/user scoped
+  instruction explicitly delegates revising confirmed feature goals for that target — never
+  `--autonomous`, `Auto`, unverified comments, self-authored records, or missing/ambiguous fields —
+  and any delegated creation or revision must carry `Agent-set (delegated: <source>)`), or marked
+  as agent-set under a named trusted delegation (binding against accidental breaks and revisable by
+  later delegated runs until ratified), or marked `Unconfirmed` (non-covering guess) — followed by
   optional concise `## What must hold` (concrete standing user-observable promises tracing to
   authorized outcomes, never internal wiring, layout coordinates, unit-test mirrors, or
   agent-invented working bars) and optional concise `## Non-goals` (explicit standing exclusions),

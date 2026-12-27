@@ -29,12 +29,16 @@ holds, naming the record and the reason it kept, unless a person plainly chose i
 `Strategy` record binds whole. A North Star line that would cut an option goes to a person where
 one is present and is followed, its challenge raised, where none is. A `## Goal` saved in a
 document written for the project's makers has three states: person-confirmed (the default when
-unmarked), agent-set under named delegation, or unconfirmed. A person-confirmed `## Goal` changes
+unmarked), agent-set under named delegation, or unconfirmed. Only a person's explicit yes to the
+exact text creates or ratifies an unmarked person-confirmed `## Goal` (including dropping an
+`Unconfirmed` or `Agent-set` mark). A person-confirmed `## Goal` changes
 only on a person's yes to its exact text (or their yes to retiring the whole page or feature), or
 under a trusted assignment or repository/user scoped instruction that explicitly covers revising
 confirmed goals (never `--autonomous`/`Auto` alone, unverified external comments, self-authored
 records or Tickets, or missing or ambiguous fields, and never overriding North Star owner-retained
-ends or principles); an agent-set `## Goal` under named delegation binds against accidental breaks,
+ends or principles); any `## Goal` created or revised without a person's explicit yes (including a
+delegated revision of a person-confirmed `## Goal` or replacing an `Unconfirmed` guess) must carry
+`Agent-set (delegated: <source>)`, binds against accidental breaks,
 may be revised by a later delegated run on evidence until a person ratifies or revises it, and is
 surfaced first in reports and pull requests; an unconfirmed one is a guess, not a covering line,
 and the next session with a person working on it asks whether to confirm or revise it. Standing
@@ -93,7 +97,13 @@ Do not reduce an inquiry's answer or a Manifest to a list of tasks and checks.
 
 A Ticket is a contract with a stranger who may not have manifest-dev. Rewrite the source into the convention's anatomy rather than excerpting it. Could a competent stranger holding only this Ticket understand why the work exists, know its bounds, avoid its traps, and judge it done? Manifest-dev vocabulary in an emitted Ticket fails that test.
 
-For Manifest input, translate the full coherent Outcome into one Ticket. Outcome and Problem
+For Manifest input, translate the full coherent Outcome into one Ticket. If the passed Manifest
+uses the retired legacy schema (`## 2. Initial Approach`, `## 4. Process Guidance` / `PG-*`, the
+retired verbatim `INV-G1` scope-ceiling invariant `"The change stops at what this Manifest
+authorized"` — task-specific invariants may still use `INV-G1`/`INV-*` IDs — or retired
+`verify:`/`phase:` fields), note that it is a legacy Manifest and ask whether to extract only its
+durable obligations without legacy boilerplate or regenerate cleanly through `define` (never
+copying the retired ceiling or boilerplate gates into a Ticket). Outcome and Problem
 become Why; Appetite, Out of bounds, and any plain-language scope boundaries become Scope. Carry
 hard obligations with their actual sources into Rules that must hold. Carry working acceptance
 claims and any explicit check/evidence methods into the Definition of done with their authority to
@@ -108,7 +118,10 @@ omissions: passing the repository's whole-tree checks and updating/running touch
 recipes where the project keeps them; for a runnable user-facing feature, exercising the new path
 end-to-end and walking real user journeys (first arrival, returning, error recovery, modes and edge
 states) with concrete evidence; for visual UI changes, inspecting the rendered result in its actual
-medium against the intended experience; and for PR-shipped work, showing the change working in the
+medium against the intended experience; for standalone prose deliverables where Intent sets
+`Register: docs` or `Register: voice`, meeting the matching plain-language documentation or
+human-voice writing standard (without Manifest field syntax); and for PR-shipped work, showing the
+change working in the
 pull request description (what changed and why, before-and-after, real non-production proof output
 or media, decisions, and unfixed debt left near the bottom) without force-pushing, leaking secrets
 or local paths, or merging unless authorized. Risks and assumptions (`ASM-*`) become Watch out for;

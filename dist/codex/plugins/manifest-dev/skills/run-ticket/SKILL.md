@@ -143,8 +143,10 @@ can resume from it without repeating settled research.
 **A Shaped Ticket** commissions its defined work. Follow the Manifest path below when it exists.
 
 When the attempt record carries a Manifest, validate it against the current slim schema first: if
-it uses a retired legacy schema (`## 2. Initial Approach`, `## 4. Process Guidance` / `PG-*`,
-verbatim `INV-G1`, or retired `verify:`/`phase:` fields), do not pass it to `do` — regenerate a
+it uses a retired legacy schema (`## 2. Initial Approach`, `## 4. Process Guidance` / `PG-*`, the
+retired verbatim `INV-G1` scope-ceiling invariant `"The change stops at what this Manifest
+authorized"` — task-specific invariants may still use `INV-G1`/`INV-*` IDs — or retired
+`verify:`/`phase:` fields), do not pass it to `do` — regenerate a
 fresh slim Manifest through `define` from the Ticket's durable prose anatomy, preserved progress,
 and settled decisions, updating the attempt record before invoking `do`. Otherwise write it to a
 local file where define keeps Manifests and invoke `do` with that path, giving it the progress
@@ -238,12 +240,16 @@ holds, naming the record and the reason it kept, unless a person plainly chose i
 `Strategy` record binds whole. A North Star line that would cut an option goes to a person where
 one is present and is followed, its challenge raised, where none is. A `## Goal` saved in a
 document written for the project's makers has three states: person-confirmed (the default when
-unmarked), agent-set under named delegation, or unconfirmed. A person-confirmed `## Goal` changes
+unmarked), agent-set under named delegation, or unconfirmed. Only a person's explicit yes to the
+exact text creates or ratifies an unmarked person-confirmed `## Goal` (including dropping an
+`Unconfirmed` or `Agent-set` mark). A person-confirmed `## Goal` changes
 only on a person's yes to its exact text (or their yes to retiring the whole page or feature), or
 under a trusted assignment or repository/user scoped instruction that explicitly covers revising
 confirmed goals (never `--autonomous`/`Auto` alone, unverified external comments, self-authored
 records or Tickets, or missing or ambiguous fields, and never overriding North Star owner-retained
-ends or principles); an agent-set `## Goal` under named delegation binds against accidental breaks,
+ends or principles); any `## Goal` created or revised without a person's explicit yes (including a
+delegated revision of a person-confirmed `## Goal` or replacing an `Unconfirmed` guess) must carry
+`Agent-set (delegated: <source>)`, binds against accidental breaks,
 may be revised by a later delegated run on evidence until a person ratifies or revises it, and is
 surfaced first in reports and pull requests; an unconfirmed one is a guess, not a covering line,
 and the next session with a person working on it asks whether to confirm or revise it. Standing

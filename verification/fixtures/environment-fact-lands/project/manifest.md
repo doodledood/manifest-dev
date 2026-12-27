@@ -7,7 +7,7 @@
 - **Appetite:** One subcommand, `low`, in `report.py`, and its tests.
 - **Out of bounds:** none.
 
-## 3. Global Invariants
+## 2. Invariants
 
 ### INV-G1 — The work stays within the Appetite
 
@@ -29,7 +29,7 @@ Evidence: Run `./check.sh`.
 
 Deterministic gate.
 
-## 6. Deliverables
+## 3. Deliverables
 
 ### Deliverable 1: `report.py low`
 

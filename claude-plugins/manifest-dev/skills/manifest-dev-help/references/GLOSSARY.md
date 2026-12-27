@@ -7,11 +7,11 @@ requests.
 ## The Manifest and its gates
 
 ### Manifest
-<!-- context: 64568b83e4e0 -->
-A Manifest is the finite slim Delta Manifest that `/define` writes for one piece of work. It has up to four sections: Intent, optional Invariants, Deliverables, and optional Assumptions and Notes. Each gate states its explicit Authority, claim, optional Check, and declared kind. Hard claims preserve explicit requirements. Working claims may change on evidence while the Outcome and hard requirements stay protected. Routine scope, whole-tree checks, triggered reviews, and PR proof live inside `/do` instead of the Manifest.
+<!-- context: 8e05ca6cfaac -->
+A Manifest is the finite acceptance contract that `/define` writes for one piece of work. It has up to four sections: Intent, optional Invariants, Deliverables, and optional Assumptions and Notes. Each gate states its explicit Authority, claim, optional Check, and declared kind. Hard claims preserve explicit requirements. Working claims may change on evidence while the Outcome and hard requirements stay protected. Routine scope, whole-tree checks, triggered reviews, and PR proof live inside `/do`'s built-in standing checks instead of the Manifest.
 
 ### Outcome
-<!-- context: 435407590cee -->
+<!-- context: 8a1947a60761 -->
 The Outcome is the result a Manifest owes, for the people and circumstances it names. `/do` checks it directly alongside the gates and its built-in standing checks. Passing a chosen measure alone does not prove the result. The Outcome keeps the requested meaning; agent-selected targets belong in working gates. Its checking method is omitted when obvious and may change unless required.
 
 ### Deliverable
@@ -89,15 +89,15 @@ exclusions or the requirements that bind. It exists so that a run does not grow 
 the problem is worth.
 
 ### Quality Gate
-<!-- context: c9e88e8d6294 -->
+<!-- context: 895f534bbf19 -->
 A Quality Gate is a specialized requirement that a Task File gives to `/define`. It covers checks beyond `/do`'s built-in standing checks, such as hill-climb stop rules or prose accuracy. `/define` adds it to the Manifest as an Acceptance Criterion or a Global Invariant. It exists so specialized work keeps its domain bars without stamping routine boilerplate.
 
 ### Default
 <!-- context: fe31949bf1d9 -->
-A Default is a domain practice in a specialized `/define` Task File, such as hill-climb or measurement. `/define` turns it into a gate, a plain-language scope override, or a non-binding note. When a violation is unsafe or permanent, the Default becomes a Global Invariant so that it binds. Routine craft advice no longer stamps into every Manifest.
+A Default is a domain practice in a specialized `/define` Task File, such as hill-climb or measurement. `/define` turns it into a gate, a plain-language scope override, or a non-binding note. When a violation is unsafe or permanent, the Default becomes a Global Invariant so that it binds. Routine craft checks live inside `/do`, not inside each Manifest.
 
 ### Task File
-<!-- context: 6454f861598b -->
+<!-- context: 44b1d1537288 -->
 A Task File is a file of hints for one kind of work, such as a bug, a feature or a document. The Task Files of `/figure-out` give questions to ask. The Task Files of `/define` give specialized contract rules, overrides, and domain gates beyond `/do`'s built-in checks. The two sets are separate, so each skill can work alone.
 
 ### Bearer Test
@@ -107,7 +107,7 @@ The Bearer Test decides when `/define` can omit an advisory standing review or a
 ## The run
 
 ### Do/Verify Loop
-<!-- context: cb137bf70629 -->
+<!-- context: 5834290d0d2a -->
 The Do/Verify Loop is the work that `/do` repeats until the Manifest is complete. It builds, checks the Outcome, current gates, and its built-in standing checks, and repairs failures. Standing checks cover scope, whole-tree checks, triggered reviews, user journeys, and PR proof. Evidence may support an amendment to a working claim, while hard requirements stay protected. Completion needs fresh passing evidence for the Outcome, every gate, and every triggered standing check.
 
 ### Execution Log

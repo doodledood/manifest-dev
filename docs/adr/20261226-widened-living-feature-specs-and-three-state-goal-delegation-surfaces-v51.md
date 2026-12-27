@@ -45,7 +45,7 @@ Widen the lasting plain-language feature spec inside the existing three-tier one
 - Three-state `## Goal` rules add nuance to direction blocks and require explicit trust-source verification on every delegated edit.
 
 ## Enforced by
-partly — `tests/test_shared_blocks.py`, `tests/test_saved_goals.py`, `tests/test_intended_experience.py`, `tests/test_setup_project_versions.py`, `tests/test_verify.py`, and `tests/test_slim_manifest_and_standing_ledger.py` pin the `v51` digest, shared blocks, 3-state trust boundaries, `verify.mts` `--help`, and `create-note.md` template; live delegation and stay-quiet behavior stays judgment exercised by paired behavior drives in `verification/recipes/{figure-out,review-code}.md`.
+partly — `tests/test_shared_blocks.py`, `tests/test_saved_goals.py`, `tests/test_intended_experience.py`, `tests/test_setup_project_versions.py`, `tests/test_verify.py`, and `tests/test_slim_manifest_and_standing_ledger.py` pin the `v51` digest, shared blocks, 3-state trust boundaries, `verify.mts` `--help`, and `create-note.md` template; live delegation and stay-quiet behavior stays judgment exercised by paired behavior drives in `verification/recipes/{figure-out,review-code}.md`. Success signal: touched feature recipes keep entry points separate from `## What must hold` / `## Non-goals` without unsolicited backfill, delegated goals always carry `Agent-set (delegated: ...)` until ratified, and reviewers catch unchosen breaks of standing promises, read in PR diffs and `review-code` / `review-design` reports.
 
 ## Revisit when
 Paired drives or real use show agents either inventing code-derived `## What must hold` bloat on routine fixes or failing to distinguish `person-confirmed` from `stated (delegated)` goals, observed in review findings or drive transcripts.
@@ -55,3 +55,6 @@ Paired drives or real use show agents either inventing code-derived `## What mus
 - Related: 20261224-page-and-feature-goals-persist-in-one-lasting-home-and-govern-later-changes
 - Related: 20261225-role-scoped-direction-blocks-and-disclosed-saved-goals
 - Related: 20261205-surfaces-are-judged-against-the-intended-experience-first
+- Related: 20261014-one-verification-harness-per-project
+- Related: 20261206-every-call-and-finding-brings-the-projects-direction-to-bear
+- Related: 20261226-unify-write-goal-into-define-goal-and-move-outcome-interview-into-figure-out

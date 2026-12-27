@@ -113,11 +113,14 @@ explicitly delegates feature-goal setting for the named target and scope — nev
 missing or ambiguous fields, and never overriding North Star owner-retained ends or principles.
 Without that trusted delegation, carry the proposed goal in the Read as unconfirmed and leave any
 existing file marked unconfirmed untouched. Under trusted feature-goal delegation (outside
-`--no-docs`, `--team`, `no-repo-writes`, `private`, or no writable branch), mark any agent-set
-`## Goal` as `Agent-set (delegated: <source>)` and surface it first in the Read, and still never
-edit or delete a person-confirmed `## Goal` (or drop an unconfirmed mark) unless the person gave
-explicit yes to the exact revised text (or retiring the whole page or feature) or the trusted
-delegation explicitly covers revising confirmed goals.
+`--no-docs`, `--team`, `no-repo-writes`, `private`, or no writable branch), mark every `## Goal`
+created or revised without a person's explicit yes (including replacing an `Unconfirmed` guess or
+revising a person-confirmed `## Goal` under explicit confirmed-goal delegation) as
+`Agent-set (delegated: <source>)` and surface it first in the Read; never write an unmarked
+person-confirmed `## Goal` or drop an `Unconfirmed` or `Agent-set (delegated: ...)` mark without
+the person's explicit yes to the exact text; and never edit or delete a person-confirmed `## Goal`
+unless the person gave explicit yes to the exact revised text (or retiring the whole page or
+feature) or the trusted delegation explicitly covers revising confirmed goals.
 
 Stay quiet — make no offer and write nothing — on a bug fix, a wording or spacing tweak, a
 refactor, a disposable draft or throwaway work, a session with no project, or a project with

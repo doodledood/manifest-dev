@@ -25,8 +25,8 @@ Adopt a clean breaking **slim Delta Manifest schema** paired with a **built-in `
 2. **Fail-closed legacy rejection across all five Manifest consumers:** `define/references/AMENDMENT.md`, `do/SKILL.md`, `review-pr/references/MANIFEST_MODE.md`, and `babysit-pr/SKILL.md` (both `--manifest` and journal-resumed) reject legacy Manifests carrying `Initial Approach`, `Process Guidance`/`PG-*`, verbatim `INV-G1`, `verify:`, or `phase:` and require fresh generation; `run-ticket/SKILL.md` regenerates a fresh slim Manifest from the Ticket's durable prose anatomy before invoking `/do`.
 3. **Lean `/do` built-in standing completion ledger (`do/SKILL.md` + trigger-disclosed references):**
    - `do/SKILL.md` owns `SCOPE` conformance (preserving inherited work and bounded mandatory build work), whole-tree project checks + touched verification recipes + `Repos:` traversal, and discloses two companion references only when triggered:
-     - `do/references/STANDING_REVIEWS.md` — `review-code` (+ `defect-class` on bug fixes), behavioral exercise and evaluator-derived *Journeys driven as the person* (`20261102`) on runnable user-facing features, rendered `review-design`, `review-prompt` + `change-intent`, `review-writing` via `Register:`, and uncovered touched area principles, with a disposable-draft exemption and bearer-test `ASM-*` respect;
-     - `do/references/PR_SHIPPING.md` — hard PR safety invariants, independent `PR:proof` (preserving all `20261018`, `20261107`, and `20261203` clauses apart from `check-pr`), and `PR:lifecycle` (`check-pr`, unless overridden).
+     - `do/references/STANDING_REVIEWS.md` — `review-code` (+ `defect-class` on bug fixes), behavioral exercise and evaluator-derived *Journeys driven as the person* (`20261102-features-a-person-uses-are-driven-through-their-journeys`) on runnable user-facing features, rendered `review-design`, `review-prompt` + `change-intent`, `review-writing` using `Register:`, and uncovered touched area principles, with a disposable-draft exemption, `--babysit` inherited-diff scoping, and bearer-test `ASM-*` respect;
+     - `do/references/PR_SHIPPING.md` — hard PR safety invariants, independent `PR:proof` (preserving all `20261018-every-pull-request-shows-the-change-working`, `20261107-a-pull-request-shows-one-example-before-and-after`, and `20261203-pr-descriptions-put-debt-friction-and-blockers-near-the-bottom` clauses apart from `check-pr`), and `PR:lifecycle` (`check-pr`, unless overridden).
    - `done/SKILL.md`, `escalate/SKILL.md`, and `do/references/LOG.md` report triggered standing obligations alongside `OUTCOME` and Manifest gates and drop `Initial Approach`/`PG-*` deviation reporting.
 4. **Non-`/do` consumer reconciliation:** `ticket-up/SKILL.md` and `define/references/GOAL.md` emit portable deliverable obligations (whole-tree checks/recipes, real-path exercise + user journeys, rendered UI, PR proof) in plain prose without `/do` plumbing; `review-pr/references/MANIFEST_MODE.md` checks slim Manifest contract + `SCOPE` + its own widened review fleet (`review-code`, `review-prompt`, `review-design`, `review-writing`, uncovered repo principles) + additive `review-pr-judgment`.
 
@@ -43,11 +43,11 @@ Adopt a clean breaking **slim Delta Manifest schema** paired with a **built-in `
 - `do/SKILL.md` stays lean by loading `STANDING_REVIEWS.md` and `PR_SHIPPING.md` only when their triggers apply.
 
 ### Negative
-- Breaking schema change: in-flight legacy Manifests written before `16.0.0` must be regenerated cleanly via `/define` rather than resumed or amended.
-- Moving routine standing obligations out of Manifest text shifts verification coverage enforcement onto `/do`'s ledger and requires paired behavior drives to confirm equal-or-better enforcement.
+- Breaking schema change (user-chosen departure from an advance deprecation window under `product-principles` **Give notice before breaking relied-on behavior**, paired with same-release major version bumps and visible migration notices across all README and distribution surfaces): in-flight legacy Manifests written before `16.0.0` must be regenerated cleanly through `/define` rather than resumed or amended.
+- Moving routine standing obligations out of Manifest text shifts verification coverage enforcement onto `/do`'s standing checks and requires paired behavior drives to confirm equal-or-better enforcement.
 
 ## Enforced by
-partly — `tests/test_slim_manifest_and_standing_ledger.py`, `tests/test_dist_skill_references.py`, `tests/test_pr_lifecycle_proof_gate.py`, `tests/test_review_convergence.py`, `tests/test_eval_cases.py`, and `scripts/evals/sync_graders.py` (`slim-schema.md`) lock the slim schema, legacy rejection, trigger-disclosed references, PR Proof clauses, and consumer parity; runtime enforcement stays judgment verified by paired host-owned behavior drives in `verification/recipes/{define,do,review-pr,ticket-up,define-goal}.md`.
+partly — `tests/test_slim_manifest_and_standing_ledger.py`, `tests/test_dist_skill_references.py`, `tests/test_pr_lifecycle_proof_gate.py`, `tests/test_review_convergence.py`, `tests/test_eval_cases.py`, and `scripts/evals/sync_graders.py` (`slim-schema.md`) lock the slim schema, legacy rejection, trigger-disclosed references, PR Proof clauses, and consumer parity; runtime enforcement stays judgment verified by paired host-owned behavior drives in `verification/recipes/{define,do,review-pr,ticket-up,define-goal}.md`. Success signal: new Manifests stay compact and outcome-focused while `/do` execution logs and pull requests consistently show triggered `SCOPE`, whole-tree checks, `REVIEW:*`, and `PR:proof` passes with zero silent drops, read in `~/.manifest-dev/logs/do-*.md` and merged pull requests.
 
 ## Revisit when
 Paired drives or real runs show `/do` silently skipping triggered standing reviews, `SCOPE`, user journeys, or PR Proof without stamped Manifest gates, or non-`/do` consumers dropping portable obligations, observed in execution logs or PR reviews.
@@ -71,3 +71,8 @@ Paired drives or real runs show `/do` silently skipping triggered standing revie
 - Related: 20260619-manifest-aware-review-pr
 - Related: 20260602-make-babysit-pr-manifest-aware-but-manifest-optional
 - Related: 20260709-do-keeps-default-execution-log-manifest-stays-contract
+- Related: 20260727-manifest-intent-leads-with-problem-appetite-and-bounds
+- Related: 20261025-define-manifests-read-as-current-state-and-every-amendment-is-reviewed
+- Related: 20261106-source-authority-governs-acceptance-and-revision
+- Related: 20261107-a-pull-request-shows-one-example-before-and-after
+- Related: 20261226-unify-write-goal-into-define-goal-and-move-outcome-interview-into-figure-out

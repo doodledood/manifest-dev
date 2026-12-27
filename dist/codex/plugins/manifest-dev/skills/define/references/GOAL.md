@@ -54,13 +54,17 @@ What each source owes:
   omissions: passing the project's whole-tree checks and updating/running touched verification
   recipes (where the project keeps them); exercising runnable user-facing paths end-to-end and
   walking real user journeys (first arrival, returning, error paths, feature modes); verifying
-  rendered visual UI in its actual medium against the intended experience; and, when shipping a
+  rendered visual UI in its actual medium against the intended experience; when producing
+  standalone prose deliverables and Intent sets `Register: docs` or `Register: voice`, carrying the
+  corresponding plain-language documentation or human-voice style expectation (without Manifest
+  field syntax); and, when shipping a
   pull request, showing the change working in the PR description (with real check output/media and
   no secret or local-path leaks) without force-pushing or merging unless authorized. If a passed
-  Manifest uses the retired legacy schema (`Initial Approach`, `Process Guidance`, verbatim
-  `INV-G1`, or retired `verify:`/`phase:`), note that it is a legacy Manifest and ask whether to
-  extract its obligations directly or regenerate cleanly rather than silently treating legacy
-  boilerplate as requirements.
+  Manifest uses the retired legacy schema (`Initial Approach`, `Process Guidance`, the retired
+  verbatim `INV-G1` scope-ceiling invariant `"The change stops at what this Manifest authorized"` —
+  task-specific invariants may still use `INV-G1`/`INV-*` IDs — or retired `verify:`/`phase:`),
+  note that it is a legacy Manifest and ask whether to extract its obligations directly or
+  regenerate cleanly rather than silently treating legacy boilerplate as requirements.
 - **Read:** its conclusion, intended result, settled requirements, and proposed assessment, keeping
   hard vs working force intact. Carry only authorized delivery exclusions (not excluded
   investigation branches); evidence, rival explanations, overturn conditions, unaccepted offers, and

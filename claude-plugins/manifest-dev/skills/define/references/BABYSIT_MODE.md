@@ -50,7 +50,9 @@ intent sources by recency.
 ## Minimal lifecycle Manifest shape
 
 Emit a slim Delta Manifest (`MANIFEST.md` schema) with NO `Initial Approach`, NO `Process
-Guidance`, NO verbatim `INV-G1`, and NO stamped boilerplate `check-pr` or PR Proof template walls
+Guidance`, NO retired verbatim `INV-G1` scope-ceiling invariant (`"The change stops at what this
+Manifest authorized"` — task-specific invariants may still use `INV-G1`/`INV-*` IDs), and NO
+stamped boilerplate `check-pr` or PR Proof template walls
 (`/do`'s built-in `SCOPE` ceiling and `do/references/PR_SHIPPING.md` own PR safety invariants,
 independent PR Proof, and `check-pr` lifecycle automatically):
 
@@ -95,9 +97,10 @@ synthesis.
 ## Gotchas
 
 - **One-shot synthesis.** Does not poll or re-synthesize. Manifest written → `/do` takes over. A
-  later `babysit-pr` run on the same pull request resumes the Manifest its journal records (unless
-  that recorded Manifest uses a retired legacy schema, in which case `babysit-pr` synthesizes a
-  fresh slim Manifest), so amendments persist.
+  later `babysit-pr` run on the same pull request resumes the Manifest its journal records (if that
+  recorded Manifest uses a retired legacy schema, `babysit-pr` halts and requires fresh generation
+  rather than silently dropping custom gates; it synthesizes a fresh slim Manifest only when no
+  recorded Manifest file still exists), so amendments persist.
 - **Externally-closed PR mid-/do.** Detected at runtime by `check-pr`; FAIL with a hint naming the
   terminal state. `/do` treats it as terminal, does not reopen, and autonomous amendment to
   suppress is forbidden. A PR a person merged mid-/do is no blocker either: the merge settles the

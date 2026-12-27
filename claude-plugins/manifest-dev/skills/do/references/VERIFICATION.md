@@ -15,10 +15,14 @@ its own `--help`.
   against the other recipes' `covers`. Update each touched recipe's `covers`, scenarios, entry
   points and gotchas to match the change and run it — when an existing stub recipe already holds a
   saved `## Goal` for the path, attach `covers` and scenarios to that same recipe rather than
-  creating a second file, and never rewrite or delete a person-confirmed `## Goal` (or drop an
-  unconfirmed mark) to fit the change except to apply exact text a person explicitly confirmed,
-  under an explicit trusted delegation covering revising confirmed goals, or to remove the recipe
-  when a person confirmed retiring the whole page or feature. Where an authorized feature change
+  creating a second file, and never rewrite or delete a person-confirmed `## Goal` to fit the
+  change except to apply exact text a person explicitly confirmed, under an explicit trusted
+  delegation covering revising confirmed goals (marking the revised goal
+  `Agent-set (delegated: <source>)` rather than leaving it unmarked), or to remove the recipe when
+  a person confirmed retiring the whole page or feature; never drop an `Unconfirmed` or
+  `Agent-set (delegated: ...)` mark without a person's explicit yes to the exact text; and never
+  edit or delete an `Agent-set` `## Goal` without a person's yes or trusted feature-goal delegation
+  for that target. Where an authorized feature change
   adds, replaces, or removes standing user-observable promises or exclusions, update `## What must
   hold` and `## Non-goals` in place (above `## How a user reaches it`, keeping entry points only
   there), never silently weakening or deleting an existing promise unless the authorized Outcome

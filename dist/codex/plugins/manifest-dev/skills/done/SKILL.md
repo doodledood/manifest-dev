@@ -18,9 +18,12 @@ aside one a person holds. A held record binds its reason and the trade-off it se
 specific it names only as one way to meet them: a run may change that specific while the reason
 holds, naming the record and the reason it kept, unless a person plainly chose it; a rejection or a
 `Strategy` record binds whole. A North Star line informs rather than binds — surface a tension for
-a person rather than treating it as a hard veto. A person-confirmed `## Goal` changes only on a
-person's yes to its exact text (or retiring the page or feature) or an explicit trusted delegation
-covering confirmed goals; an agent-set `## Goal` under named delegation binds against accidental
+a person rather than treating it as a hard veto. Only a person's explicit yes to the exact text creates or ratifies an unmarked
+person-confirmed `## Goal` (including dropping an `Unconfirmed` or `Agent-set` mark). A
+person-confirmed `## Goal` changes only on a person's yes to its exact text (or retiring the page
+or feature) or an explicit trusted delegation covering confirmed goals (any `## Goal` created or
+revised without a person's explicit yes must carry `Agent-set (delegated: <source>)`); an
+agent-set `## Goal` under named delegation binds against accidental
 breaks until ratified and is surfaced first in reports and pull requests; an unconfirmed one stays
 a non-covering guess; and `## What must hold` / `## Non-goals` bind against unchosen breaks or
 silent weakening. Wherever calls, conflicts, or findings are reported, one that rests on a line names

@@ -553,10 +553,11 @@ it helps.
 
 Feature specs: a user-facing feature recipe may hold its plain-language lasting spec above
 \`## How a user reaches it\` — \`## Goal\` (who it serves, what they come away with, what the project
-gets, and which aim wins), optional concise \`## What must hold\` (standing user-observable promises
-and invariants, never internal wiring), and optional \`## Non-goals\`. Keep a person-confirmed
-\`## Goal\` fixed unless its owner confirms exact revised text or a trusted assignment explicitly
-delegates revising confirmed goals (mark an agent-set goal with its named delegation; leave an
+gets, what counts as failing, and which aim wins), optional concise \`## What must hold\` (standing
+user-observable promises and invariants, never internal wiring), and optional \`## Non-goals\`. Keep
+a person-confirmed \`## Goal\` fixed unless its owner confirms exact revised text or a trusted
+assignment explicitly delegates revising confirmed goals (mark every agent-set or delegated goal
+with its named delegation; only a person's yes creates or ratifies an unmarked goal; leave an
 \`Unconfirmed\` goal non-binding). Update \`## What must hold\` and \`## Non-goals\` in place when an
 authorized change moves the feature's contract, and never silently weaken or delete a standing
 promise. Do not backfill untouched features.

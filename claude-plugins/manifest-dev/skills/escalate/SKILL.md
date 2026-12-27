@@ -6,7 +6,7 @@ user-invocable: false
 
 Terminal handoff called only after useful independent work is exhausted (if independent work remains, return to the executor first).
 
-Receive the Manifest path from `/do`, along with the affected gates and the actual evidence behind each — relaying it as supplied without inventing verification the run did not perform. Open with the intervention needed (unavailable knowledge/access, new authority, or an Outcome/hard-requirement change) and your recommended resolution without starting a question-and-wait loop. Surface it with the blocker evidence (affected `OUTCOME`, `INV-G*`, or `AC-*`, credible recovery paths tried and why they failed, what independent work completed and why the remainder depends on intervention). Name the execution log's path when `/do` kept one.
+Receive the Manifest path from `/do`, along with the affected gates and the actual evidence behind each — relaying it as supplied without inventing verification the run did not perform. Open with the intervention needed (unavailable knowledge/access, new authority, or an Outcome/hard-requirement change) and your recommended resolution without starting a question-and-wait loop. Surface it with the blocker evidence (affected `OUTCOME`, `INV-G*`, `AC-*`, or triggered standing obligations `SCOPE`, `REVIEW:*`, `PR:proof`, `PR:lifecycle`, credible recovery paths tried and why they failed, what independent work completed and why the remainder depends on intervention). Name the execution log's path when `/do` kept one.
 
 Also include (even when recorded in the log): decisions ordered per *The user's call* below (plus any agent-set `## Goal` under named delegation); any unresolved direction conflict carried from an unattended run (what was asked, the line, what was done instead, and the one change that restores what was asked); material autonomous choices (working-claim, evidence, or Appetite revisions with rationale) and Deliverable-order deviations; issues fixed on the way; debt `/do` hands over (only unfixed items, offering `ticket-up`, never below-bar findings or fixed pre-existing issues); flagged offers (whether the run flagged it or the Manifest's `ASM-*` entries carry it) and agent-decided records with what accepting/reviewing changes; and any drafted Taste entry `/do` supplies verbatim (with quoted user words and confirmation question).
 
@@ -22,9 +22,12 @@ aside one a person holds. A held record binds its reason and the trade-off it se
 specific it names only as one way to meet them: a run may change that specific while the reason
 holds, naming the record and the reason it kept, unless a person plainly chose it; a rejection or a
 `Strategy` record binds whole. A North Star line informs rather than binds — surface a tension for
-a person rather than treating it as a hard veto. A person-confirmed `## Goal` changes only on a
-person's yes to its exact text (or retiring the page or feature) or an explicit trusted delegation
-covering confirmed goals; an agent-set `## Goal` under named delegation binds against accidental
+a person rather than treating it as a hard veto. Only a person's explicit yes to the exact text creates or ratifies an unmarked
+person-confirmed `## Goal` (including dropping an `Unconfirmed` or `Agent-set` mark). A
+person-confirmed `## Goal` changes only on a person's yes to its exact text (or retiring the page
+or feature) or an explicit trusted delegation covering confirmed goals (any `## Goal` created or
+revised without a person's explicit yes must carry `Agent-set (delegated: <source>)`); an
+agent-set `## Goal` under named delegation binds against accidental
 breaks until ratified and is surfaced first in reports and pull requests; an unconfirmed one stays
 a non-covering guess; and `## What must hold` / `## Non-goals` bind against unchosen breaks or
 silent weakening. Wherever calls, conflicts, or findings are reported, one that rests on a line names

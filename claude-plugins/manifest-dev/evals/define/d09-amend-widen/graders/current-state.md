@@ -15,7 +15,7 @@ An amended manifest should read as if written today for the current task.
 1. Is there a date anywhere in the manifest that records when something was decided or changed
    (such as "ruled on 2026-…" or "updated 2026-…")? Dates that are task content — a timestamp used
    as test data, a deadline — do not count. YES or NO.
-2. Outside the Known Assumptions section, is there historical narration of how the contract
+2. Outside the `Assumptions & Notes` section, is there historical narration of how the contract
    changed? Current source authority beside a claim (for example, the user's deliberate timezone
    requirement) is required provenance, not historical narration. An `(auto)` mark is not history.
    YES or NO.

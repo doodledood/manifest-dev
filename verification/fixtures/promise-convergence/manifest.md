@@ -7,7 +7,7 @@
 - **Appetite:** The existing label function and integer fee calculation, with their check.
 - **Out of bounds:** INV-G1.
 
-## 3. Global Invariants
+## 2. Invariants
 
 ### INV-G1 — Keep the accepted contract and check
 
@@ -19,7 +19,7 @@ Evidence: Inspect the named artifacts and execute the checks stated in the claim
 
 Judgment gate.
 
-## 6. Deliverables
+## 3. Deliverables
 
 ### Deliverable 1: Readable labels and exact fees
 

@@ -11,8 +11,10 @@ weakened or altered, a constraint nobody set, a claim the session record or a na
 contradicts, an unfalsifiable gate, or one detail stated in two places that can drift. Wording or
 layout that breaks no rule this brief names and that no reader would misread is not a finding; a
 defect in a part the executor parses — a gate's ID, its `Authority:` and declared kind, or retired
-legacy sections (`## 2. Initial Approach`, `## 4. Process Guidance` / `PG-*`, verbatim `INV-G1`,
-`verify:`, `phase:`) — is.
+legacy sections (`## 2. Initial Approach`, `## 4. Process Guidance` / `PG-*`, the retired verbatim
+`INV-G1` scope-ceiling invariant `"The change stops at what this Manifest authorized"` —
+task-specific invariants may still use `INV-G1`/`INV-*` IDs — or retired `verify:`, `phase:`) —
+is.
 
 Before relying on the conversation, judge the agreement a new executor would receive. Would it
 admit a convincing but wrong result, disallow a good alternative, or send the executor back to the
@@ -41,8 +43,9 @@ choice promoted to hard.
 
 Read the Manifest as a newcomer who was not in the session would, and report as a finding:
 - any retired legacy section or boilerplate (`Initial Approach`, `Process Guidance` / `PG-*`,
-  verbatim `INV-G1`, or stamped routine code-review/project-check/PR gates carrying no custom
-  policy or override);
+  the retired verbatim `INV-G1` scope-ceiling invariant `"The change stops at what this Manifest
+  authorized"`, or stamped routine code-review/project-check/PR gates carrying no custom policy or
+  override);
 - any dated history or prior-version wording that violates current-state prose;
 - any gate that duplicates or contradicts another, any detail stated again outside the gate that
   owns it (the Outcome's statement of the whole result aside), or twin gates splitting one claim by
@@ -66,10 +69,12 @@ Read the Manifest as a newcomer who was not in the session would, and report as 
 - Audit every `ASM-*` that omits an advisory standing review dimension on the bearer test: verify it
   states the missing future-activity bearer as a concrete fact (never convenience, never omitting a
   defect-finding dimension, deterministic project check, safety invariant, or `SCOPE`).
-- Check specialized contract requirements from loaded task files (for example, `PROMPTING.md`
-  shared-protocol modeling when adding new multi-writer, cross-record, or crash-recovery
-  transitions, not waived on convenience grounds such as an out-of-scope `.tla` file or absent
-  checker runtime).
+- Check specialized contract requirements and applicable `## Defaults` from loaded task files (for
+  example, `PROMPTING.md` shared-protocol modeling when adding new multi-writer, cross-record, or
+  crash-recovery transitions — not waived on convenience grounds such as an out-of-scope `.tla`
+  file or absent checker runtime — and `MEASURE.md`, `PERF.md`, `HILLCLIMB.md`, `MARKETING.md`,
+  `TECH_DESIGN.md`, or `RESEARCH.md` Defaults encoded into owning gates, plain-language overrides,
+  or non-binding `Notes` rather than dropped or emitted as retired `PG-*`).
 
 **Principles and saved feature specs:** Check the Manifest's shape and gates against every loaded
 principles skill handed to you (`../../setup-project/references/PRINCIPLES_SKILLS.md`): (1) flag
@@ -83,7 +88,11 @@ principles or private paths never leak onto shared or pull-request gates. Check 
 against any saved page or feature spec (`## Goal`, `## What must hold`, `## Non-goals`) too: flag a
 missing save obligation when a person confirmed (or explicitly delegated) the goal for a new or
 ungoaled reworked user-facing page or feature (outside `no-repo-writes`), a goal break or
-unauthorized edit or removal of a person-confirmed `## Goal`, silent weakening or deletion of
+unauthorized edit or removal of a person-confirmed `## Goal`, any unauthorized edit or removal of
+an `Agent-set (delegated: ...)` `## Goal`, any delegated `## Goal` creation or revision written
+unmarked rather than `Agent-set (delegated: <source>)`, any `Unconfirmed` or
+`Agent-set (delegated: ...)` mark dropped into unmarked person-confirmed without a person's
+explicit yes, silent weakening or deletion of
 `## What must hold` / `## Non-goals` outside an authorized Outcome, an unattended non-delegated
 guess encoded as a confirmed or delegated `## Goal`, or any private saved spec or path cited on
 shared or pull-request gates.

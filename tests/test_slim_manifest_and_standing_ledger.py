@@ -53,17 +53,27 @@ def test_slim_delta_manifest_schema_and_legacy_rejection_hold_across_consumers(
     for clause in (
         "`## 2. Initial Approach`",
         "`## 4. Process Guidance` / `PG-*`",
-        "the retired verbatim `INV-G1` scope ceiling",
+        "the retired verbatim `INV-G1` scope-ceiling invariant",
         "stop and require fresh generation",
         "Never translate, migrate, or partially preserve it, and offer no migration path.",
     ):
         assert clause in amendment, f"AMENDMENT.md lost {clause!r}"
 
+    babysit_mode = flat_file(core / "define" / "references" / "BABYSIT_MODE.md")
+    for clause in (
+        "retired verbatim `INV-G1` scope-ceiling invariant",
+        "if that recorded Manifest uses a retired legacy schema, `babysit-pr` halts and requires fresh generation rather than silently dropping custom gates",
+    ):
+        assert clause in babysit_mode, f"BABYSIT_MODE.md lost {clause!r}"
+
     do_skill = flat_file(core / "do" / "SKILL.md")
     for clause in (
         "must not use the retired legacy schema",
+        "the retired verbatim `INV-G1` scope-ceiling invariant",
         "Reject a legacy or invalid Manifest immediately and require fresh generation through `define`",
         "never translate, migrate, or run legacy stamped gates beside `/do`'s standing obligations",
+        "Whenever any modified project repository's `origin` points at `github.com`",
+        "an override or Taste entry dropping only `check-pr` still loads `references/PR_SHIPPING.md`",
     ):
         assert clause in do_skill, f"do/SKILL.md lost {clause!r}"
 
@@ -71,10 +81,34 @@ def test_slim_delta_manifest_schema_and_legacy_rejection_hold_across_consumers(
     for clause in (
         "`## 2. Initial Approach`",
         "`## 4. Process Guidance` / `PG-*`",
-        "the retired verbatim `INV-G1` scope ceiling",
+        "the retired verbatim `INV-G1` scope-ceiling invariant",
         "incompatible legacy Manifest: stop and require fresh definition through `define`",
     ):
         assert clause in manifest_mode, f"MANIFEST_MODE.md lost {clause!r}"
+
+    review_pr_skill = flat_file(tools / "review-pr" / "SKILL.md")
+    assert "No-manifest mode only (skipped in manifest mode)" not in review_pr_skill
+    assert (
+        "In manifest mode, run the widened review fleet per `references/MANIFEST_MODE.md` across the reviewed range."
+        in review_pr_skill
+    )
+
+    define_manifest = flat_file(core / "define" / "references" / "MANIFEST.md")
+    assert "**Encoding specialized task-file Defaults.**" in define_manifest
+    assert "- **PR:** [Optional, `--babysit` only" in define_manifest
+
+    standing_reviews = flat_file(core / "do" / "references" / "STANDING_REVIEWS.md")
+    assert (
+        "When a Manifest scopes the run strictly to work added on top of an inherited diff"
+        in standing_reviews
+    )
+
+    ticket_up = flat_file(core / "ticket-up" / "SKILL.md")
+    assert "If the passed Manifest uses the retired legacy schema" in ticket_up
+    assert "Register: docs" in ticket_up
+
+    goal_ref = flat_file(core / "define" / "references" / "GOAL.md")
+    assert "Register: docs" in goal_ref
 
     babysit = flat_file(tools / "babysit-pr" / "SKILL.md")
     for clause in (

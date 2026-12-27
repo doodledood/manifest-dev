@@ -652,6 +652,13 @@ def test_every_operative_manifest_example_uses_the_current_gate_schema() -> None
     ]
     candidates = [ROOT / "claude-plugins/manifest-dev/README.md"]
     candidates.extend((ROOT / "verification/fixtures").rglob("manifest.md"))
+    candidates.extend((ROOT / "verification/fixtures").rglob("scaffold.sh"))
+    candidates.extend((ROOT / "verification/scaffolds").rglob("manifest.md"))
+    candidates.extend(
+        p
+        for p in (ROOT / "verification/scaffolds").rglob("scaffold.sh")
+        if not p.parent.name.startswith("slim-")
+    )
     candidates.extend((ROOT / "verification/prompts").glob("*.md"))
     candidates.extend(
         (ROOT / "claude-plugins/manifest-dev/evals/define").glob("*/prompt.md")
@@ -663,8 +670,11 @@ def test_every_operative_manifest_example_uses_the_current_gate_schema() -> None
         candidates.extend(authoring_root.rglob("*.md"))
 
     retired_slim_markers = (
-        re.compile(r"^##\s+(?:2\.\s+)?Initial Approach\b", re.M),
-        re.compile(r"^##\s+(?:4\.\s+)?Process Guidance\b", re.M),
+        re.compile(r"^##\s+(?:\d+\.\s+)?Initial Approach\b", re.M),
+        re.compile(r"^##\s+(?:\d+\.\s+)?Process Guidance\b", re.M),
+        re.compile(r"^##\s+3\.\s+Global Invariants\b", re.M),
+        re.compile(r"^##\s+(?:5|6)\.\s+Known Assumptions\b", re.M),
+        re.compile(r"^##\s+6\.\s+Deliverables\b", re.M),
         re.compile(r"^\s*-\s*\[PG-\d+\]", re.M),
         re.compile(r"The change stops at what this Manifest authorized"),
     )
@@ -825,8 +835,8 @@ CONVERGENCE = {
         "the code it changes, calls into or reads to make that change;",
         "A failing check is one such issue: code read or edited only to fix it is what that fix runs"
         " into, not the path.",
-        "These fixes are work the Manifest requires under any scope ceiling it carries, whatever"
-        " that ceiling's wording.",
+        "These fixes are work the Manifest requires under `/do`'s built-in `SCOPE` conformance"
+        " ceiling.",
         "pre-existing issues met on the path whose fix is neither gigantic nor barred by project"
         " rules, and applied below-bar Medium+ findings",
         "Re-reviewing settled work finds taste, not defects: a fix's check reopens nothing settled",
@@ -1011,6 +1021,7 @@ def test_review_pr_manifest_mode_keeps_per_gate_results_without_forced_contexts(
             "Read each gate by ID from the file rather than a supplied copy",
             "An author's verdict is not evidence",
             "Missing `Outcome`, `Authority:`, or kind, or any retired legacy structure",
+            "Hard authority identifies a deliberately stated user requirement",
             "A mistaken working claim is an amendment finding",
             "On a continued `--loop` wake, pass each evaluator",
             "Scope conformance (`SCOPE`)",

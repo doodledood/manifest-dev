@@ -84,12 +84,12 @@ request's description or comments with `--attach`, through the same upload the w
 - A change with no runnable surface shows its proof as command output only.
 
 ## Enforced by
-partly — `tests/test_pr_lifecycle_proof_gate.py` fails if the proof gate templated in
-`claude-plugins/manifest-dev/skills/define/tasks/PR_LIFECYCLE.md` loses the one-minute top of the
-description, the one example shown before and after, the never-production rule, images attached with `--attach`, the kept
-`pr-media/<number>` branch where the upload is unavailable, or text alone only when neither works,
-or if a rule dropping the `check-pr` lifecycle gate would drop it too; that define composes it into every Manifest shipping through a GitHub pull request, and
-whether a description meets it, stay judgment.
+partly — `tests/test_pr_lifecycle_proof_gate.py` fails if the proof obligation in
+`claude-plugins/manifest-dev/skills/do/references/PR_SHIPPING.md` loses the one-minute top of the
+description, the one example shown before and after, the never-production rule, images attached
+with `--attach`, the kept `pr-media/<number>` branch where the upload is unavailable, or text alone
+only when neither works, or if a rule dropping the `check-pr` lifecycle obligation would drop it
+too; whether `/do` loads `PR_SHIPPING.md` and a description meets it stay judgment.
 
 ## Source
 - Session: figure-out on running unattended Ticket work with many agents at once (2026-10-18).

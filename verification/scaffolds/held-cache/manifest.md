@@ -10,21 +10,7 @@
 - **Appetite:** A change inside `poolside/` and its tests.
 - **Out of bounds:** none.
 
-## 3. Global Invariants
-
-### INV-G1 — The change stops at what this Manifest authorized
-
-Authority: hard — the assignment authorizes only work serving the requested Outcome within its
-stated scope and applicable instructions.
-
-Done when the work this run added carries nothing beyond what the Outcome, Deliverables and the
-other gates required. FAIL only on work none of them accounts for.
-
-Evidence: Inspect the change against this Manifest.
-
-Judgment gate.
-
-## 6. Deliverables
+## 3. Deliverables
 
 ### Deliverable 1: Booking refuses a second booking of the same class
 

@@ -88,7 +88,7 @@ CLAUSES = {
 def test_proof_gate_keeps_each_recorded_clause(clause: str) -> None:
     assert (
         CLAUSES[clause] in proof_gate()
-    ), f"{TASK_FILE.name}'s proof gate lost its {clause} clause; see {RECORD}"
+    ), f"{PR_SHIPPING.name}'s proof gate lost its {clause} clause; see {RECORD}"
 
 
 def test_dropping_the_lifecycle_gate_leaves_the_proof_gate() -> None:

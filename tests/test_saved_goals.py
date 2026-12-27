@@ -218,7 +218,15 @@ def test_saved_goal_structural_and_safety_invariants_across_shipped_skills(
         "person-confirmed or explicitly delegated page or feature `## Goal`" in do_skill
     )
     assert (
-        "never edit or delete a person-confirmed `## Goal` (or drop an unconfirmed mark) to fit the change"
+        "never edit or delete a person-confirmed `## Goal` to fit the change"
+        in do_skill
+    )
+    assert (
+        "never drop an `Unconfirmed` or `Agent-set (delegated: ...)` mark into unmarked person-confirmed without a person's explicit yes"
+        in do_skill
+    )
+    assert (
+        "never edit or delete an `Agent-set` `## Goal` without a person's yes or trusted feature-goal delegation for that target"
         in do_skill
     )
     assert "~/.manifest-dev/projects/<repo-key>/docs/goals/" in do_skill
@@ -233,7 +241,11 @@ def test_saved_goal_structural_and_safety_invariants_across_shipped_skills(
         in do_verify
     )
     assert (
-        "never rewrite or delete a person-confirmed `## Goal` (or drop an unconfirmed mark) to fit the change"
+        "never rewrite or delete a person-confirmed `## Goal` to fit the change"
+        in do_verify
+    )
+    assert (
+        "never drop an `Unconfirmed` or `Agent-set (delegated: ...)` mark without a person's explicit yes"
         in do_verify
     )
     assert "update `## What must hold` and `## Non-goals` in place" in do_verify

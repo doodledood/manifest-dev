@@ -13,8 +13,10 @@ Read and validate the Manifest fully before assessing: it must carry `Outcome` i
 and every gate must declare a title, `Authority:` (`hard` or `working`), a falsifiable claim body,
 optional `Check:`/`Evidence:`, optional `Why:`, and a required kind (`Judgment gate.` or
 `Deterministic gate.`). Missing `Outcome`, `Authority:`, or kind, or any retired legacy structure
-— `## 2. Initial Approach`, `## 4. Process Guidance` / `PG-*`, the retired verbatim `INV-G1` scope
-ceiling, a `verify:` block, or a `phase:` field — is an incompatible legacy Manifest: stop and
+— `## 2. Initial Approach`, `## 4. Process Guidance` / `PG-*`, the retired verbatim `INV-G1`
+scope-ceiling invariant (`"The change stops at what this Manifest authorized"` — task-specific
+invariants may still use `INV-G1`/`INV-*` IDs), a `verify:` block, or a `phase:` field — is an
+incompatible legacy Manifest: stop and
 require fresh definition through `define` rather than guessing permission to weaken or translate an
 older contract.
 
@@ -27,14 +29,16 @@ chooses the active model, never the Manifest):
    real evidence at PR head. An author's verdict is not evidence; assess the current contract
    without waiving working claims or adding unsupported preferences. Read supported finding
    dispositions and test their grounds; a contrary verdict names new evidence or an error in those
-   grounds. A mistaken working claim is an amendment finding naming its source and observed
-   conflict. Return PASS, FAIL, or BLOCKED with concrete evidence for `OUTCOME` and every gate.
+   grounds. Hard authority identifies a deliberately stated user requirement or applicable project,
+   safety, or permission rule. A mistaken working claim is an amendment finding naming its source
+   and observed conflict. Return PASS, FAIL, or BLOCKED with concrete evidence for `OUTCOME` and
+   every gate.
 2. **Scope conformance (`SCOPE`):** Check that the PR's diff stays within what the Manifest
    authorized (`Outcome`, `Problem`, `Appetite`, `Out of bounds`, `Deliverables`, `INV-*`, `AC-*`).
    Allow inherited work (base-branch merges, or prior diff on a babysit PR), bounded mandatory
    build work (pre-existing fixes met on the path, applied Medium+ review findings), and rule
    sweeps discharging a required obligation; flag unaccounted excess as a FAIL under `SCOPE`.
-3. **Widened review fleet:** Run `review-pr`'s own review fleet across the PR diff — honoring any
+3. **Widened review fleet:** Run `review-pr`'s own review fleet across the reviewed range — honoring any
    plain-language Manifest scope boundaries (such as a disposable draft or non-code change) and
    audited `ASM-*` bearer-test omissions (never omitting defect-finding dimensions):
    - `review-code` on applicable dimensions (`defect-class` whenever fixing a defect);

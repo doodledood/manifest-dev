@@ -319,7 +319,8 @@ keeps none.>
   repository: run those only when a person runs them or has agreed. User-facing feature recipes may
   also carry a lasting plain-language spec (`## Goal`, optional `## What must hold` and
   `## Non-goals`) above their entry points and scenarios: keep a person-confirmed `## Goal` fixed
-  unless its owner or an explicit trusted delegation changes it, and keep `## What must hold` /
+  unless its owner confirms exact revised text or an explicit trusted delegation covering confirmed
+  goals changes it (marking any agent-set goal with its delegation), and keep `## What must hold` /
   `## Non-goals` current without silently weakening standing promises. `<command> --help` gives the
   rest. <Where the harness setting is `ask-first: run`,
   replace the ask-first sentence with "Recipes marked ask-first may run freely here." Where the
@@ -334,9 +335,10 @@ keeps none.>
   overhaul is a project of its own, or project rules keep unrelated edits out, report it
   instead. Lasting user-facing feature specs (`## Goal`, optional `## What must hold` and
   `## Non-goals`) live in the project's existing product spec or design doc, or else under
-  `docs/goals/`: keep a person-confirmed `## Goal` fixed unless its owner or an explicit trusted
-  delegation changes it, and keep standing promises current without silently weakening them. This
-  project verifies its own way by choice: add no separate verification tool to it.
+  `docs/goals/`: keep a person-confirmed `## Goal` fixed unless its owner confirms exact revised
+  text or an explicit trusted delegation covering confirmed goals changes it (marking any agent-set
+  goal with its delegation), and keep standing promises current without silently weakening them.
+  This project verifies its own way by choice: add no separate verification tool to it.
 ```
 
 ### The step before a fix

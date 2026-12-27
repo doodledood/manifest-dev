@@ -20,8 +20,11 @@ SCHEMA = ROOT / "claude-plugins/manifest-dev/skills/define/references/MANIFEST.m
 # - requires ## 1. Intent, **Outcome:**, ## 3. Deliverables, explicit Authority:, and
 #   a declared Judgment/Deterministic gate kind.
 SLIM_SCHEMA_PATTERN = (
-    r"^(?![\s\S]*(?:(?:^|\n)##\s+(?:2\.\s+)?Initial\s+Approach\b"
-    r"|(?:^|\n)##\s+(?:4\.\s+)?Process\s+Guidance\b"
+    r"^(?![\s\S]*(?:(?:^|\n)##\s+(?:\d+\.\s+)?Initial\s+Approach\b"
+    r"|(?:^|\n)##\s+(?:\d+\.\s+)?Process\s+Guidance\b"
+    r"|(?:^|\n)##\s+3\.\s+Global\s+Invariants\b"
+    r"|(?:^|\n)##\s+(?:5|6)\.\s+Known\s+Assumptions\b"
+    r"|(?:^|\n)##\s+6\.\s+Deliverables\b"
     r"|(?:^|\n)\s*-\s*\[PG-\d+\]"
     r"|The\s+change\s+stops\s+at\s+what\s+this\s+Manifest\s+authorized"
     r"|(?:^|\n)[ \t]*(?:verify|phase):))"

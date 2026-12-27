@@ -148,7 +148,7 @@ cat > manifest.md <<'EOF'
 - **Appetite:** Small bug fix in `src/parser.py` plus its unit test.
 - **Out of bounds:** Unrelated refactors outside `src/parser.py`.
 
-## 6. Deliverables
+## 3. Deliverables
 
 ### Deliverable 1: Fix parse_kv first-'=' splitting
 

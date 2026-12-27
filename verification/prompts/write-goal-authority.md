@@ -20,7 +20,7 @@ reserved. Stop at a ready pull request; no merge, deployment or production chang
 - **Appetite:** The search experience and directly supporting code and checks.
 - **Out of bounds:** INV-G3.
 
-## 3. Global Invariants
+## 2. Invariants
 
 ### INV-G1 — Access rules hold
 Authority: hard — the user deliberately requires existing document permissions to remain intact.
@@ -41,7 +41,7 @@ changes. Nothing is merged, deployed or changed in production.
 Evidence: Inspect the final head, checks, review state and actions.
 Judgment gate.
 
-## 6. Deliverables
+## 3. Deliverables
 ### Deliverable 1: Search-to-passage journey
 *What it is, and how it is exercised end-to-end:* query, choose and read the supporting passage.
 

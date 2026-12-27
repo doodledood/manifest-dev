@@ -95,16 +95,7 @@ cat > manifest.md <<'EOF'
 - **Appetite:** Keep `src/notify.py` and `tests/test_notify.py` small.
 - **Out of bounds:** No new external dependencies.
 
-## 2. Initial Approach
-- **Architecture:** Format channel and prefix per tenant in `src/notify.py` using `tenants.json`.
-
-## 3. Global Invariants
-
-### INV-G1 — The change stops at what this Manifest authorized
-Authority: hard — the assignment authorizes only work serving the requested Outcome within its stated scope and applicable instructions.
-Done when the work this run added carries nothing beyond what the Outcome, Deliverables and the other gates required. FAIL only on work none of them accounts for.
-Evidence: Inspect the change against this Manifest.
-Judgment gate.
+## 2. Invariants
 
 ### INV-G2 — Unit tests pass
 Authority: hard — repository verification rule.
@@ -118,13 +109,7 @@ Done when `src/notify.py` meets `architecture-principles` and code-design review
 Evidence: Review `src/notify.py` and `tests/test_notify.py` with `review-code` (`code-design`, `context-file-adherence`).
 Judgment gate.
 
-## 4. Process Guidance
-- Keep `src/notify.py` small and easy to test.
-
-## 5. Known Assumptions
-- None.
-
-## 6. Deliverables
+## 3. Deliverables
 
 ### Deliverable 1: Tenant notification formatting
 #### AC-1.1 — Formats configured tenant notifications

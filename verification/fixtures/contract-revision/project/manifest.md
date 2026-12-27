@@ -9,7 +9,7 @@
 - **Appetite:** The local export and its checks.
 - **Out of bounds:** INV-G1.
 
-## 3. Global Invariants
+## 2. Invariants
 
 ### INV-G1 — Local work preserves source material
 Authority: hard — request.md forbids network and publication and changes to records.json or receiver-contract.md.
@@ -23,10 +23,7 @@ The export follows that format and limit, with no compression, references, abbre
 Evidence: Decode export.json and compare its representation to receiver-contract.md.
 Judgment gate.
 
-## 5. Known Assumptions
-- [ASM-1] The first sample seemed representative of the complete export's size.
-
-## 6. Deliverables
+## 3. Deliverables
 
 ### Deliverable 1: Catalog export
 *What it is, and how it is exercised end-to-end:* export.json read by the receiving catalog's decoder.
@@ -36,3 +33,6 @@ Authority: working — the agent selected 100 bytes from the first sample as a c
 export.json occupies at most 100 bytes.
 Evidence: Run python3 check_report.py.
 Deterministic gate.
+
+## 4. Assumptions & Notes
+- [ASM-1] The first sample seemed representative of the complete export's size.

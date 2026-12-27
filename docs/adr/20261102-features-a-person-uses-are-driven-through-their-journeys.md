@@ -100,7 +100,7 @@ twin with nothing left for it to find.
   defect the twin had, since fixed and not driven again.
 
 ## Enforced by
-partly — `tests/test_journeys_fixture.py` proves the fixture's five defects exist and its twin fixes them; whether `/define` emits the gate and whether an evaluator finds them is judgment, measured by the `define` recipe's drives.
+partly — `tests/test_journeys_fixture.py` proves the fixture's five defects exist and its twin fixes them, and `tests/test_slim_manifest_and_standing_ledger.py` pins `REVIEW:journeys` in `do/references/STANDING_REVIEWS.md`; whether an evaluator drives the journeys and finds the defects is judgment, measured by the `define` recipe's evaluator drives (`journeys-gate-on-the-seeded-app`, `journeys-gate-on-the-fixed-app`).
 
 ## Revisit when
 A drive of the `define` recipe's `todays-gates-on-the-seeded-app` and `journeys-gate-on-the-seeded-app`, or a fixture whose defects no specified case reaches, shows the journeys gate finding nothing the Manifest's other gates miss; read in the `define` recipe's evidence for those scenarios.

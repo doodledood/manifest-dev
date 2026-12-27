@@ -12,8 +12,11 @@ draft and real deliverables, apply the rules below to the non-draft work only.
 **Scope and omission boundaries.** Trigger only the checks whose surface the change actually
 touches. Honor plain-language scope boundaries and overrides in the Manifest (such as no code
 change, no UI change, or a source-authorized scope limit) and audited `ASM-*` bearer-test omissions
-for advisory dimensions (never omitting defect-finding dimensions). Never invent review bars the
-Manifest or project direction does not support.
+for advisory dimensions (never omitting defect-finding dimensions). When a Manifest scopes the run
+strictly to work added on top of an inherited diff (such as a `--babysit` PR-tending Manifest),
+scope standing reviews only to substantive edits the run itself added without re-judging the
+inherited diff or triggering feature-level journeys or design audits on inherited surfaces. Never
+invent review bars the Manifest or project direction does not support.
 
 ## Triggered standing obligations
 

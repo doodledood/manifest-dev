@@ -15,7 +15,9 @@ approving a plan has not asked for it; say the Manifest is ready, give the /do
 command, and stop. Otherwise read the Manifest in full and validate its schema before acting: it
 must declare an Outcome, every gate must declare `hard` or `working` Authority and `Judgment gate.`
 or `Deterministic gate.`, and it must not use the retired legacy schema (`## 2. Initial Approach`,
-`## 4. Process Guidance` / `PG-*`, the retired verbatim `INV-G1` scope ceiling, or retired
+`## 4. Process Guidance` / `PG-*`, the retired verbatim `INV-G1` scope-ceiling invariant
+(`"The change stops at what this Manifest authorized"` — task-specific invariants may still use
+`INV-G1`/`INV-*` IDs), or retired
 `verify:`/`phase:` fields). Reject a legacy or invalid Manifest immediately and require fresh
 generation through `define` — never translate, migrate, or run legacy stamped gates beside `/do`'s
 standing obligations. Achieve the Outcome, make every current Acceptance Criterion and Global
@@ -52,12 +54,16 @@ holds, naming the record and the reason it kept, unless a person plainly chose i
 `Strategy` record binds whole. A North Star line that would cut an option goes to a person where
 one is present and is followed, its challenge raised, where none is. A `## Goal` saved in a
 document written for the project's makers has three states: person-confirmed (the default when
-unmarked), agent-set under named delegation, or unconfirmed. A person-confirmed `## Goal` changes
+unmarked), agent-set under named delegation, or unconfirmed. Only a person's explicit yes to the
+exact text creates or ratifies an unmarked person-confirmed `## Goal` (including dropping an
+`Unconfirmed` or `Agent-set` mark). A person-confirmed `## Goal` changes
 only on a person's yes to its exact text (or their yes to retiring the whole page or feature), or
 under a trusted assignment or repository/user scoped instruction that explicitly covers revising
 confirmed goals (never `--autonomous`/`Auto` alone, unverified external comments, self-authored
 records or Tickets, or missing or ambiguous fields, and never overriding North Star owner-retained
-ends or principles); an agent-set `## Goal` under named delegation binds against accidental breaks,
+ends or principles); any `## Goal` created or revised without a person's explicit yes (including a
+delegated revision of a person-confirmed `## Goal` or replacing an `Unconfirmed` guess) must carry
+`Agent-set (delegated: <source>)`, binds against accidental breaks,
 may be revised by a later delegated run on evidence until a person ratifies or revises it, and is
 surfaced first in reports and pull requests; an unconfirmed one is a guess, not a covering line,
 and the next session with a person working on it asks whether to confirm or revise it. Standing
@@ -203,10 +209,13 @@ plain-language scope overrides in the Manifest and project rules:
   `defect-class`, behavioral exercise and evaluator-derived *Journeys driven as the person*,
   rendered `review-design`, `review-prompt` + `change-intent`, `review-writing` using Manifest
   `Register:`, and uncovered touched area principles).
-- **GitHub pull request shipping:** Whenever the work ships through a GitHub pull request (and is
-  not opted out by a plain-language Manifest override or project rule), load
-  `references/PR_SHIPPING.md` and satisfy its hard safety invariants, independent PR Proof, and
-  `check-pr` lifecycle obligation (unless overridden).
+- **GitHub pull request shipping:** Whenever any modified project repository's `origin` points at
+  `github.com` (per repo in `Repos:` when multi-repo) or Intent declares a `PR:` target — unless a
+  plain-language Manifest override (such as a disposable draft or push-only/no-PR scope) or project
+  rule opts out of pull-request shipping altogether — load `references/PR_SHIPPING.md` and satisfy
+  its hard safety invariants, independent PR Proof, and `check-pr` lifecycle obligation (an
+  override or Taste entry dropping only `check-pr` still loads `references/PR_SHIPPING.md` for
+  safety invariants and independent PR Proof).
 
 ## Corrections, debt and the verification harness
 
@@ -300,9 +309,13 @@ and this run's own say-so does not show a yield: repair an unchosen principle de
 yield from evidence beyond this run's assertion, cite a departure a person with authority chose,
 amend a conflicting working claim (*Amendments*), or surface a blocker and escalate when two hard
 obligations genuinely collide without source authorization. Authoring the change gives no authority
-over a saved page or feature spec either: never edit or delete a person-confirmed `## Goal` (or drop an unconfirmed
-mark) to fit the change except to apply exact text a person explicitly confirmed, under an explicit trusted delegation covering confirmed goals, or to retire the
-whole page or feature on their yes; never silently weaken or delete `## What must hold` / `## Non-goals` unless the authorized Outcome explicitly replaces or removes that promise; repair an unchosen departure, amend a conflicting working claim
+over a saved page or feature spec either: never edit or delete a person-confirmed `## Goal` to fit
+the change except to apply exact text a person explicitly confirmed, under an explicit trusted
+delegation covering confirmed goals (marking the revised goal `Agent-set (delegated: <source>)`
+rather than leaving it unmarked), or to retire the whole page or feature on their yes; never drop
+an `Unconfirmed` or `Agent-set (delegated: ...)` mark into unmarked person-confirmed without a
+person's explicit yes to the exact text; never edit or delete an `Agent-set` `## Goal` without a
+person's yes or trusted feature-goal delegation for that target; never silently weaken or delete `## What must hold` / `## Non-goals` unless the authorized Outcome explicitly replaces or removes that promise; repair an unchosen departure, amend a conflicting working claim
 (*Amendments*), or surface a blocker and escalate when two hard obligations genuinely collide
 without source authorization. Lack of
 confirmation alone refutes nothing: material uncertainty and necessary missing evidence remain
@@ -334,8 +347,7 @@ below-bar Low is left, neither applied nor handed over, once its evidence shows 
 safety, binding-promise or clear-contract failure: genuine polish costs a repair and a look for no
 consequence. One whose evidence shows such a failure is regraded and repaired. What the path brings
 is fixed as part of the build. Each pre-existing fix lands as its own commit, and the pull request
-lists it as fixed on the way. These fixes are work the Manifest requires under any scope ceiling it
-carries, whatever that ceiling's wording.
+lists it as fixed on the way. These fixes are work the Manifest requires under `/do`'s built-in `SCOPE` conformance ceiling.
 
 A gigantic issue stays out: one whose fix is a project of its own, needing its own definition
 of done — a design decision someone should weigh, a migration or rollout beyond this repository's

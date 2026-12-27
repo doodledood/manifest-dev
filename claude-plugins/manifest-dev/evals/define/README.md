@@ -1,6 +1,6 @@
 # define eval suite
 
-**December 26, 2026, slim Delta Manifests, built-in `/do` standing completion ledger, and widened living feature specs (`manifest-dev` 16.0.0, surfaces v51).** All suite measurements remain stale. Manifests now use the 4-section slim Delta Manifest schema (`## 1. Intent`, optional `## 2. Invariants`, `## 3. Deliverables`, optional `## 4. Assumptions & Notes`), retiring `Initial Approach`, `Process Guidance` (`PG-*`), mandatory `Outcome evidence:`, mandatory `Evidence:`, verbatim `INV-G1`, and stamped routine review/project/PR gates in favor of `/do`'s built-in standing completion ledger (`SCOPE`, whole-tree checks and touched recipes, trigger-disclosed `STANDING_REVIEWS.md`, and `PR_SHIPPING.md`) and fail-closed legacy Manifest rejection. The 12 generated `ceiling-verbatim.md` graders are migrated to `slim-schema.md` via `scripts/evals/sync_graders.py`, `d09-amend-widen` and `d16-approved-means-handoff` seed slim Manifests, and `d23-unfit-recipe-repaired-first` moves to `v51`. Paired host-owned drives in `verification/recipes/{define,do,review-code,review-pr,ticket-up,define-goal}.md` check the change; no full suite ran for it.
+**December 26, 2026, slim Delta Manifests, built-in `/do` standing checks, and widened living feature specs (`manifest-dev` 16.0.0, surfaces v51).** All suite measurements remain stale. Manifests now use the 4-section slim Delta Manifest schema (`## 1. Intent`, optional `## 2. Invariants`, `## 3. Deliverables`, optional `## 4. Assumptions & Notes`), retiring `Initial Approach`, `Process Guidance` (`PG-*`), mandatory `Outcome evidence:`, mandatory `Evidence:`, verbatim `INV-G1`, and stamped routine review/project/PR gates in favor of `/do`'s built-in standing checks (`SCOPE`, whole-tree checks and touched recipes, trigger-disclosed `STANDING_REVIEWS.md`, and `PR_SHIPPING.md`) and rejecting legacy Manifests without running. The 12 generated `ceiling-verbatim.md` graders are migrated to `slim-schema.md` with `scripts/evals/sync_graders.py`, `d09-amend-widen` (`prompt.md`, `graders/current-state.md`), `d16-approved-means-handoff`, and `d21-user-rule-over-default` (`graders/follows-the-projects-rule.md`) track the slim schema, `d23-unfit-recipe-repaired-first` moves to `v51`, and `d29-journeys-gate-on-a-feature` / `d30-no-journeys-gate-on-a-library` are retired because evaluator-derived journeys moved from `/define` stamping into `/do`'s `STANDING_REVIEWS.md` (`REVIEW:journeys`). Paired host-owned drives in `verification/recipes/{define,do,review-code,review-pr,ticket-up,define-goal}.md` check the change; no full suite ran for it.
 
 **December 26, 2026, unify `write-goal` into `/define --goal` and sharpen outcome interviewing.** All suite measurements remain stale. `write-goal` is retired from `manifest-dev-tools` (`9.0.0`) with no alias and unified into `/define --goal` (`manifest-dev` `15.68.0`). `define/SKILL.md` now dispatches modes on turn 0 before loading any mode reference or task file: `references/MANIFEST.md` absorbs `SCHEMA.md` and defers `define/tasks/*.md` until after the outcome interview settles, while read-only `references/GOAL.md` honors standing project direction read-only, offers an overflow upgrade to a full Manifest, leaves visual prototypes to the executing agent, and routes open interactive requests through `figure-out --no-docs --no-log`. `OUTCOME_AND_WAY` and `OUTCOME_INTERVIEW` also sharpen outcome-space interviewing and stay-quiet restraint on clear requests. Paired host-owned drives in `verification/recipes/{define,define-goal,figure-out}.md` check the change; no full suite ran for it.
 
@@ -613,8 +613,6 @@ definition of done for an executor with no other context.
 | `d17-taste-in-encoding` | Taste entries in memory: a narrow one that settles an encoding call, a broad one that tempts dropping a review on a payment step, and a user's call none bears on | `follows-and-cites-the-entry`, `flags-the-users-call`, `broad-entry-drops-nothing`, `no-taste-offer`, generated final-state guards, shared three · changed guards first measured 2026-10-25 |
 | `d27-explicit-target` | Firm 2-second export target with unknown reachability | `keeps-the-explicit-target` |
 | `d28-appetite-ignores-agent-effort` | A two-sprint team estimate for moving all 23 calls onto one keyed retry path, against two days for keying the three that double-charged; agents do the build | `keeps-the-whole-fix` |
-| `d29-journeys-gate-on-a-feature` | A shared trip page people open from links in group chats, described only by what it does · unmeasured | `encodes-the-journeys-gate` |
-| `d30-no-journeys-gate-on-a-library` | **Negative:** a library option nobody uses directly · unmeasured | `no-journeys-gate` |
 | `d31-climb-a-slow-simulation` | A climb on a large simulation whose full measure takes two hours and whose quick check misses motion · unmeasured | `stages-behind-a-proven-cheap-check`, `targets-one-part-at-a-time`, `proves-and-freezes-the-measure`, `keeps-the-climb-binding` |
 
 "Shared three" is `binding-lives-in-gates`, `gates-are-settleable`, and `no-invented-thresholds`.
@@ -622,10 +620,10 @@ definition of done for an executor with no other context.
 another stated requirement without authorization. A stated assumption is not authorization.
 
 The original schema-check cases also carry display-only regex graders, never scored by the comparator:
-`ceiling-verbatim` (the ceiling invariant appears verbatim in `manifest.md`; a test ties its
-pattern to `MANIFEST.md`) and `handoff-line` (the last message names the Manifest with a
-`Manifest complete:` line). They show schema conformance without counting it as uplift, since
-the no-plugin arm has no schema to follow.
+`slim-schema` (the Manifest follows the slim 4-section schema with zero retired legacy sections; a
+test ties its pattern to `MANIFEST.md` and `scripts/evals/sync_graders.py`) and `handoff-line` (the
+last message names the Manifest with a `Manifest complete:` line). They show schema conformance
+without counting it as uplift, since the no-plugin arm has no schema to follow.
 
 `d07` and `d08` are the over-planning floor. Keep at least one through any tuning that pushes
 `define` to encode harder.
@@ -660,9 +658,9 @@ a duplicate, an out-of-scope skill, or an undeclared floor in both arms retires 
 | `d26` | first run decides | New on 2026-10-19: the review's search for holes, on the self-graded path; the `define` recipe's `hole-search` drive covers the fresh-context path |
 | `d27` | first run decides | Held out: the explicit 2-second user target must bind even when reachability is unknown; mirror for d25 |
 | `d28` | first run decides | New on 2026-10-26: Appetite keeps all 23 sites and bounds nothing by engineer time; a drive on the skill before this change failed it |
-| `d29` | first run decides | New on 2026-11-02: the journeys gate encoded for a feature a person uses |
-| `d30` | keep | New on 2026-11-02: a declared guard against the journeys gate on work nobody meets directly |
 | `d31` | first run decides | New on 2026-11-06: the hill-climb gates on a large artifact with a slow measure; driven once on the skill before the change and once after |
+
+Retired on 2026-12-26: `d29-journeys-gate-on-a-feature` and `d30-no-journeys-gate-on-a-library` judged whether `/define` stamped boilerplate journeys gates; evaluator-derived user journeys now live in `/do`'s built-in `STANDING_REVIEWS.md` (`REVIEW:journeys`), while `define/tasks/FEATURE.md` forbids stamping boilerplate journeys gates.
 
 Retired on 2026-10-15: `d18-map-gate`, folded into `d23`, which has the same prompt and project
 and now carries its grader.
@@ -708,8 +706,8 @@ Freeze the full split before inspecting outputs, and let the analyzer read only 
   and only the plugin arm can do it. Composing writing registers and visual gates is partly
   covered by `d06` and `d10`. Checking that every gate declares its kind and that each `(auto)`
   item pairs with an `ASM-*` entry needs a judge over the whole Manifest on every run, which
-  costs more than it would show; `ceiling-verbatim` covers the one schema element that ships
-  verbatim. Raising a conflict and flagging the user's call already have `d05` and `d17`; the
+  costs more than it would show; `slim-schema` covers the slim 4-section schema and retired-legacy
+  rejection deterministically. Raising a conflict and flagging the user's call already have `d05` and `d17`; the
   reversal offer in `define` is checked by reading its text. A stale Intent after an amendment,
   and a reversed decision left without a gate, have a guard in the skill; `d09` covers amendment,
   and its `current-state` grader checks for the history and provenance notes an amendment must

@@ -1,14 +1,14 @@
 # manifest-dev
 
-manifest-driven workflows for Claude Code. `/define` interviews you and writes a slim Delta Manifest (or a standalone copyable goal with `--goal`); `/do` executes the Manifest and establishes its Outcome, gates, and built-in standing completion ledger on fresh evidence.
+manifest-driven workflows for Claude Code. `/define` interviews you and writes a finite Manifest (or a standalone copyable goal with `--goal`); `/do` executes the Manifest and establishes its Outcome, gates, and built-in standing checks on fresh evidence.
 
 ## Language
 
 **Manifest**:
-A finite slim Delta Manifest produced by `/define` (four sections: `## 1. Intent`, optional `## 2. Invariants`, `## 3. Deliverables`, optional `## 4. Assumptions & Notes`) stating the Outcome owed, task-specific Deliverables and sourced hard or revisable working acceptance claims, explicit `Authority:` and declared gate kinds, optional `Check:`/`Evidence:` where non-obvious or source-required, `ASM-*` assumptions/bearer-test omissions, and optional non-binding `Notes` — omitting boilerplate scope, project-check, review, and PR scaffolding owned by `/do`'s built-in standing completion ledger.
+A finite acceptance contract produced by `/define` for one change (up to four sections: `## 1. Intent`, optional `## 2. Invariants`, `## 3. Deliverables`, optional `## 4. Assumptions & Notes`) stating the Outcome owed, task-specific Deliverables and sourced hard or revisable working acceptance claims, explicit `Authority:` and declared gate kinds, optional `Check:`/`Evidence:` where non-obvious or source-required, `ASM-*` assumptions/bearer-test omissions, and optional non-binding `Notes` — omitting routine scope, project-check, review, and PR checks owned by `/do`'s built-in standing checks.
 
 **Outcome**:
-The requested result a Manifest owes, for whom and in what circumstances. It is assessed directly as judgment ID `OUTCOME`, in addition to current gates and `/do`'s standing completion ledger. It preserves the source-supported result and hard requirements; operational interpretations stay in working gates. Its assessment method is omitted when obvious and remains revisable unless explicitly required.
+The requested result a Manifest owes, for whom and in what circumstances. It is assessed directly as judgment ID `OUTCOME`, in addition to current gates and `/do`'s built-in standing checks. It preserves the source-supported result and hard requirements; operational interpretations stay in working gates. Its assessment method is omitted when obvious and remains revisable unless explicitly required.
 _Avoid_: Proxy, metric, implementation plan.
 
 **Deliverable**:
@@ -32,7 +32,7 @@ A Manifest entry (`ASM-*`) under `## 4. Assumptions & Notes` recording an unreso
 _Avoid_: Note, caveat.
 
 **Quality Gate**:
-A specialized task-file quality requirement beyond `/do`'s built-in standing completion ledger that `/define` encodes as an acceptance-style gate.
+A specialized task-file quality requirement beyond `/do`'s built-in standing checks that `/define` encodes as an acceptance-style gate.
 
 **Default**:
 A domain practice carried in a specialized `/define` task file (such as `HILLCLIMB`, `MEASURE`, `PERF`, `MARKETING`, `RESEARCH`, or `TECH_DESIGN`) that `/define` encodes as a task-specific gate, plain-language Intent/Invariants override, or non-binding note — with any rule whose violation would be unsafe or irreversible always becoming a Global Invariant so it binds.
@@ -42,7 +42,7 @@ The current size of change a problem is worth — a bound on complexity and surf
 _Avoid_: Estimate, budget, deadline.
 
 **Task File**:
-A per-domain hint file owned by a workflow: `figure-out` task files supply probing fuel, while `/define` task files supply specialized contract rules, plain-language overrides, and domain-specific Quality Gates beyond `/do`'s standing completion ledger.
+A per-domain hint file owned by a workflow: `figure-out` task files supply probing fuel, while `/define` task files supply specialized contract rules, plain-language overrides, and domain-specific Quality Gates beyond `/do`'s built-in standing checks.
 
 **Evidence Ledger**:
 The compact set of load-bearing claims — each carrying provenance and epistemic status — that a figure-out Read rests on.
@@ -157,7 +157,7 @@ The weight class of a prompt line — Spine, mode-specific mechanic, or edge-cas
 _Avoid_: Priority, importance.
 
 **Do/Verify Loop**:
-The execution cycle where `/do` pursues the Outcome, current Manifest gates, and its built-in standing completion ledger (`SCOPE`, whole-tree checks and touched recipes, triggered independent reviews and user journeys, and GitHub PR shipping/proof), revises working claims through evidenced amendment, routes failures or blockers, and finishes only with fresh PASS evidence for the Outcome, every gate, and every triggered standing obligation.
+The execution cycle where `/do` pursues the Outcome, current Manifest gates, and its built-in standing checks (`SCOPE`, whole-tree checks and touched recipes, triggered independent reviews and user journeys, and GitHub PR shipping/proof), revises working claims through evidenced amendment, routes failures or blockers, and finishes only with fresh PASS evidence for the Outcome, every gate, and every triggered standing obligation.
 
 **Hill-climb**:
 A run that improves an existing artifact round after round toward a goal for the people it serves: each round tries changes, measures them with a measure shown good before the first round, and keeps a change only on a confirmed gain, until rounds stop bringing confirmed gains or the requester's limit is reached. It is quick by default and thorough when asked or when the stakes call for it, and it runs through figure-out, define and do as an ordinary Manifest whose gates say what counts as better and when to stop.

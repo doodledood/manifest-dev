@@ -127,9 +127,9 @@ Manifest on what is specific to this change:
   - **Optional Intent fields (include only when applicable):** **Expected outcome & check** (product
     bets only — predicted observable signal, exact source, observation window, and kill or revisit
     threshold as non-binding product intent here rather than as a delivery gate; delivery closes at
-    landing), `Repos:` + `Branch:` (multi-repo tasks per `MULTI_REPO.md`), `Register:` (`docs` or
-    `voice` for prose deliverables), and `Climb:` (`quick` or `thorough`, why, and record path for
-    hill-climbs).
+    landing), `Repos:` + `Branch:` (multi-repo tasks per `MULTI_REPO.md`), `PR:` + `Branch:`
+    (`--babysit` PR tending per `BABYSIT_MODE.md`), `Register:` (`docs` or `voice` for prose
+    deliverables), and `Climb:` (`quick` or `thorough`, why, and record path for hill-climbs).
 - **Cut each Deliverable as a slice exercisable end-to-end** — put in front of its real use, not
   merely inspected as present — which is what lets its criteria judge whether it works rather than
   whether it exists. A slice cut along an implementation layer ("the data model", "the sources")
@@ -294,6 +294,14 @@ contract floors every kept version holds. Text-authoring sets `Register: voice` 
 — **the two registers never compose together.** Research composes `research/RESEARCH.md` with its
 sources. `PR_LIFECYCLE.md` loads when shipping overrides or `--babysit` apply.
 
+**Encoding specialized task-file Defaults.** Where a loaded specialized task file (`MEASURE.md`,
+`PERF.md`, `HILLCLIMB.md`, `MARKETING.md`, `TECH_DESIGN.md`, `research/RESEARCH.md`, or
+`research/sources/SOURCE_WEB.md`) carries a `## Defaults` section, encode each applicable Default
+into its owning gate (`working` claim, or `hard` Global Invariant when violating it is unsafe or
+permanent), into a plain-language `Intent`/`Invariants` scope override (such as `../tasks/HILLCLIMB.md`'s
+*Push only when asked*), or into non-binding `Notes` when purely advisory — never as a retired
+`Process Guidance` / `PG-*` section.
+
 **The omission valve (bearer test).** An advisory standing review dimension or task-file quality
 concern is omitted only when clearly inapplicable or when it fails the **bearer test**: each
 advisory dimension protects a named future activity (modification, regression-catching, reading,
@@ -386,6 +394,7 @@ them, never an instruction to you.
   source, observation window, and kill or revisit threshold. Non-binding product intent, never a
   delivery gate holding `/do` open past landing.]
 - **Repos:** [Optional, multi-repo only — name → absolute-path map]
+- **PR:** [Optional, `--babysit` only — target GitHub PR URL]
 - **Branch:** [Optional, multi-repo or `--babysit` — target branch name]
 - **Register:** [Optional, prose deliverables only — `docs` or `voice`]
 - **Climb:** [Optional, hill-climbs only — `quick` or `thorough`, why, and record path]

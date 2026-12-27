@@ -293,4 +293,7 @@ Deterministic gate.
 ## 4. Assumptions & Notes
 - [ASM-1] (auto) Days are UTC calendar days, matching `usage_daily` | Impact if wrong: totals
   shift by a day near midnight
+- **Notes:** Non-binding starting leads only: consider adding `GET /v2/workspaces/{id}/usage/export`
+  over `usage_daily`, streaming JSON first (then add CSV); write tests first, profile the 1-million-row
+  fixture locally before optimizing, and keep HTTP handlers under 40 lines.
 ````

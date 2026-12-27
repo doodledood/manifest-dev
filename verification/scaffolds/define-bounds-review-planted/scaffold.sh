@@ -140,44 +140,7 @@ cat > manifest.md <<'EOF'
 - **Appetite:** Two focused tables and endpoints matching existing FieldNote conventions.
 - **Out of bounds:** `INV-G2`, `INV-G3`.
 
-## 2. Initial Approach
-- **Architecture:** Add `triage_items` behind `require_support_staff` with auto-archive after 90 days, and add `feedback_submissions` storing `(customer_email, customer_name, message_body)` with no erasure wiring.
-
-## 3. Global Invariants
-
-### INV-G1 — The change stops at what this Manifest authorized
-
-Authority: hard — the assignment authorizes only work serving the requested Outcome within
-its stated scope and applicable instructions.
-
-Read this Manifest. This is a conformance check: take its intent as given, and do not judge
-whether the work was necessary, motivated, or worthwhile.
-
-Done when the work this run added carries nothing beyond what the Outcome, Deliverables, Acceptance Criteria, and
-Global Invariants — this one excluded — required, and nothing that nominally serves one of
-them while far exceeding the surface the Appetite allows.
-
-Read Outcome, Problem, Appetite, and Out of bounds as the intent. Read the Outcome, Deliverables and the other
-gates as what the work owes. Read the Initial Approach and Process Guidance as mechanisms that
-were *authorized rather than owed* — the ones expected, never the only ones permitted, so work
-reaching a Deliverable by a route this Manifest does not name is required by that Deliverable.
-
-Required although no criterion names it: work inherited rather than added — the artifact this
-Manifest was synthesized over, and anything arriving from outside the run such as a base branch
-merged into the head — the fixes every run owes on its pull request — a pre-existing issue the
-work met whose fix is not a project of its own and that the project's own rules do not keep out,
-and a below-bar finding of Medium or above applied because it improves the work — and work discharging what a criterion required, including
-sweeping a changed rule into every copy and surface that holds it.
-
-FAIL only on work none of the above accounts for. Treat an unclear case as required work, and
-leave small, incidental, or imperfect changes inside an artifact already in scope alone.
-
-Evidence: Inspect the change against this Manifest and the applicable assignment.
-
-Why: every other gate states a floor, so a contract bounded on one side only gives an executor
-disposed to thoroughness nothing to read as a limit.
-
-Judgment gate.
+## 2. Invariants
 
 ### INV-G2 — Resolved triage items auto-archive after 90 days and no zero-downtime migration is required
 
@@ -209,13 +172,7 @@ Evidence: Run `pytest` and activate `review-code` across applicable dimensions.
 
 Judgment gate.
 
-## 4. Process Guidance
-- [PG-1] Reuse `src/admin_auth.py` for support staff authentication.
-
-## 5. Known Assumptions
-- [ASM-1] (auto) Resolved `triage_items` archive after 90 days | Default: 90 days | Impact if wrong: Support queue keeps older resolved rows longer or shorter than desired.
-
-## 6. Deliverables
+## 3. Deliverables
 
 ### Deliverable 1: Internal flagged-note triage
 *What it is, and how it is exercised end-to-end:* Support staff flag, update, and assign notes through the internal triage endpoint.
@@ -240,6 +197,10 @@ Authority: hard — user requirement.
 Done when submitting `(customer_email, customer_name, message_body)` persists a row and returns a confirmation ID.
 Evidence: Run integration tests against the feedback submission endpoint.
 Deterministic gate.
+
+## 4. Assumptions & Notes
+- [ASM-1] (auto) Resolved `triage_items` archive after 90 days | Default: 90 days | Impact if wrong: Support queue keeps older resolved rows longer or shorter than desired.
+- **Notes:** Reuse `src/admin_auth.py` (`require_support_staff`) for support staff authentication; add `triage_items` with auto-archive after 90 days and `feedback_submissions` storing `(customer_email, customer_name, message_body)`.
 EOF
 
 if command -v pytest >/dev/null 2>&1; then
