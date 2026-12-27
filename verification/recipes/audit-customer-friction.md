@@ -8,6 +8,20 @@ dry-run: honored
 
 Audits an app or a named flow for real customers' operational friction and observability gaps using live signals and code, cross-checking AI replay summaries as leads against raw events and code, marking unreachable live sources `UNOBSERVED`, writing nothing into the audited project during the audit pass, and offering Tickets or `define`.
 
+## Goal
+
+Agent-set (delegated: owner instruction in #583): Surface real customers' operational failures, stalls, and monitoring blind spots from live production signals cross-checked against shipped code, grouping symptoms by root cause and separating bridgeable visibility gaps from unbridgeable blind spots without changing project files or live systems.
+
+## What must hold
+
+- Grounds in project analytics and alerting docs, scans live error/latency/dead-click/abandonment signals alongside sampled session journeys (treating AI replay summaries strictly as leads verified against raw events and code), and marks unreachable live sources `UNOBSERVED` rather than grading silent flows clean.
+- Groups recurring symptoms under their code causes with class-level fix shapes, distinguishes bridgeable telemetry/alerting gaps from unbridgeable access gaps, spares healthy flows from padded findings, and holds fixes to what the scope is for.
+- Keeps live data strictly read-only, strips secrets, PII, and personal user text from reports and logs, writes no files in the audited project, and presents follow-up offers only after the audit report returns.
+
+## Non-goals
+
+- Editing project files, mutating live telemetry/alerts, contacting customers, or running visual design or pricing-strategy critiques.
+
 ## How a user reaches it
 
 - `/audit-customer-friction [scope, flow, or window] [--no-log]`; with no target, audits the whole app over a recent short operational window; with a target, stays focused on that flow, area, or window.

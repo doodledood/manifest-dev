@@ -1,7 +1,7 @@
 # ADR: Review prompts state what a review owes, and the model chooses how to review
 
 ## Status
-Accepted; amended by 20261215-bounded-cold-principles-critique-and-checkable-gates-surfaces-v40: `setup-project`'s closing check widens to substantive proposals, decisions, plans, and designs as surfaces `v40` while keeping repair-scoped post-fix checks and adding a concrete single-reshape and collision exit, and `review-design`, `review-writing`, and `review-prompt` state the same principles-binding outcome in their own bodies alongside `review-code`; amended by 20261221-review-code-bounds-principles-and-rules-to-covering-cases: `review-code` verifies principle and project-rule coverage against the change and repository evidence before shielding machinery from dimension defaults, omitting non-covering lines from the touched principles list rather than marking them followed; amended by 20261227-lean-standalone-outcome-first-review-code-retiring-bearer-test: collapses `review-code`'s 14 dimension files into 3 standalone outcome-first files (`SKILL.md` + `references/{state-machines,defect-class}.md`), keeps capability-based personal/local exclusion inline in `review-code/SKILL.md`, and moves the 6-row active-host repository context-file table into `setup-project/references/PRINCIPLES_SKILLS.md`; amended by 20261227-step-back-from-bandaids-to-outcomes-and-deprescribe-review-writing: retires the remaining 5-pass `## Review passes` waterfall and copy-editor house-style nit checklist from `review-writing/references/{PROSE-FLOOR-REFERENCE,DOCS-STYLE-REFERENCE}.md` and extends `tests/test_anti_prescription.py` to block review-pass headings
+Accepted; amended by 20261215-bounded-cold-principles-critique-and-checkable-gates-surfaces-v40: `setup-project`'s closing check widens to substantive proposals, decisions, plans, and designs as surfaces `v40` while keeping repair-scoped post-fix checks and adding a concrete single-reshape and collision exit, and `review-design`, `review-writing`, and `review-prompt` state the same principles-binding outcome in their own bodies alongside `review-code`; amended by 20261221-review-code-bounds-principles-and-rules-to-covering-cases: `review-code` verifies principle and project-rule coverage against the change and repository evidence before shielding machinery from dimension defaults, omitting non-covering lines from the touched principles list rather than marking them followed; amended by 20261227-lean-standalone-outcome-first-review-code-retiring-bearer-test: collapses `review-code`'s 14 dimension files into 3 standalone outcome-first files (`SKILL.md` + `references/{state-machines,defect-class}.md`), keeps capability-based personal/local exclusion inline in `review-code/SKILL.md`, and moves the 6-row active-host repository context-file table into `setup-project/references/PRINCIPLES_SKILLS.md`; amended by 20261227-step-back-from-bandaids-to-outcomes-and-deprescribe-review-writing: retires the remaining 5-pass `## Review passes` waterfall and copy-editor house-style nit checklist from `review-writing/references/{PROSE-FLOOR-REFERENCE,DOCS-STYLE-REFERENCE}.md` and extends `tests/test_anti_prescription.py` to block review-pass headings; amended by 20261227-clean-up-do-define-design-audit-holdovers-and-upgrade-15-recipes: retires the finished `#493` temporary closing-line cost-telemetry section (`do/references/LOG.md` → *The closing line* and its pointer in `do/SKILL.md`) while keeping `do`'s single `"context that did not write it"` review intact
 
 ## Area
 Code review
@@ -138,10 +138,9 @@ caught before, and stops once the gates hold, is judged by the `auto`, `do` and 
 recipes' *Evaluation design (outcome-only review)* scenarios.
 
 ## Revisit when
-A moderate `/do` run in the first five on the release carrying this change starts more than four
-reviewer agents, or review and repair still take most of its cost, read in those runs' execution-log
-closing lines and transcripts (the check-back Question Ticket under #493); or a drive in the recipes
-above shows a planted defect the before arm caught going uncaught.
+A moderate `/do` run starts more than four reviewer agents, or review and repair still take most of
+its cost, read in run transcripts (or archived `#493` logs); or a drive in the recipes above shows a
+planted defect the before arm caught going uncaught.
 
 ## Source
 - Issue #492; the owner's ruling of 2026-12-11. Issue #509; the owner's verdict of 2026-12-11.

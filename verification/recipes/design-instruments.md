@@ -6,6 +6,20 @@ covers: claude-plugins/manifest-dev/skills/design/scripts/design-tools.mjs, clau
 
 Two local command-line tools under the design skills: `design-tools.mjs` measures a supplied HTML page or image (and structured observations) and `design-check.mjs` triages an HTML page. Neither fetches, renders for you, or scores quality. The recipe also runs the development-only real-site calibration scripts under `scripts/design-evals/` on made-up data.
 
+## Goal
+
+Agent-set (delegated: owner instruction in #583): Provide honest, self-describing, offline design measurement CLIs (`design-tools.mjs` and `design-check.mjs`) that compute descriptive geometry, visibility, copy, color, image, and structured metrics on caller-supplied local artifacts while reporting exact input schemas and explicit missing-data limits instead of guessing or fetching.
+
+## What must hold
+
+- `design-tools.mjs catalog` and `--help` expose the current interface and exact JSON input field schemas directly from the CLI.
+- All measurement commands operate strictly on local supplied artifacts or stdin (rejecting URLs), run without a browser dependency, and emit structured JSON carrying explicit limits and unmeasured fields rather than fabricating rendered facts.
+- `design-check.mjs` triages supplied HTML cleanly and development calibration scripts run reproducibly on synthetic fixtures.
+
+## Non-goals
+
+- Opening browsers, fetching live URLs, capturing screenshots, or emitting pass/fail aesthetic quality scores.
+
 ## How a user reaches it
 
 - Run directly with `node` from the skill directory.
@@ -18,7 +32,7 @@ Two local command-line tools under the design skills: `design-tools.mjs` measure
 
 ### catalog
 Run: `node claude-plugins/manifest-dev/skills/design/scripts/design-tools.mjs catalog`
-Proves: exit `0`; JSON with `version` and an `instruments` object.
+Proves: exit `0`; JSON with `version`, `instruments`, and `inputSchemas` covering every inspect observation instrument and structured command.
 Check: read
 
 ### inspect

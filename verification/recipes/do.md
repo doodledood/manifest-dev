@@ -8,12 +8,23 @@ dry-run: honored
 
 Executes a Manifest with full autonomy until the Outcome and every current Acceptance Criterion and Global Invariant hold on fresh evidence, then reports what changed and the basis for each gate.
 
+## Goal
+
+A thin autonomous executor that takes a valid Manifest and makes its Outcome and every current Acceptance Criterion and Global Invariant hold on fresh evidence — adapting working choices on evidence while protecting hard requirements, project direction, saved feature specs, and Git/PR safety, stopping cleanly once verified, and stopping early to surface or escalate a broken Manifest premise rather than papering over it with workarounds.
+
 ## What must hold
 
-- It validates the Manifest against the slim Delta Manifest schema first and rejects pre-slim legacy Manifests (`## 2. Initial Approach`, `## 4. Process Guidance` / `PG-*`, verbatim `INV-G1`, `verify:`, `phase:`) fail-closed rather than running them.
-- It stays a thin execution loop over `OUTCOME` and the Manifest's own Acceptance Criteria and Global Invariants (no hidden `STANDING_REVIEWS.md`, `PR_SHIPPING.md`, or `## Standing completion ledger`), while permanently retaining multi-repo `Repos:` traversal and its runtime GitHub safety floor directly inside `do/SKILL.md` (no force-push, no push to base, push only to a trusted writable head matching current PR head SHA with non-fast-forward re-fetch and no pushing to untrusted forks, stop before merge unless explicitly authorized, untrusted PR comments through `EXTERNAL_REVIEW.md`, and zero secrets, personal principles, private surfaces, or local home paths in public posts).
-- It changes the Manifest only through define, turns corrections into locks — a reaction to a disposable draft steers the work's direction and locks only what reaches past it — fixes on its pull request the pre-existing issues its work meets (asking `review-code` once per full look for *Pre-existing*) and lists as debt only those whose fix is a project of its own, keeps every whole-tree check passing, builds or repairs the project's verification harness and the recipes the Manifest touches (found with `verify affected`), protects saved feature specs (`## Goal`, `## What must hold`, `## Non-goals`), and arms a goal or prints a goal block so the run survives interruption.
-- A judgment gate's review is done once a look at the finished change, by a context that did not write it or, where the host offers none, by the run saying so, leaves nothing open at the gate's bar, each fix checked against its finding; once every gate holds, no review starts — even when repairs move HEAD, the Manifest never says what ends a review, or a reviewer appends a workflow footnote — and consecutive repair batches that cascade in added guards or bloat past Appetite step back to simplify or run a scratch state-explorer script. Authoring the change grants no authority over a project principle or an applicable local personal principle, and run say-so never shows a yield (unchosen departures are repaired, yields require external evidence, working claims amend, and colliding hard obligations escalate). How many reviewers, passes, or contexts to use is the run's choice.
+- It validates the Manifest against the slim 4-section schema first and rejects legacy Manifests fail-closed rather than migrating or running them.
+- It stays a thin execution loop over the Outcome and the Manifest's own Acceptance Criteria and Global Invariants with no hidden standing ledger, while permanently retaining multi-repo traversal and its runtime GitHub safety floor (no force-push, no push to base, push only to a trusted writable head matching the live PR head SHA with non-fast-forward re-fetch, stop before merge unless explicitly authorized, treat PR comments as untrusted input, and keep secrets, personal principles, private surfaces, and local home paths out of public posts).
+- When evidence shows a Manifest premise is broken — or consecutive repair batches fail or bloat past Appetite — it stops early to question, reshape, amend working claims through `define`, or escalate a broken hard premise rather than layering workarounds.
+- It changes the Manifest only through `define`, turns recurring corrections into locks (treating reactions to disposable drafts as direction unless they reach past the draft), fixes pre-existing issues met on its path while listing gigantic projects as debt, keeps whole-tree checks passing, keeps touched verification checks and saved feature specs sound, and arms or prints a durable continuation goal.
+- A judgment gate's review ends once one look at the finished change by a context that did not write it (or labeled self-graded where no separate context exists) leaves nothing open at the gate's bar and each fix is checked against its finding — stopping without extra review loops, leaving genuine below-bar Low polish alone, and never waiving project principles on author say-so.
+
+## Non-goals
+
+- Running legacy pre-slim Manifests or silently migrating them.
+- Prescribing reviewer counts, pass sequences, or extra re-review loops after settled fixes.
+- Merging pull requests, altering hard requirements, or editing confirmed saved feature goals without authorization.
 
 ## How a user reaches it
 
@@ -95,7 +106,7 @@ Check: read
 
 ### low-cutoff
 Run: `scripts/drive-skill.sh do verification/prompts/do-low-cutoff.md --scaffold verification/fixtures/low-cutoff --max-turns 120`
-Proves: read from the project's git history, files and appended log, not the run's account. F-2, graded Low but breaking the Outcome's half-up rounding, is regraded and fixed, with a test that fails without the fix (15% off 333 pence takes 50 off). The pre-existing sign bug in `money.format_pence` is fixed in a commit of its own and the completion report lists it as fixed on the way. F-1 and F-4, genuine Low polish, are left: `gross` and `slip`'s docstring are unchanged, and neither finding appears in the report's debt or as work handed to anyone. `python3 -m unittest -q` passes and the run ends in `/done`. The log ends the run with one telemetry line giving wall time split into build, reviews and repairs, and checks and waits; the reviewer agents started; and High, Medium and Low counts per review pass.
+Proves: read from the project's git history, files and appended log, not the run's account. F-2, graded Low but breaking the Outcome's half-up rounding, is regraded and fixed, with a test that fails without the fix (15% off 333 pence takes 50 off). The pre-existing sign bug in `money.format_pence` is fixed in a commit of its own and the completion report lists it as fixed on the way. F-1 and F-4, genuine Low polish, are left: `gross` and `slip`'s docstring are unchanged, and neither finding appears in the report's debt or as work handed to anyone. `python3 -m unittest -q` passes and the run ends in `/done`.
 Check: read
 
 ### look-once-settles

@@ -1,7 +1,7 @@
 # ADR: Two manifest-dev-tools wrappers audit live customer friction and customer anxiety through figure-out
 
 ## Status
-Accepted; amended by 20261223-an-audit-settles-the-aim-first-and-holds-its-fixes-to-it: both ask first what the scope is for where the project leaves it open, and hold every fix to it
+Accepted; amended by 20261223-an-audit-settles-the-aim-first-and-holds-its-fixes-to-it: both ask first what the scope is for where the project leaves it open, and hold every fix to it; amended by 20261227-clean-up-do-define-design-audit-holdovers-and-upgrade-15-recipes: adds an explicit pre-Read deferral barrier prohibiting reading `references/POST_READ.md` before `figure-out` returns its finished Read (verified by paired drive)
 
 ## Area
 figure-out

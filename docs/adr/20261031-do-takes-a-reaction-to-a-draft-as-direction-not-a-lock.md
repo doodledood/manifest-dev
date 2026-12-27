@@ -1,7 +1,7 @@
 # ADR: /do takes a reaction to a draft as direction, captures it, and locks only what reaches past it
 
 ## Status
-Accepted
+Accepted; amended by 20261227-clean-up-do-define-design-audit-holdovers-and-upgrade-15-recipes: moves `## A reaction to a draft` (with all clauses and examples) from `do/references/HARVEST.md` into `do/references/DISPOSABLE_DRAFT.md`, keeping a short pointer in `HARVEST.md` and updating `do/references/TASTE_ON_REVERSAL.md` so routine `/do` runs load no rare draft-reaction bulk
 
 ## Area
 do
@@ -91,8 +91,8 @@ design step tells the design skill not to run its optional measuring instruments
 ## Enforced by
 partly — `tests/test_drafts_are_unverified.py` (`test_do_keeps_the_draft_throwaway_and_makes_the_decision_durable`,
 `test_do_reads_the_draft_rule_when_a_reaction_arrives`,
-`test_harvest_takes_a_reaction_to_a_draft_as_direction_and_captures_it`,
-`test_harvest_gives_an_example_of_each_case`,
+`test_disposable_draft_takes_a_reaction_to_a_draft_as_direction_and_captures_it`,
+`test_disposable_draft_gives_an_example_of_each_case`,
 `test_figure_out_and_define_do_not_take_a_draft_reaction_as_taste`) pins the rule's lines; how a run
 routes a given reaction stays judgment, which the `do` recipe's `draft-reaction` drive covers.
 

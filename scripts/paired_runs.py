@@ -61,7 +61,8 @@ What the original heuristic counted (verification/recipes/auto.md → *Paired co
   model calls in that window give its tokens. What follows the last commit is reported apart.
 - **Specification words**: the newest `manifest-*.md` the run wrote under `records/`.
 - **Closing line**: the last `Cost: wall …` line `/do` wrote to its execution log
-  (`do/references/LOG.md` → *The closing line*), read from the newest Markdown file under
+  (historical pre-17.5.0 `do/references/LOG.md` closing-line format, retired once #493 completed),
+  read from the newest Markdown file under
   `records/` or at the top of `project/` that holds one, beside the counts the transcript shows for
   the same run. A tool request is not confirmation that a reviewer started.
 """

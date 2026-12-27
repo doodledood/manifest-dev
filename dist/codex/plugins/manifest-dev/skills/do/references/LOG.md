@@ -58,31 +58,6 @@ Record what the finished state will not reconstruct on its own:
   its own.
 - **Operational steps** — retriggers, waits and environment actions.
 
-## The closing line
-
-The append that records how the run ended, on whichever path, ends with one line of what the run
-cost, so cuts to review cost can be judged from real runs:
-
-`Cost: wall <total> = build <t> + reviews and repairs <t> + checks and waits <t>; reviewer agents
-started <n>; findings by pass: <gate> H<n> M<n> L<n>, …`
-
-- **Wall time** runs from the log's first entry for this run to the closing append. Time spent
-  running the project's checks — tests, lint, types, build — or waiting on something outside the
-  run is checks and waits, wherever it falls; the rest before the first review is build, and the
-  rest from it on is reviews and repairs.
-  This allocation is a phase estimate. A reference read proves no review and the
-  first review need not end construction. Keep separately observed work, overlapping
-  intervals and child usage distinct from that split. Use `unknown` for missing data.
-- **Reviewer agents started** counts the separate contexts the run started for reviews; a review
-  run inline adds none.
-- **Findings by pass** gives one entry per review pass, in order, with the High, Medium and Low
-  counts it returned, the pre-existing issues it
-  reported included; a Critical counts as High.
-
-Every number comes from what the run already holds — the entries' times, the commands it ran, the
-review reports it read — and the line goes into that same append, with no model turn of its own. A
-number the run cannot recover is written `unknown`, never estimated.
-
 ## A changed Manifest
 
 `define` rewrites the Manifest in place and the Manifest carries no version, so the log is what

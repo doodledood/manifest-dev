@@ -100,52 +100,15 @@ entry followed, or that none applied.
 
 Choose solutions that make the outcome durable and the next change easier to get right; the initial plan is yours to change. A disposable draft is the exception: a throwaway rendering, such as one page with fake data, made only so a person can react to what they cannot yet put into words, which a Deliverable may ask for; read `references/DISPOSABLE_DRAFT.md` before making one or doing work that depends on the choice one poses. Appetite — the size of change the problem is worth — may be revised by amendment (*Amendments*), never to excuse excess already produced. The Outcome, hard exclusions, hard requirements and permissions stay fixed without authorization from their source, and absence from an exclusion list authorizes nothing unrelated beyond the fixes *What holds for every gate* asks of every run.
 
-An obligation is blocked only when no authorized path remains after investigating credible alternatives: it needs knowledge, access or authority the run lacks, or a change to the Outcome or a hard requirement. A failed approach is yours to redesign rather than repeat; track related repairs by the underlying promise they try to satisfy, across finding IDs and commits. Keep that promise, its source in the accepted contract, attempted repairs and their outcomes in the execution log or checkpoint notes. When two repairs on that promise have failed — or when two consecutive repair batches on the same
-area introduce new defects in what those repairs added or materially expand the solution beyond the
-Manifest's initial shape and Appetite — test the premise against the contract, Appetite and scope
-before a third: determine whether the promise is actually owed and whether stepping back to
-simplify, reshape, or model the interactions (such as state transitions with a scratch
-state-explorer script) meets it better than layering on another workaround, without waiving any
-binding defect. A repair's commit wording does not strengthen acceptance. Preserve the Outcome and hard promises; correct a mistaken working claim through amendment. Overall plan approval does not make an agent's choice hard. A false hard premise follows the blocker rule. Where there is always one more thing to try, evidence, never a count of tries, says when a gate is out of reach: a measured limiter that every remaining authorized option leaves in place, recent attempts that no longer move the result beyond its run-to-run noise, or two gates where repairing one fails the other. The burden of proof is the run's: the limiter measured rather than guessed, and credible, materially different authorized approaches tried or ruled out by demonstrated evidence. A limiter may rule out a family of options without implementing each hypothetical variant; a plausible redesign, replacement or other approach that could evade it remains actionable. Difficulty, cost, a flat result from one approach or a retry count does not establish futility. Until credible alternatives are resolved, the gate is not out of reach and the work goes on. Any of these, so earned, makes it blocked when it needs a change to the Outcome or a hard requirement; its blocker names the best result reached, the limiter, the attempts made and the requirement change that would unblock it, and the bar stays as written. Surface a blocker promptly with its evidence and the intervention it needs, then continue useful independent work that does not guess the blocked decision; invoke `/escalate` only when no useful independent work remains (*How a run ends*, below). An external process still running is a wait, never completion.
+An obligation is blocked only when no authorized path remains after investigating credible alternatives: it needs knowledge, access or authority the run lacks, or a change to the Outcome or a hard requirement. A failed approach is yours to redesign rather than repeat, and when evidence shows a broken Manifest premise, stop early to surface or escalate that broken premise rather than papering over it with workarounds. Track related repairs by the underlying promise they try to satisfy, across finding IDs and commits — keeping that promise, its source in the accepted contract, attempted repairs and their outcomes in the execution log or checkpoint notes. When two repairs on that promise have failed — or when two consecutive repair batches on the same area introduce new defects in what those repairs added or materially expand the solution beyond the Manifest's initial shape and Appetite — test the premise against the contract, Appetite and scope before a third: determine whether the promise is actually owed and whether stepping back to simplify, reshape, or model the interactions (such as state transitions with a scratch state-explorer script) meets it better than layering on another workaround, without waiving any binding defect. A repair's commit wording does not strengthen acceptance, and overall plan approval never makes an agent's choice hard. Preserve the Outcome and hard promises; correct a mistaken working claim through amendment, and escalate a false hard premise as a blocker. Evidence — never difficulty, cost, a flat result from one approach, or a retry count — shows when a gate is out of reach: a measured limiter every remaining authorized option leaves in place (ruling out a family of options without testing every variant while keeping plausible redesigns actionable), recent attempts no longer moving past run-to-run noise, or two gates where repairing one fails the other. When a gate is so earned blocked because it needs a change to the Outcome or a hard requirement, keep the bar as written and report the best result reached, the limiter, the attempts made and the requirement change that would unblock it; continue useful independent work that does not guess the blocked decision, invoking `/escalate` only when none remains (*How a run ends*, below). An external process still running is a wait, never completion.
 
 ## Amendments
 
-Invoke `define` with the Manifest path to amend working claims, evidence methods, the plan,
-settled assumptions or Appetite within your authority, or to encode authorized steering.
-Pass the evidence: what the old interpretation got wrong, why the replacement better serves
-the unchanged Outcome and hard requirements, and which prior results no longer apply.
-A failed check or difficulty alone does not justify revision. A hard claim's missing or
-outdated rationale is grounds to ask its owner, not permission to weaken it. Evidence methods
-are working choices unless a hard claim explicitly requires that method. Keep the amendment
-unattended and report material changes; this is correction of the agreement's implementation,
-not permission to waive its result. Revise
-Appetite only when the benefit to the requested outcome justifies the added
-complexity and maintenance; the revision names both and applies before broader
-work starts. Never amend directly or change the Outcome or a hard requirement without its
-source's authorization. Unclear authority must be resolved from the source before revision;
-if the needed decision is unavailable, report the boundary and continue independent work.
+Invoke `define` with the Manifest path to amend working claims, evidence methods, the plan, settled assumptions or Appetite within your authority, or to encode authorized steering — passing what the old interpretation got wrong, why the replacement better serves the unchanged Outcome and hard requirements, and which prior results no longer apply. Never amend directly, weaken a hard requirement without source authorization (a missing or outdated rationale is grounds to ask its owner, not weaken it), or revise on difficulty alone; evidence methods stay working unless a hard claim requires one, and Appetite revisions name the outcome benefit and added complexity before broader work starts. Keep amendments unattended and report material changes. Unclear authority must be resolved from its source first; if unavailable, report the boundary and continue independent work.
 
-Wait for active gate evaluations to finish before amending. If an amendment races
-an evaluation, discard that evaluation's verdicts and evaluate the amended file.
-When the execution log is kept, mark the amendment pending there before invoking `define` and
-close it after the re-read, as `references/LOG.md` → *A changed Manifest* says.
-Re-read the amended Manifest. Re-verify every gate whose criteria, subject, or
-interpretation changed, including the Outcome assessment where affected; keep other
-evidence only while it remains valid. A gate's criteria are its text and every Manifest section
-its claim reads, so any gate reading the whole Manifest (such as a scope ceiling)
-re-verifies after every amendment. Report material amendments on every terminal
-path and record them in the execution log when kept.
+Wait for active gate evaluations to finish before amending; if an amendment races an evaluation, discard that evaluation's verdicts and evaluate the amended file. When the execution log is kept, mark the amendment pending there before invoking `define` and close it after the re-read (`references/LOG.md` → *A changed Manifest*). Re-read the amended Manifest and re-verify every gate whose criteria, subject, or interpretation changed, including the Outcome assessment where affected; keep other still-valid evidence. A gate's criteria are its text and every Manifest section its claim reads, so any gate reading the whole Manifest (such as a scope ceiling) re-verifies after every amendment. Report material amendments on every terminal path and in the log when kept.
 
-Another run, or a person through `define`, can change the same Manifest while this run works, and
-the last write wins. Hash the Manifest each time you read it. Before amending and before reporting
-completion, hash it again; when the hash differs from the one this run last read or wrote, re-read
-the Manifest and treat as unverified each gate whose criteria changed or can no longer be shown
-unchanged. The file as it now reads is the contract: an amendment of this run's that it no longer
-carries stays out, since a person reverting it and a write from an older copy look the same. Name
-each such amendment, with its evidence, in the terminal report and in the execution log when kept;
-amend that gate again only on evidence the dropped amendment did not rest on. Where a gate it
-changed cannot hold as it now reads, that is a blocker for the person: name the dropped amendment
-and its evidence, ask whether to make it again, and continue independent work.
+Another run or person can update the same Manifest while this run works, and the last write wins. Hash the Manifest each time you read it. Before amending and before reporting completion, hash it again; when the hash differs from the one this run last read or wrote, re-read the Manifest and treat as unverified each gate whose criteria changed or can no longer be shown unchanged. The file as it now reads is the contract: an amendment of this run's that it no longer carries stays out, named with its evidence in the terminal report and log, and amend that gate again only on evidence the dropped amendment did not rest on. Where a gate it changed cannot hold as it now reads, that is a blocker for the person: name the dropped amendment and its evidence, ask whether to make it again, and continue independent work.
 
 ## Continuation
 
@@ -360,8 +323,7 @@ When external review feedback arrives, directly or through `check-pr`, load
 
 **How a run ends.** A run ends on one of four paths, and each one's report carries the decisions,
 departures and amendments the sections above ask to be reported, the debt `references/HARVEST.md`
-lists, and the execution log's path when one is kept. Where the log is kept, the append that records
-the end carries its closing line (`references/LOG.md` → *The closing line*).
+lists, and the execution log's path when one is kept.
 
 - **Completion** — the Outcome and every current gate have fresh PASS evidence and the bounded
   mandatory build work above is settled: invoke `done` with the Manifest path, that evidence and

@@ -226,3 +226,18 @@ def test_a_merged_pull_request_ends_the_run_without_escalation() -> None:
         assert "not one to hand off" not in text, path
     for path, text in flat("define/references/BABYSIT_MODE.md"):
         assert "A PR a person merged mid-/do is no blocker either" in text, path
+
+
+# Holds in part docs/adr/20261227-clean-up-do-define-design-audit-holdovers-and-upgrade-15-recipes.md.
+def test_do_retired_cost_closing_line_and_repo_specific_drive_prose() -> None:
+    for path, text in flat("do/references/LOG.md"):
+        assert "## The closing line" not in text, path
+        assert "Cost: wall" not in text, path
+    for path, text in flat("do/SKILL.md"):
+        assert "*The closing line*" not in text, path
+        assert "broken Manifest premise" in text, path
+    for path, text in flat("do/references/VERIFICATION.md"):
+        assert "native plugin registration" not in text, path
+        assert "copied resources and scratch project" not in text, path
+        assert "Agent-driven recipes:" in text, path
+        assert "warn and ask the user before falling back" in text, path

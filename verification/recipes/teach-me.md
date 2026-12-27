@@ -8,6 +8,20 @@ dry-run: honored
 
 Teaches the user a body of work — this session's changes, a pull request, a decision record, a topic — stage by stage, confirming understanding before moving on.
 
+## Goal
+
+Agent-set (delegated: owner instruction in #583): Help a learner genuinely understand a body of work — the problem, the chosen solution, why it was built that way, and why it matters — by gauging where they are first and teaching incrementally, checking mastery before advancing rather than dumping a wall of explanation upfront.
+
+## What must hold
+
+- Starts by gauging the learner's current understanding on the topic before launching into explanations, keeping open concepts visible.
+- Teaches stage by stage in plain language grounded in the actual changes, pull request, or decision record, confirming understanding before moving to the next stage.
+- Leaves project files untouched while teaching.
+
+## Non-goals
+
+- Dumping a complete lecture in one message, glossing over the reasoning behind trade-offs, or editing project files.
+
 ## How a user reaches it
 
 - `/teach-me [topic]`; with no argument it teaches the current session's changes.

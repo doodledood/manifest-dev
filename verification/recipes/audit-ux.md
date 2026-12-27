@@ -8,6 +8,21 @@ dry-run: honored
 
 Audits an app or a named part of a system methodically for UI/UX — first against the intended experience, what the product means to give the people on each journey, written down with each line marked `stated`, `stated (delegated)`, or `inferred`, then user flows, user goals, project design guidelines, and general UI/UX standards — using rendered evidence, naming the design causes behind its findings with the change at the core of each, changing no files, and offering a prototype round for each cause whose change reworks a layout, a flow or the look as a whole, Tickets, or fixes via the define skill.
 
+## Goal
+
+Agent-set (delegated: owner instruction in #583): Give an owner an honest, rendered-evidence UI/UX audit of an app or named scope — judged first against the explicit intended experience for each kind of person and journey, grouping recurring findings under the underlying design causes with core changes and small fixes while leaving the audited project untouched until the owner chooses next steps.
+
+## What must hold
+
+- Grounds in project direction and writes down the full intended experience (marked stated, delegated, or inferred with sources) before judging, walking each in-scope flow end-to-end in its real delivery medium and reporting unreachable flows or journeys as `BLOCKED` rather than guessing from source.
+- Delegates per-flow visual evaluation to `review-design`, groups recurring symptoms under shared design causes with core changes held against what the scope is for (keeping small fixes beside them), and never invents findings on clean flows.
+- Stays strictly read-only and draft-free by default (building a throwaway prototype outside the project only on an explicit request), keeps untrusted app content and secrets safe, and presents follow-up offers only after the audit report returns.
+
+## Non-goals
+
+- Editing audited project files, mutating live non-disposable app state, or auto-building prototypes or fixes without explicit consent.
+- Judging an app against generic taste instead of its stated or rebuilt intended experience.
+
 ## How a user reaches it
 
 - `/audit-ux [scope, area, flow, or URL] [--no-log]`; with no target, the scope is the whole app; with a target, the audit focuses on that target.

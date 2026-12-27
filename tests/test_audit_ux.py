@@ -41,6 +41,21 @@ def _split_brief(text: str) -> str:
     return text.split(marker, 1)[1]
 
 
+def _brief_bullet(brief: str, heading: str) -> str:
+    """Return one top-level `> - **heading**` bullet (including nested sub-bullets), flattened."""
+    pattern = re.compile(
+        rf"^> - {re.escape(heading)}.*?(?=^> - \*\*|\n\n|\Z)",
+        re.MULTILINE | re.DOTALL,
+    )
+    match = pattern.search(brief)
+    assert match, f"the brief must include {heading}"
+    lines = [
+        re.sub(r"^>\s*(?:-\s+)?", "", line).strip()
+        for line in match.group(0).splitlines()
+    ]
+    return " ".join(part for part in lines if part)
+
+
 # Holds docs/adr/20261129-a-tools-wrapper-audits-an-apps-ui-and-ux.md and in part
 # docs/adr/20261225-audit-ux-honors-explicit-prototype-requests-while-staying-draft-free-by-default.md.
 def test_wrapper_runs_autonomous_figure_out_with_docs_off_and_forwards_no_log() -> None:
@@ -141,11 +156,7 @@ def test_wrapper_covers_whole_app_and_focused_scope_and_offers_tickets_or_define
 # Holds docs/adr/20261205-a-ux-audit-names-the-design-causes-behind-its-findings-and-proposes-the-change-at-their-core.md.
 def test_brief_names_design_causes_with_the_change_at_their_core() -> None:
     brief = _split_brief(WRAPPER.read_text(encoding="utf-8"))
-    step = re.search(r"\*\*Find the causes, as a designer would\.\*\*[^\n]*", brief)
-    assert (
-        step
-    ), "the brief must have a step that finds the design causes behind findings"
-    cause_step = step.group(0)
+    cause_step = _brief_bullet(brief, "**Find the causes, as a designer would.**")
     for clause, why in (
         (
             "look for the design decisions behind them, the way you would look for the cause behind a class of bugs",
@@ -181,9 +192,7 @@ def test_brief_names_design_causes_with_the_change_at_their_core() -> None:
         ),
     ):
         assert clause in cause_step, f"the cause step must keep: {why}"
-    core = re.search(r"\*\*Propose the change at each cause's core\.\*\*[^\n]*", brief)
-    assert core, "the brief must have a step proposing each cause's core change"
-    core_step = core.group(0)
+    core_step = _brief_bullet(brief, "**Propose the change at each cause's core.**")
     for clause, why in (
         ("propose the change that removes it", "each cause gets its core change"),
         (
@@ -217,9 +226,7 @@ def test_untrusted_bound_covers_the_earlier_rounds_the_cause_step_reads() -> Non
 
 def test_report_puts_causes_after_coverage_and_keeps_small_fixes() -> None:
     brief = _split_brief(WRAPPER.read_text(encoding="utf-8"))
-    synth = re.search(r"\*\*Synthesize and rank\.\*\*[^\n]*", brief)
-    assert synth, "the brief must have a synthesis step"
-    text = synth.group(0)
+    text = _brief_bullet(brief, "**Synthesize and rank.**")
     conclusion, coverage, causes, rest = (
         text.find("Under the read's conclusion and its before-and-after"),
         text.find("give a coverage table"),
@@ -240,15 +247,24 @@ def test_report_puts_causes_after_coverage_and_keeps_small_fixes() -> None:
     ), "an audit with no shared cause reports none"
 
 
-# Holds docs/adr/20261205-a-ux-audit-names-the-design-causes-behind-its-findings-and-proposes-the-change-at-their-core.md.
+# Holds docs/adr/20261205-a-ux-audit-names-the-design-causes-behind-its-findings-and-proposes-the-change-at-their-core.md
+# and in part docs/adr/20261227-clean-up-do-define-design-audit-holdovers-and-upgrade-15-recipes.md.
 def test_offers_a_prototype_round_for_a_layout_flow_or_look_cause_and_hands_the_decision_to_ticket_up() -> (
     None
 ):
-    brief = _split_brief(WRAPPER.read_text(encoding="utf-8"))
+    wrapper = WRAPPER.read_text(encoding="utf-8")
+    assert (
+        "Do NOT read `references/POST_READ.md` before `figure-out` finishes and returns its Read"
+        in wrapper
+    ), "audit-ux must enforce an upfront pre-Read deferral barrier on references/POST_READ.md"
+    brief = _split_brief(wrapper)
     marker = "\n\nWhen `figure-out` returns its read"
     assert marker in brief, "the wrapper must say what follows the read"
     trigger = brief.split(marker, 1)[1]
     assert "references/POST_READ.md" in trigger
+    assert (
+        "(never beforehand)" in trigger
+    ), "audit-ux post-read trigger must reinforce never reading POST_READ.md beforehand"
     offers = " ".join(POST_READ.read_text(encoding="utf-8").split())
     for clause, why in (
         (

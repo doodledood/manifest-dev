@@ -821,6 +821,100 @@ test("shipped runtime contains no browser acquisition dependency", async () => {
   assert(!catalog.other.includes("print"));
 });
 
+test("catalog and --help emit accurate JSON input field schemas matching runtime validators", async () => {
+  const catalog = observation(["catalog"]);
+  assert.equal(typeof catalog.inputSchemas, "object");
+  for (const name of Object.keys(catalog.instruments)) {
+    if (name === "image") continue;
+    assert.equal(
+      typeof catalog.inputSchemas.inspect.observations.instruments[name],
+      "string",
+      `missing catalog inputSchema for inspect instrument ${name}`,
+    );
+  }
+  for (const name of catalog.structured) {
+    assert.equal(
+      typeof catalog.inputSchemas.structured[name],
+      "string",
+      `missing catalog inputSchema for structured command ${name}`,
+    );
+  }
+  // Verify exact nesting/optionality of documented schemas against runtime behavior.
+  const dataSchema = catalog.inputSchemas.structured.data;
+  assert(dataSchema.includes("axis?:[min,max]"));
+  assert(dataSchema.includes("axisPx?:[start,end]"));
+  assert(
+    dataSchema.includes(
+      "proportional?:{kind:'length'|'area'|'count', observedQuantity?:'amount'|'radius'",
+    ),
+  );
+  assert(dataSchema.includes("referenceValue>0, referenceAmount>0"));
+  assert(dataSchema.indexOf("proportional?:{") < dataSchema.lastIndexOf("}]}"));
+  assert(catalog.inputSchemas.structured.survey.includes("axis?:string"));
+  assert(catalog.inputSchemas.inspect.observations.plan.includes("links?:"));
+  assert(catalog.inputSchemas.inspect.observations.plan.includes("axis?:"));
+  const colorSchema = catalog.inputSchemas.inspect.observations.instruments.color;
+  assert(colorSchema.includes("fontSize?") && colorSchema.includes("weight?"));
+  assert(colorSchema.includes("backgrounds:['rgb(...)|rgba(...)']"));
+
+  // Execute payloads matching those exact documented shapes end-to-end through the CLI.
+  const dataFile = await json("schema-data.json", {
+    series: [
+      {
+        id: "bubbles",
+        source: [10, 40],
+        display: [10, 40],
+        proportional: {
+          kind: "area",
+          observedQuantity: "radius",
+          referenceValue: 10,
+          referenceAmount: 10,
+          marks: [{ value: 40, amount: 20 }],
+        },
+      },
+    ],
+  });
+  const dataReport = observation(["data", dataFile]);
+  assert.equal(dataReport.observations.data[0].proportional.kind, "area");
+  assert.equal(dataReport.observations.data[0].proportional.marks[0].error, 0);
+
+  const surveyFile = await json("schema-survey.json", {
+    minimum: 1,
+    maximum: 5,
+    items: [{ id: "q1" }],
+    responses: [{ q1: 4 }],
+  });
+  const surveyReport = observation(["survey", surveyFile]);
+  assert.equal(surveyReport.observations.survey.items[0].axis, null);
+
+  const colorFile = await json("schema-color.json", {
+    nodes: [
+      {
+        id: "h1",
+        text: "Title",
+        color: "rgb(0, 0, 0)",
+        backgrounds: ["rgba(255, 255, 255, 1)"],
+        paintEffects: [],
+        fontSize: 24,
+        weight: 700,
+      },
+    ],
+  });
+  const colorReport = observation(["inspect", colorFile, "--tools", "color"]);
+  assert.equal(colorReport.observations.color.measured[0].largeText, true);
+
+  const helpOut = run(["--help"]);
+  assert.equal(helpOut.status, 0, helpOut.stderr);
+  assert(helpOut.stdout.includes("JSON input field schemas"));
+  assert(helpOut.stdout.includes("proportional?:{kind,observedQuantity?,referenceValue,referenceAmount,marks}"));
+  for (const name of [...Object.keys(catalog.instruments), ...catalog.structured]) {
+    assert(
+      helpOut.stdout.includes(`${name}:`),
+      `--help missing schema entry for ${name}`,
+    );
+  }
+});
+
 test("HTML candidates distinguish option/value text from labels and image-link alternatives", async () => {
   const path = await fixture(
     "source-name-evidence.html",

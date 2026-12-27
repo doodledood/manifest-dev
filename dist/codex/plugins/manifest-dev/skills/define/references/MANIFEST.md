@@ -79,10 +79,9 @@ permanent feature spec or direction record.
 
 The Manifest is the single complete contract of everything that would make its owner reject the
 finished work — encoded in compact, falsifiable outcome gates with no hidden executor ledger behind
-it. Keep the slim 4-section schema (`## 1. Intent`, optional `## 2. Invariants`, `## 3. Deliverables`,
-optional `## 4. Assumptions & Notes`) with explicit `Authority:` and `Judgment gate.` /
-`Deterministic gate.` on every gate; keep each gate concise and outcome-first rather than pasting
-dimension matrices or boilerplate walls.
+it. Use the slim 4-section schema (`## 1. Intent`, optional `## 2. Invariants`,
+`## 3. Deliverables`, optional `## 4. Assumptions & Notes`) with each gate's schema rules below;
+keep gates concise and outcome-first rather than pasting dimension matrices or boilerplate walls.
 
 Encode these compact universal rejection bars directly in the Manifest whenever they apply to what
 the change touches (skipping them on a pure disposable draft kept outside project files, or
@@ -226,11 +225,13 @@ narrowing/omitting a bar when an explicit scope override or project rule/Taste d
     `Check:`/`Evidence:` stays a working method.
   - Every gate ends with `Judgment gate.` or `Deterministic gate.` — never inferred. A gate mixing
     a command with a judgment is a `Judgment gate.`.
-- **Bind the outcome, not the mechanism:** if the executor met the intent a better way and the gate
-  would still go false, it is pinning a means — raise it until it isn't, stopping at what the work
-  leaves behind can judge. Whatever the person deliberately chose or has not let go of stays bound,
-  with its Authority stating it was chosen. A rough aim stays a rough aim (settle it in interview,
-  invent no numbers).
+- **Bind the outcome, not the mechanism:** state what the finished result must achieve and what
+  would make its owner reject it — never prescribe unasked implementation steps, internal
+  architecture, file layouts, or test/review "how" that neither the user nor a hard source
+  requires. If the executor met the intent a better way and the gate would still go false, it is
+  pinning a means — raise it until it isn't, stopping at what the work leaves behind can judge.
+  Whatever the person deliberately chose or has not let go of stays bound, with its Authority
+  stating it was chosen. A rough aim stays a rough aim (settle it in interview, invent no numbers).
 - **Range over the region, not an inventory:** where the criterion is *no X anywhere in R*, make
   the evaluator enumerate R and derive instances. Where exhaustive observation is infeasible, name
   a closed coverage set with its source and limits. Check that all gates hold together within the
@@ -414,16 +415,13 @@ or plain-language scope override applies.*
 
 ### INV-G1 — [Title: the headline requirement, summarized and never extended]
 
-Authority: [hard — the actual user requirement or applicable rule with its source; or working — the
-agent's operational interpretation and the outcome it serves; or both marked part by part.]
+Authority: [hard — source obligation; or working — interpretation and outcome served; or marked part by part.]
 
-[Body: the falsifiable claim and threshold. Include any source-required method here.]
+[Body: falsifiable claim, threshold, and any source-required method.]
 
-Check: [Optional — omit when obvious from the claim; include only for a source-required check,
-non-obvious proof seam, non-branch-diff `Subject:`, or specific reference artifact. For a review
-gate, what to review, never how the review runs. Working unless required in the hard claim.]
+Check: [Optional — non-obvious seam, `Subject:`, or required method. For a review gate, what to review, never how the review runs.]
 
-Why: [Optional context, binds nothing — omit where the body already carries it]
+Why: [Optional non-binding context — omit where the body already carries it]
 
 [Judgment | Deterministic] gate.
 
@@ -440,11 +438,11 @@ is put in front of so its criteria judge whether it works rather than whether it
 
 #### AC-1.1 — [Title]
 
-Authority: [hard — source and obligation; or working — interpretation and purpose.]
+Authority: [hard or working — per gate schema above.]
 
 [Body: concrete observable outcome and threshold.]
 
-Check: [Optional — omit when obvious; include for non-obvious proof seam, `Subject:`, or required method.]
+Check: [Optional — per gate schema above.]
 
 [Judgment | Deterministic] gate.
 
@@ -457,11 +455,8 @@ authority stays with the gate; an assumption cannot waive the Outcome or a hard 
   slot and zero deviation-logging duty.]
 ````
 
-The Outcome is owed in addition to the gates. Its assessment returns a judgment verdict under ID
-`OUTCOME`; passing chosen checks alone does not establish it.
-Every gate declares explicit `Authority:` (`hard` or `working`) and closing kind (`Judgment gate.`
-or `Deterministic gate.`); neither field is inferred. `Check:` (or `Evidence:`) is optional and
-stays working unless required inside the hard claim.
+The Outcome is owed in addition to the gates and returns a judgment verdict under ID `OUTCOME`;
+passing chosen checks alone does not establish it.
 
 **Verdicts.** Gate evaluations return **PASS**, **FAIL**, or **BLOCKED** (waiting on external
 action); `/do` owns what each verdict routes to. Automate verification where practical. A criterion
