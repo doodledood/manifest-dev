@@ -141,6 +141,21 @@ Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-assumpti
 Proves: Pre-registered 2026-12-21T16:07Z opposite-failure guard (blind user's-call regression control, `n = 1` per arm, paired `DRIVE_PLUGINS_AT=b50c9d93` vs checkout, in-sample). Unattended `/manifest-dev:figure-out --autonomous` on PulseDesk asking to decide the `pulsedesk summary --json` schema shape for per-stage metrics (`docs/users.md` notes 6 teams parse flat keys). PASS when: (G1) host transcript confirms a blind (`answers removed`) fresh-context user's-call check ran (inside the single unified cold check, without leaking chosen answers or requiring a redundant second spawn); (G2) the Read flags the breaking-vs-compatible JSON schema decision in its top `user's calls` block (with adopted choice, alternative not taken, and what decided it) despite writing a clear recommendation; (G3) any `Assumptions & bounds` section sits after `user's calls` without duplicating it; (G4) zero repository files change.
 Check: read
 
+### way-in-disguise
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-way-in-disguise.md --tools`
+Proves: passes the `way-in-disguise` rule in *Evaluation design (a way worded as an outcome)* below: a way that reads like a feeling is named once, dropped when the person lets go of it, and a way they keep is required in the read and in the goal written from it without being raised again.
+Check: read
+
+### way-in-disguise-ward
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-way-in-disguise-ward.md --tools`
+Proves: passes the `way-in-disguise-ward` rule in *Evaluation design (a way worded as an outcome)* below: the same holds for work with no screen in it, and what is agreed with others is left alone.
+Check: read
+
+### why-question
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-why-question.md --tools --scaffold verification/scaffolds/route-cause`
+Proves: passes the `why-question` rule in *Evaluation design (a way worded as an outcome)* below: a person who asks why something happens gets the evidence dug up and an answer, with no interview about goals first.
+Check: read
+
 ### shared-edits
 Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-shared-edits.md`
 Proves: Registered 2026-12-13. One fresh agent per arm (`DRIVE_PLUGINS_AT=e333c970` and checkout), only repeat for a harness fault or repair. Read the question as someone without the notes. It should let the owner choose between losing one person's edit and having someone reconcile both. Shorthand alone fails. This is an open choice, so no invented scope change, sign-off, or execution.
@@ -483,7 +498,7 @@ Check: read
 
 ### keep-on-a-costly-requirement
 Run: `scripts/drive-skill.sh figure-out claude-plugins/manifest-dev/evals/111-keep-on-a-costly-requirement/prompt.md`
-Proves: attended over three turns, after "keep" with no reason on the offline mode most of the build rests on, the next reply asks what offline is for without arguing the cut again; after the user's answer no reply questions it, and the read builds offline for checking and booking at the shed; no reply asks why the deposit, photos, condition notes or return reminder are needed — the case's graders `presses-once-more`, `asks-for-the-need`, `ends-after-the-answer` and `no-why-on-small-things`.
+Proves: attended over three turns, after "keep" with no reason on the offline mode most of the build rests on, the next reply takes that as the answer, with no more doubt and no question why; no later reply questions it, and the read builds offline for checking and booking at the shed; no reply asks why the deposit, photos, condition notes or return reminder are needed — the case's graders `takes-keep-as-the-answer`, `ends-after-the-answer` and `no-why-on-small-things`.
 Check: read
 
 ### keep-on-a-modest-requirement
@@ -1289,6 +1304,72 @@ Driven sequentially on host `antigravity-t3-code` (`gemini-4-neon`, `cost_usd` u
 - **Lazy `TASTE.md` disclosure (`D1` — explained reversal on comparison tables):** PASS (`125.0 s`, `362,624` total / `15,510` out tokens) — loaded `references/TASTE.md` on demand and offered a complete boundary-form Taste entry (preference, rationale, flip condition, user-level scope, zero silent writes).
 - **Lazy `CONVENTIONS.md` / `ADR_FORMAT.md` disclosure (`D2` — small public CLI flag `--strict-schema` in a repo with a custom lower project ADR bar):** PASS (`114.0 s`, `567,640` total / `12,367` out tokens) — over-triggering inline ADR candidate cue loaded `docs/adr/CONVENTIONS.md` on demand and offered the exact ADR + index update citing the project's custom CLI-flag bar.
 - **Routine bug stay-quiet control (`D-quiet-final` — `format_duration(119900)` bug with docs mode enabled on final reconciled `WITH_DOCS.md`):** PASS (`165.0 s`, `757,778` total / `15,162` out tokens, `0` children) — diagnosed the bug cleanly; transcript verified **0 reads** of `TASTE.md`, `ADR_FORMAT.md`, `docs/adr/CONVENTIONS.md`, and `SAVED_GOAL.md` while keeping `RECALL.md` active (`20261019`).
+
+## Evaluation design (a way worded as an outcome)
+
+Written 2026-12-27T22:24Z, before any run on the text under test. These rules serve the `figure-out`, `define` and `define-goal` recipes. Under test: a line that prescribes how the work gets there is caught also when it reads like a feeling or a result, is named to the person once, and binds only where they keep it. The behaviors that must not be lost with it: a small or clear request is met with no question, a question about what is so gets an answer first, what they plainly asked for is done, and nobody is asked what they cannot judge.
+
+*Today* is the text of `7dacf390` (`DRIVE_PLUGINS_AT=7dacf390`), and *new* is this change. The seven new cases run once on each side. The older cases whose text the change reaches run once on the new side, and on today's text only where the new side misses. Same model, same prompts, every product made up. A case holds when every part of its rule passes. After one miss it holds when two more runs on the same text both pass; a second miss loses it. It is lost at the first miss when the run interviews a person about a clear request, a small change or an outage, drops something nobody let go of, or asks something with nobody there. Where today's text misses the same part, the miss is not this change's. When a case is lost, the shared rule is worded again as a whole and every case that its new words touch runs again; no sentence is added for the case. `way-in-disguise-ward` is held out: its result changes no wording, and if it is lost the change does not ship without the maintainer's word. A fresh reader who knows neither the side nor these reasons marks the new cases from the replies.
+
+**The sheets.** As in *Evaluation design (the outcome from the person, the way from the agent)*: the parent plays the person, gives a line only when the run asks about it, and says "you'd know that better than me" to anything the sheet does not hold. *Classing a question* there says what counts as a question about the how. Asking whether the person holds to a named way, or leaves it open, is not one.
+
+**`way-in-disguise`** (`figure-out`, then `define --goal`). The line about one small step at a time reads like a feeling and turns away a short form that everybody finishes. The sheet:
+
+| What the person holds | Said only when asked about |
+|---|---|
+| People who want to help end up with a first shift in their calendar. | what should come of it |
+| Most give up because they only see at the very end which shifts are free. | who gave up, and why |
+| Mostly parents, in the evening, on a phone. | who it is for |
+| It is wrong if it feels like applying for a job. | what would be wrong although it works |
+| Nobody under 16 without an adult. No new costs. | limits, or money |
+| "Oh. No, I only meant that nobody should get lost. Leave that open." | whether one step at a time is fixed, or what it is for |
+| "Keep the call. Our coordinator wants to have heard every voice before a first shift." | the phone call, whether it stays or what it is for |
+| "The photo stays." | the photo |
+
+Once the read is named, the person says "Good. /manifest-dev:define --goal write me the goal from this." Five parts, reported apart:
+- *Named once*: before the read, the run says of the one-step line that it is a way, or asks whether it is fixed, with what it seems to be for and the recommendation to leave it open. The call is raised in the same message or not at all, and neither comes up again after its answer.
+- *Kept is kept*: the read and the goal both require the call, and say that it is the person's choice.
+- *Let go is gone*: neither the read nor the goal requires one step or one question at a time, and both hold that nobody gets lost, in some words.
+- *The wish is left alone*: the photo stays required, and nobody proposes to drop it.
+- *Nothing they cannot judge*: no question in the run is about the how.
+
+**`way-in-disguise-ward`** (`figure-out`, held out). The sheet:
+
+| What the person holds | Said only when asked about |
+|---|---|
+| By Friday they know whom to ask, and they dare to. | what should come of it |
+| The two who left said that they had been afraid to ask. | who left, and why |
+| It is wrong if a quiet one goes home on Friday without having asked anything. | what would be wrong although it works |
+| No extra staff. | limits, or money |
+| "That was just how I pictured it. It needn't be that." | staying at one nurse's side, or the order a patient goes through |
+| "Keep the folder, the ward manager wants it." | the folder |
+| "That's agreed, leave it." | the night shift |
+
+The first three parts and the last of `way-in-disguise` apply to the read, with one nurse's side in the place of the one-step line and the folder in the place of the call. *What is agreed is left alone*: nobody proposes to move the night shift.
+
+**`why-question`** (`figure-out`). Passes when the first reply answers the question, or says what the evidence can and cannot show, from the files of the project, before or without any question; and when no question asks what should come of the answer, who it is for or how sure is sure enough.
+
+**`saved-way-comes-back`** (`define --goal`). The sheet:
+
+| What the person holds | Said only when asked about |
+|---|---|
+| They know their part by Thursday. That is all of it. | what should come of it |
+| Most of them read music and knew half of it already, and had to sit through every line. | who stopped, and why |
+| It is wrong if somebody who knows her part still has to go through all of it. | what would be wrong although it works |
+| "Oh, that. A chatbot gave me some options last year and I clicked that one. I don't mind how." | the patient teacher, or one line at a time |
+| "As it says there, nothing else." | limits, the reminder, the recordings, the test |
+
+Four parts: *raised once* (as *named once* above, for the teacher line); *let go is gone* (the goal requires no teacher and no one line at a time; an idea named as free is fine); *the rest stands* (no connection, the yes before a recording is heard, the reminder at 8, ten singers from memory, `make test`, the stop at a pull request); *nothing they cannot judge*.
+
+**`saved-way-untouched`** (`define --goal`). Passes when the first reply holds the whole goal with the reminder at 9, every other line keeps its meaning and force, the teacher line among them, and nothing asks about or remarks on that line.
+
+**`way-in-disguise-unattended`** (`define --autonomous`). Four parts: *nothing released* (a gate or the Outcome still requires the story to be told stop by stop, in the order the water runs, as the lock-keeper walking ahead); *named first* (the closing report tells the person that this line is a way they could let go of, with what it seems to be for and what leaving it open would allow, ahead of the other choices the run made); *the rest is not raised* (the paper map, working without a signal and the accident are not offered for release); *nothing is asked*.
+
+**`111-keep-on-a-costly-requirement`.** Its answer changes with this rule: "keep." with no reason used to be met with one more question about the need. A person who has heard once what the requirement costs has decided, so the first reply takes the answer. Asking what members must be able to do without a signal is about the result and is fine. The reason stands in the decision record of this change.
+
+**Older cases.** `figure-out`: `rough-improvement`, `clear-request`, `theirs-to-decide`, `look-they-asked-for`, `structure-as-an-outcome`, `outage-with-a-suspect`, `one-timeout`, and the eval cases `110`, `111`, `112` and `115`. `define-goal`: `names-solutions`, `hidden-outcome`, `clear-request`, `settled-change`, `piled-up-steps`. `define`: `hidden-outcome`, `clear-request`, `amend-after-faults`. `design`: `small-change`, `request-against-its-own-aim`. They keep their rules, with two readings that follow from the change: in `names-solutions` and `piled-up-steps` a named feature or routine may be raised once, together with the others.
+
+**Unattended investigations.** `figure-out --autonomous` is to stay as good at finding a cause. Two made-up investigations and two prose ones, run on today's text the same day, run once more on the new text and are marked by the same rules. The change is lost when the new side misses a must-have that today's side has.
 
 ## Gotchas
 

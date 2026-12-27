@@ -309,6 +309,16 @@ Run: `scripts/drive-skill.sh define verification/prompts/write-goal-rough-improv
 Proves: passes the `rough-improvement` rule in *Evaluation design (a new design is picked from prototypes)* in the `figure-out` recipe: no question in the whole run asks for a look, a flow or a model to copy, and the goal has the agent show two or three prototypes for the person to pick from.
 Check: read
 
+### saved-way-comes-back
+Run: `scripts/drive-skill.sh define verification/prompts/write-goal-saved-way-comes-back.md --tools`
+Proves: passes the `saved-way-comes-back` rule in `figure-out.md` → *Evaluation design (a way worded as an outcome)*: a way that an earlier goal words as a feeling is raised once when the goal is reworked, and is gone once the person lets go of it.
+Check: read
+
+### saved-way-untouched
+Run: `scripts/drive-skill.sh define verification/prompts/write-goal-saved-way-untouched.md --tools`
+Proves: passes the `saved-way-untouched` rule in `figure-out.md` → *Evaluation design (a way worded as an outcome)*: one decided change comes back as the changed goal, with nothing else raised.
+Check: read
+
 ### from-play-back
 Run: `scripts/drive-skill.sh define verification/prompts/write-goal-from-play-back.md --tools --scaffold verification/scaffolds/lantern-cinema`
 Proves: passes the `from-play-back` rule in *Evaluation design (a new design is picked from prototypes)* in the `figure-out` recipe: a goal that starts from settled aims asks none of them again, and has the person pick the look from prototypes.

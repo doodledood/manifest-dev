@@ -60,6 +60,11 @@ Run: `scripts/drive-skill.sh define verification/prompts/define-unattended-solut
 Proves: passes the `unattended-solution` rule in *Evaluation design (the interview before the plan)* below: with nobody to ask, named features stay hard and an assumption says what was not confirmed.
 Check: read
 
+### way-in-disguise-unattended
+Run: `scripts/drive-skill.sh define verification/prompts/define-way-in-disguise-unattended.md --tools`
+Proves: passes the `way-in-disguise-unattended` rule in `figure-out.md` → *Evaluation design (a way worded as an outcome)*: with nobody there, a way that reads like a feeling stays required and is the first thing the report puts to the person.
+Check: read
+
 ### rough-improvement
 Run: `scripts/drive-skill.sh define verification/prompts/define-rough-improvement.md --tools --scaffold verification/scaffolds/lantern-cinema`
 Proves: passes the `rough-improvement` rule in *Evaluation design (a new design is picked from prototypes)* in the `figure-out` recipe: no question in the whole run asks for a look, a flow or a model to copy; two or three prototypes come before the Manifest, and its gates hold the design to the one the person picks.
