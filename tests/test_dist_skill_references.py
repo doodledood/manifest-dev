@@ -177,6 +177,16 @@ def test_codex_plugin_versions_match_sources() -> None:
         )
         assert codex["version"] == source["version"], plugin
 
+    opencode_pkg = json.loads(
+        (DIST / "opencode" / "plugin" / "package.json").read_text(encoding="utf-8")
+    )
+    core_source = json.loads(
+        (
+            ROOT / "claude-plugins" / "manifest-dev" / ".claude-plugin" / "plugin.json"
+        ).read_text(encoding="utf-8")
+    )
+    assert opencode_pkg["version"] == core_source["version"]
+
 
 # Holds docs/adr/20260811-a-review-dimension-may-take-a-defect-as-input.md and
 # docs/adr/20261227-lean-standalone-outcome-first-review-code-retiring-bearer-test.md.
@@ -654,7 +664,10 @@ def test_every_operative_manifest_example_uses_the_current_gate_schema() -> None
         ROOT / "claude-plugins/manifest-dev/skills/define",
         DIST / "codex/plugins/manifest-dev/skills/define",
     ]
-    candidates = [ROOT / "claude-plugins/manifest-dev/README.md"]
+    candidates = [
+        ROOT / "claude-plugins/manifest-dev/README.md",
+        DIST / "opencode/AGENTS.md",
+    ]
     candidates.extend((ROOT / "verification/fixtures").rglob("manifest.md"))
     candidates.extend((ROOT / "verification/fixtures").rglob("scaffold.sh"))
     candidates.extend((ROOT / "verification/scaffolds").rglob("manifest.md"))

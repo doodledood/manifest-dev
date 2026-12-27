@@ -9,7 +9,7 @@ manifest-dev provides manifest-driven workflows for AI coding agents. The core f
 ```
 
 - **/define** — Contract builder for Manifests (default, with deliverables, acceptance criteria, and global invariants for /do) and standalone copyable goals of at most 4,000 characters (`--goal`). Probes outcome, priority, and rejection lines where open.
-- **/do** — Manifest executor. Reads the Manifest in full, then pursues a state where every Acceptance Criterion and Global Invariant holds as written, deciding order, method and amount of checking for itself. Every gate declares its kind: a deterministic gate re-runs in full, a judgment gate reads the full change once and then judges only prior findings' repairs and the delta. It fixes failures, amends through /define rather than editing the Manifest, keeps a default-on execution log keyed to the Manifest, and stops via /done, /escalate, or a pending summary. Caller overlays can narrow retry cadence, e.g. CI one-shot runs report wait-only states instead of sleeping.
+- **/do** — Manifest executor. Reads the Manifest in full, then establishes the Outcome and every current Acceptance Criterion and Global Invariant on fresh evidence while keeping permanent GitHub runtime safety and `Repos:` traversal, preserving hard requirements while revising working choices on evidence through `/define`. Every gate declares `Authority:` (`hard` or `working`) and its kind: a deterministic gate re-runs in full, and a judgment gate takes one fresh look at the finished change and checks repairs against findings. It fixes failures, keeps a default-on execution log keyed to the Manifest, and stops via /done, /escalate, or a pending summary. Caller overlays can narrow retry cadence, e.g. CI one-shot runs report wait-only states instead of sleeping.
 - **/done** — Plain-prose completion summary called by /do once every criterion holds on fresh evidence.
 - **/escalate** — Structured blocker handoff for unrecoverable failures or pending external action.
 
@@ -34,29 +34,34 @@ Supporting workflows:
 
 ## Manifest Schema — Gate Text
 
-Every Acceptance Criterion and Global Invariant is **one text**: a title, a body, and an optional why. The
-text a reviewer reads is the text that binds — there is no separate evaluator-facing copy, and no
-field selecting execution topology or model.
+Every Acceptance Criterion and Global Invariant is **one text**: a title, `Authority:` (`hard` or
+`working` with its source), a falsifiable claim body, optional `Check:`/`Evidence:`, optional
+`Why:`, and its declared kind on the closing line. The text a reviewer reads is the text that binds
+— there is no separate evaluator-facing copy, and no field selecting execution topology or model.
 
 ```markdown
 #### AC-1.1 — Health endpoint answers under load
 
-Done when /health returns 200 on all 50 concurrent requests, with no 5xx.
+Authority: hard — user reliability requirement.
+
+`/health` returns 200 on all 50 concurrent requests, with no 5xx.
 
 Why: the load balancer drops a node after one failed check.
 
 Deterministic gate.
 ```
 
-The title summarizes the body's headline requirement and never adds to it; the why is optional and
-binds nothing. Where the procedure that settles a criterion *is* what done means, it belongs in the
-body. `kind` is the only structured metadata, carried on the closing line.
+The title summarizes the body's headline requirement and never adds to it; `Why:` is optional and
+binds nothing; `Check:`/`Evidence:` is optional and included when a source requires a method, the
+proof seam/`Subject:` is non-obvious, or a gate activates a review or lifecycle skill. Where the
+procedure that settles a criterion *is* what done means, it belongs in the hard claim itself.
 
-`kind` declares what settles the gate. A `deterministic` gate re-runs in full every round; a
-`judgment` gate reads the whole change once and afterwards judges only its prior findings' repairs
-and the changed delta. A gate mixing a command with a judgment is `judgment`. A manifest whose gate
-omits `kind` is invalid, as is one whose gates carry a `verify` block or state a `phase` — both are
-the superseded schema and there is no migration path.
+`kind` declares what settles the gate (`Deterministic gate.` or `Judgment gate.`). A deterministic
+gate re-runs in full; a judgment gate takes one look at the finished change and checks repairs
+against findings. A gate mixing a command with a judgment is `Judgment gate.`. A manifest missing
+`Outcome`, `Authority:`, or `kind`, or carrying retired pre-slim legacy structure (`## 2. Initial
+Approach`, `## 4. Process Guidance` / `PG-*`, the retired verbatim `INV-G1` scope wall, `verify:`,
+or `phase:`) is invalid — there is no migration path.
 
 /do points an evaluator at a gate by ID, giving it the manifest path rather than a copy of the
 gate's text, so nothing can reword a gate between authoring and evaluation.
