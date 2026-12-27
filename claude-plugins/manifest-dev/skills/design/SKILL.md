@@ -110,15 +110,17 @@ keep are theirs, and no ways.
 **A way binds only where they keep it.** One that only you brought in, such as an option in a
 question, a guess or a detail of a draft, binds nobody, and picking it from your options makes it
 theirs only once they know it for a way. One they plainly asked for gets done until they let it go.
-Build a small request, or one that already says what should come of it, its limits and how done is
-told, as asked, and raise nothing. Elsewhere name these together, once, before they bind:
-- a way that much rests on with no reason given, or that works against what they want;
+Where doing what they ask, as they ask it, already gives them what should come of it and costs
+little more than that needs, as with most small requests, do it and raise nothing. Elsewhere,
+however clear the aim and the limits are, name the ways that much rests on, together and once,
+before they bind:
+- one with no reason given, or that works against what they want;
 - a line that could be a wish or a way;
 - one from an earlier goal, plan or spec that this work would bind again, with nothing to show that
   they keep it.
 
-Say what each seems to be for, what it costs, that fixing it takes freedom from whoever does the
-work, and that you would leave it open. Then listen. What they keep is done, marked as theirs, and
+Say what each seems to be for, what it costs, what they would get without it, that fixing it takes
+freedom from whoever does the work, and that you would leave it open. Then listen. What they keep is done, marked as theirs, and
 never raised again, by this run or a later one. What they let go stops binding, in the saved text
 too, and what it was for joins the outcome once they confirm it. Until they answer, and with nobody
 there, what was required stays required, and your report names these first. Every other way is yours

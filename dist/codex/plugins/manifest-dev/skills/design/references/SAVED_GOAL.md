@@ -5,8 +5,8 @@ screenless, such as a command or email — its lasting plain-language feature sp
 plain-file home that helps readers with or without manifest-dev and survives after this work's own
 files are gone:
 - **`## Goal`** — who it serves, what they come away with, what the project gets, what counts as
-  failing, and which aim wins when aims pull apart (never current layout, placement, or internal
-  wiring).
+  failing, and which aim wins when aims pull apart (never a way, such as current layout, placement or
+  internal wiring, or one worded as a feeling or a result, unless the person keeps it as theirs).
 - **`## What must hold`** *(optional, concise)* — concrete standing user-observable promises
   tracing to authorized outcomes (never internal wiring, layout coordinates, unit-test mirrors, or
   agent-invented working bars).

@@ -84,7 +84,8 @@ Choose the direct path vs `figure-out` deliberately:
   stop/merge point), updating an earlier goal (including faults found after seeing work,
   piled-up steps, or explicit amendments), running unattended (`--autonomous` or prompt says nobody
   is there), or handling a clear, self-contained request whose outcome, limits, and how done is told
-  are already stated (stay quiet, ask nothing, and draft straight away).
+  are already stated and which gets there when done as asked (stay quiet, ask nothing, and draft
+  straight away).
 - **Invoke `figure-out --no-docs --no-log`** on an open, rough, or investigative interactive request
   where the outcome, trade-offs, project evidence, or problem space needs exploration before locking
   down a goal. Hand `figure-out` this explicit caller scope: the assignment is understanding the

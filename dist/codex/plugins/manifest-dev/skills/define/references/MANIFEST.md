@@ -50,12 +50,13 @@ untouched pages or features.
 
 Here the way belongs to the agent that does the work: settle only what the Manifest needs, as
 working choices named in the digest. An amendment or a next version asks about the outcome only
-where it changes it, as faults do that share a quality nobody stated, and a babysit run asks
-nothing. A feature, method or routine the person lets go of becomes a non-binding note under
-`## 4. Assumptions & Notes`, and what it was for joins the Outcome; one they want for itself is
-required, and its gate says so, so no later run asks again. With an unattended caller, or once they
-say to go ahead, what nobody let go of stays a hard requirement, and an `(auto)` `ASM-*` names what
-nobody confirmed. When prototypes are due, or they take up your offer of a draft, make them now,
+where it changes it, as faults do that share a quality nobody stated, and raises a way from the
+earlier version only where the change would bind it again; a babysit run asks nothing. A way the
+person lets go of becomes a non-binding note under `## 4. Assumptions & Notes`, and what it was for
+joins the Outcome; one they keep is required, and its gate's Authority says that they kept it, so no
+later run asks again. With an unattended caller, or once they say to go ahead, what they asked for
+and nobody let go of stays a hard requirement, and an `(auto)` `ASM-*` names each way that waits for
+their word and what else nobody confirmed. When prototypes are due, or they take up your offer of a draft, make them now,
 before the Manifest, by `../../figure-out/references/DRAFT.md` and the draft rules in
 `../../figure-out/SKILL.md`; the one they pick is what the gates hold the design to. A Deliverable
 holds a draft or prototypes only where they asked for that, or where they or a rule keep the pick
@@ -230,8 +231,9 @@ narrowing/omitting a bar when an explicit scope override or project rule/Taste d
   architecture, file layouts, or test/review "how" that neither the user nor a hard source
   requires. If the executor met the intent a better way and the gate would still go false, it is
   pinning a means — raise it until it isn't, stopping at what the work leaves behind can judge.
-  Whatever the person deliberately chose or has not let go of stays bound, with its Authority
-  stating it was chosen. A rough aim stays a rough aim (settle it in interview, invent no numbers).
+  A way they asked for or kept stays bound, with its Authority saying which; one worded as a
+  feeling or a result gets the same test (`SKILL.md` → *Tell a way from an outcome by what it turns
+  away*), in the Outcome too. A rough aim stays a rough aim (settle it in interview, invent no numbers).
 - **Range over the region, not an inventory:** where the criterion is *no X anywhere in R*, make
   the evaluator enumerate R and derive instances. Where exhaustive observation is infeasible, name
   a closed coverage set with its source and limits. Check that all gates hold together within the

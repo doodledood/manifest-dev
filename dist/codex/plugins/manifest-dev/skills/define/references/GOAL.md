@@ -68,7 +68,9 @@ What each source owes:
   illustrative before/after examples are grounds, not requirements.
 - **Earlier goal or other source:** every settled requirement with its original force as the
   person's updates leave it; ideas stay ideas, revisable choices stay revisable, and suggestions
-  owe nothing.
+  owe nothing. When the update reworks what an earlier goal is for, a way it holds with nothing to
+  show that the person keeps it is raised once before it binds again, also when it is worded as a
+  feeling or a result; a decided change that leaves it alone raises nothing.
 
 **Settle gaps and route cleanly.** Resolve contradictions before drafting. A reader of the goal
 alone must know the outcome, how to tell done from not done, scope and exclusions, approval or
@@ -82,7 +84,8 @@ Choose the direct path vs `figure-out` deliberately:
   stop/merge point), updating an earlier goal (including faults found after seeing work,
   piled-up steps, or explicit amendments), running unattended (`--autonomous` or prompt says nobody
   is there), or handling a clear, self-contained request whose outcome, limits, and how done is told
-  are already stated (stay quiet, ask nothing, and draft straight away).
+  are already stated and which gets there when done as asked (stay quiet, ask nothing, and draft
+  straight away).
 - **Invoke `figure-out --no-docs --no-log`** on an open, rough, or investigative interactive request
   where the outcome, trade-offs, project evidence, or problem space needs exploration before locking
   down a goal. Hand `figure-out` this explicit caller scope: the assignment is understanding the
@@ -105,7 +108,7 @@ ask only where the outcome changes — or where faults share an unstated quality
 `SKILL.md` → *Interview until the outcome is precise* across the open outcome points those faults
 reopen; treat a Manifest's hard claims as settled unless flagged unconfirmed. Turn a released feature or method into a
 replaceable idea beside its purpose, omit a released testing routine once its outcome is stated, and
-state required-for-itself choices explicitly so later runs do not re-ask. Ask in plain words with
+say of each way they keep that it is their choice, so later runs do not re-ask. Ask in plain words with
 recommendations (using structured options where offered, grouping independent outcome asks).
 
 After an interview that shaped the outcome — whether conducted directly here or through `figure-out`
@@ -165,6 +168,8 @@ from the sources what the goal owes and check for:
   stated as obligation, revived removed scope, stray source IDs/pointers, leaked manifest-dev
   workflow skill names or PR-media CLI mechanics, or leaked personal principles or local home
   paths;
+- a required line, however it reads, that turns away very different finished work the person would be
+  glad of, where no source shows that they asked for that way or keep it;
 - conditions the sources settle that the goal leaves unjudgeable, or plausible wrong results the
   goal allows that a source check or requester would reject;
 - when no Manifest is among the sources, contradictions across conditions and contract holes

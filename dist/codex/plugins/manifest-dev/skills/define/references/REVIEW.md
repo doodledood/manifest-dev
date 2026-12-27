@@ -40,7 +40,9 @@ Check authority against those sources. A hard claim needs the actual deliberatel
 requirement or applicable rule; a reason is not required. Overall approval, an agent's handoff or
 an invented detail in the Outcome cannot supply that authority. Keep any explicitly required method
 inside the hard claim itself. Report both a hard requirement demoted to working and a working
-choice promoted to hard.
+choice promoted to hard. A way worded as a feeling or a result, in the Outcome or in a gate, is such
+a promotion where no source shows that the person asked for that way or keeps it: test each line
+against very different finished work they would be glad of.
 
 Read the Manifest as a newcomer who was not in the session would, and report as a finding:
 - any retired pre-slim legacy section or boilerplate (`Initial Approach`, `Process Guidance` /
