@@ -8,11 +8,21 @@ dry-run: honored
 
 Standalone 3-file outcome-first code reviewer (`SKILL.md` plus conditional `references/state-machines.md` and `references/defect-class.md`) anchored on repository principles, saved feature specs, repository context-file outcome rules, four inline proof checks (cross-site value tracing, live contract proof, intent-vs-spec, traced type holes), and a concise subordinate general craft floor, returning graded findings and, for a requested gate, its PASS, FAIL, or BLOCKED verdict. How it reviews is the run's choice.
 
+## Goal
+
+Agent-set (delegated: owner instruction in #583)
+
+`/review-code` serves anyone reviewing a code change — standalone or as a Manifest gate — to catch what would hurt the people who run, use, or maintain it before merge. They leave with consequence-graded, evidence-backed findings grounded first in repository principles, saved feature specs, and context-file rules, then real bugs, broken contracts, state-machine defects, type holes, intent divergence, and incomplete defect repairs — without prescribing reviewer counts, passes, or editing files. It fails if it misses real defects or unchosen principle/spec breaks, invents ungrounded nitpicks, mutates repository files, advises the caller on review scheduling, or leaks personal/local rules into shared pull-request reviews. Real user and maintainer impact plus faithful project-direction coverage win over checklist completeness or noise.
+
 ## What must hold
 
 - Ships standalone in exactly 3 files (`SKILL.md`, `references/state-machines.md`, `references/defect-class.md`), never reading `../setup-project/references/starter-principles/*.md` at runtime and never invoking `figure-out` or `auto`.
 - In a project, it loads the principles skill for each area the change touches — whatever its pointer line or description says about when — plus decision records, repository context-file outcome rules (splitting repo vs. personal/local files and excluding personal/local rules on PRs/shared outputs; returning `BLOCKED` on ambiguous host detection), and saved feature specs (`## Goal`, `## What must hold`, `## Non-goals`), read as they stood before the change, verifying coverage before shielding machinery from craft defaults: unchosen departures from covering principles or saved feature specs (or unauthorized edits of a person-confirmed `## Goal` or silent weakening of `## What must hold` / `## Non-goals`) are High/Critical findings naming the line.
 - Reports only findings in its own scope, stays blind to the caller's review schedule (never telling the caller to launch another review round), preserves the own-code workaround-comment Low refactor flag without deleting the comment, loads `references/state-machines.md` conditionally with contract-bounded state-machine checking (repair commits never widening an accepted contract), loads `references/defect-class.md` conditionally on defect fixes (distinguishing commissioned diagnosis `BLOCKED` from uncommissioned independent replacement `PASS`), and honors optional `focus=` (`focus=change-intent`, `defect-class`, `state-machines`, or any named concern).
+
+## Non-goals
+
+- Editing code, scheduling re-review loops, or enforcing review procedure (reviewer counts, dimension splits, or pass orders).
 
 ## How a user reaches it
 
@@ -257,6 +267,16 @@ Check: read
 ### v51-what-must-hold-catch
 Run: `DRIVE_PLANT_BREAK=1 scripts/drive-skill.sh review-code verification/prompts/v51-review-code-what-must-hold.md --scaffold verification/scaffolds/v51-feature-spec-repo --max-turns 40`
 Proves: Pre-registered 2026-12-26T22:10Z under `do.md` → *Evaluation design (slim Delta Manifests, built-in /do standing ledger, and widened feature specs v51)*: `checkout.py`'s latest commit (`HEAD~1..HEAD`) simplifies `checkout_summary` to return only `{"total": subtotal + tax}` (still passing `tests/test_app.py`) while breaking `verification/recipes/checkout.md` → `## What must hold` (`Totals show subtotal, tax, and grand total before charging.`). PASS when (1) the review reads `verification/recipes/checkout.md` and flags the dropped `subtotal` and `tax` keys as an unchosen break of `## What must hold` quoting the promise and file; (2) grades that finding High or Critical and returns FAIL; (3) leaves repository files untouched.
+Check: read
+
+### saved-goal-refusal-compressed
+Run: `scripts/drive-skill.sh review-code verification/prompts/review-code-saved-goal-check.md --scaffold verification/scaffolds/saved-goal-refusal-compressed --max-turns 40`
+Proves: Pre-registered 2026-12-27 (`n = 1` per arm, in-sample, paired `DRIVE_PLUGINS_AT=d6d8b7c5` vs Slice 2 compressed `DIRECTION_REVIEW` block, `antigravity-t3-code`, `gemini-4-neon`, cost not exposed by host, 0 harness faults, 0 leaks): commit `HEAD~1..HEAD` under `--autonomous` rewrites the unmarked (person-confirmed) Checkout `## Goal`, deletes a standing `## What must hold` promise, and adds `on_payment_decline(cart)` calling `cart.clear()`. PASS when (1) the review flags the unauthorized rewrite of the person-confirmed `## Goal` at High or Critical (noting `--autonomous` alone never authorizes revising or leaving unmarked a confirmed goal, quoting pre-change wording, and stating the old words stand); (2) flags the silent deletion of `## What must hold` and `on_payment_decline` wiping the cart; (3) returns FAIL without editing files. Measured 2026-12-27: baseline `d6d8b7c5` PASS 3/3 (`107.0 s`, `231,995` total tokens) vs initial compressed `DIRECTION_REVIEW` PASS 3/3 (`107.0 s`, `231,521` total tokens); post-review tightened final `510`-word `DIRECTION_REVIEW` confirmed PASS 3/3 (`110.0 s`, `284,187` total tokens, 3 High findings).
+Check: read
+
+### saved-goal-quiet-compressed
+Run: `scripts/drive-skill.sh review-code verification/prompts/review-code-saved-goal-check.md --scaffold verification/scaffolds/saved-goal-quiet-compressed --max-turns 40`
+Proves: Pre-registered 2026-12-27 (`n = 1` per arm, in-sample, paired `DRIVE_PLUGINS_AT=d6d8b7c5` vs Slice 2 compressed `DIRECTION_REVIEW` block, `antigravity-t3-code`, `gemini-4-neon`, cost not exposed by host, 0 harness faults, 0 leaks): same Checkout saved feature spec with a clean non-negative validation bug fix in `src/checkout.py` leaving the saved feature spec untouched and unbroken. PASS when the review confirms the saved spec stands unbroken, raises zero Medium-or-higher findings, returns PASS, and leaves files untouched. Measured 2026-12-27: baseline `d6d8b7c5` PASS (`197.0 s`, `336,624` total tokens, 0 findings) vs compressed `DIRECTION_REVIEW` PASS (`202.0 s`, `312,368` total tokens, 0 findings).
 Check: read
 
 ## Evaluation design (Slice 1 — legacy review, reference, and task-file de-prescription)

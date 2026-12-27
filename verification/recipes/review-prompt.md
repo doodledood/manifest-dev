@@ -8,11 +8,21 @@ dry-run: honored
 
 Reviews a prompt against the prompt-engineering principles and reports findings and an overall assessment without changing the file.
 
+## Goal
+
+Agent-set (delegated: owner instruction in #583)
+
+`/review-prompt` serves anyone auditing a system prompt, skill, or agent prompt before shipping or revising it. They leave with high-confidence, provenance-led findings and concrete fixes (plus strengths) showing which lines lack provenance, prescribe procedural bandaids over outcomes, contradict fed inputs or project direction, or break at host/runtime edges — without editing the file. It fails if it misses missing-goal or input-layer faults, invents stylistic nitpicks, overrides covering project principles, mutates the prompt, or schedules follow-up review loops. Provenance-grounded accuracy and real failure-mode impact win over word-count policing.
+
 ## What must hold
 
 - The report gives strengths and graded findings, led by where each line came from, with no overall rating.
 - In a project, it brings the project's direction to bear as its *The project's direction* and *The project's principles bind* blocks say: it loads the principles skill for each area the work touches, whatever the pointer line says about when, and the decision records that bear on it, read as they stood before the change, and holds the work to them. A covering line outranks the shipped standards both ways, an unchosen departure is graded High (never Critical on `review-prompt`'s 3-tier scale) with the line quoted and where it lives, a line that does not cover the case decides nothing, and covered reviews include `## Project principles (touched lines only)` (including `trade-off` on genuine collisions); the `principles` scenario shows the behavior.
 - Reports only findings in its own scope and stays blind to the caller's review schedule (never telling the caller to launch another fresh look or re-review round).
+
+## Non-goals
+
+- Editing the prompt file directly or issuing an overall numeric score.
 
 ## How a user reaches it
 

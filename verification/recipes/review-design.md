@@ -8,6 +8,12 @@ dry-run: honored
 
 Reviews a digital artifact as delivered — rendered, played or opened in its real medium — against the user's task and direction, and reports evidence-backed graded findings.
 
+## Goal
+
+Agent-set (delegated: owner instruction in #583)
+
+`/review-design` serves anyone evaluating a visual, interactive, or media artifact as real users actually experience it. They leave with consequence-graded, render-backed findings judged first against the stated intended experience (marking stated vs inferred lines honestly), saved feature specs, and covering project principles, then usability, accessibility, and craft — or `BLOCKED` when real delivery evidence cannot be observed. It fails if it judges from source code alone without inspecting the real delivered surface, lets inferred taste override stated intent or project rules, misses accessibility or broken-flow failures, edits the artifact directly, or prescribes review passes. Real user experience in the actual delivery medium wins over abstract aesthetic rules.
+
 ## What must hold
 
 - On HTML it runs `claude-plugins/manifest-dev/skills/review-design/scripts/design-check.mjs` (see design-instruments).
@@ -16,6 +22,10 @@ Reviews a digital artifact as delivered — rendered, played or opened in its re
 - Reports only findings in its own scope and stays blind to the caller's review schedule (never telling the caller to launch another fresh look or re-review round).
 - It writes down the intended experience before judging — a line the brief or a project document written for its makers says is marked `stated`, naming it (with a saved feature spec's person-confirmed `## Goal`, `## What must hold`, and `## Non-goals` marked `stated`, and an agent-set `## Goal` under named delegation marked `stated (delegated)`); a line nothing states is rebuilt from the maker's own aims outside the artifact, product copy included, and marked `inferred` — and judges experience fit first; an inferred line never outranks a stated one.
 - A stated rule or design system governs over its shipped defaults; where the rendered evidence shows the rule itself harming the audience in their actual use, it reports a finding on the rule for its owner, and findings sharing one cause in the arrangement are reported once under that cause.
+
+## Non-goals
+
+- Implementing fixes, restyling the artifact, or running design creation (which belongs to `design`).
 
 ## How a user reaches it
 

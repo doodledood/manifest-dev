@@ -8,11 +8,22 @@ dry-run: honored
 
 Tends the user's own pull request through CI, review threads, description sync and mergeability, fixing what it can, with or without an existing Manifest.
 
+## Goal
+
+Agent-set (delegated: owner instruction in #583)
+
+`/babysit-pr` serves authors who want an open GitHub pull request driven autonomously toward green and mergeable across CI, review threads, description sync, and branch updates without babysitting it manually. They leave with every actionable fix pushed safely, review comments accurately assessed against the PR's contract without appeasement edits, and clear pending/blocked status whenever human action is owed — never pressing merge or force-pushing. It fails if it force-pushes, pushes to a base or untrusted fork branch, merges unasked, accepts bogus review nits that break scope, loses prior attempt memory when a journal exists, or leaks personal principles or local paths into PR posts. Safe author-side progress toward mergeability and contract integrity win over speed or appeasing every comment.
+
 ## What must hold
 
 - With no URL it takes the current branch's only open pull request. `--manifest <path>` uses that single-contract slim Delta Manifest (rejecting pre-slim legacy Manifests fail-closed); otherwise it resumes the newest Manifest path its journal records (also rejecting an existing pre-slim legacy Manifest fail-closed rather than silently dropping custom gates), and only when no recorded Manifest file still exists runs `define --babysit <url> --autonomous` (synthesizing compact Scope + Shape A PR Proof + PR Lifecycle directly); then `do`.
 - Its journal is append-only at `~/.manifest-dev/logs/babysit-<owner>-<repo>-<N>.md`; `--no-log` turns it off.
 - Its outer `gate-clause` tracks `OUTCOME` and every current Acceptance Criterion and Global Invariant of the Manifest (aligned with `do/SKILL.md`) and preserves settled review evidence only for fixes checked against a finding of a judgment gate's done review (never for work added afterward).
+
+## Non-goals
+
+- Merging pull requests, force-pushing shared branches, or running interactive ask-and-wait loops.
+- Performing independent code review from another person's perspective (that belongs to `review-pr`).
 
 ## How a user reaches it
 
