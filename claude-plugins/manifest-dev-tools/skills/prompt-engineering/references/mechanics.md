@@ -23,9 +23,9 @@ Use only metadata supported by the target hosts. Tool restrictions and inheritan
 
 **Configuration** — channel names, project ids, output paths — persists at a fixed path in the project, never inside the skill directory: one install may be shared across projects and another private to one, and the skill cannot tell which. Read it on invocation, ask only when it is absent, then write the answer so nothing asks twice.
 
-**Gotchas earn their place only once observed.** A gotcha names a failure that happened, the behaviour to take instead, and where it was seen. A new skill has none, and inventing them fills the file with theory.
+**Gotchas earn their place only once observed — and after sharpening criteria or fixing inputs.** When a failure happens, first fix the fed input or sharpen the falsifiable acceptance criteria so the failure is directly ruled out. Add a procedural gotcha only when a live test proves current models still hit the failure under sharpened criteria, naming what happened, the behaviour to take instead, and where it was seen. A new skill has none, and inventing them fills the file with theory.
 
-Length follows the gap. A behaviour skill whose gap is *how* to approach a task is often a handful of lines; a workflow carrying genuine procedural branching is legitimately longer.
+Length follows the gap, not workflow choreography. An action skill authored from scratch carries the 4-part zero-"how" outcome contract (goal, sharp falsifiable acceptance criteria, hard safety/permission/irreversible invariants and stop conditions, shared data/interface formats) and is often a handful of lines — longer only when it carries distinct user rulings, hard contracts, or live-tested failure bounds, never routine step lists or "recommended workflows". A pure-data knowledge skill (below) is legitimately longer because it carries domain facts, schemas, or examples the model cannot derive.
 
 ## Agents
 

@@ -283,12 +283,13 @@ def test_review_code_is_standalone_three_files_and_four_layer_leaf_judges_stay_a
         ), f"Layer 3 leaf skill {skill_path} references auto"
 
 
+# Holds in part docs/adr/20261227-zero-how-outcome-contract-default-and-starter-agent-line-surfaces-v53.md.
 def test_widened_feature_spec_and_v52_starter_principles_are_pinned() -> None:
     ns_raw = (
         CORE_SOURCE / "setup-project" / "references" / "NORTH_STAR_FORMAT.md"
     ).read_text(encoding="utf-8")
     ns = " ".join(ns_raw.split())
-    assert "<!-- setup-project surfaces v52 -->" in ns
+    assert "<!-- setup-project surfaces v53 -->" in ns
     harness_bullet = " ".join(
         ns_raw.split("- **Verification** — `<command>`", 1)[1]
         .split("- **Verification** — how this project checks", 1)[0]
@@ -363,6 +364,20 @@ def test_widened_feature_spec_and_v52_starter_principles_are_pinned() -> None:
         "outages into blind hunts. Yields for expected high-volume client rejections where "
         "aggregate counts suffice, or single-process local paths where plain error output already "
         "names the failure." in ops_starter
+    )
+    # Surfaces v53 candidate starter principle (surfaced verbatim for confirm/veto).
+    agent_starter = flat_file(
+        CORE_SOURCE / "setup-project" / "references" / "starter-principles" / "agent.md"
+    )
+    assert (
+        "**Keep prompts lean and outcome-only by default.** Author action prompts and skills as "
+        "goal, sharp falsifiable acceptance criteria, hard bounds, and shared contracts with zero "
+        'procedural "how" (cutting environment restatements, routine step order, and micromanaged '
+        "workflows), reserving data and examples for knowledge skills — prompt bulk and prescribed "
+        "methods drain attention every run and lock better models into brittle paths. Yields "
+        "when a live test on current models proves they still fail sharpened acceptance criteria "
+        "without a concrete mechanism, or when law or an explicit user ruling fixes the method."
+        in agent_starter
     )
     local_code = flat_file(ROOT / ".claude" / "skills" / "code-principles" / "SKILL.md")
     assert (

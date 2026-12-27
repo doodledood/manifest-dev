@@ -10,7 +10,8 @@ This test pins a digest of the emitted text to the latest version's file. HTML
 comments are left out of the digest: they are maintainer notes the copy drops, and the
 template's own version comment would otherwise make the digest depend on itself.
 
-Holds in part docs/adr/20261217-verification-runs-bridge-perception-gaps-and-clean-up-checks-on-contact-surfaces-v44.md.
+Holds in part docs/adr/20261217-verification-runs-bridge-perception-gaps-and-clean-up-checks-on-contact-surfaces-v44.md
+and docs/adr/20261227-zero-how-outcome-contract-default-and-starter-agent-line-surfaces-v53.md.
 """
 
 from __future__ import annotations
@@ -181,6 +182,8 @@ def test_every_version_says_what_projects_gain() -> None:
 # Holds in part docs/adr/20261224-setup-offers-the-step-before-a-fix-for-the-file-every-session-reads-surfaces-v49.md.
 # Holds in part docs/adr/20261224-match-decision-rule-to-payoff-shape-and-tighten-figure-out-assumptions-surfaces-v50.md.
 # Holds in part docs/adr/20261226-widened-living-feature-specs-and-three-state-goal-delegation-surfaces-v51.md.
+# Holds in part docs/adr/20261227-starter-principles-test-seam-and-production-diagnosability-surfaces-v52.md.
+# Holds in part docs/adr/20261227-zero-how-outcome-contract-default-and-starter-agent-line-surfaces-v53.md.
 def test_latest_version_matches_what_setup_project_emits() -> None:
     latest_number, _, latest_digest = versions()[-1]
     current = emitted_digest()

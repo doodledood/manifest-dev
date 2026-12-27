@@ -6,7 +6,7 @@ The blocks at the bottom are written for that artifact. They are prose to adapt 
 
 ## Sections
 
-For a single-purpose prompt with one role and one goal, this frame is useful. Multi-phase work organizes by phase instead — but each applicable section should still be answerable on a read.
+For a single-purpose prompt with one role and one goal, this frame is useful. Multi-part work states each part's goal, sharp falsifiable acceptance criteria, and hard handoff invariants — organizing by phase only where safety, law, an explicit ruling, or a proven failure requires sequential phases — and each applicable section stays answerable on a read.
 
 | Section | What goes here |
 |---------|----------------|
@@ -26,7 +26,7 @@ Add a section only where its gap is real. A simple prompt with one goal and no e
 
 ## Blocks
 
-Adapt these; do not paste them. Each closes a gap that appears in deployment loops.
+Adapt these; do not paste them. Each closes a gap that appears in deployment loops. The default-on self-check and narration blocks below are an explicit **deployment-model exception** scoped to deployment loops on non-frontier, unplaced, or vendor-guide-retaining models whose own guides have not dropped them; `SKILL.md`'s 4-part zero-"how" outcome contract remains the default for skills, agents, and deployment prompts on frontier models whose guides drop them.
 
 Which model runs the prompt decides some of them, and the vendor's guide for that model, at the effort it will run, is the source. Leave the blocks marked *unless the model's guide drops it* out only on a model whose own guide says to remove such instructions, and include them everywhere else: Anthropic's guide for all its models still recommends a self-check and names Claude Opus 5 as the exception [2]. Claude Opus 5 checks its own work and fixes its own mistakes without being told to, and its guide says to remove verification and re-check instructions rather than rewrite them, since they cause over-verification [1][2]. Claude Opus 5.5's guide keeps the Opus 5 patterns as its starting point [5], and Anthropic measured a re-check line raising its cost about 23% with no gain [3], so leave the blocks out there too. Include them on every other model: Claude Sonnet 5.5, which can report a coding change done without running a check at `low` effort and whose guide adds a check paragraph for that case [6]; a Claude model whose own guide does not say; another provider's model, unless that model's own guide says to remove such instructions; and a prompt whose model is not yet chosen. The sources disagree on Claude Fable 5.2: its guide says nothing about checks and [2] names only Opus 5 as the exception, while [3] says models from the Opus 5 release on check their own work; include the blocks on Fable 5.2 until its guide says otherwise. When the request names no model, ask which where the answer changes the blocks, and otherwise say which model the prompt assumes. Where a block is left out, state completion criteria in the prompt, have the harness check the finished work against them, and send specific failures back [3].
 
