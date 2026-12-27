@@ -51,11 +51,12 @@ fastest or the cheapest result.
 
 ## The workflow
 
-1. Use `/figure-out <topic>` to understand the problem before you change something.
+1. Start with `/figure-out <topic>`. Bring a question, a fault or an idea. It finds out what you need
+   and tells you the next step.
 2. Use `/define` to write a Manifest: what you will accept as done.
 3. Use `/do <manifest-path>` to do the work and show evidence for each gate.
 
-`/auto` does the three steps without a stop between them. Each skill also works alone, and no
+`/auto` does the three steps without a stop between them. Use it when you do not want questions. Each skill also works alone, and no
 project needs this sequence. You can take a Read straight to `/ticket-up`, or assign direct work.
 
 `/define` starts `/figure-out` first when you and the agent do not yet agree on the problem. Then it
@@ -64,7 +65,10 @@ can ask questions until the result that you want is clear. Use `/define --goal` 
 You own the outcome: what the work must give people, and what would make you reject it. The agent
 decides the way there: the structure, the method and the details. It tells you which choices
 are its own, and one word from you changes them. A thing that you ask for stays until you let it go.
-When you want to make a choice yourself, say so.
+
+Sometimes a thing that you ask for fixes how the work is done, and much depends on it. Then the agent tells you once
+what it costs. When you keep it, the agent does it and does not ask again. When you want to make a
+choice yourself, say so.
 
 You pick how a new design looks. The agent first makes sure what the design must do for its users
 and for you. Then it shows you two or three prototypes. Each one gets that result as well as it can,

@@ -1,5 +1,7 @@
 # define eval suite
 
+**December 28, 2026, a way binds only where the person keeps it (`manifest-dev` 17.6.0).** All suite measurements remain stale. `define` carries the same shared rule as `figure-out`: one test tells a way from an outcome, ways that much rests on are named once and bind only where the person keeps them, and a small or clear request is built as asked. The reviews of a goal and of a Manifest look for a way worded as a result that no source shows the person asking for. Drives in `verification/recipes/{define,define-goal,figure-out}.md` check the change; no suite ran for it.
+
 **December 27, 2026, Slice 4 — `do`, `define`, `design`, and `audit-*` holdover cleanup and 15 recipe upgrades (`manifest-dev` 17.5.0, `manifest-dev-tools` 11.4.0).** All suite measurements remain stale. `define/references/MANIFEST.md` deduplicates repeated gate-syntax text and strengthens the outcome-only no-prescribed-how boundary while keeping `define/SKILL.md`'s `OUTCOME_INTERVIEW` block and both 1-spawn cold reviews (`REVIEW.md` and `GOAL.md`) intact after calibrated-trap checks. No full suite ran for it.
 
 **December 27, 2026, surfaces v53 (`manifest-dev` 17.3.0, `manifest-dev-tools` 11.3.0).** All suite measurements remain stale. The current-setup fixture in `d23-unfit-recipe-repaired-first` moves to `v53`; `define` itself does not change.

@@ -33,7 +33,7 @@ Ask about the bug you keep putting off. When a term or a step is unclear, ask `/
 
 ## One piece of work
 
-**First, it works out what you mean.** Ask it to make or improve something, and `/figure-out` first asks what should come of it. It reads your code, finds the question that decides the work, and asks you only what the code can't answer, with its likely answer first. For a new page or screen, it then shows you two or three prototypes that each reach that outcome in a different way, recommends one, and you pick. The details inside are its to settle, and it tells you which choices it made.
+**First, it works out what you mean.** Ask `/figure-out` why something happens, and it digs into it and answers. Ask it to make or improve something, and it first asks what should come of it. It reads your code, finds the question that decides the work, and asks you only what the code can't answer, with its likely answer first. When something you ask for fixes the way there and much depends on it, it tells you once what that costs, and your answer stands. For a new page or screen, it then shows you two or three prototypes that each reach that outcome in a different way, recommends one, and you pick. The details inside are its to settle, and it tells you which choices it made.
 
 **Then you agree what done means.** `/define` writes a Manifest: the intended result (Outcome), pieces of work (Deliverables), their acceptance claims (Acceptance Criteria), and rules across the work (Global Invariants). It separates your hard requirements from the agent's working targets and methods. Pass `--goal` (`/define --goal`) when you want a standalone copyable goal of at most 4,000 characters without `/do`.
 
@@ -87,7 +87,7 @@ Isolated checks can expose instruction defects; reliable sustained project progr
 
 ## Choose an entry point
 
-Choose what you need; there is no required sequence:
+Start with `/figure-out` when you are not sure. Bring it a question, a fault or an idea: it works out what you need and names the next step. Otherwise choose what you need; there is no required sequence:
 
 - **Understand a question** — `/figure-out` investigates and recommends. It does not start implementation. Product questions can explore what people are trying to accomplish, what they use today, and what would make them try or keep using a solution.
 - **Finish defined work** — `/define` makes a finite Manifest; `/do` executes it. `/auto` combines understanding, definition, and execution when that is the assignment.

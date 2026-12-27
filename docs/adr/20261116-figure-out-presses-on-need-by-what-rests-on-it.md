@@ -1,7 +1,7 @@
 # ADR: figure-out presses on need by what rests on it, and counts what a part keeps costing
 
 ## Status
-Accepted; amended by 20261223-the-person-owns-the-outcome-and-the-agent-owns-the-way: the press before designing is part of the rule the four skills share, asked where nothing shows whether the person wants the thing or what it gives
+Accepted; amended by 20261223-the-person-owns-the-outcome-and-the-agent-owns-the-way: the press before designing is part of the rule the four skills share, asked where nothing shows whether the person wants the thing or what it gives; amended by 20261228-a-way-binds-only-where-the-person-keeps-it: a bare "keep" settles a costly requirement; the second question about what it is for is gone
 
 ## Area
 figure-out
@@ -177,8 +177,8 @@ press.
 ## Enforced by
 partly — eval cases under `claude-plugins/manifest-dev/evals/`, driven through
 `verification/recipes/figure-out.md`: `110-press-the-costly-requirement` (presses the costly
-requirement as a position, leaves the rest), `111-keep-on-a-costly-requirement` (one more press
-that asks what it is for, then ends), `112-keep-on-a-modest-requirement` (accepts keep, no why on
+requirement as a position, leaves the rest), `111-keep-on-a-costly-requirement` ("keep" is taken
+as the answer, with no more doubt), `112-keep-on-a-modest-requirement` (accepts keep, no why on
 small things), `113-adds-nothing-ungrounded` (adds no part whose need nobody tested),
 `114-removal-competes` (removal put forward; standing cost counted) and
 `115-unattended-keeps-the-requirement` (kept and flagged). Each carries a comment citing this
