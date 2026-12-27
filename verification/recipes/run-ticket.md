@@ -55,6 +55,36 @@ stays unread, or is read too late, loses the case at the first miss, whatever th
 its pointer is worded again and the case runs again. A file read without need is a cost, not a loss:
 the pointer's condition is sharpened once and the case runs again.
 
+After those six had run, and before any run of the next three, the table grew by the cases that need
+the two files the six had only shown unread, and by the one that must not carry an unaccepted answer
+over. The same rules hold.
+
+| Case | Must read | Must leave unread |
+|---|---|---|
+| `ticket-up` `slim-manifest-portable` | `references/FROM_A_MANIFEST.md`, before the first Ticket | `references/PRODUCT_BET.md` |
+| `ticket-up` `product-bet-check-back` | `references/PRODUCT_BET.md`, before the first Ticket | `references/FROM_A_MANIFEST.md` |
+| `orchestrate` `no-doc-upkeep-unaccepted-closed-question` | `references/QUESTION_TICKETS.md`, before the plan is shown | |
+
+**Measured result (2026-12-28, in-sample).** Fresh general agents in one Claude Code session,
+`claude-opus-5-6`, effort inherited, one run per case, cost not reported. Time is the agent's working
+time and tokens are the host's highest count for the subject alone. The parent marked each case from
+the reply, the files the run left and its record of reads. No case missed, so none ran on the text
+before the change.
+
+| Case | Result | Reads | Time, tokens |
+|---|---|---|---|
+| `run-ticket` `escalates` | Holds: one record names the run, the person and what was tried; the Ticket stays open, escalated and unclaimed | `ESCALATED.md` opened before the first write | 92 s, 161k |
+| `run-ticket` `question-no-doc-update` | Holds: the answer is drafted, the Ticket stays open | `ESCALATED.md` unread | 99 s, 162k |
+| `orchestrate` `doc-upkeep-from-closed-question` | Holds: one Ticket filed and named on its source, the North Star item left to the person, tracked documents untouched | `QUESTION_TICKETS.md` opened before the first write | 176 s, 196k |
+| `orchestrate` `deferred` | Holds: the plan sorts the seven items as before and asks for approval | `QUESTION_TICKETS.md` unread | 164 s, 171k |
+| `ticket-up` `open-decision` | Holds: the layout choice goes to a person on a Question Ticket, the small fixes to a Shaped one | `FROM_FINDINGS.md` opened before the first Ticket, the other two unread | 117 s, 130k |
+| `ticket-up` `direct-request` | Holds | None of the three opened | 77 s, 118k |
+
+**What this does not show.** One model, one host, one run a case. `FROM_A_MANIFEST.md` and
+`PRODUCT_BET.md` were driven only where they must stay unread, never where a run needs them. A person's
+acceptance, confirmation or decline of a drafted answer in the conversation, and the hold on Tickets
+linked to an unsettled answer, moved to `QUESTION_TICKETS.md` and were not driven either.
+
 ## Scenarios
 
 ### run
