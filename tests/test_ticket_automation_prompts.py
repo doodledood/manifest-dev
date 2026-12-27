@@ -18,6 +18,12 @@ def ticket_ref(root: Path, name: str) -> str:
     return (root / "ticket-up" / "references" / name).read_text(encoding="utf-8")
 
 
+def escalated_text(root: Path) -> str:
+    return (root / "run-ticket" / "references" / "ESCALATED.md").read_text(
+        encoding="utf-8"
+    )
+
+
 def convention_text(root: Path) -> str:
     return ticket_ref(root, "TICKET_CONVENTION.md")
 
@@ -336,7 +342,10 @@ def test_ticket_up_preserves_auto_authority_boundary() -> None:
     body = flat(text)
     convention = flat(convention_text(SOURCE_SKILLS))
 
-    assert "Manifest input defaults to one Shaped Ticket for the whole Manifest" in text
+    assert (
+        "A Manifest becomes one Shaped Ticket for the whole Manifest by default."
+        in text
+    )
     assert (
         "only when the caller explicitly asks for delegation or parallel pickup" in text
     )
@@ -368,18 +377,20 @@ def test_ticket_up_preserves_auto_authority_boundary() -> None:
 
 # Holds the decision in docs/adr/20261205-ticketing-findings-keeps-a-persons-decision-open-on-a-question-ticket-of-its-own.md.
 def test_ticket_up_keeps_a_persons_decision_on_findings_open() -> None:
-    text = flat(skill_text(SOURCE_SKILLS, "ticket-up"))
-    assert "findings an audit or review hands over" in text, (
-        "findings from an audit or review with no source Ticket enter ticket-up"
-    )
-    lead, next_lead = (
-        "**Findings input.**",
-        "**Follow-up input remains distinct",
-    )
-    assert lead in text and next_lead in text, (
-        "the findings rules keep their own paragraphs"
-    )
-    findings = text.split(lead, 1)[1].split(next_lead, 1)[0]
+    entry = skill_text(SOURCE_SKILLS, "ticket-up")
+    text = flat(entry)
+    assert (
+        "findings an audit or review hands over" in text
+    ), "findings from an audit or review with no source Ticket enter ticket-up"
+    loads = [
+        line
+        for line in section(entry, "What loads").splitlines()
+        if "`references/FROM_FINDINGS.md`" in line
+    ]
+    assert (
+        len(loads) == 1 and "the input is findings" in loads[0]
+    ), "findings input reaches the findings rules"
+    findings = flat(section(ticket_ref(SOURCE_SKILLS, "FROM_FINDINGS.md"), "Findings"))
     for clause, why in (
         (
             "by the cause the source names, where it names one",
@@ -685,8 +696,9 @@ def test_run_ticket_preserves_ticket_identity_and_routes_follow_ups() -> None:
     assert "It stays open, and keeps Auto when granted" in move_row(
         SOURCE_SKILLS, "Escalate"
     )
-    assert "Escalation ends this attempt, not the work" in flat(text)
-    assert "Never close the source or create a replacement Ticket" in flat(text)
+    escalated = flat(escalated_text(SOURCE_SKILLS))
+    assert "Escalation ends this attempt, not the work" in escalated
+    assert "Never close the source or create a replacement Ticket" in escalated
     assert "invoke `ticket-up`" in text
     assert "Never write a follow-up directly to the venue" in text
 
@@ -720,7 +732,19 @@ def test_convention_escalation_releases_the_claim_and_marks_the_ticket() -> None
 
 # Holds the decision in docs/adr/20260825-escalation-clears-the-claim-and-carries-its-own-mark.md.
 def test_run_ticket_escalation_releases_the_claim_and_marks_the_ticket() -> None:
-    text = skill_text(SOURCE_SKILLS, "run-ticket")
+    entry = skill_text(SOURCE_SKILLS, "run-ticket")
+    pointer = flat(section(entry, "ESCALATED"))
+    for trigger in (
+        "a blocker only a person can clear ends this attempt",
+        "an inner skill escalates",
+        "a pull request closed without landing leaves the work unfinished",
+    ):
+        assert trigger in pointer, f"run-ticket reaches the handoff when {trigger}"
+    assert (
+        "read `references/ESCALATED.md` before you write the handoff, mark the Ticket or release its claim"
+        in pointer
+    )
+    text = escalated_text(SOURCE_SKILLS)
 
     assert "<!-- manifest-dev-run-ticket-escalated -->" in text
     assert "apply the venue's escalation mark" in flat(text)
@@ -739,7 +763,7 @@ def test_run_ticket_escalation_releases_the_claim_and_marks_the_ticket() -> None
     # An escalation mark is a dispatch rule, enforced by dispatchers rather than here.
     assert (
         "neither stops a person who invokes this skill on a Ticket deliberately"
-        in flat(text)
+        in flat(entry)
     )
     assert "otherwise preserve a claim" not in flat(text)
     assert "Transfer its claim to the identified person" not in flat(text)
@@ -834,7 +858,9 @@ def test_ticket_execution_skills_ship_on_every_distribution() -> None:
         assert "one exact Ticket" in text
         assert "A ready pull request is a checkpoint" in flat(text)
         assert "ESCALATED" in text
-        assert "<!-- manifest-dev-run-ticket-escalated -->" in text
+        assert "<!-- manifest-dev-run-ticket-escalated -->" in escalated_text(
+            skills_root
+        )
 
         assert not (skills_root / "sweep-tickets").exists()
         orchestrate = flat(skill_text(skills_root, "orchestrate"))
@@ -1359,9 +1385,9 @@ def test_the_launch_count_has_one_rule(root: Path) -> None:
             ("run-ticket", flat(skill_text(root, "run-ticket"))),
             ("STATUS_PAGE.md", flat(orchestrate_text(root, "STATUS_PAGE.md"))),
         ):
-            assert restated not in text, (
-                f"{name} restates the launch count: {restated!r}"
-            )
+            assert (
+                restated not in text
+            ), f"{name} restates the launch count: {restated!r}"
 
 
 # A Ticket automation closed and a person reopened must be takeable again: a claim kept across the
@@ -1597,9 +1623,9 @@ def test_the_grant_and_record_trust_rule_has_one_owner(root: Path) -> None:
     }
     for name, text in readers.items():
         for restated in TRUST_RESTATEMENTS:
-            assert restated.lower() not in text.lower(), (
-                f"{name} restates: {restated!r}"
-            )
+            assert (
+                restated.lower() not in text.lower()
+            ), f"{name} restates: {restated!r}"
     for name in (
         "TICKET_CONVENTION.md",
         "GITHUB_STORE.md",
@@ -1805,9 +1831,9 @@ def test_every_move_names_its_states_and_who_may_make_it(root: Path) -> None:
     for move, cells in rows.items():
         assert len(cells) == 3 and all(cells), f"{move}: a row needs From, Who and Then"
         who = cells[1].lower()
-        assert any(re.search(rf"\b{actor}s?\b", who) for actor in actors), (
-            f"{move}: who may make it names no actor *Transitions* defines: {cells[1]!r}"
-        )
+        assert any(
+            re.search(rf"\b{actor}s?\b", who) for actor in actors
+        ), f"{move}: who may make it names no actor *Transitions* defines: {cells[1]!r}"
 
 
 @pytest.mark.parametrize("root", [SOURCE_SKILLS, DIST_SKILLS], ids=["source", "codex"])
@@ -1856,9 +1882,9 @@ def test_every_row_a_file_names_exists(root: Path) -> None:
 def test_each_protocol_file_points_to_the_moves_it_relies_on(root: Path) -> None:
     readers = protocol_readers(root)
     for name in PROTOCOL_FILES:
-        assert ROW_POINTER.search(flat(readers[name])), (
-            f"{name} names no *Transitions* row"
-        )
+        assert ROW_POINTER.search(
+            flat(readers[name])
+        ), f"{name} names no *Transitions* row"
 
 
 # The four PR #430 findings ticket #431 fixed. Each assertion fails when its fix is reverted.
@@ -2030,9 +2056,9 @@ def test_unattended_run_ticket_told_to_land_requires_grant_and_caps_in_place_rep
 ) -> None:
     who_acts = flat(
         transitions(root)[
-            transitions(root).index("**Who acts.**") : transitions(root).index(
-                "**States.**"
-            )
+            transitions(root)
+            .index("**Who acts.**") : transitions(root)
+            .index("**States.**")
         ]
     )
     land = move_row(root, "Land")
@@ -2230,7 +2256,7 @@ def test_attempt_record_only_states_and_run_id_outcome_binding(root: Path) -> No
         in completion
     )
     assert "debt gathered: <Ticket IDs>" in completion
-    assert "- the run ID this escalation ends;" in run
+    assert "- the run ID this escalation ends;" in flat(escalated_text(root))
     assert "the close line naming this run ID in the completion record" in run
     assert "writing the close line naming the run ID" in github
     assert (

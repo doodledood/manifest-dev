@@ -93,7 +93,8 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
 ) -> None:
     define = flat_file(root / "define" / "references" / "MANIFEST.md")
     schema = define
-    ticket_up = flat_file(root / "ticket-up" / "SKILL.md")
+    ticket_entry = flat_file(root / "ticket-up" / "SKILL.md")
+    ticket_up = flat_file(root / "ticket-up" / "references" / "PRODUCT_BET.md")
     convention = flat_file(root / "ticket-up" / "references" / "TICKET_CONVENTION.md")
     automation = flat_file(root / "ticket-up" / "references" / "AUTOMATED_EXECUTION.md")
     run_ticket = flat_file(root / "run-ticket" / "SKILL.md")
@@ -130,7 +131,11 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
         "Routine bug fixes, refactors, chores, and work with no product-outcome "
         "hypothesis emit neither" in ticket_up
     )
-    assert "A Ticket may carry both when each has its own job" in ticket_up
+    assert "A Ticket may carry both when each has its own job" in ticket_entry
+    assert (
+        "| `references/PRODUCT_BET.md` | the work is a product bet with an expected outcome that only real use can show |"
+        in ticket_entry
+    )
 
     assert "**Expected outcome & check** *(optional, product bets only)*" in convention
     assert "never keeps the delivery Ticket open past landing" in convention

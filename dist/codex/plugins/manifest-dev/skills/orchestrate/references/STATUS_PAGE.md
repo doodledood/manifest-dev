@@ -59,33 +59,16 @@ leave it private unless the person shares it.
 
 ## How the page reads the snapshot
 
-- **The graph.** Each Ticket is a card in a column by how many Tickets it waits on: Now, Next, Then,
-  Later, After that, then Step 6 and on, with the effort's destination as the Goal at the end. An edge
-  is drawn for each dependency, each pair ordered because both touch the same code, and each debt
-  source. Attention goes to what needs the person: a Ticket that is stuck (`escalated` or `failed`)
-  is a solid red card, one that waits on the person otherwise (`held`, `grant`, `proposal`) a solid
-  orange one; a running Ticket stays calm, its colour only in its dot and bar; waiting and landed
-  Tickets recede, and the Goal is a quiet card. The "Needs you" button turns solid, red while a
-  Ticket is stuck, and the browser tab's title carries the count. A "?" button opens a key to the
-  colours and the line styles.
-- **An open Ticket.** A card opens to its detail, read top to bottom: the title, then `summary`, then
-  a line with the Ticket's link, its type, its pull request (for a held Ticket, in the decision's
-  button instead) and, for a Ticket a run found, the Tickets in its `from`; then, where the Ticket
-  waits on the person, the decision — the ask, the `pick` and the `risk`, one action under them,
-  and the `evidence` folded; then what it solves (`change` as a before and after followed by
-  `why`, or `why` alone), how it came up (`foundWhile`), `done` as a checklist, and last where it
-  stands. With a fine pointer, hovering a card shows its `summary`
-  beside it.
+The template owns how everything looks. What you write decides what the person sees:
+
 - **What needs the person.** The `needsYou` list, in the order given, is the "Needs you" panel. An item
-  that names a Ticket puts a numbered badge on that Ticket's card, the number being the item's place in
-  the list.
+  that names a Ticket puts its number on that Ticket's card.
 - **Clocks.** Between check-ins, the page counts each running Ticket's time from its `at`, and the time
   since `checkedAt`. It never moves a Ticket to another phase or status on its own.
 - **Stopped check-ins.** Two minutes after `nextCheckAt` passes with no new snapshot, the page warns
   that the orchestrator has stopped checking in. So set `nextCheckAt` to when the next check-in will
   really happen, and leave it out when there will be none.
-- **Changes.** Each new snapshot animates only what changed, matched by Ticket id. The person's pan,
-  zoom and open detail stay as they were.
+- **Changes.** The page matches Tickets across snapshots by `id`, so keep each one's `id` as it was.
 
 ## Fields
 

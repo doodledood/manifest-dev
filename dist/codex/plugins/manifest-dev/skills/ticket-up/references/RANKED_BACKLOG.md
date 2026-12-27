@@ -54,24 +54,10 @@ Ranked trailer: Bot-authored
 Ranked trailer: Audit-id
 ```
 
-Use ASCII letters and digits in field names, with single hyphens between
-groups. Start with a letter. Supply exactly those names, for example
-`"trailers": {"Bot-authored": "Atlas · R&D — Zürich", "Audit-id": "release-4"}`.
-
-Give each value one nonempty line of printable Unicode. Letters, marks,
-numbers, punctuation and symbols can come first. Only ordinary spaces are
-allowed as whitespace, and only inside the value. Keep out controls and
-invisible format characters. The helper preserves the text exactly.
-
-Keep links, mentions and markup out. The helper checks the same rules on
-input and readback.
-
-- It rejects `www.` and letter-only schemes such as `https://` at a word
-  boundary or after `_`, ignoring case.
-- Do not put a letter, number, underscore or hyphen after `@`, or an ASCII digit after `#`.
-  Literal punctuation such as `C# @ noon!` is fine.
-- Omit HTML character references and markup delimiters (backtick, `\`, `<`, `[`,
-  `*`, `~`, `$`). Use underscores only within words, as in `release_bot`.
+Supply exactly those names, for example
+`"trailers": {"Bot-authored": "Atlas · R&D — Zürich", "Audit-id": "release-4"}`,
+each with one plain line of text. The helper checks names and values on input and
+readback, refuses links, mentions, markup and hidden characters, and preserves the text exactly.
 
 Pass `--config tickets/store-config.md` to the offline helper when using trailers.
 Use `--scope effort:club` for an effort. The record ends in a blank line and
@@ -182,19 +168,13 @@ you reviewed as `REVISION`, even when another edition is now available.
 python3 "$TICKET_UP/scripts/ranked-backlog.py" publish --repo org/project --actor planner --base "$REVISION" < plan.json
 ```
 
-The command renders and checks the input, including an optional exact `record`.
-It checks the signed-in writer, all comment pages, the reviewed root, open
-IDs, native open blockers and in-scope IDs on bare `Depends on:` lines. It edits only its own root and refuses another
-account's last edit, even one with write access. Keep checking text dependencies,
-indirect membership, label history and ranking evidence yourself. When the
+The command checks what it writes and refuses what it cannot verify, another account's last edit
+included. Text dependencies, indirect membership, label history and ranking evidence are yours to check. When the
 scope differs from the supported inventory, use the venue protocol above.
 The command leaves intake marks in place. Report pending cleanup or reconcile
 them separately under fresh exclusion and the checks in *Planning*.
 
-For a split record the root lists the edition and numbered comment URLs with
-`sha256:` digests. Hash each payload including its final newline, excluding the
-part marker and trailer block. Join payloads after the root marker and append
-the trailer block once. Only a verified root switch retires old parts.
+The helper splits an oversized record and verifies its parts. Only a verified root switch retires old parts.
 On failure, use the reported operation and comment IDs to check what reached
 the venue. Unlinked parts do not count. Resolve an uncertain write before
 releasing its notice or retrying. Never roll back over an unverified edit.

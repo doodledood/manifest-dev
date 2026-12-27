@@ -124,7 +124,7 @@ def test_single_contract_slim_manifest_schema_and_legacy_rejection_hold_across_c
         in review_pr_skill
     )
 
-    ticket_up = flat_file(core / "ticket-up" / "SKILL.md")
+    ticket_up = flat_file(core / "ticket-up" / "references" / "FROM_A_MANIFEST.md")
     assert "If the passed Manifest uses retired pre-slim legacy structure" in ticket_up
     assert verbatim_inv_g1 in ticket_up
     assert "standing ledger" not in ticket_up.lower()

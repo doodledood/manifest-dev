@@ -56,6 +56,17 @@ commits, shared Tickets, Slack, or status pages — enforces only repository-com
 never cites personal principles, private per-repo surfaces, or local home-directory paths in any
 form; state technical reasoning directly in plain prose instead.
 
+## What loads
+
+Read the reference whose condition holds before authoring.
+
+| Reference | Loads when | What it adds |
+|---|---|---|
+| `references/FROM_A_MANIFEST.md` | the input is a Manifest | how it splits, and what each of its parts becomes in the Ticket |
+| `references/FROM_FINDINGS.md` | the input is findings from an audit, a review or a source Ticket; or a Ticket would put a decision to a person, or a decision record covers the proposed work | grouping findings, which remedies are a person's decision, and how a rejection or a held record comes back to its person |
+| `references/PRODUCT_BET.md` | the work is a product bet with an expected outcome that only real use can show | the outcome on the delivery Ticket, and the paired Question Ticket that checks it after shipping |
+| `references/AUTOMATED_EXECUTION.md` | you grant, withhold or record Auto | whose grant counts and who may make it |
+
 ## Resolve the input and Ticket units
 
 Accept any of these inputs:
@@ -71,15 +82,13 @@ One Ticket represents one independently schedulable lifecycle. Bundle work that 
 
 Whether to split is one question; where the cut falls is another, and the second is answered the same way whatever the input was. Every Shaped Ticket a split produces is a slice someone can exercise end-to-end on its own — run, read, or otherwise judged in the situation it is for, not merely inspected as present. A Ticket cut along an implementation layer ("the schema", "the endpoints", "the screen") has nothing to run, so its definition of done falls back to checking that something exists and whoever picks it up cannot tell whether the work helped. Re-cut incidental implementation layers while keeping their scope; renaming a layer is not a re-cut. Preserve a deliberately required delivery boundary, making work exercisable within it or surfacing a genuine conflict. A numbered list alone does not establish such a requirement. A Question Ticket is outside this — an investigation has no slice to run, and its done is the answer recorded.
 
-**Manifest input defaults to one Shaped Ticket for the whole Manifest.** Its Deliverables remain an internal execution and verification structure. Split into one Ticket per Deliverable only when the caller explicitly asks for delegation or parallel pickup. Existing Deliverable boundaries are the smallest allowed split: if one is too large, or is a layer rather than something exercisable end to end, amend the Manifest rather than shipping a unit that cannot be judged end to end.
+**A Manifest becomes one Shaped Ticket for the whole Manifest by default.** Split it into one Ticket per Deliverable only when the caller explicitly asks for delegation or parallel pickup.
 
 **Question input gets a separate Question Ticket only when the question needs its own lifecycle.** A question that the current work can answer, or that merely records an execution choice, stays inside the containing Ticket. Related questions managed together become one Question Ticket. An explicit request to track or delegate a question establishes that separate lifecycle.
 
-**Findings input.** Search the effort's open set first, fold a finding into an existing Ticket when it already covers the work, and group related new findings — by the cause the source names, where it names one — before authoring. Every emitted Ticket names the audit, review or source Ticket its findings came from, and links it where it has a location others can open.
+**Findings** are folded into an open Ticket that already covers the work, and otherwise grouped by cause. A remedy that is still a person's decision goes on a Question Ticket of its own.
 
-**A person's decision on findings stays open.** A remedy whose decision is still open goes on a Question Ticket of its own with the options and a recommendation, granting it no Auto, and each Shaped Ticket written from the same findings links to it. Its intent says that the recorded answer comes back to `ticket-up` as follow-up for the Shaped Ticket that builds the chosen change, since a decision recorded and never built leaves its findings to come back. A decision is open while the applicable instructions leave it to a named person or role who has not made it (`references/AUTHORITY.md`) — reopening a rule its owner holds always is, changing or removing a person-confirmed saved page or feature `## Goal` (or silently weakening `## What must hold` / `## Non-goals` without an authorized Outcome replacing or removing that promise) always is unless an explicit trusted delegation covers it, and so is reopening a record a person holds; with no person present, only where the source makes a strong case that something material changed, and without that case the record is followed and its remedy left out, naming the record, as is work a rejection record covers (below) — or while the remedy is a change to the decision behind several findings that reworks a layout, a flow or the look as a whole, has more than one reasonable answer, no line of the project's direction settles it, and the applicable instructions do not delegate that choice to whoever does the work. A small fix the source proposes for one finding, and a fix with one reasonable answer that brings the product to a standard the finding names, the project's own or a general one, are no such decision unless the instructions leave them to a named person. A rule to ask that person first is carried as that open decision, never as an exclusion: a Shaped Ticket's Scope leaves the change out only by pointing to the Question Ticket.
-
-**A rejected proposal stays out.** Before authoring proposed work from any input, check the project's decision records. Leave out work a rejection record covers, naming the record, unless the source carries a strong case that something material changed since; author that re-raise as a Question Ticket for the person who holds the decision, citing the record, never Shaped and with no Auto (`references/AUTHORITY.md` → *A rejection stays rejected*). Every Question Ticket that puts a decision to a person — a raise of a record they hold, a re-raise of a rejection, a spend — cites an open raise of the same case instead of repeating it; its authority names that person as retaining acceptance of its answer; and its definition of done asks for the answer to carry, as a proposed project-doc update, the exact decision record of that person's answer that `references/AUTHORITY.md` describes, so that once the record is written a later run's record check meets the answer. A request or ruling from the person who holds that decision, or an assignment that explicitly delegates it, is not proposed work: author it, naming the record it reopens and the person whose ruling reopens it.
+**A rejected proposal stays out.** Before authoring proposed work from any input, check the project's decision records. Leave out work a rejection record covers, naming the record, unless something material changed since.
 
 **Follow-up input remains distinct from the source obligation.** Current-scope work stays on the source Ticket; a blocker to its definition of done escalates it. Every emitted follow-up carries the source's effort membership unless the finding genuinely belongs elsewhere.
 
@@ -90,34 +99,6 @@ in what circumstances, the alternatives and trade-offs, and what is observed ver
 Do not reduce an inquiry's answer or a Manifest to a list of tasks and checks.
 
 A Ticket is a contract with a stranger who may not have manifest-dev. Rewrite the source into the convention's anatomy rather than excerpting it. Could a competent stranger holding only this Ticket understand why the work exists, know its bounds, avoid its traps, and judge it done? Manifest-dev vocabulary in an emitted Ticket fails that test.
-
-For Manifest input, translate the full coherent Outcome into one Ticket. If the passed Manifest
-uses retired pre-slim legacy structure (`## 2. Initial Approach`, `## 4. Process Guidance` / `PG-*`,
-the retired verbatim `INV-G1` wall `"The change stops at what this Manifest authorized"`, or
-retired `verify:`/`phase:` fields), note that it is a legacy Manifest and ask whether to extract
-only its durable obligations without legacy boilerplate or regenerate cleanly through `define`
-(never copying retired boilerplate into a Ticket). Outcome and Problem become Why; Appetite, Out of
-bounds, and any plain-language scope boundaries become Scope. Carry hard obligations with their
-actual sources into Rules that must hold. Carry working acceptance claims and any explicit
-check/evidence methods into the Definition of done with their authority to change on evidence while
-preserving the requested result and hard requirements. Translate the Manifest's own compact scope,
-checks/journeys, review, and PR Proof/Lifecycle gates directly into plain, stranger-readable prose
-(zero manifest-dev jargon or gate codes, condensing self-contained PR Proof cleanly while preserving real
-check output/media, before-and-after, decisions, unfixed debt left, and zero secret or local-path
-leaks without force-pushing or merging unless authorized). Keep deliberately required proof, review
-policies and retained acceptance; evaluator instructions are omitted only where they are incidental
-machinery. Risks and assumptions (`ASM-*`) become Watch out for; non-binding `Notes` remain
-optional context. Each Deliverable and gate contributes its substance, without gate kinds or codes.
-Carry granted finding-disposition authority and supported decisions needed to continue; neither
-translation nor overall approval makes a working choice hard. Carry repository-committed saved page or feature specs (`## Goal`, `## What must hold`, `## Non-goals`, plus any person-confirmed or explicitly delegated goal text a Shaped Ticket must save to its one lasting repository home, naming the destination path and any named delegation) in plain
-prose as hard rules without manifest-dev jargon; never cite private `~/.manifest-dev/projects/...`
-goal paths or emit private-only goal writes into shared Tickets (state technical reasoning in plain
-prose instead, per *The project's direction*); keep any unconfirmed `## Goal` as a working
-interpretation to confirm, and withhold Auto while an unsettled goal requires a person's yes (never treating `Auto` alone as feature-goal delegation).
-
-In explicit split mode, apply the same translation to each Deliverable and carry every applicable Global Invariant with its source authority into every Ticket. A Deliverable that is a layer rather than something exercisable end-to-end is amended in the Manifest first, per the cut rule above.
-
-**Product bets and post-ship outcome checks.** When a Shaped Ticket implements a product bet carrying an expected post-ship outcome (predicted observable signal, exact source, observation window, and kill or revisit threshold), write that expected outcome in plain prose on the delivery Ticket while keeping the delivery Ticket's Definition of done strictly at landing (never waiting through the observation window). In the same pass, emit one paired deferred check-back **Question Ticket** in the same effort carrying both `Depends on:` the delivery Ticket and `Revisit when: <window or exposure> after <delivery Ticket> lands — read <exact source>` (comparing the source's `as-of` date or cohort against the delivery Ticket's landing date so pre-ship data never fires the check prematurely), asking whether the predicted outcome occurred and — in plain stranger-readable prose, only for files the project keeps — directing close-time upkeep of `docs/PRODUCT_REALITY.md` (Bet ledger and dated snapshot) and checking `NORTH_STAR.md` (new evidence may lower a bet's confidence; changing standing direction still requires an authorized ruling). In explicit split mode for a Manifest sharing one bet-level expected outcome, emit one shared check-back Question Ticket whose `Depends on:` lists every delivery Ticket that bet requires landed and whose `Revisit when:` anchors to the last of them landing, rather than one check-back per Deliverable (unless a Deliverable carries its own distinct expected-outcome hypothesis). Routine bug fixes, refactors, chores, and work with no product-outcome hypothesis emit neither an expected-outcome block nor a check-back Question Ticket.
 
 ## Auto grant
 
@@ -135,7 +116,7 @@ A follow-up gets Auto only as that row says. Shaped never implies Auto.
 
 ## Type, dependencies and deferral
 
-Give each Ticket one type from the store vocabulary when one fits, otherwise none. For one-Ticket Manifest mode, use the chief nature of the complete work. In explicit split mode, type each Deliverable separately. Type never grants execution authority.
+Give each Ticket one type from the store vocabulary when one fits, otherwise none. Type never grants execution authority.
 
 Encode `Depends on:` only when one Ticket's outcome is required to do or judge another. Preferred order is not a dependency. A follow-up that is merely related links to its source without blocking on it; add an edge only when the structural need exists.
 

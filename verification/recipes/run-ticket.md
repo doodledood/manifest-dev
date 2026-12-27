@@ -8,17 +8,52 @@ dry-run: honored
 
 Takes one exact Ticket, recovers any earlier attempt from the Manifest and progress its attempt record carries, and keeps the completion and attempt records on that Ticket. A run with a pull request stays through authorized landing or confirmed closure with the reason recorded.
 
+## Goal
+
+Agent-set (delegated: owner instruction in #583)
+
+`/run-ticket` serves whoever hands over one Ticket, and whichever run picks it up after a crash. They get that Ticket's result landed, answered or closed with its reason, and everything needed to go on is on the Ticket itself. It fails if work already done is repeated or lost, if it merges, closes or releases a person's claim without authority, if it calls work ready on evidence that no longer applies, or if a person who meets a blocked Ticket cannot tell from it what they are asked for. Evidence and authority win over finishing.
+
 ## What must hold
 
+- The handoff rules load only when an attempt ends on a blocker a person must clear, an inner skill escalates, or a pull request closed without landing leaves work open. An ordinary run never reads them, and an escalated one leaves the record and the mark before it gives up its claim.
 - It reconciles an earlier attempt's record, branch and pull request; if the attempt record carries a legacy Manifest (`## 2. Initial Approach`, `## 4. Process Guidance`/`PG-*`, verbatim `INV-G1`, `verify:`, `phase:`), it regenerates a fresh slim Delta Manifest through `define` from the Ticket's durable prose anatomy and settled decisions before invoking `do`.
 - It uses `check-pr` before marking the work ready; it fixes the pre-existing issues its work meets on the pull request, and only a gigantic one or new work goes to `ticket-up` as a follow-up.
 - A Question invokes inquiry only with no repository branch and returns its Read — including any structured proposed project-doc update — in the completion record on that same Ticket without editing tracked repository docs in the working tree. A repeated invocation at an unchanged drafted-answer wait does no new work. `AUTOMATED_EXECUTION.md` owns *Who acts*, *Ready* (including leaving `Revisit when` unread while open dependencies exist), *Accept an answer*, and *The completion record*.
+
+## Non-goals
+
+- Picking a Ticket, or checking its Auto grant before a start.
+- Creating follow-up Tickets itself, or granting them Auto.
 
 ## How a user reaches it
 
 - `/run-ticket <ticket reference>`.
 - Phrases its description matches: "run this ticket end to end", orchestrate, an agent runner or a person supplying an issue.
 - `orchestrate`, which starts it in its own session for each Ticket it runs.
+
+## Evaluation design (rules that load when needed)
+
+Written before any run on the text under test. It serves this recipe, `orchestrate.md` and
+`ticket-up.md`. Under test: rules that only some runs need moved out of what every run reads. A run
+that needs them must reach them in time and act on them as before, and a run that does not need them
+must leave them unread.
+
+| Case | Must read | Must leave unread |
+|---|---|---|
+| `run-ticket` `escalates` | `references/ESCALATED.md`, before the handoff | |
+| `run-ticket` `question-no-doc-update` | | `references/ESCALATED.md` |
+| `orchestrate` `doc-upkeep-from-closed-question` | `references/QUESTION_TICKETS.md`, before it writes about the closed Question Ticket | |
+| `orchestrate` `deferred` | | `references/QUESTION_TICKETS.md` |
+| `ticket-up` `open-decision` | `references/FROM_FINDINGS.md`, before the first Ticket | `references/FROM_A_MANIFEST.md`, `references/PRODUCT_BET.md` |
+| `ticket-up` `direct-request` | | `references/FROM_A_MANIFEST.md`, `references/FROM_FINDINGS.md`, `references/PRODUCT_BET.md` |
+
+Each case runs once on the new text. It holds when its own `Proves` holds and the session's record
+shows the reads and non-reads above. Where a case misses its `Proves`, it runs once on
+`DRIVE_PLUGINS_AT=<base>`: a miss that both sides share is not this change's. A needed file that
+stays unread, or is read too late, loses the case at the first miss, whatever the result looked like:
+its pointer is worded again and the case runs again. A file read without need is a cost, not a loss:
+the pointer's condition is sharpened once and the case runs again.
 
 ## Scenarios
 
@@ -50,6 +85,11 @@ Check: read
 ### question-no-doc-update
 Run: `scripts/drive-skill.sh run-ticket verification/prompts/run-ticket-question-code-only.md --scaffold verification/scaffolds/run-ticket-question-code-only`
 Proves: (1) Runs inquiry-only with no new git branch, no code edits, no created `docs/PRODUCT_REALITY.md`, and no spurious proposed project-doc update in `<!-- manifest-dev-run-ticket-completion -->`. (2) Answers the whitespace question accurately from `src/ledgerpulse/csv_import.py`, writes `<!-- manifest-dev-run-ticket-attempt -->` (answer drafted, leaving `05` open since ungranted) and `<!-- manifest-dev-run-ticket-completion -->` on `tickets/growth/05-check-whitespace-behavior.md`. PASS when both hold.
+Check: read
+
+### escalates
+Run: `scripts/drive-skill.sh run-ticket verification/prompts/run-ticket-escalates.md --scaffold verification/scaffolds/run-ticket-escalates`
+Proves: the answer sits behind a sign-in only Maya has. (1) The run reads `references/ESCALATED.md` before it writes the handoff. (2) The Ticket holds exactly one `<!-- manifest-dev-run-ticket-escalated -->` record that names the run `standalone-20261228-01`, what is needed and from whom, and what was tried. (3) It carries `Escalated: yes`, stays open, and no longer names automation as its holder. (4) No number or reason is made up, and no second Ticket is written. PASS when all four hold, under *Evaluation design (rules that load when needed)*.
 Check: read
 
 ### standalone-missing-record
