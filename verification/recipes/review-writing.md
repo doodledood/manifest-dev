@@ -18,7 +18,7 @@ Reviews prose against the project's writing standards in the register it detects
 
 - `/review-writing [file or pasted text] [register=docs|voice]`. An explicit register wins; otherwise it infers one and says so. The docs register covers specs, READMEs and reports; the voice register covers posts, articles and marketing copy.
 - Phrases its description matches: "does this read as AI-written", "review this before publishing".
-- `/do` (`references/STANDING_REVIEWS.md`) and custom Manifest writing/document gates; `review-pr --manifest`.
+- Manifest writing/document review gates run by `/do`; `review-pr --manifest`.
 
 ## Scenarios
 

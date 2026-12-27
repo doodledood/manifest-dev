@@ -1,7 +1,7 @@
 # ADR: Pull request descriptions place debt left, run friction, and blockers near the bottom
 
 ## Status
-Accepted; amended by 20261226-slim-delta-manifests-and-builtin-do-standing-completion-ledger: moves PR description bottom-placement rules from `define/tasks/PR_LIFECYCLE.md` into `do/references/PR_SHIPPING.md` while keeping `HARVEST.md`, `run-ticket`, and `manifest-dev-help` unchanged
+Accepted; amended by 20261226-slim-delta-manifests-and-builtin-do-standing-completion-ledger: moves PR description bottom-placement rules from `define/tasks/PR_LIFECYCLE.md` into `do/references/PR_SHIPPING.md` while keeping `HARVEST.md`, `run-ticket`, and `manifest-dev-help` unchanged; amended by 20261227-single-contract-manifests-thin-do-and-four-layer-skill-boundaries: restores bottom-placement clauses inside Shape A's self-contained PR Proof gate in `define/tasks/PR_LIFECYCLE.md` (retiring `do/references/PR_SHIPPING.md`)
 
 ## Area
 PR lifecycle

@@ -18,9 +18,9 @@ CHECK_PR = (
     Path(__file__).resolve().parent.parent
     / "claude-plugins/manifest-dev/skills/check-pr/SKILL.md"
 )
-PR_SHIPPING = (
+PR_LIFECYCLE = (
     Path(__file__).resolve().parent.parent
-    / "claude-plugins/manifest-dev/skills/do/references/PR_SHIPPING.md"
+    / "claude-plugins/manifest-dev/skills/define/tasks/PR_LIFECYCLE.md"
 )
 RECORD = "docs/adr/20261021-check-pr-review-feedback-is-one-inbox.md"
 REPLY_TOKENS = ("`reply <thread-id>`", "`reply-and-resolve <thread-id>`")
@@ -133,11 +133,11 @@ def test_review_pr_marker_is_inbox_not_skip() -> None:
 
 
 def test_lifecycle_subject_names_bodies_and_top_level_comments() -> None:
-    text = PR_SHIPPING.read_text(encoding="utf-8")
+    text = PR_LIFECYCLE.read_text(encoding="utf-8")
     subject = text.split("### 2. Pull request lifecycle", 1)[1]
     flat = _flat(subject)
     assert "review bodies" in flat and "top-level comments" in flat, (
-        f"{PR_SHIPPING.name} lifecycle Subject lost review bodies or top-level comments; "
+        f"{PR_LIFECYCLE.name} lifecycle section lost review bodies or top-level comments; "
         f"see {RECORD}"
     )
 

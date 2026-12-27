@@ -2,15 +2,17 @@
 
 Creating or updating LLM prompts, skills, agents, and system instructions.
 
-## Standing coverage vs. contract specifics
+## Quality Gates
 
-`/do`'s built-in standing ledger automatically runs `review-prompt` and `review-code` dimension
-`change-intent` whenever prompts, skills, or agents change. Do **not** stamp boilerplate prompt
-review gates or generic prompting `Defaults` into the Manifest; preserve any
-deliberately required policy in a hard claim with its source.
+Encode compact prompt-verification gates directly in the Manifest (using substantive acceptance
+rather than a default grade veto; preserve any deliberately required policy as a hard claim with
+its source):
 
-Encode these specialized prompt-contract obligations when they apply to the change:
-
+- **Prompt and change-intent review:** activate `review-prompt` (or, when `review-prompt` is
+  unavailable, assess against its standard — goal clarity, source provenance of every line, zero
+  contradicting rules, edge/empty-input behavior, and consumer fit) together with `review-code`
+  (`focus=change-intent`), plus any touched repository principles skills
+  (`../../setup-project/references/PRINCIPLES_SKILLS.md`).
 - **Model a shared protocol before shipping it:** where the prompt sets rules that several runs,
   agents or people follow on the same state (claims, handoffs, retries, who writes what), weigh a
   throwaway model of those rules, checked in scratch with whatever tool fits (a small

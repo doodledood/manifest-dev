@@ -16,7 +16,7 @@ Inspects one GitHub pull request — CI, review feedback (threads, review bodies
 
 - `/check-pr <pr-url | owner/repo#N>`.
 - Phrases its description matches: "is this PR ready to merge", "check mergeability".
-- `babysit-pr` for its read-only lifecycle check; `run-ticket` before merge; `/do` through `references/PR_SHIPPING.md`.
+- `babysit-pr` for its read-only lifecycle check; `run-ticket` before merge; Manifest PR Lifecycle gates run by `/do`.
 
 ## Scenarios
 

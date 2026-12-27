@@ -130,7 +130,7 @@ For example, delegate visual direction but retain acceptance of the rendered res
 | `/run-ticket` | Investigate a Question or deliver Shaped work, keeping its result and progress on the same Ticket. |
 | `/orchestrate` | Coordinate a queue or assigned outcome, with a status page and a list of what waits for you. |
 | `/figure-out-team` | Do the work of `/figure-out` with a team in a Slack channel or thread. |
-| `/review-code` | Review a code change for problems, in all its quality dimensions or in the ones you name. `/do`'s built-in standing checks and custom Manifest gates use it. |
+| `/review-code` | Review a code change against project principles, saved feature specs, repository rules, and general code craft. Manifest gates and direct reviews use it. |
 | `/audit-state-machines` | Find each state machine in a codebase, check each one with a model, and get the bugs it finds. It does not change code. |
 | `/create-principles-skill` | Make or refresh a project skill that holds how your team wants one area of work done, such as design. Use `--user` for a personal skill across repositories. |
 | `/review-writing` | Review text against its style standards. |
@@ -171,9 +171,8 @@ or `/skill:name`.
 - Optional Global Invariants apply to all Deliverables. Optional Notes give context and do not bind.
 - Each Acceptance Criterion and Global Invariant is one gate. A gate is a Judgment Gate or a
   Deterministic Gate.
-- `/do` makes the Outcome, each gate, and its built-in standing checks pass with fresh evidence.
-  Standing checks cover scope, whole-tree checks, triggered reviews, user journeys, and PR proof.
-  When a check fails, `/do` repairs the work and checks it again.
+- `/do` makes the Outcome and each current gate pass with fresh evidence.
+  When a gate fails, `/do` repairs the work and checks it again.
 - A project keeps a North Star, a glossary and decision records. It can also keep a verification
   harness. `/setup-project` installs them, and normal runs keep them current.
 - A verification harness has one Recipe for each feature, skill, document walk or eval suite.

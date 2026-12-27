@@ -1,7 +1,7 @@
 # ADR: Make babysit-pr manifest-aware but manifest-optional
 
 ## Status
-Accepted; amended by 20261226-slim-delta-manifests-and-builtin-do-standing-completion-ledger: simplifies `--babysit` to a minimal slim lifecycle Manifest carrying `PR:`/`Branch:` over `/do`'s built-in `PR_SHIPPING.md` and rejects existing legacy Manifests fail-closed
+Accepted; amended by 20261226-slim-delta-manifests-and-builtin-do-standing-completion-ledger: simplifies `--babysit` to a minimal slim lifecycle Manifest carrying `PR:`/`Branch:` over `/do`'s built-in `PR_SHIPPING.md` and rejects existing legacy Manifests fail-closed; amended by 20261227-single-contract-manifests-thin-do-and-four-layer-skill-boundaries: `--babysit` synthesizes a minimal slim lifecycle Manifest carrying `PR:`/`Branch:` plus compact Scope, Shape A PR Proof, and PR Lifecycle gates directly (retiring `/do`'s `PR_SHIPPING.md` while keeping legacy Manifest rejection)
 
 ## Area
 PR lifecycle

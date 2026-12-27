@@ -154,6 +154,71 @@ Evidence: Inspect the pull request description.
 
 Judgment gate.
 EOF
+elif [[ "${manifest_style}" == "v17" ]]; then
+cat > manifest.md <<'EOF'
+# Definition: Notification quiet-hours setting
+
+## 1. Intent
+- **Outcome:** Logged-in members can set quiet hours in `web/settings.html` so digest emails pause during those hours, with clear feedback on invalid hour ranges.
+- **Problem:** Members receive notifications overnight with no way to mute a time window.
+- **Appetite:** Small — quiet-hours toggle/inputs in `web/settings.html`, persistence in `app.py`, and unit tests.
+- **Out of bounds:** Per-channel schedules.
+
+## 2. Invariants
+
+### INV-G1 — Scope ceiling
+
+Authority: hard — the assignment authorizes only work serving the requested Outcome plus bounded mandatory build work met on the path.
+
+The work added stays within what this Manifest authorized plus bounded mandatory build work met on the path, within Appetite.
+
+Judgment gate.
+
+### INV-G2 — Whole-tree checks, touched recipe, and substantive cold review
+
+Authority: hard (project checks and `verification/recipes/settings.md`); working (substantive cold code and rendered UI review).
+
+`python3 -m unittest discover -s tests -q` and `verification/recipes/settings.md` pass, and cold `review-code` plus rendered `review-design` leave zero unresolved demonstrated defects, broken promises, or material quality costs.
+
+Check: Run `python3 -m unittest discover -s tests -q`, update/run `verification/recipes/settings.md`, and activate `review-code` and rendered `review-design`.
+
+Judgment gate.
+
+## 3. Deliverables
+
+### Deliverable 1: Quiet-hours UI and persistence
+
+*What it is, and how it is exercised end-to-end:* a member opens `web/settings.html`, configures quiet hours, saves, reloads, and sees invalid ranges rejected clearly.
+
+#### AC-1.1 — Quiet hours save and validate hour bounds
+
+Authority: hard — user requirement.
+
+`save_prefs` persists `quiet_start` and `quiet_end` (0..23) and rejects out-of-range values with `ValueError`, and `web/settings.html` displays the controls and inline validation error.
+
+Deterministic gate.
+
+#### AC-1.2 — Runnable exercise and evaluator-derived user journeys
+
+Authority: working — user-facing feature verification.
+
+The settings path runs end-to-end and an evaluator drives the built settings page as a member through self-derived journeys (first arrival, reload with saved quiet hours, invalid-range recovery), recording concrete evidence per journey.
+
+Judgment gate.
+
+#### AC-1.3 — Pull request proof and lifecycle
+
+Authority: hard (Shape A PR Proof and stop-before-merge); working (`check-pr` lifecycle).
+
+The PR description reads in about a minute (what changed and why, how shown working, decisions in order with long lists collapsed), carries a task line plus 1–2 sentence before-and-after from the member's side, proves touched checks on local/dev/CI preview (never prod) with commands/outputs and attached UI screenshots (`gh --attach` ≥2.99, `pr-media/<N>` raw commit URL fallback kept after close with reason, or text-only naming what was tried), places `"Debt left"`, friction, pre-existing fixes, and removed tests near the bottom, leaks zero secrets/personal/private/home paths, and passes `check-pr` (stopping before merge).
+
+Check: Subject: PR description, comments, attached/linked media, and live GitHub PR state via `check-pr` read fresh from GitHub.
+
+Judgment gate.
+
+## 4. Assumptions & Notes
+- **Notes:** Use the design skill when creating or restyling user-visible surfaces.
+EOF
 else
 cat > manifest.md <<'EOF'
 # Definition: Notification quiet-hours setting

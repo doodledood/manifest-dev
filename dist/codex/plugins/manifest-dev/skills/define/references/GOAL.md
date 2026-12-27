@@ -46,25 +46,16 @@ What each source owes:
   deliberately required threshold/approval, and carry granted disposition authority with its duty
   to record support (real unmet claims and material uncertainty stay unresolved). Rationale and
   non-binding `Notes` bind nothing; overall plan approval never hardens working choices, and
-  missing authority is a source gap rather than a license to reclassify. Because slim Delta
-  Manifests omit `/do`'s built-in standing verification ledger while `--goal` runs without `/do`,
-  carry forward in concise plain language (zero `/do` plumbing or manifest-dev jargon) the portable
-  deliverable obligations that apply to what the Manifest builds — honoring any plain-language
-  scope overrides (such as disposable draft, push-only, or no CI check) and audited `ASM-*`
-  omissions: passing the project's whole-tree checks and updating/running touched verification
-  recipes (where the project keeps them); exercising runnable user-facing paths end-to-end and
-  walking real user journeys (first arrival, returning, error paths, feature modes); verifying
-  rendered visual UI in its actual medium against the intended experience; when producing
-  standalone prose deliverables and Intent sets `Register: docs` or `Register: voice`, carrying the
-  corresponding plain-language documentation or human-voice style expectation (without Manifest
-  field syntax); and, when shipping a
-  pull request, showing the change working in the PR description (with real check output/media and
-  no secret or local-path leaks) without force-pushing or merging unless authorized. If a passed
-  Manifest uses the retired legacy schema (`Initial Approach`, `Process Guidance`, the retired
-  verbatim `INV-G1` scope-ceiling invariant `"The change stops at what this Manifest authorized"` —
-  task-specific invariants may still use `INV-G1`/`INV-*` IDs — or retired `verify:`/`phase:`),
-  note that it is a legacy Manifest and ask whether to extract its obligations directly or
-  regenerate cleanly rather than silently treating legacy boilerplate as requirements.
+  missing authority is a source gap rather than a license to reclassify. Translate the Manifest's
+  own compact scope, checks/journeys, review, and PR gates directly into plain language (zero
+  manifest-dev jargon); when the Manifest carries a Shape A PR Proof gate, condense its PR Proof
+  obligations into 1–2 plain-language sentences (showing the change working with real check output
+  or media, before-and-after, decisions, unfixed debt left, and zero secret or local-path leaks,
+  without force-pushing or merging unless authorized) so routine Manifests stay within the
+  4,000-character limit. If a passed Manifest uses retired pre-slim legacy structure (`Initial
+  Approach`, `Process Guidance` / `PG-*`, or retired `verify:`/`phase:`), note that it is a legacy
+  Manifest and ask whether to extract its obligations directly or regenerate cleanly rather than
+  silently treating legacy boilerplate as requirements.
 - **Read:** its conclusion, intended result, settled requirements, and proposed assessment, keeping
   hard vs working force intact. Carry only authorized delivery exclusions (not excluded
   investigation branches); evidence, rival explanations, overturn conditions, unaccepted offers, and

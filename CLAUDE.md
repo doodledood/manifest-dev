@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-manifest-dev marketplace — manifest-driven workflows for Claude Code. `/define` interviews and writes a finite Manifest (or a standalone copyable goal with `--goal`); `/do` establishes its Outcome, every current Acceptance Criterion and Global Invariant, and its built-in standing checks (`SCOPE`, whole-tree checks and touched recipes, triggered independent reviews, and GitHub PR shipping) on fresh evidence, preserving hard requirements while revising working choices through amendment. Ships skills, not custom agents.
+manifest-dev marketplace — manifest-driven workflows for Claude Code. `/define` interviews and writes a finite Manifest (or a standalone copyable goal with `--goal`) holding the Outcome and every rejection bar (scope ceiling, project checks and user-facing exercise, substantive cold review, and Shape A PR Proof plus independent PR Lifecycle where applicable); `/do` is a thin execution loop that establishes the Outcome and every current Acceptance Criterion and Global Invariant on fresh evidence while keeping permanent GitHub runtime safety and `Repos:` traversal, preserving hard requirements while revising working choices through amendment. Ships skills, not custom agents.
 
 ## Fixing a fault
 
@@ -34,8 +34,8 @@ schema, and two host-neutrality invariants over every
 shipped Markdown file: no file names a host primitive (a plugin qualifier outside an HTML comment,
 a Claude Code tool name, `CLAUDE.md` outside a detection or comparison, the word
 "subagent"), and every skill a shipped skill names ships beside it — never marked
-`metadata.internal`, and `user-invocable: false` when it exists only to be called. Adding a skill,
-a dimension, or a delegation site can therefore turn the suite red without any Python changing,
+`metadata.internal`, and `user-invocable: false` when it exists only to be called. Adding a skill
+or a delegation site can therefore turn the suite red without any Python changing,
 and that red is the signal working as intended. The same suite fails when `dist/codex` drifts from
 the source tree it copies. It also fails when a shipped file points to a section of another
 (`` `FILE.md` → *Section* ``) that no longer exists there under that name.
@@ -74,7 +74,7 @@ Read before building plugins:
 
 ## Project Surfaces
 
-<!-- setup-project surfaces v51 -->
+<!-- setup-project surfaces v52 -->
 
 This project keeps its direction, vocabulary, and decision memory in the repo — shared ground for every contributor and agent, regardless of tooling.
 
@@ -177,7 +177,7 @@ When adding agents or skills:
 
 Task files provide domain-specific hints, kept as **two parallel sets** with different consumers:
 
-- **`/define`'s task files** (`skills/define/tasks/`) carry **task-specific contract rules, plain-language overrides, and specialized Quality Gates** — encoder data for the Manifest (routine code review, `defect-class`, whole-tree checks, user-facing behavioral exercise and journeys, rendered design review, prompt/writing style reviews, and standard PR shipping/proof live in `/do`'s built-in standing checks rather than being stamped into Manifests).
+- **`/define`'s task files** (`skills/define/tasks/`) carry **compact rejection bars, domain Quality Gates, and Defaults** — encoder data for the single-contract Manifest (scope ceiling, project checks and runnable user-facing exercise/journeys, substantive cold principles/soundness review, Shape A PR Proof and independent `check-pr` PR Lifecycle, UI `design` non-binding `Notes:` lead, and specialized domain bars).
 - **figure-out's task files** (`skills/figure-out/tasks/`) carry **probing fuel** — non-natural angles (`## Blind-spot probes`, `## Forced trade-offs`) that figure-out surfaces during understanding.
 
 Each skill carries its own task-type detection index inline (`define/references/MANIFEST.md` and `figure-out/SKILL.md`, not a separate `tasks/README.md`) and loads its own set. The two are deliberately decoupled so figure-out runs standalone — figure-out never reads define's task files, and vice versa.
@@ -185,11 +185,11 @@ Each skill carries its own task-type detection index inline (`define/references/
 **Composition** (within each set): base files provide domain-common content (e.g., `CODING.md` for code); overlay files add content-type specificity (`FEATURE` / `BUG` / `REFACTOR` compose onto `CODING`; `PERF` and `HILLCLIMB` compose onto `MEASURE`, and `HILLCLIMB` onto the artifact's own file too; in /define's set, `WRITING` / `DOCUMENT` compose onto `PROSE_FLOOR` — never with each other — and Research composes `research/RESEARCH.md` with `research/sources/`).
 
 **/define content types**:
-- *Specialized contract rules & Quality Gates* (task-specific thresholds, `Register:`/`Climb:` fields, plain-language overrides to `/do`'s standing ledger, and custom gates) — encoded by `/define` only when they add obligations beyond `/do`'s standing ledger. Advisory standing dimensions omit only on `/define`'s bearer test (recording the missing future-activity bearer as an `ASM-*` fact).
-- *Specialized Defaults* (kept only in specialized task files such as `HILLCLIMB.md`, `MEASURE.md`, `PERF.md`, `MARKETING.md`, `research/RESEARCH.md`, `TECH_DESIGN.md`) — domain rules encoded as task-specific gates, plain-language Intent/Invariants overrides, or non-binding `Notes` as appropriate; a safety rule whose violation would be unsafe or irreversible always becomes a Global Invariant so it binds.
+- *Quality Gates & rejection bars* (compact falsifiable bars for scope ceiling, whole-tree checks and touched recipes, runnable user-facing exercise and journeys, substantive cold review across touched areas, Shape A PR Proof and independent `check-pr` PR Lifecycle, plus task-specific thresholds and `Register:`/`Climb:` fields) — encoded by `/define` directly into the Manifest when applicable so the Manifest is the single complete rejection contract.
+- *Defaults* — domain rules encoded as gates, plain-language Intent/Invariants bounds, or non-binding `Notes` as appropriate; a safety rule whose violation would be unsafe or irreversible always becomes a Global Invariant so it binds.
 - *Reference files* (`references/*.md`) — lookup data for gate evaluators. Not loaded during `/define`.
 
-Don't prescribe boilerplate review, whole-tree check, or PR Proof stamping in `/define` task files — `/do`'s built-in standing checks own those. Don't prescribe manifest encoding (`INV` vs `AC`) in task files — that's `/define`'s job.
+Keep `/define` task files concise and outcome-first — no multi-page boilerplate tables or `PG-*` guidance. Don't prescribe manifest encoding (`INV` vs `AC`) in task files — that's `/define`'s job.
 
 **figure-out probe content**: angles to check, not instructions for how to do the work — each phrased as the question that opens a branch. **Non-natural only**: include a probe only if the model skips it by default (don't restate what a capable model raises unprompted). Keep files terse so they read as awareness, not an agenda to complete.
 

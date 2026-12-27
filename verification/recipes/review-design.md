@@ -21,7 +21,7 @@ Reviews a digital artifact as delivered — rendered, played or opened in its re
 
 - `/review-design [artifact] [genre=…]`. Without a named artifact it reviews the most recent one the user can see; `genre=` wins, otherwise the genre is inferred and disclosed.
 - Phrases its description matches: "design review", "is this page accessible".
-- `/do` (`references/STANDING_REVIEWS.md`) and custom Manifest UI gates; `review-pr` and `audit-ux`.
+- Manifest UI review gates run by `/do`; `review-pr` and `audit-ux`.
 
 ## Evaluation design
 

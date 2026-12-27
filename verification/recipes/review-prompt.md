@@ -18,7 +18,7 @@ Reviews a prompt against the prompt-engineering principles and reports findings 
 
 - `/review-prompt <file or prompt>`.
 - Phrases its description matches: "review this prompt", "audit this system prompt".
-- `/do` (`references/STANDING_REVIEWS.md`) and custom Manifest prompting gates; `review-pr` for diffs that touch prompts.
+- Manifest prompting review gates run by `/do`; `review-pr` for diffs that touch prompts.
 
 ## Scenarios
 

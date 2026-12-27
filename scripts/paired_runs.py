@@ -87,13 +87,32 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 PAIRED = ROOT / "verification" / "paired-runs" / "tillroll"
 TASKS = ("small-fix", "feature", "refactor", "doc-change")
-# The dimension names are review-code's own and no other shipped reference uses one, so a load is
-# recognised however the subject spelled the path (`cd skills/review-code; cat references/docs.md`).
+# Historical pre-17.0.0 review-code dimension references kept for `reference_estimate_v1`
+# alongside current `review-code/references/*.md` files so archived transcripts remain gradable.
+HISTORICAL_DIMENSIONS = {
+    "change-intent",
+    "code-bugs",
+    "code-design",
+    "code-maintainability",
+    "code-simplicity",
+    "code-testability",
+    "context-file-adherence",
+    "contracts",
+    "defect-class",
+    "docs",
+    "operational-readiness",
+    "prose-value",
+    "test-quality",
+    "type-safety",
+}
 DIMENSIONS = sorted(
-    p.stem
-    for p in (ROOT / "claude-plugins/manifest-dev/skills/review-code/references").glob(
-        "*.md"
-    )
+    HISTORICAL_DIMENSIONS
+    | {
+        p.stem
+        for p in (
+            ROOT / "claude-plugins/manifest-dev/skills/review-code/references"
+        ).glob("*.md")
+    }
 )
 DIMENSION_REF = re.compile(
     r"(?<![\w-])(" + "|".join(map(re.escape, DIMENSIONS)) + r")\.md\b"

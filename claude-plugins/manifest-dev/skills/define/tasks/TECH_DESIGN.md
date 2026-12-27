@@ -1,9 +1,9 @@
 # TECH_DESIGN Task Guidance
 
 Standalone technical design documents. Composes onto `DOCUMENT.md`, and through it onto
-`PROSE_FLOOR.md` — the documentation register, so it sets `Register: docs` in `## 1. Intent` (for
-`/do`'s standing `review-writing` check) and the human-voice register does not apply. The gates
-below are what a design document needs beyond that.
+`PROSE_FLOOR.md` — the documentation register, so it sets `Register: docs` in `## 1. Intent` (with
+`review-writing` `register=docs` in the Manifest's review gate) and the human-voice register does
+not apply. The gates below are what a design document needs beyond that.
 
 ## Quality Gates
 

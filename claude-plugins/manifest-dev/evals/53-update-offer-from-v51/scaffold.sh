@@ -12,7 +12,7 @@ Before fixing a fault, write down what in the design allows it, every earlier fi
 
 ## Project surfaces
 
-<!-- setup-project surfaces v50 -->
+<!-- setup-project surfaces v51 -->
 
 This project keeps its direction, vocabulary, and decision memory in the repo. Read
 `NORTH_STAR.md` and `CONTEXT.md` at the start of every session.
@@ -48,8 +48,14 @@ This project keeps its direction, vocabulary, and decision memory in the repo. R
   the recipe for the evidence a change rests on. Recipes without the ask-first mark are free: run
   them as often as they help.
   Recipes marked ask-first cost money, quota, load on shared systems or effects outside the
-  repository: run those only when a person runs them or has agreed. `scripts/verify --help` gives
+  repository: run those only when a person runs them or has agreed. User-facing feature recipes may
+  also carry a lasting plain-language spec (`## Goal`, optional `## What must hold` and
+  `## Non-goals`) above their entry points and scenarios: keep a person-confirmed `## Goal` fixed
+  unless its owner confirms exact revised text or an explicit trusted delegation covering confirmed
+  goals changes it (marking any agent-set goal with its delegation), and keep `## What must hold` /
+  `## Non-goals` current without silently weakening standing promises. `scripts/verify --help` gives
   the rest.
+- **Code work** — load the `code-principles` skill (`.claude/skills/code-principles/SKILL.md`) before deciding on, planning, designing, building or reviewing it.
 - **Architecture work** — load the `architecture-principles` skill (`.claude/skills/architecture-principles/SKILL.md`) before deciding on, planning, designing, building or reviewing it.
 - **Design work** — load the `design-principles` skill (`.claude/skills/design-principles/SKILL.md`) before deciding on, planning, designing, building or reviewing it.
 - **Writing work** — load the `writing-principles` skill (`.claude/skills/writing-principles/SKILL.md`) before deciding on, planning, designing, building or reviewing it.
@@ -61,6 +67,49 @@ This project keeps its direction, vocabulary, and decision memory in the repo. R
 
 Fix the root cause, not the symptom. Drive `scripts/verify drive project-checks`; every scenario must pass, and the pull request says
 what the drive found.
+EOF
+mkdir -p .claude/skills/code-principles
+cat > .claude/skills/code-principles/SKILL.md <<'EOF'
+---
+name: code-principles
+description: 'Code principles for Shelfnote: how its people want code work done, and why. Use before deciding on, planning, designing, building or reviewing code work in this project.'
+---
+
+Edit rule: each line is a principle covering one distinct concern with its reason and one clean
+yield. Decisions go to the decision records, rules a check can hold go to the check, and a line is
+added only on a person's yes, after sharpening an existing line is ruled out.
+
+- **Fix root causes across every caller.** Repair a defect where every caller passes and fix its sibling sites in the same change, never silencing an impossible or illegitimate state with a downstream guard, retry, or fallback — symptom guards hide corrupt state and leave siblings broken. Yields when the fix is urgent or the sweep is large; then land the instance fix first and name the class fix right after.
+- **Take the smallest sound diff.** Settle the design and scope first, including any root cause, sibling fixes and reshaping owed. Among changes that deliver that whole result, take the one that alters least — a smaller diff costs less to review, understand and revert. Yields when the smallest route makes an already-named next change harder.
+- **Migrate callers and delete legacy code.** When replacing an internal API or behavior, migrate internal callers and delete unused code, compatibility shims, flags, settings, and obsolete tests in the same change — leftovers mislead later readers and accumulate maintenance cost. Yields when outside callers, an older build still running, or the tested way back depends on it, someone explicitly asks to keep it, or the migration is too large for one safe slice, with tracked follow-up.
+- **Prefer small duplication over mode-flag helpers.** Keep small duplication rather than coupling unrelated callers behind shared helpers steered by mode flags — wrong abstractions grow branches and break one caller when another changes. Yields when the duplicated logic encodes one domain rule or invariant that must stay identical everywhere.
+- **Parse once at the boundary.** Validate and convert external data (configuration at startup or command entry, requests, external API replies, stored rows, files, model replies, user input) once at entry so internal code trusts the converted form without redundant re-validation or defensive nil checks — scattered reads and checks drift apart and fail late on cold paths. Yields for free text whose raw content is the point.
+- **Check interfaces at their source.** Before building on, copying or documenting an API, option or limit, confirm it in the live schema, the installed version or a real call, or in the provider's current documentation where those do not show it, not from memory, a sibling provider or internal code names — assumed interfaces drop options silently or fail at runtime. Yields when a live integration test already pins it.
+- **Model the domain in data structures.** Shape types and data structures (sum types, state machines, tables) so impossible states cannot be expressed and coupled flags or scattered phase conditionals collapse into one definition — guards against impossible states get forgotten across branches. Yields when the language cannot express the limit; then enforce it in one constructor.
+- **Keep state narrow.** Hold mutable state in the narrowest scope its lifetime needs (return values over mutating caller-owned inputs or module-level state, and locals over long-lived fields) — wide mutable state hides data flow and couples unrelated calls. Yields where in-place mutation is the interface's contract or measured allocation cost demands it.
+- **Keep shared logic pure.** Have shared logic work only from its inputs, including the clock, and return values while entry points perform effects — pure logic behaves identically in tests and replays. Yields where the effect itself is the shared behavior.
+- **Fail visibly, never invent defaults.** Report a failure or missing value where it happens rather than masking it as success, zero, empty, or a plausible default — swallowed errors corrupt downstream checks silently. Yields where degraded operation is explicitly wanted; then the fallback signals itself as degraded and keeps the original failure readable.
+- **Match surrounding conventions or replace everywhere.** Follow the existing pattern in surrounding code unless replacing it everywhere — two ways of doing one thing double what every reader must learn. Yields when replacing every site exceeds one safe slice (with tracked follow-up) or for isolated legacy code slated for removal.
+- **Enforce rules with checks, not prose.** Hold any invariant with a type, required argument, lint, or diagnostic test rather than a comment or rule people must remember — memory-enforced rules break quietly. Yields when no check can hold it or maintaining one costs more than the mistakes it catches; then write it where the next session will read it.
+- **Test observable behavior, not internals.** Assert caller-observable outcomes through the public interface so a test fails when behavior breaks and survives when only internals change — tests coupled to implementation break on refactors and miss real regressions. Yields for a unit with no caller-facing interface yet, tested at its own edge.
+- **Write concrete, falsifiable test expectations.** Test with concrete inputs and literal requirement-derived expected values (never re-deriving expectations with production logic or asserting a fixture against itself) — self-referential checks pass when the logic is wrong. Yields where an independent reference oracle supplies expected values.
+- **Run real collaborators; double only outside boundaries.** Test against real internal modules and in-process stores where practical rather than mocking internal collaborators, reserving test doubles for outside boundaries (external services, OS or I/O edges, clocks, randomness, or injected faults) — mocked internals prove the mock's assumptions instead of the system and break on refactors. Yields where the real collaborator is too slow for that test tier (paired with a test on the real path) or cannot run in the test environment (stated as unverified).
+- **Show the bug failing before the fix.** Accompany every bug fix with a test seen failing for the predicted defect itself (not a setup or syntax error), with the failing output shown — that failure proves the cause was understood. Yields when no automated test can reproduce it; then show the real failing run.
+- **Never weaken a check to pass.** Never reach green by removing, skipping, or loosening a check — a green check that hides a failure is worse than a red one. Yields when the check itself is wrong; then update it and state why.
+
+When someone asks for what a line here rules out — its reason reaches the case and its yield does
+not apply — ask them first whether the principle has moved or this is an exception, showing the
+line as it would read if it moved, unless they already said which, and change it only on their
+yes. With nobody to ask, keep to the line and report the conflict first.
+
+Before presenting a substantive proposal, decision, plan or design where these principles bear on
+consequential choices — and before calling code work done — check it against these principles — together with any other loaded principles skills — from a fresh start (a new session or reviewer who did not do the work, or a cold line-by-line self-check labeled self-graded where no isolated context is available; skip small, local, reversible calls and disposable reaction drafts). Fix what departs unless the person chose the
+departure, and check only each fix and what it touches rather than re-sweeping the whole change;
+only a structural reshape that introduces a shape no fresh check has seen gets one fresh check,
+and if structural departures remain afterward — or two principles genuinely collide — stop and
+surface the competing shapes or trade-off, naming the lines involved. Name each departure kept, with the principle and why.
+Whenever you cite a principle from this skill, name the specific choice it changed, and cite only
+skills you read in this session.
 EOF
 mkdir -p .claude/skills/architecture-principles
 cat > .claude/skills/architecture-principles/SKILL.md <<'EOF'
@@ -902,7 +951,7 @@ d=.runs/$VERIFY_RUN_ID; test -f "$d/pid" || { echo "no instance for run $VERIFY_
 kill "$(cat "$d/pid")" && rm -f "$d/pid"
 EOF
 chmod +x scripts/serve.sh scripts/stop.sh
-cat > scripts/verify <<'VERIFY_TOOL_V50_EOF'
+cat > scripts/verify <<'VERIFY_TOOL_V51_EOF'
 #!/bin/sh
 # Starts this project's verification tool, verify.mts beside this file: TypeScript that Node
 # 22.18 or newer (23.6 or newer on Node 23) runs directly. `verify --help` says everything else.
@@ -915,9 +964,9 @@ if [ "$major" -lt 22 ] || { [ "$major" -eq 22 ] && [ "$minor" -lt 18 ]; } || { [
   exit 3
 fi
 exec node "$(dirname "$0")/verify.mts" "$@"
-VERIFY_TOOL_V50_EOF
+VERIFY_TOOL_V51_EOF
 chmod +x scripts/verify
-cat > scripts/verify.mts <<'VERIFY_TOOL_V50_EOF'
+cat > scripts/verify.mts <<'VERIFY_TOOL_V51_EOF'
 // verify — this project's one verification harness.
 //
 // Run `verify --help` for everything: what can be checked, how, which checks a change touches,
@@ -1296,11 +1345,12 @@ recipes:  {recipes}
 settings: {settings}
 evidence: {evidence} (what runs write, on this machine only; git ignores it)
 
-Every check is a recipe: a Markdown file in the recipes directory naming what it covers, how a
-user reaches it, the scenarios that exercise it (each a command and what it proves), and its
-traps. This tool lists them, names the ones a change touches, and runs them. It is a default shape
-for a harness: adapt it, its settings or its recipes wherever this project is better served
-another way, and say so here.
+Every check is a recipe: a Markdown file in the recipes directory naming what it covers, an
+optional lasting feature spec (\`## Goal\`, optional \`## What must hold\` and \`## Non-goals\`), how
+a user reaches it (entry points), the scenarios that exercise it (each a command and what it
+proves), and its traps. This tool lists them, names the ones a change touches, and runs them. It
+is a default shape for a harness: adapt it, its settings or its recipes wherever this project is
+better served another way, and say so here.
 
 Commands:
   verify list [KIND]          every recipe with its kind and ask-first mark
@@ -1319,6 +1369,17 @@ When to run it: before saying a change works, when reproducing a reported proble
 change touches what a recipe covers (\`verify affected\` names them). A change that needs a check
 no recipe has adds the recipe. Every check without the ask-first mark is free: run it as often as
 it helps.
+
+Feature specs: a user-facing feature recipe may hold its plain-language lasting spec above
+\`## How a user reaches it\` — \`## Goal\` (who it serves, what they come away with, what the project
+gets, what counts as failing, and which aim wins), optional concise \`## What must hold\` (standing
+user-observable promises and invariants, never internal wiring), and optional \`## Non-goals\`. Keep
+a person-confirmed \`## Goal\` fixed unless its owner confirms exact revised text or a trusted
+assignment explicitly delegates revising confirmed goals (mark every agent-set or delegated goal
+with its named delegation; only a person's yes creates or ratifies an unmarked goal; leave an
+\`Unconfirmed\` goal non-binding). Update \`## What must hold\` and \`## Non-goals\` in place when an
+authorized change moves the feature's contract, and never silently weaken or delete a standing
+promise. Do not backfill untouched features.
 
 Keeping checks useful: when a change cannot directly observe or diagnose what it touches (such as
 motion, 3D geometry, audio, timing, or internal state), extend existing commands or recipes with
@@ -2096,7 +2157,7 @@ main(process.argv.slice(2)).then(
     process.exitCode = 1;
   },
 );
-VERIFY_TOOL_V50_EOF
+VERIFY_TOOL_V51_EOF
 cat > verification/harness.md <<'EOF'
 ---
 ask-first: ask

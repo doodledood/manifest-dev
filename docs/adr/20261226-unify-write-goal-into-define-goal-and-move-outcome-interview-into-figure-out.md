@@ -1,7 +1,7 @@
 # ADR: Unify `write-goal` into `/define --goal` and move `OUTCOME_INTERVIEW` into `figure-out`
 
 ## Status
-Accepted; amended by 20261226-slim-delta-manifests-and-builtin-do-standing-completion-ledger: `--goal <manifest-path>` translates portable deliverable obligations (whole-tree checks/recipes, real-path exercise + user journeys, rendered UI, `Register:`, PR proof) from slim Manifests into plain prose and flags retired legacy Manifests; amended by 20261226-widened-living-feature-specs-and-three-state-goal-delegation-surfaces-v51: `--goal` honors widened lasting feature specs (`## Goal`, `## What must hold`, `## Non-goals`) read-only
+Accepted; amended by 20261226-slim-delta-manifests-and-builtin-do-standing-completion-ledger: `--goal <manifest-path>` translates portable deliverable obligations (whole-tree checks/recipes, real-path exercise + user journeys, rendered UI, `Register:`, PR proof) from slim Manifests into plain prose and flags retired legacy Manifests; amended by 20261226-widened-living-feature-specs-and-three-state-goal-delegation-surfaces-v51: `--goal` honors widened lasting feature specs (`## Goal`, `## What must hold`, `## Non-goals`) read-only; amended by 20261227-single-contract-manifests-thin-do-and-four-layer-skill-boundaries: `--goal <manifest-path>` translates the Manifest's own gates directly (condensing Shape A PR Proof to 1–2 plain lines to stay within 4,000 characters) without standing-ledger re-translation
 
 ## Area
 Goal setting

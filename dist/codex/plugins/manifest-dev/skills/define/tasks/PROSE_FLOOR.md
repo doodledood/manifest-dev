@@ -1,12 +1,12 @@
 # PROSE_FLOOR Task Guidance
 
-Base guidance for standalone prose deliverables, in either register. Carries only what holds for
+Base guidance for standalone prose deliverables, in either register. Carries what holds for
 documentation and human-voiced writing alike and what a style reviewer cannot settle.
 
 **Composition.** Set `Register: voice` (`WRITING.md`) or `Register: docs` (`DOCUMENT.md`) in
-`## 1. Intent` — never both. `/do`'s built-in standing ledger activates `review-writing` with that
-register automatically, so do not stamp boilerplate writing-style gates or generic editing
-`Defaults` into the Manifest.
+`## 1. Intent` — never both — and include a compact substantive `review-writing` gate naming that
+register (plus any touched repository principles skills per
+`../../setup-project/references/PRINCIPLES_SKILLS.md`) in the Manifest.
 
 ## Quality Gates
 

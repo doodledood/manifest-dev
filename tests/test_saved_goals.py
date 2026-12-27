@@ -284,9 +284,8 @@ def test_saved_goal_structural_and_safety_invariants_across_shipped_skills(
     review_code = flat_file(core / "review-code" / "SKILL.md")
     assert "**Saved feature specs bind.**" in review_code
     assert "the pre-change wording stands until authorized" in review_code
-    assert "**Saved page or feature specs**" in flat_file(
-        core / "review-code" / "references" / "change-intent.md"
-    )
+    assert "accepted contracts, saved feature specs" in review_code
+    assert not (core / "review-code" / "references" / "change-intent.md").exists()
     assert "check any saved goal for the page or feature it touches" in flat_file(
         core / "define" / "references" / "GOAL.md"
     )

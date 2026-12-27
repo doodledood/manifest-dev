@@ -105,18 +105,21 @@ def test_private_surfaces_carries_the_personal_fallback_and_silent_yield() -> No
 def test_context_file_adherence_splits_repo_from_personal_and_excludes_personal_on_prs() -> (
     None
 ):
-    text = _read(CORE / "review-code" / "references" / "context-file-adherence.md")
-    repo_idx = text.index("Repository-committed project context files")
-    personal_idx = text.index("Personal and local context files")
-    assert repo_idx < personal_idx
-    repo_part = text[repo_idx:personal_idx]
-    personal_part = text[personal_idx:]
+    assert not (
+        CORE / "review-code" / "references" / "context-file-adherence.md"
+    ).exists()
+    assert not (
+        CORE / "setup-project" / "references" / "HOST_CONTEXT_FILES.md"
+    ).exists()
+    text = _read(CORE / "review-code" / "SKILL.md")
+    rule_part = text.split("**The project's own rules and context files govern.**", 1)[
+        1
+    ].split("- **Core defect and proof checks.**", 1)[0]
 
     # Personal and local files are named by what the host loads, never by a per-host path list:
     # a list goes stale with every host added or moved, and a home-directory path in the
     # repo-committed section would put personal files under pull-request review.
     for home_ref in (
-        "~/",
         "~/.claude/CLAUDE.md",
         "~/.codex/AGENTS",
         "~/.config/opencode/AGENTS.md",
@@ -124,22 +127,30 @@ def test_context_file_adherence_splits_repo_from_personal_and_excludes_personal_
         "CLAUDE.local.md",
     ):
         assert (
-            home_ref not in text
-        ), f"context-file-adherence.md names the host path {home_ref}"
-    assert (
-        "personal" not in repo_part
-    ), "the repo-committed section names personal files"
+            home_ref not in rule_part
+        ), f"review-code/SKILL.md context-file rule names the host path {home_ref}"
 
     for clause in (
-        "The user-level context file and user-level `personal-<area>-principles` skills the host "
+        "Audit repository-committed context-file **outcome rules**",
+        "ignore process rules about how a developer works",
+        "Split repository-committed context files from personal and local files",
+        "the user-level context file and user-level `personal-<area>-principles` skills the host "
         "loads, and any project-local file the host loads beside the repository's context file "
-        "without committing it.",
+        "without committing it",
         "ONLY on local, non-shared reviews",
         "NEVER when reviewing any pull request, including the author's own PR",
         "yields silently to any conflicting rule, convention, or record the repository commits",
-        "personal-<area>-principles",
+        "report BLOCKED naming that ambiguity",
     ):
-        assert clause in personal_part, f"context-file-adherence.md lost {clause!r}"
+        assert clause in rule_part, f"review-code/SKILL.md lost {clause!r}"
+
+    # The 6-row active-host repository context-file table lives in PRINCIPLES_SKILLS.md.
+    principles_raw = (
+        CORE / "setup-project" / "references" / "PRINCIPLES_SKILLS.md"
+    ).read_text(encoding="utf-8")
+    host_table = flat(section(principles_raw, "Active-host repository context files"))
+    for host in ("Claude Code", "Codex CLI", "OpenCode", "Pi", "Cursor", "Antigravity"):
+        assert host in host_table, f"Active-host table missing {host!r}"
 
 
 def test_shared_output_skills_enforce_privacy_boundary() -> None:
@@ -159,9 +170,13 @@ def test_shared_output_skills_enforce_privacy_boundary() -> None:
     assert "withhold any finding grounded solely in user-level" in manifest_mode
     assert "local home-directory paths in any form" in manifest_mode
 
-    pr_shipping = _read(CORE / "do" / "references" / "PR_SHIPPING.md")
-    assert "user-level personal principles, private per-repo surfaces" in pr_shipping
-    assert "local home-directory paths in any form" in pr_shipping
+    assert not (CORE / "do" / "references" / "PR_SHIPPING.md").exists()
+    do_skill = _read(CORE / "do" / "SKILL.md")
+    assert "personal principles, private per-repo surfaces" in do_skill
+    assert "local home-directory paths" in do_skill
+    pr_lifecycle = _read(CORE / "define" / "tasks" / "PR_LIFECYCLE.md")
+    assert "personal principles, private per-repo surfaces" in pr_lifecycle
+    assert "local home paths" in pr_lifecycle
 
     harvest = _read(CORE / "do" / "references" / "HARVEST.md")
     assert "Never cite personal principles, private per-repo surfaces" in harvest

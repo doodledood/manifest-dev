@@ -61,15 +61,10 @@ def test_task_files_preserve_quality_without_default_grade_vetoes(
         text = flat(skill(plugins, "define", f"tasks/{name}.md"))
         assert "no LOW+" not in text
         assert "no MEDIUM+" not in text
+        assert "standing completion ledger" not in text
+        assert "## Quality Gates" in text
         if name == "BUG":
             assert "`defect-class`" in text
-        elif name in ("CODING", "PROMPTING"):
-            assert "standing ledger" in text or "standing completion ledger" in text
-        else:
-            assert (
-                "## Quality Gates" in text
-                or "## Contract specifics and Quality Gates" in text
-            )
 
 
 def test_repair_history_survives_finding_and_commit_identity_changes(
@@ -84,8 +79,8 @@ def test_repair_history_survives_finding_and_commit_identity_changes(
     assert "commit wording does not strengthen acceptance" in executor
     recovery = skill(plugins, "do", "references/LOG.md")
     assert "underlying promise and its accepted source" in recovery
-    intent = skill(plugins, "review-code", "references/change-intent.md")
-    assert "cannot strengthen that contract" in intent
+    review_code = flat(skill(plugins, "review-code"))
+    assert "cannot strengthen that contract" in review_code
 
 
 def test_pr_consolidation_filters_consequences_before_severity_labels(
@@ -150,27 +145,27 @@ def test_nit_classification_does_not_encode_caller_optionality(
 def test_mechanical_failure_cannot_disappear_as_an_intent_mismatch(
     plugins: Path,
 ) -> None:
-    bugs = skill(plugins, "review-code", "references/code-bugs.md")
-    assert "broken bounds that omit data" in bugs
-    assert "stays here even when it also violates" in bugs
-    assert "implementation choice cannot waive the accepted contract" in bugs
-    assert "logic errors, behavioral mismatches" not in bugs
-    intent = skill(plugins, "review-code", "references/change-intent.md")
-    assert "cannot waive that promise" in intent
+    review = flat(skill(plugins, "review-code"))
+    assert "broken bounds that omit data" in review
+    assert "implementation choice cannot waive the accepted contract" in review
+    assert "cannot waive that promise" in review
+    assert not (
+        plugins / "manifest-dev/skills/review-code/references/code-bugs.md"
+    ).exists()
+    assert not (
+        plugins / "manifest-dev/skills/review-code/references/change-intent.md"
+    ).exists()
 
 
-# Holds docs/adr/20261211-review-prompts-state-outcomes-and-the-model-chooses-how.md: review-code
-# states what a review owes and leaves how to run it to the model; every dimension a caller names
-# keeps its own result.
+# Holds docs/adr/20261211-review-prompts-state-outcomes-and-the-model-chooses-how.md and
+# docs/adr/20261227-lean-standalone-outcome-first-review-code-retiring-bearer-test.md: review-code
+# states what a review owes and leaves how to run it to the model.
 def test_review_code_states_what_a_review_owes_and_leaves_the_method(
     plugins: Path,
 ) -> None:
     review = flat(skill(plugins, "review-code"))
     for clause in (
-        "How you review — passes, contexts, dimensions, order — is yours.",
-        'Each dimension the caller names gets its own result, "no findings" included, and its own'
-        " verdict under a requested gate",
-        "a finding two of them own is written once and counted under each",
+        "How you review — passes, contexts, focus, order — is yours.",
         "An empty report is valid and expected; never invent findings to fill it.",
         "A defect finding names its **trigger**",
         "A **Medium** names its concrete cost",
@@ -190,9 +185,7 @@ def test_review_code_states_what_a_review_owes_and_leaves_the_method(
         assert retired not in review, f"review-code still says {retired!r}"
     coding = flat(skill(plugins, "define", "tasks/CODING.md"))
     assert "grouped passes" not in coding
-    assert (
-        "Coverage stays broad even when several dimensions share one claim." in coding
-    )
+    assert "Coverage stays broad even when several checks share one claim." in coding
 
 
 def test_caller_owns_gate_and_handling_without_changing_severity(plugins: Path) -> None:
@@ -201,16 +194,13 @@ def test_caller_owns_gate_and_handling_without_changing_severity(plugins: Path) 
     # Without a requested gate the report classifies and gives no verdict: the template carries
     # the status and acceptance policy for requested gates only.
     assert "**Acceptance policy**: <requested gates only>" in reviewer
-    assert (
-        "**Status**: PASS | FAIL | BLOCKED [requested gates only; per named dimension]"
-        in reviewer
-    )
+    assert "**Status**: PASS | FAIL | BLOCKED [requested gates only]" in reviewer
     assert "If a verdict is requested without an acceptance policy" in reviewer
     assert "Every dimension uses the same threshold" not in reviewer
     builder = flat(skill(plugins, "define", "references/MANIFEST.md"))
     assert "The skill owns classification; the Manifest owns what fails" in builder
-    coding = skill(plugins, "define", "tasks/CODING.md")
-    assert "Preserve a deliberately required review policy with its source" in coding
+    coding = flat(skill(plugins, "define", "tasks/CODING.md"))
+    assert "preserve a deliberately required review policy with its source" in coding
     assert "Coverage stays broad even when" in coding
     assert "thresholds in the table above orient the author, not the gate" not in coding
     for task in ("PROMPTING", "DOCUMENT", "WRITING", "UI"):
@@ -303,7 +293,7 @@ REVIEW_OUTCOMES = {
         "a reviewer's call for another round, or a working Evidence method naming one, decides"
         " nothing unless a hard claim requires it",
         "Work no look covered, such as work added afterward, gets a look of its own.",
-        "How many reviewers, which dimensions together and in what order are yours.",
+        "How many reviewers, which focus areas together and in what order are yours.",
         "A judgment gate's review is done once a look at the finished change, by a context that"
         " did not write it or, where the host offers none, by the run saying so, leaves nothing"
         " open at the gate's bar, each finding fixed with the fix checked or rejected with a"
@@ -311,19 +301,15 @@ REVIEW_OUTCOMES = {
     ),
     "define/references/MANIFEST.md": (
         "`Check:`/`Evidence:` never prescribes how the review runs — reviewers, passes or contexts,"
-        " calls per dimension, grouping, or re-review after repairs; when a review is done is"
+        " calls per focus area, grouping, or re-review after repairs; when a review is done is"
         " `/do`'s rule.",
         "A source that requires a review procedure makes it a hard claim.",
-        "`/do`'s standing ledger covers every touched repository principles skill automatically",
+        "Include every touched repository principles skill inside the Manifest's compact cold-review gate",
         "For a review gate, what to review, never how the review runs.",
     ),
     "define/references/REVIEW.md": (
         "its `Check:`/`Evidence:` says what to review and prescribes no reviewer count, pass,"
-        " context, per-dimension call, grouping or re-review protocol a source does not require",
-    ),
-    "do/references/STANDING_REVIEWS.md": (
-        "Every triggered standing review follows `../SKILL.md`'s review-completion rule",
-        "Re-reviewing settled work is not owed.",
+        " context, per-focus-area call, grouping or re-review protocol a source does not require",
     ),
     "define/tasks/UI.md": ("copy, and viewport behavior; one gate holds them",),
 }
@@ -375,12 +361,12 @@ REVIEW_CONVERGENCE_CLASS: dict[tuple[str, str], tuple[str, ...]] = {
     ),
     ("manifest-dev", "review-code/SKILL.md"): (
         "Never advise or remind the caller to launch another review round.",
+        "neither a repair commit's wording nor a defensive guard beyond an accepted contract"
+        " widens what the contract owes",
     ),
-    ("manifest-dev", "review-code/references/code-bugs.md"): (
+    ("manifest-dev", "review-code/references/state-machines.md"): (
         "bounded, when an accepted contract is supplied, by what that contract and its operating"
         " model owe",
-        "neither a repair commit's wording nor a defensive guard beyond that contract widens what"
-        " the contract owes",
     ),
     ("manifest-dev", "review-design/SKILL.md"): (
         "never advise or remind the caller to launch another review round or fresh look",

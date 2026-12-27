@@ -1,7 +1,7 @@
 # ADR: A rule the user states overrides a conflicting plugin Default
 
 ## Status
-Accepted; extended by 20261014-design-time-probes-cover-what-reviewers-can-know-and-defaults-yield-to-stated-rules: figure-out probes and reviewer standards yield too, and the context file's outcome rules shape the design; amended by 20261226-slim-delta-manifests-and-builtin-do-standing-completion-ledger: expresses overrides to `/do`'s standing ledger defaults via plain-language scope/authority statements in Intent or Invariants rather than omitted-Default `ASM-*` bookkeeping
+Accepted; extended by 20261014-design-time-probes-cover-what-reviewers-can-know-and-defaults-yield-to-stated-rules: figure-out probes and reviewer standards yield too, and the context file's outcome rules shape the design; amended by 20261226-slim-delta-manifests-and-builtin-do-standing-completion-ledger: expresses overrides to `/do`'s standing ledger defaults via plain-language scope/authority statements in Intent or Invariants rather than omitted-Default `ASM-*` bookkeeping; amended by 20261227-single-contract-manifests-thin-do-and-four-layer-skill-boundaries: project rules and explicit scope overrides adjust which compact rejection bars `/define` encodes directly into the Manifest (retiring `/do`'s standing ledger)
 
 ## Area
 define

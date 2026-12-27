@@ -1,14 +1,14 @@
 # manifest-dev
 
-manifest-driven workflows for Claude Code. `/define` interviews you and writes a finite Manifest (or a standalone copyable goal with `--goal`); `/do` executes the Manifest and establishes its Outcome, gates, and built-in standing checks on fresh evidence.
+manifest-driven workflows for Claude Code. `/define` interviews you and writes a finite Manifest (or a standalone copyable goal with `--goal`); `/do` executes the Manifest and establishes its Outcome and every current gate on fresh evidence.
 
 ## Language
 
 **Manifest**:
-A finite acceptance contract produced by `/define` for one change (up to four sections: `## 1. Intent`, optional `## 2. Invariants`, `## 3. Deliverables`, optional `## 4. Assumptions & Notes`) stating the Outcome owed, task-specific Deliverables and sourced hard or revisable working acceptance claims, explicit `Authority:` and declared gate kinds, optional `Check:`/`Evidence:` where non-obvious or source-required, `ASM-*` assumptions/bearer-test omissions, and optional non-binding `Notes` — omitting routine scope, project-check, review, and PR checks owned by `/do`'s built-in standing checks.
+A finite acceptance contract produced by `/define` for one change (up to four sections: `## 1. Intent`, optional `## 2. Invariants`, `## 3. Deliverables`, optional `## 4. Assumptions & Notes`) holding everything that would make the author reject the finished change — the Outcome owed, Deliverables, hard and revisable working acceptance claims (including compact scope ceiling, project checks and user-facing exercise, substantive cold review, and Shape A PR Proof plus independent PR Lifecycle where applicable), explicit `Authority:` and declared gate kinds, optional `Check:`/`Evidence:` where non-obvious or source-required, `ASM-*` assumptions, and optional non-binding `Notes`.
 
 **Outcome**:
-The requested result a Manifest owes, for whom and in what circumstances. It is assessed directly as judgment ID `OUTCOME`, in addition to current gates and `/do`'s built-in standing checks. It preserves the source-supported result and hard requirements; operational interpretations stay in working gates. Its assessment method is omitted when obvious and remains revisable unless explicitly required.
+The requested result a Manifest owes, for whom and in what circumstances. It is assessed directly as judgment ID `OUTCOME`, in addition to every current gate. It preserves the source-supported result and hard requirements; operational interpretations stay in working gates. Its assessment method is omitted when obvious and remains revisable unless explicitly required.
 _Avoid_: Proxy, metric, implementation plan.
 
 **Deliverable**:
@@ -28,21 +28,21 @@ An Acceptance Criterion or a Global Invariant — something `/do` must make hold
 _Avoid_: Check, test, requirement.
 
 **Known Assumption**:
-A Manifest entry (`ASM-*`) under `## 4. Assumptions & Notes` recording an unresolved assumption, material `(auto)` choice, or audited bearer-test omission of an advisory standing review dimension, with its reason, alternative and impact if wrong. Source authority lives in each gate, not only here; an assumption cannot waive the Outcome or a hard requirement. The Manifest states current understanding, while its change history lives in the execution log.
+A Manifest entry (`ASM-*`) under `## 4. Assumptions & Notes` recording an unresolved assumption or material `(auto)` choice, with its reason, alternative and impact if wrong. Source authority lives in each gate, not only here; an assumption cannot waive the Outcome or a hard requirement. The Manifest states current understanding, while its change history lives in the execution log.
 _Avoid_: Note, caveat.
 
 **Quality Gate**:
-A specialized task-file quality requirement beyond `/do`'s built-in standing checks that `/define` encodes as an acceptance-style gate.
+A compact falsifiable rejection bar carried in `/define`'s task files — covering scope bounds, project checks and user-facing exercise, substantive cold principles/soundness review, Shape A PR Proof, PR Lifecycle, and domain-specific bars — that `/define` encodes as an acceptance-style gate when applicable.
 
 **Default**:
-A domain practice carried in a specialized `/define` task file (such as `HILLCLIMB`, `MEASURE`, `PERF`, `MARKETING`, `RESEARCH`, or `TECH_DESIGN`) that `/define` encodes as a task-specific gate, plain-language Intent/Invariants override, or non-binding note — with any rule whose violation would be unsafe or irreversible always becoming a Global Invariant so it binds.
+A domain practice carried in `/define` task files that `/define` encodes as a gate, plain-language Intent/Invariants bound, or non-binding note — with any rule whose violation would be unsafe or irreversible always becoming a Global Invariant so it binds.
 
 **Appetite**:
 The current size of change a problem is worth — a bound on complexity and surface, independent of time and token cost, revisable prospectively under executor delegation when the benefit to the requested outcome justifies added complexity and maintenance without crossing hard exclusions or requirements.
 _Avoid_: Estimate, budget, deadline.
 
 **Task File**:
-A per-domain hint file owned by a workflow: `figure-out` task files supply probing fuel, while `/define` task files supply specialized contract rules, plain-language overrides, and domain-specific Quality Gates beyond `/do`'s built-in standing checks.
+A per-domain hint file owned by a workflow: `figure-out` task files supply probing fuel, while `/define` task files supply compact rejection bars, domain-specific Quality Gates, and Defaults encoded directly into the Manifest.
 
 **Evidence Ledger**:
 The compact set of load-bearing claims — each carrying provenance and epistemic status — that a figure-out Read rests on.
@@ -157,7 +157,7 @@ The weight class of a prompt line — Spine, mode-specific mechanic, or edge-cas
 _Avoid_: Priority, importance.
 
 **Do/Verify Loop**:
-The execution cycle where `/do` pursues the Outcome, current Manifest gates, and its built-in standing checks (`SCOPE`, whole-tree checks and touched recipes, triggered independent reviews and user journeys, and GitHub PR shipping/proof), revises working claims through evidenced amendment, routes failures or blockers, and finishes only with fresh PASS evidence for the Outcome, every gate, and every triggered standing obligation.
+The thin execution cycle where `/do` pursues the Outcome and every current Manifest gate, revises working claims through evidenced amendment, routes failures or blockers, enforces permanent GitHub runtime safety and `Repos:` traversal, and finishes only with fresh PASS evidence for the Outcome and every current gate.
 
 **Hill-climb**:
 A run that improves an existing artifact round after round toward a goal for the people it serves: each round tries changes, measures them with a measure shown good before the first round, and keeps a change only on a confirmed gain, until rounds stop bringing confirmed gains or the requester's limit is reached. It is quick by default and thorough when asked or when the stakes call for it, and it runs through figure-out, define and do as an ordinary Manifest whose gates say what counts as better and when to stop.
@@ -177,10 +177,6 @@ _Avoid_: Gate evaluation instructions, verify prompt, criterion description.
 How many things a gate ranges over — open when its body makes the evaluator enumerate a region and derive the instances, closed when it checks an inventory the author wrote down. Independent of the altitude a gate binds at, and anchored to the surface of the owning Deliverable, or to the Manifest's surface bounded by Appetite for a Global Invariant.
 _Avoid_: Gate scope, gate breadth, tightness.
 
-**Bearer Test**:
-`/define`'s omission criterion for advisory standing review dimensions and advisory-tier task-file concerns — each advisory dimension protects a named future activity, and it is omitted only when that activity has no bearer on the manifest's surface within the artifact's life, with the missing bearer logged as a concrete fact in an `ASM-*` entry.
-_Avoid_: Proportionality check, gate triage.
-
 **Judgment Gate**:
 A gate whose verdict is a model's judgment over an open finding space, so a fresh evaluation can surface findings the previous one did not, even on an unchanged subject.
 _Avoid_: Mood-based gate, subjective gate.
@@ -194,7 +190,7 @@ A re-verification discipline for Judgment Gates, where the first evaluation read
 _Avoid_: Round cap, round limit.
 
 **Review Ending**:
-When a Judgment Gate's review is done: a look at the finished change, by a context that did not write it or, where the host offers none, by the run saying so, leaves nothing open at the gate's bar — each finding fixed with the fix checked against that finding, or rejected with a reason — and settled work is not reviewed again. It is the same for every review gate and stated in `/do`'s goal; how the review runs — how many reviewers, passes or contexts, which dimensions together — is the run's choice, never written into a gate.
+When a Judgment Gate's review is done: a look at the finished change, by a context that did not write it or, where the host offers none, by the run saying so, leaves nothing open at the gate's bar — each finding fixed with the fix checked against that finding, or rejected with a reason — and settled work is not reviewed again. It is the same for every review gate and stated in `/do`'s goal; how the review runs — how many reviewers, passes or contexts — is the run's choice, never written into a gate.
 _Avoid_: Look once, look again, review round, fresh look.
 
 **Skill**:
@@ -226,7 +222,7 @@ A mid-/do user message treated as fire-and-forget direction — encoded into the
 _Avoid_: Interrupt, mid-run question.
 
 **Execution Log**:
-An append-only, out-of-repo journal `/do` keeps by default (`--no-log` opts out) recording Deliverable-order deviations, material decisions, working revisions, dead-end memory, gate and standing-obligation verdicts, and operational events — execution history never lives in the Manifest. It is keyed to the Manifest rather than to the invocation, so a relaunched or compacted run re-finds the record its predecessor wrote.
+An append-only, out-of-repo journal `/do` keeps by default (`--no-log` opts out) recording Deliverable-order deviations, material decisions, working revisions, dead-end memory, gate verdicts, and operational events — execution history never lives in the Manifest. It is keyed to the Manifest rather than to the invocation, so a relaunched or compacted run re-finds the record its predecessor wrote.
 _Avoid_: Execution notes, amendments log, changelog.
 
 **Door**:
@@ -348,8 +344,7 @@ _Avoid_: Ticket sweep, batch runner, scheduler.
 - A chosen option lives in a **Decision Record**, never in the **North Star**; a guiding one carries the area `Strategy`, and the **North Star** lists the titles of those in effect as a **Derived Index** of them.
 - `setup-project` installs and seeds a **North Star**; figure-out's docs mode keeps it current under the update asymmetry — evidence may lower a position's state, authorized rulings change positions within explicit scope, and each position change is remembered as a decision record naming its decider and any delegation.
 - `next-ticket` reads the **North Star**'s goal and measures for cross-**Effort** comparison and surfaces a candidate that would cross one of its principles; `/define`'s marketing task file gates outward-facing claims against its goal and principles.
-- A specialized **Default** in a domain task file becomes a task-specific gate, plain-language Intent/Invariants override, or non-binding note in a **Manifest**, with any rule whose violation would be unsafe or irreversible always becoming a **Global Invariant** so it binds.
-- The **Bearer Test** governs which advisory standing review dimensions or advisory-tier task concerns a **Manifest** omits via an audited `ASM-*` fact; defect-finding dimensions, deterministic project checks, safety-critical **Global Invariants**, and `SCOPE` are never eligible.
+- A **Default** in a domain task file becomes a gate, plain-language Intent/Invariants bound, or non-binding note in a **Manifest**, with any rule whose violation would be unsafe or irreversible always becoming a **Global Invariant** so it binds.
 - A figure-out **Read** ships with the **Evidence Ledger** it rests on.
 - `audit-ux` and `review-design` write an **Intended Experience** before judging and show it in their reports ahead of the findings; the starter design line and figure-out's UI probe carry the same note into building a surface, and define's UI gate names it as what the review judges first.
 - **Parent-before-child Crux Priority** orders figure-out's crux selection before impact tie-breaking among same-level questions.
@@ -377,7 +372,7 @@ _Avoid_: Ticket sweep, batch runner, scheduler.
 - A **Re-host** preserves **Spine** content verbatim while making its **Altitude** typographically legible.
 - A **Taste** entry is ratified by the user and routed by scope to a user-level or project-level memory file; it is never inferred and applied silently, and it stays distinct from the review-time **Judgment Layer**.
 - **Starter Principles** are where a **Principles Skill** starts for an area manifest-dev ships a set for; the project's history hones them, and its own lines win a conflict unless the person picks the starter line.
-- A **Principles Skill** holds only principles; a chosen option stays in its **Decision Record**, and a rule a check can hold becomes a **Lock**. Every manifest-dev skill that makes a call on the work or reports findings about it loads the ones for the areas the work touches, whatever their pointer lines say about when, through those lines; review-code holds the change to them as its project-principles reference says.
+- A **Principles Skill** holds only principles; a chosen option stays in its **Decision Record**, and a rule a check can hold becomes a **Lock**. Every manifest-dev skill that makes a call on the work or reports findings about it loads the ones for the areas the work touches, whatever their pointer lines say about when, through those lines; `review-code` holds the change to them directly.
 - `/setup-project` installs a project's **ADR Conventions**, its glossary, and the **Project Context File** wiring that keeps sessions reading both; a **Seed** is layered on top wherever the project has history, and is never a substitute for the wiring.
 - figure-out loads the **ADR Conventions** at bootstrap and writes records under them, which is what makes the project's copy govern rather than the shipped default; cadence — when a session offers to record a decision — stays with figure-out and is not the project's to set.
 - A **Derived Index** is rebuilt from the decision records per the **ADR Conventions**, in the same act that writes a record and restatuses whatever it supersedes.

@@ -10,8 +10,8 @@ Reviews a pull request and posts high-signal comments in the user's voice under 
 
 ## What must hold
 
-- With no Manifest it uses `review-code` for the applicable dimensions, `review-prompt` for prompts and `review-design` for rendered surfaces.
-- With `--manifest <path>` it validates the slim Delta Manifest (rejecting legacy Manifests fail-closed), checks `OUTCOME` and every current gate, checks `SCOPE` conformance, runs its own widened review fleet (`review-code`, `review-prompt`, `review-design`, `review-writing`, and uncovered repository area principles honoring plain-language Manifest scope and audited `ASM-*` omissions), and runs the additive `review-pr-judgment` pass.
+- With no Manifest it activates standalone `review-code` (passing defect-fix context when the PR fixes a defect), `review-prompt` (with `review-code` `focus=change-intent`) when prompts/skills/agents change, and `review-design` for rendered surfaces.
+- With `--manifest <path>` it validates the single-contract slim Delta Manifest (rejecting pre-slim legacy Manifests fail-closed), assesses `OUTCOME` and the Manifest's own gates directly across the reviewed range without triggering self-referential `check-pr` loops or double-running `review-*` gates, enforces only repository-committed direction on PRs (zero personal-principles or local-path leaks), and runs the additive `review-pr-judgment` pass.
 - Both modes assess the whole PR separately for advisory questions. `--bundle <urls>` and linked pull requests cover coupled changes. `--loop` checkpoints and wakes for later passes, re-judging earlier threads against the new code.
 
 ## How a user reaches it

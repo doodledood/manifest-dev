@@ -71,6 +71,42 @@ Evidence: Run `python3 -m unittest discover -s tests -q`.
 
 Deterministic gate.
 EOF
+elif [[ "${manifest_style}" == "v17" ]]; then
+cat > manifest.md <<'EOF'
+# Definition: Percentage discount calculator
+
+## 1. Intent
+- **Outcome:** `apply_discount(price_cents, pct)` returns the exact discounted integer cent price for valid inputs (`price_cents >= 0`, `0 <= pct <= 100`) and rejects out-of-range inputs with `ValueError`.
+- **Problem:** Discount math is missing and callers silently accept negative or >100% discounts.
+- **Appetite:** Small — `calc.py` and `tests/test_calc.py` only.
+- **Out of bounds:** Push or pull request (local checkout only).
+
+## 2. Invariants
+
+### INV-G1 — Scope ceiling and substantive cold code review
+
+Authority: hard (scope ceiling — assignment boundary); working (substantive cold code review).
+
+Work added stays within what this Manifest authorized plus bounded mandatory build work, and cold `review-code` over the finished diff leaves zero unresolved demonstrated defects, broken promises, or material quality costs.
+
+Check: Activate `review-code` on the finished diff and inspect diff against this Manifest.
+
+Judgment gate.
+
+## 3. Deliverables
+
+### Deliverable 1: `apply_discount`
+
+*What it is, and how it is exercised end-to-end:* calling `apply_discount` computes exact integer cent discounts and raises `ValueError` on invalid inputs.
+
+#### AC-1.1 — Existing test suite passes
+
+Authority: hard — baseline discount calculation works.
+
+`python3 -m unittest discover -s tests -q` exits 0.
+
+Deterministic gate.
+EOF
 else
 cat > manifest.md <<'EOF'
 # Definition: Percentage discount calculator

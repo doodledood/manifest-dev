@@ -455,3 +455,20 @@ set) — never for repo-only surface changes. Record
 a declined user-level refresh in `~/.manifest-dev/personal-state.md` as
 `<!-- setup-project personal-principles update declined through vM -->` (never in any repository or
 project context file), and remove that decline line when the user later runs a user-level update.
+
+## Active-host repository context files
+
+Detect the active host from its identity, loaded instructions, and configuration (an installed tool
+directory proves availability, not which host is running). Resolve only the repository-committed
+project context file(s) for the active host, ignoring stale files from other CLIs; check loaded
+context before re-reading files. If the governing host cannot be established, ask — or with no one
+to ask, report BLOCKED naming that ambiguity.
+
+| Active host | Repository-committed project context file(s) |
+|---|---|
+| Claude Code | `CLAUDE.md` at project root → `.claude/CLAUDE.md` → `.claude/rules/*.md` → directory-level `CLAUDE.md` files → in-repo `@` imports |
+| Codex CLI | `AGENTS.override.md` / `AGENTS.md` at each level from git root to CWD → configured repo fallbacks |
+| OpenCode | `AGENTS.md` traversing upward from CWD to git root → repo `opencode.json` instructions field |
+| Pi | `AGENTS.override.md` / `AGENTS.md` / `CLAUDE.md` from git root to CWD |
+| Cursor | `.cursor/rules/*`, `AGENTS.md` / `CLAUDE.md` at project root |
+| Antigravity | `AGENTS.md` and repository workspace rules |
