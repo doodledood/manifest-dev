@@ -1,7 +1,7 @@
 # ADR: A gate is one text, not two
 
 ## Status
-Accepted
+Accepted; amended by 20261226-slim-delta-manifests-and-builtin-do-standing-completion-ledger: keeps one gate text per gate with explicit `Authority:` and kind while making `Check:`/`Evidence:` optional when proof is obvious from the falsifiable claim
 
 ## Area
 define / do

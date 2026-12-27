@@ -159,9 +159,9 @@ def test_shared_output_skills_enforce_privacy_boundary() -> None:
     assert "withhold any finding grounded solely in user-level" in manifest_mode
     assert "local home-directory paths in any form" in manifest_mode
 
-    pr_lifecycle = _read(CORE / "define" / "tasks" / "PR_LIFECYCLE.md")
-    assert "user-level personal principles, private per-repo surfaces" in pr_lifecycle
-    assert "local home-directory paths in any form" in pr_lifecycle
+    pr_shipping = _read(CORE / "do" / "references" / "PR_SHIPPING.md")
+    assert "user-level personal principles, private per-repo surfaces" in pr_shipping
+    assert "local home-directory paths in any form" in pr_shipping
 
     harvest = _read(CORE / "do" / "references" / "HARVEST.md")
     assert "Never cite personal principles, private per-repo surfaces" in harvest

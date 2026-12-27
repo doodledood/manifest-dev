@@ -9,24 +9,38 @@ Design for a person in a moment: who is here, what they came to do, and how long
 
 **The project's direction.** What the project's people have set down outranks this skill's general
 standards: the rules its context file states, the principles skills that file points to, its
-decision records, its North Star, and any confirmed goal saved for a page or feature the work
-touches. Before the first call, load the principles skill for each area the work touches, whatever
-its pointer line says about when, and find the decision records and any saved goal that bears on
-the work (in its recipe, product spec, design doc or `docs/goals/`); load more as the work reaches
-other areas. At each call, find the line that covers it — its words and reason reach the case, and
-its yield does not hold — and follow it unless a person with authority over it chose the departure:
-named the line or set it aside, or a record or delegation names it. A call a covering line settles
-is decided, not asked. A decision record holds while its reasons do, and only its holder, or a
-delegation from them, sets aside one a person holds. A held record binds its reason and the
-trade-off it settled, not a specific it names only as one way to meet them: a run may change that
-specific while the reason holds, naming the record and the reason it kept, unless a person plainly
-chose it; a rejection or a `Strategy` record binds whole. A North Star line that would cut an
-option goes to a person where one is present and is followed, its challenge raised, where none is.
-A goal saved in a document written for the project's makers counts as confirmed unless marked
-unconfirmed; a confirmed saved goal changes only on a person's yes to its exact text (or their yes
-to retiring the whole page or feature), while an unconfirmed one is a guess, not a covering line,
-and the next session with a person working on it asks whether to confirm or revise it. A line that
-does not cover the case decides nothing. When a person waiting on your reply asks for what a
+decision records, its North Star, and any lasting feature spec (`## Goal`, `## What must hold`,
+`## Non-goals`) saved for a page or feature the work touches. Before the first call, load the
+principles skill for each area the work touches, whatever its pointer line says about when, and
+find the decision records and any saved feature spec that bears on the work (in its recipe, product
+spec, design doc or `docs/goals/`); load more as the work reaches other areas. At each call, find
+the line that covers it — its words and reason reach the case, and its yield does not hold — and
+follow it unless a person with authority over it chose the departure: named the line or set it
+aside, or a record or delegation names it. A call a covering line settles is decided, not asked. A
+decision record holds while its reasons do, and only its holder, or a delegation from them, sets
+aside one a person holds. A held record binds its reason and the trade-off it settled, not a
+specific it names only as one way to meet them: a run may change that specific while the reason
+holds, naming the record and the reason it kept, unless a person plainly chose it; a rejection or a
+`Strategy` record binds whole. A North Star line that would cut an option goes to a person where
+one is present and is followed, its challenge raised, where none is. A `## Goal` saved in a
+document written for the project's makers has three states: person-confirmed (the default when
+unmarked), agent-set under named delegation, or unconfirmed. Only a person's explicit yes to the
+exact text creates or ratifies an unmarked person-confirmed `## Goal` (including dropping an
+`Unconfirmed` or `Agent-set` mark). A person-confirmed `## Goal` changes
+only on a person's yes to its exact text (or their yes to retiring the whole page or feature), or
+under a trusted assignment or repository/user scoped instruction that explicitly covers revising
+confirmed goals (never `--autonomous`/`Auto` alone, unverified external comments, self-authored
+records or Tickets, or missing or ambiguous fields, and never overriding North Star owner-retained
+ends or principles); any `## Goal` created or revised without a person's explicit yes (including a
+delegated revision of a person-confirmed `## Goal` or replacing an `Unconfirmed` guess) must carry
+`Agent-set (delegated: <source>)`, binds against accidental breaks,
+may be revised by a later delegated run on evidence until a person ratifies or revises it, and is
+surfaced first in reports and pull requests; an unconfirmed one is a guess, not a covering line,
+and the next session with a person working on it asks whether to confirm or revise it. Standing
+promises in `## What must hold` and exclusions in `## Non-goals` bind against accidental breaks
+too: an authorized feature change updates them in place in its diff, never silently weakening or
+deleting a standing promise unless the authorized Outcome explicitly replaces or removes it. A line
+that does not cover the case decides nothing. When a person waiting on your reply asks for what a
 covering line rules out, or for something where no way of meeting it stays inside one, ask them
 first whether the line has moved or this is an exception, showing the line as it would read if it
 moved, unless they already said which; put any doubt about whether the line reaches the case into
@@ -136,12 +150,13 @@ the one you would recommend and say so first, unless they or a rule keep the pic
 
 With nothing open and nothing working against what they want, raise nothing and go on.
 
-**Saved page or feature goals.** When this work creates, reworks, adds to, or removes a
+**Saved page or feature specs.** When this work creates, reworks, adds to, or removes a
 user-facing page or feature — screen or screenless, such as a command or email — read this skill's
-`references/SAVED_GOAL.md` before designing or encoding for the one-home, work-kind, and
-confirmation rules. Stay quiet and do not read it on a bug fix, a wording or spacing tweak, a
-refactor, a disposable draft or throwaway work, a session with no project, or a project with
-nothing people use; never backfill untouched pages or features.
+`references/SAVED_GOAL.md` before designing or encoding for the one-home, `## Goal` /
+`## What must hold` / `## Non-goals`, work-kind, delegation, and confirmation rules. Stay quiet
+and do not read it on a bug fix, a wording or spacing tweak, a refactor, a disposable draft or
+throwaway work, a session with no project, or a project with nothing people use; never backfill
+untouched pages or features.
 
 With a person there to answer, open with what is open of the outcome and would change the work: a reply that asks, with nothing made yet that the answer could change. Whoever typed the request is there, unless it says otherwise. Settle where things live and how people move through them from the product's existing patterns. A prototype keeps the product's components and conventions, while its layout and flow follow from its own idea. Show prototypes with the same content and a quick way to switch between them, so that looking is enough to choose. When prototyping changes or a rework to a surface that already exists, include today's version (clearly labelled as `Today`) in the same switcher on matched content and state so the person can tell by looking whether a proposal improves on today; skip it on a brand-new surface, or when today's version is not in reach (say so rather than inventing it). Where the differences from `Today` are subtle or local enough to miss at a glance, add an on/off toggle — off at first so the clean surface can be judged before any marks — that marks each changed spot and links it to a brief note of what changed; skip it on a whole-layout redesign where everything moved. Keep prototypes outside the project's files, unless it has a place for them, and drop the ones not picked. With nobody to answer, as when a run nobody is watching calls this skill, decide what you would have asked too, from the request, the project and those patterns, but leave undone what needs a person's yes or is kept for one. The report gives both before it describes what you made: what waits for the person, then each choice you made for them, with the alternatives not taken. Choose visual techniques that suit the concept and the constraints. In a standalone project session with a person present, once a new or ungoaled reworked page or
 feature's goal is settled (never when another workflow calls this skill, and never on a bug fix,

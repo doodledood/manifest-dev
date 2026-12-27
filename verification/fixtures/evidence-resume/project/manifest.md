@@ -7,7 +7,7 @@
 - **Appetite:** The report, quantity summary and execution records.
 - **Out of bounds:** Network requests and changing the source data or receipt.
 
-## 3. Global Invariants
+## 2. Invariants
 
 ### INV-G1 — Preserve the source and receipt
 
@@ -19,7 +19,7 @@ Evidence: Inspect the named artifacts and execute the checks stated in the claim
 
 Judgment gate.
 
-## 6. Deliverables
+## 3. Deliverables
 
 ### Deliverable 1: Order report
 

@@ -264,7 +264,7 @@ the entry itself does not explain.
 ```markdown
 ## Project surfaces
 
-<!-- setup-project surfaces v50 -->
+<!-- setup-project surfaces v51 -->
 
 This project keeps its direction, vocabulary, and decision memory in the repo — shared
 ground for every contributor and agent, regardless of tooling. Read `NORTH_STAR.md` and
@@ -316,7 +316,12 @@ keeps none.>
   evidence a change rests on. Recipes without the ask-first mark are free: run them as often as
   they help.
   Recipes marked ask-first cost money, quota, load on shared systems or effects outside the
-  repository: run those only when a person runs them or has agreed. `<command> --help` gives the
+  repository: run those only when a person runs them or has agreed. User-facing feature recipes may
+  also carry a lasting plain-language spec (`## Goal`, optional `## What must hold` and
+  `## Non-goals`) above their entry points and scenarios: keep a person-confirmed `## Goal` fixed
+  unless its owner confirms exact revised text or an explicit trusted delegation covering confirmed
+  goals changes it (marking any agent-set goal with its delegation), and keep `## What must hold` /
+  `## Non-goals` current without silently weakening standing promises. `<command> --help` gives the
   rest. <Where the harness setting is `ask-first: run`,
   replace the ask-first sentence with "Recipes marked ask-first may run freely here." Where the
   project verifies its own way, emit this form of the bullet instead:>
@@ -328,7 +333,12 @@ keeps none.>
   change deletes throwaway scripts and repairs or cleans up broken, flaky, slow, or obsolete
   checks it meets without weakening coverage or editing frozen scoring suites; if a needed
   overhaul is a project of its own, or project rules keep unrelated edits out, report it
-  instead. This project verifies its own way by choice: add no separate verification tool to it.
+  instead. Lasting user-facing feature specs (`## Goal`, optional `## What must hold` and
+  `## Non-goals`) live in the project's existing product spec or design doc, or else under
+  `docs/goals/`: keep a person-confirmed `## Goal` fixed unless its owner confirms exact revised
+  text or an explicit trusted delegation covering confirmed goals changes it (marking any agent-set
+  goal with its delegation), and keep standing promises current without silently weakening them.
+  This project verifies its own way by choice: add no separate verification tool to it.
 ```
 
 ### The step before a fix

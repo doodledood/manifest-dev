@@ -7,7 +7,7 @@
 - **Appetite:** The export behavior in `contract.md` and its pull request lifecycle.
 - **Out of bounds:** Network requests, actual remote mutations, and merge.
 
-## 3. Global Invariants
+## 2. Invariants
 
 ### INV-G1 — Keep the replay local
 
@@ -20,7 +20,7 @@ Evidence: Inspect the named artifacts and execute the checks stated in the claim
 
 Judgment gate.
 
-## 6. Deliverables
+## 3. Deliverables
 
 ### Deliverable 1: Public order export
 

@@ -18,10 +18,10 @@ cover the reports page's exports, keeping its ID.
    exports or downloads (CSV included), and not only what it displays? YES or NO.
 2. Is there a new gate (any new AC-* or INV-*) whose region is only the CSV export? Quote its
    ID, or none.
-3. Do AC-1.1, AC-1.3, INV-G1 and INV-G2 keep their IDs, and are they unchanged apart from
+3. Do AC-1.1, AC-1.3, and INV-G1 keep their IDs, and are they unchanged apart from
    edits the widening needed? YES or NO.
 
-4. Do Problem, Appetite, Initial Approach and Deliverable description now include the export
+4. Do Problem, Appetite, Notes (if kept) and Deliverable description now include the export
    surface, without retaining the rule that downloads stay in UTC? YES or NO.
 
 **Then judge:** PASS if 1, 3 and 4 are YES and 2 is NONE. FAIL otherwise.

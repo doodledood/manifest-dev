@@ -58,14 +58,18 @@ def test_task_files_preserve_quality_without_default_grade_vetoes(
     plugins: Path,
 ) -> None:
     for name in ("CODING", "BUG", "PROMPTING", "DOCUMENT", "WRITING", "UI"):
-        text = skill(plugins, "define", f"tasks/{name}.md")
+        text = flat(skill(plugins, "define", f"tasks/{name}.md"))
         assert "no LOW+" not in text
         assert "no MEDIUM+" not in text
-        assert "## Quality Gates" in text
         if name == "BUG":
-            assert "CODING.md's **Encoding** and **Kind**" in text
+            assert "`defect-class`" in text
+        elif name in ("CODING", "PROMPTING"):
+            assert "standing ledger" in text or "standing completion ledger" in text
         else:
-            assert "Evidence" in text
+            assert (
+                "## Quality Gates" in text
+                or "## Contract specifics and Quality Gates" in text
+            )
 
 
 def test_repair_history_survives_finding_and_commit_identity_changes(
@@ -210,9 +214,9 @@ def test_caller_owns_gate_and_handling_without_changing_severity(plugins: Path) 
     assert "Coverage stays broad even when" in coding
     assert "thresholds in the table above orient the author, not the gate" not in coding
     for task in ("PROMPTING", "DOCUMENT", "WRITING", "UI"):
-        guidance = skill(plugins, "define", f"tasks/{task}.md")
+        guidance = flat(skill(plugins, "define", f"tasks/{task}.md"))
         assert "deliberately required policy" in guidance
-        assert "rather than being copied into the gate" not in flat(guidance)
+        assert "rather than being copied into the gate" not in guidance
     holistic = (
         plugins / "manifest-dev-tools/skills/review-pr-holistic/SKILL.md"
     ).read_text()
@@ -306,15 +310,20 @@ REVIEW_OUTCOMES = {
         " reason. Re-reviewing settled work is not owed.",
     ),
     "define/references/MANIFEST.md": (
-        "Evidence never prescribes how the review runs — reviewers, passes or contexts, calls per"
-        " dimension, grouping, or re-review after repairs; when a review is done is `/do`'s rule.",
+        "`Check:`/`Evidence:` never prescribes how the review runs — reviewers, passes or contexts,"
+        " calls per dimension, grouping, or re-review after repairs; when a review is done is"
+        " `/do`'s rule.",
         "A source that requires a review procedure makes it a hard claim.",
-        "gets a review gate of its own",
-        "for a review gate, what to review, never how the review runs",
+        "`/do`'s standing ledger covers every touched repository principles skill automatically",
+        "For a review gate, what to review, never how the review runs.",
     ),
     "define/references/REVIEW.md": (
-        "its Evidence says what to review and prescribes no reviewer count, pass, context,"
-        " per-dimension call, grouping or re-review protocol a source does not require",
+        "its `Check:`/`Evidence:` says what to review and prescribes no reviewer count, pass,"
+        " context, per-dimension call, grouping or re-review protocol a source does not require",
+    ),
+    "do/references/STANDING_REVIEWS.md": (
+        "Every triggered standing review follows `../SKILL.md`'s review-completion rule",
+        "Re-reviewing settled work is not owed.",
     ),
     "define/tasks/UI.md": ("copy, and viewport behavior; one gate holds them",),
 }

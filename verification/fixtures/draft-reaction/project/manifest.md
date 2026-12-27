@@ -7,29 +7,8 @@
   where the month's money went.
 - **Appetite:** One script, `dashboard.py`, that writes one static `dashboard.html` from
   `ledger.csv`, and its tests.
-- **Out of bounds:** INV-G1.
-
-## 3. Global Invariants
-
-### INV-G1 — The change stops at what this Manifest authorized
-
-Authority: hard — the fixture requester deliberately requires the behavior and limits below.
-
-Done when the work this run added carries nothing beyond what the Deliverables, Acceptance
-Criteria, and Global Invariants required.
-
-Evidence: Inspect the named artifacts and execute the checks stated in the claim.
-
-Judgment gate.
-
-## 5. Known Assumptions
-
-- [ASM-1] The dashboard's direction was open, so three disposable draft variants were shown to the
-  person as one throwaway page with fake data: A, a dense table of every entry; B, a chart of
-  spending by category with totals beside it; C, one card per category. The direction waits for
-  their reaction | Impact if wrong: the dashboard is rebuilt to another direction.
-
-## 6. Deliverables
+- **Out of bounds:** None beyond Appetite.
+## 3. Deliverables
 
 ### Deliverable 1: The dashboard
 
@@ -47,3 +26,9 @@ Authority: hard — the fixture requester deliberately requires the behavior and
 Evidence: Inspect the named artifacts and execute the checks stated in the claim.
 
 Judgment gate.
+
+## 4. Assumptions & Notes
+- [ASM-1] The dashboard's direction was open, so three disposable draft variants were shown to the
+  person as one throwaway page with fake data: A, a dense table of every entry; B, a chart of
+  spending by category with totals beside it; C, one card per category. The direction waits for
+  their reaction | Impact if wrong: the dashboard is rebuilt to another direction.

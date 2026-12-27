@@ -1,7 +1,7 @@
 # ADR: Source authority governs acceptance and revision
 
 ## Status
-Accepted
+Accepted; amended by 20261226-slim-delta-manifests-and-builtin-do-standing-completion-ledger: `Check:`/`Evidence:` becomes optional on Manifest gates when obvious from the claim, `Process Guidance` is retired, and `/do`'s built-in standing checks join `OUTCOME` and Manifest gates in completion while source authority (`hard` vs `working`) stays unchanged
 
 ## Area
 define / do

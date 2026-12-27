@@ -10,14 +10,16 @@ a phone, a snapshot written before the page's optional explanation fields existe
 malformed snapshot after a good one. It writes a normal and a blurred screenshot of each, and fails
 on the facts a script can decide.
 
+## What must hold
+
+- A finished empty plan with an unresolved outcome still shows its evidence wait and concrete manual continuation on desktop and phone; unknown outcome states are refused. Older queue snapshots remain valid.
+
 ## How a user reaches it
 
 - `orchestrate` copies `assets/status-page.html` and rewrites its data block at each check-in
   (`references/STATUS_PAGE.md`); a person opens the page from the link on the effort's front item.
 - `scripts/verify drive status-page`, or `node scripts/status-page-check.mjs [OUT_DIR]
   [--template PATH]` to check another copy of the page.
-
-A finished empty plan with an unresolved outcome still shows its evidence wait and concrete manual continuation on desktop and phone; unknown outcome states are refused. Older queue snapshots remain valid.
 
 ## Scenarios
 

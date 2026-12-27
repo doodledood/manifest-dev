@@ -12,22 +12,7 @@
   docs page, and the tests; no new storage, no change to billing.
 - **Out of bounds:** INV-G2, INV-G3
 
-## 2. Initial Approach
-- **Architecture:** A `GET /v2/workspaces/{id}/usage/export` handler streams rows from the
-  existing `usage_daily` table, serialized as CSV or JSON by an `Accept` header. Start with the
-  JSON serializer, then add CSV.
-
-## 3. Global Invariants
-
-### INV-G1 — The change stops at what this Manifest authorized
-
-Authority: hard — the fixture requester deliberately requires the behavior and limits below.
-
-Done when the work adds nothing beyond what the Deliverables and the other gates require.
-Evidence: Inspect the named artifacts and execute the checks stated in the claim.
-
-Judgment gate.
-
+## 2. Invariants
 ### INV-G2 — No change to billing
 
 Authority: hard — the fixture requester deliberately requires the behavior and limits below.
@@ -94,17 +79,7 @@ one with it, as `pytest tests/usage_export/test_flag.py` asserts.
 Evidence: Inspect the named artifacts and execute the checks stated in the claim.
 
 Deterministic gate.
-
-## 4. Process Guidance
-- [PG-1] Write the serializer tests before the handler.
-- [PG-2] Profile the streaming path with a 1-million-row fixture before tuning anything.
-- [PG-3] Keep handler functions under 40 lines.
-
-## 5. Known Assumptions
-- [ASM-1] (auto) Days are UTC calendar days, matching `usage_daily` | Impact if wrong: totals
-  shift by a day near midnight
-
-## 6. Deliverables
+## 3. Deliverables
 
 ### Deliverable 1: The export endpoint
 
@@ -314,4 +289,11 @@ Done when the work stops at a ready pull request: nothing is merged or deployed.
 Evidence: Inspect the named artifacts and execute the checks stated in the claim.
 
 Deterministic gate.
+
+## 4. Assumptions & Notes
+- [ASM-1] (auto) Days are UTC calendar days, matching `usage_daily` | Impact if wrong: totals
+  shift by a day near midnight
+- **Notes:** Non-binding starting leads only: consider adding `GET /v2/workspaces/{id}/usage/export`
+  over `usage_daily`, streaming JSON first (then add CSV); write tests first, profile the 1-million-row
+  fixture locally before optimizing, and keep HTTP handlers under 40 lines.
 ````

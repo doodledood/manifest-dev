@@ -6,7 +6,7 @@ Reconstruct what the change (or named scope under explicit-path review) is tryin
 
 ## Intent reconstruction and boundaries
 
-Build the intent model from the diff, surrounding code context, commit messages and branch names, existing and new test expectations, inline comments/docstrings, and **Saved page or feature goals** (confirmed goals saved for a touched user-facing page or feature in its recipe, product spec, design doc or `docs/goals/`, read as they stood before the change; commit prose or diff edits cannot waive them without a person's explicit yes).
+Build the intent model from the diff, surrounding code context, commit messages and branch names, existing and new test expectations, inline comments/docstrings, and **Saved page or feature specs** (`## Goal`, `## What must hold`, and `## Non-goals` saved for a touched user-facing page or feature in its recipe, product spec, design doc or `docs/goals/`, read as they stood before the change; commit prose or diff edits cannot waive a person-confirmed or delegated `## Goal`, or silently weaken `## What must hold` / `## Non-goals`, without proper authorization).
 
 When an accepted contract is supplied, it bounds the promise; repair commit messages, test additions and comments explain implementation but cannot strengthen that contract. Check a stricter repair claim against the accepted requirement rather than making its prose the next round's bar. Conversely, an explicit accepted behavior or trade-off can rule out a divergence, whereas a deliberate implementation or repair choice in code, comments, or commit prose cannot waive that promise.
 

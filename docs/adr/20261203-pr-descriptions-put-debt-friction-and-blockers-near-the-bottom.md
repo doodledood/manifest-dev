@@ -1,7 +1,7 @@
 # ADR: Pull request descriptions place debt left, run friction, and blockers near the bottom
 
 ## Status
-Accepted
+Accepted; amended by 20261226-slim-delta-manifests-and-builtin-do-standing-completion-ledger: moves PR description bottom-placement rules from `define/tasks/PR_LIFECYCLE.md` into `do/references/PR_SHIPPING.md` while keeping `HARVEST.md`, `run-ticket`, and `manifest-dev-help` unchanged
 
 ## Area
 PR lifecycle
@@ -39,7 +39,7 @@ This sits inside `NORTH_STAR.md`'s Purpose: pull requests should let a reviewer 
 - **No scratch behavior drive ran for this change (`prompt-principles` yield):** no `scripts/verify drive` scenario in the repository exercises live GitHub pull request creation or PR-body editing (`define`, `do`, and `run-ticket` PR-body creation depend on live GitHub PR state outside isolated scratch repos). Behavioral compliance therefore rests on the structural locks above plus live PR inspection on the implementing pull request itself rather than a scratch drive.
 
 ## Enforced by
-partly — `tests/test_pr_lifecycle_proof_gate.py::test_proof_gate_keeps_each_recorded_clause` and `tests/test_pr_lifecycle_proof_gate.py::test_pr_descriptions_place_debt_friction_and_blockers_near_the_bottom` verify that `PR_LIFECYCLE.md` removes debt left from the one-minute top and that `PR_LIFECYCLE.md`, `HARVEST.md`, `run-ticket/SKILL.md`, and `manifest-dev-help/SKILL.md` bind debt left and run friction or blockers to bottom placement; whether live pull request descriptions opened by runs follow this ordering stays judgment.
+partly — `tests/test_pr_lifecycle_proof_gate.py::test_proof_gate_keeps_each_recorded_clause` and `tests/test_pr_lifecycle_proof_gate.py::test_pr_descriptions_place_debt_friction_and_blockers_near_the_bottom` verify that `do/references/PR_SHIPPING.md` removes debt left from the one-minute top and that `PR_SHIPPING.md`, `HARVEST.md`, `run-ticket/SKILL.md`, and `manifest-dev-help/SKILL.md` bind debt left and run friction or blockers to bottom placement; whether live pull request descriptions opened by runs follow this ordering stays judgment.
 
 ## Revisit when
 Reviewers report missing critical caveats or unresolved blockers because they were placed too low, or downstream `orchestrate` / `figure-out` debt readers miss `"Debt left"` sections positioned at the bottom of long pull request descriptions — observed in pull request reviews or follow-up issues in `doodledood/manifest-dev`.

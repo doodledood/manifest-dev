@@ -7,6 +7,23 @@ covers: src/notes/create.ts, src/ui/editor.tsx
 A user saves a titled note from the browser or the CLI, can cancel an unfinished draft, and finds
 the saved note again from the note list.
 
+## Goal
+
+Serves anyone capturing quick notes from either browser or terminal so they leave with a saved note
+they can reliably find again without losing an abandoned draft into their list. Reliability of
+saving and reopening wins over extra formatting controls.
+
+## What must hold
+
+- Saving a note from browser or CLI persists it so reopening `All notes` returns the saved note with
+  its trimmed title.
+- Cancelling an unfinished draft leaves `All notes` unchanged.
+- Pressing `n` while typing inside a text field inserts the letter rather than opening a new editor.
+
+## Non-goals
+
+- Rich-text formatting, nested folders, or collaborative editing.
+
 ## How a user reaches it
 
 - The `New note` button in the browser toolbar.

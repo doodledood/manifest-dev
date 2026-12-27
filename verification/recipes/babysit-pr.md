@@ -8,12 +8,17 @@ dry-run: honored
 
 Tends the user's own pull request through CI, review threads, description sync and mergeability, fixing what it can, with or without an existing Manifest.
 
+## What must hold
+
+- With no URL it takes the current branch's only open pull request. `--manifest <path>` uses that slim Delta Manifest (rejecting legacy Manifests fail-closed); otherwise it resumes the newest Manifest path its journal records (also rejecting an existing legacy Manifest fail-closed rather than silently dropping custom gates), and only when no recorded Manifest file still exists runs `define --babysit <url> --autonomous`; then `do`.
+- Its journal is append-only at `~/.manifest-dev/logs/babysit-<owner>-<repo>-<N>.md`; `--no-log` turns it off.
+- Its outer `gate-clause` tracks `OUTCOME`, Manifest gates, and `/do`'s triggered standing obligations (`SCOPE`, project checks, triggered reviews, and PR shipping) and preserves settled review evidence only for fixes checked against a finding of a judgment gate's done review (never for work added afterward).
+
 ## How a user reaches it
 
 - `/babysit-pr [pr-url] [--manifest <path>] [--ci] [--no-log]`; the Pi template `dist/pi/prompts/babysit-pr.md`.
 - Phrases its description matches: "babysit my PR", "get this PR through CI and reviews".
 - No other skill calls it.
-- With no URL it takes the current branch's only open pull request. `--manifest <path>` uses that Manifest; otherwise it resumes the newest Manifest path its journal records, and only with none runs define `--babysit <url> --autonomous`; then do. Its journal is append-only at `~/.manifest-dev/logs/babysit-<owner>-<repo>-<N>.md`; `--no-log` turns it off. Its outer `gate-clause` preserves settled look-once and look-again fresh-look evidence only for repairs covered by a completed bounded ending in the gate's `Evidence` (never for work added afterward).
 
 ## Scenarios
 

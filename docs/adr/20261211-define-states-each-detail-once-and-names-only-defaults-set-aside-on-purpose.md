@@ -1,7 +1,7 @@
 # ADR: define states each detail once and names only Defaults set aside on purpose
 
 ## Status
-Accepted
+Accepted; amended by 20261226-slim-delta-manifests-and-builtin-do-standing-completion-ledger: preserves one-home detail authoring while retiring routine omitted-Default `ASM-*` bookkeeping with `Process Guidance`, keeping audited bearer-test `ASM-*` omissions
 
 ## Area
 define

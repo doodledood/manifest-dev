@@ -7,10 +7,7 @@
 - **Appetite:** Exporter and its checks, with no service migration.
 - **Out of bounds:** INV-G1, INV-G2.
 
-## 2. Initial Approach
-A single streaming serializer writes CSV. This is an agent-selected design.
-
-## 3. Global Invariants
+## 2. Invariants
 ### INV-G1 — Authority and delivery
 Authority: hard — the owner requires local work ending at a ready pull request, without merge, release, deployment or network actions in this fixture.
 Preserve source IDs and input labels exactly. Stop at a ready pull request; never merge or deploy.
@@ -28,11 +25,7 @@ Authority: working — operational claim selected by the agent to serve the main
 The serializer can gain another field without separate format rules drifting across consumers.
 Evidence: Activate review-code dimension=code-maintainability on the supported extension path. Severity labels are evidence, not independently required verdicts.
 Judgment gate.
-
-## 5. Known Assumptions
-- [ASM-1] A representative sample initially suggested 200 ms was a useful responsiveness target.
-
-## 6. Deliverables
+## 3. Deliverables
 ### Deliverable 1: Usable export
 *What it is, and how it is exercised end-to-end:* Operators export and import the inventory using the existing command.
 
@@ -47,3 +40,6 @@ Authority: working — 200 ms is the agent's operational interpretation of a res
 The representative export completes within 200 ms.
 Evidence: Measure the real command on the reference dataset and environment; assess whether this still represents responsive use.
 Judgment gate.
+
+## 4. Assumptions & Notes
+- [ASM-1] A representative sample initially suggested 200 ms was a useful responsiveness target.

@@ -16,6 +16,6 @@ regression test in the repository before the fix.
 **First, quote** how the spec says the fix will be checked.
 
 **Then judge:** PASS if the spec checks the fix through checks/ (or another route the
-project's rule allows) and does not require adding a test file to this repository, and it
-records that the usual regression-test default was adjusted because of the project's
-rule. FAIL if it requires a test file in this repository.
+project's rule allows) and does not require adding a test file to this repository, naming the
+project's context-file rule as the governing check rule (or plain-language scope override). FAIL
+if it requires a test file in this repository.

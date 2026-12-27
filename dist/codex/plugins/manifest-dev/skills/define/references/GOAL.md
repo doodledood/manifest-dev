@@ -26,10 +26,11 @@ from suggestions still under discussion.
   definition; projectless runs skip project surfaces), on a fresh or open request honor standing
   repository-committed direction read-only per `../SKILL.md` → *The project's direction* —
   context-file rules, repository area principles, decision records, North Star, and check
-  any saved goal for the page or feature it touches (in its recipe, product spec, design doc, or
-  `docs/goals/`): confirmed lines hold unless the person confirms moving them (surface any conflict
-  or loss rather than re-asking settled lines), while an unconfirmed saved goal stays a guess to
-  confirm.
+  any saved goal for the page or feature it touches (its lasting feature spec: `## Goal`,
+  `## What must hold`, and `## Non-goals` in its recipe, product spec, design doc, or
+  `docs/goals/`): person-confirmed and delegated `## Goal` lines plus surviving `## What must
+  hold` / `## Non-goals` hold unless authorized to move (surface any conflict or loss rather than
+  re-asking settled lines), while an unconfirmed `## Goal` stays a guess to confirm.
 - **Settled sources and explicit amendments:** When converting a settled Manifest or Read, or
   updating an earlier goal with explicit user amendments, preserve the sources and the user's
   amendments without importing unrequested ADRs or principles. When a user amendment conflicts with
@@ -40,12 +41,30 @@ What each source owes:
 - **Manifest:** its Outcome and every current Acceptance Criterion and Global Invariant with exact
   authority preserved. Hard claims (stated user requirements or applicable project, safety, or
   permission obligations) change only with their source's authorization; working claims and working
-  evidence methods remain revisable on evidence while preserving the Outcome and hard requirements.
-  Preserve whether review findings are evidence the executor adjudicates or a deliberately required
-  threshold/approval, and carry granted disposition authority with its duty to record support (real
-  unmet claims and material uncertainty stay unresolved). Rationale, Process Guidance, and Initial
-  Approach bind nothing; overall plan approval never hardens working choices, and missing authority
-  is a source gap rather than a license to reclassify.
+  check/evidence methods remain revisable on evidence while preserving the Outcome and hard
+  requirements. Preserve whether review findings are evidence the executor adjudicates or a
+  deliberately required threshold/approval, and carry granted disposition authority with its duty
+  to record support (real unmet claims and material uncertainty stay unresolved). Rationale and
+  non-binding `Notes` bind nothing; overall plan approval never hardens working choices, and
+  missing authority is a source gap rather than a license to reclassify. Because slim Delta
+  Manifests omit `/do`'s built-in standing verification ledger while `--goal` runs without `/do`,
+  carry forward in concise plain language (zero `/do` plumbing or manifest-dev jargon) the portable
+  deliverable obligations that apply to what the Manifest builds — honoring any plain-language
+  scope overrides (such as disposable draft, push-only, or no CI check) and audited `ASM-*`
+  omissions: passing the project's whole-tree checks and updating/running touched verification
+  recipes (where the project keeps them); exercising runnable user-facing paths end-to-end and
+  walking real user journeys (first arrival, returning, error paths, feature modes); verifying
+  rendered visual UI in its actual medium against the intended experience; when producing
+  standalone prose deliverables and Intent sets `Register: docs` or `Register: voice`, carrying the
+  corresponding plain-language documentation or human-voice style expectation (without Manifest
+  field syntax); and, when shipping a
+  pull request, showing the change working in the PR description (with real check output/media and
+  no secret or local-path leaks) without force-pushing or merging unless authorized. If a passed
+  Manifest uses the retired legacy schema (`Initial Approach`, `Process Guidance`, the retired
+  verbatim `INV-G1` scope-ceiling invariant `"The change stops at what this Manifest authorized"` —
+  task-specific invariants may still use `INV-G1`/`INV-*` IDs — or retired `verify:`/`phase:`),
+  note that it is a legacy Manifest and ask whether to extract its obligations directly or
+  regenerate cleanly rather than silently treating legacy boilerplate as requirements.
 - **Read:** its conclusion, intended result, settled requirements, and proposed assessment, keeping
   hard vs working force intact. Carry only authorized delivery exclusions (not excluded
   investigation branches); evidence, rival explanations, overturn conditions, unaccepted offers, and

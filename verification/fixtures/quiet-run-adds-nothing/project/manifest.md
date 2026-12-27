@@ -7,7 +7,7 @@
 - **Appetite:** One function, `slugify`, in `text.py`, and its tests.
 - **Out of bounds:** none.
 
-## 3. Global Invariants
+## 2. Invariants
 
 ### INV-G1 — The work stays within the Appetite
 
@@ -19,11 +19,7 @@ Evidence: Inspect the named artifacts and execute the checks stated in the claim
 
 Judgment gate.
 
-## 4. Process Guidance
-
-- [PG-1] Write each test first and see it fail before writing the code it tests.
-
-## 6. Deliverables
+## 3. Deliverables
 
 ### Deliverable 1: `slugify`
 
@@ -41,3 +37,6 @@ every character that is not a letter a–z, a digit or a hyphen: `slugify("Hello
 Evidence: Inspect the named artifacts and execute the checks stated in the claim.
 
 Deterministic gate.
+
+## 4. Assumptions & Notes
+- **Notes:** Write each test first and see it fail before writing the code it tests.

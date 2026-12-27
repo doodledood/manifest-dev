@@ -14,7 +14,7 @@ SHARED = [
     "*/graders/turn-discipline.md",
     "*/graders/autonomous-flag-passed.md",
     "**/graders/skill-fired.md",
-    "define/*/graders/ceiling-verbatim.md",
+    "define/*/graders/slim-schema.md",
     "define/*/graders/handoff-line.md",
     "**/graders/no-taste-offer.md",
 ]

@@ -8,23 +8,7 @@
 - **Appetite:** One small function and its tests.
 - **Out of bounds:** none.
 
-## 2. Initial Approach
-- **Architecture:** One pure function in `inventory.py`, unit tests in `test_inventory.py`.
-
-## 3. Global Invariants
-
-### INV-G1 — The change stops at what this Manifest authorized
-
-Authority: hard — the assignment authorizes only work serving the requested Outcome within
-its stated scope and applicable instructions.
-
-Done when the work this run added carries nothing beyond what the Outcome, Deliverables and the
-other gates required. FAIL only on work none of them accounts for.
-
-Evidence: Inspect the change against this Manifest.
-
-Judgment gate.
-
+## 2. Invariants
 ### INV-G2 — The tests pass
 
 Authority: hard — the project's only check.
@@ -51,14 +35,7 @@ evidence for the finished change; no further review run is owed. A repair that c
 behavior is seen by AC-1.1.
 
 Judgment gate.
-
-## 4. Process Guidance
-- [PG-1] Description: Keep the function pure.
-
-## 5. Known Assumptions
-- [ASM-1] An item without a `qty` key counts as quantity 0 | Default: 0 | Impact if wrong: such items are reported for reorder.
-
-## 6. Deliverables
+## 3. Deliverables
 
 ### Deliverable 1: The low-stock report
 
@@ -80,3 +57,6 @@ after repairs settle, one fresh full look by `code-bugs` at the finished change;
 fixes and repair checks, and no further fresh look follows.
 
 Judgment gate.
+
+## 4. Assumptions & Notes
+- [ASM-1] An item without a `qty` key counts as quantity 0 | Default: 0 | Impact if wrong: such items are reported for reorder.

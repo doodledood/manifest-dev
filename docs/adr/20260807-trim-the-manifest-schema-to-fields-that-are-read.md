@@ -1,7 +1,7 @@
 # ADR: Trim the Manifest schema to fields that are read
 
 ## Status
-Accepted; amended by 20260907-executors-own-unattended-decisions-within-explicit-bounds: the single-statement rule stands; every explicit exclusion is an invariant referenced from Intent, while advisory omissions belong in the plan
+Accepted; amended by 20260907-executors-own-unattended-decisions-within-explicit-bounds: the single-statement rule stands; every explicit exclusion is an invariant referenced from Intent, while advisory omissions belong in the plan; amended by 20261226-slim-delta-manifests-and-builtin-do-standing-completion-ledger: trims further to the 4-section slim Delta Manifest schema retiring `Initial Approach`, `Process Guidance` (`PG-*`), mandatory `Outcome evidence:`, and mandatory `Evidence:`
 
 ## Area
 define / do

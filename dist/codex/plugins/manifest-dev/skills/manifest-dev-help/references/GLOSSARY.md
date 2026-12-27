@@ -7,12 +7,12 @@ requests.
 ## The Manifest and its gates
 
 ### Manifest
-<!-- context: ba879cf41c46 -->
-A Manifest is the acceptance contract that `/define` writes for one piece of work. It states the Outcome owed, Deliverables and their gates. Each gate separates its claim from the evidence used to check it. Hard claims preserve explicit requirements. Working claims may change on evidence while the Outcome and hard requirements stay protected. This lets the run learn without changing what it owes.
+<!-- context: 8e05ca6cfaac -->
+A Manifest is the finite acceptance contract that `/define` writes for one piece of work. It has up to four sections: Intent, optional Invariants, Deliverables, and optional Assumptions and Notes. Each gate states its explicit Authority, claim, optional Check, and declared kind. Hard claims preserve explicit requirements. Working claims may change on evidence while the Outcome and hard requirements stay protected. Routine scope, whole-tree checks, triggered reviews, and PR proof live inside `/do`'s built-in standing checks instead of the Manifest.
 
 ### Outcome
-<!-- context: eab2e33b41bd -->
-The Outcome is the result a Manifest owes, for the people and circumstances it names. It is checked directly, as well as through the gates. Passing a chosen measure alone does not prove the result. The Outcome keeps the requested meaning; agent-selected targets belong in working gates. Its checking method may change unless the source requires that method.
+<!-- context: 8a1947a60761 -->
+The Outcome is the result a Manifest owes, for the people and circumstances it names. `/do` checks it directly alongside the gates and its built-in standing checks. Passing a chosen measure alone does not prove the result. The Outcome keeps the requested meaning; agent-selected targets belong in working gates. Its checking method is omitted when obvious and may change unless required.
 
 ### Deliverable
 <!-- context: 82b80e1e5a45 -->
@@ -37,8 +37,8 @@ or permanent always becomes a Global Invariant, so that it binds.
 A gate is an Acceptance Criterion or a Global Invariant. Each current gate must pass on evidence before the work is done. Its Authority says hard or working, part by part when one claim has both. A hard claim needs its source's permission to change. A working claim may change on evidence that preserves the Outcome and hard requirements. The declared kind says judgment or deterministic.
 
 ### Gate Text
-<!-- context: 8adb36290a3e -->
-Gate Text is what the author, reviewer and evaluator all read. It has a title, Authority, claim body, Evidence, optional why and kind. The body states the claim and its threshold. Authority gives the source and whether the claim is hard or working. Evidence states the checking method. A required method belongs in the hard claim; the title and why add no requirement.
+<!-- context: 2ac7734de13e -->
+Gate Text is what the author, reviewer and evaluator all read. It has a title, Authority, claim body, optional Check or Evidence, optional why, and declared kind. The body states the claim and its threshold. Authority gives the source and whether the claim is hard or working. Check or Evidence is omitted when obvious from the claim. A required method belongs in the hard claim; the title and why add no requirement.
 
 ### Gate Extension
 <!-- context: 10b8e7251d4a -->
@@ -76,13 +76,9 @@ finding is rejected with a reason. Then the review stops: more reviews of settle
 taste, and a run that does them does not stop. For every review gate, the run, not the gate,
 chooses how many reviewers, passes or contexts to use and which dimensions go together.
 
-### Process Guidance
-<!-- context: abb3d0948b40 -->
-Process Guidance is advice about how to do the work. It does not bind. `/do` may depart from it and explains material departures in its report and log. The Outcome and current gates are owed. Working claims may change through an amendment supported by evidence.
-
 ### Known Assumption
-<!-- context: 82d731233bd5 -->
-A Known Assumption records an unresolved assumption or material choice in the Manifest. It gives the reason, alternative and result if wrong. An `(auto)` mark means the agent chose without asking. The gate itself records its source authority. An assumption cannot waive the Outcome or a hard requirement. The Manifest states current understanding; the execution log keeps its change history.
+<!-- context: ba4d7c87a275 -->
+A Known Assumption (`ASM-*`) sits in Assumptions and Notes in the Manifest. It records an unresolved assumption, a material `(auto)` choice, or a bearer-test omission of an advisory review. It gives the reason, alternative and result if wrong. The gate itself records its source authority. An assumption cannot waive the Outcome or a hard requirement. The Manifest states current understanding; the execution log keeps its change history.
 
 ### Appetite
 <!-- context: 5bdd44488603 -->
@@ -93,42 +89,30 @@ exclusions or the requirements that bind. It exists so that a run does not grow 
 the problem is worth.
 
 ### Quality Gate
-<!-- context: 94633852f506 -->
-A Quality Gate is a gate that a Task File gives to `/define`. `/define` adds it to the Manifest
-without a question, as an Acceptance Criterion or a Global Invariant. It exists so that each kind of
-work gets the checks that it usually must have.
+<!-- context: 895f534bbf19 -->
+A Quality Gate is a specialized requirement that a Task File gives to `/define`. It covers checks beyond `/do`'s built-in standing checks, such as hill-climb stop rules or prose accuracy. `/define` adds it to the Manifest as an Acceptance Criterion or a Global Invariant. It exists so specialized work keeps its domain bars without stamping routine boilerplate.
 
 ### Default
-<!-- context: e07a4827d03e -->
-A Default is a practice that a Task File gives to `/define`. `/define` adds it to the Manifest as
-Process Guidance, without a question. When a violation is unsafe or permanent, the Default becomes a
-Global Invariant instead, so that it binds. It exists so that each kind of work gets its usual good
-practice without a question to you.
+<!-- context: fe31949bf1d9 -->
+A Default is a domain practice in a specialized `/define` Task File, such as hill-climb or measurement. `/define` turns it into a gate, a plain-language scope override, or a non-binding note. When a violation is unsafe or permanent, the Default becomes a Global Invariant so that it binds. Routine craft checks live inside `/do`, not inside each Manifest.
 
 ### Task File
-<!-- context: fe0621ffd996 -->
-A Task File is a file of hints for one kind of work, such as a bug, a feature or a document. The
-Task Files of `/figure-out` give questions to ask. The Task Files of `/define` give Quality Gates
-and Defaults. The two sets are separate, so each skill can work alone.
+<!-- context: 44b1d1537288 -->
+A Task File is a file of hints for one kind of work, such as a bug, a feature or a document. The Task Files of `/figure-out` give questions to ask. The Task Files of `/define` give specialized contract rules, overrides, and domain gates beyond `/do`'s built-in checks. The two sets are separate, so each skill can work alone.
 
 ### Bearer Test
-<!-- context: 163b91c1121d -->
-The Bearer Test decides when `/define` can omit an advisory Quality Gate. Each advisory gate
-protects a future activity, for example a later change or a later reader. `/define` omits the gate
-only when that activity will not occur during the life of the work. It records that fact as a Known
-Assumption.
+<!-- context: 8c20b39a9b05 -->
+The Bearer Test decides when `/define` can omit an advisory standing review or advisory task concern. Each advisory dimension protects a future activity, for example a later change or a later reader. `/define` omits it only when that activity will not occur during the life of the work. It records that fact as a Known Assumption.
 
 ## The run
 
 ### Do/Verify Loop
-<!-- context: ca7a45ac62cf -->
-The Do/Verify Loop is the work that `/do` repeats until the Manifest is complete. It builds, checks the Outcome and current gates, and repairs failures. Evidence may support an amendment to a working claim. Hard requirements stay protected. Completion needs fresh passing evidence for the Outcome and every gate.
+<!-- context: 5834290d0d2a -->
+The Do/Verify Loop is the work that `/do` repeats until the Manifest is complete. It builds, checks the Outcome, current gates, and its built-in standing checks, and repairs failures. Standing checks cover scope, whole-tree checks, triggered reviews, user journeys, and PR proof. Evidence may support an amendment to a working claim, while hard requirements stay protected. Completion needs fresh passing evidence for the Outcome, every gate, and every triggered standing check.
 
 ### Execution Log
-<!-- context: dfc703472a78 -->
-The Execution Log is a file that `/do` keeps outside the repository for each Manifest. It records
-departures from the plan, dead ends and other events of the run. Its name comes from the Manifest,
-so a new run of the same Manifest finds it and continues from it. The option `--no-log` disables it.
+<!-- context: 1f095572ae2c -->
+The Execution Log is a file that `/do` keeps outside the repository for each Manifest. It records Deliverable-order changes, material decisions, working revisions, dead ends, and gate or standing-check verdicts. Its name comes from the Manifest, so a new run finds it and continues from it. The option `--no-log` disables it.
 
 ### Hill-climb
 <!-- context: 710d3897f141 -->
@@ -256,10 +240,10 @@ question. It answers the highest open question first, before the details below i
 higher level can make the details unnecessary.
 
 ### Intended Experience
-<!-- context: c81799a7005b -->
+<!-- context: f66f5d96957d -->
 The Intended Experience is a short note about the people that a surface serves. For each journey, it says who the person is and how they arrive. It also says what they came for and what the product wants from them at each step. It says how each moment must feel, and how strongly. It also says what each surface does for the business or the project.
 
-Each line is "stated" or "inferred". A stated line names the project direction behind it, such as the North Star, a design document, or a confirmed saved goal. An inferred line names what it rests on, such as an email promise, an unconfirmed saved goal, or an indirect North Star line. A line from product copy is always inferred, because copy tells people what they get, not what each moment must be. If nothing states a line, rebuild it from the promises of the product and from what the project states. Never take a line from a general idea of the product or from the reviewed surface.
+Each line is "stated", "stated (delegated)", or "inferred". A stated line names the project direction behind it, such as a saved feature spec (`## Goal`, `## What must hold`, `## Non-goals`). A delegated goal is marked "stated (delegated)". An inferred line names what it rests on, such as copy or an unconfirmed goal. If nothing states a line, rebuild it from the promises of the product and what the project states. Never take a line from a general idea or from the reviewed surface.
 
 `audit-ux` and `review-design` write the note before they judge, and their reports show it before the findings. `audit-ux` writes it for each kind of person on each journey. They judge each finding against the note first and against general standards second. A critical failure of function or access, lost work and promises that mislead are always problems, whatever the note says. A stated line always wins over an inferred line.
 
@@ -444,13 +428,8 @@ your project. Each harness must give one place to learn how to examine the proje
 must also give an ask-first mark that follows cost, and the Fit to Trust jobs.
 
 ### Recipe
-<!-- context: 86eb0c32ff58 -->
-A Recipe is one Markdown file in the Verification Harness. It says what one part is, how a user
-reaches it, the Scenarios that exercise it, and its traps. For a page or feature that people use,
-it can also hold a saved `## Goal` section. That goal counts as confirmed unless it is marked
-unconfirmed, and only a person can change or remove it. Recipes exist so that each part of the
-project has one place that says how to examine it and what it is for. A change then finds the
-recipes that it touches.
+<!-- context: 4c01f03437b9 -->
+A Recipe is one Markdown file in the Verification Harness. It says what one part is, how a user reaches it, the Scenarios that exercise it, and its traps. For a page or feature that people use, it can hold a lasting plain-language feature spec above entry points. That spec has `## Goal` plus optional `## What must hold` and `## Non-goals`. A confirmed goal changes only on a person's yes or explicit trusted delegation, while standing promises update in place. Recipes exist so one place holds what a feature must do and how to test it.
 
 A walk recipe gives a document to a new reader, who must do a task from that document alone. An
 eval recipe starts a suite of behavior tests. A suite recipe runs the checks that apply to all of

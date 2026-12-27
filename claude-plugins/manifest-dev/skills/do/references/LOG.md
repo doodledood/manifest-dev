@@ -40,18 +40,18 @@ Record what the finished state will not reconstruct on its own:
   `SKILL.md` defines them), each with the alternative not taken and what decided it; any
   Appetite revision with its benefit and added complexity.
 - **Blockers** — the obligation, the evidence, the intervention needed, and whether it cleared.
-- **Departures** — which advice, approach or delivery order changed and why. A difference
-  in technique that follows the same guidance needs no entry. Keep actual changes of
-  plan, including the reason and the obligations and evidence affected.
+- **Departures** — Deliverable-order changes and actual changes of plan, including the reason and
+  the obligations and evidence affected. Non-binding `Notes` in the Manifest require no departure
+  entries.
 - **Dead ends** — fixes tried and reverted, approaches rejected that left no commit; group repairs by their underlying promise and its accepted source, with each attempt and outcome, so new finding IDs or commit wording do not reset the premise history.
-- **Outcome and gate state** — assessed criteria, as the Manifest hash that *A changed Manifest*
-  below names, and subject, verdicts and their evidence, staleness, and
-  whether each judgment gate's review is done — the look at the finished change it rests on, under
-  which criteria and on which head — so a resumed run after compaction finishes what is open without
-  reviewing settled work again. Identify relevant local work and external
-  observations as well as the repository head. Keep the findings, their dispositions and support,
-  and which repairs are verified, so a resumed run can determine what evidence still applies and
-  what each later evaluation must check.
+- **Outcome and gate state** — assessed criteria (including `OUTCOME`, `SCOPE`, Manifest gates, and
+  triggered standing obligations), as the Manifest hash that *A changed Manifest* below names, and
+  subject, verdicts and their evidence, staleness, and whether each judgment gate's review is done
+  — the look at the finished change it rests on, under which criteria and on which head — so a
+  resumed run after compaction finishes what is open without reviewing settled work again. Identify
+  relevant local work and external observations as well as the repository head. Keep the findings,
+  their dispositions and support, and which repairs are verified, so a resumed run can determine
+  what evidence still applies and what each later evaluation must check.
 - **Amendments** — what changed, the source authority, why a working revision better served the unchanged Outcome and hard requirements, and which evidence it invalidated.
 - **Met on the way** — each pre-existing issue and below-bar finding met, where it came from, and
   whether it was fixed, applied, dismissed with the reason, or left as a genuine below-bar Low; and

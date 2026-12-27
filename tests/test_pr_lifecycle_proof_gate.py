@@ -1,12 +1,12 @@
-"""define's pull-request task file carries the gate that a pull request shows the change working.
+"""/do's pull-request shipping reference carries the independent gate that a pull request shows the
+change working.
 
 Holds the decision in docs/adr/20261018-every-pull-request-shows-the-change-working.md: the
-proof gate's templated Acceptance Criterion keeps the one-minute top of the description, one
-example before and after (docs/adr/20261107-a-pull-request-shows-one-example-before-and-after.md), the rule
-that proof never comes from production, media attached with `--attach`, media that still reaches
-the pull request through a kept `pr-media/<number>` branch where the upload is unavailable, and
-text alone only when neither works — and a rule that drops the `check-pr` lifecycle gate does not
-drop it.
+standing PR Proof gate keeps the one-minute top of the description, one example before and after
+(docs/adr/20261107-a-pull-request-shows-one-example-before-and-after.md), the rule that proof never
+comes from production, media attached with `--attach`, media that still reaches the pull request
+through a kept `pr-media/<number>` branch where the upload is unavailable, and text alone only when
+neither works — and a rule that drops the `check-pr` lifecycle gate does not drop it.
 """
 
 from __future__ import annotations
@@ -18,22 +18,27 @@ import pytest
 from tests.prose import flat as _flat
 
 SKILLS = Path(__file__).resolve().parent.parent / "claude-plugins/manifest-dev/skills"
+PR_SHIPPING = SKILLS / "do/references/PR_SHIPPING.md"
 TASK_FILE = SKILLS / "define/tasks/PR_LIFECYCLE.md"
 HARVEST_FILE = SKILLS / "do/references/HARVEST.md"
 RUN_TICKET_FILE = SKILLS / "run-ticket/SKILL.md"
 HELP_FILE = SKILLS / "manifest-dev-help/SKILL.md"
-TITLE = "#### AC-N.M — The pull request shows the change working"
+TITLE = "### 1. Pull request proof (`PR:proof` — Judgment gate)"
 RECORD = "docs/adr/20261018-every-pull-request-shows-the-change-working.md"
 ORDER_RECORD = "docs/adr/20261203-pr-descriptions-put-debt-friction-and-blockers-near-the-bottom.md"
 
 
 def proof_gate() -> str:
-    """The templated proof AC: from its title to the fence that closes the template."""
-    text = TASK_FILE.read_text(encoding="utf-8")
+    """The standing PR proof gate inside do/references/PR_SHIPPING.md."""
+    text = PR_SHIPPING.read_text(encoding="utf-8")
     assert (
         TITLE in text
-    ), f"{TASK_FILE.name} has no templated proof AC titled {TITLE!r}; see {RECORD}"
-    return _flat(text.split(TITLE, 1)[1].split("````", 1)[0])
+    ), f"{PR_SHIPPING.name} has no PR proof section titled {TITLE!r}; see {RECORD}"
+    return _flat(
+        TITLE
+        + "\n"
+        + text.split(TITLE, 1)[1].split("### 2. Pull request lifecycle", 1)[0]
+    )
 
 
 # Each clause the record decides, as the gate text carries it.
@@ -42,13 +47,11 @@ CLAUSES = {
         "Its top reads in about a minute: what changed and why, how the change was shown "
         "working, and the decisions made with any reopened decision record first, any record a "
         "person holds that the run raised to them next, then any rejection record the run could "
-        "not write, and the user's calls after."
+        "not write, and the user's calls after"
     ),
     "debt, friction, and blockers near the bottom": (
         "Near the bottom of the description — after what changed, the before-and-after, the "
-        'proof, and the decisions — sit "Debt left", any run friction or blockers encountered, '
-        "pre-existing issues fixed on the way, and any test removed as useless or tautological "
-        "(with why)."
+        'proof, and the decisions — sit "Debt left"'
     ),
     "long lists fold": "Long lists fold",
     "one example before and after": (
@@ -77,7 +80,7 @@ CLAUSES = {
         "names what was tried."
     ),
     "judged on the live pull request": "read fresh from GitHub on every evaluation",
-    "declared kind": "Judgment gate.",
+    "declared kind": "Judgment gate)",
 }
 
 
@@ -85,16 +88,21 @@ CLAUSES = {
 def test_proof_gate_keeps_each_recorded_clause(clause: str) -> None:
     assert (
         CLAUSES[clause] in proof_gate()
-    ), f"{TASK_FILE.name}'s proof gate lost its {clause} clause; see {RECORD}"
+    ), f"{PR_SHIPPING.name}'s proof gate lost its {clause} clause; see {RECORD}"
 
 
 def test_dropping_the_lifecycle_gate_leaves_the_proof_gate() -> None:
-    text = TASK_FILE.read_text(encoding="utf-8")
-    quality_gates = _flat(text.split("## Quality Gates", 1)[1].split("###", 1)[0])
+    shipping = _flat(PR_SHIPPING.read_text(encoding="utf-8"))
     assert (
-        "A rule or Taste entry about the lifecycle gate — CI, review feedback, mergeability — "
-        "does not bear on the proof gate" in quality_gates
-    ), f"{TASK_FILE.name} no longer keeps the proof gate apart from the lifecycle gate; see {RECORD}"
+        "a rule, Manifest scope note, or Taste entry about the lifecycle obligation — CI, "
+        "review feedback, mergeability — does not bear on the proof obligation"
+        in shipping
+    ), f"{PR_SHIPPING.name} no longer keeps the proof gate apart from the lifecycle gate; see {RECORD}"
+    task_text = _flat(TASK_FILE.read_text(encoding="utf-8"))
+    assert (
+        "A rule or Taste entry about the lifecycle check — CI, review feedback, mergeability — "
+        "**does not bear on PR Proof**" in task_text
+    ), f"{TASK_FILE.name} no longer keeps PR Proof apart from the lifecycle override; see {RECORD}"
 
 
 def test_pr_descriptions_place_debt_friction_and_blockers_near_the_bottom() -> None:
@@ -107,25 +115,14 @@ def test_pr_descriptions_place_debt_friction_and_blockers_near_the_bottom() -> N
     top = gate.split("Long lists fold", 1)[0]
     assert (
         "debt left" not in top.lower()
-    ), f"{TASK_FILE.name} still puts debt left inside the one-minute top; see {ORDER_RECORD}"
-
-    defaults_text = TASK_FILE.read_text(encoding="utf-8").split("## Defaults", 1)[1]
-    debt_default_marker = "**Debt left, friction, and blockers near the bottom**"
+    ), f"{PR_SHIPPING.name} still puts debt left inside the one-minute top; see {ORDER_RECORD}"
+    bottom = gate.split("Near the bottom of the description", 1)[1]
     assert (
-        debt_default_marker in defaults_text
-    ), f"{TASK_FILE.name} Defaults lost its bottom-placement bullet; see {ORDER_RECORD}"
-    debt_default = _flat(
-        defaults_text.split(debt_default_marker, 1)[1].split("\n- **", 1)[0]
-    )
-    assert (
-        "Near the bottom of the pull request description — after what changed, the "
-        'before-and-after, the proof, and the decisions — sits a "Debt left" section'
-        in debt_default
-    ), f"{TASK_FILE.name} Defaults no longer bind Debt left to bottom placement; see {ORDER_RECORD}"
-    assert "run friction or blockers" in debt_default, (
-        f"{TASK_FILE.name} Defaults no longer place run friction or blockers near the bottom; "
-        f"see {ORDER_RECORD}"
-    )
+        'sit "Debt left"' in bottom
+        and "any run friction or blockers encountered" in bottom
+        and "pre-existing issues fixed on the way" in bottom
+        and "any test removed as useless or tautological (with why)" in bottom
+    ), f"{PR_SHIPPING.name} lost bottom placement clauses; see {ORDER_RECORD}"
 
     harvest_lines = HARVEST_FILE.read_text(encoding="utf-8")
     harvest_marker = "- Near the bottom of every pull request description"

@@ -8,14 +8,17 @@ dry-run: honored
 
 Takes one exact Ticket, recovers any earlier attempt from the Manifest and progress its attempt record carries, and keeps the completion and attempt records on that Ticket. A run with a pull request stays through authorized landing or confirmed closure with the reason recorded.
 
+## What must hold
+
+- It reconciles an earlier attempt's record, branch and pull request; if the attempt record carries a legacy Manifest (`## 2. Initial Approach`, `## 4. Process Guidance`/`PG-*`, verbatim `INV-G1`, `verify:`, `phase:`), it regenerates a fresh slim Delta Manifest through `define` from the Ticket's durable prose anatomy and settled decisions before invoking `do`.
+- It uses `check-pr` before marking the work ready; it fixes the pre-existing issues its work meets on the pull request, and only a gigantic one or new work goes to `ticket-up` as a follow-up.
+- A Question invokes inquiry only with no repository branch and returns its Read — including any structured proposed project-doc update — in the completion record on that same Ticket without editing tracked repository docs in the working tree. A repeated invocation at an unchanged drafted-answer wait does no new work. `AUTOMATED_EXECUTION.md` owns *Who acts*, *Ready* (including leaving `Revisit when` unread while open dependencies exist), *Accept an answer*, and *The completion record*.
+
 ## How a user reaches it
 
 - `/run-ticket <ticket reference>`.
 - Phrases its description matches: "run this ticket end to end", orchestrate, an agent runner or a person supplying an issue.
 - `orchestrate`, which starts it in its own session for each Ticket it runs.
-- It reconciles an earlier attempt's record, branch and pull request; it uses check-pr before marking the work ready; it fixes the pre-existing issues its work meets on the pull request, and only a gigantic one or new work goes to ticket-up as a follow-up.
-
-A Question invokes inquiry only with no repository branch and returns its Read — including any structured proposed project-doc update — in the completion record on that same Ticket without editing tracked repository docs in the working tree. A repeated invocation at an unchanged drafted-answer wait does no new work. `AUTOMATED_EXECUTION.md` owns *Who acts*, *Ready* (including leaving `Revisit when` unread while open dependencies exist), *Accept an answer*, and *The completion record*.
 
 ## Scenarios
 

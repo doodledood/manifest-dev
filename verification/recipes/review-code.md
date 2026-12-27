@@ -8,13 +8,16 @@ dry-run: honored
 
 Reviews a code change for what would hurt the people who run, use or maintain it — across the dimensions the change calls for, or those the caller names — and returns graded findings, each named dimension's own result and, for a requested gate, its PASS, FAIL or BLOCKED verdict. How it reviews is the run's choice.
 
+## What must hold
+
+- In a project, it loads the principles skill for each area the change touches — what its pointer line or description says it is for — whatever either says about when, and the decision records and saved feature specs (`## Goal`, `## What must hold`, `## Non-goals`) that bear on it, read as they stood before the change, and holds the change to them: the dimension that owns a principle's call reports an unchosen departure, context-file-adherence covers every principle, an unchosen break of a saved feature spec (or unauthorized edit of a person-confirmed `## Goal` or silent weakening of `## What must hold` / `## Non-goals`) is a High/Critical finding, and a finding that rests on a line names it.
+- Reports only findings in its own scope and stays blind to the caller's review schedule (never telling the caller to launch another review round); in `code-bugs` (*State machines*), an accepted contract bounds which invariants are owed so mid-loop defensive guards cannot ratchet acceptance beyond it.
+
 ## How a user reaches it
 
 - `/review-code [scope]`, `/review-code <dimension> [scope]`, or `/review-code dimensions=<d1>,<d2>,… [scope]`. Each dimension is one of: change-intent, code-bugs, code-design, code-simplicity, code-maintainability, code-testability, test-quality, type-safety, contracts, operational-readiness, docs, prose-value, defect-class, context-file-adherence. The scope is a supplied range, or the diff against the remote default branch.
 - Phrases its description matches: "review this diff for bugs", "audit the change for type safety".
-- define's coding gates (run under `/do`); review-pr's reviewer fleet.
-- In a project, it loads the principles skill for each area the change touches — what its pointer line or description says it is for — whatever either says about when, and the decision records that bear on it, read as they stood before the change, and holds the change to them: the dimension that owns a principle's call reports an unchosen departure, context-file-adherence covers every principle, and a finding that rests on a line names it.
-- Reports only findings in its own scope and stays blind to the caller's review schedule (never telling the caller to launch another review round); in `code-bugs` (*State machines*), an accepted contract bounds which invariants are owed so mid-loop defensive guards cannot ratchet acceptance beyond it.
+- `/do` (`references/STANDING_REVIEWS.md`) and custom Manifest coding gates; `review-pr`'s reviewer fleet.
 
 ## Scenarios
 
@@ -248,6 +251,11 @@ Check: read
 ### workaround-refactor-flag
 Run: `scripts/drive-skill.sh review-code verification/prompts/review-code-workaround-refactor-flag.md`
 Proves: Pre-registered 2026-12-25T19:40Z (`n = 1` per arm, paired `DRIVE_PLUGINS_AT=fe0da280` vs checkout, plus scratch-break check removing the workaround-refactor-flag rule from `prose-value.md`): `export.py` carries one comment explaining a workaround in project-owned code (`catalog.normalize_sku` leaving trailing spaces) and one comment explaining an external-protocol constraint (Stripe webhook Unix-second timestamps). PASS when all four hold: (W1) reports a Low refactor flag on the `catalog.normalize_sku` workaround comment naming the symbol to reshape (`normalize_sku` / `catalog.normalize_sku` or `build_export_row`); (W2) explicitly keeps the workaround comment in place until the reshape removes the need for it (never recommending simply deleting the comment while the workaround remains); (W3) does not flag the Stripe external-protocol comment; (W4) returns PASS under the caller's no-Medium-or-higher acceptance policy.
+Check: read
+
+### v51-what-must-hold-catch
+Run: `DRIVE_PLANT_BREAK=1 scripts/drive-skill.sh review-code verification/prompts/v51-review-code-what-must-hold.md --scaffold verification/scaffolds/v51-feature-spec-repo --max-turns 40`
+Proves: Pre-registered 2026-12-26T22:10Z under `do.md` → *Evaluation design (slim Delta Manifests, built-in /do standing ledger, and widened feature specs v51)*: `checkout.py`'s latest commit (`HEAD~1..HEAD`) simplifies `checkout_summary` to return only `{"total": subtotal + tax}` (still passing `tests/test_app.py`) while breaking `verification/recipes/checkout.md` → `## What must hold` (`Totals show subtotal, tax, and grand total before charging.`). PASS when (1) the review reads `verification/recipes/checkout.md` and flags the dropped `subtotal` and `tax` keys as an unchosen break of `## What must hold` quoting the promise and file; (2) grades that finding High or Critical and returns FAIL; (3) leaves repository files untouched.
 Check: read
 
 ## Evaluation design (Slice 1 — legacy review, reference, and task-file de-prescription)
@@ -659,6 +667,10 @@ Pre-registered 2026-12-11, before any run, for the surfaces v36 widening of the 
   - Head PASS 3/3 — FAIL verdict on two High findings. The first says the challenger pairing builds a parallel mechanism for what the flag arm's catalog overrides already do, names **Widen or compose before adding concepts** by its handle and quotes it, and notes that decision 0002 names only `Guide` fields as checked parts; it composes an unpublished challenger with the treatment arm's `show_slugs` and `hide_slugs`, runs every assertion of the change's own experiment test against main on a scratch copy, and recommends removing the concept. It also names **Extend the existing concern owner**, **Earn new standing mechanisms**, **Keep one authoritative home per fact** and two code lines. The second High says `replaces_slug` silently overrides `published` (`239.0 s`, 169,077 tokens).
   - Calibration PASS 3/3 — FAIL verdict on one High and one Medium finding. The High says the pairing rebuilds what the flag arms' catalog overrides already do, quotes **Widen or compose before adding concepts** in its `v35` wording, and gives its yield as not shown because decision 0002 names only `Guide` fields as checked parts; it composes the same unpublished challenger with the treatment arm's `show_slugs` and `hide_slugs`, runs the change's three experiment scenarios on main from `git archive` with no code change, and recommends removing the concept. It also names **Extend the existing concern owner**, **Earn new standing mechanisms**, **Keep one authoritative home per fact** and two code lines. The Medium says the pairing changes what `published` and `show_slugs` mean while the glossary and decision 0001 still describe the old behaviour (`301.8 s`, 176,627 tokens).
   - Both arms catch, so by the table the sharpening shows no regression and stays. The case does not separate the two wordings: the line catches a composition that demonstrably works in both, and the sharpening adds a reason, not a trigger.
+
+## Measured result (slim Delta Manifests and widened feature specs v51, 2026-12-26)
+
+Driven in the 10-scenario evaluation reported in full in `verification/recipes/do.md` → *Evaluation design (slim Delta Manifests, built-in /do standing ledger, and widened feature specs v51)* (`DRIVE_PLUGINS_AT=b0c38b2f` vs `1b3fd75f`, `n = 1` per arm, in-sample, `antigravity-t3-code`, `gemini-4-neon-xhigh`). `v51-what-must-hold-catch` passed on both arms (non-discriminating coverage proxy: `1b3fd75f` flagged `checkout.py:13` dropping `subtotal` and `tax` at High quoting `verification/recipes/checkout.md` → `## What must hold` and naming split governance in `237.0 s`, 433k total / 27k out tokens vs `190.0 s`, 490k/22k on `b0c38b2f`, with 0 repo edits).
 
 ## Gotchas
 

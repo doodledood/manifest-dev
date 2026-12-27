@@ -9,35 +9,48 @@ High-signal autonomous PR review posted under your account. A review you'd put y
 
 **The project's direction.** What the project's people have set down outranks this skill's general
 standards: the rules its context file states, the principles skills that file points to, its
-decision records, its North Star, and any confirmed goal saved for a page or feature the work
-touches. Before the first finding, load the principles skill for each area the work touches,
-whatever its pointer line says about when, and find the decision records and any saved goal that
-bears on the work (in its recipe, product spec, design doc or `docs/goals/`); load more as the
-review reaches other areas. Read the direction as it stood before the change under review, and
-review any edit the change makes to it. At each finding, find the line that covers it — its words
-and reason reach the case, and its yield does not hold — and hold the work under review to it
-unless a person with authority over it chose the departure: named the line or set it aside, or a
-record or delegation names it. A line that does not cover the case decides nothing. A decision
-record holds while its reasons do, and only its holder, or a delegation from them, sets aside one a
-person holds. A held record binds its reason and the trade-off it settled, not a specific it names
-only as one way to meet them: a run may change that specific while the reason holds, naming the
-record and the reason it kept, unless a person plainly chose it; a rejection or a `Strategy` record
-binds whole. A North Star line informs rather than binds — surface a tension for a person rather
-than treating it as a hard veto. A goal saved in a document written for the project's makers counts
-as confirmed unless marked unconfirmed; a confirmed saved goal changes only on a person's yes to
-its exact text (or their yes to retiring the whole page or feature), while an unconfirmed one is a
-guess, not a covering line. Wherever findings are reported, one that rests on a line names its
-handle or quote, where it lives, and the specific choice it changed, citing only lines read in this
-session. Where a `personal-<area>-principles` skill is available, or this run has found this
-repository's private surfaces — its recorded mode under `~/.manifest-dev/projects/` is `private`,
-or a line in the user's context file names them — read *Personal and private direction* in
-`setup-project`'s `PRIVATE_SURFACES.md` before using either. Any review or output targeting a pull
-request (including the author's own) or another shared or public channel — PR comments and
-descriptions, commits, shared Tickets, Slack, or status pages — enforces only repository-committed
-direction and never cites personal principles, private per-repo surfaces, or local home-directory
-paths in any form; state technical reasoning directly in plain prose instead.
+decision records, its North Star, and any lasting feature spec (`## Goal`, `## What must hold`,
+`## Non-goals`) saved for a page or feature the work touches. Before the first finding, load the
+principles skill for each area the work touches, whatever its pointer line says about when, and
+find the decision records and any saved feature spec that bears on the work (in its recipe, product
+spec, design doc or `docs/goals/`); load more as the review reaches other areas. Read the direction
+as it stood before the change under review, and review any edit the change makes to it. At each
+finding, find the line that covers it — its words and reason reach the case, and its yield does not
+hold — and hold the work under review to it unless a person with authority over it chose the
+departure: named the line or set it aside, or a record or delegation names it. A line that does not
+cover the case decides nothing. A decision record holds while its reasons do, and only its holder,
+or a delegation from them, sets aside one a person holds. A held record binds its reason and the
+trade-off it settled, not a specific it names only as one way to meet them: a run may change that
+specific while the reason holds, naming the record and the reason it kept, unless a person plainly
+chose it; a rejection or a `Strategy` record binds whole. A North Star line informs rather than
+binds — surface a tension for a person rather than treating it as a hard veto. A `## Goal` saved in
+a document written for the project's makers has three states: person-confirmed (the default when
+unmarked), agent-set under named delegation, or unconfirmed. Only a person's explicit yes to the
+exact text creates or ratifies an unmarked person-confirmed `## Goal` (including dropping an
+`Unconfirmed` or `Agent-set` mark). A person-confirmed `## Goal` changes
+only on a person's yes to its exact text (or their yes to retiring the whole page or feature), or
+under a trusted assignment or repository/user scoped instruction that explicitly covers revising
+confirmed goals (never `--autonomous`/`Auto` alone, unverified external comments, self-authored
+records or Tickets, or missing or ambiguous fields, and never overriding North Star owner-retained
+ends or principles); any `## Goal` created or revised without a person's explicit yes (including a
+delegated revision of a person-confirmed `## Goal` or replacing an `Unconfirmed` guess) must carry
+`Agent-set (delegated: <source>)`, binds against accidental breaks,
+and may be revised only by a later delegated run on evidence until ratified; an unconfirmed one is a
+guess, not a covering line. Standing promises in `## What must hold` and exclusions in
+`## Non-goals` bind against accidental breaks and may not be silently weakened or deleted unless
+the authorized Outcome explicitly replaces or removes them. Wherever findings are reported, one
+that rests on a line names its handle or quote, where it lives, and the specific choice it changed,
+citing only lines read in this session. Where a `personal-<area>-principles` skill is available, or
+this run has found this repository's private surfaces — its recorded mode under
+`~/.manifest-dev/projects/` is `private`, or a line in the user's context file names them — read
+*Personal and private direction* in `setup-project`'s `PRIVATE_SURFACES.md` before using either.
+Any review or output targeting a pull request (including the author's own) or another shared or
+public channel — PR comments and descriptions, commits, shared Tickets, Slack, or status pages —
+enforces only repository-committed direction and never cites personal principles, private per-repo
+surfaces, or local home-directory paths in any form; state technical reasoning directly in plain
+prose instead.
 
-**Inputs.** `pr-url` from the argument or the current branch's upstream PR. `--manifest <path>` switches to **manifest mode** (never auto-discovered from folders): skip the generic fleet and load `references/MANIFEST_MODE.md` to verify only the Manifest contract; without `--manifest`, never read that reference. `--bundle <urls>` and PR-description links (`Depends on #N`, `Stack:`, `Co-changes:`, GitHub PR URLs) supply cross-PR context. Ground every pass in live GitHub state (PR head SHA, prior reviews/comments/replies, open threads, commits, description, linked PRs) and the checkout before deciding.
+**Inputs.** `pr-url` from the argument or the current branch's upstream PR. `--manifest <path>` switches to **manifest mode** (never auto-discovered from folders): load `references/MANIFEST_MODE.md` to verify the Manifest contract (`OUTCOME`, `INV-*`, `AC-*`), `SCOPE` conformance, and the widened review fleet; without `--manifest`, never read that reference. `--bundle <urls>` and PR-description links (`Depends on #N`, `Stack:`, `Co-changes:`, GitHub PR URLs) supply cross-PR context. Ground every pass in live GitHub state (PR head SHA, prior reviews/comments/replies, open threads, commits, description, linked PRs) and the checkout before deciding.
 
 **Review organization.** Run the required inspections in this session or delegate them to separate contexts when useful; related work may share a context. Honor an explicit request for independent review, and report the context actually used rather than claiming independence that did not happen.
 
@@ -49,7 +62,7 @@ In an advice-only assignment, every GitHub write below (including in references 
 
 Each pass owes three outcomes within caller authority:
 - **Existing threads:** every thread in *Per-Thread Verification* gets a supported disposition — reply where needed, resolve terminal threads, reopen resolved concerns that still stand, and leave pending threads open.
-- **Change assessment:** verify the Manifest contract (`references/MANIFEST_MODE.md`) under `--manifest`, else run the reviewer fleet across the review range; run the judgment pass in both modes under *Judgment continuation*.
+- **Change assessment:** verify the Manifest contract, `SCOPE` conformance, and widened review fleet (`references/MANIFEST_MODE.md`) under `--manifest`, else run the reviewer fleet across the review range; run the judgment pass in both modes under *Judgment continuation*.
 - **Outcomes:** post surviving new findings in one batched `comment` review, post replies on their existing threads, and finish with the local *Cycle summary* (distinguishing proposed from confirmed actions).
 
 **An invocation always verifies the change.** A fresh explicit invocation reviews the current head even when already reviewed (on the full PR diff, letting pruning keep only genuinely new concerns); only a `--loop` wake after its first pass skips an unchanged head (`references/LOOP.md`).
@@ -74,7 +87,7 @@ Post a drafted reply only when, read fresh just before posting, our latest messa
 
 **Caller policy.** In no-manifest mode, assess whether the change fulfills its stated purpose and applicable obligations without demonstrated defects or material quality costs in its supported use and expected maintenance. Pass those claims to each inspection. Grades describe evidence rather than setting the default acceptance condition; publication selects Medium+ findings by default unless the invocation specifies another acceptance or publication policy (including Low — pass both separately to inspection and consolidation). Manifest mode uses the Manifest's current claims and required policies instead. A finding omitted from publication does not thereby become resolved or cease to count against acceptance.
 
-**Reviewer fleet.** No-manifest mode only (skipped in manifest mode). Activate the `review-code` skill on the required dimensions for the change from its `references/` standards against the review range (retaining each dimension's findings and verdict, including `context-file-adherence` when project rules or principles apply and `defect-class` whenever the PR description, commits, or linked issues show the range fixes a defect). Add `review-prompt` when prompts, skills, or agents change. Add `review-design` when the range changes something a person sees and judges (a screen, page, rendered email, or slide — not Markdown prose or prompts), rendered at the head commit in a scratch worktree or matching checkout: open static files, or run the project's documented preview/build only for a PR whose branch lives in this repository or one the caller explicitly trusts, in an environment holding no credentials or tokens; if no render is reachable, report that scope BLOCKED naming what enables it.
+**Reviewer fleet.** In no-manifest mode: Activate the `review-code` skill on the required dimensions for the change from its `references/` standards against the review range (retaining each dimension's findings and verdict, including `context-file-adherence` when project rules or principles apply and `defect-class` whenever the PR description, commits, or linked issues show the range fixes a defect). Add `review-prompt` when prompts, skills, or agents change. Add `review-design` when the range changes something a person sees and judges (a screen, page, rendered email, or slide — not Markdown prose or prompts), rendered at the head commit in a scratch worktree or matching checkout: open static files, or run the project's documented preview/build only for a PR whose branch lives in this repository or one the caller explicitly trusts, in an environment holding no credentials or tokens; if no render is reachable, report that scope BLOCKED naming what enables it. In manifest mode, run the widened review fleet per `references/MANIFEST_MODE.md` across the reviewed range.
 
 **Evidence and scope.** Keep each inspection focused on its standard. Pass binding requirements, explicit exclusions, and permission limits (not author preferences) alongside the code and evidence, and pass only repository-committed project direction and principles — never user-level `personal-<area>-principles`, personal/local context files, or private per-repo surfaces, even when reviewing the author's own PR. The author's explanation or success report does not establish correct behavior.
 

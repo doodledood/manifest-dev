@@ -1,55 +1,91 @@
 # Babysit Mode
 
-Synthesizes a lifecycle manifest from an existing PR so /do can tend it to mergeable. Entry path for "I have a PR open and want autonomous tending without authoring a manifest from scratch." User can amend later to add custom ACs beyond the lifecycle baseline. Babysit takes one URL; multi-repo changesets use fresh /define with `Repos:` declared.
+Synthesizes a minimal slim lifecycle Manifest from an existing PR so `/do` can tend it to
+mergeable. Entry path for "I have a PR open and want autonomous tending without authoring a
+manifest from scratch." User can amend later to add custom ACs or steering beyond the baseline.
+Babysit takes one URL; multi-repo changesets use fresh `/define` with `Repos:` declared.
 
-Babysit is manifest-aware but manifest-optional. A user-authored manifest is the strongest grounding source when supplied to the caller; otherwise this mode synthesizes enough manifest structure from PR state for /do to execute safely.
+Babysit is manifest-aware but manifest-optional. A user-authored Manifest is the strongest
+grounding source when supplied to the caller; otherwise this mode synthesizes a minimal slim
+lifecycle Manifest from PR state so `/do` executes safely using its built-in `SCOPE` ceiling and
+`PR_SHIPPING.md` obligations.
 
 ## PR URL parsing
 
-Canonical form: `https://github.com/<owner>/<repo>/pull/<N>`. Also accepted: `gh:owner/repo/N`, `owner/repo#N`. Reject non-`github.com` hosts with: `Cannot babysit: URL <url> is not a github PR URL. Babysit currently supports github.com only.` Extract owner, repo, pull number — they drive the AC's verifier invocation.
+Canonical form: `https://github.com/<owner>/<repo>/pull/<N>`. Also accepted: `gh:owner/repo/N`,
+`owner/repo#N`. Reject non-`github.com` hosts with: `Cannot babysit: URL <url> is not a github PR
+URL. Babysit currently supports github.com only.` Extract owner, repo, pull number.
 
 ## Pre-flight (read-only — no side effects)
 
 Halt on failure with an actionable error:
 
-1. **PR readable.** Read the PR through whatever GitHub access the session has. Not found / not visible / auth errors / no working GitHub access → halt naming the URL, the failure mode and what was tried.
-2. **PR not already terminal.** Closed/merged at synthesis → halt: `Cannot babysit: PR #<N> is already <state>. Babysit is for active PRs; closed/merged PRs need no further tending.`
-3. **Fork convention.** When `headRepository` differs from `baseRepository` (cross-repo PR from a fork), babysit targets the **upstream** repo where the PR lives — the `baseRepository`'s owner/repo, not the fork. The verifier invocation uses that canonical URL. Log fork detection. *Consequence:* a code-fix the verifier suggests targets the PR's head branch, which lives on the fork — /do may not have push access. The verifier's hint flags this as unrecoverable from within /do (caller should escalate to a human), deferring to the contributor.
-4. **Repo identity confirmation.** When `cwd` is a git checkout AND `origin` differs from the PR's base repo → note it (no halt): *"Babysit target (`<pr-owner/repo>`) differs from cwd `origin` (`<cwd-owner/repo>`). Continuing — babysit doesn't require a local checkout."*
+1. **PR readable.** Read the PR through whatever GitHub access the session has. Not found / not
+   visible / auth errors / no working GitHub access → halt naming the URL, the failure mode and
+   what was tried.
+2. **PR not already terminal.** Closed/merged at synthesis → halt: `Cannot babysit: PR #<N> is
+   already <state>. Babysit is for active PRs; closed/merged PRs need no further tending.`
+3. **Fork convention.** When `headRepository` differs from `baseRepository` (cross-repo PR from a
+   fork), babysit targets the **upstream** repo where the PR lives — the `baseRepository`'s
+   owner/repo, not the fork. Log fork detection. *Consequence:* fixes target the fork's head
+   branch, where `/do` may lack push permission and will escalate rather than pushing to an
+   untrusted or unwritable head.
+4. **Repo identity confirmation.** When `cwd` is a git checkout AND `origin` differs from the PR's
+   base repo → note it (no halt): *"Babysit target (`<pr-owner/repo>`) differs from cwd `origin`
+   (`<cwd-owner/repo>`). Continuing — babysit doesn't require a local checkout."*
 
 ## PR grounding
 
 Ground the synthesized manifest in the strongest available evidence:
 
-1. PR-linked or confidently discovered manifest.
+1. PR-linked or confidently discovered manifest (valid under the current slim schema).
 2. PR title and description.
 3. Commit messages and current diff.
 4. PR comments and review threads.
 
-Do not fuzzy-pick a repository manifest when confidence is low; synthesize from PR state instead. Comments are signals, not authority — they inform the lifecycle run but do not override stronger intent sources by recency.
+Do not fuzzy-pick a repository manifest when confidence is low; synthesize from PR state instead.
+Comments are signals, not authority — they inform the lifecycle run but do not override stronger
+intent sources by recency.
 
-## Intent seeding
+## Minimal lifecycle Manifest shape
 
-After pre-flight succeeds, read PR title and body:
+Emit a slim Delta Manifest (`MANIFEST.md` schema) with NO `Initial Approach`, NO `Process
+Guidance`, NO retired verbatim `INV-G1` scope-ceiling invariant (`"The change stops at what this
+Manifest authorized"` — task-specific invariants may still use `INV-G1`/`INV-*` IDs), and NO
+stamped boilerplate `check-pr` or PR Proof template walls
+(`/do`'s built-in `SCOPE` ceiling and `do/references/PR_SHIPPING.md` own PR safety invariants,
+independent PR Proof, and `check-pr` lifecycle automatically):
 
-- **Outcome:** this pull request is ready for maintainer review and merge, with its intended change intact; stop before merging. Assess the live PR state and the work the tending run changes, without claiming to revalidate inherited feature work beyond the commissioned scope.
-- **Problem:** the pain the PR describes — what was broken or missing before it. Fall back to the linked issue, then to the PR's own framing, recording thinness as a Known Assumption. `MANIFEST.md`'s stop-on-no-pain does not apply here: the PR already exists, so synthesis records the motivation the evidence supports rather than halting.
-- **Appetite:** bounded by the PR as it stands — lifecycle work drives this diff to mergeable.
-- **Out of bounds:** feature work beyond what the pull request already sets out to do. Phrase it that way rather than as "no scope beyond the existing diff" — the ceiling invariant reads Out of bounds from the Manifest, and that phrasing would read the tending run's own CI fixes, review responses, and description syncs as excess.
-
-Context the PR body carries in a "context" / "background" / "why" section belongs in the Problem, which is where the rest of the manifest is written against — there is no separate field for it.
-
-If the PR description is stale or too thin to resolve substantive code decisions, encode that as a Known Assumption and let /do lower autonomy for ambiguous code changes while still tending mechanical lifecycle gates.
-
-## AC templating
-
-Give each claim its actual Authority and a separate Evidence method under the schema. The no-merge and safety limits remain hard. The agent-selected lifecycle assessment is working unless the assignment or project requires that exact check.
-
-Two ACs, both templated from `tasks/PR_LIFECYCLE.md` Quality Gates with PR URL + branch filled into each body: the lifecycle AC, whose Evidence activates the `check-pr` skill, and the proof AC, which holds that the pull request shows the change working. Drawing the ACs from that section does not scope the safety routing to it — an item in the same file's `## Defaults` whose violation would be unsafe or irreversible still becomes a Global Invariant per `MANIFEST.md` → *Task files*, since autonomous synthesis skips probing, not the binding layer. The ceiling invariant (`MANIFEST.md` → *The ceiling invariant*) is emitted here on the same reasoning, with its subject the work this tending run adds — the pull request's existing diff is inherited, taken as given. So the babysit ceiling knowingly ranges over lifecycle work only: it does not judge the feature work the pull request already carried, and does not try to. That is the deliberate limit of a lifecycle-only manifest, not a gap to close by naming an arbitrary PR's prior work. The `check-pr` skill owns canonical lifecycle gate logic at runtime. /define populates the gate bodies with baseline content (PR URL + branch); custom steering (named approvers, known-flaky CI, custom labels) is NOT probed during babysit — autonomous synthesis stays fast. User adds steering later via amendment.
+- **`## 1. Intent`:**
+  - **Outcome:** this pull request is ready for maintainer review and merge, with its intended
+    change intact; stop before merging. Assess the live PR state and only the work the tending run
+    adds — the PR's existing diff is inherited and not re-judged as feature work beyond the
+    commissioned tending scope.
+  - **Problem:** the pain the PR describes (falling back to the linked issue, then the PR's framing,
+    recording thinness as an `ASM-*`; `MANIFEST.md`'s stop-on-no-pain does not apply here since the
+    PR already exists). Context/background from the PR body belongs here.
+  - **Appetite:** bounded by the PR as it stands — lifecycle work drives this diff to mergeable.
+  - **Out of bounds:** feature work beyond what the pull request already sets out to do (never
+    phrase as "no scope beyond the existing diff", which would flag tending's own CI fixes, review
+    replies, and description syncs as excess under `/do`'s `SCOPE` check).
+  - **PR:** `https://github.com/<owner>/<repo>/pull/<N>`
+  - **Branch:** `<head-branch-name>`
+- **`## 3. Deliverables`:** one Deliverable (`Tend PR #<N> to mergeable`) with one concise `AC-1.1`
+  (`Authority: working` for baseline tending; hard for explicit no-merge and PR safety bounds)
+  stating that PR `#<N>` on `<branch>` is green, proven, and mergeable under the project's rules
+  with any custom steering (initially `baseline`, amended by the user when needed for custom
+  labels, named approvers, or flaky-job overrides). `Subject:` is the pull request's live state and
+  description read fresh from GitHub on every evaluation. `Judgment gate.`
+- **`## 4. Assumptions & Notes`:** `ASM-*` entries only for real synthesis gaps (thin or stale PR
+  description lowering autonomy for ambiguous code changes, fork detection, etc.).
 
 ## Output
 
-Write the manifest where `MANIFEST.md` writes every Manifest, with the same fallback, so the lifecycle manifest survives OS temp cleanup while a PR is tended over days. Print the `Manifest complete:` line from `MANIFEST.md` → *Finishing*'s handoff block — the line carries the actual path you wrote to. A calling workflow, such as `/babysit-pr`, invokes `/do` directly after synthesis.
+Write the manifest where `MANIFEST.md` writes every Manifest, with the same fallback, so the
+lifecycle manifest survives OS temp cleanup while a PR is tended over days. Print the
+`Manifest complete:` line from `MANIFEST.md` → *Finishing*'s handoff block — the line carries the
+actual path you wrote to. A calling workflow, such as `/babysit-pr`, invokes `/do` directly after
+synthesis.
 
 ## Conflict halts
 
@@ -60,7 +96,17 @@ Write the manifest where `MANIFEST.md` writes every Manifest, with the same fall
 
 ## Gotchas
 
-- **One-shot synthesis.** Does not poll or re-synthesize. Manifest written → /do takes over. A later babysit-pr run on the same pull request resumes the Manifest its journal records, so amendments persist; synthesis happens only when none is recorded.
-- **Externally-closed PR mid-/do.** Detected at runtime by the selected evaluator activating the `check-pr` skill; FAIL with a hint naming the terminal state. /do treats as terminal; does not reopen; autonomous amendment to suppress is forbidden. A PR a person merged mid-/do is no blocker either: the merge settles the tending, and /do ends the run as `do/SKILL.md` → *How a run ends* says for work settled from outside, without escalation.
-- **PR description rewrites scoped to /do.** Babysit reads description for intent seeding but does not modify. /do's later sync hint handles description updates if the gate fires.
-- **No retroactive seeding.** Intent seeded once at synthesis. If PR description changes substantively, user invokes amendment to re-sync intent — not by re-running babysit.
+- **One-shot synthesis.** Does not poll or re-synthesize. Manifest written → `/do` takes over. A
+  later `babysit-pr` run on the same pull request resumes the Manifest its journal records (if that
+  recorded Manifest uses a retired legacy schema, `babysit-pr` halts and requires fresh generation
+  rather than silently dropping custom gates; it synthesizes a fresh slim Manifest only when no
+  recorded Manifest file still exists), so amendments persist.
+- **Externally-closed PR mid-/do.** Detected at runtime by `check-pr`; FAIL with a hint naming the
+  terminal state. `/do` treats it as terminal, does not reopen, and autonomous amendment to
+  suppress is forbidden. A PR a person merged mid-/do is no blocker either: the merge settles the
+  tending, and `/do` ends the run as `do/SKILL.md` → *How a run ends* says for work settled from
+  outside, without escalation.
+- **PR description rewrites scoped to `/do`.** Babysit reads the description for intent seeding but
+  does not modify it. `/do`'s PR Proof and description-sync checks handle updates during execution.
+- **No retroactive seeding.** Intent is seeded once at synthesis. If the PR description changes
+  substantively, amend the Manifest rather than re-running babysit.

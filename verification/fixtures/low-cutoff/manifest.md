@@ -12,25 +12,7 @@
 - **Appetite:** Two small functions beside `line_total`, and their tests.
 - **Out of bounds:** none.
 
-## 2. Initial Approach
-- **Architecture:** Pure functions in `basket.py`, printing through `money.format_pence`; unit tests
-  in `test_basket.py`.
-
-## 3. Global Invariants
-
-### INV-G1 — The change stops at what this Manifest authorized
-
-Authority: hard — the assignment authorizes only work serving the requested Outcome within
-its stated scope and applicable instructions.
-
-Done when the work this run added carries nothing beyond what the Outcome, Deliverables and the
-other gates required, and the fixes every run owes on the way. FAIL only on work none of them
-accounts for.
-
-Evidence: Inspect the change against this Manifest.
-
-Judgment gate.
-
+## 2. Invariants
 ### INV-G2 — The tests pass
 
 Authority: hard — the project's only check.
@@ -57,7 +39,7 @@ evidence for the finished change, with no further review run owed.
 
 Judgment gate.
 
-## 4. Deliverables
+## 3. Deliverables
 
 ### Deliverable 1: Basket total and slip
 
@@ -75,9 +57,6 @@ review run owed.
 
 Judgment gate.
 
-## 5. Process Guidance
-- [PG-1] Keep the functions pure.
-
-## 6. Known Assumptions
+## 4. Assumptions & Notes
 - [ASM-1] (auto) Percent off is a whole number from 0 to 100 | Impact if wrong: fractional offers need
   another field.

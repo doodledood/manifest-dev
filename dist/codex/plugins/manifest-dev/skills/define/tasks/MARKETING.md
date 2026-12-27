@@ -3,7 +3,8 @@
 Outward-facing work that makes claims to strangers: landing pages, launch posts, ads,
 sales and pricing copy, positioning pages, store listings, go-to-market assets.
 Composes onto `PROSE_FLOOR.md` + `WRITING.md` (marketing copy is human-voiced prose;
-those files carry the register and accuracy gates, so this file does not repeat them).
+those files carry `Register: voice` and the accuracy and readability gates, so this file does not
+repeat them).
 
 ## Quality Gates
 

@@ -35,7 +35,8 @@ it.
 
 Where the person corrects or confirms a line of the intended experience, offer to record it in the
 one lasting home the project keeps such intent in for its makers — an existing goal, product spec
-or design doc for that surface, else that surface's own verification recipe under `## Goal` (never
+or design doc for that surface, else that surface's own verification recipe under `## Goal` (and
+optional `## What must hold` / `## Non-goals`; never
 a whole-tree suite recipe) where the project keeps recipes, never starting a second home or copying
 it — showing the exact text and writing it only on their yes to that text; where the project keeps
 no such document, say so and offer to start one at a path you name, written only on a yes to both

@@ -37,7 +37,7 @@ once.
 
 ## Update
 
-> **Migration notice (`manifest-dev-tools` v9.0.0):** `/write-goal` has been retired with no alias. Use `/define --goal` in `manifest-dev` instead.
+> **Migration notice (`manifest-dev` v16.0.0, `manifest-dev-tools` v10.0.0, surfaces v51):** Slim Delta Manifests replace the 6-section Manifest schema (`Initial Approach`, `Process Guidance`/`PG-*`, and verbatim `INV-G1` are retired and rejected without running; `/do` owns `SCOPE`, whole-tree checks, triggered reviews, and PR shipping built in). Regenerate any in-flight legacy Manifest with `/define`, and run `/setup-project` to upgrade project surfaces to `v51`. Earlier (`manifest-dev-tools` v9.0.0): `/write-goal` was retired — use `/define --goal`.
 
 In the checkout, run `git pull --ff-only`. Linked folders already point at the
 new files. Use **View → Reload** or relaunch Antigravity, then start a new

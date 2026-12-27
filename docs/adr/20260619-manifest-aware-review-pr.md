@@ -1,7 +1,7 @@
 # ADR: Manifest-aware review-pr instead of a standalone GitHub verification plugin
 
 ## Status
-Accepted; amended by 20261024-pr-review-chooses-its-internal-contexts: complete per-gate review remains; context placement is the reviewer's choice
+Accepted; amended by 20261024-pr-review-chooses-its-internal-contexts: complete per-gate review remains; context placement is the reviewer's choice; amended by 20261226-slim-delta-manifests-and-builtin-do-standing-completion-ledger: updates `review-pr --manifest` to verify slim Delta Manifests (`OUTCOME` + gates + `SCOPE` conformance + widened review fleet + additive judgment) and reject retired legacy Manifests
 
 ## Area
 PR review

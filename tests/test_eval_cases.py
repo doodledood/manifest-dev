@@ -173,34 +173,49 @@ def test_scaffold_runs_in_an_empty_directory(script: Path) -> None:
         assert any(Path(workdir).iterdir()), "scaffold wrote nothing"
 
 
-# Holds the decision in docs/adr/20260728-bound-the-acceptance-contract-from-above.md.
-def test_ceiling_grader_matches_the_schemas_ceiling() -> None:
-    copies = sorted(EVALS.glob("define/*/graders/ceiling-verbatim.md"))
-    assert copies
+# Holds the slim Delta Manifest schema contract across define's generated schema graders.
+def test_slim_schema_grader_matches_valid_slim_manifests() -> None:
+    copies = sorted(EVALS.glob("define/*/graders/slim-schema.md"))
+    assert len(copies) == 12
     pattern = str(_frontmatter(copies[0])[0]["pattern"])
-    assert re.search(pattern, SCHEMA.read_text(encoding="utf-8"))
-
-
-def test_ceiling_check_rejects_missing_or_changed_binding_text() -> None:
-    pattern = str(
-        _frontmatter(next(EVALS.glob("define/*/graders/ceiling-verbatim.md")))[0][
-            "pattern"
-        ]
+    valid = (
+        "# Definition: Example\n\n"
+        "## 1. Intent\n- **Outcome:** Something works.\n\n"
+        "## 3. Deliverables\n### Deliverable 1: Feature\n"
+        "#### AC-1.1 — Works\nAuthority: hard — user.\nDone.\nDeterministic gate.\n"
     )
-    canonical = SCHEMA.read_text().split("````markdown\n")[-1].split("\n````")[0]
+    assert re.search(pattern, valid)
+
+
+def test_slim_schema_grader_rejects_legacy_or_incomplete_manifests() -> None:
+    pattern = str(
+        _frontmatter(next(EVALS.glob("define/*/graders/slim-schema.md")))[0]["pattern"]
+    )
+    valid = (
+        "# Definition: Example\n\n"
+        "## 1. Intent\n- **Outcome:** Something works.\n\n"
+        "## 3. Deliverables\n### Deliverable 1: Feature\n"
+        "#### AC-1.1 — Works\nAuthority: hard — user.\nDone.\nDeterministic gate.\n"
+    )
     mutations = [
-        canonical.replace("nothing beyond", "anything beyond"),
-        canonical.replace("Judgment gate.", ""),
-        re.sub(
-            r"Required although no criterion names it:.*?changed rule into every copy and surface that holds it\.\n",
-            "",
-            canonical,
-            flags=re.S,
-        ),
+        valid + "\n## 2. Initial Approach\n- **Architecture:** Legacy.\n",
+        valid + "\n## 3. Initial Approach\n- **Architecture:** Legacy.\n",
+        valid + "\n## 4. Process Guidance\n- [PG-1] Legacy.\n",
+        valid + "\n## 5. Process Guidance\n- Keep pure.\n",
+        valid + "\n## 3. Global Invariants\n",
+        valid + "\n## 5. Known Assumptions\n",
+        valid + "\n## 6. Known Assumptions\n",
+        valid + "\n## 6. Deliverables\n",
+        valid + "\n- [PG-2] Stray bullet.\n",
+        valid + "\n### INV-G1 — The change stops at what this Manifest authorized\n",
+        valid + "\nverify: legacy\n",
+        valid + "\nphase: 1\n",
+        valid.replace("**Outcome:**", "**Goal:**"),
+        valid.replace("Authority: hard — user.\n", ""),
+        valid.replace("Deterministic gate.", ""),
     ]
     for mutation in mutations:
-        assert mutation != canonical
-        assert not re.search(pattern, mutation)
+        assert not re.search(pattern, mutation), mutation
 
 
 def test_generated_graders_are_current() -> None:

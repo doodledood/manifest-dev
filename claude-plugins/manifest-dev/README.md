@@ -13,6 +13,8 @@ In Claude Code:
 
 In Cursor, install **Manifest Dev** from the [Cursor Marketplace](https://cursor.com/marketplace) once it is listed, or copy this folder into `~/.cursor/plugins/local/manifest-dev` and run **Developer: Reload Window**. The [Cursor install guide](https://github.com/doodledood/manifest-dev/blob/main/dist/cursor/README.md) has the steps and the listing status.
 
+> **Migration notice (v16.0.0, surfaces v51):** Manifests now use the 4-section slim Delta Manifest schema (`Intent`, optional `Invariants`, `Deliverables`, optional `Assumptions & Notes`), retiring `Initial Approach`, `Process Guidance` (`PG-*`), verbatim `INV-G1`, and stamped routine review/project/PR gates. `/do` now enforces `SCOPE`, whole-tree checks and touched recipes, triggered independent reviews (including user journeys), and GitHub PR shipping/proof automatically, and rejects legacy Manifests cleanly — regenerate any in-flight legacy Manifest with `/define`. Run `/setup-project` to upgrade project surfaces to `v51` (widened living feature specs with `## Goal`, optional `## What must hold` and `## Non-goals`, and three-state `## Goal` delegation).
+
 Review defaults assess the promised result and its supported use and maintenance. Findings are
 evidence, while deliberately required review policies remain binding. Execution keeps supported
 dispositions through recovery and finishes only with valid evidence and required build work settled.
@@ -34,8 +36,8 @@ Four skills cover one piece of work, and each is useful on its own:
 | Skill | What it does |
 |-------|--------------|
 | `/figure-out` | Works out what you mean. It reads your code, finds the question that decides the work, and asks you only what the code can't answer, with its recommended answer first. You say what should come of the work and what would make you reject it; it settles the way there, the structure and the details included, and says which choices are its own. For a new design it shows you two or three prototypes that reach that outcome in different ways, recommends one, and you pick. It checks the beliefs your aims rest on, and for a bug it looks for the whole class first. Ask it to interview you, and it only draws out what you want and plays it back. It holds a position under pushback and changes it on evidence. Useful on its own, whether or not anything gets built after. |
-| `/define` | Writes the intended Outcome, Deliverables, hard requirements and revisable working claims, with evidence methods for judging them. Calls `/figure-out` first if the work isn't understood yet, and asks in rounds until the result you want is precise. Before you see it, a fresh context checks it against the session and the rules it was written under, and the summary lists every number the work will be held to. Pass `--goal` (`/define --goal`) when you want a copyable standalone goal of at most 4,000 characters to paste into a goal field without `/do`. In `--goal` mode, it reads project rules without editing files, leaves making two or three visual prototypes to the agent that builds the work, and offers cuts or a direct upgrade to a full Manifest if the work outgrows 4,000 characters. |
-| `/do` | Achieves the Outcome and current gates on fresh evidence. It can revise its working claims through evidenced amendment while preserving hard requirements. |
+| `/define` | Writes the intended Outcome, Deliverables, hard requirements and revisable working claims, with explicit `Check:`/`Evidence:` where a source requires a method or the proof seam is non-obvious. Calls `/figure-out` first if the work isn't understood yet, and asks in rounds until the result you want is precise. Before you see it, a fresh context checks it against the session and the rules it was written under, and the summary lists every number the work will be held to. Pass `--goal` (`/define --goal`) when you want a copyable standalone goal of at most 4,000 characters to paste into a goal field without `/do`. In `--goal` mode, it reads project rules without editing files, leaves making two or three visual prototypes to the agent that builds the work, and offers cuts or a direct upgrade to a full Manifest if the work outgrows 4,000 characters. |
+| `/do` | Achieves the Outcome, current gates, and its built-in standing checks (`SCOPE`, whole-tree checks and touched recipes, triggered independent reviews and user journeys, and GitHub PR shipping/proof) on fresh evidence. It can revise its working claims through evidenced amendment while preserving hard requirements. |
 | `/auto` | Runs all three in one go, without stopping for approval between them: `/auto <task>`. It asks nothing along the way; what needs you comes back as a blocker or in its report. |
 
 Asking `/figure-out`, `/define` or `/auto` to make an existing artifact as good as it can be for its goal — a hill-climb — loads climb guidance. That guidance proves the measure before the first round, keeps a change only on a confirmed gain, tries changes the way the cost of measuring allows, and stops when rounds bring no confirmed gain. `/hillclimb` in the tools plugin (install `manifest-dev-tools`) starts one directly with the same guidance: use it when you want a climb without phrasing the request yourself.
@@ -107,13 +109,13 @@ Isolated checks can expose instruction defects; reliable sustained project progr
 
 ## Review and verification
 
-Manifest criteria call these; you can also invoke them directly:
+`/do`'s built-in standing checks and custom Manifest criteria call these automatically when the diff touches their surface; you can also invoke them directly:
 
 | Skill | What it does |
 |-------|--------------|
-| `/review-code` | Reviews a code change and reports what would hurt the people who run, use or maintain it, graded by consequence — across every quality dimension (`code-bugs`, `code-design`, `test-quality`, `docs` and ten more) or the ones you name, for example `/review-code code-bugs src/auth/` or `/review-code dimensions=code-bugs,contracts,type-safety`. How it reviews is its own call; Manifest criteria say what it reviews. |
+| `/review-code` | Reviews a code change and reports what would hurt the people who run, use or maintain it, graded by consequence — across every quality dimension (`code-bugs`, `code-design`, `test-quality`, `docs` and ten more) or the ones you name, for example `/review-code code-bugs src/auth/` or `/review-code dimensions=code-bugs,contracts,type-safety`. How it reviews is its own call; `/do`'s standing checks and Manifest criteria say what it reviews. |
 | `/review-writing` | Reviews prose against this project's writing standards, in whichever register the text is in. |
-| `/review-design` | Reviews artifacts using the delivered medium, applicable access and fidelity standards, bounded machine checks, and exercised behavior. Covers UX and usability as well as visual design, judged first against the intended experience, what the artifact is meant to give its audience, written down with each line marked stated or inferred. Reports findings and unavailable verification. Findings that share one cause are reported once under it, and a project rule the evidence shows harming people gets a finding of its own, for its owner to decide; style defaults alone are not failures. Manifest criteria call it for design gates, and `/review-pr` calls it when a pull request changes something a person sees. |
+| `/review-design` | Reviews artifacts using the delivered medium, applicable access and fidelity standards, bounded machine checks, and exercised behavior. Covers UX and usability as well as visual design, judged first against the intended experience, what the artifact is meant to give its audience, written down with each line marked `stated`, `stated (delegated)`, or `inferred`. Reports findings and unavailable verification. Findings that share one cause are reported once under it, and a project rule the evidence shows harming people gets a finding of its own, for its owner to decide; style defaults alone are not failures. `/do`'s standing checks and Manifest criteria call it when a change alters something a person sees, and `/review-pr` calls it on pull requests too. |
 | `/check-pr` | Inspects a pull request's state and reports whether it's ready. Read-only; never merges. |
 | `/audit-state-machines` | Finds every state machine in a codebase — a status, or flags that act as states, explicit or implicit — rebuilds each from all its writers, checks every state against every event, and reports each bug it confirms on the real code, with the fix. Changes no code, and offers to turn the findings into Tickets. `/review-code`'s code-bugs dimension applies the same check to a change. |
 | `/create-principles-skill` | Creates or refreshes one area's principles skill — a project skill (`<area>-principles`), or with `--user` a portable user-level skill (`personal-<area>-principles`) that works across repositories without writing inside any repository — holding how the team or you want that area's work done, each line a principle with its reason and when it yields, starting from shipped starter principles and written only on a person's yes. With no area named, it offers the areas worth one. |
@@ -154,24 +156,22 @@ One skill answers questions about manifest-dev itself:
 
 ## How it fits together
 
-A Manifest states the intended **Outcome**, deliverables and acceptance claims. Hard claims preserve explicit requirements; working claims describe the agent's current interpretation. The checking method is separate. `/do` owes the Outcome and fresh evidence for every current gate. Overall plan approval does not freeze the agent's chosen metrics or methods.
+A Manifest states the intended **Outcome**, deliverables and acceptance claims. Hard claims preserve explicit requirements; working claims describe the agent's current interpretation. Checking methods are optional unless required by a source or non-obvious, and remain revisable unless stated in a hard claim. `/do` owes fresh evidence for the Outcome, every current gate, and every triggered built-in standing check. Overall plan approval does not freeze the agent's chosen metrics or methods.
 
 The Manifest is the source of truth for a run. Feedback during `/do`, or after it finishes, amends the Manifest rather than being applied straight to the code.
 
 ## Manifest sections
 
-A Manifest has six sections, each with its own ID scheme:
+A Manifest has up to four sections (only `Intent` and `Deliverables` are always present):
 
 | Section | Purpose | IDs |
 |---------|---------|-----|
-| Intent | The Outcome `/do` owes and how it is assessed; the problem, the appetite (the size of change it is worth, revisable on evidence) and what is out of bounds, which becomes a Global Invariant | `OUTCOME` |
-| Initial Approach | Starting direction, departable | — |
-| Global Invariants | Gates that hold across every Deliverable | `INV-G{N}` |
-| Process Guidance | Advice on how to work; weighed, not enforced | `PG-{N}` |
-| Known Assumptions | Unresolved assumptions and material choices, each with its reason, the alternative and what it costs if wrong; `(auto)` marks one made without asking. They bind nothing and never waive the Outcome or a hard claim | `ASM-{N}` |
-| Deliverables | Work items, each exercised end to end, with their Acceptance Criteria as gates; the least-proven come first so a wrong direction shows early | `AC-{D}.{N}` |
+| `## 1. Intent` | The **Outcome** `/do` owes and **Out of bounds** exclusions (binding), the **Problem** and revisable **Appetite**, plus optional fields (`Expected outcome & check` — non-binding product intent — `Repos:`, `PR:`, `Branch:`, `Register:`, `Climb:`) | `OUTCOME` |
+| `## 2. Invariants` *(optional)* | Task-specific cross-cutting obligations, hard exclusions, safety/authority bounds, and plain-language scope overrides | `INV-G{N}` |
+| `## 3. Deliverables` | Work items, each exercised end to end, with their Acceptance Criteria as gates; the least-proven come first so a wrong direction shows early | `AC-{D}.{N}` |
+| `## 4. Assumptions & Notes` *(optional)* | Unresolved assumptions, `(auto)` user's calls, and audited bearer-test omissions (`ASM-{N}`), plus optional non-binding `Notes:` leads. They bind nothing and never waive the Outcome or a hard claim | `ASM-{N}` |
 
-The gates are the Global Invariants and each Deliverable's Acceptance Criteria. Each gate states its authority, claim, evidence method and kind; its title and its why add no requirement. A hard claim names its actual source; a working claim names the outcome it serves. Evidence methods remain revisable unless explicitly required. The kind tells `/do` how to re-verify it — a deterministic gate re-runs in full, a judgment gate checks what changed since its last look — and a review gate's Evidence says whether it looks once (one full look, then a check of each repair) or looks again after each repair (finishing, when no later review is named, with one fresh defect-finder look whose fixes get checks only).
+The gates are the Global Invariants and each Deliverable's Acceptance Criteria. Each gate states its explicit authority (`hard` or `working`), falsifiable claim, optional `Check:`/`Evidence:` (omitted when obvious from the claim, included for source-required methods or non-obvious proof seams), and required kind (`Judgment gate.` or `Deterministic gate.`). Routine scope-ceiling conformance (`SCOPE`), whole-tree checks and touched recipes, triggered independent reviews, and GitHub PR shipping/proof live in `/do`'s built-in standing checks rather than being stamped into every Manifest.
 
 ## Example manifest
 
@@ -182,17 +182,13 @@ An abbreviated Manifest for adding authentication:
 
 ## 1. Intent
 - **Outcome:** People sign in to access their own data; unauthenticated callers cannot read it.
-- **Outcome evidence:** Exercise sign-in and protected data access in a browser, including rejected access.
 - **Problem:** Anyone with the app URL reads every user's data — there is
   no login at all.
 - **Appetite:** Session auth over the existing endpoints, not an identity
   subsystem.
 - **Out of bounds:** OAuth providers, account recovery, role permissions.
 
-## 2. Initial Approach
-- **Architecture:** Middleware-based auth, JWT in httpOnly cookies
-
-## 3. Global Invariants
+## 2. Invariants
 
 ### INV-G1 — Passwords are never stored in plaintext
 
@@ -200,18 +196,12 @@ Authority: hard — the application's security rules prohibit storing plaintext 
 
 Stored credentials contain password hashes, never plaintext passwords.
 
-Evidence: Inspect credential writes and storage; exercise registration and verify the stored
-value is a supported password hash and cannot be used as the original password.
-
 Why: a plaintext password in the store is unrecoverable once shipped — every other auth
 control is downstream of this one.
 
 Judgment gate.
 
-## 4. Process Guidance
-- [PG-1] Follow existing error handling patterns in the codebase
-
-## 6. Deliverables
+## 3. Deliverables
 
 ### Deliverable 1: Login round-trip
 
@@ -224,7 +214,7 @@ Authority: hard — the request requires a working login for valid credentials.
 
 Valid credentials establish a session the protected routes accept.
 
-Evidence: Run the login integration test and follow its session into a protected route.
+Check: Run the login integration test and follow its session into a protected route.
 
 Deterministic gate.
 
@@ -234,8 +224,8 @@ Authority: working — reject invalid credentials without an internal error or d
 
 Invalid credentials are rejected cleanly and never grant access.
 
-Evidence: Activate review-code with dimension=code-bugs over the auth routes, under a
-Medium-or-higher findings policy, and exercise the invalid-credential path.
-
 Judgment gate.
+
+## 4. Assumptions & Notes
+- **Notes:** Middleware-based auth with signed httpOnly session cookies fits the existing Express endpoints.
 ````

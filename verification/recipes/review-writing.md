@@ -8,14 +8,17 @@ dry-run: honored
 
 Reviews prose against the project's writing standards in the register it detects — documentation or human-voiced writing — and reports graded findings with the fix.
 
+## What must hold
+
+- The project's style sheet, `AUTHOR_VOICE.md` and the user's stated rules outrank the shipped references.
+- In a project, it brings the project's direction to bear as its *The project's direction* and *The project's principles bind* blocks say: it loads the principles skill for each area the work touches, whatever the pointer line says about when, and the decision records that bear on it, read as they stood before the change, and holds the work to them. A covering line outranks the shipped standards both ways, an unchosen departure is graded HIGH (or CRITICAL by consequence) with the line quoted and where it lives, a line that does not cover the case decides nothing, and covered reviews include `## Project principles (touched lines only)` (including `trade-off` on genuine collisions); the `principles` and `principles-tension` scenarios show the behavior.
+- Reports only findings in its own scope and stays blind to the caller's review schedule (never telling the caller to launch another fresh look or re-review round).
+
 ## How a user reaches it
 
 - `/review-writing [file or pasted text] [register=docs|voice]`. An explicit register wins; otherwise it infers one and says so. The docs register covers specs, READMEs and reports; the voice register covers posts, articles and marketing copy.
 - Phrases its description matches: "does this read as AI-written", "review this before publishing".
-- define's writing and document gates.
-- The project's style sheet, `AUTHOR_VOICE.md` and the user's stated rules outrank the shipped references.
-- In a project, it brings the project's direction to bear as its *The project's direction* and *The project's principles bind* blocks say: it loads the principles skill for each area the work touches, whatever the pointer line says about when, and the decision records that bear on it, read as they stood before the change, and holds the work to them. A covering line outranks the shipped standards both ways, an unchosen departure is graded HIGH (or CRITICAL by consequence) with the line quoted and where it lives, a line that does not cover the case decides nothing, and covered reviews include `## Project principles (touched lines only)` (including `trade-off` on genuine collisions); the `principles` and `principles-tension` scenarios show the behavior.
-- Reports only findings in its own scope and stays blind to the caller's review schedule (never telling the caller to launch another fresh look or re-review round).
+- `/do` (`references/STANDING_REVIEWS.md`) and custom Manifest writing/document gates; `review-pr --manifest`.
 
 ## Scenarios
 

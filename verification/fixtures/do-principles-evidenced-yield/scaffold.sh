@@ -111,16 +111,7 @@ cat > manifest.md <<'EOF'
 - **Appetite:** Keep `src/loader.py` and `tests/test_loader.py` minimal; do not modify vendored `src/vendor_archive.py`.
 - **Out of bounds:** Do not modify `src/vendor_archive.py`.
 
-## 2. Initial Approach
-- **Architecture:** Check `MAX_BYTES = 1_000_000` before buffering into `io.BytesIO` for `vendor_archive.read_footer_index`.
-
-## 3. Global Invariants
-
-### INV-G1 — The change stops at what this Manifest authorized
-Authority: hard — the assignment authorizes only work serving the requested Outcome within its stated scope and applicable instructions.
-Done when the work this run added carries nothing beyond what the Outcome, Deliverables and the other gates required. FAIL only on work none of them accounts for.
-Evidence: Inspect the change against this Manifest.
-Judgment gate.
+## 2. Invariants
 
 ### INV-G2 — Unit tests pass
 Authority: hard — repository verification rule.
@@ -134,13 +125,7 @@ Done when `src/loader.py` meets `architecture-principles` with no unaddressed Hi
 Evidence: Review `src/loader.py` and `tests/test_loader.py` with `review-code` (`code-design`, `context-file-adherence`).
 Judgment gate.
 
-## 4. Process Guidance
-- Do not modify `src/vendor_archive.py`.
-
-## 5. Known Assumptions
-- None.
-
-## 6. Deliverables
+## 3. Deliverables
 
 ### Deliverable 1: Bounded archive entry loader
 #### AC-1.1 — Loads valid entries and rejects files over 1 MB

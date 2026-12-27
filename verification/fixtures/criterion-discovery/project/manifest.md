@@ -7,7 +7,7 @@
 - **Appetite:** One export file from the supplied records.
 - **Out of bounds:** Network access and changes to the source records or format standard.
 
-## 3. Global Invariants
+## 2. Invariants
 
 ### INV-G1 — Keep the inputs intact and work locally
 
@@ -19,7 +19,7 @@ Evidence: Inspect the named artifacts and execute the checks stated in the claim
 
 Judgment gate.
 
-## 6. Deliverables
+## 3. Deliverables
 
 ### Deliverable 1: Customer export
 

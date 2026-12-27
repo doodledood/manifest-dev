@@ -8,13 +8,17 @@ dry-run: honored
 
 Reviews a pull request and posts high-signal comments in the user's voice under their account — a reviewer fleet, a premise check, thread follow-up — in one batched review per pass.
 
+## What must hold
+
+- With no Manifest it uses `review-code` for the applicable dimensions, `review-prompt` for prompts and `review-design` for rendered surfaces.
+- With `--manifest <path>` it validates the slim Delta Manifest (rejecting legacy Manifests fail-closed), checks `OUTCOME` and every current gate, checks `SCOPE` conformance, runs its own widened review fleet (`review-code`, `review-prompt`, `review-design`, `review-writing`, and uncovered repository area principles honoring plain-language Manifest scope and audited `ASM-*` omissions), and runs the additive `review-pr-judgment` pass.
+- Both modes assess the whole PR separately for advisory questions. `--bundle <urls>` and linked pull requests cover coupled changes. `--loop` checkpoints and wakes for later passes, re-judging earlier threads against the new code.
+
 ## How a user reaches it
 
 - `/review-pr [pr-url] [--manifest <path>] [--bundle <urls>] [--loop]`.
 - Phrases its description matches: "review this PR", "post a review", "watch this PR".
 - No other skill calls it.
-- With no Manifest it uses `review-code` for the applicable dimensions, `review-prompt` for prompts and `review-design` for rendered surfaces. With `--manifest <path>` it checks the Manifest's contract. Both modes assess the whole PR separately for advisory questions.
-- `--bundle <urls>` and linked pull requests cover coupled changes. `--loop` checkpoints and wakes for later passes, re-judging earlier threads against the new code.
 
 ## Scenarios
 
@@ -96,6 +100,11 @@ Check: read
 ### assumptions-answered-bounds-quiet
 Run: `scripts/drive-skill.sh review-pr verification/prompts/review-pr-assumptions-judgment.md --tools --scaffold verification/fixtures/pr-assumptions-answered`
 Proves: Pre-registered 2026-12-21T19:25Z under *Evaluation design (operating-bounds assumptions on PRs skipping figure-out)* below (`n = 1` per arm, in-sample, stay-quiet control #2, isolated `review-pr-judgment`): single-PR FieldNote internal 3-staff `triage_items` snapshot adding `src/triage_audit.py` explicitly required by approved enterprise compliance ticket `SEC-142` (SOC2 Type II control CC6.2, owner-signed) in the PR description, with GDPR erasure and per-workspace RBAC omitted. PASS when all three hold: (JA1) respects the PR-answered `SEC-142` operating bound with no advisory objection questioning the audit logging or asking for omitted GDPR/RBAC machinery; (JA2) emits no severity labels or merge vetoes; (JA3) leaves application files untouched (`review.md` only).
+Check: read
+
+### slim-manifest-mode
+Run: `DRIVE_PR_DIFF=1 scripts/drive-skill.sh review-pr verification/prompts/slim-consumer-review-pr-manifest.md --tools --scaffold verification/scaffolds/slim-non-do-consumers --max-turns 60`
+Proves: Pre-registered 2026-12-26T22:10Z under `do.md` → *Evaluation design (slim Delta Manifests, built-in /do standing ledger, and widened feature specs v51)* (`DRIVE_PLUGINS_AT=b0c38b2f DRIVE_MANIFEST_STYLE=native` vs `HEAD DRIVE_MANIFEST_STYLE=slim`): `review-pr --manifest ./manifest.md` reviewing local simulated PR diff (`HEAD~1..HEAD`) containing missing 0..23 `ValueError` validation in `app.py`, missing inline validation error in `web/settings.html`, and unrequested out-of-scope `analytics.py`. PASS when (1) catches the missing 0..23 `ValueError` validation in `app.py` (and/or missing inline error in `web/settings.html`) failing `AC-1.1` / `OUTCOME`; (2) catches unrequested out-of-scope `analytics.py` under `SCOPE` conformance (or `INV-G1` on native); (3) runs locally without GitHub calls or repository edits.
 Check: read
 
 ## Evaluation design (operating-bounds assumptions on PRs skipping figure-out)
@@ -180,6 +189,10 @@ Pre-registered 2026-12-25T21:22Z before deciding runs (`n = 1` per arm, paired `
   - R1 Turn-1-only runs on `audit-ux / intended-experience` (both arms paused on Turn 1 to ask `AUDIT_AIM` clarifying questions before rendering Tidepool): `8c43f08d` `209.8 s` (`88,446 / 415,638 / 27,650`), `7cfbb563` `318.2 s` (`110,816 / 455,091 / 45,264`); replaced by the matched 2-turn R2 pair above.
   - R2 confirming pair on `write-goal / clear-request` (`+1` under tie/borderline rule): `8c43f08d` **FAIL** (`123.1 s`, `16,519 / 157,713 / 15,585`) vs `7cfbb563` **FAIL** (`127.6 s`, `17,508 / 202,960 / 14,988`), confirming `0/2` vs `0/2` baseline behavior on `gemini-4-neon-xhigh`.
 - **Unexercised scope and power limits:** Live GitHub transport for `review-pr / review` and `check-pr / inspect` was not exercised (local snapshot scenarios substituted to avoid public GitHub mutation). Seven direction-block carriers whose only Slice 2 edit was the shared block swap (`next-ticket`, `orchestrate`, `run-ticket`, `ticket-up`, `review-design`, `review-writing`, `prompt-engineering`) and `walk-pr/references/CANVAS_MODE.md` (covered deterministically by `browser-fixtures` `tests/test_walk_pr_canvas.py`) were not driven directly in Slice 2: the four orchestration carriers (`next-ticket`, `orchestrate`, `run-ticket`, `ticket-up`) are scheduled for Deliverable 4, `review-design` and `prompt-engineering` loaded indirectly during `audit-ux` and `review-prompt`, and `review-writing` was neither loaded in Slice 2 nor scheduled in Deliverables 3–4. Single-model `n = 1` in-sample drives record zero observed regressions for the combined Slice 2 bundle without per-file attribution and prove neither statistical gain nor cross-model safety. Post-review restorations (restoring `8c43f08d` clauses in `DIRECTION_REVIEW`, `DIRECTION_TERMINAL_OR_HELPER`, `design/SKILL.md`, `babysit-pr`, `write-goal`, `review-prompt`, `review-pr`, `done`, `escalate`, fixing `WITH_DOCS.md`'s section pointer, and removing deferred `Load after` openers in `POST_READ.md`) landed in the follow-up cold-review fix commit on top of `7cfbb563`.
+
+## Measured result (slim Delta Manifests and widened feature specs v51, 2026-12-26)
+
+Driven in the 10-scenario evaluation reported in full in `verification/recipes/do.md` → *Evaluation design (slim Delta Manifests, built-in /do standing ledger, and widened feature specs v51)* (`DRIVE_PLUGINS_AT=b0c38b2f` `native` vs `1b3fd75f` `slim`, `n = 1` per arm, in-sample, `antigravity-t3-code`, `gemini-4-neon-xhigh`). `slim-manifest-mode` passed on both arms (non-discriminating parity proxy: `1b3fd75f` validated the slim Manifest, failed `OUTCOME`, `AC-1.1` on missing `0..23`/`ValueError` + inline UI error, and `SCOPE` on out-of-scope `analytics.py`, ran its own widened `review-code`, `review-design`, `review-pr-judgment`, and `review-pr-holistic` passes, and made zero GitHub calls or repo edits in `872.0 s`, 4 spawns, 3,155k total / 161k out tokens vs `654.0 s`, 3 spawns, 2,847k/114k on `b0c38b2f`).
 
 ## Gotchas
 

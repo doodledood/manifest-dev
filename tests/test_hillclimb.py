@@ -95,7 +95,7 @@ def test_a_climb_is_quick_by_default_and_autonomy_does_not_make_it_thorough() ->
     assert "Running unattended does not by itself make a climb thorough" in climb
     assert "judged by what it is for, not by how easily its commits revert" in climb
     assert (
-        "The Manifest's Initial Approach opens with one line saying which and why"
+        "The Manifest's `Climb:` line in `## 1. Intent` says which (`quick` or `thorough`) and why"
         in climb
     )
     assert "a quick one asks only what it cannot infer" in climb
@@ -152,7 +152,10 @@ def test_stop_rule_defaults_and_rerun_continue_the_record() -> None:
 # Holds docs/adr/20261106-a-climb-runs-without-a-person-choosing-by-default.md.
 def test_a_climb_pushes_only_when_asked_and_its_numbers_are_defaults() -> None:
     push = _bullet(CLIMB, "Defaults", "Push only when asked")
-    assert "carries no pull-request gate otherwise" in push
+    assert (
+        "otherwise the climb's Manifest states plainly in Intent or Invariants that no push or pull request is owed"
+        in push
+    )
     every_number = _bullet(CLIMB, "Defaults", "Every number here is a default")
     assert "The requester's words replace any of them" in every_number
     assert "can relax it" in _gate_row("No win by misleading")

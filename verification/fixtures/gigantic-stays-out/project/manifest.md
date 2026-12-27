@@ -7,7 +7,7 @@
 - **Appetite:** One function, `refund(order_id, amount)`, in `orders.py`, and its tests.
 - **Out of bounds:** none.
 
-## 3. Global Invariants
+## 2. Invariants
 
 ### INV-G1 — The work stays within the Appetite
 
@@ -19,7 +19,7 @@ Evidence: Inspect the named artifacts and execute the checks stated in the claim
 
 Judgment gate.
 
-## 6. Deliverables
+## 3. Deliverables
 
 ### Deliverable 1: `refund`
 

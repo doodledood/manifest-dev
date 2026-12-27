@@ -193,24 +193,38 @@ entry followed, or that none applied.
 DIRECTION_DECIDE = """
 **The project's direction.** What the project's people have set down outranks this skill's general
 standards: the rules its context file states, the principles skills that file points to, its
-decision records, its North Star, and any confirmed goal saved for a page or feature the work
-touches. Before the first call, load the principles skill for each area the work touches, whatever
-its pointer line says about when, and find the decision records and any saved goal that bears on
-the work (in its recipe, product spec, design doc or `docs/goals/`); load more as the work reaches
-other areas. At each call, find the line that covers it — its words and reason reach the case, and
-its yield does not hold — and follow it unless a person with authority over it chose the departure:
-named the line or set it aside, or a record or delegation names it. A call a covering line settles
-is decided, not asked. A decision record holds while its reasons do, and only its holder, or a
-delegation from them, sets aside one a person holds. A held record binds its reason and the
-trade-off it settled, not a specific it names only as one way to meet them: a run may change that
-specific while the reason holds, naming the record and the reason it kept, unless a person plainly
-chose it; a rejection or a `Strategy` record binds whole. A North Star line that would cut an
-option goes to a person where one is present and is followed, its challenge raised, where none is.
-A goal saved in a document written for the project's makers counts as confirmed unless marked
-unconfirmed; a confirmed saved goal changes only on a person's yes to its exact text (or their yes
-to retiring the whole page or feature), while an unconfirmed one is a guess, not a covering line,
-and the next session with a person working on it asks whether to confirm or revise it. A line that
-does not cover the case decides nothing. When a person waiting on your reply asks for what a
+decision records, its North Star, and any lasting feature spec (`## Goal`, `## What must hold`,
+`## Non-goals`) saved for a page or feature the work touches. Before the first call, load the
+principles skill for each area the work touches, whatever its pointer line says about when, and
+find the decision records and any saved feature spec that bears on the work (in its recipe, product
+spec, design doc or `docs/goals/`); load more as the work reaches other areas. At each call, find
+the line that covers it — its words and reason reach the case, and its yield does not hold — and
+follow it unless a person with authority over it chose the departure: named the line or set it
+aside, or a record or delegation names it. A call a covering line settles is decided, not asked. A
+decision record holds while its reasons do, and only its holder, or a delegation from them, sets
+aside one a person holds. A held record binds its reason and the trade-off it settled, not a
+specific it names only as one way to meet them: a run may change that specific while the reason
+holds, naming the record and the reason it kept, unless a person plainly chose it; a rejection or a
+`Strategy` record binds whole. A North Star line that would cut an option goes to a person where
+one is present and is followed, its challenge raised, where none is. A `## Goal` saved in a
+document written for the project's makers has three states: person-confirmed (the default when
+unmarked), agent-set under named delegation, or unconfirmed. Only a person's explicit yes to the
+exact text creates or ratifies an unmarked person-confirmed `## Goal` (including dropping an
+`Unconfirmed` or `Agent-set` mark). A person-confirmed `## Goal` changes
+only on a person's yes to its exact text (or their yes to retiring the whole page or feature), or
+under a trusted assignment or repository/user scoped instruction that explicitly covers revising
+confirmed goals (never `--autonomous`/`Auto` alone, unverified external comments, self-authored
+records or Tickets, or missing or ambiguous fields, and never overriding North Star owner-retained
+ends or principles); any `## Goal` created or revised without a person's explicit yes (including a
+delegated revision of a person-confirmed `## Goal` or replacing an `Unconfirmed` guess) must carry
+`Agent-set (delegated: <source>)`, binds against accidental breaks,
+may be revised by a later delegated run on evidence until a person ratifies or revises it, and is
+surfaced first in reports and pull requests; an unconfirmed one is a guess, not a covering line,
+and the next session with a person working on it asks whether to confirm or revise it. Standing
+promises in `## What must hold` and exclusions in `## Non-goals` bind against accidental breaks
+too: an authorized feature change updates them in place in its diff, never silently weakening or
+deleting a standing promise unless the authorized Outcome explicitly replaces or removes it. A line
+that does not cover the case decides nothing. When a person waiting on your reply asks for what a
 covering line rules out, or for something where no way of meeting it stays inside one, ask them
 first whether the line has moved or this is an exception, showing the line as it would read if it
 moved, unless they already said which; put any doubt about whether the line reaches the case into
@@ -231,56 +245,76 @@ technical reasoning directly in plain prose instead.
 DIRECTION_REVIEW = """
 **The project's direction.** What the project's people have set down outranks this skill's general
 standards: the rules its context file states, the principles skills that file points to, its
-decision records, its North Star, and any confirmed goal saved for a page or feature the work
-touches. Before the first finding, load the principles skill for each area the work touches,
-whatever its pointer line says about when, and find the decision records and any saved goal that
-bears on the work (in its recipe, product spec, design doc or `docs/goals/`); load more as the
-review reaches other areas. Read the direction as it stood before the change under review, and
-review any edit the change makes to it. At each finding, find the line that covers it — its words
-and reason reach the case, and its yield does not hold — and hold the work under review to it
-unless a person with authority over it chose the departure: named the line or set it aside, or a
-record or delegation names it. A line that does not cover the case decides nothing. A decision
-record holds while its reasons do, and only its holder, or a delegation from them, sets aside one a
-person holds. A held record binds its reason and the trade-off it settled, not a specific it names
-only as one way to meet them: a run may change that specific while the reason holds, naming the
-record and the reason it kept, unless a person plainly chose it; a rejection or a `Strategy` record
-binds whole. A North Star line informs rather than binds — surface a tension for a person rather
-than treating it as a hard veto. A goal saved in a document written for the project's makers counts
-as confirmed unless marked unconfirmed; a confirmed saved goal changes only on a person's yes to
-its exact text (or their yes to retiring the whole page or feature), while an unconfirmed one is a
-guess, not a covering line. Wherever findings are reported, one that rests on a line names its
-handle or quote, where it lives, and the specific choice it changed, citing only lines read in this
-session. Where a `personal-<area>-principles` skill is available, or this run has found this
-repository's private surfaces — its recorded mode under `~/.manifest-dev/projects/` is `private`,
-or a line in the user's context file names them — read *Personal and private direction* in
-`setup-project`'s `PRIVATE_SURFACES.md` before using either. Any review or output targeting a pull
-request (including the author's own) or another shared or public channel — PR comments and
-descriptions, commits, shared Tickets, Slack, or status pages — enforces only repository-committed
-direction and never cites personal principles, private per-repo surfaces, or local home-directory
-paths in any form; state technical reasoning directly in plain prose instead.
+decision records, its North Star, and any lasting feature spec (`## Goal`, `## What must hold`,
+`## Non-goals`) saved for a page or feature the work touches. Before the first finding, load the
+principles skill for each area the work touches, whatever its pointer line says about when, and
+find the decision records and any saved feature spec that bears on the work (in its recipe, product
+spec, design doc or `docs/goals/`); load more as the review reaches other areas. Read the direction
+as it stood before the change under review, and review any edit the change makes to it. At each
+finding, find the line that covers it — its words and reason reach the case, and its yield does not
+hold — and hold the work under review to it unless a person with authority over it chose the
+departure: named the line or set it aside, or a record or delegation names it. A line that does not
+cover the case decides nothing. A decision record holds while its reasons do, and only its holder,
+or a delegation from them, sets aside one a person holds. A held record binds its reason and the
+trade-off it settled, not a specific it names only as one way to meet them: a run may change that
+specific while the reason holds, naming the record and the reason it kept, unless a person plainly
+chose it; a rejection or a `Strategy` record binds whole. A North Star line informs rather than
+binds — surface a tension for a person rather than treating it as a hard veto. A `## Goal` saved in
+a document written for the project's makers has three states: person-confirmed (the default when
+unmarked), agent-set under named delegation, or unconfirmed. Only a person's explicit yes to the
+exact text creates or ratifies an unmarked person-confirmed `## Goal` (including dropping an
+`Unconfirmed` or `Agent-set` mark). A person-confirmed `## Goal` changes
+only on a person's yes to its exact text (or their yes to retiring the whole page or feature), or
+under a trusted assignment or repository/user scoped instruction that explicitly covers revising
+confirmed goals (never `--autonomous`/`Auto` alone, unverified external comments, self-authored
+records or Tickets, or missing or ambiguous fields, and never overriding North Star owner-retained
+ends or principles); any `## Goal` created or revised without a person's explicit yes (including a
+delegated revision of a person-confirmed `## Goal` or replacing an `Unconfirmed` guess) must carry
+`Agent-set (delegated: <source>)`, binds against accidental breaks,
+and may be revised only by a later delegated run on evidence until ratified; an unconfirmed one is a
+guess, not a covering line. Standing promises in `## What must hold` and exclusions in
+`## Non-goals` bind against accidental breaks and may not be silently weakened or deleted unless
+the authorized Outcome explicitly replaces or removes them. Wherever findings are reported, one
+that rests on a line names its handle or quote, where it lives, and the specific choice it changed,
+citing only lines read in this session. Where a `personal-<area>-principles` skill is available, or
+this run has found this repository's private surfaces — its recorded mode under
+`~/.manifest-dev/projects/` is `private`, or a line in the user's context file names them — read
+*Personal and private direction* in `setup-project`'s `PRIVATE_SURFACES.md` before using either.
+Any review or output targeting a pull request (including the author's own) or another shared or
+public channel — PR comments and descriptions, commits, shared Tickets, Slack, or status pages —
+enforces only repository-committed direction and never cites personal principles, private per-repo
+surfaces, or local home-directory paths in any form; state technical reasoning directly in plain
+prose instead.
 """
 
 DIRECTION_TERMINAL_OR_HELPER = """
 **The project's direction.** What the project's people have set down outranks this skill's general
 standards: apply the project direction the caller supplies (or that is already in context) —
-context-file rules, principles skills, decision records, North Star, and confirmed saved page or
-feature goals — without re-loading files the caller already gathered or starting an interactive
-ask-and-wait loop. A line covers a call or finding only when its words and reason reach the case
-and its yield does not hold, unless a person with authority over it chose the departure; a line
-that does not cover the case decides nothing. A decision record holds while its reasons do, and
-only its holder, or a delegation from them, sets aside one a person holds. A held record binds its
-reason and the trade-off it settled, not a specific it names only as one way to meet them: a run
-may change that specific while the reason holds, naming the record and the reason it kept, unless a
-person plainly chose it; a rejection or a `Strategy` record binds whole. A North Star line informs
-rather than binds — surface a tension for a person rather than treating it as a hard veto. A
-confirmed saved goal changes only on a person's yes to its exact text (an unconfirmed one stays a
-non-covering guess). Wherever calls, conflicts, or findings are reported, one that rests on a line
-names its handle or quote, where it lives, and the specific choice it changed, citing only lines
-read in this session. Any review or output targeting a pull request (including the author's own) or
-another shared or public channel — PR comments and descriptions, commits, shared Tickets, Slack, or
-status pages — enforces only repository-committed direction and never cites personal principles,
-private per-repo surfaces, or local home-directory paths in any form; state technical reasoning
-directly in plain prose instead.
+context-file rules, principles skills, decision records, North Star, and saved page or feature
+specs (`## Goal`, `## What must hold`, `## Non-goals`) — without re-loading files the caller
+already gathered or starting an interactive ask-and-wait loop. A line covers a call or finding only
+when its words and reason reach the case and its yield does not hold, unless a person with
+authority over it chose the departure; a line that does not cover the case decides nothing. A
+decision record holds while its reasons do, and only its holder, or a delegation from them, sets
+aside one a person holds. A held record binds its reason and the trade-off it settled, not a
+specific it names only as one way to meet them: a run may change that specific while the reason
+holds, naming the record and the reason it kept, unless a person plainly chose it; a rejection or a
+`Strategy` record binds whole. A North Star line informs rather than binds — surface a tension for
+a person rather than treating it as a hard veto. Only a person's explicit yes to the exact text creates or ratifies an unmarked
+person-confirmed `## Goal` (including dropping an `Unconfirmed` or `Agent-set` mark). A
+person-confirmed `## Goal` changes only on a person's yes to its exact text (or retiring the page
+or feature) or an explicit trusted delegation covering confirmed goals (any `## Goal` created or
+revised without a person's explicit yes must carry `Agent-set (delegated: <source>)`); an
+agent-set `## Goal` under named delegation binds against accidental
+breaks until ratified and is surfaced first in reports and pull requests; an unconfirmed one stays
+a non-covering guess; and `## What must hold` / `## Non-goals` bind against unchosen breaks or
+silent weakening. Wherever calls, conflicts, or findings are reported, one that rests on a line names
+its handle or quote, where it lives, and the specific choice it changed, citing only lines read in
+this session. Any review or output targeting a pull request (including the author's own) or another
+shared or public channel — PR comments and descriptions, commits, shared Tickets, Slack, or status
+pages — enforces only repository-committed direction and never cites personal principles, private
+per-repo surfaces, or local home-directory paths in any form; state technical reasoning directly in
+plain prose instead.
 """
 
 DIRECTION_BLOCKS = (
@@ -295,53 +329,96 @@ DIRECTION_MARKER = "**The project's direction.**"
 # Holds docs/adr/20261224-page-and-feature-goals-persist-in-one-lasting-home-and-govern-later-changes.md
 # and docs/adr/20261225-role-scoped-direction-blocks-and-disclosed-saved-goals.md.
 SAVED_GOAL_TRIGGER = """
-**Saved page or feature goals.** When this work creates, reworks, adds to, or removes a
+**Saved page or feature specs.** When this work creates, reworks, adds to, or removes a
 user-facing page or feature — screen or screenless, such as a command or email — read this skill's
-`references/SAVED_GOAL.md` before designing or encoding for the one-home, work-kind, and
-confirmation rules. Stay quiet and do not read it on a bug fix, a wording or spacing tweak, a
-refactor, a disposable draft or throwaway work, a session with no project, or a project with
-nothing people use; never backfill untouched pages or features.
+`references/SAVED_GOAL.md` before designing or encoding for the one-home, `## Goal` /
+`## What must hold` / `## Non-goals`, work-kind, delegation, and confirmation rules. Stay quiet
+and do not read it on a bug fix, a wording or spacing tweak, a refactor, a disposable draft or
+throwaway work, a session with no project, or a project with nothing people use; never backfill
+untouched pages or features.
 """
 
 # What a user-facing page or feature is for outlives the individual piece of work.
 # Lives in standalone `references/SAVED_GOAL.md` inside figure-out, define, and design.
 SAVED_GOAL = """
 **What a page or feature is for outlives the work.** For a user-facing page or feature — screen or
-screenless, such as a command or email — once its goal is settled (who it serves, what they come
-away with, what the project gets, what counts as failing and which aim wins when aims pull apart;
-never current layout, placement or internal wiring), it lives in one lasting plain-file home that
-helps readers with or without manifest-dev and survives after this work's own files are gone:
+screenless, such as a command or email — its lasting plain-language feature spec lives in one
+plain-file home that helps readers with or without manifest-dev and survives after this work's own
+files are gone:
+- **`## Goal`** — who it serves, what they come away with, what the project gets, what counts as
+  failing, and which aim wins when aims pull apart (never current layout, placement, or internal
+  wiring).
+- **`## What must hold`** *(optional, concise)* — concrete standing user-observable promises
+  tracing to authorized outcomes (never internal wiring, layout coordinates, unit-test mirrors, or
+  agent-invented working bars).
+- **`## Non-goals`** *(optional, concise)* — explicit standing exclusions that keep later changes
+  from drifting into out-of-bounds behavior.
+In a verification recipe, these sit above `## How a user reaches it` (entry points only) and
+`## Scenarios`.
+
+Keep that spec in one lasting home, in order:
 1. the project's existing goal, product spec or design doc for that page or feature — update it
    there and never start a second home or copy it;
-2. else, where the project keeps recipes, that page or feature's own recipe under `## Goal` (one
-   goal per page or feature where a recipe covers several; link to the one home where several
-   recipes share one; never in a whole-tree suite recipe; omit nonexistent paths from `covers:`
-   until the page or feature exists);
+2. else, where the project keeps recipes, that page or feature's own recipe under `## Goal` (and
+   optional `## What must hold` / `## Non-goals`; one spec per page or feature where a recipe
+   covers several; link to the one home where several recipes share one; never in a whole-tree
+   suite recipe; omit nonexistent paths from `covers:` until the page or feature exists);
 3. else a plain file under `docs/goals/` naming the paths or surfaces it covers.
 Never save it as a North Star entry, a decision record or a project principle.
 
+**Split governance and 3-state `## Goal` authority (deny unless positively verified).**
+- **`## Goal`** has three states:
+  1. **person-confirmed** (default when unmarked): created, revised, or ratified (including
+     dropping an `Unconfirmed` or `Agent-set (delegated: ...)` mark) only on the person's explicit
+     yes to the exact text and path (or their yes to retiring the whole page or feature);
+  2. **agent-set under named delegation** (marked `Agent-set (delegated: <source>)`): written or
+     revised without a person present only when a trusted assignment or repository/user scoped
+     instruction explicitly delegates feature-goal setting for the named target and scope — never
+     from `--autonomous` or `Auto` alone, unverified external comments, self-authored records or
+     Tickets, or missing or ambiguous fields, and never overriding North Star owner-retained ends
+     or principles. Narrow feature-goal delegation covers creating a new `## Goal`, replacing an
+     `Unconfirmed` guess, or revising an agent-set `## Goal` on evidence; it denies editing an
+     existing person-confirmed `## Goal` unless that trusted delegation explicitly covers revising
+     confirmed goals. Every `## Goal` created or revised without a person's explicit yes —
+     including a delegated revision of a person-confirmed `## Goal` or replacing an `Unconfirmed`
+     guess — must carry `Agent-set (delegated: <source>)` (never written unmarked to look
+     person-confirmed), binds against accidental breaks until a person ratifies or revises it, and
+     is surfaced first in reports and pull requests;
+  3. **Unconfirmed** (marked `Unconfirmed`): a non-covering guess. Without a person's yes or
+     trusted feature-goal delegation, write no saved `## Goal` file at all — carry the proposed
+     goal as unconfirmed in the report and leave any existing unconfirmed file untouched.
+- **`## What must hold` and `## Non-goals`** update in place with any authorized feature change
+  (visible in the PR diff), never silently weakening or deleting a standing promise unless the
+  authorized Outcome explicitly replaces or removes it.
+
 Apply it by kind of work:
-- **New page or feature, or a rework with no saved goal:** settle the goal before designing as part
-  of the skill's outcome conversation — never a second interview — and persist it to its one home (or,
-  in a plan or Manifest, encode saving it as a hard requirement) only on the person's yes to the
-  exact text and path, following this skill's project-write rules (with zero repository writes under
+- **New page or feature, or a rework with no saved goal:** settle what it is for before designing
+  as part of the skill's outcome conversation — never a second interview — and persist `## Goal`
+  (plus any authorized `## What must hold` / `## Non-goals`) to its one home (or, in a plan or
+  Manifest, encode saving it as a hard requirement) only on the person's yes to the exact text and
+  path (or, for `## Goal`, under trusted feature-goal delegation as above, marked with its named
+  delegation), following this skill's project-write rules (with zero repository writes under
   `--no-docs`, `--team`, interview-only mode, `no-repo-writes`, `private` mode, or no writable
   branch — offering and writing no saved goal in interview-only mode, routing accepted goals to the
-  private store in `private` mode when no committed repository goal covers the surface, and carrying
-  the exact text and path in the report otherwise; with nobody there, write no saved goal file at
-  all — carry the proposed goal as unconfirmed in the report and leave any existing unconfirmed file
-  marked unconfirmed).
-- **Rework with a saved goal:** start from the saved goal and ask at most whether it still holds;
+  private store in `private` mode when no committed repository spec covers the surface and never
+  editing committed repository files in `private` mode even with a person's yes or delegation, and
+  carrying the exact text and path in the report otherwise; with nobody there and no trusted
+  feature-goal delegation, write no saved goal file at all — carry the proposed goal as unconfirmed
+  in the report and leave any existing unconfirmed file marked unconfirmed).
+- **Rework with a saved goal:** start from the saved spec (`## Goal`, `## What must hold`,
+  `## Non-goals`) and ask at most whether `## Goal` still holds; update `## What must hold` /
+  `## Non-goals` in place for authorized changes without silently weakening surviving promises;
   name each thing people have today that the rework removes, hides or moves out of the way and what
   they lose.
-- **Addition:** where a goal is saved, state which part of it the addition serves and ask nothing
-  about the goal unless the request conflicts with it; where none is saved, state that no saved goal
+- **Addition:** where a spec is saved, state which part of it the addition serves, update
+  `## What must hold` / `## Non-goals` in place for authorized additions, and ask nothing about
+  `## Goal` unless the request conflicts with it; where none is saved, state that no saved goal
   exists and go on without waiting for one.
-- **Removal:** state what the saved goal loses.
+- **Removal:** state what the saved spec (`## Goal` and `## What must hold`) loses.
 
-Stay quiet — ask, write and add nothing about saved goals — on a bug fix, a wording or spacing
-tweak, a refactor, a disposable draft or throwaway work, a session with no project, or a project
-with nothing people use; never backfill untouched pages or features.
+Stay quiet — ask, write and add nothing about saved feature specs — on a bug fix, a wording or
+spacing tweak, a refactor, a disposable draft or throwaway work, a session with no project, or a
+project with nothing people use; never backfill untouched pages or features.
 """
 
 # Every skill a marketplace plugin ships, as `claude-plugins/<plugin>/skills/<name>`; the plugin
@@ -459,7 +536,7 @@ BLOCKS: dict[str, tuple[str, str, frozenset[str]]] = {
     ),
     "saved-goal-trigger": (
         SAVED_GOAL_TRIGGER,
-        "**Saved page or feature goals.**",
+        "**Saved page or feature specs.**",
         frozenset(
             {
                 f"{SKILLS}/figure-out/SKILL.md",
