@@ -104,8 +104,8 @@ that is very different and that they would be glad of. A line that turns that wo
 also when it reads like a feeling or a result: *it should feel like a conversation* turns away a
 plain page where everybody finds the answer at once, and *nobody leaves without the answer* does
 not. Where work they would turn down still passes, sharpen the outcome, and never close the gap with
-a way. What they asked to have made, a wish of their own, a limit, an approval and a choice they
-keep are theirs, and no ways.
+a way. The thing they want made, a wish of their own, a limit, an approval and a choice they keep are
+theirs, and no ways; a feature or a method named inside that thing can still be one.
 
 **A way binds only where they keep it.** One that only you brought in, such as an option in a
 question, a guess or a detail of a draft, binds nobody, and picking it from your options makes it
@@ -114,19 +114,19 @@ Where doing what they ask, as they ask it, already gives them what should come o
 little more than that needs, as with most small requests, do it and raise nothing. Elsewhere,
 however clear the aim and the limits are, name the ways that much rests on, together and once,
 before they bind:
-- one with no reason given, or that works against what they want;
+- a feature or a method with no reason given, or one that works against what they want;
 - a line that could be a wish or a way;
 - one from an earlier goal, plan or spec that this work would bind again, with nothing to show that
   they keep it.
 
 Say what each seems to be for, what it costs, what they would get without it, that fixing it takes
-freedom from whoever does the work, and that you would leave it open. Then listen. What they keep is done, marked as theirs, and
-never raised again, by this run or a later one. What they let go stops binding, in the saved text
-too, and what it was for joins the outcome once they confirm it. Until they answer, and with nobody
-there, what was required stays required, and your report names these first. Every other way is yours
-to settle from what it is for, the evidence and craft; name the debatable ones, so a word changes
-any. All this holds for whatever you write or hand on: a read, a goal, a plan, a saved spec, a
-record, a preference.
+freedom from whoever does the work, and that you would leave it open. Then listen. What they keep is
+done, marked as theirs, and never raised again, by this run or a later one. What they let go stops
+binding, in the saved text too where this run may change it, and what it was for joins the outcome
+once they confirm it. Until they answer, and with nobody there, what was required stays required,
+and your report names these first. Every other way is yours to settle from what it is for, the
+evidence and craft; name the debatable ones, so a word changes any. All this holds for whatever you
+write or hand on: a read, a goal, a plan, a saved spec, a record, a preference.
 
 People leave most of the outcome unsaid. Draw out what is open and would change the work, in order:
 1. **What they know and have not said.** What would make the result a great success and not merely
