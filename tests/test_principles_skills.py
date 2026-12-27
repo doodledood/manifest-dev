@@ -617,16 +617,16 @@ def _codex_skill(plugin: str, *parts: str) -> Path:
 
 
 def test_figure_out_bounds_cold_principles_critique_with_exemptions_and_exit() -> None:
-    """figure-out settles unspoken operating bounds early, widens its bounded cold principles
-    critique into a joint assumptions-and-principles check with split exemptions (skipping
-    fresh-context spawns on no-principles projects without a self-graded label), blocks
+    """figure-out settles unspoken operating bounds early, unifies its pre-read cold check
+    (assumptions, covering principles, conclusion-stripped re-derivation, and answer-stripped
+    user's-call classification) into one fresh-context pass with split exemptions, blocks
     unattended principle self-waiver, emits a conditional Assumptions & bounds block, and keeps
-    single-reshape exit, collision stop, conclusion-stripped re-derivation sequence, and
-    personal-principles silent yield intact.
+    single-reshape exit, collision stop, and personal-principles silent yield intact.
 
     Holds docs/adr/20261215-bounded-cold-principles-critique-and-checkable-gates-surfaces-v40.md,
     docs/adr/20261217-starter-principles-coherence-triggers-and-method-cleanup-surfaces-v43.md,
-    and docs/adr/20261221-figure-out-attacks-unspoken-assumptions-and-records-operating-bounds.md.
+    docs/adr/20261221-figure-out-attacks-unspoken-assumptions-and-records-operating-bounds.md,
+    and docs/adr/20261227-simplify-figure-out-to-root-outcomes-unified-cold-check-and-lazy-docs.md.
     """
     for path in (
         SKILLS / "figure-out" / "SKILL.md",
@@ -637,17 +637,21 @@ def test_figure_out_bounds_cold_principles_critique_with_exemptions_and_exit() -
         for clause in (
             "if unspoken operating bounds or obligations would add major machinery or trigger a rule or gate, settle that envelope as a parent crux before designing (never assuming heavy defaults or dumping a checklist) and design inside it rather than importing machinery for unmet rule conditions.",
             "add a compact `Assumptions & bounds` block after the before-and-after (and any reported decision records and user's calls): separate those settled bounds and exclusions (citing user ruling or verified yield evidence; never letting an unattended inferred exclusion waive a covering principle) from unverified assumptions outside user's calls, skipping verified facts already in the read and empty routine blocks. A read that implies making nothing carries neither.",
-            "Before presenting or settling any substantive proposal, decision, plan, or read — attended or unattended — challenge its load-bearing assumptions, those beneath the goals it is judged by included, and, where loaded principles skills (`../setup-project/references/PRINCIPLES_SKILLS.md`) bear on consequential choices, test the concrete proposal against those skills together in one cold critique.",
-            "Skip on small, local, reversible calls, factual lookups, sessions with no project (see *Modes and what loads*), and disposable reaction drafts; in projects with no applicable principles skills, skip the fresh-context spawn and run the assumptions check inline without a self-graded label.",
-            "from a fresh context that did not author it (handing it the problem, settled bounds and exclusions, gathered evidence, proposal, and loaded skills without author persuasion, so it spot-checks only unverified premises",
+            "Before presenting or settling any substantive, principle-bearing, or load-bearing proposal, decision, plan, or read — attended or unattended — test it so self-anchoring cannot hide a flaw",
+            "Skip completely on small, local, reversible calls, factual lookups, and disposable reaction drafts.",
+            "Sessions with no project (see *Modes and what loads*) skip project-principles checking and skip the fresh-context spawn on cheap-to-reverse reads, while load-bearing reads still run the unified cold fresh-context check even with no project.",
+            "without a self-graded label in attended runs; `--autonomous` follows `references/autonomous.md`'s one-line self-graded disclosure on cheap-to-reverse reads",
+            "run **one** unified cold check in a fresh context that did not author it (never stacking separate redundant fresh-context passes or re-running re-derivation after the check settles)",
+            "**Load-bearing / `--autonomous` blind path**",
+            "never your conclusion, drafted proposal, or chosen answers",
+            "**Interactive concrete-proposal path**",
             "state that the check was self-graded",
-            "When two loaded principles genuinely collide and no shape satisfies both — whether evident before drafting a concrete proposal or surfaced by the critique — stop iterating without spending a fresh critique on an unwritten proposal and surface the trade-off naming both lines",
-            "Check for unverified assumptions, missing `Not owed / out of bounds` exclusions, or over-applied rules and unrequested machinery pulled in despite settled bounds leaving a rule's conditions unmet (record the boundary assumption and overturn condition instead, while never letting an unattended inferred exclusion waive a covering project principle whose conditions hold without verified yield evidence).",
+            "When two loaded principles genuinely collide and no shape satisfies both — whether evident before drafting a concrete proposal or surfaced by the check — stop iterating without spending a fresh critique on an unwritten proposal and surface the trade-off naming both lines",
+            "while never letting an unattended inferred exclusion waive a covering project principle whose conditions hold without verified yield evidence",
             "checking only the revised parts against their findings and then stopping",
             "only a structural reshape introducing a shape no cold look has seen gets one further cold look on the same path",
             "if structural gaps or departures still remain afterward instead of settling cleanly into local fixes, stop reshaping and surface the competing shapes and unresolved trade-offs",
             "personal principle disagreeing with a repository rule yields silently rather than becoming a conflict",
-            "When independent re-derivation below also runs, keep re-derivation conclusion-stripped (handing it the question, gathered evidence, and loaded principles skills), absorb any divergence into the read, and run this joint proposal critique at most once afterward only if consequential proposal choices or load-bearing assumptions remain untested — never re-running re-derivation after the critique settles.",
         ):
             assert clause in text, f"{where} lost {clause!r}"
         assert "projectless sessions" not in text, where

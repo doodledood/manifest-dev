@@ -1,7 +1,7 @@
 # ADR: figure-out and define ask through the host's question capability by default
 
 ## Status
-Accepted
+Accepted; amended by 20261227-simplify-figure-out-to-root-outcomes-unified-cold-check-and-lazy-docs: keeps the host question-selection default unchanged while replacing literal `one ask per turn` plain-text micromanagement in `figure-out/SKILL.md` with concise, easy-to-scan root-first asks (or compact independent outcome asks in an outcome interview round) whose answers change what comes next
 
 ## Area
 define / figure-out
