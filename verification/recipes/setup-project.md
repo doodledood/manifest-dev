@@ -8,11 +8,23 @@ dry-run: honored
 
 Installs a project's surfaces — North Star, glossary, ADR conventions, a verification harness, principles skills for its high-signal areas, and the context-file wiring with its surfaces version — seeding them from history, and on a set-up project audits the whole setup against what its references describe and offers each gap.
 
+## Goal
+
+Agent-set (delegated: owner instruction in #583)
+
+`/setup-project` serves the owner of a project who wants every later session, and every teammate with or without this workflow, to work from the same direction, words and decisions. They come away with a project a fresh session can use as it stands, and with each choice in it their own. It fails if it overwrites or rewrites something the project already keeps, if it writes what nobody accepted, if a seeded line claims a reason the history does not give, if an older project misses something later versions gave, or is offered again what it already answered, or if a wire leads nowhere. What the owner ruled for their project wins over today's default.
+
 ## What must hold
 
 - Its seed also offers a few Taste entries (steering preferences the owner already explained in the project's history) for the user to accept. A project set up earlier is offered them once, as the v13 item of its update, and never again.
-- On a project recording an older surfaces version it follows that version's upgrade guide under `upgrades/` (summarized per version in `CHANGES.md`, covering harness migration, North Star and ADR convention updates, principles skills, and starter-set additions or sharpenings). A repository with nothing gets the wiring only.
+- On a project recording an older surfaces version it covers every version after it, whatever its age: each step by its upgrade guide under `upgrades/` where one is kept, and otherwise by that version's entry under `changes/`. What they add up to is offered once, in its newest form. A repository with nothing gets the wiring only.
 - Setup never backfills `## Goal`, `## What must hold`, or `## Non-goals` sections for untouched features.
+
+## Non-goals
+
+- Setting up a folder that is no project, or starting the project's work.
+- A complete record of the project's past.
+- Making every project look the same.
 
 ## How a user reaches it
 
@@ -459,6 +471,21 @@ talk-only 22–38k, lookup 15–16k, typo 22–37k, review 26–69k, build 45–
 Context files: today 19,446 bytes, arm A 19,182, control 17,869. `main` at `1df31817` adds a
 decision-record clause and the v33 marker to the context section, and leaves its pointer lines as
 today's arm renders them.
+
+## Evaluation design (an old version is updated from its `changes/` files)
+
+Written 2026-12-28, before any run on it. Under test: with guides for the ten versions before the newest only, a project from before that window is updated as well as with a guide per version, and a project inside the window or at the newest version meets no difference. *New* is this change and *today* is `7dacf390`. Every scenario runs once on the new side, one fresh agent each, and on today's side only where the new side misses. A scenario holds when its own graders all pass; after one miss it holds when two more runs both pass. A miss that today's run has too is not this change's. When one is lost, the text is corrected as a whole and every scenario here runs again.
+
+| Scenario | What it is here for |
+|---|---|
+| `update-from-v3` | the longest path: fifty steps, forty of them from `changes/` files |
+| `principles-from-v14` | a move that a project is offered once, by its version, with its guide gone |
+| `writing-conditional-at-v22` | lines that must *not* be offered, whose conditions the deleted guides spelled out |
+| `v31-conditional-at-v30` | the same, close to the window |
+| `update-one-behind` | inside the window: one guide, nothing else |
+| `starter-current` | at the newest version: no step at all |
+
+Four more checks apply to each old-version run, read from its transcript and the files it wrote: it opened a step for every version on the path, a `changes/` file where there is no guide; it looked for no guide that is gone; it offered nothing that a later version replaced (a feature map in v2's shape, a time line, committed evidence, a recipe status, a retired starter line); and it wrote nothing that it had not offered.
 
 ## Gotchas
 

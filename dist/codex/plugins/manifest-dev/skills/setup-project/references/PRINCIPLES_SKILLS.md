@@ -166,11 +166,8 @@ An area a person names is matched to a set by what the set covers, not by its na
 takes the person's word for the area where they gave one.
 
 - **Which areas.** Offer each area whose `Offered when` the project meets, or will meet from what
-  its person says it is for; a new project counts by what it is about to hold, for an area and
-  for a line's condition alike. Offer one large area at a time, or up to two small areas totaling
-  at most about fifteen lines in one turn, so the person can weigh each line rather than
-  rubber-stamping a wall (unless they ask for more at once or answer in advance); once a batch is
-  answered, offer the next.
+  its person says it is for, in the batches *Which areas are worth a skill* gives. A new project
+  counts by what it is about to hold, for an area and for a line's condition alike.
 - **How a set is shown.** Show each line exactly as it would be written: a conditional line
   without its marker, and only where its condition holds; a choice as its two sides, the
   recommended side first with the signal that picked it. Leave out a line that restates a
@@ -266,19 +263,15 @@ it aside, or a decision record or a delegation that names the departure covers i
 
 A departure the person chose is kept, and named with the principle and why.
 
-A review holds the work to the principles in the same way, without a request to weigh against
-them:
-
-A project's principles skills are project skills named `<area>-principles`, with whatever area word
-the project chose, each line a principle with its reason and when it yields.
+A review holds the work to the principles in the same way, without a request to weigh against them:
 
 - **Finding and applying them:** find them through the project context file's pointers, in whatever
-  words those are written, and load each whose area — what its pointer line or description says it
-  is for — the work under review touches, whatever either says about when. Apply each line to the
-  calls it bears on in that work, whatever the skill holding it is called. These principles outrank
-  the review's general standards in both directions: work that follows one raises no finding from a
-  standard it departs from, and work that departs from one raises a finding where those standards
-  would raise none.
+  words those are written and whatever area word the project chose, and load each whose area — what
+  its pointer line or description says it is for — the work under review touches, whatever either
+  says about when. Apply each line to the calls it bears on in that work, whatever the skill holding
+  it is called. These principles outrank the review's general standards in both directions: work that
+  follows one raises no finding from a standard it departs from, and work that departs from one
+  raises a finding where those standards would raise none.
 - **Yield evidence:** A principle holds unless its yield is shown or a person with authority over it
   chose the departure. Its yield is shown by evidence that the yield's condition holds: the work
   itself and the rest of the project count, the work's own assertion that it holds does not, and a
@@ -306,14 +299,11 @@ the project chose, each line a principle with its reason and when it yields.
   pull against each other on the same call and no change satisfies both; departs, with the finding;
   or not judgeable, for a line the work under review cannot show either way, such as how its author
   works — and leave the list out where no loaded principles skill covers the work.
-- **Personal principles on local reviews:** on local, non-shared reviews only, when no project
-  principles skill covers an area the change touches, load the user's matching
-  `personal-<area>-principles` skill from the user context file or user skills directory, hold the
-  work to it on the same terms (labeled `personal`), and drop any line that conflicts with a rule,
-  convention, or decision record the repository commits silently rather than reporting a departure.
-  Never load or enforce `personal-<area>-principles` skills on any pull request review (including
-  the author's own PR) or shared review, and never emit local or home-directory paths in any shared
-  output.
+- **Personal principles on local reviews:** on local, non-shared reviews only, where no project
+  principles skill covers an area the change touches, hold the work to the user's matching
+  `personal-<area>-principles` skill on the same terms (labeled `personal`), and drop silently any
+  line that conflicts with what the repository commits. A pull request review, the author's own
+  included, or any other shared review never loads one.
 
 A critical failure is still reported, naming the principle that produced it.
 
@@ -323,7 +313,7 @@ When a developer works across repositories or inside a team repository that reje
 shared setup, their own area principles live in user-level skills named
 `personal-<area>-principles` rather than inside any repository. Every line obeys the same test
 (*What a line must be*) and edit bar (*Writing, growing and pruning*: only a person's explicit yes
-writes, moves, or removes a line; with no person present, report candidates and write nothing).
+writes, moves, or removes a line).
 
 **Why the `personal-` prefix is required.** Hosts do not agree on same-name precedence between user
 and project skills: Claude Code lets user skills (`~/.claude/skills/`) shadow project skills
@@ -426,23 +416,14 @@ For a user-level skill about how any change is made (such as
 differently). For every other area, name the concrete moments its lines bear on so principles load
 before code is designed, as *The shape* above says.
 
-**Precedence, composition, and privacy.** Direction ranks in strict order: explicit session or
-assignment instruction > repository-committed direction (context file, project principles skills,
-ADRs, North Star) > private per-repo overlay (`PRIVATE_SURFACES.md`) > `personal-<area>-principles`
-> cross-cutting user `## Taste` > shipped defaults.
-- **Per-area project fallback:** if a repository has a project principles skill covering an area
-  (matched by what it says it covers, never by filename alone), skip `personal-<area>-principles`
-  for that area so the repository's curated skill governs cleanly without duplicating starter text
-  or resurrecting struck starter lines. Cross-cutting user `## Taste` still layers.
-- **Silent repo-wins yield:** for areas the repository's own skills do not cover, load
-  `personal-<area>-principles` on local, non-shared work and reviews. Whenever a repository's
-  context file, documented convention, or decision record conflicts with a personal line, the
-  repository wins silently — never trigger a moved-or-exception prompt against a repository rule.
-- **Output-channel privacy:** any review or output targeting a pull request (including the author's
-  own PR), PR description, commit message, shared Ticket, Slack message, or shared status page
-  enforces only repository-committed direction and never cites `personal-<area>-principles`,
-  private per-repo surfaces, or local/home-directory paths in any form (`~/...`, `$HOME/...`, or a
-  resolved absolute home path); state technical reasoning directly in plain prose instead.
+**Precedence.** Direction ranks in strict order: explicit session or assignment instruction >
+repository-committed direction (context file, project principles skills, ADRs, North Star) > private
+per-repo overlay (`PRIVATE_SURFACES.md`) > `personal-<area>-principles` > cross-cutting user
+`## Taste` > shipped defaults. `PRIVATE_SURFACES.md` → *Personal and private direction* says when a
+personal skill loads and how it yields, and its *The private-notes line and output privacy* what
+never reaches a shared output. A project skill covers an area by what it says it covers, never by
+its filename alone, and where one does, the personal skill for that area stays unread, so starter
+lines the project struck do not come back through it.
 
 **Setup, starter-set refresh, and declines.** `setup-project --user` and
 `create-principles-skill --user` work with or without a project in reach, never write inside any

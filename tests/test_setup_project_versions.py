@@ -429,11 +429,15 @@ def test_a_new_version_replaces_the_one_behind_case_instead_of_adding_one() -> N
 
 GUIDE = re.compile(r"^v(\d+)-to-current\.md$")
 VERSION_NAMED = re.compile(r"\bv(\d+)\b")
+# How many of the newest versions keep a guide of their own. An older version's step is read from
+# its `changes/` file, so the folder stops growing by a file per version.
+GUIDES_KEPT = 10
 
 
 # Holds the decision in docs/adr/20261014-one-verification-harness-per-project.md.
-def test_one_upgrade_guide_per_older_version_each_covering_only_the_next() -> None:
-    # A project follows its own version's guide and then every later one, and setup-project
+# Holds the decision in docs/adr/20261228-only-the-newest-ten-versions-keep-an-upgrade-guide.md.
+def test_the_newest_versions_keep_a_guide_each_covering_only_the_next() -> None:
+    # A project follows its own version's step and then every later one, and setup-project
     # adds up what they offer (SKILL.md -> *The update pass*). So a guide says only what the next
     # version gives a project at its own version: one naming a later version, or recording one,
     # restates a step another guide owns, and a new version would have to edit it.
@@ -441,10 +445,11 @@ def test_one_upgrade_guide_per_older_version_each_covering_only_the_next() -> No
     guides = {
         int(m.group(1)): p for p in UPGRADES.glob("*.md") if (m := GUIDE.match(p.name))
     }
-    assert sorted(guides) == list(range(1, newest)), (
-        f"{UPGRADES.relative_to(REPO_ROOT)} must hold v1-to-current.md … "
-        f"v{newest - 1}-to-current.md and none for v{newest}; found "
-        f"{sorted(p.name for p in guides.values())}"
+    assert sorted(guides) == list(range(newest - GUIDES_KEPT, newest)), (
+        f"{UPGRADES.relative_to(REPO_ROOT)} must hold v{newest - GUIDES_KEPT}-to-current.md … "
+        f"v{newest - 1}-to-current.md and no other version's guide; found "
+        f"{sorted(p.name for p in guides.values())}. Before you delete the oldest, move what only "
+        "it says into the `changes/` file of the version it gives"
     )
     for number, path in guides.items():
         text = path.read_text(encoding="utf-8")
@@ -459,6 +464,18 @@ def test_one_upgrade_guide_per_older_version_each_covering_only_the_next() -> No
             f"{path.relative_to(REPO_ROOT)} records a version; setup-project records the "
             "newest once every guide on the path has an answer"
         )
+
+
+def test_no_setup_text_names_a_version_guide_that_is_gone() -> None:
+    # A step that sends a run to a deleted guide leaves it with nothing to follow.
+    setup = SKILLS / "setup-project"
+    gone = sorted(
+        f"{path.relative_to(REPO_ROOT)}: {name}"
+        for path in setup.rglob("*.md")
+        for name in re.findall(r"\bv\d+-to-current\.md", path.read_text("utf-8"))
+        if not (UPGRADES / name).is_file()
+    )
+    assert not gone, gone
 
 
 def test_shape_guides_load_whatever_version_is_recorded() -> None:
@@ -494,28 +511,23 @@ def test_shape_guides_load_whatever_version_is_recorded() -> None:
     ), "MOVE_TO_HARNESS.md restates its own load trigger; setup-project/SKILL.md owns it"
 
 
-def test_setup_project_follows_every_guide_from_the_recorded_version_on() -> None:
-    # The other half of the rule above: the loading layer walks the whole path and adds the
-    # guides up, so no single guide has to take a project to the newest version.
-    skill = re.sub(
-        r"\s+", " ", (SKILLS / "setup-project" / "SKILL.md").read_text("utf-8")
-    )
+def test_setup_project_follows_every_step_from_the_recorded_version_on() -> None:
+    # The other half of the rule above: the loading layer walks the whole path, an older version's
+    # step included, and adds the steps up, so no single guide has to take a project to the newest
+    # version and a project older than the oldest guide misses none.
+    skill = flat((SKILLS / "setup-project" / "SKILL.md").read_text("utf-8"))
     assert (
-        "`references/upgrades/vN-to-current.md`, then each later `vM-to-current.md`"
-        in skill
-    )
-    update = re.sub(
-        r"\s+", " ", (SKILLS / "setup-project/references/UPDATE.md").read_text("utf-8")
-    )
-    assert "an item a later version replaces is not offered" in update
+        "for vN and each later version vM but the newest, "
+        "`references/upgrades/vM-to-current.md`; where that folder has none, the "
+        "`references/changes/` file of the version after vM"
+    ) in skill
+    update = flat((SETUP / "UPDATE.md").read_text("utf-8"))
+    assert "An item a later version replaces is not offered" in update
+    assert "for an older one its `changes/` file, which is then the guide" in update
 
 
 # A project whose ADR conventions never had the draft rule had nowhere to put v14's
-# sentence, so a run following the v13 guide offered it nothing. The guide offers the
-# rule with the sentence, and the change file states the item standalone.
+# sentence, so a run that read the item as an addition to that rule offered it nothing.
 def test_the_v14_draft_item_reaches_conventions_without_a_draft_rule() -> None:
-    guide = flat((UPGRADES / "v13-to-current.md").read_text())
-    assert "Where the project's conventions have no draft rule" in guide
-    assert "offer that rule with the sentence, as one item" in guide
     change = flat((CHANGES_DIR / "v14.md").read_text())
     assert "The ADR conventions gain, or extend, their rule for drafts" in change

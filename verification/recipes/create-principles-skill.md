@@ -8,6 +8,23 @@ dry-run: honored
 
 Creates or refreshes one area's principles skill — a project skill named `<area>-principles` holding how the project's people want that area's work done — by running figure-out with a brief that points to the method in `setup-project/references/PRINCIPLES_SKILLS.md`.
 
+## Goal
+
+Agent-set (delegated: owner instruction in #583)
+
+`/create-principles-skill` serves someone who keeps correcting the same kind of work and wants later sessions to get it right without them. They come away with a few lines they recognise as their own, each with its reason and when it gives way, that change what a session does next time. It fails if a line is written that they did not accept, if it restates a decision, a check or a fact kept elsewhere, if a guess at their reason is written down as theirs, or if the skill grows a second line where one could be sharper. A few lines that get used win over full coverage.
+
+## What must hold
+
+- The method lives in one place, `setup-project/references/PRINCIPLES_SKILLS.md`; this skill only briefs `figure-out` with it.
+- Every line shown to the person is word for word what is written.
+- One stray correction is no signal: with no area named, it offers only areas whose corrections it can count and source.
+
+## Non-goals
+
+- Settling the project's decisions, or writing rules a check can hold.
+- Writing anything while nobody is there to accept it.
+
 ## How a user reaches it
 
 - `/create-principles-skill [area] [--autonomous] [--no-log]`; with no area it offers the high-signal areas.

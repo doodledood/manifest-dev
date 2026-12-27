@@ -18,6 +18,7 @@ SKILLS = (
 )
 SETUP = SKILLS / "setup-project" / "SKILL.md"
 UPDATE = SKILLS / "setup-project" / "references" / "UPDATE.md"
+COORDINATION = SKILLS / "setup-project" / "references" / "COORDINATION.md"
 AUTONOMOUS = SKILLS / "figure-out" / "references" / "autonomous.md"
 
 
@@ -36,7 +37,12 @@ def test_setup_treats_absence_as_not_an_answer() -> None:
 
 
 def test_setup_asks_retained_decisions_when_a_person_accepts_coordination() -> None:
-    text = _flat(SETUP)
+    # Most setups coordinate nothing, so the step loads only where one does.
+    assert (
+        "Read `references/COORDINATION.md` when the person or the project's instructions mean "
+        "sessions to run the project's Tickets" in _flat(SETUP)
+    )
+    text = _flat(COORDINATION)
     assert "When a person accepts coordination" in text
     assert "ask which decisions they retain" in text
     assert "principle with an example they give, not a closed list" in text

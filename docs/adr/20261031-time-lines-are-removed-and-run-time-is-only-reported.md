@@ -68,7 +68,7 @@ opened debt Tickets about noise. The alarm cost more attention than the creep it
 `test_a_leftover_setting_fails_check_naming_it`, and
 `test_the_shipped_example_harness_carries_no_removed_field`;
 `tests/test_upgrade_removes_time_lines.py`, which runs the v11 setup case's scaffold, applies the
-removals `upgrades/v11-to-current.md` names, and finds no time line left. Whether a run noticed a
+removals `changes/v12.md` names, and finds no time line left. Whether a run noticed a
 slow check and named it stays judgment.
 
 ## Source
