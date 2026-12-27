@@ -369,16 +369,16 @@ def test_ticket_up_preserves_auto_authority_boundary() -> None:
 # Holds the decision in docs/adr/20261205-ticketing-findings-keeps-a-persons-decision-open-on-a-question-ticket-of-its-own.md.
 def test_ticket_up_keeps_a_persons_decision_on_findings_open() -> None:
     text = flat(skill_text(SOURCE_SKILLS, "ticket-up"))
-    assert (
-        "findings an audit or review hands over" in text
-    ), "findings from an audit or review with no source Ticket enter ticket-up"
+    assert "findings an audit or review hands over" in text, (
+        "findings from an audit or review with no source Ticket enter ticket-up"
+    )
     lead, next_lead = (
         "**Findings input.**",
         "**Follow-up input remains distinct",
     )
-    assert (
-        lead in text and next_lead in text
-    ), "the findings rules keep their own paragraphs"
+    assert lead in text and next_lead in text, (
+        "the findings rules keep their own paragraphs"
+    )
     findings = text.split(lead, 1)[1].split(next_lead, 1)[0]
     for clause, why in (
         (
@@ -1030,8 +1030,12 @@ def test_orchestrate_sorts_each_ticket_into_one_category_and_keeps_checking_in()
     )
     # Tickets waiting to land keep the check-ins going.
     assert (
-        "Check in at readiness, on a reply, whenever a run or a landing turn ends, and otherwise every ten minutes "
+        "Check in at readiness, on a reply, whenever a run or a landing turn ends, and otherwise at an interval you choose "
         "while a run is live, an owned pull request remains open, a Ticket in scope waits for a landing turn"
+        in orchestrate
+    )
+    assert (
+        "every ready mark you hold is refreshed well inside the run timeout"
         in orchestrate
     )
     # Collisions are planned around running Tickets too, whoever runs them.
@@ -1355,9 +1359,9 @@ def test_the_launch_count_has_one_rule(root: Path) -> None:
             ("run-ticket", flat(skill_text(root, "run-ticket"))),
             ("STATUS_PAGE.md", flat(orchestrate_text(root, "STATUS_PAGE.md"))),
         ):
-            assert (
-                restated not in text
-            ), f"{name} restates the launch count: {restated!r}"
+            assert restated not in text, (
+                f"{name} restates the launch count: {restated!r}"
+            )
 
 
 # A Ticket automation closed and a person reopened must be takeable again: a claim kept across the
@@ -1593,9 +1597,9 @@ def test_the_grant_and_record_trust_rule_has_one_owner(root: Path) -> None:
     }
     for name, text in readers.items():
         for restated in TRUST_RESTATEMENTS:
-            assert (
-                restated.lower() not in text.lower()
-            ), f"{name} restates: {restated!r}"
+            assert restated.lower() not in text.lower(), (
+                f"{name} restates: {restated!r}"
+            )
     for name in (
         "TICKET_CONVENTION.md",
         "GITHUB_STORE.md",
@@ -1801,9 +1805,9 @@ def test_every_move_names_its_states_and_who_may_make_it(root: Path) -> None:
     for move, cells in rows.items():
         assert len(cells) == 3 and all(cells), f"{move}: a row needs From, Who and Then"
         who = cells[1].lower()
-        assert any(
-            re.search(rf"\b{actor}s?\b", who) for actor in actors
-        ), f"{move}: who may make it names no actor *Transitions* defines: {cells[1]!r}"
+        assert any(re.search(rf"\b{actor}s?\b", who) for actor in actors), (
+            f"{move}: who may make it names no actor *Transitions* defines: {cells[1]!r}"
+        )
 
 
 @pytest.mark.parametrize("root", [SOURCE_SKILLS, DIST_SKILLS], ids=["source", "codex"])
@@ -1852,9 +1856,9 @@ def test_every_row_a_file_names_exists(root: Path) -> None:
 def test_each_protocol_file_points_to_the_moves_it_relies_on(root: Path) -> None:
     readers = protocol_readers(root)
     for name in PROTOCOL_FILES:
-        assert ROW_POINTER.search(
-            flat(readers[name])
-        ), f"{name} names no *Transitions* row"
+        assert ROW_POINTER.search(flat(readers[name])), (
+            f"{name} names no *Transitions* row"
+        )
 
 
 # The four PR #430 findings ticket #431 fixed. Each assertion fails when its fix is reverted.
@@ -2026,9 +2030,9 @@ def test_unattended_run_ticket_told_to_land_requires_grant_and_caps_in_place_rep
 ) -> None:
     who_acts = flat(
         transitions(root)[
-            transitions(root)
-            .index("**Who acts.**") : transitions(root)
-            .index("**States.**")
+            transitions(root).index("**Who acts.**") : transitions(root).index(
+                "**States.**"
+            )
         ]
     )
     land = move_row(root, "Land")
@@ -2252,6 +2256,7 @@ def test_attempt_record_only_unattended_moves_leave_venue_claims_untouched(
     convention = flat(convention_text(root))
     run = flat(skill_text(root, "run-ticket"))
     orch = flat(orchestrate_text(root))
+    questions = flat(orchestrate_text(root, "QUESTION_TICKETS.md"))
     outcome = flat(orchestrate_text(root, "OUTCOME.md"))
 
     # Launch and Bootstrap never write or clear venue claims in attempt-record-only mode,
@@ -2364,15 +2369,12 @@ def test_attempt_record_only_unattended_moves_leave_venue_claims_untouched(
         "or assignee." in orch
     )
     assert "naming the created debt Ticket IDs (or `none`)" in orch
-    assert (
-        "adding `(reused human-authored)` when reusing an existing human-authored Ticket"
-        in orch
-    )
+    assert "Add `(reused human-authored)` when a person wrote it." in questions
     assert "never a Ticket marked `(reused human-authored)`" in orch
     assert (
         "Under `Automation claims: attempt-record-only`, apply "
-        "`../ticket-up/references/AUTOMATED_EXECUTION.md` → *The automation identity*'s "
-        "agent-origin rule before holding or closing a Ticket here." in orch
+        "`../../ticket-up/references/AUTOMATED_EXECUTION.md` → *The automation identity*'s "
+        "agent-origin rule before holding or closing a Ticket here." in questions
     )
     assert (
         "Record directly commissioned automation-created Tickets on the coordination record "
