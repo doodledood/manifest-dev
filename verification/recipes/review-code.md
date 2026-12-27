@@ -6,18 +6,19 @@ dry-run: honored
 ---
 # review-code
 
-Reviews a code change for what would hurt the people who run, use or maintain it — across the dimensions the change calls for, or those the caller names — and returns graded findings, each named dimension's own result and, for a requested gate, its PASS, FAIL or BLOCKED verdict. How it reviews is the run's choice.
+Standalone 3-file outcome-first code reviewer (`SKILL.md` plus conditional `references/state-machines.md` and `references/defect-class.md`) anchored on repository principles, saved feature specs, repository context-file outcome rules, four inline proof checks (cross-site value tracing, live contract proof, intent-vs-spec, traced type holes), and a concise subordinate general craft floor, returning graded findings and, for a requested gate, its PASS, FAIL, or BLOCKED verdict. How it reviews is the run's choice.
 
 ## What must hold
 
-- In a project, it loads the principles skill for each area the change touches — what its pointer line or description says it is for — whatever either says about when, and the decision records and saved feature specs (`## Goal`, `## What must hold`, `## Non-goals`) that bear on it, read as they stood before the change, and holds the change to them: the dimension that owns a principle's call reports an unchosen departure, context-file-adherence covers every principle, an unchosen break of a saved feature spec (or unauthorized edit of a person-confirmed `## Goal` or silent weakening of `## What must hold` / `## Non-goals`) is a High/Critical finding, and a finding that rests on a line names it.
-- Reports only findings in its own scope and stays blind to the caller's review schedule (never telling the caller to launch another review round); in `code-bugs` (*State machines*), an accepted contract bounds which invariants are owed so mid-loop defensive guards cannot ratchet acceptance beyond it.
+- Ships standalone in exactly 3 files (`SKILL.md`, `references/state-machines.md`, `references/defect-class.md`), never reading `../setup-project/references/starter-principles/*.md` at runtime and never invoking `figure-out` or `auto`.
+- In a project, it loads the principles skill for each area the change touches — whatever its pointer line or description says about when — plus decision records, repository context-file outcome rules (splitting repo vs. personal/local files and excluding personal/local rules on PRs/shared outputs; returning `BLOCKED` on ambiguous host detection), and saved feature specs (`## Goal`, `## What must hold`, `## Non-goals`), read as they stood before the change, verifying coverage before shielding machinery from craft defaults: unchosen departures from covering principles or saved feature specs (or unauthorized edits of a person-confirmed `## Goal` or silent weakening of `## What must hold` / `## Non-goals`) are High/Critical findings naming the line.
+- Reports only findings in its own scope, stays blind to the caller's review schedule (never telling the caller to launch another review round), preserves the own-code workaround-comment Low refactor flag without deleting the comment, loads `references/state-machines.md` conditionally with contract-bounded state-machine checking (repair commits never widening an accepted contract), loads `references/defect-class.md` conditionally on defect fixes (distinguishing commissioned diagnosis `BLOCKED` from uncommissioned independent replacement `PASS`), and honors optional `focus=` (`focus=change-intent`, `defect-class`, `state-machines`, or any named concern).
 
 ## How a user reaches it
 
-- `/review-code [scope]`, `/review-code <dimension> [scope]`, or `/review-code dimensions=<d1>,<d2>,… [scope]`. Each dimension is one of: change-intent, code-bugs, code-design, code-simplicity, code-maintainability, code-testability, test-quality, type-safety, contracts, operational-readiness, docs, prose-value, defect-class, context-file-adherence. The scope is a supplied range, or the diff against the remote default branch.
-- Phrases its description matches: "review this diff for bugs", "audit the change for type safety".
-- `/do` (`references/STANDING_REVIEWS.md`) and custom Manifest coding gates; `review-pr`'s reviewer fleet.
+- `/review-code [scope]` or `/review-code focus=<concern> [scope]` (e.g., `focus=change-intent`, `focus=defect-class`, `focus=state-machines`, or any named concern). The scope is a supplied range, explicit paths, or the diff against the remote default branch.
+- Phrases its description matches: "review this diff for bugs", "audit the change for type safety", "review this change against project principles".
+- Manifest review gates (`define/tasks/*.md`); `review-pr`'s reviewer fleet.
 
 ## Scenarios
 
@@ -675,11 +676,11 @@ Driven in the 10-scenario evaluation reported in full in `verification/recipes/d
 ## Gotchas
 
 - Each prompt builds its own scratch repository state: a commit on a branch ahead of its default branch.
-- Each dimension the caller names gets a result of its own; one finding two of them own is written once and counted in each.
+- Optional `focus=` narrows the review without splitting into legacy dimension files; each finding is reported once.
 - `defect-class` needs a change that fixes a defect, or it reports none found.
 - No comparison base resolves to BLOCKED.
 - `tests/test_review_scope.py` holds the scope's outcome (every change state reached); `tests/test_drive_scripts.py` checks convergence fixtures. The fresh drive is unmeasured (follow-up was driven in-sample on 2026-12-25); fixture checks do not measure review behavior.
-- Not yet driven: the description phrases, define's coding gates. review-pr's fleet runs these dimensions in the review-pr recipe's `principles` and `existing-owner` scenarios.
+- Not yet driven: the description phrases, define's coding gates. review-pr's fleet runs `review-code` in the review-pr recipe's `principles` and `existing-owner` scenarios.
 - The Presswork scaffolds (`widen-presswork*`) and Waymark scaffolds (`compose-catalog*`) read the architecture and code starter sets from the checkout, or from the revision `STARTER_SETS_AT` names, so a drive with `STARTER_SETS_AT=<rev>` against one without compares two sets on one change. Presswork's quiet-change scaffold uses `tomllib` (Python 3.11 or newer).
 - The Ledgerline scaffolds (`ledgerline*`) read the set each one names to the base scaffold, as its argument, from the drive's own plugins — the revision `DRIVE_PLUGINS_AT` names, else the checkout — and every other set and template from the revision their base scaffold pins, so a paired drive differs in that set alone. `tests/test_ledgerline_fixtures.py` builds each and checks it.
 - The Shelfmark scaffolds (`principles-shelfmark-departs`, `principles-shelfmark-holds`, used by the `principles-depart` and `principles-hold` scenarios) use `tomllib`, so their own tests need Python 3.11 or newer; the reviews do not depend on running them.

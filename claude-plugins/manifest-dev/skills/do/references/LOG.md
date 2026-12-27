@@ -44,8 +44,7 @@ Record what the finished state will not reconstruct on its own:
   the obligations and evidence affected. Non-binding `Notes` in the Manifest require no departure
   entries.
 - **Dead ends** — fixes tried and reverted, approaches rejected that left no commit; group repairs by their underlying promise and its accepted source, with each attempt and outcome, so new finding IDs or commit wording do not reset the premise history.
-- **Outcome and gate state** — assessed criteria (including `OUTCOME`, `SCOPE`, Manifest gates, and
-  triggered standing obligations), as the Manifest hash that *A changed Manifest* below names, and
+- **Outcome and gate state** — assessed criteria (including `OUTCOME`, `INV-*`, and `AC-*`), as the Manifest hash that *A changed Manifest* below names, and
   subject, verdicts and their evidence, staleness, and whether each judgment gate's review is done
   — the look at the finished change it rests on, under which criteria and on which head — so a
   resumed run after compaction finishes what is open without reviewing settled work again. Identify

@@ -1,7 +1,7 @@
 # ADR: A pull request shows one example of the change before and after
 
 ## Status
-Accepted; amended by 20261226-slim-delta-manifests-and-builtin-do-standing-completion-ledger: the pull-request proof obligation carrying the before-and-after example moves from `define/tasks/PR_LIFECYCLE.md` into `/do`'s trigger-disclosed `do/references/PR_SHIPPING.md` (`PR:proof`) while preserving the before-and-after requirement unchanged
+Accepted; amended by 20261226-slim-delta-manifests-and-builtin-do-standing-completion-ledger: the pull-request proof obligation carrying the before-and-after example moves from `define/tasks/PR_LIFECYCLE.md` into `/do`'s trigger-disclosed `do/references/PR_SHIPPING.md` (`PR:proof`) while preserving the before-and-after requirement unchanged; amended by 20261227-single-contract-manifests-and-thin-do: restores the before-and-after example inside Shape A's self-contained PR Proof gate in `define/tasks/PR_LIFECYCLE.md` (retiring `do/references/PR_SHIPPING.md`)
 
 ## Area
 Task guidance

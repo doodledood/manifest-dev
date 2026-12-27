@@ -6,8 +6,7 @@ A shared canonical Manifest is the default: one Manifest captures shared intent,
 tagged with its repo, and shared invariants. Splitting per repo is a legitimate user choice when
 work is loosely coupled — that case is just N independent single-repo Manifests with no special
 rules. The Manifest is **internal** (a working contract for user and agent); PR descriptions do not
-reproduce it: each describes its own change and shows that change working under `/do`'s built-in PR
-shipping rules. It lives at the durable manifests home `/define` chose at synthesis (emitted in the
+reproduce it: each describes its own change and shows that change working per `../tasks/PR_LIFECYCLE.md`. It lives at the durable manifests home `/define` chose at synthesis (emitted in the
 `Manifest complete:` line) with no primary repo owning it; if the file is ever lost, re-run
 `/define` against the same task and in-flight PRs continue under the new path. Multi-repo
 amendments use the single shared Manifest — last-writer-wins on concurrent edits; recovery is the
@@ -16,9 +15,9 @@ writer noticing missing content and re-triggering. No file locking.
 ## Schema Additions
 
 Multi-repo Manifests add two optional fields to `## 1. Intent` and a `**Repo:**` tag on each
-Deliverable. Single-repo Manifests omit them. `/do`'s standing ledger natively reads `Repos:`,
-reaches every repo by its absolute path from whichever directory the run starts in, and hands those
-paths to evaluators — emit no `Process Guidance` entry for traversal.
+Deliverable. Single-repo Manifests omit them. `/do` natively reads `Repos:`, reaches every repo by its absolute
+path from whichever directory the run starts in, and hands those paths to evaluators — emit no
+`Process Guidance` entry for traversal.
 
 **Intent** adds:
 
@@ -80,8 +79,8 @@ staging"). Such a criterion stays an AC, as `MANIFEST.md` → *Verdicts* says of
 waits on outside action, naming the prerequisite in its claim or `Check:` so an evaluation that
 cannot reach it reports the wait and what is pending.
 
-When a multi-repo Manifest ships through GitHub pull requests, `/do`'s built-in PR shipping applies
-independently per shipped repo in `Repos:` (state any per-repo override — such as skipping
-`check-pr` on a repo with no CI, or authorizing merge — in plain language in `Intent` or
-`## 2. Invariants`). `--babysit <pr-url>` is single-PR by construction; for multi-repo lifecycle
-tending, declare `Repos:` in a Manifest and state the per-repo PR targets.
+When a multi-repo Manifest ships through GitHub pull requests, encode the compact PR Proof and
+applicable PR Lifecycle gates per shipped repo in `Repos:` (per `../tasks/PR_LIFECYCLE.md`,
+honoring per-repo Taste/rules such as skipping `check-pr` on a repo with no CI, or explicit merge
+authorization). `--babysit <pr-url>` is single-PR by construction; for multi-repo lifecycle tending,
+declare `Repos:` in a Manifest and state the per-repo PR targets.

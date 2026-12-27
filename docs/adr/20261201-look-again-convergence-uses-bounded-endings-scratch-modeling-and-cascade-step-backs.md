@@ -58,7 +58,7 @@ Keep consequence-based severity (`20261105-review-severity-follows-consequence`)
 partly — `tests/test_review_convergence.py::test_review_convergence_class_holds_across_owners` pins
 the repair-cascade premise test and scratch state-explorer modeling in `do/SKILL.md` and both
 `PROMPTING.md` task files, and the contract-bounded state-machine checks in
-`review-code/references/code-bugs.md`, in the source and the Codex copy. The bounded endings this
+`review-code/references/state-machines.md`, in the source and the Codex copy. The bounded endings this
 record set are retired; the stopping condition that replaced them is held as
 `20261211-review-prompts-state-outcomes-and-the-model-chooses-how` says. Whether a run steps back
 rather than layering guards stays judgment, driven by the `do` recipe's `repair-cascade-steps-back`.

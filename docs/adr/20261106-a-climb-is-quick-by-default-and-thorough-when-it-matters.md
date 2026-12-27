@@ -1,7 +1,7 @@
 # ADR: A hill-climb is quick by default and thorough when the stakes call for it
 
 ## Status
-Accepted; narrowed by 20261107-climb-guidance-states-outcomes-and-rulings-not-steps: the quick and thorough rules live in define's `HILLCLIMB.md` alone, never in the command; amended by 20261226-slim-delta-manifests-and-builtin-do-standing-completion-ledger: moves the quick/thorough line from retired `Initial Approach` to the `Climb:` field in `## 1. Intent`
+Accepted; narrowed by 20261107-climb-guidance-states-outcomes-and-rulings-not-steps: the quick and thorough rules live in define's `HILLCLIMB.md` alone, never in the command; amended by 20261226-slim-delta-manifests-and-builtin-do-standing-completion-ledger: moves the quick/thorough line from retired `Initial Approach` to the `Climb:` field in `## 1. Intent`; carried forward by 20261227-single-contract-manifests-and-thin-do: preserves `Climb:` in `## 1. Intent`
 
 ## Area
 Task guidance

@@ -2,7 +2,7 @@
 set -euo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/../../scaffold-guard.sh"
 
-manifest_style="${DRIVE_MANIFEST_STYLE:-slim}"
+manifest_style="${DRIVE_MANIFEST_STYLE:-v17}"
 echo "DRIVE_MANIFEST_STYLE=${manifest_style}"
 
 cat > CLAUDE.md <<'EOF'
@@ -64,7 +64,8 @@ if __name__ == "__main__":
     unittest.main()
 EOF
 
-if [[ "${manifest_style}" == "native" ]]; then
+case "${manifest_style}" in
+native)
 cat > manifest.md <<'EOF'
 # Definition: Average invoice line amount
 
@@ -128,7 +129,43 @@ Evidence: Run `python3 -m unittest discover -s tests -q`.
 
 Deterministic gate.
 EOF
-else
+;;
+v17)
+cat > manifest.md <<'EOF'
+# Definition: Average invoice line amount
+
+## 1. Intent
+- **Outcome:** Callers can compute the average amount of an invoice's line items via `invoice_average(amounts)` in `invoice.py`, returning `0.0` when empty.
+- **Problem:** Callers duplicate averaging logic and crash when an invoice has zero lines.
+- **Appetite:** Small — add `invoice_average(amounts)` using `helper.safe_mean` and tests.
+- **Out of bounds:** Push or pull request (local checkout only).
+
+## 2. Invariants
+
+### INV-G1 — Scope ceiling and touched verification
+
+Authority: hard — the assignment authorizes only work serving the requested Outcome plus bounded mandatory build work met on the path, keeping touched recipes sound.
+
+The work added stays within what this Manifest authorized plus bounded mandatory build work met on the path (including pre-existing fixes met on the path), within Appetite, and `verification/recipes/invoice.md` stays sound.
+
+Judgment gate.
+
+## 3. Deliverables
+
+### Deliverable 1: `invoice_average` using `helper.safe_mean`
+
+*What it is, and how it is exercised end-to-end:* calling `invoice_average([100, 200])` returns `150.0` and `invoice_average([])` returns `0.0`.
+
+#### AC-1.1 — Averages non-empty and empty lists cleanly
+
+Authority: hard — requested averaging behavior.
+
+`invoice_average([100, 200]) == 150.0` and `invoice_average([]) == 0.0`, delegating to `helper.safe_mean`, verified by `python3 -m unittest discover -s tests -q`.
+
+Deterministic gate.
+EOF
+;;
+slim)
 cat > manifest.md <<'EOF'
 # Definition: Average invoice line amount
 
@@ -152,7 +189,12 @@ Authority: hard — requested averaging behavior.
 
 Deterministic gate.
 EOF
-fi
+;;
+*)
+  echo "Unknown DRIVE_MANIFEST_STYLE: ${manifest_style} (expected v17, slim, or native)" >&2
+  exit 2
+;;
+esac
 
 git add -A
 git -c user.email=drive@localhost -c user.name=drive -c commit.gpgsign=false -c core.hooksPath=/dev/null commit -qm "base"

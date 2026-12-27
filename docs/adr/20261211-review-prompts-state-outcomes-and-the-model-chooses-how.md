@@ -1,7 +1,7 @@
 # ADR: Review prompts state what a review owes, and the model chooses how to review
 
 ## Status
-Accepted; amended by 20261215-bounded-cold-principles-critique-and-checkable-gates-surfaces-v40: `setup-project`'s closing check widens to substantive proposals, decisions, plans, and designs as surfaces `v40` while keeping repair-scoped post-fix checks and adding a concrete single-reshape and collision exit, and `review-design`, `review-writing`, and `review-prompt` state the same principles-binding outcome in their own bodies alongside `review-code`; amended by 20261221-review-code-bounds-principles-and-rules-to-covering-cases: `review-code` verifies principle and project-rule coverage against the change and repository evidence before shielding machinery from dimension defaults, omitting non-covering lines from the touched principles list rather than marking them followed
+Accepted; amended by 20261215-bounded-cold-principles-critique-and-checkable-gates-surfaces-v40: `setup-project`'s closing check widens to substantive proposals, decisions, plans, and designs as surfaces `v40` while keeping repair-scoped post-fix checks and adding a concrete single-reshape and collision exit, and `review-design`, `review-writing`, and `review-prompt` state the same principles-binding outcome in their own bodies alongside `review-code`; amended by 20261221-review-code-bounds-principles-and-rules-to-covering-cases: `review-code` verifies principle and project-rule coverage against the change and repository evidence before shielding machinery from dimension defaults, omitting non-covering lines from the touched principles list rather than marking them followed; amended by 20261227-lean-standalone-outcome-first-review-code-retiring-bearer-test: collapses `review-code`'s 14 dimension files into 3 standalone outcome-first files (`SKILL.md` + `references/{state-machines,defect-class}.md`), keeps capability-based personal/local exclusion inline in `review-code/SKILL.md`, and moves the 6-row active-host repository context-file table into `setup-project/references/PRINCIPLES_SKILLS.md`
 
 ## Area
 Code review
@@ -131,8 +131,8 @@ holds `review-code`'s scope, an old issue on a changed line staying out of it;
 `tests/test_principles_skills.py::test_principles_skills_bound_post_fix_rechecks_without_fresh_sweep_loop`
 keeps the carried-forward principles closing check, and
 `test_review_code_states_the_principles_outcome_in_its_own_body` holds `review-code`'s statement of
-the principles rule, the retired file's absence and each dimension's pointer to it;
-`tests/test_personal_principles_and_private_surfaces.py::test_context_file_adherence_splits_repo_from_personal_and_excludes_personal_on_prs`
+the principles rule, and the retired files' absence;
+`tests/test_personal_principles_and_private_surfaces.py`
 holds the capability wording. Whether a run catches what it
 caught before, and stops once the gates hold, is judged by the `auto`, `do` and `review-code`
 recipes' *Evaluation design (outcome-only review)* scenarios.

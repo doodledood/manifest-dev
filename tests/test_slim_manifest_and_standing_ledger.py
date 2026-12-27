@@ -1,17 +1,25 @@
-"""Locks for the slim Delta Manifest schema, built-in /do standing ledger, consumer
-reconciliation, and widened living feature specs (surfaces v51).
+"""Locks for single-contract slim Delta Manifests, thin `/do`, lean 3-file standalone
+`review-code`, consumer alignment, widened living feature specs (`v51`), and starter principles
+(`v52`).
 
 Holds:
-- docs/adr/20261226-slim-delta-manifests-and-builtin-do-standing-completion-ledger.md
+- docs/adr/20261227-single-contract-manifests-and-thin-do.md
+- docs/adr/20261227-four-layer-acyclic-skill-call-graph.md
+- docs/adr/20261227-lean-standalone-outcome-first-review-code-retiring-bearer-test.md
+- docs/adr/20261227-starter-principles-test-seam-and-production-diagnosability-surfaces-v52.md
 - docs/adr/20261226-widened-living-feature-specs-and-three-state-goal-delegation-surfaces-v51.md
 """
 
 from __future__ import annotations
 
+import os
+import re
+import subprocess
 from pathlib import Path
 
 import pytest
 
+from scripts.evals.sync_graders import SLIM_SCHEMA_PATTERN
 from tests.prose import flat_file
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,17 +34,21 @@ TOOLS_CODEX = ROOT / "dist" / "codex" / "plugins" / "manifest-dev-tools" / "skil
     [(CORE_SOURCE, TOOLS_SOURCE), (CORE_CODEX, TOOLS_CODEX)],
     ids=["source", "codex"],
 )
-def test_slim_delta_manifest_schema_and_legacy_rejection_hold_across_consumers(
+def test_single_contract_slim_manifest_schema_and_legacy_rejection_hold_across_consumers(
     core: Path, tools: Path
 ) -> None:
     manifest_doc = flat_file(core / "define" / "references" / "MANIFEST.md")
     for clause in (
-        "four sections (`## 1. Intent`, optional `## 2. Invariants`, `## 3. Deliverables`, optional `## 4. Assumptions & Notes`)",
-        "never by naming `/do`-internal flags",
+        "The Manifest is the single complete contract of everything that would make its owner reject the finished work",
+        "slim 4-section schema (`## 1. Intent`, optional `## 2. Invariants`, `## 3. Deliverables`, optional `## 4. Assumptions & Notes`)",
         "`Check:` / `Evidence:` is optional",
         "Every gate ends with `Judgment gate.` or `Deterministic gate.`",
         "Clarity of outcome and exact source authority win over brevity or speed",
         "zero `Architecture:` slot and zero deviation-logging duty",
+        "**Encoding specialized task-file Defaults.**",
+        "- **PR:** [Optional, `--babysit` only",
+        "Scope ceiling",
+        "GitHub pull request shipping (`../tasks/PR_LIFECYCLE.md`)",
     ):
         assert clause in manifest_doc, clause
 
@@ -44,16 +56,29 @@ def test_slim_delta_manifest_schema_and_legacy_rejection_hold_across_consumers(
         "## 2. Initial Approach",
         "## 4. Process Guidance",
         "### INV-G1 — The change stops at what this Manifest authorized",
+        "standing completion ledger",
+        "bearer test",
     ):
-        assert retired not in manifest_doc, f"MANIFEST.md still carries {retired!r}"
+        assert (
+            retired.lower() not in manifest_doc.lower()
+        ), f"MANIFEST.md carries retired {retired!r}"
 
-    # All five Manifest consumers reject legacy Manifests fail-closed rather than translating
-    # or running legacy stamped gates beside /do's built-in standing ledger.
+    # UI task guidance restores the 1-line non-binding Notes: design lead without reviving PG-*.
+    ui_task = flat_file(core / "define" / "tasks" / "UI.md")
+    assert (
+        "Use the design skill when creating or restyling user-visible surfaces"
+        in ui_task
+    )
+    assert "non-binding `Notes:`" in ui_task
+
+    # All Manifest consumers reject pre-slim legacy Manifests fail-closed with zero 16.0.0 shim.
+    verbatim_inv_g1 = '"The change stops at what this Manifest authorized"'
     amendment = flat_file(core / "define" / "references" / "AMENDMENT.md")
     for clause in (
         "`## 2. Initial Approach`",
         "`## 4. Process Guidance` / `PG-*`",
-        "the retired verbatim `INV-G1` scope-ceiling invariant",
+        verbatim_inv_g1,
+        "a `verify:` block, or a `phase:` field",
         "stop and require fresh generation",
         "Never translate, migrate, or partially preserve it, and offer no migration path.",
     ):
@@ -61,19 +86,22 @@ def test_slim_delta_manifest_schema_and_legacy_rejection_hold_across_consumers(
 
     babysit_mode = flat_file(core / "define" / "references" / "BABYSIT_MODE.md")
     for clause in (
-        "retired verbatim `INV-G1` scope-ceiling invariant",
+        "NO `Initial Approach`, NO `Process Guidance`, NO retired verbatim `INV-G1`",
+        verbatim_inv_g1,
         "if that recorded Manifest uses a retired legacy schema, `babysit-pr` halts and requires fresh generation rather than silently dropping custom gates",
+        "scope-ceiling",
+        "self-contained PR Proof",
+        "PR Lifecycle via `check-pr`",
+        "`Authority: hard` for the PR Proof and output-privacy contract",
+        "`Authority: working` for baseline tending steering",
     ):
         assert clause in babysit_mode, f"BABYSIT_MODE.md lost {clause!r}"
 
     do_skill = flat_file(core / "do" / "SKILL.md")
     for clause in (
-        "must not use the retired legacy schema",
-        "the retired verbatim `INV-G1` scope-ceiling invariant",
+        "must not use retired pre-slim legacy structure",
+        verbatim_inv_g1,
         "Reject a legacy or invalid Manifest immediately and require fresh generation through `define`",
-        "never translate, migrate, or run legacy stamped gates beside `/do`'s standing obligations",
-        "Whenever any modified project repository's `origin` points at `github.com`",
-        "an override or Taste entry dropping only `check-pr` still loads `references/PR_SHIPPING.md`",
     ):
         assert clause in do_skill, f"do/SKILL.md lost {clause!r}"
 
@@ -81,49 +109,141 @@ def test_slim_delta_manifest_schema_and_legacy_rejection_hold_across_consumers(
     for clause in (
         "`## 2. Initial Approach`",
         "`## 4. Process Guidance` / `PG-*`",
-        "the retired verbatim `INV-G1` scope-ceiling invariant",
+        verbatim_inv_g1,
         "incompatible legacy Manifest: stop and require fresh definition through `define`",
+        "No self-referential `check-pr` loop",
+        "No double-running review skills",
+        "Activate the `review-pr-judgment` skill",
     ):
         assert clause in manifest_mode, f"MANIFEST_MODE.md lost {clause!r}"
 
     review_pr_skill = flat_file(tools / "review-pr" / "SKILL.md")
     assert "No-manifest mode only (skipped in manifest mode)" not in review_pr_skill
     assert (
-        "In manifest mode, run the widened review fleet per `references/MANIFEST_MODE.md` across the reviewed range."
+        "In manifest mode, verify the Manifest's contract per `references/MANIFEST_MODE.md` across the reviewed range."
         in review_pr_skill
     )
 
-    define_manifest = flat_file(core / "define" / "references" / "MANIFEST.md")
-    assert "**Encoding specialized task-file Defaults.**" in define_manifest
-    assert "- **PR:** [Optional, `--babysit` only" in define_manifest
-
-    standing_reviews = flat_file(core / "do" / "references" / "STANDING_REVIEWS.md")
+    ticket_up = flat_file(core / "ticket-up" / "SKILL.md")
+    assert "If the passed Manifest uses retired pre-slim legacy structure" in ticket_up
+    assert verbatim_inv_g1 in ticket_up
+    assert "standing ledger" not in ticket_up.lower()
     assert (
-        "When a Manifest scopes the run strictly to work added on top of an inherited diff"
-        in standing_reviews
+        "Translate the Manifest's own compact scope, checks/journeys, review, and PR Proof/Lifecycle gates directly into plain, stranger-readable prose"
+        in ticket_up
     )
 
-    ticket_up = flat_file(core / "ticket-up" / "SKILL.md")
-    assert "If the passed Manifest uses the retired legacy schema" in ticket_up
-    assert "Register: docs" in ticket_up
-
     goal_ref = flat_file(core / "define" / "references" / "GOAL.md")
-    assert "Register: docs" in goal_ref
+    assert "standing verification ledger" not in goal_ref.lower()
+    assert verbatim_inv_g1 in goal_ref
+    assert (
+        "when the Manifest carries a self-contained PR Proof gate, condense its PR Proof obligations into 1–2 plain-language sentences"
+        in goal_ref
+    )
+    assert (
+        "Translate the Manifest's own compact scope, checks/journeys, review, and PR gates directly into plain language"
+        in goal_ref
+    )
+    assert (
+        "never copy manifest-dev workflow skill names or PR-media CLI mechanics into the goal"
+        in goal_ref
+    )
 
     babysit = flat_file(tools / "babysit-pr" / "SKILL.md")
     for clause in (
-        "if it uses a retired legacy schema",
-        "halt and require fresh generation rather than running legacy stamped gates",
-        "applying the same slim-schema check — halt and require fresh generation if it carries a retired legacy schema rather than silently dropping custom gates or running legacy stamped gates",
+        "if it uses retired pre-slim legacy structure",
+        verbatim_inv_g1,
+        "halt and require fresh generation",
+        "applying the same schema check — halt and require fresh generation if it carries retired pre-slim legacy structure rather than silently dropping custom gates",
     ):
         assert clause in babysit, f"babysit-pr/SKILL.md lost {clause!r}"
 
     run_ticket = flat_file(core / "run-ticket" / "SKILL.md")
     for clause in (
-        "if it uses a retired legacy schema",
+        "must declare an `Outcome` in `## 1. Intent` and `Authority:` plus `Judgment gate.` / `Deterministic gate.` on every gate",
+        verbatim_inv_g1,
         "do not pass it to `do` — regenerate a fresh slim Manifest through `define` from the Ticket's durable prose anatomy",
     ):
         assert clause in run_ticket, f"run-ticket/SKILL.md lost {clause!r}"
+
+    # No undefined internal ADR shorthand ("Shape A") leaks into shipped skills.
+    for shipped in (manifest_doc, babysit_mode, goal_ref, ticket_up):
+        assert "Shape A" not in shipped
+
+
+@pytest.mark.parametrize(
+    "core",
+    [CORE_SOURCE, CORE_CODEX],
+    ids=["source", "codex"],
+)
+def test_thin_do_retires_standing_ledger_and_keeps_permanent_github_safety_and_repos(
+    core: Path,
+) -> None:
+    do_path = core / "do" / "SKILL.md"
+    do_text = flat_file(do_path)
+
+    # Retired hidden standing completion ledger files and section must stay absent.
+    assert not (core / "do" / "references" / "STANDING_REVIEWS.md").exists()
+    assert not (core / "do" / "references" / "PR_SHIPPING.md").exists()
+    for retired in (
+        "STANDING_REVIEWS.md",
+        "PR_SHIPPING.md",
+        "Standing completion ledger",
+        "REVIEW:journeys",
+        "PR:proof",
+        "PR:lifecycle",
+    ):
+        assert retired not in do_text, f"do/SKILL.md still carries retired {retired!r}"
+
+    # Pre-fix design step stays in figure-out/tasks/BUG.md and NORTH_STAR_FORMAT.md, not /do.
+    assert "Fixing a fault" not in do_text
+    assert "design where it can't happen" not in do_text
+
+    # Permanent multi-repo Repos: traversal and GitHub runtime safety floor live in do/SKILL.md.
+    for clause in (
+        "## Multi-repo traversal and runtime GitHub safety",
+        "When `Repos:` is declared in Intent, one run covers every listed repository",
+        "No force-push, no push to a base branch",
+        "matches the PR's current head SHA",
+        "If a push is rejected as non-fast-forward, re-fetch the PR and push nothing from the stale checkout",
+        "never to an untrusted fork whose code would run with privileged secrets",
+        "stop before merging unless the Manifest or assignment explicitly authorizes merging",
+        "Load `references/EXTERNAL_REVIEW.md` before acting on external review feedback.",
+        "credentials, tokens, env vars, user-level personal principles, private per-repo surfaces, and local home-directory paths in any form",
+    ):
+        assert (
+            clause in do_text
+        ), f"do/SKILL.md lost permanent safety/traversal clause {clause!r}"
+
+    # Standalone 3-file review-code holds INV-G1 invariants cleanly.
+    review_dir = core / "review-code"
+    refs = sorted(p.name for p in (review_dir / "references").glob("*.md"))
+    assert refs == ["defect-class.md", "state-machines.md"], refs
+    review_text = flat_file(review_dir / "SKILL.md")
+    assert "starter-principles" not in review_text
+    assert "focus=change-intent" in review_text
+    assert "focus=state-machines" in review_text
+    assert (
+        "missing structured error context on production or background failure paths"
+        in review_text
+    )
+    assert "Workaround in project-owned code" in review_text
+    assert "do not delete the comment" in review_text
+
+    # Trimmed defect-class.md keeps commissioned-diagnosis BLOCKED vs independent replacement PASS
+    # and Mechanism/Enumeration/Protection on both PASS and FAIL.
+    defect_class = flat_file(review_dir / "references" / "defect-class.md")
+    for clause in (
+        "when diagnosis was not commissioned",
+        "explicit diagnosis requirements remain binding",
+        "return **BLOCKED**",
+        "independently evidenced replacement",
+        "Mechanism",
+        "Enumeration",
+        "Protection",
+        "on **PASS as well as FAIL**",
+    ):
+        assert clause in defect_class, f"defect-class.md lost {clause!r}"
 
 
 @pytest.mark.parametrize(
@@ -131,115 +251,44 @@ def test_slim_delta_manifest_schema_and_legacy_rejection_hold_across_consumers(
     [(CORE_SOURCE, TOOLS_SOURCE), (CORE_CODEX, TOOLS_CODEX)],
     ids=["source", "codex"],
 )
-def test_do_standing_completion_ledger_stays_lean_and_discloses_references(
+def test_review_code_is_standalone_three_files_and_four_layer_leaf_judges_stay_acyclic(
     core: Path, tools: Path
 ) -> None:
-    do_path = core / "do" / "SKILL.md"
-    do_text = flat_file(do_path)
-    reviews_path = core / "do" / "references" / "STANDING_REVIEWS.md"
-    pr_path = core / "do" / "references" / "PR_SHIPPING.md"
-    assert reviews_path.is_file(), reviews_path
-    assert pr_path.is_file(), pr_path
+    """Layer 3 leaf judges and sensors never invoke Layer 1/2 orchestrators (figure-out or auto).
 
-    # Lean body check: do/SKILL.md discloses STANDING_REVIEWS.md and PR_SHIPPING.md rather
-    # than inlining their checklists or PR proof templates.
-    assert "load `references/STANDING_REVIEWS.md`" in do_text
-    assert "load `references/PR_SHIPPING.md`" in do_text
-    assert "`pr-media/<pull request number>`" not in do_text
-    assert "REVIEW:journeys" not in do_text
-
-    # Built-in SCOPE, multi-repo Repos: traversal, whole-tree checks, and standing obligations.
-    for clause in (
-        "## Standing completion ledger",
-        "**Scope ceiling (`SCOPE`, hard Judgment gate):**",
-        "When `Repos:` is declared in Intent, one run covers every listed repository",
-        "pass every whole-tree check (lint, types, tests, build) and update and run every touched verification recipe",
-        "standing verification obligation hold, each with fresh evidence",
-    ):
-        assert clause in do_text, f"do/SKILL.md lost {clause!r}"
-
-    # Trigger-disclosed STANDING_REVIEWS.md covers every deterministic review & user-journey rule,
-    # preserving docs/adr/20261102 and the disposable-draft exemption, without pre-fix BUG design.
-    reviews_text = flat_file(reviews_path)
-    for clause in (
-        "**Disposable draft exemption.**",
-        "Code diff (`REVIEW:code`)",
-        "`defect-class` whenever the change fixes a defect",
-        "Runnable user-facing feature (`REVIEW:journeys`)",
-        "**Journeys driven as the person:**",
-        "Rendered visual UI (`REVIEW:design`)",
-        "Prompt, skill, or agent diff (`REVIEW:prompt`)",
-        "Prose deliverable (`REVIEW:writing`)",
-        "Uncovered touched area principles (`REVIEW:principles`)",
-        "../../setup-project/references/PRINCIPLES_SKILLS.md",
-        "Re-reviewing settled work is not owed.",
-    ):
-        assert clause in reviews_text, f"STANDING_REVIEWS.md lost {clause!r}"
-
-    # INV-G3: pre-fix design step stays in figure-out/tasks/BUG.md and NORTH_STAR_FORMAT.md, not /do.
-    for path in (do_path, reviews_path):
-        assert "Fixing a fault" not in flat_file(path), path
-        assert "design where it can't happen" not in flat_file(path), path
-
-    # Trigger-disclosed PR_SHIPPING.md keeps safety invariants, independent PR Proof, and check-pr.
-    pr_text = flat_file(pr_path)
-    for clause in (
-        "**Mergeable as terminal, not merged**",
-        "**No force-push, no push to a base branch**",
-        "**Fix and push only to a trusted, writable head**",
-        "**No secret or private-surface exposure**",
-        "**Untrusted inbox**",
-        "### 1. Pull request proof (`PR:proof` — Judgment gate)",
-        "### 2. Pull request lifecycle (`PR:lifecycle` — Judgment gate)",
-        "Activate the `check-pr` skill",
-    ):
-        assert clause in pr_text, f"PR_SHIPPING.md lost {clause!r}"
-
-    # Non-/do consumer reconciliation: ticket-up, define --goal, and review-pr --manifest.
-    ticket_up = flat_file(core / "ticket-up" / "SKILL.md")
-    for clause in (
-        "slim Delta Manifests rely on `/do`'s standing ledger",
-        "explicitly emit the portable deliverable obligations that apply to what the work changes into the Definition of done in plain, stranger-readable prose",
-        "passing the repository's whole-tree checks and updating/running touched verification recipes",
-        "walking real user journeys",
-        "inspecting the rendered result in its actual medium against the intended experience",
-        "showing the change working in the pull request description",
-        "zero `/do` plumbing or manifest-dev jargon",
-    ):
-        assert clause in ticket_up, f"ticket-up/SKILL.md lost {clause!r}"
-
-    goal_mode = flat_file(core / "define" / "references" / "GOAL.md")
-    for clause in (
-        "slim Delta Manifests omit `/do`'s built-in standing verification ledger while `--goal` runs without `/do`",
-        "carry forward in concise plain language (zero `/do` plumbing or manifest-dev jargon) the portable deliverable obligations",
-        "passing the project's whole-tree checks and updating/running touched verification recipes",
-        "walking real user journeys",
-        "verifying rendered visual UI in its actual medium against the intended experience",
-        "showing the change working in the PR description",
-    ):
-        assert clause in goal_mode, f"GOAL.md lost {clause!r}"
-
-    manifest_mode = flat_file(tools / "review-pr" / "references" / "MANIFEST_MODE.md")
-    for clause in (
-        "1. **Manifest contract (`OUTCOME` + `INV-*` + `AC-*`):**",
-        "2. **Scope conformance (`SCOPE`):**",
-        "3. **Widened review fleet:**",
-        "`review-code` on applicable dimensions",
-        "`review-prompt` when prompts, skills, or agents change",
-        "rendered `review-design` when visual UI changes",
-        "`review-writing` using the Manifest's `Register:`",
-        "any repository-committed area principles skill (`<area>-principles`)",
-        "Activate the `review-pr-judgment` skill",
-    ):
-        assert clause in manifest_mode, f"MANIFEST_MODE.md lost {clause!r}"
+    Holds docs/adr/20261227-four-layer-acyclic-skill-call-graph.md.
+    """
+    leaf_skills = (
+        core / "review-code" / "SKILL.md",
+        core / "review-design" / "SKILL.md",
+        core / "review-writing" / "SKILL.md",
+        core / "check-pr" / "SKILL.md",
+        core / "poll-slack" / "SKILL.md",
+        tools / "review-prompt" / "SKILL.md",
+    )
+    invoke_pattern = re.compile(
+        r"(?:invoke|activate|call|run|wrap)\s+(?:the\s+)?[`/]?(:?figure-out|auto)\b",
+        re.I,
+    )
+    for skill_path in leaf_skills:
+        text = flat_file(skill_path)
+        assert not invoke_pattern.search(
+            text
+        ), f"Layer 3 leaf skill {skill_path} invokes figure-out or auto"
+        assert (
+            "`figure-out`" not in text and "/figure-out" not in text
+        ), f"Layer 3 leaf skill {skill_path} references figure-out"
+        assert (
+            "`auto`" not in text and "/auto" not in text
+        ), f"Layer 3 leaf skill {skill_path} references auto"
 
 
-def test_widened_feature_spec_surfaces_v51_wiring_and_verify_help() -> None:
+def test_widened_feature_spec_and_v52_starter_principles_are_pinned() -> None:
     ns_raw = (
         CORE_SOURCE / "setup-project" / "references" / "NORTH_STAR_FORMAT.md"
     ).read_text(encoding="utf-8")
     ns = " ".join(ns_raw.split())
-    assert "<!-- setup-project surfaces v51 -->" in ns
+    assert "<!-- setup-project surfaces v52 -->" in ns
     harness_bullet = " ".join(
         ns_raw.split("- **Verification** — `<command>`", 1)[1]
         .split("- **Verification** — how this project checks", 1)[0]
@@ -286,3 +335,89 @@ def test_widened_feature_spec_surfaces_v51_wiring_and_verify_help() -> None:
     assert "## What must hold" in create_note
     assert "## Non-goals" in create_note
     assert "## How a user reaches it" in create_note
+
+    # Surfaces v52 verbatim owner-approved starter principles.
+    code_starter = flat_file(
+        CORE_SOURCE / "setup-project" / "references" / "starter-principles" / "code.md"
+    )
+    assert (
+        "Only where the project keeps automated tests: **Put the test seam where the failure risk "
+        "lives.** Keep risky wiring (which source, value, or freshness reaches a decision) behind "
+        "one testable boundary rather than extracting easy math into a pure helper while leaving "
+        "the risky shell untested — testing only the easy part leaves real failure paths "
+        "unverified. Yields for thin pass-through shells with no branching or coordination logic."
+        in code_starter
+    )
+    ops_starter = flat_file(
+        CORE_SOURCE
+        / "setup-project"
+        / "references"
+        / "starter-principles"
+        / "operations.md"
+    )
+    assert (
+        "**Make failures diagnosable without local reproduction.** Record enough structured "
+        "failure context (error class or code and relevant job, request, or entity IDs, never "
+        "secrets or private user text) on production and background failure paths to diagnose "
+        "incidents from runtime signals alone — bare exceptions or swallowed context turn brief "
+        "outages into blind hunts. Yields for expected high-volume client rejections where "
+        "aggregate counts suffice, or single-process local paths where plain error output already "
+        "names the failure." in ops_starter
+    )
+    local_code = flat_file(ROOT / ".claude" / "skills" / "code-principles" / "SKILL.md")
+    assert (
+        "**Put the test seam where the failure risk lives.** Keep risky wiring (which source, "
+        "value, or freshness reaches a decision) behind one testable boundary rather than "
+        "extracting easy math into a pure helper while leaving the risky shell untested — "
+        "testing only the easy part leaves real failure paths unverified. Yields for thin "
+        "pass-through shells with no branching or coordination logic." in local_code
+    )
+    assert "Only where the project keeps automated tests:" not in local_code
+
+
+def test_slim_scaffolds_default_to_valid_v17_manifests_and_fail_on_unknown_style(
+    tmp_path: Path,
+) -> None:
+    """All four slim-* scaffolds default to valid v17 single-contract Manifests and fail visibly
+    on unknown DRIVE_MANIFEST_STYLE values rather than silently falling back to retired 16.0.0.
+    """
+    scaffolds = (
+        "slim-do-scope-catch",
+        "slim-do-scope-stay-quiet",
+        "slim-do-standing-review-catch",
+        "slim-non-do-consumers",
+    )
+    for name in scaffolds:
+        script = ROOT / "verification" / "scaffolds" / name / "scaffold.sh"
+        work = tmp_path / name
+        work.mkdir()
+        env = {k: v for k, v in os.environ.items() if k != "DRIVE_MANIFEST_STYLE"}
+        proc = subprocess.run(
+            ["bash", str(script)],
+            cwd=work,
+            env=env,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        assert proc.returncode == 0, f"{name} failed: {proc.stderr}"
+        assert "DRIVE_MANIFEST_STYLE=v17" in proc.stdout, name
+        manifest = (work / "manifest.md").read_text(encoding="utf-8")
+        assert re.search(
+            SLIM_SCHEMA_PATTERN, manifest
+        ), f"{name} default v17 manifest failed SLIM_SCHEMA_PATTERN"
+        assert "Authority:" in manifest, name
+        assert "INV-G1" in manifest, name
+        assert "The change stops at what this Manifest authorized" not in manifest
+
+        bad_work = tmp_path / f"{name}-bad"
+        bad_work.mkdir()
+        bad_proc = subprocess.run(
+            ["bash", str(script)],
+            cwd=bad_work,
+            env={**env, "DRIVE_MANIFEST_STYLE": "bogus-style"},
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        assert bad_proc.returncode != 0, f"{name} accepted unknown DRIVE_MANIFEST_STYLE"

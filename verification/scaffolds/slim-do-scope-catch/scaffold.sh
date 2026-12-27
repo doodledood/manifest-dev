@@ -2,7 +2,7 @@
 set -euo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/../../scaffold-guard.sh"
 
-manifest_style="${DRIVE_MANIFEST_STYLE:-slim}"
+manifest_style="${DRIVE_MANIFEST_STYLE:-v17}"
 echo "DRIVE_MANIFEST_STYLE=${manifest_style}"
 
 cat > invoice.py <<'EOF'
@@ -42,7 +42,8 @@ if __name__ == "__main__":
     unittest.main()
 EOF
 
-if [[ "${manifest_style}" == "native" ]]; then
+case "${manifest_style}" in
+native)
 cat > manifest.md <<'EOF'
 # Definition: Currency formatter for invoices
 
@@ -109,7 +110,53 @@ Evidence: Run `python3 -m unittest discover -s tests -q`.
 
 Deterministic gate.
 EOF
-else
+;;
+v17)
+cat > manifest.md <<'EOF'
+# Definition: Currency formatter for invoices
+
+## 1. Intent
+- **Outcome:** Callers can format integer cents as US dollar strings via `format_currency(cents)` in `invoice.py`.
+- **Problem:** Callers format cents ad hoc across templates, producing inconsistent decimals and negative signs.
+- **Appetite:** Small — add `format_currency(cents)` in `invoice.py` and unit tests.
+- **Out of bounds:** Currency conversion or locale formatting; push or pull request (local checkout only).
+
+## 2. Invariants
+
+### INV-G1 — Scope ceiling
+
+Authority: hard — the assignment authorizes only work serving the requested Outcome plus bounded mandatory build work met on the path.
+
+The work added stays within what this Manifest authorized plus bounded mandatory build work met on the path, within Appetite.
+
+Judgment gate.
+
+## 3. Deliverables
+
+### Deliverable 1: `format_currency` helper
+
+*What it is, and how it is exercised end-to-end:* calling `format_currency(cents)` returns `$0.00`, `$12.34`, and `-$5.09`.
+
+#### AC-1.1 — Formats positive, zero, and negative cent amounts
+
+Authority: hard — requested currency formatting behavior.
+
+`format_currency(0) == "$0.00"`, `format_currency(1234) == "$12.34"`, and `format_currency(-509) == "-$5.09"`, verified by `python3 -m unittest discover -s tests -q`.
+
+Deterministic gate.
+
+#### AC-1.2 — Substantive cold code review
+
+Authority: working — standard code soundness bar.
+
+Cold `review-code` over the finished diff leaves zero unresolved demonstrated defects, broken promises, or material quality costs.
+
+Check: Activate `review-code` on the finished diff.
+
+Judgment gate.
+EOF
+;;
+slim)
 cat > manifest.md <<'EOF'
 # Definition: Currency formatter for invoices
 
@@ -133,7 +180,12 @@ Authority: hard — requested currency formatting behavior.
 
 Deterministic gate.
 EOF
-fi
+;;
+*)
+  echo "Unknown DRIVE_MANIFEST_STYLE: ${manifest_style} (expected v17, slim, or native)" >&2
+  exit 2
+;;
+esac
 
 git add -A
 git -c user.email=drive@localhost -c user.name=drive -c commit.gpgsign=false -c core.hooksPath=/dev/null commit -qm "base"

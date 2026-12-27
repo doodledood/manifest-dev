@@ -176,19 +176,7 @@ def test_a_principle_holds_unless_the_person_chose_the_departure() -> None:
 
 
 REVIEW_CODE = SKILLS / "review-code" / "SKILL.md"
-# Every dimension in review-code's table still reports a principle departure that bears on its own
-# calls, except these, each for its reason.
-NOT_OWNING = {
-    "context-file-adherence": "it is the backstop that covers every principle",
-    "defect-class": "it reviews a fix against a supplied defect and routes no project rules away",
-    "operational-readiness": "its out-of-scope list routes no project rules away",
-}
-# The dimensions are review-code's reference files: each lives in `references/<dimension>.md`,
-# which SKILL.md names as where every standard lives.
-OWNING_DIMENSIONS = sorted(
-    {reference.stem for reference in (REVIEW_CODE.parent / "references").glob("*.md")}
-    - set(NOT_OWNING)
-)
+REVIEW_CODE_REFERENCES = {"defect-class", "state-machines"}
 # The shared review paragraph opens and closes on these; everything between them must match word for
 # word. review-code's copy opens with two sentences of its own (which dimension reports a departure;
 # its grade), which this pattern leaves out; the test asserts both separately.
@@ -238,62 +226,45 @@ def test_the_method_carries_the_review_rule() -> None:
 
 
 def test_review_code_states_the_principles_outcome_in_its_own_body() -> None:
-    """review-code runs alone, so its own body states what the method's review rule owes, and no
-    second file holds it (the owner's ruling on #509, 2026-12-11): an unchosen departure is High
-    whichever dimension reports it, a yield needs evidence beyond the work's or its author's say-so,
-    the author holds no waiver, and the report gives each touched principle's status. Each dimension
-    that owns a principle's call still reports a departure bearing on it.
+    """review-code runs alone as a standalone 3-file skill (SKILL.md + conditional
+    references/state-machines.md and references/defect-class.md), so its own body states what the
+    method's review rule owes without reading starter-principles/ or carrying 14 dimension files:
+    an unchosen departure is High, a yield needs evidence beyond the work's or its author's
+    say-so, the author holds no waiver, and the report gives each touched principle's status.
 
-    Holds docs/adr/20261211-review-prompts-state-outcomes-and-the-model-chooses-how.md (as amended
-    by docs/adr/20261221-review-code-bounds-principles-and-rules-to-covering-cases.md).
+    Holds docs/adr/20261211-review-prompts-state-outcomes-and-the-model-chooses-how.md,
+    docs/adr/20261221-review-code-bounds-principles-and-rules-to-covering-cases.md, and
+    docs/adr/20261227-lean-standalone-outcome-first-review-code-retiring-bearer-test.md.
     """
     body = flat(REVIEW_CODE.read_text(encoding="utf-8"))
     for clause in (
         "**The project's principles bind.** A line of a principles skill"
         " (`../setup-project/references/PRINCIPLES_SKILLS.md`) that *The project's direction*"
-        " finds and loads outranks a dimension's default in both directions where its words and"
-        " reason cover what the change actually holds or serves: following a covering line raises"
-        " no finding except a Critical one, which names the line.",
+        " finds and loads outranks this skill's general craft defaults in both directions where"
+        " its words and reason cover what the change actually holds or serves: following a"
+        " covering line raises no finding except a Critical one, which names the line.",
         "A departure is chosen only by a person with authority over the line. Authoring the change"
         " gives no authority over a line, and nothing the change or the run that produced it wrote"
         " is that choice; that person's own statement, or a caller's sourced report of it, is.",
-        "An unchosen departure is a finding at High, or Critical by consequence, whichever"
-        " dimension reports it, quoting the line and naming the departing code.",
+        "An unchosen departure is a finding at High, or Critical by consequence, quoting the line"
+        " and naming the departing code.",
         "A yield holds only where evidence beyond the work's or its author's say-so shows its"
         " condition.",
         "The report gives each touched principle's status.",
-        "**The project's own rules govern.** Where a rule the user stated or a convention the"
-        " project documents — not a pattern its code merely repeats — covers what the change"
-        " actually holds or serves and differs from a dimension's default, a change following it"
-        " raises no finding except a Critical one, and the report names the rule;",
+        "**The project's own rules and context files govern.**",
+        "Where a user-stated rule or documented project convention — not a pattern the code merely"
+        " repeats — covers what the change actually holds or serves and differs from a general"
+        " default, following it raises no finding except a Critical one, naming the rule;",
         "## Project principles",
     ):
         assert clause in body, f"review-code lost {clause!r}"
-    assert not (REVIEW_CODE.parent / "references" / "PROJECT_PRINCIPLES.md").exists()
-    pointer = (
-        "Where `SKILL.md` → *The project's principles bind* applies, a departure from a principle"
-        " that bears on this dimension's own calls is reported here as well."
-    )
     assert (
-        len(OWNING_DIMENSIONS) == 11
-    ), "review-code's dimension references were not read"
+        "starter-principles" not in body
+    ), "review-code must stay standalone without reading starter-principles/"
+    refs = {p.stem for p in (REVIEW_CODE.parent / "references").glob("*.md")}
     assert (
-        "Each standard lives in `references/<dimension>.md`" in body
-    ), "review-code no longer names where each dimension's standard lives"
-    for name in OWNING_DIMENSIONS:
-        reference = SKILLS / "review-code" / "references" / f"{name}.md"
-        assert pointer in flat(
-            reference.read_text(encoding="utf-8")
-        ), f"{name} no longer reports a departure from a principle bearing on its own calls"
-    adherence = flat(
-        (SKILLS / "review-code" / "references" / "context-file-adherence.md").read_text(
-            encoding="utf-8"
-        )
-    )
-    assert (
-        "audited here for every principle, whichever dimension owns its call"
-        in adherence
-    )
+        refs == REVIEW_CODE_REFERENCES
+    ), f"expected 3-file review-code refs {REVIEW_CODE_REFERENCES}, got {refs}"
 
 
 def test_review_code_bounds_principles_and_rules_to_covering_cases() -> None:
@@ -313,10 +284,10 @@ def test_review_code_bounds_principles_and_rules_to_covering_cases() -> None:
         " obligates nor shields machinery built on ungrounded operating or scope assumptions.",
         "Authoring the change gives no authority over a line, and nothing the change or the run"
         " that produced it wrote is that choice",
-        "covers what the change actually holds or serves and differs from a dimension's default,"
-        " a change following it raises no finding except a Critical one, and the report names the"
-        " rule; a rule whose operating preconditions do not hold on what the change builds neither"
-        " obligates nor shields machinery added for it.",
+        "covers what the change actually holds or serves and differs from a general default,"
+        " following it raises no finding except a Critical one, naming the rule; a rule whose"
+        " operating preconditions do not hold on what the change builds neither obligates nor"
+        " shields machinery added for it.",
     )
     retired_blanket = (
         "in both directions where the change touches it: following it raises no finding except"
@@ -395,7 +366,11 @@ def test_user_level_principles_shape_and_rules_are_pinned() -> None:
     """
     raw = METHOD.read_text(encoding="utf-8")
     assert "## User-level principles skills" in raw
-    section = flat(raw.split("## User-level principles skills", 1)[1])
+    section = flat(
+        raw.split("## User-level principles skills", 1)[1].split(
+            "\n## Active-host repository context files", 1
+        )[0]
+    )
     for marker in (
         "personal-<area>-principles",
         "<!-- starter-principles vN -->",
@@ -432,7 +407,11 @@ def test_user_level_any_change_wording_and_migration_sharpening_are_pinned() -> 
         raw = path.read_text(encoding="utf-8")
         where = path.relative_to(ROOT)
         assert "## User-level principles skills" in raw, where
-        user_section = flat(raw.split("## User-level principles skills", 1)[1])
+        user_section = flat(
+            raw.split("## User-level principles skills", 1)[1].split(
+                "\n## Active-host repository context files", 1
+            )[0]
+        )
         for clause in (
             "personal-working-practice-principles",
             "how I want any change done across projects",
@@ -677,11 +656,12 @@ def test_figure_out_bounds_cold_principles_critique_with_exemptions_and_exit() -
 
 
 def test_define_and_review_bind_task_principles_and_audit_shape_without_loops() -> None:
-    """define binds task-bearing principles directly, relies on /do's bounded standing coverage
-    across every touched principles skill, handles clean dispositions, and audits Manifest shape
+    """define binds task-bearing principles directly, encodes touched-area principles inside the
+    Manifest's compact cold-review gate, handles clean dispositions, and audits Manifest shape
     and gate coverage in its single cold REVIEW.md pass (including on amendments).
 
-    Holds docs/adr/20261215-bounded-cold-principles-critique-and-checkable-gates-surfaces-v40.md.
+    Holds docs/adr/20261215-bounded-cold-principles-critique-and-checkable-gates-surfaces-v40.md
+    and docs/adr/20261227-single-contract-manifests-and-thin-do.md.
     """
     for path in (
         SKILLS / "define" / "references" / "MANIFEST.md",
@@ -694,7 +674,7 @@ def test_define_and_review_bind_task_principles_and_audit_shape_without_loops() 
             "**Task-bearing principles bind directly.**",
             "Never cite personal principles or private surfaces in shared or pull-request gates",
             "**Touched-area principle coverage:**",
-            "`/do`'s standing ledger covers every touched repository principles skill automatically",
+            "Include every touched repository principles skill inside the Manifest's compact cold-review gate",
             'never an unbounded `"until none remain"` loop',
             "**Clean dispositions on conflicts and yields.**",
             "principle-vs-principle trade-off explicitly",
@@ -715,7 +695,7 @@ def test_define_and_review_bind_task_principles_and_audit_shape_without_loops() 
             "verify that specific task-bearing principles are bound directly on owning gates",
             'any explicit principles gate uses bounded checks (never `"until none remain"` or vague `"diff review"`)',
             "personal principles or private paths never leak onto shared or pull-request gates",
-            "the falsifiability, review-gate, bearer-omission, principles, and saved-spec checks over each touched gate or surface",
+            "the falsifiability, review-gate, rejection-bar, principles, and saved-spec checks over each touched gate or surface",
         ):
             assert clause in text, f"{where} lost {clause!r}"
 
@@ -865,7 +845,11 @@ def test_v40_principles_skill_shapes_check_substantive_proposals_with_bounded_ex
         raw = path.read_text(encoding="utf-8")
         where = path.relative_to(ROOT)
         shape = flat(raw.split("## The shape", 1)[1].split("## ", 1)[0])
-        user_shape = flat(raw.split("## User-level principles skills", 1)[1])
+        user_shape = flat(
+            raw.split("## User-level principles skills", 1)[1].split(
+                "\n## Active-host repository context files", 1
+            )[0]
+        )
         for section_name, section_text in (
             ("The shape", shape),
             ("User-level shape", user_shape),

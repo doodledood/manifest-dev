@@ -7,8 +7,9 @@ Babysit takes one URL; multi-repo changesets use fresh `/define` with `Repos:` d
 
 Babysit is manifest-aware but manifest-optional. A user-authored Manifest is the strongest
 grounding source when supplied to the caller; otherwise this mode synthesizes a minimal slim
-lifecycle Manifest from PR state so `/do` executes safely using its built-in `SCOPE` ceiling and
-`PR_SHIPPING.md` obligations.
+lifecycle Manifest from PR state carrying the compact scope ceiling, self-contained PR Proof, and
+`check-pr` PR Lifecycle gates directly (`../tasks/PR_LIFECYCLE.md`) while `/do` provides the
+execution loop and permanent runtime GitHub safety floor.
 
 ## PR URL parsing
 
@@ -50,11 +51,9 @@ intent sources by recency.
 ## Minimal lifecycle Manifest shape
 
 Emit a slim Delta Manifest (`MANIFEST.md` schema) with NO `Initial Approach`, NO `Process
-Guidance`, NO retired verbatim `INV-G1` scope-ceiling invariant (`"The change stops at what this
-Manifest authorized"` — task-specific invariants may still use `INV-G1`/`INV-*` IDs), and NO
-stamped boilerplate `check-pr` or PR Proof template walls
-(`/do`'s built-in `SCOPE` ceiling and `do/references/PR_SHIPPING.md` own PR safety invariants,
-independent PR Proof, and `check-pr` lifecycle automatically):
+Guidance`, NO retired verbatim `INV-G1` (`"The change stops at what this Manifest authorized"`),
+and NO `verify:`/`phase:` fields, encoding the compact scope ceiling, self-contained PR Proof, and
+`check-pr` PR Lifecycle gates directly (`../tasks/PR_LIFECYCLE.md`):
 
 - **`## 1. Intent`:**
   - **Outcome:** this pull request is ready for maintainer review and merge, with its intended
@@ -67,15 +66,24 @@ independent PR Proof, and `check-pr` lifecycle automatically):
   - **Appetite:** bounded by the PR as it stands — lifecycle work drives this diff to mergeable.
   - **Out of bounds:** feature work beyond what the pull request already sets out to do (never
     phrase as "no scope beyond the existing diff", which would flag tending's own CI fixes, review
-    replies, and description syncs as excess under `/do`'s `SCOPE` check).
+    replies, and description syncs as excess under the scope ceiling).
   - **PR:** `https://github.com/<owner>/<repo>/pull/<N>`
   - **Branch:** `<head-branch-name>`
-- **`## 3. Deliverables`:** one Deliverable (`Tend PR #<N> to mergeable`) with one concise `AC-1.1`
-  (`Authority: working` for baseline tending; hard for explicit no-merge and PR safety bounds)
-  stating that PR `#<N>` on `<branch>` is green, proven, and mergeable under the project's rules
-  with any custom steering (initially `baseline`, amended by the user when needed for custom
-  labels, named approvers, or flaky-job overrides). `Subject:` is the pull request's live state and
-  description read fresh from GitHub on every evaluation. `Judgment gate.`
+- **`## 2. Invariants`:** one compact hard scope-ceiling invariant confirming work added by this
+  tending run stays within PR tending (CI fixes, review replies, description sync, and bounded fixes
+  met on the path) without re-judging the inherited PR diff or adding unrequested features, plus
+  the explicit stop-before-merging boundary.
+- **`## 3. Deliverables`:** one Deliverable (`Tend PR #<N> to mergeable`) carrying two independent
+  compact gates per `../tasks/PR_LIFECYCLE.md` (with `Subject:` naming the pull request's live
+  GitHub state and description read fresh from GitHub on every evaluation, `Judgment gate.`):
+  - `AC-1.1` — Self-contained PR Proof (`Authority: hard` for the PR Proof and output-privacy
+    contract, `working` for proof methods: shows the change working, before-and-after, real check
+    output or media, decisions, bottom `"Debt left"`, zero secrets/private paths).
+  - `AC-1.2` — PR Lifecycle via `check-pr` (`Authority: hard` for explicit stop-before-merge and
+    required repo checks/approvals; `Authority: working` for baseline tending steering — CI green,
+    review threads verified and settled against the contract without scope creep,
+    stale-base-before-flake, mergeable, carrying any custom steering, initially `baseline`, amended
+    by the user when needed for custom labels, named approvers, or flaky-job overrides).
 - **`## 4. Assumptions & Notes`:** `ASM-*` entries only for real synthesis gaps (thin or stale PR
   description lowering autonomy for ambiguous code changes, fork detection, etc.).
 

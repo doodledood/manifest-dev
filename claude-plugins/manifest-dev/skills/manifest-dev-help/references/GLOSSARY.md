@@ -7,12 +7,12 @@ requests.
 ## The Manifest and its gates
 
 ### Manifest
-<!-- context: 8e05ca6cfaac -->
-A Manifest is the finite acceptance contract that `/define` writes for one piece of work. It has up to four sections: Intent, optional Invariants, Deliverables, and optional Assumptions and Notes. Each gate states its explicit Authority, claim, optional Check, and declared kind. Hard claims preserve explicit requirements. Working claims may change on evidence while the Outcome and hard requirements stay protected. Routine scope, whole-tree checks, triggered reviews, and PR proof live inside `/do`'s built-in standing checks instead of the Manifest.
+<!-- context: 8b486070ff0a -->
+A Manifest is the finite acceptance contract that `/define` writes for one piece of work. It has up to four sections: Intent, optional Invariants, Deliverables, and optional Assumptions and Notes. It holds everything that would make you reject the finished work, including compact scope, check, review, and pull-request bars where they apply. Each gate states its Authority, claim, optional Check, and declared kind. Hard claims preserve explicit requirements; working claims may change on evidence while the Outcome and hard requirements stay protected.
 
 ### Outcome
-<!-- context: 8a1947a60761 -->
-The Outcome is the result a Manifest owes, for the people and circumstances it names. `/do` checks it directly alongside the gates and its built-in standing checks. Passing a chosen measure alone does not prove the result. The Outcome keeps the requested meaning; agent-selected targets belong in working gates. Its checking method is omitted when obvious and may change unless required.
+<!-- context: 60f5bd419797 -->
+The Outcome is the result a Manifest owes, for the people and circumstances it names. `/do` checks it directly alongside every current gate. Passing a chosen measure alone does not prove the result. The Outcome keeps the requested meaning; agent-selected targets belong in working gates. Its checking method is omitted when obvious and may change unless required.
 
 ### Deliverable
 <!-- context: 82b80e1e5a45 -->
@@ -68,17 +68,17 @@ old pass. New external evidence can still
 show a real failure in material already reviewed.
 
 ### Review Ending
-<!-- context: 9fcb7d63afa9 -->
+<!-- context: 751e72100a05 -->
 A Judgment Gate's review is done when one look at the finished change finds nothing open at the
 gate's bar. A context that did not write the change does that look. If the host has no other
 context, the run does the look and says so. Each finding is fixed and the fix checked, or the
 finding is rejected with a reason. Then the review stops: more reviews of settled work find only
 taste, and a run that does them does not stop. For every review gate, the run, not the gate,
-chooses how many reviewers, passes or contexts to use and which dimensions go together.
+chooses how many reviewers, passes or contexts to use.
 
 ### Known Assumption
-<!-- context: ba4d7c87a275 -->
-A Known Assumption (`ASM-*`) sits in Assumptions and Notes in the Manifest. It records an unresolved assumption, a material `(auto)` choice, or a bearer-test omission of an advisory review. It gives the reason, alternative and result if wrong. The gate itself records its source authority. An assumption cannot waive the Outcome or a hard requirement. The Manifest states current understanding; the execution log keeps its change history.
+<!-- context: 5d440b6658a1 -->
+A Known Assumption (`ASM-*`) sits in Assumptions and Notes in the Manifest. It records an unresolved assumption or a material `(auto)` choice. It gives the reason, alternative and result if wrong. The gate itself records its source authority. An assumption cannot waive the Outcome or a hard requirement. The Manifest states current understanding; the execution log keeps its change history.
 
 ### Appetite
 <!-- context: 5bdd44488603 -->
@@ -89,30 +89,26 @@ exclusions or the requirements that bind. It exists so that a run does not grow 
 the problem is worth.
 
 ### Quality Gate
-<!-- context: 895f534bbf19 -->
-A Quality Gate is a specialized requirement that a Task File gives to `/define`. It covers checks beyond `/do`'s built-in standing checks, such as hill-climb stop rules or prose accuracy. `/define` adds it to the Manifest as an Acceptance Criterion or a Global Invariant. It exists so specialized work keeps its domain bars without stamping routine boilerplate.
+<!-- context: 1bdf39a810ec -->
+A Quality Gate is a compact rejection bar that a Task File gives to `/define`. It covers scope bounds, project checks, user-facing exercise, cold reviews, pull-request proof, and domain-specific bars. `/define` encodes it in the Manifest as an Acceptance Criterion or a Global Invariant when it applies. It exists so every rejection bar lives in the contract you approve.
 
 ### Default
-<!-- context: fe31949bf1d9 -->
-A Default is a domain practice in a specialized `/define` Task File, such as hill-climb or measurement. `/define` turns it into a gate, a plain-language scope override, or a non-binding note. When a violation is unsafe or permanent, the Default becomes a Global Invariant so that it binds. Routine craft checks live inside `/do`, not inside each Manifest.
+<!-- context: 13f605fe6fba -->
+A Default is a domain practice in a `/define` Task File. `/define` turns it into a gate, a plain-language Intent or Invariants bound, or a non-binding note. When a violation is unsafe or permanent, the Default becomes a Global Invariant so that it binds.
 
 ### Task File
-<!-- context: 44b1d1537288 -->
-A Task File is a file of hints for one kind of work, such as a bug, a feature or a document. The Task Files of `/figure-out` give questions to ask. The Task Files of `/define` give specialized contract rules, overrides, and domain gates beyond `/do`'s built-in checks. The two sets are separate, so each skill can work alone.
-
-### Bearer Test
-<!-- context: 8c20b39a9b05 -->
-The Bearer Test decides when `/define` can omit an advisory standing review or advisory task concern. Each advisory dimension protects a future activity, for example a later change or a later reader. `/define` omits it only when that activity will not occur during the life of the work. It records that fact as a Known Assumption.
+<!-- context: 25607b5363ac -->
+A Task File is a file of hints for one kind of work, such as a bug, a feature or a document. The Task Files of `/figure-out` give questions to ask. The Task Files of `/define` give compact rejection bars, Quality Gates, and Defaults that `/define` encodes into the Manifest. The two sets are separate, so each skill can work alone.
 
 ## The run
 
 ### Do/Verify Loop
-<!-- context: 5834290d0d2a -->
-The Do/Verify Loop is the work that `/do` repeats until the Manifest is complete. It builds, checks the Outcome, current gates, and its built-in standing checks, and repairs failures. Standing checks cover scope, whole-tree checks, triggered reviews, user journeys, and PR proof. Evidence may support an amendment to a working claim, while hard requirements stay protected. Completion needs fresh passing evidence for the Outcome, every gate, and every triggered standing check.
+<!-- context: 5a15093bb643 -->
+The Do/Verify Loop is the thin execution cycle that `/do` repeats until the Manifest is complete. It builds, checks the Outcome and every current gate, repairs failures, and keeps permanent GitHub runtime safety and multi-repo traversal. Evidence may support an amendment to a working claim, while hard requirements stay protected. Completion needs fresh passing evidence for the Outcome and every current gate.
 
 ### Execution Log
-<!-- context: 1f095572ae2c -->
-The Execution Log is a file that `/do` keeps outside the repository for each Manifest. It records Deliverable-order changes, material decisions, working revisions, dead ends, and gate or standing-check verdicts. Its name comes from the Manifest, so a new run finds it and continues from it. The option `--no-log` disables it.
+<!-- context: d70de8deeee6 -->
+The Execution Log is a file that `/do` keeps outside the repository for each Manifest. It records Deliverable-order changes, material decisions, working revisions, dead ends, and gate verdicts. Its name comes from the Manifest, so a new run finds it and continues from it. The option `--no-log` disables it.
 
 ### Hill-climb
 <!-- context: 710d3897f141 -->

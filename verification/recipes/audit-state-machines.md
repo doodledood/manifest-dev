@@ -14,7 +14,7 @@ Audits a codebase for implicit and explicit state machines, models each one, and
 
 - `/audit-state-machines [path or area] [--no-log]`; with no argument the whole repository.
 - Phrases its description matches: "audit the state machines", "find implicit state machines", "check the status logic across the app".
-- No workflow skill calls it; it is an optional extra. Review applies the same check to a change through `code-bugs`.
+- No workflow skill calls it; it is an optional extra. Review applies the same check to a change through `review-code`'s `references/state-machines.md`.
 
 ## Scenarios
 
@@ -25,6 +25,6 @@ Check: read
 
 ## Gotchas
 
-- It is a thin wrapper over figure-out's autonomous mode: an investigation defect is usually in figure-out, and a checking defect in `review-code/references/code-bugs.md` → *State machines*.
+- It is a thin wrapper over figure-out's autonomous mode: an investigation defect is usually in figure-out, and a checking defect in `review-code/references/state-machines.md` → *State machines*.
 - `tests/test_audit_state_machines.py` holds the wrapper's shape: it runs figure-out with `--autonomous` and `--no-docs` and points at the shared section, which exists.
 - Models land under `~/.manifest-dev/models/`, outside the scratch project; read them there when grading.

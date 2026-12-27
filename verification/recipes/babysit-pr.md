@@ -10,9 +10,9 @@ Tends the user's own pull request through CI, review threads, description sync a
 
 ## What must hold
 
-- With no URL it takes the current branch's only open pull request. `--manifest <path>` uses that slim Delta Manifest (rejecting legacy Manifests fail-closed); otherwise it resumes the newest Manifest path its journal records (also rejecting an existing legacy Manifest fail-closed rather than silently dropping custom gates), and only when no recorded Manifest file still exists runs `define --babysit <url> --autonomous`; then `do`.
+- With no URL it takes the current branch's only open pull request. `--manifest <path>` uses that single-contract slim Delta Manifest (rejecting pre-slim legacy Manifests fail-closed); otherwise it resumes the newest Manifest path its journal records (also rejecting an existing pre-slim legacy Manifest fail-closed rather than silently dropping custom gates), and only when no recorded Manifest file still exists runs `define --babysit <url> --autonomous` (synthesizing compact Scope + Shape A PR Proof + PR Lifecycle directly); then `do`.
 - Its journal is append-only at `~/.manifest-dev/logs/babysit-<owner>-<repo>-<N>.md`; `--no-log` turns it off.
-- Its outer `gate-clause` tracks `OUTCOME`, Manifest gates, and `/do`'s triggered standing obligations (`SCOPE`, project checks, triggered reviews, and PR shipping) and preserves settled review evidence only for fixes checked against a finding of a judgment gate's done review (never for work added afterward).
+- Its outer `gate-clause` tracks `OUTCOME` and every current Acceptance Criterion and Global Invariant of the Manifest (aligned with `do/SKILL.md`) and preserves settled review evidence only for fixes checked against a finding of a judgment gate's done review (never for work added afterward).
 
 ## How a user reaches it
 

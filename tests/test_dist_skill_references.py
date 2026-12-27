@@ -20,7 +20,7 @@ Verify each CLI distribution carries the surviving skill set in the right shape.
 Skill text is host-neutral (tests/test_skill_frontmatter.py enforces it), so every
 surface reads the same words: no per-host rewrite exists.
 
-Reviewers are dimensions of the review-code skill, not standalone agents.
+Code review ships as the standalone 3-file review-code skill, not standalone agents.
 """
 
 # Holds in part docs/adr/20261015-do-states-the-goal-and-its-conventions-and-leaves-method-to-the-run.md:
@@ -57,23 +57,26 @@ TOOLS_SKILLS = source_skills("manifest-dev-tools")
 ALL_SKILLS = CORE_SKILLS + TOOLS_SKILLS
 PI_PROMPTS = ("do", "auto", "babysit-pr", "hillclimb")
 
-CODE_REVIEW_DIMENSIONS = {
-    "change-intent",
-    "code-bugs",
-    "code-design",
-    "code-maintainability",
-    "code-simplicity",
-    "code-testability",
-    "context-file-adherence",
-    "defect-class",
-    "contracts",
-    "docs",
-    "operational-readiness",
-    "prose-value",
-    "test-quality",
-    "type-safety",
+REVIEW_CODE_REFERENCES = {"defect-class", "state-machines"}
+RETIRED_REVIEWER_AGENTS = {
+    f"{d}-reviewer"
+    for d in (
+        "change-intent",
+        "code-bugs",
+        "code-design",
+        "code-maintainability",
+        "code-simplicity",
+        "code-testability",
+        "context-file-adherence",
+        "defect-class",
+        "contracts",
+        "docs",
+        "operational-readiness",
+        "prose-value",
+        "test-quality",
+        "type-safety",
+    )
 }
-RETIRED_REVIEWER_AGENTS = {f"{d}-reviewer" for d in CODE_REVIEW_DIMENSIONS}
 # sweep-tickets was replaced by orchestrate; see
 # docs/adr/20261018-an-orchestrating-skill-runs-the-queue-and-replaces-the-sweep.md.
 REMOVED_SKILLS = ("verify", "sweep-tickets")
@@ -174,9 +177,20 @@ def test_codex_plugin_versions_match_sources() -> None:
         )
         assert codex["version"] == source["version"], plugin
 
+    opencode_pkg = json.loads(
+        (DIST / "opencode" / "plugin" / "package.json").read_text(encoding="utf-8")
+    )
+    core_source = json.loads(
+        (
+            ROOT / "claude-plugins" / "manifest-dev" / ".claude-plugin" / "plugin.json"
+        ).read_text(encoding="utf-8")
+    )
+    assert opencode_pkg["version"] == core_source["version"]
 
-# Holds the decision in docs/adr/20260811-a-review-dimension-may-take-a-defect-as-input.md.
-def test_codex_code_review_skill_carries_every_dimension() -> None:
+
+# Holds docs/adr/20260811-a-review-dimension-may-take-a-defect-as-input.md and
+# docs/adr/20261227-lean-standalone-outcome-first-review-code-retiring-bearer-test.md.
+def test_codex_code_review_skill_ships_standalone_references() -> None:
     refs = (
         DIST
         / "codex"
@@ -186,8 +200,8 @@ def test_codex_code_review_skill_carries_every_dimension() -> None:
         / "review-code"
         / "references"
     )
-    # Every dimension ships, and nothing else: the principles rule lives in SKILL.md itself.
-    assert {p.stem for p in refs.glob("*.md")} == CODE_REVIEW_DIMENSIONS
+    # Standalone 3-file review-code ships only conditional state-machines.md and defect-class.md.
+    assert {p.stem for p in refs.glob("*.md")} == REVIEW_CODE_REFERENCES
 
 
 def test_codex_does_not_ship_reviewer_agents_or_removed_skills() -> None:
@@ -485,7 +499,7 @@ def test_do_completion_contract_requires_auditable_gate_ledger() -> None:
         # The bar is per-gate evidence from the artifact the gate names — the
         # thing a summary claim is not allowed to stand in for.
         "each with fresh evidence",
-        "Achieve the Outcome, make every current Acceptance Criterion and Global Invariant hold, and satisfy `/do`'s built-in standing verification obligations",
+        "Achieve the Outcome and make every current Acceptance Criterion and Global Invariant hold",
         "An evaluator cannot lower a bar",
         "A summary claim is not evidence",
         "Read each claim and any `Check:`/`Evidence:` from the Manifest by ID, never from a copy",
@@ -503,8 +517,8 @@ def test_do_completion_contract_requires_auditable_gate_ledger() -> None:
     ]
     required_done_phrases = (
         # `/done` relays what `/do` supplies; it never restates a bar of its own.
-        "the basis on which the Outcome, each Acceptance Criterion and Global Invariant, and each triggered standing obligation was judged to hold",
-        "State the basis for the Outcome, each gate, and each triggered standing obligation exactly as `/do` supplied it",
+        "the basis on which the Outcome and each Acceptance Criterion and Global Invariant was judged to hold",
+        "State the basis for the Outcome and each gate exactly as `/do` supplied it",
         "holds on fresh evidence",
     )
     for path in done_files:
@@ -543,7 +557,7 @@ def test_do_completion_contract_requires_auditable_gate_ledger() -> None:
         text = path.read_text(encoding="utf-8")
         assert "it carries the gate clause below" in text, path
         assert (
-            "Completion requires the Outcome, every current gate, and every triggered standing obligation to hold on fresh evidence"
+            "Completion requires the Outcome and every current Acceptance Criterion and Global Invariant of the Manifest to hold on fresh evidence"
             in text
         ), path
         assert "the evidence behind that verdict" in text, path
@@ -569,8 +583,8 @@ def test_executor_amendments_preserve_verification() -> None:
     assert "discard that evaluation's verdicts" in executor
     assert "including the Outcome assessment where affected" in executor
     assert (
-        "the built-in scope ceiling (`SCOPE`), which reads the whole Manifest, re-verifies after"
-        " every amendment" in executor
+        "any gate reading the whole Manifest (such as a scope ceiling) re-verifies after every"
+        " amendment" in executor
     )
     assert "An amendment from an unattended executor is unattended" in author
     assert "ask no questions, and wait for no approval" in author
@@ -650,7 +664,10 @@ def test_every_operative_manifest_example_uses_the_current_gate_schema() -> None
         ROOT / "claude-plugins/manifest-dev/skills/define",
         DIST / "codex/plugins/manifest-dev/skills/define",
     ]
-    candidates = [ROOT / "claude-plugins/manifest-dev/README.md"]
+    candidates = [
+        ROOT / "claude-plugins/manifest-dev/README.md",
+        DIST / "opencode/AGENTS.md",
+    ]
     candidates.extend((ROOT / "verification/fixtures").rglob("manifest.md"))
     candidates.extend((ROOT / "verification/fixtures").rglob("scaffold.sh"))
     candidates.extend((ROOT / "verification/scaffolds").rglob("manifest.md"))
@@ -835,8 +852,7 @@ CONVERGENCE = {
         "the code it changes, calls into or reads to make that change;",
         "A failing check is one such issue: code read or edited only to fix it is what that fix runs"
         " into, not the path.",
-        "These fixes are work the Manifest requires under `/do`'s built-in `SCOPE` conformance"
-        " ceiling.",
+        "These fixes are work the Manifest requires under its scope ceiling.",
         "pre-existing issues met on the path whose fix is neither gigantic nor barred by project"
         " rules, and applied below-bar Medium+ findings",
         "Re-reviewing settled work finds taste, not defects: a fix's check reopens nothing settled",
@@ -983,7 +999,7 @@ def test_review_pr_required_inspections_keep_context_choice() -> None:
         assert "invoke the `review-pr-thread-verify` skill" in text
         # How the fleet is grouped is the run's; see
         # docs/adr/20261211-review-prompts-state-outcomes-and-the-model-chooses-how.md.
-        assert "Activate the `review-code` skill on the required dimensions" in text
+        assert "Activate the `review-code` skill against the review range" in text
         assert "for each required dimension" not in text
         assert "independent of sibling reviewers' findings" not in text
         assert "Activate the `review-pr-judgment` skill as its own assessment" in text
@@ -1000,8 +1016,9 @@ def test_review_pr_required_inspections_keep_context_choice() -> None:
         assert "where no isolated context is available" not in consolidation
 
 
-# Holds the decisions in docs/adr/20260619-manifest-aware-review-pr.md and
-# docs/adr/20261024-pr-review-chooses-its-internal-contexts.md.
+# Holds the decisions in docs/adr/20260619-manifest-aware-review-pr.md,
+# docs/adr/20261024-pr-review-chooses-its-internal-contexts.md, and
+# docs/adr/20261227-single-contract-manifests-and-thin-do.md.
 def test_review_pr_manifest_mode_keeps_per_gate_results_without_forced_contexts() -> (
     None
 ):
@@ -1015,17 +1032,17 @@ def test_review_pr_manifest_mode_keeps_per_gate_results_without_forced_contexts(
         text = path.read_text(encoding="utf-8")
         compact = flat(text)
         for clause in (
-            "verifies a slim Delta Manifest against the PR head",
+            "verifies a slim Delta Manifest directly against the PR head",
             "each retaining its own verdict and concrete evidence",
             "Return PASS, FAIL, or BLOCKED",
             "Read each gate by ID from the file rather than a supplied copy",
             "An author's verdict is not evidence",
-            "Missing `Outcome`, `Authority:`, or kind, or any retired legacy structure",
+            "Missing `Outcome`, `Authority:`, or kind, or any retired pre-slim legacy structure",
             "Hard authority identifies a deliberately stated user requirement",
             "A mistaken working claim is an amendment finding",
             "On a continued `--loop` wake, pass each evaluator",
-            "Scope conformance (`SCOPE`)",
-            "Widened review fleet",
+            "No self-referential `check-pr` loop",
+            "No double-running review skills",
             "actual review context and model",
         ):
             assert clause in compact, (path, clause)

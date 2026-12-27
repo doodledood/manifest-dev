@@ -2,24 +2,22 @@
 
 Base guidance for code-change tasks (features, bugs, refactors).
 
-## Standing coverage vs. Manifest gates
+## Quality Gates
 
-`/do`'s built-in standing completion ledger automatically runs `review-code` across all applicable
-defect-finding and advisory dimensions (including `contracts` when calling or changing APIs, public
-interfaces, service boundaries, or durable data contracts, and `type-safety` on typed languages),
-whole-tree project checks (lint, types, tests, build), and touched verification recipes. Do **not**
-stamp boilerplate code-review or project-check gates or `PG-*` craft bullets into the Manifest.
+Encode compact, falsifiable project-checks and cold-review rejection bars directly in the Manifest
+(concise outcome-first gates, no default grade vetoes, and no per-dimension review matrices):
 
-Encode task-specific code gates or notes only for what goes beyond standing coverage:
-
-- **Custom review policy:** Preserve a deliberately required review policy with its source
-  (`hard`), including any custom severity threshold or approval. Never turn reviewer grades into
-  default vetoes. Coverage stays broad even when several dimensions share one claim.
-- **Bearer-test omissions:** an advisory `review-code` dimension may be omitted only by recording
-  an audited `ASM-*` entry in `## 4. Assumptions & Notes` stating the missing future-activity
-  bearer as a concrete fact (`../references/MANIFEST.md` → *The omission valve (bearer test)*).
-  Defect-finding dimensions (`change-intent`, `code-bugs`, `contracts`, `type-safety`,
-  `defect-class`) are never eligible for omission.
+- **Whole-tree checks and touched recipes:** every whole-tree project check (lint, types, tests,
+  build) and every touched verification recipe passes (`../references/MANIFEST.md` → *Verification
+  comes before the work it checks*).
+- **Substantive cold code and principles review:** activate `review-code` on the finished diff so
+  it leaves zero unresolved demonstrated defects, broken promises or saved feature specs, unchosen
+  departures from touched repository principles skills
+  (`../../setup-project/references/PRINCIPLES_SKILLS.md`), or material quality costs in supported
+  use or maintenance (grades inform substantive acceptance and substantive failures received as Low
+  are regraded from evidence; preserve a deliberately required review policy with its source).
+  Coverage stays broad even when several checks share one claim. Cover any uncovered touched
+  repository principles skill in the same review gate or a bounded check of its own.
 - **E2E verification routing:** manifest criteria are for what you want independently fix-targeted;
   the test suite is for breadth:
   - single-deliverable behavioral check (one Deliverable's path run end-to-end) → a Deliverable AC;

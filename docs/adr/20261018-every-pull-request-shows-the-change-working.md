@@ -1,7 +1,7 @@
 # ADR: Every pull request shows the change working
 
 ## Status
-Accepted; amended by 20261107-a-pull-request-shows-one-example-before-and-after: the description also shows one short example of the change before and after; amended by 20261203-pr-descriptions-put-debt-friction-and-blockers-near-the-bottom: removes debt left from the one-minute top and places debt left, run friction, blockers encountered, incidental fixes, and removed tests near the bottom after what changed, before-and-after, proof, and decisions; amended by 20261226-slim-delta-manifests-and-builtin-do-standing-completion-ledger: moves the independent PR Proof gate from a stamped `define/tasks/PR_LIFECYCLE.md` template into `/do`'s built-in `do/references/PR_SHIPPING.md` while keeping all proof clauses and lifecycle independence intact
+Accepted; amended by 20261107-a-pull-request-shows-one-example-before-and-after: the description also shows one short example of the change before and after; amended by 20261203-pr-descriptions-put-debt-friction-and-blockers-near-the-bottom: removes debt left from the one-minute top and places debt left, run friction, blockers encountered, incidental fixes, and removed tests near the bottom after what changed, before-and-after, proof, and decisions; amended by 20261226-slim-delta-manifests-and-builtin-do-standing-completion-ledger: moves the independent PR Proof gate from a stamped `define/tasks/PR_LIFECYCLE.md` template into `/do`'s built-in `do/references/PR_SHIPPING.md` while keeping all proof clauses and lifecycle independence intact; amended by 20261227-single-contract-manifests-and-thin-do: restores the independent Shape A self-contained PR Proof gate (~8–10 compact lines plus live-GitHub fresh-read `Subject:`) directly in `define/tasks/PR_LIFECYCLE.md` and the Manifest (retiring `do/references/PR_SHIPPING.md`)
 
 ## Area
 PR lifecycle
@@ -84,12 +84,12 @@ request's description or comments with `--attach`, through the same upload the w
 - A change with no runnable surface shows its proof as command output only.
 
 ## Enforced by
-partly — `tests/test_pr_lifecycle_proof_gate.py` fails if the proof obligation in
-`claude-plugins/manifest-dev/skills/do/references/PR_SHIPPING.md` loses the one-minute top of the
+partly — `tests/test_pr_lifecycle_proof_gate.py` fails if the self-contained PR Proof gate in
+`claude-plugins/manifest-dev/skills/define/tasks/PR_LIFECYCLE.md` loses the one-minute top of the
 description, the one example shown before and after, the never-production rule, images attached
 with `--attach`, the kept `pr-media/<number>` branch where the upload is unavailable, or text alone
-only when neither works, or if a rule dropping the `check-pr` lifecycle obligation would drop it
-too; whether `/do` loads `PR_SHIPPING.md` and a description meets it stay judgment.
+only when neither works, or if a rule dropping the `check-pr` lifecycle gate would drop PR Proof
+too; whether `/define` emits PR Proof cleanly and a live description meets it stay judgment.
 
 ## Source
 - Session: figure-out on running unattended Ticket work with many agents at once (2026-10-18).

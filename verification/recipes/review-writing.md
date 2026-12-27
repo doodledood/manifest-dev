@@ -18,7 +18,7 @@ Reviews prose against the project's writing standards in the register it detects
 
 - `/review-writing [file or pasted text] [register=docs|voice]`. An explicit register wins; otherwise it infers one and says so. The docs register covers specs, READMEs and reports; the voice register covers posts, articles and marketing copy.
 - Phrases its description matches: "does this read as AI-written", "review this before publishing".
-- `/do` (`references/STANDING_REVIEWS.md`) and custom Manifest writing/document gates; `review-pr --manifest`.
+- Manifest writing/document review gates run by `/do`; `review-pr --manifest`.
 
 ## Scenarios
 
@@ -60,6 +60,6 @@ Check: read
 ## Gotchas
 
 - A wrong register gives a wrong review; name it when the text is mixed.
-- Whether prose earns its place in a code change is review-code's `prose-value`, not this.
+- Whether comments or docs inside a code change contradict code behavior or mark an own-code workaround is `review-code`, not this; general prose polish and AI-tell audits on standalone docs belong here.
 - `tests/test_skill_frontmatter.py` and `tests/test_entry_points.py` hold that the skill parses and stays in the declared set. No behavior case measures it.
 - Not yet driven: the description phrases, define's writing gates.

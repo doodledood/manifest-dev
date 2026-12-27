@@ -1,7 +1,7 @@
 # ADR: define states each detail once and names only Defaults set aside on purpose
 
 ## Status
-Accepted; amended by 20261226-slim-delta-manifests-and-builtin-do-standing-completion-ledger: preserves one-home detail authoring while retiring routine omitted-Default `ASM-*` bookkeeping with `Process Guidance`, keeping audited bearer-test `ASM-*` omissions
+Accepted; amended by 20261226-slim-delta-manifests-and-builtin-do-standing-completion-ledger: preserves one-home detail authoring while retiring routine omitted-Default `ASM-*` bookkeeping with `Process Guidance`, keeping audited bearer-test `ASM-*` omissions; amended by 20261227-single-contract-manifests-and-thin-do and 20261227-lean-standalone-outcome-first-review-code-retiring-bearer-test: preserves one-home detail authoring while retiring `Bearer Test` `ASM-*` omissions alongside omitted-Default bookkeeping
 
 ## Area
 define

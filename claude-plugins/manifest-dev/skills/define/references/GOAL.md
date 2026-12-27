@@ -46,25 +46,22 @@ What each source owes:
   deliberately required threshold/approval, and carry granted disposition authority with its duty
   to record support (real unmet claims and material uncertainty stay unresolved). Rationale and
   non-binding `Notes` bind nothing; overall plan approval never hardens working choices, and
-  missing authority is a source gap rather than a license to reclassify. Because slim Delta
-  Manifests omit `/do`'s built-in standing verification ledger while `--goal` runs without `/do`,
-  carry forward in concise plain language (zero `/do` plumbing or manifest-dev jargon) the portable
-  deliverable obligations that apply to what the Manifest builds — honoring any plain-language
-  scope overrides (such as disposable draft, push-only, or no CI check) and audited `ASM-*`
-  omissions: passing the project's whole-tree checks and updating/running touched verification
-  recipes (where the project keeps them); exercising runnable user-facing paths end-to-end and
-  walking real user journeys (first arrival, returning, error paths, feature modes); verifying
-  rendered visual UI in its actual medium against the intended experience; when producing
-  standalone prose deliverables and Intent sets `Register: docs` or `Register: voice`, carrying the
-  corresponding plain-language documentation or human-voice style expectation (without Manifest
-  field syntax); and, when shipping a
-  pull request, showing the change working in the PR description (with real check output/media and
-  no secret or local-path leaks) without force-pushing or merging unless authorized. If a passed
-  Manifest uses the retired legacy schema (`Initial Approach`, `Process Guidance`, the retired
-  verbatim `INV-G1` scope-ceiling invariant `"The change stops at what this Manifest authorized"` —
-  task-specific invariants may still use `INV-G1`/`INV-*` IDs — or retired `verify:`/`phase:`),
-  note that it is a legacy Manifest and ask whether to extract its obligations directly or
-  regenerate cleanly rather than silently treating legacy boilerplate as requirements.
+  missing authority is a source gap rather than a license to reclassify. Translate the Manifest's
+  own compact scope, checks/journeys, review, and PR gates directly into plain language (zero
+  manifest-dev jargon and zero manifest-dev workflow skill names such as `review-code`,
+  `review-design`, `review-writing`, `review-prompt`, `check-pr`, `design`, or `ticket-up` —
+  translate each into the plain tool-agnostic outcome it stands for, such as an independent cold
+  code review, a rendered visual review, or verifying live PR checks, feedback, and mergeability);
+  when the Manifest carries a self-contained PR Proof gate, condense its PR Proof obligations into
+  1–2 plain-language sentences (showing the change working with real check output or media,
+  before-and-after, decisions, unfixed debt left, and zero secret or local-path leaks, without
+  force-pushing or merging unless authorized, omitting CLI upload or branch-storage mechanics) so
+  routine Manifests stay within the 4,000-character limit. If a passed Manifest uses retired
+  pre-slim legacy structure (`Initial Approach`, `Process Guidance` / `PG-*`, the retired verbatim
+  `INV-G1` wall `"The change stops at what this Manifest authorized"`, or retired
+  `verify:`/`phase:`), note that it is a legacy
+  Manifest and ask whether to extract its obligations directly or regenerate cleanly rather than
+  silently treating legacy boilerplate as requirements.
 - **Read:** its conclusion, intended result, settled requirements, and proposed assessment, keeping
   hard vs working force intact. Carry only authorized delivery exclusions (not excluded
   investigation branches); evidence, rival explanations, overturn conditions, unaccepted offers, and
@@ -142,7 +139,9 @@ Draft from the list: open with the finished outcome, then preserve each item's e
 language (fixed, revisable on evidence, or advisory) with zero IDs, workflow jargon, or source
 pointers — except reference files the result will be held beside (which the goal names and instructs
 the agent to open) and target-repo files explicitly named to override stale policy. Concrete
-commands, skills, and artifact names may define success when the source requires them. Keep guiding
+target-project commands, repository-local skills, and artifact paths may define success when the
+source requires them; never copy manifest-dev workflow skill names or PR-media CLI mechanics into
+the goal (translate them into plain tool-agnostic outcomes). Keep guiding
 purpose, boundary examples, and qualified assumptions. State that done means everything required is
 seen to hold by agent-chosen evidence plus any source-required checks and bounded build work
 (passing a proxy alone never suffices; material working revisions are explained with affected
@@ -163,8 +162,9 @@ truth, and the sources as the reference rather than the subject of review) and a
 from the sources what the goal owes and check for:
 - dropped or weakened obligations, invented requirements, or flipped hard/working authority;
 - review grades turned into vetoes, erased required approvals, lost disposition authority, advice
-  stated as obligation, revived removed scope, stray source IDs/pointers, or leaked personal
-  principles or local home paths;
+  stated as obligation, revived removed scope, stray source IDs/pointers, leaked manifest-dev
+  workflow skill names or PR-media CLI mechanics, or leaked personal principles or local home
+  paths;
 - conditions the sources settle that the goal leaves unjudgeable, or plausible wrong results the
   goal allows that a source check or requester would reject;
 - when no Manifest is among the sources, contradictions across conditions and contract holes

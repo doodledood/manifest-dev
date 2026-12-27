@@ -1,7 +1,7 @@
 # ADR: A review dimension may take a defect as input, and that is what earns it a slot
 
 ## Status
-Accepted; amended by 20260926-defect-remediation-requires-justified-prevention: defect-class owns justified protection as well as affected-site accounting; unchanged enabling boundaries and explicit-path ownership follow the repair-adequacy distinction; amended by 20261024-pr-review-chooses-its-internal-contexts: dimension standards and conditional selection remain; PR conversation is no longer categorically excluded; amended by 20261105-review-severity-follows-consequence: consequence classification is separate from caller-chosen acceptance and handling; the caller may choose the usual Medium+ gate, while substantive failures received as Low are regraded from evidence
+Accepted; amended by 20260926-defect-remediation-requires-justified-prevention: defect-class owns justified protection as well as affected-site accounting; unchanged enabling boundaries and explicit-path ownership follow the repair-adequacy distinction; amended by 20261024-pr-review-chooses-its-internal-contexts: dimension standards and conditional selection remain; PR conversation is no longer categorically excluded; amended by 20261105-review-severity-follows-consequence: consequence classification is separate from caller-chosen acceptance and handling; the caller may choose the usual Medium+ gate, while substantive failures received as Low are regraded from evidence; amended by 20261227-lean-standalone-outcome-first-review-code-retiring-bearer-test: `defect-class` remains one of two conditional deep references in standalone 3-file `review-code` (`references/defect-class.md`, also selectable via `focus=defect-class`), while the other 13 legacy dimension files are retired
 
 ## Area
 Code review
@@ -119,7 +119,7 @@ a gate delegating to it, the way `CODING.md`'s base gates delegate to theirs.
   admission rule recorded here decays into a rationalisation for this one case.
 
 ## Enforced by
-partly — `test_codex_code_review_skill_carries_every_dimension` (`tests/test_dist_skill_references.py`) fails if `defect-class` leaves the dimension set; the admission test and its boundaries are judgment.
+partly — `tests/test_dist_skill_references.py` fails if `references/defect-class.md` leaves `review-code` or drifts from `dist/codex`; the admission test and its boundaries are judgment.
 
 ## Source
 

@@ -4,10 +4,10 @@ A manifest path means amend. Read it fully. Validate the Outcome and every gate 
 current slim Delta Manifest schema first: `Outcome` in `## 1. Intent`, and every gate with a title,
 `Authority:`, a falsifiable claim body, optional `Check:`/`Evidence:`, optional `Why:`, and a
 declared kind (`Judgment gate.` or `Deterministic gate.`). Missing `Outcome`, `Authority:`, or
-kind, or any retired legacy structure — `## 2. Initial Approach`, `## 4. Process Guidance` /
-`PG-*`, the retired verbatim `INV-G1` scope-ceiling invariant (`"The change stops at what this
-Manifest authorized"` — task-specific invariants may still use `INV-G1`/`INV-*` IDs), a `verify:`
-block, or a `phase:` field — means
+kind, or any retired pre-slim legacy structure — `## 2. Initial Approach`, `## 4. Process Guidance`
+/ `PG-*`, the retired verbatim `INV-G1` scope-ceiling wall `"The change stops at what this Manifest
+authorized"` (compact plain-language scope-ceiling invariants may still use `INV-G1`/`INV-*` IDs),
+a `verify:` block, or a `phase:` field — means
 an incompatible schema: stop and require fresh generation, without passing the incompatible
 Manifest as an amendment input. Never translate, migrate, or partially preserve it, and offer no
 migration path.
@@ -16,7 +16,7 @@ Change only what the amendment reaches. Follow the effect through the whole agre
 evidence seams, permissions, plain-language scope overrides, and stopping conditions. An abandoned
 constraint cannot survive in a test or a later handoff. An unaffected one cannot disappear with a
 proposed solution. Leave the file reading as current state (`MANIFEST.md` → *What belongs in a slim
-Delta Manifest (and what `/do` already owns)*).
+Delta Manifest*).
 
 - **Replace, don't add.** Delete what the amendment replaces rather than keeping it beside the new
   text, and replace a Known Assumption it supersedes rather than adding a second. A deleted item's

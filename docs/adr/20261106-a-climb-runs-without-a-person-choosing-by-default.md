@@ -1,7 +1,7 @@
 # ADR: By default, a hill-climb runs without a person choosing between versions
 
 ## Status
-Accepted; amended by 20261226-slim-delta-manifests-and-builtin-do-standing-completion-ledger: expresses the climb no-push default as a plain-language Intent/Invariants override to `/do`'s standing PR shipping rather than omitting a stamped PR gate
+Accepted; amended by 20261226-slim-delta-manifests-and-builtin-do-standing-completion-ledger: expresses the climb no-push default as a plain-language Intent/Invariants override to `/do`'s standing PR shipping rather than omitting a stamped PR gate; amended by 20261227-single-contract-manifests-and-thin-do: expresses the climb no-push default directly in the Manifest's Intent/Invariants and omits PR gates unless pushing is requested
 
 ## Area
 Task guidance

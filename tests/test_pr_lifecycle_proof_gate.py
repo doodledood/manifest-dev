@@ -1,12 +1,10 @@
-"""/do's pull-request shipping reference carries the independent gate that a pull request shows the
-change working.
+"""define/tasks/PR_LIFECYCLE.md carries Shape A's self-contained PR Proof gate independently of
+PR Lifecycle (`check-pr`), while do/references/PR_SHIPPING.md is retired.
 
-Holds the decision in docs/adr/20261018-every-pull-request-shows-the-change-working.md: the
-standing PR Proof gate keeps the one-minute top of the description, one example before and after
-(docs/adr/20261107-a-pull-request-shows-one-example-before-and-after.md), the rule that proof never
-comes from production, media attached with `--attach`, media that still reaches the pull request
-through a kept `pr-media/<number>` branch where the upload is unavailable, and text alone only when
-neither works — and a rule that drops the `check-pr` lifecycle gate does not drop it.
+Holds docs/adr/20261018-every-pull-request-shows-the-change-working.md,
+docs/adr/20261107-a-pull-request-shows-one-example-before-and-after.md,
+docs/adr/20261203-pr-descriptions-put-debt-friction-and-blockers-near-the-bottom.md, and
+docs/adr/20261227-single-contract-manifests-and-thin-do.md.
 """
 
 from __future__ import annotations
@@ -18,22 +16,25 @@ import pytest
 from tests.prose import flat as _flat
 
 SKILLS = Path(__file__).resolve().parent.parent / "claude-plugins/manifest-dev/skills"
-PR_SHIPPING = SKILLS / "do/references/PR_SHIPPING.md"
+RETIRED_PR_SHIPPING = SKILLS / "do/references/PR_SHIPPING.md"
 TASK_FILE = SKILLS / "define/tasks/PR_LIFECYCLE.md"
 HARVEST_FILE = SKILLS / "do/references/HARVEST.md"
 RUN_TICKET_FILE = SKILLS / "run-ticket/SKILL.md"
 HELP_FILE = SKILLS / "manifest-dev-help/SKILL.md"
-TITLE = "### 1. Pull request proof (`PR:proof` — Judgment gate)"
+TITLE = "### 1. Pull request proof (self-contained compact gate, ~8–10 lines)"
 RECORD = "docs/adr/20261018-every-pull-request-shows-the-change-working.md"
 ORDER_RECORD = "docs/adr/20261203-pr-descriptions-put-debt-friction-and-blockers-near-the-bottom.md"
 
 
 def proof_gate() -> str:
-    """The standing PR proof gate inside do/references/PR_SHIPPING.md."""
-    text = PR_SHIPPING.read_text(encoding="utf-8")
+    """Shape A's self-contained PR proof section inside define/tasks/PR_LIFECYCLE.md."""
+    assert (
+        not RETIRED_PR_SHIPPING.exists()
+    ), "do/references/PR_SHIPPING.md must stay retired"
+    text = TASK_FILE.read_text(encoding="utf-8")
     assert (
         TITLE in text
-    ), f"{PR_SHIPPING.name} has no PR proof section titled {TITLE!r}; see {RECORD}"
+    ), f"{TASK_FILE.name} has no PR proof section titled {TITLE!r}; see {RECORD}"
     return _flat(
         TITLE
         + "\n"
@@ -41,46 +42,42 @@ def proof_gate() -> str:
     )
 
 
-# Each clause the record decides, as the gate text carries it.
+# Each Shape A clause the user ruled, as define/tasks/PR_LIFECYCLE.md carries it.
 CLAUSES = {
     "one-minute top": (
-        "Its top reads in about a minute: what changed and why, how the change was shown "
-        "working, and the decisions made with any reopened decision record first, any record a "
-        "person holds that the run raised to them next, then any rejection record the run could "
-        "not write, and the user's calls after"
+        "Top reads in about a minute: what changed and why, how the change was shown working, and "
+        "the decisions made — reopened decision records first, raised held records next, unwritten "
+        "rejection records, any agent-set `## Goal` under named delegation, then user's calls"
     ),
     "debt, friction, and blockers near the bottom": (
-        "Near the bottom of the description — after what changed, the before-and-after, the "
-        'proof, and the decisions — sit "Debt left"'
+        'Near the bottom sit `"Debt left"` (unfixed items, one line each), run friction/blockers, '
+        "pre-existing issues fixed on the way (each its own commit), and any test removed as "
+        "useless or tautological (with why)"
     ),
-    "long lists fold": "Long lists fold",
+    "long lists fold": "long lists fold into collapsed sections below",
     "one example before and after": (
-        "one short before-and-after gives a reader a quick feel for what the change means to the "
-        "person who uses it, so they can tell whether the after is what they want: one line naming "
-        "a task, then a sentence or two for each side saying, from that person's side, what they do "
-        "and what they get or notice"
+        "one short before-and-after: one line naming a task, then a sentence or two per side "
+        "saying, from that person's side, what they do and what they get or notice"
     ),
     "never production": "never on production",
-    "proof from the touched checks": "runs of the checks the change touches",
-    "screenshots and motion": "screenshots, and motion as a short GIF or video",
-    "attached with --attach": (
-        "attached to the pull request with `--attach` on `gh pr create`, `gh pr edit` or "
-        "`gh pr comment` (`gh` 2.99 or later)"
-    ),
+    "proof from the touched checks": "runs of touched checks",
+    "screenshots and motion": "screenshots (motion as a short GIF or video)",
+    "attached with --attach": "`gh pr create|edit|comment --attach` (`gh` 2.99 or later)",
     "media reaches the pull request without the upload": (
-        "Where that upload is unavailable — `gh` older than 2.99, GitHub Enterprise Server, a "
-        "token the upload refuses, or a network that blocks it — the media still reaches the "
-        "pull request. It is committed to a branch named `pr-media/<pull request number>` that "
-        "shares no history with the code and is never merged, and each file is linked by that "
-        "commit"
+        "when upload is unavailable (`gh` < 2.99, GHES, token/network refusal), commit media to an "
+        "orphan branch `pr-media/<N>` kept after PR close, link by raw commit URL "
+        "(`https://github.com/<owner>/<repo>/raw/<commit>/<path>`), and state why it is linked "
+        "rather than attached"
     ),
-    "media branch kept": "The branch stays after the pull request closes",
+    "media branch kept": "kept after PR close",
     "text alone only as a last resort": (
-        "Only when neither way works is the proof command output alone, and the description "
-        "names what was tried."
+        "only when neither works is proof command output alone, naming what was tried"
     ),
     "judged on the live pull request": "read fresh from GitHub on every evaluation",
-    "declared kind": "Judgment gate)",
+    "privacy boundary": (
+        "Zero secrets, credentials, personal principles, private per-repo surfaces, or local home "
+        "paths"
+    ),
 }
 
 
@@ -88,21 +85,21 @@ CLAUSES = {
 def test_proof_gate_keeps_each_recorded_clause(clause: str) -> None:
     assert (
         CLAUSES[clause] in proof_gate()
-    ), f"{PR_SHIPPING.name}'s proof gate lost its {clause} clause; see {RECORD}"
+    ), f"{TASK_FILE.name}'s proof gate lost its {clause} clause; see {RECORD}"
 
 
 def test_dropping_the_lifecycle_gate_leaves_the_proof_gate() -> None:
-    shipping = _flat(PR_SHIPPING.read_text(encoding="utf-8"))
-    assert (
-        "a rule, Manifest scope note, or Taste entry about the lifecycle obligation — CI, "
-        "review feedback, mergeability — does not bear on the proof obligation"
-        in shipping
-    ), f"{PR_SHIPPING.name} no longer keeps the proof gate apart from the lifecycle gate; see {RECORD}"
+    assert not RETIRED_PR_SHIPPING.exists()
     task_text = _flat(TASK_FILE.read_text(encoding="utf-8"))
     assert (
-        "A rule or Taste entry about the lifecycle check — CI, review feedback, mergeability — "
-        "**does not bear on PR Proof**" in task_text
-    ), f"{TASK_FILE.name} no longer keeps PR Proof apart from the lifecycle override; see {RECORD}"
+        "Encode two compact, independent Judgment gates directly in the Manifest"
+        in task_text
+    )
+    assert (
+        "a project rule, Manifest scope note, or Taste entry dropping the lifecycle gate "
+        "(`check-pr` — CI, review feedback, mergeability) **does not bear on the PR Proof gate**"
+        in task_text
+    ), f"{TASK_FILE.name} no longer keeps PR Proof apart from the lifecycle gate; see {RECORD}"
 
 
 def test_pr_descriptions_place_debt_friction_and_blockers_near_the_bottom() -> None:
@@ -112,17 +109,17 @@ def test_pr_descriptions_place_debt_friction_and_blockers_near_the_bottom() -> N
     Holds docs/adr/20261203-pr-descriptions-put-debt-friction-and-blockers-near-the-bottom.md.
     """
     gate = proof_gate()
-    top = gate.split("Long lists fold", 1)[0]
+    top = gate.split("long lists fold", 1)[0]
     assert (
         "debt left" not in top.lower()
-    ), f"{PR_SHIPPING.name} still puts debt left inside the one-minute top; see {ORDER_RECORD}"
-    bottom = gate.split("Near the bottom of the description", 1)[1]
+    ), f"{TASK_FILE.name} still puts debt left inside the one-minute top; see {ORDER_RECORD}"
+    bottom = gate.split("Near the bottom sit", 1)[1]
     assert (
-        'sit "Debt left"' in bottom
-        and "any run friction or blockers encountered" in bottom
+        '`"Debt left"`' in bottom
+        and "run friction/blockers" in bottom
         and "pre-existing issues fixed on the way" in bottom
         and "any test removed as useless or tautological (with why)" in bottom
-    ), f"{PR_SHIPPING.name} lost bottom placement clauses; see {ORDER_RECORD}"
+    ), f"{TASK_FILE.name} lost bottom placement clauses; see {ORDER_RECORD}"
 
     harvest_lines = HARVEST_FILE.read_text(encoding="utf-8")
     harvest_marker = "- Near the bottom of every pull request description"

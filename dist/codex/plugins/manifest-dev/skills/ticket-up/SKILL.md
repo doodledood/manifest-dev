@@ -98,36 +98,24 @@ Do not reduce an inquiry's answer or a Manifest to a list of tasks and checks.
 A Ticket is a contract with a stranger who may not have manifest-dev. Rewrite the source into the convention's anatomy rather than excerpting it. Could a competent stranger holding only this Ticket understand why the work exists, know its bounds, avoid its traps, and judge it done? Manifest-dev vocabulary in an emitted Ticket fails that test.
 
 For Manifest input, translate the full coherent Outcome into one Ticket. If the passed Manifest
-uses the retired legacy schema (`## 2. Initial Approach`, `## 4. Process Guidance` / `PG-*`, the
-retired verbatim `INV-G1` scope-ceiling invariant `"The change stops at what this Manifest
-authorized"` — task-specific invariants may still use `INV-G1`/`INV-*` IDs — or retired
-`verify:`/`phase:` fields), note that it is a legacy Manifest and ask whether to extract only its
-durable obligations without legacy boilerplate or regenerate cleanly through `define` (never
-copying the retired ceiling or boilerplate gates into a Ticket). Outcome and Problem
-become Why; Appetite, Out of bounds, and any plain-language scope boundaries become Scope. Carry
-hard obligations with their actual sources into Rules that must hold. Carry working acceptance
-claims and any explicit check/evidence methods into the Definition of done with their authority to
-change on evidence while preserving the requested result and hard requirements. Keep deliberately
-required proof, review policies and retained acceptance; evaluator instructions are omitted only
-where they are incidental machinery. Because slim Delta Manifests rely on `/do`'s standing ledger
-while a Ticket's reader may have no manifest-dev tooling, explicitly emit the portable deliverable
-obligations that apply to what the work changes into the Definition of done in plain,
-stranger-readable prose (zero `/do` plumbing or manifest-dev jargon), honoring any plain-language
-Manifest scope overrides (such as disposable draft, push-only, or no CI check) and audited `ASM-*`
-omissions: passing the repository's whole-tree checks and updating/running touched verification
-recipes where the project keeps them; for a runnable user-facing feature, exercising the new path
-end-to-end and walking real user journeys (first arrival, returning, error recovery, modes and edge
-states) with concrete evidence; for visual UI changes, inspecting the rendered result in its actual
-medium against the intended experience; for standalone prose deliverables where Intent sets
-`Register: docs` or `Register: voice`, meeting the matching plain-language documentation or
-human-voice writing standard (without Manifest field syntax); and for PR-shipped work, showing the
-change working in the
-pull request description (what changed and why, before-and-after, real non-production proof output
-or media, decisions, and unfixed debt left near the bottom) without force-pushing, leaking secrets
-or local paths, or merging unless authorized. Risks and assumptions (`ASM-*`) become Watch out for;
-non-binding `Notes` remain optional context. Each Deliverable and gate contributes its substance,
-without gate kinds or codes. Carry granted finding-disposition authority and supported decisions
-needed to continue; neither translation nor overall approval makes a working choice hard. Carry repository-committed saved page or feature specs (`## Goal`, `## What must hold`, `## Non-goals`, plus any person-confirmed or explicitly delegated goal text a Shaped Ticket must save to its one lasting repository home, naming the destination path and any named delegation) in plain
+uses retired pre-slim legacy structure (`## 2. Initial Approach`, `## 4. Process Guidance` / `PG-*`,
+the retired verbatim `INV-G1` wall `"The change stops at what this Manifest authorized"`, or
+retired `verify:`/`phase:` fields), note that it is a legacy Manifest and ask whether to extract
+only its durable obligations without legacy boilerplate or regenerate cleanly through `define`
+(never copying retired boilerplate into a Ticket). Outcome and Problem become Why; Appetite, Out of
+bounds, and any plain-language scope boundaries become Scope. Carry hard obligations with their
+actual sources into Rules that must hold. Carry working acceptance claims and any explicit
+check/evidence methods into the Definition of done with their authority to change on evidence while
+preserving the requested result and hard requirements. Translate the Manifest's own compact scope,
+checks/journeys, review, and PR Proof/Lifecycle gates directly into plain, stranger-readable prose
+(zero manifest-dev jargon or gate codes, condensing self-contained PR Proof cleanly while preserving real
+check output/media, before-and-after, decisions, unfixed debt left, and zero secret or local-path
+leaks without force-pushing or merging unless authorized). Keep deliberately required proof, review
+policies and retained acceptance; evaluator instructions are omitted only where they are incidental
+machinery. Risks and assumptions (`ASM-*`) become Watch out for; non-binding `Notes` remain
+optional context. Each Deliverable and gate contributes its substance, without gate kinds or codes.
+Carry granted finding-disposition authority and supported decisions needed to continue; neither
+translation nor overall approval makes a working choice hard. Carry repository-committed saved page or feature specs (`## Goal`, `## What must hold`, `## Non-goals`, plus any person-confirmed or explicitly delegated goal text a Shaped Ticket must save to its one lasting repository home, naming the destination path and any named delegation) in plain
 prose as hard rules without manifest-dev jargon; never cite private `~/.manifest-dev/projects/...`
 goal paths or emit private-only goal writes into shared Tickets (state technical reasoning in plain
 prose instead, per *The project's direction*); keep any unconfirmed `## Goal` as a working

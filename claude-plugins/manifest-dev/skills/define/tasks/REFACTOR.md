@@ -2,15 +2,15 @@
 
 Restructuring without behavior change. Composes onto `CODING.md`.
 
-## Contract specifics
+## Quality Gates
 
-`/do`'s built-in standing ledger runs `review-code` and whole-tree checks automatically. Do **not**
-stamp boilerplate review gates or generic refactoring `Defaults` into the Manifest.
+Beside `CODING.md`'s whole-tree checks and substantive `review-code` bar, encode what makes this
+refactor safe and verifiable:
 
-Encode in the Manifest what makes this refactor safe and verifiable:
-- the exact preserved behavior contract (what must remain unchanged for callers, consumers, and
-  external contracts);
-- any non-obvious characterization or comparison seam required before restructuring (cut as a
-  preparatory Deliverable when existing test coverage is missing);
-- any non-code rename/reference sweep boundaries (strings, prose, config, or cross-repo consumers)
-  and expand–contract staging constraints if the change cannot land in one slice.
+- **Preserved behavior contract:** state the exact behavior that must remain unchanged for callers,
+  consumers, and external contracts;
+- **Characterization seam:** cut a preparatory characterization or comparison Deliverable ahead of
+  restructuring when existing test coverage is missing;
+- **Sweep and staging boundaries:** name any non-code rename/reference sweep boundaries (strings,
+  prose, config, or cross-repo consumers) and expand–contract staging constraints if the change
+  cannot land in one slice.

@@ -433,7 +433,9 @@ def test_incomplete_or_wrong_native_evidence_cannot_pass(
         )
     elif fault == "reference":
         entry = Path(request["catalog"]["manifest-dev:review-code"]["path"])
-        (entry.parent / "references/code-bugs.md").write_text("changed")
+        ref = entry.parent / "references/state-machines.md"
+        assert ref.is_file(), f"expected companion reference {ref}"
+        ref.write_text("changed")
     elif fault == "worker":
         (out / "worker-prompt.md").write_text("changed")
     elif fault == "catalog":

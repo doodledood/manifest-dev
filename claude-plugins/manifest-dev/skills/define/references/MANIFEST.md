@@ -23,7 +23,7 @@ right problem without reconstructing this conversation. Preserve what changed th
 who can change it again, and how to tell a better solution from an attractive failure.
 Approval of a plan does not turn your estimates into requirements or grant a later action.
 Choose methods within your authority. Clarity of outcome and exact source authority win over
-brevity or speed: cut boilerplate scaffolding that `/do` already owns, never a real requirement,
+brevity or speed: cut redundant boilerplate scaffolding, never a real requirement,
 source authority, exclusion, reaction-pinned criterion, or intended-experience line.
 
 **They pick a new design from prototypes.** Many designs reach one outcome equally well, and which
@@ -75,37 +75,56 @@ than the Read's provenance notes and dates; encode retained decisions and other 
 authority limits in gates. The Manifest is a finite change contract (a delta), not the project's
 permanent feature spec or direction record.
 
-## What belongs in a slim Delta Manifest (and what `/do` already owns)
+## What belongs in a slim Delta Manifest
 
-`/do` carries a built-in standing completion ledger: the `SCOPE` conformance ceiling over added
-work, whole-tree project checks and touched verification recipes, multi-repo `Repos:` traversal,
-deterministically triggered independent reviews (`review-code` + `defect-class` on bug fixes,
-behavioral exercise and evaluator-derived *Journeys driven as the person* on runnable user-facing
-features, rendered `review-design`, `review-prompt` + `change-intent`, `review-writing` using
-`Register:`, uncovered touched area principles), and GitHub PR safety, independent PR Proof, and
-`check-pr` lifecycle.
+The Manifest is the single complete contract of everything that would make its owner reject the
+finished work — encoded in compact, falsifiable outcome gates with no hidden executor ledger behind
+it. Keep the slim 4-section schema (`## 1. Intent`, optional `## 2. Invariants`, `## 3. Deliverables`,
+optional `## 4. Assumptions & Notes`) with explicit `Authority:` and `Judgment gate.` /
+`Deterministic gate.` on every gate; keep each gate concise and outcome-first rather than pasting
+dimension matrices or boilerplate walls.
 
-Do **not** stamp any of those routine standing checks, a verbatim `INV-G1` ceiling, an `Initial
-Approach` section, or `Process Guidance` (`PG-*`) craft bullets into a Manifest. Instead, spend the
-Manifest on what is specific to this change:
+Encode these compact universal rejection bars directly in the Manifest whenever they apply to what
+the change touches (skipping them on a pure disposable draft kept outside project files, or
+narrowing/omitting a bar when an explicit scope override or project rule/Taste drops it):
 
-- **Follow the *Manifest Schema* below cleanly** — four sections (`## 1. Intent`, optional
-  `## 2. Invariants`, `## 3. Deliverables`, optional `## 4. Assumptions & Notes`) with explicit
-  `Authority:` and `Judgment gate.` / `Deterministic gate.` on every gate.
-- **Express standing-default overrides in plain language.** When this task or a project rule/Taste
-  modifies a standing default (for example: a disposable draft kept outside project files with no
-  tests/reviews/PR; push branch only with no PR; skip PR lifecycle checks because the repo has no
-  CI or required reviewers; explicit authorization to merge onto `main`; or a deliberately required
-  severity policy), state that task scope or authority fact plainly in `Intent` or `## 2. Invariants`
-  — never by naming `/do`-internal flags.
+- **Scope ceiling (`INV`, hard Judgment gate):** plain-language ceiling confirming the work added
+  stays within what this Manifest authorized plus bounded mandatory build work met on the path
+  (pre-existing fixes, applied Medium+ review repairs, required rule sweeps), within Appetite, and
+  that inherited diff (such as a `--babysit` PR's prior diff or a merged base branch) is not
+  re-judged as excess.
+- **Project checks, real-use exercise, and substantive cold review (1–2 compact gates matching
+  touched surfaces):** whole-tree project checks (lint, types, tests, build) and touched
+  verification recipes pass; for runnable user-facing features, the new or reworked path runs
+  end-to-end plus evaluator-derived real user journeys (`../tasks/FEATURE.md`); and cold review of
+  the finished change leaves zero unresolved demonstrated defects, broken promises or saved feature
+  specs, unchosen principle departures, or material quality costs in supported use or maintenance
+  (grades inform substantive acceptance and substantive failures received as Low are regraded from
+  evidence; explicit severity thresholds apply only when sourced as hard rules) — naming only the
+  touched review skills (`review-code` with defect-repair coverage on bug fixes, rendered
+  `review-design` for visual UI, `review-prompt` — or its standard when unavailable — plus
+  `review-code` `focus=change-intent` for prompts/skills/agents, `review-writing` using `Register:`
+  for standalone prose, and any uncovered touched repository principles skill).
+- **GitHub pull request shipping (`../tasks/PR_LIFECYCLE.md`):** whenever any modified project
+  repository's `origin` points at `github.com` (per repo in `Repos:` when multi-repo) unless opted
+  out, encode two independent compact gates: (1) self-contained **PR Proof** (the proof
+  requirements in `../tasks/PR_LIFECYCLE.md` plus live-GitHub fresh-read `Subject:`), and (2) **PR
+  Lifecycle & comment discipline** (`check-pr` live GitHub state green, mergeable, stopping before
+  merge unless authorized, settling review threads against the contract without scope creep; omitted
+  when a project rule, Taste entry, or scope note drops `check-pr`, without dropping PR Proof).
+
+- **Express scope or authority overrides in plain language.** When a task, project rule, or Taste
+  entry narrows or drops a default bar (such as a disposable draft kept outside project files, push
+  branch only with no PR, skipping `check-pr` in a single-maintainer repo without CI, explicit
+  authorization to merge onto `main`, or a deliberately required severity policy), state that scope
+  or authority fact plainly in `Intent` or `## 2. Invariants` rather than leaving it implicit.
 - **Write the current state.** A reader who was not in the session reads the Manifest top to
   bottom and has the current task, with nothing to piece together — after every amendment as on
   the first draft. Intent, gates, and `Assumptions & Notes` state only what holds now: no date that
   records when something was decided or changed, nothing about what an item used to say. A gate's
-  `Authority:` names the actual source and obligation. `ASM-*` records unresolved assumptions,
-  `(auto)` user's calls, and audited bearer-test omissions without duplicating gate authority. What
-  changed, when and why belongs in the figure-out log and `/do`'s Execution Log, never in the
-  Manifest.
+  `Authority:` names the actual source and obligation. `ASM-*` records unresolved assumptions and
+  `(auto)` user's calls without duplicating gate authority. What changed, when and why belongs in
+  the figure-out log and `/do`'s Execution Log, never in the Manifest.
 - **One home per detail.** State each requirement, threshold, list and method once, in the gate
   that owns it. Beyond the Outcome, which states the whole result in its own terms, Intent and
   `Assumptions & Notes` say only what no gate says, naming a gate by its ID where they refer to it.
@@ -163,9 +182,9 @@ Manifest on what is specific to this change:
     preparatory slice; unattended runs build it too (general harness clutter stays outside
     Deliverable-1 gating and is cleaned up on contact during execution; never cut Deliverable 1 to
     edit a frozen scoring, grading, or measurement suite — build diagnostic views in separate local
-    checks and name the scorer's opacity as a gap). Routine updating/running of already-healthy
-    touched recipes is handled by `/do`'s standing ledger; emit an explicit recipe gate only when
-    the user explicitly approves an `ask-first` recipe run or requires a specific new proof check.
+    checks and name the scorer's opacity as a gap). Routine updating and running of touched
+    verification recipes stays inside the Manifest's compact project-checks gate; emit a dedicated
+    recipe gate when the user approves an `ask-first` recipe run or requires a specific proof check.
   - **Its own way, or no bullet yet:** verify through the means the bullet names, or with no bullet
     through the verification assets the project keeps — its tests, scripts and checklists (and
     private `~/.manifest-dev/projects/<repo-key>/VERIFICATION.md` when present in `private` mode
@@ -202,8 +221,9 @@ Manifest on what is specific to this change:
     claim (the executor chooses how to prove it and reports concrete evidence). Include it ONLY
     when a source requires a specific method, the proof seam or `Subject:` is non-obvious (such as
     a live GitHub PR state, a specific fixture/mock/reference file, or a render/build setup), or a
-    specialized gate activates a skill/dimension with custom policy. An explicitly required method
-    belongs in the hard claim itself; otherwise `Check:`/`Evidence:` stays a working method.
+    gate activates a review or lifecycle skill (with optional `focus=`, `register=`, or custom
+    policy). An explicitly required method belongs in the hard claim itself; otherwise
+    `Check:`/`Evidence:` stays a working method.
   - Every gate ends with `Judgment gate.` or `Deterministic gate.` — never inferred. A gate mixing
     a command with a judgment is a `Judgment gate.`.
 - **Bind the outcome, not the mechanism:** if the executor met the intent a better way and the gate
@@ -228,11 +248,9 @@ Manifest on what is specific to this change:
 ## Task files
 
 Once the outcome is settled (after any interview or prototypes finish), identify the task type and
-load only the matching specialized file(s) from `../tasks/` whose contract rules apply. Routine
-code review, bug `defect-class`, whole-tree project checks, user-facing behavioral exercise and
-journeys, rendered design review, prompt review, writing style review, and standard GitHub PR
-proof/lifecycle are built into `/do`'s standing ledger — task files supply only the **task-specific
-contract rules, overrides, and specialized gates** a Manifest must carry.
+load only the matching files from `../tasks/` whose contract rules apply. Task files supply the
+compact rejection bars, domain quality gates, and overrides a Manifest carries for that kind of
+work — keeping Manifests concise without hiding obligations in `/do`.
 
 **Encoding loaded principles.** The principles skills *The project's direction* loads constrain the
 Manifest's shape too (`../../setup-project/references/PRINCIPLES_SKILLS.md` → *Using one*):
@@ -242,11 +260,11 @@ Manifest's shape too (`../../setup-project/references/PRINCIPLES_SKILLS.md` → 
   meeting it only at late review. Never cite personal principles or private surfaces in shared or
   pull-request gates; personal principles apply only on local non-shared work for uncovered areas
   and yield silently to repository rules.
-- **Touched-area principle coverage:** `/do`'s standing ledger covers every touched repository
-  principles skill automatically (artifact areas through activated review skills, uncovered
-  process areas through a bounded review of their own, never an unbounded `"until none remain"`
-  loop). Emit an explicit principles gate only when a source requires a custom review policy or
-  coverage scope beyond that standing check.
+- **Touched-area principle coverage:** Include every touched repository principles skill inside the
+  Manifest's compact cold-review gate (artifact areas ride `review-code`, `review-design`,
+  `review-writing`, or `review-prompt`; any uncovered touched process or area principles skill gets
+  a bounded check inside that gate or its own review gate, never an unbounded `"until none remain"`
+  loop).
 - **Clean dispositions on conflicts and yields.** Principle obligations are satisfied by following
   the line, showing its yield on evidence beyond author say-so, recording a departure a person with
   authority chose (in an `ASM-*` naming the principle and why), or settling a genuine
@@ -262,20 +280,19 @@ never reads, and any `tasks/**/references/*.md` is gate-evaluation lookup data, 
 A disposable draft made only to get a person's reaction loads no task file — no Quality Gate and
 no Default — because that reaction is its check. Its Intent or Invariants plainly mark it as a
 disposable draft kept outside project files so nothing reviews, tests or checks the draft's quality
-and `/do` skips standing tests, reviews, and PR shipping, and its Deliverable owes only reaching
-that person with its question. Where the Manifest also holds work beyond the draft, keep the
-draft's Deliverable outside their gates and standing checks.
+or opens a PR for it, and its Deliverable owes only reaching that person with its question. Where
+the Manifest also holds work beyond the draft, keep the draft's Deliverable outside their gates.
 
 | Domain | Indicators | File |
 |---|---|---|
-| Coding | Code changes: custom review policies, bearer-test omissions, E2E routing, verification-first observability | `CODING.md` |
-| Feature | New functionality, APIs, enhancements (`Bounded growth`, saved-spec binding, custom journeys) | `FEATURE.md` |
-| Bug | Defects, regressions (symptom/outcome and repro seam; pre-fix design stays in `figure-out`) | `BUG.md` |
+| Coding | Code changes: compact checks/review bar, E2E routing, verification-first observability | `CODING.md` |
+| Feature | New functionality, APIs, enhancements (behavioral exercise, evaluator-derived journeys, `Bounded growth`, saved-spec binding) | `FEATURE.md` |
+| Bug | Defects, regressions (repro seam, defect-class repair coverage; pre-fix design stays in `figure-out`) | `BUG.md` |
 | Refactor | Restructuring without behavior change (exact preserved behavior contract) | `REFACTOR.md` |
-| UI | Anything a person sees and judges (*Intended Experience*, render setup, reaction-pinned fidelity) | `UI.md` |
-| PR lifecycle | Plain-language PR overrides (push-only, skip `check-pr`, custom approvers/labels, merge authority) or `--babysit` | `PR_LIFECYCLE.md` |
-| Prompting | LLM prompts, skills, agents (shared-protocol scratch modeling, blind behavior checks) | `PROMPTING.md` |
-| Prose floor | Standalone prose deliverables (accuracy, audience fit, conditional `AUTHOR_VOICE.md`) | `PROSE_FLOOR.md` |
+| UI | Anything a person sees and judges (*Intended Experience*, rendered `review-design`, `design` `Notes:` lead, reaction-pinned fidelity) | `UI.md` |
+| PR lifecycle | Self-contained GitHub PR Proof + independent `check-pr` lifecycle, overrides (push-only, skip `check-pr`, merge authority), or `--babysit` | `PR_LIFECYCLE.md` |
+| Prompting | LLM prompts, skills, agents (`review-prompt` + change-intent check, shared-protocol scratch modeling, blind behavior checks) | `PROMPTING.md` |
+| Prose floor | Standalone prose deliverables (`review-writing`, accuracy, audience fit, conditional `AUTHOR_VOICE.md`) | `PROSE_FLOOR.md` |
 | Writing | Human-voice register (`Register: voice`, readability) | `WRITING.md` |
 | Document | Documentation register (`Register: docs`, required structure, external consistency, scope clarity) | `DOCUMENT.md` |
 | Tech design | Design docs consolidating finished understanding | `TECH_DESIGN.md` |
@@ -292,36 +309,29 @@ HILLCLIMB compose onto `MEASURE.md`; HILLCLIMB also composes onto the artifact's
 contract floors every kept version holds. Text-authoring sets `Register: voice` (`WRITING.md`, with
 `BLOG`/`MARKETING`) or `Register: docs` (`DOCUMENT.md`, with `TECH_DESIGN`) beside `PROSE_FLOOR.md`
 — **the two registers never compose together.** Research composes `research/RESEARCH.md` with its
-sources. `PR_LIFECYCLE.md` loads when shipping overrides or `--babysit` apply.
+sources. `PR_LIFECYCLE.md` loads whenever the work ships through a GitHub pull request or uses
+`--babysit`.
 
 **Encoding specialized task-file Defaults.** Where a loaded specialized task file (`MEASURE.md`,
 `PERF.md`, `HILLCLIMB.md`, `MARKETING.md`, `TECH_DESIGN.md`, `research/RESEARCH.md`, or
 `research/sources/SOURCE_WEB.md`) carries a `## Defaults` section, encode each applicable Default
 into its owning gate (`working` claim, or `hard` Global Invariant when violating it is unsafe or
 permanent), into a plain-language `Intent`/`Invariants` scope override (such as `../tasks/HILLCLIMB.md`'s
-*Push only when asked*), or into non-binding `Notes` when purely advisory — never as a retired
-`Process Guidance` / `PG-*` section.
+*Push only when asked*), or into non-binding `Notes` when purely advisory — never as a separate
+process-guidance section.
 
-**The omission valve (bearer test).** An advisory standing review dimension or task-file quality
-concern is omitted only when clearly inapplicable or when it fails the **bearer test**: each
-advisory dimension protects a named future activity (modification, regression-catching, reading,
-operating, the next contributor); omit it only where that activity will not occur on this
-manifest's surface within the artifact's life, recording the omission as an `ASM-*` stating the
-missing bearer as a fact ("no future reader exists", never "unlikely to find much") and what goes
-unreviewed. Never eligible: defect-finding dimensions (`change-intent`, `code-bugs`, `contracts`,
-`type-safety`, `defect-class`), deterministic project checks, safety-critical invariants, and
-`SCOPE`. Where a task file splits **Baselines** and **Selectable Gates**, baselines hold whenever
-their subject exists, while selectable gates omit with stated reasoning when the task's question
-and stakes clearly do not call for them.
+**Selectable task-file gates.** Where a specialized task file splits **Baselines** and **Selectable
+Gates**, baselines hold whenever their subject exists, while selectable gates omit with stated
+reasoning when the task's question and stakes clearly do not call for them.
 
-**Specialized gates activate a skill.** When a task-specific gate activates a review skill (for a
-custom policy, threshold, or specialized contract check), put the substantive quality claim in the
-body and the skill/dimension or register in `Check:`/`Evidence:`. The skill owns classification;
-the Manifest owns what fails. Reviewer grades and recommendations are evidence about the claim, not
-independent acceptance conditions unless a hard claim requires a specific policy or approval.
-`Check:`/`Evidence:` never prescribes how the review runs — reviewers, passes or contexts, calls
-per dimension, grouping, or re-review after repairs; when a review is done is `/do`'s rule. A
-source that requires a review procedure makes it a hard claim.
+**Review gates activate a skill.** When a gate activates a review skill (`review-code`,
+`review-design`, `review-writing`, `review-prompt`), put the substantive quality claim in the body
+and the skill (with optional `focus=` or `register=`) in `Check:`/`Evidence:`. The skill owns
+classification; the Manifest owns what fails. Reviewer grades and recommendations are evidence
+about the claim, not independent acceptance conditions unless a hard claim requires a specific
+policy or approval. `Check:`/`Evidence:` never prescribes how the review runs — reviewers, passes
+or contexts, calls per focus area, grouping, or re-review after repairs; when a review is done is
+`/do`'s rule. A source that requires a review procedure makes it a hard claim.
 
 ## Finishing
 
@@ -359,9 +369,8 @@ notice. The pain matters most, being the one thing only the user can confirm and
 an invented Problem gets caught; the After row claims only what the plan supports, and an example
 made up to illustrate is marked as one. Then, still in that part, every number or hard non-numeric
 method or resemblance constraint a gate holds the work to (each threshold, bound, count, target, or
-fixed qualitative rule, in plain words) so the user can veto one before execution. Then the rest:
-what must stay fixed, what the agent may revise, the Deliverables, any non-obvious checks or
-overrides to `/do`'s standing verification, and the holes the review found and how each was settled
+fixed qualitative rule, in plain words) so the user can veto one before execution. Then the rest: what must stay fixed, what the agent may revise, the Deliverables, any non-obvious
+checks or scope overrides, and the holes the review found and how each was settled
 (a search that found none is never offered as proof the Manifest is sound). No codes, no schema
 vocabulary; it reads like talking to a colleague. Wait for a yes unless the caller is unattended or
 this is an amendment that leaves the Outcome as it was. Then emit the handoff (`<manifest-path>`
@@ -440,17 +449,16 @@ Check: [Optional — omit when obvious; include for non-obvious proof seam, `Sub
 [Judgment | Deterministic] gate.
 
 ## 4. Assumptions & Notes
-*Optional — omit when empty. `ASM-*` records real unknowns, `(auto)` user's calls, and audited
-bearer-test omissions (stating the missing bearer as a fact). Gate authority stays with the gate;
-an assumption cannot waive the Outcome or a hard requirement.*
+*Optional — omit when empty. `ASM-*` records real unknowns and `(auto)` user's calls. Gate
+authority stays with the gate; an assumption cannot waive the Outcome or a hard requirement.*
 
 - [ASM-1] [What was assumed] | Default: [chosen value] | Impact if wrong: [consequence]
 - **Notes:** [Optional non-binding leads, dead ends, or user-released ideas — zero `Architecture:`
   slot and zero deviation-logging duty.]
 ````
 
-The Outcome is owed in addition to the gates and `/do`'s standing completion ledger. Its assessment
-returns a judgment verdict under ID `OUTCOME`; passing chosen checks alone does not establish it.
+The Outcome is owed in addition to the gates. Its assessment returns a judgment verdict under ID
+`OUTCOME`; passing chosen checks alone does not establish it.
 Every gate declares explicit `Authority:` (`hard` or `working`) and closing kind (`Judgment gate.`
 or `Deterministic gate.`); neither field is inferred. `Check:` (or `Evidence:`) is optional and
 stays working unless required inside the hard claim.

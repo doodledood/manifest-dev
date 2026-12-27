@@ -4,7 +4,7 @@ description: 'Completion marker for the /do workflow. Outputs a plain-prose summ
 user-invocable: false
 ---
 
-Receive the manifest path from `/do`, along with the basis on which the Outcome, each Acceptance Criterion and Global Invariant, and each triggered standing obligation was judged to hold, and the disposition of its bounded mandatory build work.
+Receive the manifest path from `/do`, along with the basis on which the Outcome and each Acceptance Criterion and Global Invariant was judged to hold, and the disposition of its bounded mandatory build work.
 
 **The project's direction.** What the project's people have set down outranks this skill's general
 standards: apply the project direction the caller supplies (or that is already in context) —
@@ -53,10 +53,10 @@ entry followed, or that none applied.
 
 Emit a completion summary in plain prose, adapted to the task's complexity (multi-repo manifests get one combined summary naming which repos' deliverables were verified), in this order:
 
-1. **Opening line:** what was built, and that the Outcome, every gate, and every triggered standing obligation holds.
+1. **Opening line:** what was built, and that the Outcome and every gate holds.
 2. **What is the person's to decide or accept:** list reopened decision records, raised records a person holds, unwritten rejection records, any agent-set `## Goal` written or revised under named delegation, and user's calls with alternatives (*The user's call* above); any unresolved direction conflict carried from an unattended run (including any `ASM-*` recording a request set aside for a project principle or saved feature spec: what was asked, the line, what was built instead, and the one change restoring it); flagged offers (setup-project updates, ticket-up handoffs, whether flagged by the run or in `ASM-*`) and agent-decided records, naming what accepting or reviewing each changes; and any drafted Taste entry `/do` supplies verbatim (with quoted user words and confirmation question).
-3. **The rest:** key changes (files and behavioral effects, not bare paths); Deliverable-order deviations and material autonomous choices (working-claim, evidence, or Appetite revisions with rationale). State the basis for the Outcome, each gate, and each triggered standing obligation exactly as `/do` supplied it. Name the debt `/do` hands over (only what could not be fixed, item by item, offering `ticket-up`, never listing below-bar findings or fixed pre-existing issues), plus exercise evidence links; pre-existing issues fixed on the way and any tautological/useless test removed with why. Name the execution log's path when `/do` kept one. Include all of these even when the execution log already records them.
+3. **The rest:** key changes (files and behavioral effects, not bare paths); Deliverable-order deviations and material autonomous choices (working-claim, evidence, or Appetite revisions with rationale). State the basis for the Outcome and each gate exactly as `/do` supplied it. Name the debt `/do` hands over (only what could not be fixed, item by item, offering `ticket-up`, never listing below-bar findings or fixed pre-existing issues), plus exercise evidence links; pre-existing issues fixed on the way and any tautological/useless test removed with why. Name the execution log's path when `/do` kept one. Include all of these even when the execution log already records them.
 
-Reachable only after the Outcome, every current Acceptance Criterion and Global Invariant, and every triggered standing obligation holds on fresh evidence (none unverified, failing, stale, actionably blocked, or pending escalation) and bounded mandatory build work is settled or validly routed under `/do`'s rules; an unresolved amendment or necessary missing evidence prevents completion. Report supported dispositions without adding a reviewer-consensus condition. End with the mandatory directive trailing line:
+Reachable only after the Outcome and every current Acceptance Criterion and Global Invariant holds on fresh evidence (none unverified, failing, stale, actionably blocked, or pending escalation) and bounded mandatory build work is settled or validly routed under `/do`'s rules; an unresolved amendment or necessary missing evidence prevents completion. Report supported dispositions without adding a reviewer-consensus condition. End with the mandatory directive trailing line:
 
 *If the next message describes a change or new requirement (not a pure question), invoke `/define <this-manifest-path>` to amend. Pure questions are answered inline.*

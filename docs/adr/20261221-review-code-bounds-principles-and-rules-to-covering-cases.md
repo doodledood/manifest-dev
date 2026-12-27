@@ -1,7 +1,7 @@
 # ADR: `review-code` verifies principle and rule coverage before shielding machinery from dimension defaults
 
 ## Status
-Accepted
+Accepted; amended by 20261227-lean-standalone-outcome-first-review-code-retiring-bearer-test: preserves coverage verification before shielding inside standalone 3-file `review-code/SKILL.md` above its inline general craft floor
 
 ## Area
 Code review
