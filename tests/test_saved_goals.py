@@ -184,16 +184,22 @@ def test_saved_goal_structural_and_safety_invariants_across_shipped_skills(
         core / "define" / "SKILL.md"
     )
 
-    # figure-out docs & team safety rails (unattended non-write, no misfiling, private store).
+    # figure-out docs & team safety rails (pointer to same-skill SAVED_GOAL.md, no misfiling, private store, unattended non-write).
     with_docs = flat_file(core / "figure-out" / "references" / "WITH_DOCS.md")
+    fo_saved = flat_file(core / "figure-out" / "references" / "SAVED_GOAL.md")
     assert "## Saved page or feature goals" in with_docs
-    assert "omit nonexistent `covers:` paths so `verify check` passes" in with_docs
+    assert "references/SAVED_GOAL.md" in with_docs
     assert (
-        "Never offer to save a page or feature goal in `NORTH_STAR.md`, `docs/adr/`, or a principles skill."
-        in with_docs
+        "omit nonexistent `covers:` paths" in with_docs
+        or "omitting nonexistent `covers:` paths" in with_docs
     )
+    assert "never `NORTH_STAR.md`, `docs/adr/`, or a principles skill" in with_docs
     assert "~/.manifest-dev/projects/<repo-key>/docs/goals/" in with_docs
-    assert "An unattended run (`--autonomous`) writes no saved goal file" in with_docs
+    assert "unattended non-write rules" in with_docs
+    assert (
+        "with nobody there and no trusted feature-goal delegation, write no saved goal file at all"
+        in fo_saved
+    )
     assert "saved page or feature goals from the Slack thread" in flat_file(
         core / "figure-out" / "references" / "team.md"
     )

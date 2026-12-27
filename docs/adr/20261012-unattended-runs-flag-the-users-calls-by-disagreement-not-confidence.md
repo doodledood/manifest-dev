@@ -1,7 +1,7 @@
 # ADR: Unattended runs flag the user's calls by a disagreement test, not by their own confidence
 
 ## Status
-Accepted; narrowed by 20261025-figure-out-re-derives-only-reads-that-are-costly-to-get-wrong: the fresh-context classification runs only where the read is load-bearing, and is done inline, saying so, where the read is cheap to reverse; narrowed by 20261223-the-person-owns-the-outcome-and-the-agent-owns-the-way: the test decides what a report opens with, and no longer what a person is asked
+Accepted; narrowed by 20261025-figure-out-re-derives-only-reads-that-are-costly-to-get-wrong: the fresh-context classification runs only where the read is load-bearing, and is done inline, saying so, where the read is cheap to reverse; narrowed by 20261223-the-person-owns-the-outcome-and-the-agent-owns-the-way: the test decides what a report opens with, and no longer what a person is asked; amended by 20261227-simplify-figure-out-to-root-outcomes-unified-cold-check-and-lazy-docs: folds answer-stripped user's-call classification on load-bearing autonomous reads into `figure-out/SKILL.md`'s single unified cold fresh-context check rather than spawning a separate extra pass
 
 ## Area
 define / do

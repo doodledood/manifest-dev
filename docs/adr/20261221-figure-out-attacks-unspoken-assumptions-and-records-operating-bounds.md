@@ -1,7 +1,7 @@
 # ADR: Widen `figure-out`'s bounded cold critique to unspoken assumptions and record operating bounds
 
 ## Status
-Accepted; amended by 20261224-match-decision-rule-to-payoff-shape-and-tighten-figure-out-assumptions-surfaces-v50: treats options picked from the agent's own opening framing as provisional starting points and widens Bullet 13's pre-read assumption audit to own recommendations and validation tests against cheap live ground truth, classifying assumptions in the critique and surfacing only surviving unverified/narrowed or broken-framing premises in the read
+Accepted; amended by 20261224-match-decision-rule-to-payoff-shape-and-tighten-figure-out-assumptions-surfaces-v50: treats options picked from the agent's own opening framing as provisional starting points and widens Bullet 13's pre-read assumption audit to own recommendations and validation tests against cheap live ground truth, classifying assumptions in the critique and surfacing only surviving unverified/narrowed or broken-framing premises in the read; amended by 20261227-simplify-figure-out-to-root-outcomes-unified-cold-check-and-lazy-docs: unifies the pre-Read assumptions-and-principles check with load-bearing re-derivation and user's-call classification into one cold fresh-context check while preserving all `v50` assumption classification and anti-self-waiver rails
 
 ## Area
 figure-out

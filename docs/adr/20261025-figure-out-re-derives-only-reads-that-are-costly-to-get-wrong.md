@@ -1,7 +1,7 @@
 # ADR: figure-out's autonomous mode re-derives and re-classifies only reads that are costly to get wrong
 
 ## Status
-Accepted
+Accepted; amended by 20261227-simplify-figure-out-to-root-outcomes-unified-cold-check-and-lazy-docs: folds conclusion-stripped re-derivation and answer-stripped user's-call classification on load-bearing reads into `figure-out/SKILL.md`'s single unified cold fresh-context check
 
 ## Area
 figure-out

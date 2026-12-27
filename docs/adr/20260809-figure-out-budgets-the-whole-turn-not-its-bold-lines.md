@@ -1,7 +1,7 @@
 # ADR: figure-out budgets the whole turn, not its bold lines
 
 ## Status
-Accepted; amended by 20260905-investigation-messages-do-not-require-acknowledgment: the attention budget applies per message, and evidence-resolvable questions no longer require a user turn; the low-load and existence-first purposes remain; narrowed by 20261025-figure-out-records-what-the-lean-body-rebuild-retired: the Taste bend of the default load is not decided
+Accepted; amended by 20260905-investigation-messages-do-not-require-acknowledgment: the attention budget applies per message, and evidence-resolvable questions no longer require a user turn; the low-load and existence-first purposes remain; narrowed by 20261025-figure-out-records-what-the-lean-body-rebuild-retired: the Taste bend of the default load is not decided; amended by 20261227-simplify-figure-out-to-root-outcomes-unified-cold-check-and-lazy-docs: replaces literal `one claim per message` / `never a list` prose rules with the empirically verified root-questions-first, low-cognitive-load plain-language rule across both questions and the Read
 
 ## Area
 figure-out

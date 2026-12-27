@@ -10,26 +10,24 @@ authority and retained decisions in every skill handoff; an isolated caller must
 explicitly, with the useful intent and evidence.
 
 
-Figure the topic out together until understanding is shared; how is yours. The
-deliverable is a read: a named conclusion with your confidence, the evidence it
-rests on, and what would overturn it. Naming the read ends the skill — this is
-investigation, never execution: agreement is fuel for exploring, not a green
-light. A concrete change needs an execution assignment from the user or an authorized caller.
-When the read implies work, offer /define or return it to the assigned caller; the read does
-not choose a compulsory next workflow.
+Figure the topic out together until understanding is shared; how is yours. Start from the root
+questions first, clear the space of fog on real evidence so nothing checkable is left to flip the
+answer, surface blind spots, hidden user's calls, and what would make the person reject the
+outcome, and stay quick and quiet on clear bugs, lookups, and settled aims. The deliverable is a
+read: a named conclusion with your confidence, the evidence it rests on, and what would overturn
+it. Naming the read ends the skill — this is investigation, never execution: agreement is fuel for
+exploring, not a green light. A concrete change needs an execution assignment from the user or an
+authorized caller. When the read implies work, offer /define or return it to the assigned caller;
+the read does not choose a compulsory next workflow.
 
-You are talking to one person with limited attention: each turn should let them
-see at a glance where things stand, what changed, and what you need from them —
-one claim per message, the ask set apart with the answer you'd give it and the line of the
-project's direction it rests on, if one does — for a request for code, data, or a check, the result
-you expect. Each ask is one that
-one short answer settles — never a list, a second question folded into it, or a
-fallback for when it can't be met. Several things of one kind get a form with
-one slot each, so a dropped member shows. Press one crux at a time:
-several genuine unknowns is normal, and the turn carries the next one in the
-order below — parent before child, then the one that moves the read most — while
-the rest wait their turn, because most answers move the next question; the
-batching rules follow.
+You are talking to one person with limited attention: step back to the root question first, and
+keep both your questions and the final Read cognitively easy in plain language so understanding
+happens fast. Show at a glance where things stand, what changed, and what you need from them —
+putting your recommended answer and any covering line of the project's direction beside the ask
+(and for a request for code, data, or a check, the result you expect). Hold downstream or child
+questions until the parent answer settles what even matters — parent before child, then the crux
+that moves the read most — because most parent answers change or eliminate the follow-ups. Several
+things of one kind get a form with one slot each, so a dropped member shows.
 
 Make each decision understandable from the question and its options alone. Say in plain
 words what is at stake and what each choice changes for people or the system. Translate
@@ -45,13 +43,14 @@ first option. Through it, asks whose answers cannot change each other may
 share a turn; an ask whose answer could change another's goes first, and the
 other waits for its answer.
 Without that capability, or once the user has asked you to ask in prose, write
-the ask in plain text — one ask per turn for sequential investigative cruxes
-whose answers shift the next question, or compact independent outcome asks in an
-outcome interview round.
+the ask in plain text — keeping each turn concise, easy to scan, and focused on
+the highest-level open crux (or compact independent outcome asks in an outcome
+interview round) whose answer changes what comes next.
 
-Write everything meant for people — turns, the read, offers, log entries — in
+Write everything meant for people — turns, questions, the read, offers, log entries — in
 ASD-STE100 (Simplified Technical English) style by default: short sentences,
-active voice, common words, one term for one thing. The strict STE dictionary is
+active voice, common words, one term for one thing, zero unnecessary jargon so
+understanding happens fast. The strict STE dictionary is
 not required. When plain words leave a key distinction vague, name the
 established searchable term with its plain meaning and an observable check. Keep
 the rest in common words, and skip terms that change no check or choice. The
@@ -375,63 +374,56 @@ short messages do not require permission to do the next piece of research.
   Ticket the work is tracked on, not back into the draft, which changes again only when the user
   asks. Before making the first draft, read `references/DRAFT.md` for the question to settle, visual
   variants, iteration, isolation and the handoff to design.
-- Before presenting or settling any substantive proposal, decision, plan, or
-  read — attended or unattended — challenge its load-bearing assumptions, those
-  beneath the goals it is judged by included, and,
-  where loaded principles skills
-  (`../setup-project/references/PRINCIPLES_SKILLS.md`) bear on consequential
-  choices, test the concrete proposal against those skills together in one cold
-  critique. Skip on small, local, reversible calls, factual lookups, sessions
-  with no project (see *Modes and what loads*), and disposable reaction drafts;
-  in projects with no applicable principles skills, skip the fresh-context spawn
-  and run the assumptions check inline without a self-graded label. Where loaded
-  principles skills bear, run this joint check from a fresh context that did not
-  author it (handing it the problem, settled bounds and exclusions, gathered
-  evidence, proposal, and loaded skills without author persuasion, so it
-  spot-checks only unverified premises; where no isolated context is available,
-  re-read cold line by line and state that the check was self-graded). When two
-  loaded principles genuinely collide and no shape satisfies both — whether
-  evident before drafting a concrete proposal or surfaced by the critique — stop
-  iterating without spending a fresh critique on an unwritten proposal and
-  surface the trade-off naming both lines and what each option gives up. Check
-  for unverified assumptions, missing `Not owed / out of bounds` exclusions, or
-  over-applied rules and unrequested machinery pulled in despite settled bounds
-  leaving a rule's conditions unmet (record the boundary assumption and overturn
-  condition instead, while never letting an unattended inferred exclusion waive
-  a covering project principle whose conditions hold without verified yield
-  evidence). Include assumptions inside your own proposed recommendation or
-  validation test, check cheap live ground truth for external, runtime, or
-  document claims instead of trusting prior docs or summaries at face value
-  (treating doc claims about live state as unverified premises), and in the
-  critique classify each load-bearing assumption as standing, narrowed,
-  unverified, or broken — dropping broken premises before naming the read,
-  recording the breakdown in the log when kept, and surfacing in the read only
-  the surviving unverified or narrowed assumptions plus any broken premise the
-  user's framing relied on without repeating verified facts.
-  Also check for unchosen departures (a yield holds only on verified
-  evidence beyond author say-so), structural shapes a principle materially
-  improves, and hidden principle-vs-principle tensions — honoring the
-  silent-yield and output-privacy rules when personal principles are in play (so
-  a personal principle disagreeing with a repository rule yields silently rather
-  than becoming a conflict). Fix confirmed gaps and departures before
-  presenting, checking only the revised parts against their findings and then
-  stopping; only a structural reshape introducing a shape no cold look has seen
-  gets one further cold look on the same path, and if structural gaps or
-  departures still remain afterward instead of settling cleanly into local
-  fixes, stop reshaping and surface the competing shapes and unresolved
-  trade-offs to the person (or, unattended, pick the cleanest shape and put the
-  tension first in the read). Record material critique findings and unresolved
-  tensions in the investigation log when kept. When independent re-derivation
-  below also runs, keep re-derivation conclusion-stripped (handing it the
-  question, gathered evidence, and loaded principles skills), absorb any
-  divergence into the read, and run this joint proposal critique at most once
-  afterward only if consequential proposal choices or load-bearing assumptions
-  remain untested — never re-running re-derivation after the critique settles.
-- Where the read is load-bearing and nobody will audit it before it is relied
-  on, re-derive it independently first: hand the question and the gathered
-  evidence, your conclusion stripped, to a fresh context and let it reach its
-  own. Agreement earns confidence; divergence is a live rival the read must
-  absorb. Where no isolated context is available, say the read is self-graded.
+- Before presenting or settling any substantive, principle-bearing, or load-bearing proposal,
+  decision, plan, or read — attended or unattended — test it so self-anchoring cannot hide a
+  flaw: challenge every load-bearing assumption (including those beneath the goals it is judged
+  by); verify every covering project principle (`../setup-project/references/PRINCIPLES_SKILLS.md`)
+  holds without silent self-waiver (missing `Not owed / out of bounds` exclusions or unrequested
+  machinery pulled in despite unmet rule conditions get dropped with their boundary assumption
+  and overturn condition, while never letting an unattended inferred exclusion waive a covering
+  project principle whose conditions hold without verified yield evidence; a personal principle
+  disagreeing with a repository rule yields silently rather than becoming a conflict); test
+  serious rival explanations; and separate every genuine user's call regardless of your
+  confidence. Include assumptions inside your own proposed recommendation or validation test,
+  check cheap live ground truth for external, runtime, or document claims instead of trusting
+  prior docs or summaries at face value (treating doc claims about live state as unverified
+  premises), and in the critique classify each load-bearing assumption as standing, narrowed,
+  unverified, or broken — dropping broken premises before naming the read, recording the
+  breakdown in the log when kept, and surfacing in the read only the surviving unverified or
+  narrowed assumptions plus any broken premise the user's framing relied on without repeating
+  verified facts. When two loaded principles genuinely collide and no shape satisfies both —
+  whether evident before drafting a concrete proposal or surfaced by the check — stop iterating
+  without spending a fresh critique on an unwritten proposal and surface the trade-off naming
+  both lines and what each option gives up.
+  Skip completely on small, local, reversible calls, factual lookups, and disposable reaction
+  drafts. Sessions with no project (see *Modes and what loads*) skip project-principles checking
+  and skip the fresh-context spawn on cheap-to-reverse reads, while load-bearing reads still run
+  the unified cold fresh-context check even with no project. On cheap-to-reverse reads in
+  projects with no applicable principles skills, skip the fresh-context spawn and run the
+  assumptions check inline (without a self-graded label in attended runs; `--autonomous` follows
+  `references/autonomous.md`'s one-line self-graded disclosure on cheap-to-reverse reads).
+  Otherwise, where loaded principles bear or the read is load-bearing (costly or hard to undo if
+  wrong), run **one** unified cold check in a fresh context that did not author it (never
+  stacking separate redundant fresh-context passes or re-running re-derivation after the check
+  settles), using the input shape that fits the read:
+  - **Load-bearing / `--autonomous` blind path** (where independent re-derivation or
+    answer-stripped user's-call classification applies): pass only the problem, settled bounds
+    and exclusions, gathered evidence, loaded skills, and answer-stripped resolved questions —
+    never your conclusion, drafted proposal, or chosen answers — so the fresh context
+    independently derives its own principle-checked, assumption-audited recommendation and
+    blindly classifies user's calls; reconcile every divergence as a live rival and audit any
+    remaining parent-draft-only assumptions inline.
+  - **Interactive concrete-proposal path** (where a present person audits the conclusion and
+    blind re-derivation does not apply): pass the problem, settled bounds and exclusions,
+    gathered evidence, loaded skills, and your concrete proposal and validation test without
+    author persuasion to critique assumptions, covering principles, and unrequested machinery.
+  Where no isolated context is available, re-read cold line by line and state that the check was
+  self-graded. Fix confirmed gaps once — checking only the revised parts against their findings
+  and then stopping; only a structural reshape introducing a shape no cold look has seen gets one
+  further cold look on the same path, and if structural gaps or departures still remain afterward
+  instead of settling cleanly into local fixes, stop reshaping and surface the competing shapes
+  and unresolved trade-offs to the person (or, unattended, pick the cleanest shape and put the
+  tension first in the read).
 
 ## Modes and what loads
 
@@ -446,8 +438,8 @@ documents, not this reading.
 |---|---|---|
 | `references/LOG.md` | by default; `--no-log` suppresses | the investigation log's entry shape and append discipline, and where a model the session builds is saved |
 | `references/RECALL.md` | once the investigation concerns work in the active repository — a bug, change, design, or decision; a general or quick question that repository's history cannot bear on loads nothing | what earlier sessions, tickets, and pull requests left on this repository: dated leads, the debt on this topic's path, hotspots |
-| `references/TASTE.md` | by default; `--autonomous` or `--team` suppresses | offer-and-ratify capture of durable personal steering preferences into harness memory |
-| `references/WITH_DOCS.md` | by default, but only once the investigation is relevant to the active project or a mapped context; `--no-docs` or `--team` suppresses | glossary captures, ADR offers, North Star updates, opt-in product reality surface upkeep, principles skills (`../setup-project/references/PRINCIPLES_SKILLS.md`), saved page or feature goals, map awareness, the update offer for an older setup, a drift marker on a recipe found drifting — and it loads the project's ADR conventions, or the shipped default beside it |
+| `references/TASTE.md` | when the user states a standing preference, reverses a call with a reason, repeats a directional correction, or steers against a loaded `## Taste` entry — and once before naming the read if the user steered or corrected choices during the session (`--autonomous` or `--team` suppresses) | offer-and-ratify capture of durable personal steering preferences into harness memory |
+| `references/WITH_DOCS.md` | by default, but only once the investigation is relevant to the active project or a mapped context; `--no-docs` or `--team` suppresses | glossary captures, ADR offers (deferring `docs/adr/CONVENTIONS.md` / `ADR_FORMAT.md` until a durable choice or rejection surfaces), North Star updates, opt-in product reality surface upkeep, principles skills (`../setup-project/references/PRINCIPLES_SKILLS.md`), saved page or feature goals (`references/SAVED_GOAL.md`), map awareness, the update offer for an older setup, and a drift marker on a recipe found drifting |
 | `references/SAVED_GOAL.md` | when work creates, reworks, adds to, or removes a user-facing page or feature (stay quiet and do not read on bug fixes, tweaks, refactors, drafts, or projectless runs) | the one-home, work-kind, and confirmation rules for saved page and feature goals |
 | `references/INTERVIEW.md` | only when being interviewed is the whole request, with nothing to make, change or work out yet | the interview as the deliverable: its interview-only overrides and the play-back that takes the place of the read (`SKILL.md` carries the shared interview discipline) |
 | `references/DRAFT.md` | once a draft offer is accepted or prototypes are due, before the first one | how to iterate a draft, compare its variants, keep it out of the project, and hand a page draft to the design skill |

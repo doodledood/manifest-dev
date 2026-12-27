@@ -1,7 +1,7 @@
 # ADR: ADR conventions ship into the repo as project knowledge, and the repo copy governs
 
 ## Status
-Accepted
+Accepted; amended by 20261227-simplify-figure-out-to-root-outcomes-unified-cold-check-and-lazy-docs: defers loading `docs/adr/CONVENTIONS.md` / `ADR_FORMAT.md` off Turn-0 bootstrap in `figure-out/references/WITH_DOCS.md` behind an over-triggering inline ADR candidate cue while preserving repository-copy precedence
 
 ## Area
 ADR conventions

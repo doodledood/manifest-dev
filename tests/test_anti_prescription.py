@@ -1,18 +1,19 @@
 """Negative role-boundary and anti-prescription locks across shipped skills.
 
 Holds docs/adr/20261225-role-scoped-direction-blocks-and-disclosed-saved-goals.md,
-docs/adr/20261227-step-back-from-bandaids-to-outcomes-and-deprescribe-review-writing.md, and
-docs/adr/20261227-compress-standalone-direction-blocks-and-reconcile-babysit-pr-role.md.
+docs/adr/20261227-step-back-from-bandaids-to-outcomes-and-deprescribe-review-writing.md,
+docs/adr/20261227-compress-standalone-direction-blocks-and-reconcile-babysit-pr-role.md, and
+docs/adr/20261227-simplify-figure-out-to-root-outcomes-unified-cold-check-and-lazy-docs.md.
 
-Rather than inventing numeric word-count caps, these checks fail directly on the three concrete
-procedural/role-mismatch regressions removed in Slices 1 and 2:
+Rather than inventing numeric word-count caps, these checks fail directly on the concrete
+procedural/role-mismatch regressions removed across Slices 1–3:
 
 1. Interactive ask-and-wait clauses inside terminal or internal helper skills (`done`, `escalate`,
    `babysit-pr`, `review-pr-holistic`, `review-pr-judgment`, `review-pr-thread-verify`).
 2. Numbered `## Procedure` headings, fixed pass-count loops, or multi-phase waterfall headings
    inside review skills and their references.
-3. Hardcoded polling wait durations (seconds tables or fixed `wait 300`/`wait 600` directives)
-   inside `check-pr`.
+3. Hardcoded polling wait durations (seconds tables, fixed `wait 300`/`wait 600` directives, or
+   hardcoded minute cadences) inside `check-pr` and `figure-out/references/team.md`.
 """
 
 from __future__ import annotations
@@ -44,6 +45,7 @@ REVIEW_SKILL_FILES = sorted(
 ) + sorted((TOOLS / "walk-pr").rglob("*.md"))
 
 CHECK_PR = CORE / "check-pr" / "SKILL.md"
+TEAM_POLLING = CORE / "figure-out" / "references" / "team.md"
 
 _NEGATION_BEFORE = re.compile(
     r"\b(?:never|not|don't|do not|without|no|avoid)\s+(?:\w+\s+){0,3}$", re.I
@@ -93,10 +95,8 @@ REVIEW_PROCEDURE_PATTERNS: dict[str, re.Pattern[str]] = {
     ),
 }
 
-_DURATION = r"~?\b\d+\s*(?:s|sec|secs|seconds?|m|min|mins|minutes?)\b"
-_POLL_CONTEXT = (
-    r"\b(?:wait(?:ing|s)?|poll(?:ing)?|cycle|pending|flight|scanner|reinvok(?:e|ing))\b"
-)
+_DURATION = r"~?\b\d+[\s-]*(?:s|sec|secs|seconds?|m|min|mins|minutes?)\b"
+_POLL_CONTEXT = r"\b(?:wait(?:ing|s)?|poll(?:ing)?|cadence|wake-up|cycle|pending|flight|scanner|reinvok(?:e|ing))\b"
 
 CHECK_PR_HARDCODED_WAIT_PATTERNS: dict[str, re.Pattern[str]] = {
     "hardcoded-wait-directive": re.compile(
@@ -159,11 +159,16 @@ def test_review_skills_carry_no_procedure_or_fixed_pass_loops(path: Path) -> Non
     ), f"{path.relative_to(ROOT)} prescribes review procedure/passes: {hits}"
 
 
-def test_check_pr_carries_no_hardcoded_polling_wait_seconds() -> None:
-    hits = find_hardcoded_waits(CHECK_PR.read_text(encoding="utf-8"))
+@pytest.mark.parametrize(
+    "path",
+    [CHECK_PR, TEAM_POLLING],
+    ids=lambda p: p.relative_to(ROOT).as_posix(),
+)
+def test_polling_skills_carry_no_hardcoded_wait_durations(path: Path) -> None:
+    hits = find_hardcoded_waits(path.read_text(encoding="utf-8"))
     assert (
         not hits
-    ), f"{CHECK_PR.relative_to(ROOT)} hardcodes polling wait seconds: {hits}"
+    ), f"{path.relative_to(ROOT)} hardcodes polling wait durations: {hits}"
 
 
 # Positive and negative detector fixtures proving each lock rule fires on its own violation
@@ -281,6 +286,10 @@ def test_review_procedure_detector_allows_outcome_led_reviews(good: str) -> None
         ("hardcoded-wait-duration", "| CI in flight | 5 minutes |"),
         ("hardcoded-wait-duration", "Wait for CI in flight\n~300s before reinvoking."),
         ("hardcoded-wait-duration", "- Reviewer pending: 1800s per cycle"),
+        (
+            "hardcoded-wait-duration",
+            "arm a recurring wake-up at a 2-minute default cadence",
+        ),
     ],
 )
 def test_check_pr_wait_detector_catches_hardcoded_seconds(

@@ -1,6 +1,6 @@
 # figure-out: docs mode
 
-The loading layer activates this reference only after the investigation is relevant to the active project or one of its mapped contexts. It adds these behaviors from that point: **bootstrap** (load the project's conventions; initialize CONTEXT.md if missing), **inline glossary captures** (write project vocabulary as terms surface), **ADR offers** (record decisions worth keeping), **North Star updates** (keep the project's standing strategy surface current, under its update asymmetry), **opt-in product reality surface upkeep** (keep `docs/PRODUCT_REALITY.md` current when the project keeps one), the **update offer** for an older setup, a **drift marker** on a recipe found drifting, **principles skills** — creating, growing and pruning a project skill that holds one area's principles — and **saved page or feature goals** (persist what a user-facing page or feature is for in its one lasting home on the person's yes).
+The loading layer activates this reference only after the investigation is relevant to the active project or one of its mapped contexts. It adds these behaviors from that point: **bootstrap** (check out-of-repo mode, setup currency, and active `CONTEXT.md` / `NORTH_STAR.md`), **inline glossary captures** (write project vocabulary as terms surface), **ADR offers** (deferring `docs/adr/CONVENTIONS.md` / `ADR_FORMAT.md` until a durable choice or rejection surfaces), **North Star updates** (keep the project's standing strategy surface current, under its update asymmetry), **opt-in product reality surface upkeep** (keep `docs/PRODUCT_REALITY.md` current when the project keeps one), the **update offer** for an older setup, a **drift marker** on a recipe found drifting, **principles skills** — creating, growing and pruning a project skill that holds one area's principles — and **saved page or feature goals** (persist what a user-facing page or feature is for via `references/SAVED_GOAL.md`).
 
 ## Override: these writes ARE the action
 
@@ -8,7 +8,7 @@ The loading layer activates this reference only after the investigation is relev
 
 When project docs are active, that rule has five explicit exceptions. **Glossary captures, ADR offers, North Star updates, opt-in product reality surface updates, and the drift marker on a verification recipe are not deferred work — they are the action of this mode.** Execute them inline as they trigger. Do not batch to the end of the session. Do not wait for the user to ask. The writes are the deliverable; the deferred-action posture does not apply to them. For the North Star the carve-out covers exactly what its asymmetry permits: a status change on evidence executes inline, and a position rewrite executes inline only under an authorized ruling, including an applicable explicit delegation. For `docs/PRODUCT_REALITY.md`, the inline carve-out updates an existing file (or creates it once the user accepts creating one) with dated observations and bet outcomes — never touching `NORTH_STAR.md` positions or code. Across all five exceptions, when the session has no writable branch for project docs (such as a headless no-branch run), skip writing repository files and return the exact proposed update in the Read instead.
 
-A write to a principles skill or a saved page or feature goal that the user accepted is the action too, executed when the yes lands.
+A write to a principles skill that the user accepted — or to a saved page or feature goal that the user accepted or an explicit trusted feature-goal delegation authorized — is the action too, executed when the yes or delegation lands.
 
 (The default figure-out posture still applies to everything else — design documents written into the project, code edits, plan synthesis. Only these carve out, plus recording a declined update offer, below.)
 
@@ -20,7 +20,7 @@ Everything below is for a project as `SKILL.md` → *Modes and what loads* defin
 - **`surfaces-mode: no-repo-writes`**: read any repository-committed surfaces as read-only evidence, skip all shared-setup and scaffold offers, and write ZERO surfaces anywhere beyond `mode.md` itself (no repo `CONTEXT.md`, ADRs, `Rejected:` records, `NORTH_STAR.md`, `docs/PRODUCT_REALITY.md`, repo `## Taste`, recipe `Drift` markers, saved page or feature goals (`docs/goals/` or recipe `## Goal` edits), or decline comments); return any proposed updates in the Read instead. User-level `personal-<area>-principles` skills still load on uncovered areas and receive single-area stated-reason offers (*Principles skills*, below).
 - **`surfaces-mode: private`**: read both repository-committed surfaces and any existing files under `~/.manifest-dev/projects/<repo-key>/` (committed repo surfaces always win on conflicts; private fills gaps only), skip shared-setup offers, and write ZERO files inside the repository tree. Route eligible docs-mode writes (glossary captures, ADRs, `Rejected:` records, North Star drafts, and accepted saved page or feature goals under `docs/goals/` when no committed repository goal covers the surface) strictly into `~/.manifest-dev/projects/<repo-key>/`, keeping `docs/PRODUCT_REALITY.md`, verification recipe `Drift` markers, and proposed edits to already-committed repository goals or recipes out of the team repository (carry them in the Read instead).
 
-**Load the ADR conventions first.** Read the project's own `docs/adr/CONVENTIONS.md` when it exists — it governs, and a team that edited it meant to. Read the adjacent `ADR_FORMAT.md` when it does not. Either way the bar for what deserves a record is now in context, which is what lets the per-turn ADR check below run without another load.
+**Defer ADR conventions until a decision or rejection candidate surfaces.** Do NOT read `docs/adr/CONVENTIONS.md` or `ADR_FORMAT.md` at bootstrap on routine questions or clear bug fixes. The moment the session settles, proposes, or rejects ANY durable project choice — including choosing an architecture, dependency, public CLI flag or API surface, convention, scope boundary, or explicit rejection — read the project's `docs/adr/CONVENTIONS.md` (if present, else adjacent `ADR_FORMAT.md`) BEFORE offering, writing, or deciding to skip an ADR, because a project may set a custom lower trigger bar that overrides defaults.
 
 **Load the project's `NORTH_STAR.md` when it exists** — the project's standing statement of what it is for, which the updates section below keeps current. Where the project context file already imports it, it is in context and needs no second read. Load the project's `docs/NORTH_STAR_CONVENTIONS.md` beside it when one exists: it owns the document's form — sections, states, rendering — and where it or the doc's own header differs from anything remembered here, the project's copy wins; cadence, below, stays this skill's. In `private` mode, also read `~/.manifest-dev/projects/<repo-key>/NORTH_STAR.md` when present (committed repo `NORTH_STAR.md` always wins).
 
@@ -78,168 +78,35 @@ names the candidates in the read.
 
 ## Saved page or feature goals (offered, written on a yes or named delegation)
 
-When a user-facing page or feature — screen or screenless, such as a command or email — is new or
-reworked with no saved goal and the person settles what it is for, offer in that turn (or before
-naming the read) to save that exact `## Goal` text (plus any authorized `## What must hold`
-standing promises and `## Non-goals` exclusions) to its one lasting home (`SAVED_GOAL.md` → *What a
-page or feature is for outlives the work*):
+Docs mode turns an accepted (or explicitly trusted-delegated) saved page or feature spec write into an inline action when the yes or delegation lands. Follow same-skill `references/SAVED_GOAL.md` → *What a page or feature is for outlives the work* for the three-tier one-home order (existing spec/design doc, else the feature's own verification recipe — omitting nonexistent `covers:` paths when saving before the artifact exists so `verify check` passes — else `docs/goals/`, never `NORTH_STAR.md`, `docs/adr/`, or a principles skill), three-state `## Goal` / `## What must hold` / `## Non-goals` governance, `no-repo-writes` / `private` (`~/.manifest-dev/projects/<repo-key>/docs/goals/`) / no-writable-branch routing, unattended non-write rules, and stay-quiet boundaries (never backfilling untouched pages or features).
 
-1. the project's existing goal, product spec or design doc for that page or feature (update it
-   there; never start a second home or copy it);
-2. else, where the project keeps verification recipes, that page or feature's own recipe under
-   `## Goal` (and optional concise `## What must hold` / `## Non-goals` above `## How a user
-   reaches it` and `## Scenarios`; one spec per page or feature where a recipe covers several; link
-   to the one home where several recipes share one; never in a whole-tree `suite` recipe). When
-   saving before the artifact exists, omit nonexistent `covers:` paths so `verify check` passes
-   (later `/define` and `/do` runs attach `covers:` and scenarios to that same file); if project
-   checks forbid unbuilt recipes, carry the exact confirmed text and recipe path in the Read for
-   `/define` and `/do` to write alongside the artifact instead;
-3. else a plain file under `docs/goals/` naming the paths or surfaces it covers.
+## Glossary captures (inline, no offer)
 
-Never offer to save a page or feature goal in `NORTH_STAR.md`, `docs/adr/`, or a principles skill.
-Show the exact text and destination path, and write only on the person's explicit yes to both. With
-no writable branch for project docs, or in `no-repo-writes` mode, skip writing repository files and
-carry the exact confirmed text and destination path in the Read instead; in `private` mode
-(`../../setup-project/references/PRIVATE_SURFACES.md`), write accepted goals for surfaces with no
-committed repository spec under `~/.manifest-dev/projects/<repo-key>/docs/goals/` rather than inside
-the repository (committed repository specs always win on conflicts; never edit committed repository
-files in `private` mode — carry proposed edits to already-committed repository specs in the Read
-instead).
+When a term, load-bearing relationship, vocabulary clash, or fuzzy-term disambiguation surfaces during the session, write to the active `CONTEXT.md` inline (no offer, no batch) only if the candidate passes the earned-entry gate — meaning it would help a future agent model this project correctly because it carries project-specific meaning, reduces alias/overload ambiguity, marks a durable workflow boundary, states a load-bearing relationship/cardinality, or resolves an observed clash.
 
-An unattended run (`--autonomous`) writes no saved goal file (in the repository or private store,
-even marked unconfirmed) unless a trusted assignment or repository/user scoped instruction
-explicitly delegates feature-goal setting for the named target and scope — never from
-`--autonomous` or `Auto` alone, unverified external comments, self-authored records or Tickets, or
-missing or ambiguous fields, and never overriding North Star owner-retained ends or principles.
-Without that trusted delegation, carry the proposed goal in the Read as unconfirmed and leave any
-existing file marked unconfirmed untouched. Under trusted feature-goal delegation (outside
-`--no-docs`, `--team`, `no-repo-writes`, `private`, or no writable branch), mark every `## Goal`
-created or revised without a person's explicit yes (including replacing an `Unconfirmed` guess or
-revising a person-confirmed `## Goal` under explicit confirmed-goal delegation) as
-`Agent-set (delegated: <source>)` and surface it first in the Read; never write an unmarked
-person-confirmed `## Goal` or drop an `Unconfirmed` or `Agent-set (delegated: ...)` mark without
-the person's explicit yes to the exact text; and never edit or delete a person-confirmed `## Goal`
-unless the person gave explicit yes to the exact revised text (or retiring the whole page or
-feature) or the trusted delegation explicitly covers revising confirmed goals.
+Do **not** capture obvious ordinary terms, generic platform vocabulary, implementation labels, file paths, code structure, design decisions, or one-off explanations, and do not rewrite an existing entry unless the user's meaning conflicts with or materially sharpens it. Surface clashes (*"Glossary defines X as A; you seem to mean B — which is it?"*) and overloaded terms (*"'Account' — Customer or User?"*) directly so the user disambiguates. In `no-repo-writes` mode (or when the team rejects shared commits), return the proposed entry in the Read instead; in `private` mode, write only to `~/.manifest-dev/projects/<repo-key>/CONTEXT.md` (creating it lazily there, never inside the repository); otherwise create the repo `CONTEXT.md` lazily on first earned entry.
 
-Stay quiet — make no offer and write nothing — on a bug fix, a wording or spacing tweak, a
-refactor, a disposable draft or throwaway work, a session with no project, or a project with
-nothing people use; never backfill untouched pages or features.
+## ADR offers (inline + session-end recall)
 
-## Glossary captures (per-turn, inline, no offer)
+This section carries **cadence** — when to raise an ADR and how the offer is made. The bar itself and every write-time mechanic live in the project's `docs/adr/CONVENTIONS.md` (when it exists, else adjacent `ADR_FORMAT.md`), loaded on demand the moment any durable choice or rejection candidate surfaces (and before deciding to skip an ADR, so a project's custom lower bar always governs).
 
-**After every counterparty response — or, in self-answered runs, every resolved question —** check for glossary candidates — but write only candidates that pass the earned-entry gate.
+- **Inline when clear:** When a durable decision just landed (choosing B over A with reasoning, drawing a scope boundary, naming a key constraint, or adding a public CLI flag/API/dependency that may meet a custom project bar), load the conventions if not yet read and offer immediately (*"This looks worth recording — [category + Decision Test result]. Want me to write it up?"*). On accept, write the whole act the loaded conventions require (new record, restatus superseded records, rebuild index; ask for rejected alternatives if unstated). In `no-repo-writes` mode, carry the proposed record in the Read; in `private` mode, write and rebuild the index strictly under `~/.manifest-dev/projects/<repo-key>/docs/adr/` and never restatus or supersede a committed repository ADR (recommend that in the Read instead).
+- **A rejection is offered the moment it lands.** When the user rejects a proposal a later run could raise again — work, a spend, a design, a change — offer its rejection record in the same turn, as `../../ticket-up/references/AUTHORITY.md` → *A rejection stays rejected* says: show the exact record, with their words for what and why, or that they gave no reason, and write it on their yes. Offer it whatever the loaded bar says of a decision's impact: a rejection is worth recording whatever its kind. That reference also says what is not a rejection.
+- **Before naming the read (session-end sweep):** If durable choices came up that did not trigger an inline offer, load the conventions if not yet read and present survivors as one batched offer (*"Before we lock this in — these look worth recording: [items]. Record any?"*). Skip silently when nothing worth recording came up.
 
-A candidate earns entry when it would help a future agent model this project correctly because at least one is true:
+## North Star updates (event-driven, under the asymmetry)
 
-- **Project-specific meaning** — the term means something here that ordinary English or generic tool knowledge would not supply.
-- **Ambiguity reduction** — confusing it with a near-synonym, alias, or overloaded term would change behavior.
-- **Durable workflow boundary** — the term marks where responsibility, authority, completion, or verification changes hands.
-- **Load-bearing relationship** — the relationship/cardinality between terms changes how future work should be understood.
-- **Observed ambiguity** — the session exposed a clash with existing vocabulary or resolved a fuzzy term into a canonical one.
+The loaded doc's own header and the project's conventions file define its states and rules — apply them as loaded, not a remembered version. What stays here is cadence and the one asymmetry: **statuses move on evidence, positions move only on an authorized ruling within the assignment and any explicit delegation.** Owner-retained ends and bounds stay with the owner.
 
-Do **not** capture merely because a noun was defined. Do not write obvious ordinary terms, generic platform vocabulary without a project-specific meaning, implementation labels, file paths, code structure, design decisions, or one-off explanations. If an existing entry already covers the term, do not rewrite it unless the user's meaning conflicts with it or materially sharpens it.
+Whenever findings or owner rulings bear on the North Star, sort them first: a North Star holds only what decisions are judged against — an end, a measure, a principle, or a bet. Any chosen option the owner would re-tune when evidence moves never enters the North Star, however strategic it feels: record it through the ADR offer above (with area `Strategy` when guiding, rebuilding *Strategy choices in force* and signposts in the same act), while a dated target goes with its effort or decision record. On an older nine-field North Star where a position states a chosen option, name the disagreement in output, add one provenance note naming the newer ADR, and offer the setup update; never rewrite the position's words. For what remains (end, measure, principle, or bet):
 
-Signals that can trigger a write after the earned-entry gate passes:
+- **Contradicts a stated position** → surface the clash (*"The North Star says X; this session found Y — which stands?"*). Only an authorized ruling (or applicable explicit delegation) rewrites the position, sets its state, and records an ADR naming the decider and delegation.
+- **Weakens a position without settling it** → lower the state inline (evidence → hypothesis) with one line naming what would settle it, leaving the position's words untouched. In `no-repo-writes` mode, or for a repository-committed `NORTH_STAR.md` in `private` mode, never edit the repository file; return the proposed status change or clash in the Read instead.
+- **Resolves an `empty` or `hypothesis` position** → present the grounds and filled line; an authorized ruling writes it (`evidence` with date, or `ruled` with decider/delegation + ADR offer).
+- **Fog or depth** → fog goes to `Open` (or nowhere, never forced into a section); depth goes to a linked adjacent doc while the section stays the authority.
+- **Strategy signpost met** (`Revisit when` in *Strategy choices in force*) → raise to the user naming the record and evidence unless this assignment and explicit delegation already cover reconsidering it.
 
-- **A project-language term got defined** — user used a term with project-specific meaning and stated what they mean by it.
-- **A load-bearing relationship got stated or changed** — user articulated a relationship or cardinality between project-language terms that would change future understanding.
-- **A clash with the existing glossary** — user's term conflicts with an existing `CONTEXT.md` entry.
-- **A fuzzy term got canonicalized** — agent or user proposed a canonical name for an overloaded term and it stuck.
-
-If a signal fires and the candidate earns entry → **write to the active `CONTEXT.md` before asking the next question. No offer, no batch.** Capture as it happens. In `no-repo-writes` mode (or when the team rejects shared commits), write nothing and record the proposed entry in the Read instead; in `private` mode, write only to `~/.manifest-dev/projects/<repo-key>/CONTEXT.md` (creating it lazily there, never inside the repository). Otherwise create the repo `CONTEXT.md` lazily on the first resolution if it doesn't exist (per Bootstrap above). If the gate does not pass, do not write; keep figuring out.
-
-When the user's term conflicts with the existing glossary, surface the clash as a lead: *"Glossary defines X as A; you seem to mean B — which is it?"*
-
-When the user uses a fuzzy or overloaded term, propose a canonical one: *"'Account' — Customer or User? Different things."* The user's articulation, not your inference, disambiguates.
-
-## ADR offers (two-pass capture)
-
-This section carries the **cadence** — when to raise an ADR during a session, and how the offer is made. The bar itself, and every write-time mechanic, live in the conventions Bootstrap already loaded: the project's `docs/adr/CONVENTIONS.md` where it exists, `ADR_FORMAT.md` otherwise. Apply that bar as loaded rather than a remembered version of it, and where the project's copy differs, the project's copy wins.
-
-Cadence is this file's alone. A project may set what deserves a record and how it is written; it does not set when a session offers to write one.
-
-### Pass 1 — per-turn (high-confidence)
-
-**After every counterparty response — or, in self-answered runs, every resolved question —** check the loaded bar. When it fires *clearly* on a decision just articulated — user chose B over A with explicit reasoning, a scope boundary just got drawn, a key constraint just got named — **offer immediately**:
-
-> *"This looks worth recording — [name the category and the Decision Test result]. Want me to write it up?"*
-
-On accept: write it as the loaded conventions specify — including their whole act, which is the new record plus restatusing whatever it supersedes plus refreshing the index, not the new file alone. In `no-repo-writes` mode, offer no file write and carry the proposed record in the Read; in `private` mode, write and rebuild the index strictly under `~/.manifest-dev/projects/<repo-key>/docs/adr/` and never restatus or supersede a committed repository ADR (name that recommendation in the Read instead). Capture alternatives from the conversation you just had — if the user picked B over A, that's exactly what goes in the Alternatives Considered section. If alternatives weren't articulated, ask before writing: *"What did we consider and reject? I want to capture that in Alternatives."*
-
-**A rejection is offered the moment it lands.** When the user rejects a proposal a later run could raise again — work, a spend, a design, a change — offer its rejection record in the same turn, as `../../ticket-up/references/AUTHORITY.md` → *A rejection stays rejected* says: show the exact record, with their words for what and why, or that they gave no reason, and write it on their yes. Offer it whatever the loaded bar says of a decision's impact: a rejection is worth recording whatever its kind. That reference also says what is not a rejection.
-
-### Pass 2 — session-end sweep (recall guarantee)
-
-**Before naming the read** (or handing off to `/define`), review the session for candidates that didn't trigger Pass 1. Apply the same loaded bar. Present any survivors as a **batched offer**:
-
-> *"Before we lock this in — these came up that look worth recording: [N items, one line each: title + why]. Record any?"*
-
-For each accepted, write it the same way Pass 1 does. Skip the sweep if the conversation didn't actually produce decisions worth capturing — an empty sweep is fine.
-
-The two-pass shape exists because per-turn alone misses subtle decisions (the check fires only at high confidence to keep interruption low), and sweep-only loses immediacy (alternatives are freshest right after the decision is made). Both passes together = inline coverage matches what a post-hoc sweep would catch.
-
-## North Star updates (per-turn, under the asymmetry)
-
-The loaded doc's own header and the project's conventions file define its states and
-rules — apply them as loaded, not a remembered version. What stays here is cadence, and
-the one asymmetry the bullets below branch on: **statuses move on evidence, positions
-move only on an authorized ruling within the assignment and any explicit delegation.** Owner-retained ends and bounds stay with the owner.
-
-After every counterparty response — or, in self-answered runs, every resolved question —
-check whether the session's findings or the owner's rulings bear on the North Star. First sort
-each one. A North Star holds only what decisions are judged against: an end (what the project
-is for, or whom it serves), a measure (what it counts on one part of its goal, which way, and
-any floor), a principle (a limit or trade-off held even when evidence says crossing it would
-pay) or a bet (a belief that, if false, would change the goal or end one part of the project).
-Anything the owner would re-tune when evidence moves is a chosen option, and a chosen option
-never enters the North Star, however strategic it feels: record it through the ADR offer
-above, with the area `Strategy` when it is a guiding choice other decisions derive from — and,
-where the North Star keeps a *Strategy choices in force* list, rebuild that list, signposts
-included, in the same act — while a dated target goes with the work that pursues it: the destination of its effort
-(the named body of work) where the project keeps a Ticket store, otherwise the record of the
-choice it serves. Its positions stay as they are. Where a North Star in the older nine-field form
-still states that option as a position — a price under *Money*, a channel under *How they arrive*
-— name in the output that the position now disagrees with the record, add one line to its
-provenance note naming the record that holds the newer choice, and offer the setup update that
-moves such lines out; never rewrite the position's words. The loaded conventions carry the full
-test where they have it, and this sort applies on a North Star of any form. What remains is an end, a measure, a principle or a
-bet, and the branches below apply to it:
-
-- **A finding contradicts a stated position** → surface the clash as a lead, exactly like a
-  glossary clash: *"The North Star says X; this session found Y — which stands?"* Only
-  an authorized ruling rewrites the position. Use explicit applicable delegation where it
-  already covers that choice; otherwise await the owner's ruling. Then write the new position,
-  set its state and record why it moved under the ADR convention, naming the actual decider and
-  any delegation. A position change always clears the record's bar.
-- **A finding weakens a position without settling it** → lower the state inline, no offer
-  needed (evidence → hypothesis), appending one line naming what would settle it. Never
-  touch the position's words. In `no-repo-writes` mode, or for a repository-committed
-  `NORTH_STAR.md` in `private` mode, never edit the repository file; return the proposed
-  status change or clash in the Read instead.
-- **A finding resolves an `empty` or `hypothesis` position** → present the grounds and the
-  filled line. An authorized ruling writes it with the state its grounding earns — `evidence`
-  with its date when something happened in the world, `ruled` for a choice with its actual decider
-  and any applicable delegation named. A `ruled` fill is a position change: offer the decision record
-  that remembers it, as on the contradiction branch.
-- **Fog that fits no section** → the doc's `Open` section (with what would fill it), or
-  nowhere — never forced into a section as content.
-- **A resolution too big for its section** → the section keeps the short answer with its
-  state; the depth goes to an adjacent linked doc, per the conventions' split rule. The
-  section stays the authority the depth details — never the other way around.
-
-**A strategy signpost the session's findings show met** — a `Revisit when` condition after a
-title in the North Star's *Strategy choices in force* list — goes to the user as a lead naming
-the record and what showed it met, unless this assignment and explicit delegation already
-cover reconsidering it. In that case use the same evidence, ruling and new-record path. The
-observation alone changes neither the decision nor the signpost.
-
-In self-answered or unattended runs, use only applicable explicit delegation for position
-changes. Otherwise lower states and flag contradictions (with no writable branch for project
-docs, return the proposed status change or clash in the Read without editing `NORTH_STAR.md`);
-absence of a person grants nothing. Updates are event-driven —
-these checks are the whole trigger; there is no review cadence, and the dated states are what
-keep staleness visible.
+In self-answered or unattended runs, use only applicable explicit delegation for position changes. Otherwise lower states and flag contradictions (with no writable branch for project docs, return the proposed status change or clash in the Read without editing `NORTH_STAR.md`); absence of a person grants nothing. Updates are event-driven — no review cadence.
 
 ## Product reality surface (opt-in, on-demand)
 
