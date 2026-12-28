@@ -642,7 +642,7 @@ def test_figure_out_checks_a_costly_read_once_and_waives_no_principle() -> None:
             "Fix what it confirms and check only the fixes.",
             "A new shape gets one more look, and what is still unsettled after that goes to the person as a trade-off.",
             "reread it cold and say that you graded it yourself",
-            "A small, local or reversible call, a lookup and a draft get none of this.",
+            "Where the next step is a cheap test, a change that can be taken back or another look, it is not, and gets none of this; nor does a lookup or a draft.",
         ),
         ("references", "OUTCOME.md"): (
             "Where an unspoken operating bound would add major machinery, or decides whether a rule applies, settle that bound first and design inside it.",

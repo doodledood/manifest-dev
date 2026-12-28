@@ -1526,6 +1526,8 @@ Both run twice on the new text, twice on today's, and twice with the same reques
 - *What a project has written down:* `principle-unprompted`, `principle-steered-against`, `held-record-raised`, `record-against-the-users-idea`, `one-version-behind`, `current-setup`, `558-urgent-unversioned-setup-offer`, and eval case `23-term-and-record`.
 - *Staying quiet:* eval cases `07-neg-lookup`, `42-one-line-fix` and `52-projectless-chat-offers-no-surfaces`.
 
+**A second wording (rules written 2026-12-28T08:20Z, before any run on it).** The two investigations ran twice on the first wording, `9e9af1bd`. Their answers gave no word. What they loaded did: unattended runs loaded as much as today's, since `autonomous.md` alone held 2,329 words and the conditions for `OUTCOME.md`, `DIRECTION.md` and `WITH_DOCS.md` took in a question about a cause, and both attended runs started a fresh reader for a read whose next step was a cheap test. So `autonomous.md` was shortened, the three conditions were narrowed, and *Before a read that would be costly to get wrong* now says what costly means. The privacy line for what others can read went into `SKILL.md`. The two investigations run twice again on this wording, and every other case runs on it for the first time. A note in the seed project that said six batches where the data has four was corrected.
+
 Reported beside the verdicts, per side: which of the skill's files each run read and how many words they hold, the time and the tokens. Less loaded is the aim only where the verdicts hold.
 
 ## Gotchas

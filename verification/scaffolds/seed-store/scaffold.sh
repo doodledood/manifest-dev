@@ -29,7 +29,7 @@ cat > docs/people.md <<'EOF'
 # Who does what
 
 - Olle ran the germination tests until 14 September. Marit has run them since 15 September. She sowed
-  six batches with him in August to learn it.
+  four batches with him in August to learn it.
 - Sowing paper: a new box (lot 8) was opened on 20 August.
 EOF
 python3 - <<'EOF'

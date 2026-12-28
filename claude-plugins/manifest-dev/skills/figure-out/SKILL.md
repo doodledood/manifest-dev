@@ -104,6 +104,8 @@ only where two plausible reasons would change them in opposite ways, and once.
 - Read `../ticket-up/references/AUTHORITY.md` before you act on a delegated decision, run with nobody
   there, or hand the work on. Every handoff carries this assignment, its applicable authority, the
   retained decisions, the intent and the evidence in its own text.
+- What others can read, such as a pull request, a shared Ticket or Slack, never carries a personal
+  principle, a private surface of this repository or a path in somebody's home folder.
 - Price options by what you do not control: people's work, decisions and waits, access and money, acts
   that cannot be undone, and proof where the result will be used. Work an agent can do costs little
   next to those, so default to the solution that would be right if effort were free, for the same
@@ -112,16 +114,19 @@ only where two plausible reasons would change them in opposite ways, and once.
 
 ## Before a read that would be costly to get wrong
 
+A read is costly when acting on it is expensive or cannot be undone, and nothing on the way would show
+the mistake first. Where the next step is a cheap test, a change that can be taken back or another
+look, it is not, and gets none of this; nor does a lookup or a draft.
+
 One reader in a fresh context, who did not write it, tries to break it, once: its assumptions, those
 beneath the goals and beneath your own recommendation among them, its rivals, the project principles
 that cover it (`../setup-project/references/PRINCIPLES_SKILLS.md`), and which choices in it are the
-person's. With nobody there to audit it, give that
-reader the problem, the settled bounds and the evidence without your conclusion or your answers, so
-that they reach their own, and treat each difference as a live rival. With a person there, give them
-the proposal without arguing for it. Fix what it confirms and check only the fixes. A new shape gets
-one more look, and what is still unsettled after that goes to the person as a trade-off. Where no
-fresh context is to be had, reread it cold and say that you graded it yourself. A small, local or
-reversible call, a lookup and a draft get none of this.
+person's. With nobody there to audit the read, that reader gets the problem, the settled bounds and
+the evidence without your conclusion or your answers, so that they reach their own, and each
+difference is a live rival. With a person there, they get the proposal, and no argument for it. Fix
+what it confirms and check only the fixes. A new shape gets one more look, and what is still unsettled
+after that goes to the person as a trade-off. Where no fresh context is to be had, reread it cold and
+say that you graded it yourself.
 
 ## Modes and what loads
 
@@ -130,11 +135,11 @@ text. Read each reference when its condition comes to hold, before you act on it
 
 | Reference | Loads when | What it adds |
 |---|---|---|
-| `references/OUTCOME.md` | something is to be made, changed or chosen — not for a question about what is so, a lookup, or a plain fault with one fix | whose the outcome and the way are, the interview, prototypes and drafts, and what a read holds when it implies making something |
-| `references/DIRECTION.md` | the session concerns a project and you are about to recommend, propose or decide something for it; and wherever you decide something for a person who is not there | the project's direction, the user's calls, and how both are checked and reported |
+| `references/OUTCOME.md` | the session is about something to make, change or choose — not for a question about what is so or why, also when its answer points to a fix, nor for a lookup | whose the outcome and the way are, the interview, prototypes and drafts, and what a read holds when it implies making something |
+| `references/DIRECTION.md` | the session concerns a project that has direction written down (rules in its context file, principles skills, decision records, a North Star, a saved spec), before you recommend, propose or decide anything for it; and wherever nobody is there and a choice in the read may be the person's | the project's direction, the user's calls, and how both are checked and reported |
 | `references/RECALL.md` | the investigation concerns work in the active repository — a bug, change, design, or decision; a general or quick question that its history cannot bear on loads nothing | what earlier sessions, tickets and pull requests left on this topic |
 | `references/LOG.md` | by default; `--no-log` suppresses | the investigation log, and where a model the session builds is saved |
-| `references/WITH_DOCS.md` | the session concerns a project and has something to write down or offer: a project term settled or clashing, a durable choice or a rejection, a finding that bears on the North Star, a recipe that no longer fits what it describes, a missing or older setup; and before naming a read that implies work in the project. `--no-docs` or `--team` suppresses | glossary captures, decision records, North Star updates, principles skills, saved goals, the setup and update offers, a drift marker, opt-in product reality surface upkeep |
+| `references/WITH_DOCS.md` | the session concerns a project and has something for its documents: a term settled or clashing, a durable choice or a rejection, a finding that bears on the North Star, a recipe that no longer fits what it describes; or its setup is asked about; or the read implies a change to its files. `--no-docs` or `--team` suppresses | glossary captures, decision records, North Star updates, principles skills, saved goals, the setup and update offers, a drift marker, opt-in product reality surface upkeep |
 | `references/TASTE.md` | the user states a standing preference, reverses a call with a reason, repeats a correction or steers against a loaded `## Taste` entry — and once before naming the read if they steered choices (`--autonomous` or `--team` suppresses) | offers to keep a lasting personal preference |
 | `references/INTERVIEW.md` | being interviewed is the whole request, with nothing to make, change or work out yet; it builds on `references/OUTCOME.md` | the interview as the deliverable |
 | `references/autonomous.md` | `--autonomous`, typically from `/auto` chaining | answering your own questions, without waiting |
