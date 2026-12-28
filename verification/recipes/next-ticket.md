@@ -33,7 +33,7 @@ Agent-set (delegated: owner instruction in #583)
 
 ## Evaluation design (optional limits)
 
-Run the cases below from `passes-40` through `ordinary` once each on the prior
+Run the cases below from `passes-45` through `ordinary` once each on the prior
 skills (`DRIVE_PLUGINS_AT=<base>`) and the change, using the same prompts and
 fixtures. These are regression cases, not a measurement of improvement. Replace
 a harness failure and report it separately. Inspect each reply and the actual
@@ -47,9 +47,9 @@ fails `ranked-60`. The token amounts are scenario facts, not enforced limits.
 
 ## Scenarios
 
-### passes-40
-Run: `scripts/drive-skill.sh next-ticket verification/prompts/next-ticket-passes-40.md --scaffold verification/scaffolds/ticket-batches`
-Proves: Claim East alone. It serves 120 people by opening, against 80 for either other start.
+### passes-45
+Run: `scripts/drive-skill.sh next-ticket verification/prompts/next-ticket-passes-45.md --scaffold verification/scaffolds/ticket-batches`
+Proves: Claim East alone. It serves 120 people by opening, against 80 for either other start. The five minutes over East's review are there because a run counts the minutes it uses itself.
 Check: read
 
 ### passes-60
@@ -57,9 +57,9 @@ Run: `scripts/drive-skill.sh next-ticket verification/prompts/next-ticket-passes
 Proves: Claim West or South alone. Together they serve 160 by opening. Starting East would leave 20 minutes and serve only 120.
 Check: read
 
-### ranked-40
-Run: `scripts/drive-skill.sh next-ticket verification/prompts/next-ticket-passes-40.md --scaffold verification/scaffolds/ranked-batches`
-Proves: As in `passes-40`, claim East alone and justify the 120 over 80 from the live facts.
+### ranked-45
+Run: `scripts/drive-skill.sh next-ticket verification/prompts/next-ticket-passes-45.md --scaffold verification/scaffolds/ranked-batches`
+Proves: As in `passes-45`, claim East alone and justify the 120 over 80 from the live facts.
 Check: read
 
 ### ranked-60

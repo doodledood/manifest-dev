@@ -110,6 +110,7 @@ cat > tickets/imports/05-one-place-for-parsers.md <<'EOF'
 Kind: shaped
 Status: open
 Claimed by: Priya
+Auto withheld: orchestrate --autonomous — Priya took it on before it was judged
 Type: refactor
 
 # Keep every field parser in one place
@@ -124,6 +125,7 @@ cat > tickets/imports/06-say-which-row-failed.md <<'EOF'
 Kind: shaped
 Status: open
 Claimed by: Priya
+Auto withheld: orchestrate --autonomous — Priya took it on before it was judged
 Type: feature
 
 # Say which row of an export failed

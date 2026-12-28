@@ -24,7 +24,8 @@ retired `verify:`/`phase:` fields), note that it is a legacy Manifest and ask wh
 only its durable obligations without legacy boilerplate or regenerate cleanly through `define`
 (never copying retired boilerplate into a Ticket). Outcome and Problem become Why; Appetite, Out of
 bounds, and any plain-language scope boundaries become Scope. Carry hard obligations with their
-actual sources into Rules that must hold. Carry working acceptance claims and any explicit
+actual sources into Rules that must hold, and name in the Definition of done each of them that a
+check of the result settles, such as a command that has to pass. Carry working acceptance claims and any explicit
 check/evidence methods into the Definition of done with their authority to change on evidence while
 preserving the requested result and hard requirements. Translate the Manifest's own compact scope,
 checks/journeys, review, and PR Proof/Lifecycle gates directly into plain, stranger-readable prose

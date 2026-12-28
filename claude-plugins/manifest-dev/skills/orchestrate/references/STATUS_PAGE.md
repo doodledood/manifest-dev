@@ -52,7 +52,8 @@ venue reference keeps it apart from what a person writes on the front item, so r
 replaces a person's `Paused:` line. At the start of every plan, and when a new orchestrator session
 starts on the effort, read that link and update the page it names instead of making a new one. If
 the link no longer opens, or the host will not let you update that page, publish a new one and
-replace the link.
+replace the link. Others read the front item, so a path under a person's home directory never goes there:
+write such a page under the system's temporary directory.
 
 The page holds Ticket titles and the person's open questions. On a host where pages can be shared,
 leave it private unless the person shares it.
