@@ -37,6 +37,8 @@ This design is fixed before the first drive of a change to the skill. Where a dr
 - **Stop / add-more rule:** settle on one run per arm when each clause clearly passes or fails; add a second run only if a verdict is borderline, a harness fault occurs (reported separately), or a must-catch case passes on both arms.
 - **Results of `ad-page`, `focused-target` and `intended-experience` (2026-12-23):** in the `figure-out` recipe, *Evaluation design (the outcome from the person, the way from the agent)*.
 
+The rewrite as an outcome contract is measured in `design.md` → *Evaluation design (design, design review and the UX audit as outcome contracts)*.
+
 ## Scenarios
 
 ### whole-app

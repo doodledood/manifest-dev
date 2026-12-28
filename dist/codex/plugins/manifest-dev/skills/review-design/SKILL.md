@@ -45,8 +45,9 @@ a fresh context when available; otherwise disclose self-review and apply the sam
 ## Rendered evidence or BLOCKED
 
 Inspect the delivered artifact in its intended browser, native host, player or device, before you judge
-it, and exercise the audience's actual loop, the states it can reach, the supported themes, inputs and
-access. For audio, commands or conversation, use playback or interaction evidence. Judge what the
+it, and exercise the audience's actual loop, its relevant states, the supported themes, inputs and
+access. Responsive web viewports are starting points, not a requirement to turn every file into a
+website. For audio, commands or conversation, use playback or interaction evidence. Judge what the
 rendered surface alone communicates to its audience, without filling gaps from repository docs or
 internal terms that audience does not bring. Source inspection can locate causes and establish
 properties such as semantic structure. If a required property cannot be inspected with available
@@ -57,13 +58,14 @@ skill's directory. Exit zero means completed, not clean: validate its candidates
 the actual artifact and applicable exceptions before grading, and SKIPPED properties remain unverified.
 
 For an improvement, compare with the incumbent under matched content, state, output size and useful
-fidelity, and name what is gained and lost in the actual task and visual expression. If the original is
+fidelity, and name what is gained and lost in the actual task and visual expression, so that no fix drops
+identity or behavior that worked. If the original is
 unavailable, state that limit rather than claiming superiority.
 
 ## What it is judged against
 
-**Name the genre and use context** in one line before any finding. Where detection is genuinely
-balanced, say so and ask; with nobody to ask, judge under the closer one and name the call in the
+**Name the genre and use context** in one line before any finding, from the artifact's job. Where that is
+genuinely balanced, say so and ask; with nobody to ask, judge under the closer one and name the call in the
 report.
 
 **Recover the intended experience and work, and write them down** in a few lines before judging: the
@@ -98,12 +100,13 @@ shrink each key render to check that what the eye lands on first and follows mat
 nothing secondary competing); craft consistency; copy; and visual impact and creative direction across
 active use, endings, return, and motion vs. reduced motion. Experience and task fit come first because
 their repair restructures the artifact: every finding below them is graded against an arrangement that
-may not survive. Judge the whole encounter as well as its parts; mechanical correctness alone does not
-establish finished design.
+may not survive. Judge the whole encounter as well as its parts: where emphasis competes, and where
+explanation adds meaning or merely repeats it. Mechanical correctness alone does not establish finished
+design.
 
-**What outranks what.** Use `../design/SKILL.md` for audience-centered art direction, beneath the brief
-and the established design system; if it is absent, judge against the supplied brief and references
-without inventing its defaults. Every shipped standard here is an opinionated default: where a rule the
+**What outranks what.** `../design/SKILL.md` is guidance on audience-centered art direction, beneath the
+brief and the established design system, and no gate on style; if it is absent, judge against the
+supplied brief and references without inventing its defaults. Every shipped standard here is an opinionated default: where a rule the
 user stated, in the session or a context file, or the project's own documented design system differs,
 that rule governs, following it is no defect of the artifact, and the report names the rule applied. An
 inferred line of the intended experience never outranks a stated line or rule: where they disagree,
@@ -112,7 +115,8 @@ judge by the stated one and report the disagreement for its owner.
 Where the rendered evidence shows the rule itself harming the audience in their actual use — not merely
 departing from a default — report a finding on the rule, named, for its owner to decide. The report
 labels such a finding as one on the rule, naming the rule, so a reader can tell it from defects fixed by
-editing the artifact; *Grading* governs it like any other finding.
+editing the artifact; *Grading* governs it like any other finding. A critical failure stays one, naming
+the rule that produced it.
 
 A finding about visual ambition points to what the render leaves unresolved — such as an interchangeable
 composition or competing effects that obscure the central idea — and describes a concrete improvement
@@ -141,7 +145,7 @@ by position, each with:
 
 - the severity and the rule area
 - where it is — the element, screen, and state, with the screenshot or machine-check line that shows it
-- what the standard or the line of the intended experience requires, and why this instance fails it,
+- what the standard or the line of the intended experience requires, or what you saw it cost the task, and why this instance fails it,
   saying so where that line was inferred. Tell design judgment from measured audience recall or
   preference
 - the concrete fix — the changed value or rule where one line is enough, the shape of the change where
@@ -158,12 +162,14 @@ references you applied and any project principles it touches, and stop.
 
 ## What loads
 
-Read each reference when its condition comes to hold, before you act on it, and none before.
+Read each reference when its condition comes to hold, before you act on it, and none before; after a
+compaction, read again the ones you still work by.
 
 | Reference | Loads when |
 |---|---|
 | `references/DIRECTION.md` | before the first finding, where the artifact belongs to a project or a `personal-<area>-principles` skill is available, unless its block, *The project's direction*, is in your context word for word, from this skill or another. The one meant is the block for reviews, where direction is read *as it stood before the change under review*; a skill that makes the work carries another |
-| `references/BINDING_LINES.md` | a line of the project's principles or a saved feature spec covers the artifact: how it binds, how a break of one is graded, and the report's section on principles |
+| `references/BINDING_LINES.md` | a line of the loaded principles, the project's or personal, or a saved feature spec covers the artifact: how it binds, how a break of one is graded, and the report's section on principles |
+| `../design/SKILL.md` | the artifact is visual: its goal, what fails a design and the defaults to avoid, as guidance; none of its own references |
 | `references/floors.md` | web access and interaction: requirements, exceptions and behavioral checks |
 | `references/figures.md` | structural or quantitative information and information graphics: faithful encoding and equivalent access |
 | `references/experience.md` | stateful or shared work, multi-page journeys, presentations, non-web or unfamiliar media: continuity, consequences and actual-medium evidence |

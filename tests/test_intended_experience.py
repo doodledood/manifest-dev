@@ -66,8 +66,9 @@ def test_the_audit_writes_the_intended_experience_and_judges_against_it_first() 
         "Walk each flow end to end as each kind of person on each journey that takes it",
         # A line the note shares between kinds of person does not let one walk stand for the others.
         "No walk stands for another, also where one line of the note names several kinds of person.",
-        "a flow that no journey takes, or a journey that takes no flow, is a gap in one of them, or"
-        " in the product, which is a finding.",
+        "A flow that no journey takes means the note has missed a kind of person or a journey, or,"
+        " where nothing in the product leads to that flow, is a finding. A journey that takes no flow"
+        " means the list has missed one; a journey that never enters the scope is out of scope.",
         # A return the run cannot reach is BLOCKED, never reported as missing from the product, and
         # a journey with no flow still has a row in the report.
         "Where you find no way into a journey, it is `BLOCKED` if its way in may need a state you"

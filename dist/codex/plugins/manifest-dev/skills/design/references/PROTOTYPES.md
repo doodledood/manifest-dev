@@ -17,7 +17,8 @@ With nothing open and nothing working against what they want, raise nothing and 
 A prototype keeps the product's components and conventions, while its layout and flow follow from its
 own idea. Show prototypes with the same content and a quick way to switch between them, so that
 looking is enough to choose. Keep them outside the project's files, unless it has a place for them,
-and drop the ones not picked.
+and drop the ones not picked. Say back what each reaction, *make it bigger* too, would have them reject
+from then on; where it goes against something they said, settle that first.
 
 ## A surface that exists already
 

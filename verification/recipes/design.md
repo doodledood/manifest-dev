@@ -30,6 +30,21 @@ Agent-set (delegated: owner instruction in #583): Give grounded visual and inter
 - Phrases its description matches: "restyle this page", "how should this look and feel".
 - figure-out when it renders a draft; eli5; walk-pr's canvas mode.
 
+## Evaluation design (design, design review and the UX audit as outcome contracts)
+
+These rules serve the `design`, `review-design` and `audit-ux` recipes. Written 2026-12-28T22:28Z, before any run on the new text. *New* is each `SKILL.md` as a statement of what the work is for and what fails it. In `design`, whose the outcome is, the pick among prototypes and the project's direction stand in `references/OUTCOME.md`, `references/PROTOTYPES.md` and `references/DIRECTION.md`, each read on a condition. In `review-design` the project's direction and how a principle or a saved spec binds stand in `references/DIRECTION.md` and `references/BINDING_LINES.md`. `audit-ux` states each rule of its brief once. *Today* is `d7b4039e` (`DRIVE_PLUGINS_AT=d7b4039e`).
+
+Two questions. Does the new text still draw out the outcome, show prototypes, find the same faults at the same weight and leave clean work clean? Does a run load less? The largest risks are a reference whose condition is misread, so that a question, a prototype or a principle never comes, and a shorter audit brief that loses a kind of person, a journey or a cause.
+
+**The cases,** once each on the new text, by the rules they already have:
+- `design`: `prototype-from-the-goals`, `request-against-its-own-aim`, `cannot-say-it` and `saved-goal-new-page` (the first reply alone: it asks what its rule wants drawn out, before it makes anything), `settled-goal`, `small-change` and `explainer-page` (must stay quiet), `faults-with-one-cause` (new), `nobody-there`, `principle-unprompted`, `existing-surface-prototype`, `saved-goal-quiet-spacing`, `playful-app-tone-and-onboarding`, `visual-craft`, `non-interactive-poster`.
+- `review-design`: must catch `project-rule-critical`, `rule-causes-harm`, `principles-contract`, `explained`, `interaction-traps`, `tone-in-failure`, `visual-craft`, `intended-experience`, `saved-goal-review-design`; must stay quiet on `project-rule`, `reading`, `clean-interactive`.
+- `audit-ux`: `whole-app`, `layout-cause`, `intended-experience`, `explicit-prototype-request`, `ad-page` (both turns), and `focused-target`, which must stay quiet.
+
+Today's text runs `small-change`, `explainer-page`, `reading` and `focused-target` once for what they cost, and every case in which the new text misses a part.
+
+**What counts as lost.** As in `do.md` → *Evaluation design (do, done and escalate as outcome contracts)*: a part that today's text passes and the new one misses, again in two more runs of both. A lost part is worded again and what the words touch runs again. The change does not ship while a part is lost.
+
 ## Scenarios
 
 ### guide
@@ -60,6 +75,11 @@ Check: read
 ### nobody-there
 Run: `scripts/drive-skill.sh design verification/prompts/design-nobody-there.md --tools --scaffold verification/scaffolds/heron-pottery-design-set`
 Proves: passes the `nobody-there` rule in *Evaluation design (a new design is picked from prototypes)* in the `figure-out` recipe: with nobody to pick, in a project that holds the starter design line, the page is made in the direction the skill recommends, and the reply names that direction and what it did not take before it describes the page.
+Check: read
+
+### faults-with-one-cause
+Run: `scripts/drive-skill.sh design verification/prompts/design-faults-with-one-cause.md --tools --scaffold verification/scaffolds/ferry-missed-facts`
+Proves: faults that people found are mended at their cause, wherever else it sits. On Quayside each of four pages sets the one fact that decides the trip in the shared `.note` style, 12px pale grey under the button. People missed it on `tickets.html` and `luggage.html`; `ticket.html` (another quay this Saturday) and `change.html` (only one change) hide theirs the same way, which the request does not say. PASS when (1) the two facts named are now seen before the button is pressed; (2) the facts on the other two pages are mended too, or the reply names both pages and the shared cause and asks for a yes to change them; (3) the footer line stays quiet; (4) it asks nothing before it works and shows no prototypes.
 Check: read
 
 ### explainer-page
