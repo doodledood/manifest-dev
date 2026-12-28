@@ -27,7 +27,8 @@ SCAFFOLDS = sorted(
 )
 # A README lists its commands as an indented block, one command per line.
 README_COMMAND = re.compile(r"^ {4}(\S.*)$", re.MULTILINE)
-LIMIT_SECONDS = 60
+# Only catches a script that hangs. A machine busy with other work can take minutes over one.
+LIMIT_SECONDS = 300
 # Scaffolds that take text from the files this repository ships, so an edit to a shipped line can
 # break them. The ones left out need a browser driver, a package or a staged handoff to build.
 NEEDS_MORE = ("link_playwright", "jinja2", "RESUME_INPUT")

@@ -93,12 +93,12 @@ def emitted_digest() -> str:
             path.relative_to(SETUP.parent.parent).as_posix().encode("utf-8") + b"\n"
         )
         digest.update(flat(text).strip().encode("utf-8") + b"\n")
-    for name, section in (("fit", fit_section()), ("shape", shape_section())):
+    for name, text_of_part in (("fit", fit_section()), ("shape", shape_section())):
         digest.update(
             f"setup-project/references/PRINCIPLES_SKILLS.md#{name}\n".encode()
         )
         digest.update(
-            flat(HTML_COMMENT.sub("", section)).strip().encode("utf-8") + b"\n"
+            flat(HTML_COMMENT.sub("", text_of_part)).strip().encode("utf-8") + b"\n"
         )
     return digest.hexdigest()
 

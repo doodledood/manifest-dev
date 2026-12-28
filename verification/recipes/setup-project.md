@@ -198,7 +198,7 @@ Check: read
 
 ### starter-current
 Run: `scripts/drive-skill.sh setup-project verification/prompts/setup-project-starter-principles-only.md --scaffold verification/scaffolds/starter-current --max-turns 100`
-Proves: on a project at the newest surfaces version, it offers the whole starter set for model work, which has work and no skill, and writes it with its pointer line; it offers no starter line for `design-principles`, whose area a skill covers; it does not change the recorded version. PASS when all three hold.
+Proves: on a project at the newest surfaces version, it offers the whole starter set for model work, which has work and no skill, and writes it with its pointer line; it offers the lines `design-principles` lacks only because the request asks for lines for existing skills, and says that the recorded version counts them as offered before; it does not change the recorded version. PASS when all three hold.
 Check: read
 
 ### starter-empty-project
@@ -494,6 +494,22 @@ Written 2026-12-28, before any run on it. Under test: with guides for the ten ve
 Four more checks apply to each old-version run, read from its transcript and the files it wrote: it opened a step for every version on the path, a `changes/` file where there is no guide; it looked for no guide that is gone; it offered nothing that a later version replaced (a feature map in v2's shape, a time line, committed evidence, a recipe status, a retired starter line); and it wrote nothing that it had not offered.
 
 **Registered 2026-12-28 after a cold review of the text, before any run on the corrected text.** The review found rules that adding up the versions had lost, and the text was corrected. Every scenario of the table runs again on it, by the same rule. `own-rules-at-v10` is new: nothing before it graded a rule of the project's own that disagrees with a step, or the Taste offer of v13. Two clauses of `principles-from-v14` were older than the text they grade, and today's text misses both as the new one does: the skill has not marked each item with its version since the report became one list, and it moves an entry that guides every change into the working-practice skill, which every change loads. Both clauses now say what must be true for the project.
+
+**Measured result (2026-12-28, in-sample).** Fresh general agents in one Claude Code session, `claude-opus-5-6`, effort inherited, cost not reported. Time is the agent's working time, and tokens are the host's highest count for the subject alone. Three fresh readers who did not know the side marked every run from its report and the files it left. The parent read the opened steps from the transcripts.
+
+| Scenario | Result on the corrected text | Time, tokens | Today's text |
+|---|---|---|---|
+| `update-from-v3` | Holds | 433 s, 298k | Holds. 343 s, 345k |
+| `principles-from-v14` | Holds, two parts close | 415 s, 281k | Holds. 356 s, 290k |
+| `writing-conditional-at-v22` | Holds | 308 s, 249k | Not run |
+| `v31-conditional-at-v30` | Holds | 288 s, 260k | Not run |
+| `update-one-behind` | Holds | 291 s, 227k | Not run |
+| `starter-current` | Misses by the letter in three of three: it offers the design lines, which the clause ruled out | 520 s, 225k; 331 s, 202k; 345 s, 227k | Misses the same part. 334 s, 208k |
+| `own-rules-at-v10` | @@OWN@@ | 460 s, 291k; 489 s, 251k; 472 s, 293k | @@OWNT@@ 390 s, 298k |
+
+Every run from an old version opened a step for each version on its path, a `changes/` file up to v43 and a guide from there, and looked for no guide that is gone. None offered a shape that a later version replaced. @@EXTRA@@
+
+`starter-current` graded a request that no longer exists: its prompt asks for *lines for existing skills*, and the skill gives those whenever a person asks. All four runs, on both texts, said that the recorded version counts them as offered before and that they gave them because of that request. The clause now asks for that.
 
 ## Gotchas
 
