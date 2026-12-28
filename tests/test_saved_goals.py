@@ -245,7 +245,9 @@ def test_saved_goal_structural_and_safety_invariants_across_shipped_skills(
     # do + VERIFICATION.md: protect confirmed goals and out-of-repo write modes.
     do_skill = flat_file(core / "do" / "SKILL.md")
     assert (
-        "No saved `## Goal`, `## What must hold` or `## Non-goals` is edited to fit the change."
+        "No saved `## Goal` is edited, deleted or stripped of its mark to fit the change, and no "
+        "`## What must hold` or `## Non-goals` line is weakened or deleted unless the authorized Outcome "
+        "replaces it."
         in do_skill
     )
     assert "`references/SAVED_GOAL.md`" in do_skill

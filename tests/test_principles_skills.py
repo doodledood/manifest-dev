@@ -841,8 +841,8 @@ def test_do_blocks_author_self_waiver_on_principles() -> None:
             "your own word waives no project principle that covers the change",
             "nor a personal one where no repository rule conflicts",
             "show from evidence beyond your say-so that the principle yields here",
-            "or cite the person who chose it",
-            "Two hard obligations that truly collide go to `/escalate`.",
+            "or cite the person with authority over it who chose the departure",
+            "Two hard obligations that truly collide are a blocker for a person; go on with the rest.",
         ):
             assert clause in text, f"{where} lost {clause!r}"
 

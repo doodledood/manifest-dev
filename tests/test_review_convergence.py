@@ -337,8 +337,8 @@ REVIEW_CONVERGENCE_CLASS: dict[tuple[str, str], tuple[str, ...]] = {
         "catch broken multi-writer, cross-record or crash-recovery transitions",
     ),
     ("manifest-dev", "do/SKILL.md"): (
-        "two batches in a row broke what the last one added or grew the solution past the Manifest's"
-        " shape and Appetite",
+        "two batches in a row on one area brought new faults in what repairs added or grew the solution"
+        " past the Manifest's shape and Appetite",
         "a simpler shape or a model of the states meets it better than one more layer",
     ),
     ("manifest-dev", "ticket-up/references/AUTOMATED_EXECUTION.md"): (

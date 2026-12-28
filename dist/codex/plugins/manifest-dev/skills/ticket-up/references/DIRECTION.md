@@ -80,4 +80,5 @@ principle holds in it, or the departure is one that a person chose. Never waive 
 exclusion you inferred with nobody there waives nothing without evidence that its yield holds, and
 machinery that a rule asks for only under conditions the case does not meet stays out. A personal
 principle that disagrees with a repository rule yields silently. Where two principles collide and no
-shape satisfies both, stop and show the trade-off, naming both lines and what each option gives up.
+shape satisfies both, stop and show the trade-off, naming both lines and what each option gives up. With nobody
+there, it goes first in the report, and only what hangs on it waits.

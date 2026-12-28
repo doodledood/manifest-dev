@@ -20,9 +20,9 @@ cost passes for a blocker, or when it hides what was tried. In this order:
    showed. A costly bar that can still be met is no blocker, and this skill never lowers a bar. A wait
    that nothing can move names who must move it; one that is only a wait is `/do`'s to report as pending,
    and a plain question is `/do`'s to answer.
-3. **What else is theirs to decide or know,** also when the log records it: reopened decision records,
-   records a person holds that were raised, unwritten rejection records and the user's calls, in the
-   order that *The user's call* gives, and any agent-set `## Goal`; a request set aside for the project's
+3. **What else is theirs to decide or know,** also when the log records it: any agent-set `## Goal`, then
+   reopened decision records, records a person holds that were raised, unwritten rejection records and
+   the user's calls, in the order that *The user's call* gives; a request set aside for the project's
    direction, with what was asked, the line, what was done instead, and the one change that restores what
    was asked; material choices, such as a revised working claim, evidence method or Appetite, and
    departures from the Deliverable order, with why; issues fixed on the way; the debt `/do` hands over,

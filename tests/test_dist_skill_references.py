@@ -856,7 +856,8 @@ CONVERGENCE = {
         "joins only when it blocks that fix or a check fails",
         "in the code it changes, calls into or reads to make that change.",
         "What a fix or a repair runs into, a failing check's code included,",
-        "This is work the Manifest requires under its scope ceiling, never a verdict",
+        "This is the bounded mandatory build work that the Manifest requires under its scope ceiling, never"
+        " a verdict",
         "Re-reviewing settled work finds taste, not defects: a fix's check reopens nothing settled",
     ),
     "do/references/EXTERNAL_REVIEW.md": (
@@ -886,8 +887,8 @@ RETIRED_FIRST_LOOK_RULE = (
 PROJECT_RULE_YIELD = (
     "keep fixes unrelated to the change out of a pull request,** follow them: report such an issue as"
     " debt instead of fixing it",
-    "A check that cannot run is a failure to fix, and one whose fix is gigantic is a blocker,"
-    " whatever the project's rules on unrelated fixes say.",
+    "That never covers a failing check that completion rests on: fix it.",
+    "a failing one whose fix is gigantic is a blocker, never debt.",
 )
 
 
@@ -1159,7 +1160,7 @@ def test_continuation_ownership_preserves_babysit_parent() -> None:
         DIST / "codex/plugins/manifest-dev/skills/do/SKILL.md",
     ]
     for path in do_files:
-        text = path.read_text(encoding="utf-8")
+        text = flat(path.read_text(encoding="utf-8"))
         assert "Before implementation, including when called by /auto" in text, path
         assert "broader parent workflow backstop" in text, path
         assert "do not set or print a second narrower goal" in text, path

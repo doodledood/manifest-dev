@@ -11,7 +11,7 @@ Receive the manifest path from `/do`, along with the basis on which the Outcome 
 
 It is reachable only when every one of them holds on fresh evidence: none unverified, failing, stale,
 blocked or waiting on an escalation, no amendment open, no necessary evidence missing, and that build
-work settled. A reviewer's agreement is no condition.
+work settled. A reviewer's agreement is no condition beyond an approval that a gate requires.
 
 The report fails when the person has to dig for what is theirs to decide, when a basis reads stronger
 than the one `/do` supplied, or when it leaves out something that only the log holds. So it goes in this
@@ -20,11 +20,11 @@ order:
 1. **What was built,** and that the Outcome and every gate holds. A Manifest for several repositories
    gets one summary that names what was verified in which.
 2. **What is the person's to decide or accept,** each with what accepting it changes:
-   - reopened decision records, records a person holds that were raised, unwritten rejection records, and
-     the user's calls with the alternative, in the order that *The user's call* gives, and any agent-set
-     `## Goal`;
-   - any request set aside for a project principle or saved feature spec, an `ASM-*` that records one
-     among them: what was asked, the line, what was built instead, and the one change that restores what
+   - any agent-set `## Goal`, then reopened decision records, records a person holds that were raised,
+     unwritten rejection records and the user's calls with the alternative, in the order that *The user's
+     call* gives;
+   - any request set aside for the project's direction, such as a project principle or saved feature
+     spec, an `ASM-*` that records one included: what was asked, the line, what was built instead, and the one change that restores what
      was asked;
    - offers that the run or an `ASM-*` flagged (a setup update, a Ticket handoff) and records that an
      agent decided;
