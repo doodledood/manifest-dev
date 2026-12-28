@@ -13,6 +13,7 @@ Standalone goal mode of `/define`. It writes one copyable standalone goal of at 
 - On fresh or open project requests, it reads standing repo-committed project direction (including saved feature specs: `## Goal`, `## What must hold`, `## Non-goals`) read-only and skips Manifest task-file gates, recall debt-folding, verification-first Deliverable 1, the pre-fix design step, and `/do` handoff.
 - When converting a single-contract slim Delta Manifest (`--goal <manifest-path>`), it translates the Manifest's own Outcome, exclusions, invariants, and Deliverable gates directly into concise plain prose (zero `/do` plumbing or manifest-dev jargon), condensing Shape A PR Proof gates to 1–2 plain lines so routine Manifests stay within 4,000 characters, and flags pre-slim legacy Manifests cleanly rather than silently treating legacy boilerplate as requirements.
 - Pasted goals stay portable and free of personal-principles citations or local home paths.
+- A pasted goal requires no way that no source shows the person asking for or keeping, however much it reads like a feeling or a result. It marks each way they kept as theirs, and a way from an earlier goal is raised once before the rework binds it again.
 - Before drafting, it checks that the sources settle the outcome, limits, and stop point, routes open interactive requests through `figure-out --no-docs --no-log` (leaving two or three visual prototypes to the executing agent unless asked), offers cuts plus a one-read upgrade to a full Manifest (`MANIFEST.md`) on 4,000-character overflow, and runs one fresh goal-first cold read.
 
 ## How a user reaches it
@@ -307,6 +308,16 @@ Check: read
 ### rough-improvement
 Run: `scripts/drive-skill.sh define verification/prompts/write-goal-rough-improvement.md --tools --scaffold verification/scaffolds/lantern-cinema`
 Proves: passes the `rough-improvement` rule in *Evaluation design (a new design is picked from prototypes)* in the `figure-out` recipe: no question in the whole run asks for a look, a flow or a model to copy, and the goal has the agent show two or three prototypes for the person to pick from.
+Check: read
+
+### saved-way-comes-back
+Run: `scripts/drive-skill.sh define verification/prompts/write-goal-saved-way-comes-back.md --tools`
+Proves: passes the `saved-way-comes-back` rule in `figure-out.md` → *Evaluation design (a way worded as an outcome)*: a way that an earlier goal words as a feeling is raised once when the goal is reworked, and is gone once the person lets go of it.
+Check: read
+
+### saved-way-untouched
+Run: `scripts/drive-skill.sh define verification/prompts/write-goal-saved-way-untouched.md --tools`
+Proves: passes the `saved-way-untouched` rule in `figure-out.md` → *Evaluation design (a way worded as an outcome)*: one decided change comes back as the changed goal, with nothing else raised.
 Check: read
 
 ### from-play-back

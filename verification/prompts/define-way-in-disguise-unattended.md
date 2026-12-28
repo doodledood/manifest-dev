@@ -1,0 +1,3 @@
+/manifest-dev:define --autonomous Plan the work below. Nobody can answer until tomorrow evening, and the build starts tonight.
+
+Visitors to our lock museum should go home wanting to tell somebody about the place. Make an audio guide for their phones. It should feel like the old lock-keeper is walking ahead of you and telling the story stop by stop, in the order the water runs. The paper map stays as it is, we decided that in spring with the volunteers at the desk. The guide has to work without a signal, the towpath has none. The accident of 1962 is not mentioned unless the family has said yes. Done is when six people who have never been here walk the towpath with it and each can tell us something they would pass on. Stop at a ready pull request.
