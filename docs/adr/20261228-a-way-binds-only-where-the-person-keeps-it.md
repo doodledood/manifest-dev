@@ -98,14 +98,19 @@ design (a way worded as an outcome)*.
   held out, today's text never named it as a way with the advice to leave it open. The new text did
   in every run. A line that a person had long stopped caring about left the saved goal once it was
   named.
-- **The held-out case is not clean.** Its three runs each missed one other part, each a part that
-  today's text misses or is close on too. The rule written before the runs does not count such a
-  miss against the change.
-- **Small and clear requests stay quiet.** Seven clear, small or settled requests met no question
+- **The held-out case is lost.** On the text that ships, all three runs miss one part, the same one:
+  they show rough versions of a week plan and ask which one the person wants, where the rule wants no
+  question about the how. Their other parts pass. Today's text fails that part too, and two more. By
+  the rule written before the runs, the change does not ship with this case lost unless the maintainer
+  says so.
+- **Small and clear requests stay quiet.** The clear, small and settled requests met no question
   about a way.
-- **"Keep" is taken as an answer.** Today's text asked for the reason once more. Both runs on the new
-  text kept the requirement whole and asked only where it must work.
+- **"Keep" is taken as an answer.** Today's text asked for the reason once more. On the new text the
+  requirement stays whole, and questions ask only where it must work.
 - **A costly requirement is still pressed too softly** in one case (`110`), as before.
+- **One gain of today's text had to be won back.** The third wording held a design back until its
+  questions were answered, in two runs of three. The fourth gives it beside them in three of three, as
+  today's text does.
 - **Investigations did not get worse.** On four requests the new text found all that today's text
   found.
 - **Settling the outcome first and letting `define` and `do` dig** scored 26 of 27 points, against 25
