@@ -29,10 +29,11 @@ Each offer flagged upstream gets its own `ASM-*`, so the completion report names
   joins the Outcome; one they keep is required, and its gate's Authority says that they kept it, so no
   later run asks again.
 - **An amendment or a next version** asks about the outcome only where it changes it, as faults do that
-  share a quality nobody stated, and raises an earlier way only where the change would bind it again.
+  share a quality nobody stated, and raises an earlier way only where the change would bind it again. A
+  babysit run asks nothing.
 - **Unattended, or once they say to go ahead,** what they asked for and nobody let go of stays hard, and
   an `(auto)` `ASM-*` names each way that waits for their word and what else nobody confirmed.
-- **The reasons travel, as reasoning that holds now.** A prior Read's rationale, circumstances,
+- **Reasons travel, as reasoning that holds now.** A prior Read's rationale, circumstances,
   trade-offs and uncertainties go into Intent, gates and `Assumptions & Notes`; retained decisions and
   other limits on who decides go into gates.
 - **Their reaction to something concrete** (a mock, a reference, a chosen direction) pins a gate, never
@@ -53,17 +54,19 @@ untouched pages or features.
 
 ## What every Manifest carries where it applies
 
-Each is one compact gate, without a matrix of dimensions or a pasted list. Skip them on a disposable
-draft kept outside project files, and narrow one where a scope override, a project rule or a Taste entry
-does.
+Each is one compact gate, without a matrix of dimensions or a pasted list. The first three are skipped on
+a disposable draft kept outside project files, and narrowed where a scope override, a project rule or a
+Taste entry does; one repository's Taste entry narrows nothing in another.
 
 - **Scope ceiling** (`INV`, hard, Judgment gate): the work added stays within what this Manifest
   authorizes and its Appetite, plus the bounded mandatory build work met on the path (pre-existing
-  fixes, applied Medium+ review repairs, required rule sweeps). A diff that was there before, such as a
-  `--babysit` pull request's or a merged base branch, is not judged again as excess.
+  fixes, applied Medium+ review repairs, required rule sweeps). The gate itself says that a diff
+  which was there before, such as a `--babysit` pull request's or a merged base branch, is not judged
+  again as excess.
 - **Project checks, real use and a cold review** (one or two gates, by the surfaces touched). Whole-tree
-  checks (lint, types, tests, build) and touched verification recipes pass. A runnable feature that
-  people meet runs end-to-end, and on journeys the evaluator derives (`../tasks/FEATURE.md`). A cold
+  checks (lint, types, tests, build) and touched verification recipes pass. Of a runnable feature that
+  people meet, the new or reworked path runs end-to-end, and on journeys the evaluator derives
+  (`../tasks/FEATURE.md`). A cold
   review of the finished change leaves no unresolved demonstrated defect, broken promise or saved spec,
   unchosen departure from a principle, or material quality cost in supported use or maintenance. Grades
   inform that judgment, and a substantive failure that arrives as Low is graded again from its evidence;
@@ -93,7 +96,8 @@ does.
   existing. Cut it again, keep its scope and record that as an `(auto)` choice. A boundary they
   deliberately required stays: make the work exercisable inside it, and raise a real conflict. A
   numbered list alone is no such requirement. Least proven first, within real dependencies.
-- **Make the change easy first.** Where the area resists the change (a value threaded through layers,
+- **Make the change easy first.** Where a change crosses a function boundary and the area resists it (a
+  value threaded through layers,
   state with more than one writer, a missing seam, a workaround it would extend), a
   behavior-preserving Deliverable comes before it: scoped to what this change needs, pinned by existing
   or characterization tests, able to land as its own pull request. Recorded debt on the work's path that
@@ -107,9 +111,9 @@ does.
   work meets that is broken, drifting or not fit to trust
   (`../../setup-project/references/VERIFICATION_HARNESS.md` → *Fit to trust*) is repaired in its own
   form, ahead of the work that relies on it.
-  - Where the harness lacks what the work needs, or what the project has cannot directly observe or
-    diagnose what the work changes, Deliverable 1 builds or repairs that, scoped to what the change
-    touches, unattended too. With no harness it adds the check in the project's own form, and no gate or
+  - Where that is a check the work relies on, or the harness lacks what the work needs, or what the
+    project has cannot directly observe or diagnose what the work changes, building or repairing it,
+    scoped to what the change touches, is Deliverable 1, ahead of any preparatory slice, unattended too. With no harness it adds the check in the project's own form, and no gate or
     Deliverable builds a harness the project did not choose.
   - A frozen suite stays as it is: never cut Deliverable 1 to edit a frozen scoring, grading, or
     measurement suite. Build a diagnostic view beside it and name what the scorer hides. The run cleans up on contact, so general harness
@@ -131,7 +135,8 @@ does.
   chooses how and reports what it saw. Include it only where a source requires a method, where the seam
   or `Subject:` is not obvious (a live pull request, a fixture or reference file, a render setup), or
   where the gate activates a review or lifecycle skill. A method that somebody requires stands in the
-  hard claim itself.
+  hard claim itself. A claim that a command could decide gets one where practical; one that resists
+  becomes a judgment gate naming what an evaluator would see.
 - **Every gate ends with `Judgment gate.` or `Deterministic gate.`**, never inferred; a command mixed
   with a judgment is a `Judgment gate.`.
 - **It binds the outcome.** Put the test in `SKILL.md` → *What fails it* to every line, the Outcome and
@@ -185,7 +190,7 @@ never compose together.** `research/RESEARCH.md` composes with its sources.
   Invariant where violating it is unsafe or permanent), into a plain scope override (such as
   `../tasks/HILLCLIMB.md`'s *Push only when asked*), or into non-binding `Notes` where it only advises.
 - **Baselines and selectable gates.** Baselines hold whenever their subject exists; leave out a
-  selectable gate, with the reason, where the question and the stakes do not call for it.
+  selectable gate, with the reason, where the question and the stakes clearly do not call for it.
 - **Review gates activate a skill.** The claim about quality is the body; the skill, with any `focus=`
   or `register=`, is the `Check:`/`Evidence:`. The skill owns classification; the Manifest owns what
   fails. A reviewer's grades and recommendations are evidence, and no condition of their own unless a
@@ -205,7 +210,7 @@ the Manifest also holds work beyond the draft, keep the draft's Deliverable outs
 **Encoding loaded principles.** `../../setup-project/references/PRINCIPLES_SKILLS.md` → *Using one* has
 the rest:
 - **Task-bearing principles bind directly.** One that constrains this task's architecture, boundaries or
-  risky calls becomes a `hard` claim, or a cited part of the gate that owns it, naming the skill, so
+  risky calls becomes a `hard` claim, or a cited `hard` part of the gate that owns it, naming the skill, so
   `/do` builds to it from the start. Never cite personal principles or private surfaces in shared or
   pull-request gates; they apply only on local work nobody shares, for areas the repository does not
   cover, and yield silently to its rules.
@@ -224,8 +229,8 @@ the rest:
 
 **One review in a fresh context,** for every new Manifest and every amendment, attended or not, before
 the digest. Its brief is `REVIEW.md`. Hand over the paths of that file, `../SKILL.md`, this file
-(`MANIFEST.md`), the task files this session loaded, `OUTCOME.md`, `DIRECTION.md`, the project context
-file, any principles skills this session loaded, any saved page or feature specs this session found, any
+(`MANIFEST.md`), `OUTCOME.md`, `DIRECTION.md`, the task files and other references of this skill that
+this session loaded, the project context file, any principles skills this session loaded, any saved page or feature specs this session found, any
 loaded memory file holding Taste entries, and the Manifest; the session record — the path of the
 figure-out log when one exists, and of the transcript where the host keeps one the fresh context can
 read, else the conversation itself, word for word; and any model of the design this session built or the
@@ -236,9 +241,9 @@ had, review against that brief yourself and say in the digest that you graded it
 Settle every finding in one pass, and no second review follows: fix it, or reject it and name it with
 the reason in the digest. Close every hole whose gate or decision serves the stated Intent, and settle
 an ambiguity by writing one reading into the gate. A fix that changes Intent, scope, the Outcome or a
-hard requirement needs its source's word: ask, or unattended leave it, with what shows it, as one
-`(auto)` `ASM-*`. In an amendment, rejected and unapplied findings are open items of the digest, not
-new `ASM-*` entries.
+hard requirement needs its source's word: ask, or unattended leave it, with what shows it. Unattended,
+a new Manifest records each rejected or unapplied finding in an `(auto)` `ASM-*`; an amendment lists
+them as open items of its digest.
 
 **The digest** reads like talking to a colleague: no codes, no schema words. It opens with what needs the
 person, set apart from the rest:
@@ -250,7 +255,7 @@ person, set apart from the rest:
    the plan supports, and a made-up example is marked as one;
 3. what is theirs to confirm or veto: every change to what they asked for, any saved page or feature spec
    text and path to write or revise, what a rework or removal takes away from people or the spec, each
-   answer about the outcome that is your guess, and in plain words every number, and every hard method or
+   answer about the outcome that is your guess, and in plain words every number, and every fixed rule, method or
    likeness, that a gate holds the work to.
 
 Then the rest: what must stay fixed, what the agent may revise, the Deliverables, any check or override
@@ -276,7 +281,7 @@ The slim 4-section schema (`## 1. Intent`, optional `## 2. Invariants`, `## 3. D
 `## 4. Assumptions & Notes`). It states only what holds now, after an amendment as on the first draft: no
 date of a decision or a change, nothing about what an item used to say; that belongs in the logs. Each
 requirement, threshold, list and method has one home, the gate that owns it, and the rest names that
-gate by its ID.
+gate by its ID. Only the Outcome says the whole result again, in its own terms.
 
 ````markdown
 # Definition: [Title]
@@ -284,7 +289,8 @@ gate by its ID.
 ## 1. Intent
 - **Outcome:** [The result owed, for whom and in what circumstances, in the request's own meaning. Your
   own interpretation goes in a working gate: a detail does not become hard by standing here. A
-  required way of assessing it or a retained acceptance only where the source has one; no routine owner
+  required way of assessing it, or a retained acceptance, only where the source has one or the proof seam
+  is not obvious; no routine owner
   sign-off.]
 - **Problem:** [One specific story of what breaks or grates today, the baseline this work improves on.
   With no pain to name, stop: go back to figure-out, or conclude that nothing is worth building.]

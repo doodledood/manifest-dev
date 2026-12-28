@@ -27,8 +27,9 @@ approves the text and never starts the work.
   is theirs; a rough aim stays rough.
 - **It changes what they said, or whose it is.** Something they required is gone or softer, or
   something of yours reads as required. Hard comes from what they deliberately stated, with or without
-  a reason, or from a project, safety or permission rule that applies. Your plan, a guess, an option
-  you offered and a yes to the whole make nothing hard, and grant no later action.
+  a reason, or from a project, safety or permission rule that applies. Your plan, a guess, an option of
+  yours that they left or took without knowing it for a way, and a yes to the whole make nothing hard,
+  and grant no later action.
 - **It asks wrongly.** It guesses at a point of the outcome that only they can settle, or asks what is
   settled, what the work can settle or what takes a craft they do not claim.
 - **A choice passes unnamed** that was theirs, or that the project's direction had already made.
@@ -59,8 +60,9 @@ wins:
 3. **`<manifest-path>` without `--goal` or `--babysit`** — means amend: read `references/AMENDMENT.md`
    and `references/MANIFEST.md` before changing that Manifest.
 4. **Default (Manifest mode, including empty `/define`)** — read `references/MANIFEST.md`. With no
-   task or shared understanding in the arguments or the conversation, invoke `figure-out` first,
-   passing on `--autonomous`, to establish what the work is for.
+   task, or one that needs finding out before anyone can say what is owed (a cause nobody knows, a
+   question still open), invoke `figure-out` first, with `--autonomous` when nobody is there. An outcome
+   that they have just not said is yours to draw out.
 
 ## Asking them
 
@@ -74,20 +76,20 @@ move, deferral and reversal against what they requested, with its practical effe
 Ask through the host's question-selection capability by default — a way to put a question to the user
 as options to pick from, with room to answer in their own words — with your recommended answer as the
 first option. Put questions that need none of each other's answers together, in as few turns as they
-allow; one whose answer could change another goes first, and the other waits for it. Without that
+allow; one whose answer would change another's goes first, and the other waits for it. Without that
 capability, or once they ask for prose, ask in plain text: one decision a turn, and in an interview
 the open points of the outcome together.
 
-With nobody there (`--autonomous`, or the prompt says so), ask nothing. Decide each call within the
+With nobody to answer (`--autonomous`, an unattended caller, or the prompt says so), ask nothing. Decide each call within the
 delegation, keep what was required hard, and record each material one: as an `(auto)` `ASM-*` in a
 Manifest, or in the note below a goal.
 
 ## Bounds
 
-- Read `../ticket-up/references/AUTHORITY.md` before you decide with nobody there, act on a delegated
-  decision, or hand the work on, unless it is in your context already. Every handoff, to a skill or to
-  a fresh reader, carries this assignment, its applicable authority, the retained decisions, the intent
-  and the evidence in its own text.
+- Read `../ticket-up/references/AUTHORITY.md` before your first decision, unless it is in your context
+  already. Every handoff to a skill carries this assignment, its applicable authority, the retained
+  decisions, the intent and the evidence in its own text; a cold reader gets what its brief names, and
+  no more.
 - What others can read, such as a pull request, a shared Ticket, Slack or a goal to paste, never carries
   a line of a `personal-<area>-principles` skill, a private surface of this repository or local
   home-directory paths.
@@ -102,9 +104,9 @@ Manifest, or in the note below a goal.
 
 ## What loads
 
-Read each reference when its condition comes to hold, before you act on it, and none before. The rows
-marked † are the same words in several skills: skip one whose words are in your context word for word,
-from this skill or another.
+Read each reference when its condition comes to hold, before you act on it, and none before; after a
+compaction, read again the ones you still work by. The rows marked † are the same words in several
+skills: skip one whose words are in your context word for word, from this skill or another.
 
 | Reference | Loads when |
 |---|---|
@@ -112,10 +114,10 @@ from this skill or another.
 | `references/GOAL.md` | `--goal` |
 | `references/AMENDMENT.md` | a `<manifest-path>` without `--goal` or `--babysit` |
 | `references/BABYSIT_MODE.md` | `--babysit <pr-url>` |
-| `references/OUTCOME.md` † | before you ask about the outcome or write it down, in every new Manifest, in an amendment that changes the Outcome (faults found in finished work do), and with `--goal` on a request, a rough goal, or an earlier one that the update reworks. Not for a babysit run or for a settled source taken over as it stands |
-| `references/PROTOTYPES.md` | Manifest mode, once the outcome is settled: how something new or reworked looks and flows is open, and nobody has picked it, settled it or left it to you |
-| `references/DIRECTION.md` † | before the first decision, in Manifest mode and in an amendment, and with `--goal` on a fresh or open request in a project: the project's direction, and the user's calls and how they are reported |
-| `references/SAVED_GOAL.md` | Manifest mode, when the work creates, reworks, adds to, or removes a user-facing page or feature |
-| `references/TASTE_ON_REVERSAL.md` | Manifest mode, when a person present reverses a call an earlier run made and states why |
-| `references/MULTI_REPO.md` | Manifest mode, when the work spans repositories |
+| `references/OUTCOME.md` † | before you ask about the outcome or write it down: in every new Manifest, also from a finished Read or a Ticket; in an amendment that changes the Outcome (faults found in finished work do) or brings a way in; with `--goal`, when `GOAL.md` keeps you on the direct path with a request, a rough goal, or an earlier one that the update reworks, and not for a settled source that it only converts. Never for `--babysit` |
+| `references/PROTOTYPES.md` | in a new Manifest or an amendment, once the outcome is settled: how something new or reworked looks and flows is open, and nobody has picked it, settled it or left it to you. Also whenever they take up a draft you offered |
+| `references/DIRECTION.md` † | before the first decision in a new Manifest, an amendment or a babysit run, and with `--goal` on a fresh or open request in a project: the project's direction, and the user's calls and how they are reported |
+| `references/SAVED_GOAL.md` | in a new Manifest or an amendment, when the work creates, reworks, adds to, or removes a user-facing page or feature |
+| `references/TASTE_ON_REVERSAL.md` | in a new Manifest or an amendment, when a person present reverses a call an earlier run made and states why |
+| `references/MULTI_REPO.md` | in a new Manifest or an amendment, when the work spans repositories |
 | `references/REVIEW.md` | the brief of the fresh reader that `references/MANIFEST.md` → *Finishing* asks for |

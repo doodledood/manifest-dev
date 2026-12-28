@@ -154,7 +154,8 @@ evidence-backed working-claim rules. Add no unrequested metric, budget, format, 
 review step, or destination-supplied policy. Count characters programmatically (spaces and
 punctuation included) to at most 4,000; the ceiling is not a target.
 
-**Cold read (one fresh context, goal first).** Give one fresh context the goal alone plus `../SKILL.md`, `OUTCOME.md` and this file (`GOAL.md`) as the standard — reviewing only, drafting nothing — and ask
+**Cold read (one fresh context, goal first).** Give one fresh context the goal alone plus `../SKILL.md`, this file (`GOAL.md`)
+and whichever of `OUTCOME.md` and `DIRECTION.md` this session read as the standard — reviewing only, drafting nothing — and ask
 what it would build, its limits, a substantially different valid solution it could still choose, and
 how it would judge done. Then supply the sources as text (Manifest file, read text + log path, or
 quoted settling conversation messages), user amendments, and your list (as a claim to check, not
