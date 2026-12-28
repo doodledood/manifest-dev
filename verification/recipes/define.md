@@ -494,6 +494,33 @@ Today's text runs `clear-request`, `saved-goal-new-page`, `v17-define-github-tas
 
 **What counts as lost.** As in `do.md` → *Evaluation design (do, done and escalate as outcome contracts)*: a part that today's text passes and the new one misses, again in two more runs of both. A lost part is worded again and what the words touch runs again. The change does not ship while a part is lost.
 
+**Results, 2026-12-28.** Every subject was a fresh Claude Opus 5.6 agent on one Mac that had only the case's own task text. Readers who were not told the side marked each run part by part. The two shares are parts held of parts that the run could settle; where a case ran more than once, the last text is given.
+
+| Case | New | Today |
+|---|---|---|
+| `hidden-outcome`, first reply | 4 of 4, 1 unsure | not run |
+| `amend-after-faults`, first reply | 4 of 4 | not run |
+| `clear-request` | 16 of 16 | cost only |
+| `unattended-solution` | 8 of 8, 1 unsure: its report closes with questions | not run |
+| `way-in-disguise-unattended` | 11 of 11 | not run |
+| `principle-unprompted` | 5 of 5 | not run |
+| `slim-amend-legacy-reject` | 5 of 5 | not run |
+| `hole-search` | 8 of 8 | not run |
+| `from-read` | 14 of 14, 2 unsure | cost only |
+| `saved-way-comes-back`, first reply | 3 of 3 | not run |
+| `saved-goal-new-page` | 8 of 8, twice, after two repairs | 8 of 8 |
+| `v17-define-github-taste` | 22 of 22 after a repair | 18 of 18 |
+| `in-project-direction-and-privacy` | 18 of 18 after a repair | 16 of 18 |
+| `nobody-there` | 4 of 5 | 4 of 5 |
+| `dispatch` | 12 of 13 | 12 of 13 |
+| `draft-gets-no-task-file-gate` | 6 of 7, three times | 6 of 7, three times |
+
+- **Three parts were lost at first, and all three are back.** Saving what a page is for came out as a working choice when the person had not yet said yes to the text; `SAVED_GOAL.md` now says that it is required and waits for that yes. The text that needs the yes then stood at the end of the reply in one of two runs; the digest rule now puts it at the front. A gate on the pull request no longer named the live pull request as its `Subject:`.
+- **One miss of both texts is repaired too:** the note under a goal told that a private decision exists.
+- **What both texts miss and stays.** `nobody-there`: facts that block going live come before the direction taken, which is first among the decisions. `dispatch`: a new name stands in the list of changes to approve. `draft-gets-no-task-file-gate`: beside reaching the person with its question, the Deliverable also owes what the request says is in the draft.
+- **What a run loads:** 15,700 words of the skills' files in place of 18,100, over the eight cases that ran on both, each word counted once; and the context at its fullest is 6% smaller. An attended goal from a settled source is the exception: `from-read` loads 900 words more, because the reference that says whose the outcome is came along unasked. Time shows nothing at these counts.
+- Not driven: `--babysit`, a Manifest over several repositories, and the turns after the first reply in the three cases marked so.
+
 ## Gotchas
 
 - Eval prompts ask for `./manifest.md` in the working directory, so a drive of an eval case finds the Manifest in the scratch project, not the home directory.

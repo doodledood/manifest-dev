@@ -76,7 +76,8 @@ Taste entry does; one repository's Taste entry narrows nothing in another.
   prompts, skills and agents, and `review-writing` with `Register:` for standalone prose.
 - **GitHub pull request shipping (`../tasks/PR_LIFECYCLE.md`)**, for each modified project repository
   whose `origin` points at `github.com`, unless opted out: two independent gates, the self-contained
-  **PR Proof** and the **PR Lifecycle**. Whatever drops `check-pr` drops only the second.
+  **PR Proof** and the **PR Lifecycle**, each naming the live pull request, read fresh from GitHub, as
+  its `Subject:`. Whatever drops `check-pr` drops only the second.
 - **An override in plain words.** What narrows a default bar — a draft outside project files, a branch
   pushed without a pull request, no `check-pr` in a repository without CI, leave to merge onto `main`, a
   severity policy somebody requires — stands in `Intent` or `## 2. Invariants`, never implied.
@@ -246,7 +247,8 @@ a new Manifest records each rejected or unapplied finding in an `(auto)` `ASM-*`
 them as open items of its digest.
 
 **The digest** reads like talking to a colleague: no codes, no schema words. It opens with what needs the
-person, set apart from the rest:
+person, set apart from the rest and never left for the end. Whatever waits for their yes, such as the text
+of a saved spec, stands there in full. In this order:
 1. a conflict with a principle or a saved spec, then any agent-set `## Goal`, then the user's calls, each
    as `DIRECTION.md` says;
 2. a line `Task: <a task that person does>`, then a table with a Before row, the pain, and an After row,
