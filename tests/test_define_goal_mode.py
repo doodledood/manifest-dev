@@ -161,7 +161,7 @@ def test_figure_out_outcome_interview_reconciliation_and_caller_agnostic_suppres
     # The interview's home reconciles it with how figure-out talks to people, the cases that get no
     # interview, --autonomous, and a caller that leaves prototypes to whoever builds the work.
     for clause in (
-        "Those questions go out as `SKILL.md` → *Talking to them* says.",
+        "Those questions go out as `SKILL.md` → *Talking to them* says: the ones that need none of each other's answers together, the rest in later rounds.",
         "A plain fault with one cause, a factual lookup, an aim that is already settled (such as a play-back they confirmed) and harm that is going on get no interview, nor its closing question.",
         "you answer the closing question yourself as `references/autonomous.md` says, and what they required stays hard",
         "settle the outcome and return the read without building any, unless the person asks for them now",
