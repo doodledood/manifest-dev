@@ -247,7 +247,8 @@ a new Manifest records each rejected or unapplied finding in an `(auto)` `ASM-*`
 them as open items of its digest.
 
 **The digest** reads like talking to a colleague: no codes, no schema words. It opens with what needs the
-person, set apart from the rest:
+person, set apart from the rest and never left for the end. Whatever waits for their yes, such as the text
+of a saved spec, stands there in full. In this order:
 1. a conflict with a principle or a saved spec, then any agent-set `## Goal`, then the user's calls, each
    as `DIRECTION.md` says;
 2. a line `Task: <a task that person does>`, then a table with a Before row, the pain, and an After row,
