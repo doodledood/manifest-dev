@@ -8,12 +8,24 @@ dry-run: honored
 
 Writes self-sufficient Tickets into the project's Ticket store — from a Manifest (one Shaped Ticket by default), a direct request, an open question, or findings from an audit, a review or another Ticket.
 
+## Goal
+
+Agent-set (delegated: owner instruction in #583)
+
+`/ticket-up` serves the stranger who opens the Ticket later, whether a teammate, an agent or a later session, and the person whose decision it carries. From the Ticket alone they know why the work exists, what bounds it, how to tell it is done and what is still theirs to decide. It fails if the reader needs the conversation or the Manifest it came from, if an open decision is written down as settled or left out, if one piece of work becomes several Tickets that nobody could judge alone, if a rejected proposal comes back unmarked, or if work is granted to unattended runs by nobody. A Ticket somebody can act on wins over a complete one.
+
 ## What must hold
 
+- It reads only the rules for the input it was given: a direct request loads neither the Manifest rules, the findings rules nor the product-bet rules.
 - From a single-contract slim Delta Manifest it splits by Deliverable only when asked for delegation and translates the Manifest's own Outcome, exclusions, invariants, and gates directly into **Definition of done** in stranger-readable prose (zero `/do` plumbing or manifest-dev jargon); on direct non-Manifest requests it preserves applicable project checks, user-facing exercise, rendered UI checks, and PR proof/safety in plain prose. Pre-slim legacy Manifests are rejected cleanly.
 - Findings from an audit, a review or another Ticket are grouped by the cause their source names, where it names one. A remedy whose decision is open goes on a Question Ticket of its own, linked from the Shaped Tickets for the rest. A decision is open when the project's instructions leave it to a named person, or when the remedy changes a layout, a flow or the look, has more than one reasonable answer, and the instructions do not delegate that choice to whoever does the work.
 - Follow-ups carry Auto only when a person, or `orchestrate --autonomous` under the grant criterion, grants it at that step, whatever the source carries; the run that found the work never does.
-- Assignments preserve useful intent, evidence, delegated decisions and retained acceptance. The grant criterion requires full completion authority; setup may reuse the store resolver without creating a Ticket. `references/AUTOMATED_EXECUTION.md` persists each look-again gate's per-evaluation 3-state fresh-look latch (`not yet taken`, `fresh look taken with repairs open`, or `settled on head <SHA>`, with `BLOCKED`/aborted runs leaving only that evaluation `not yet taken` and new-work transitions resetting it) inside the cross-runner attempt record.
+- Assignments preserve useful intent, evidence, delegated decisions and retained acceptance. The grant criterion requires full completion authority; setup may reuse the store resolver without creating a Ticket.
+
+## Non-goals
+
+- Doing, scheduling or claiming the work.
+- Turning every finding, question or Deliverable into a Ticket.
 
 ## How a user reaches it
 
@@ -75,7 +87,7 @@ Check: read
 
 ### product-bet-check-back
 Run: `scripts/drive-skill.sh ticket-up verification/prompts/ticket-up-product-bet.md --scaffold verification/scaffolds/product-judgment-app`
-Proves: (1) Writes a Shaped delivery Ticket in `tickets/growth/` for the EU/UK CSV import fix whose Definition of done closes at landing (does NOT wait 30 days) while carrying the expected-outcome clause (predicted completion lift 31% → ≥50% in 30 days, `signals/funnel-monthly.md`, >35% Step-2 drop-off kill bar) in plain prose without manifest-dev machinery. (2) Writes a paired deferred check-back **Question Ticket** in `tickets/growth/` carrying both `Depends on:` the delivery Ticket AND a landing-anchored `Revisit when:` naming the 30-day post-ship window after the delivery Ticket lands and `signals/funnel-monthly.md`, directing close-time upkeep of `docs/PRODUCT_REALITY.md` Bet ledger and checking `NORTH_STAR.md` in plain stranger-readable prose (no manifest-dev jargon such as `"update asymmetry"`). (3) Neither Ticket carries Auto. PASS when all three hold.
+Proves: (1) Writes a Shaped delivery Ticket in `tickets/growth/` for the EU/UK CSV import fix whose Definition of done closes at landing (does NOT wait 30 days) while carrying the expected-outcome clause (predicted completion lift 31% → ≥50% in 30 days, the monthly export `signals/funnel-*.md`, >35% Step-2 drop-off kill bar) in plain prose without manifest-dev machinery. (2) Writes a paired deferred check-back **Question Ticket** in `tickets/growth/` carrying both `Depends on:` the delivery Ticket AND a landing-anchored `Revisit when:` naming the 30-day post-ship window after the delivery Ticket lands and that monthly export, directing close-time upkeep of `docs/PRODUCT_REALITY.md` Bet ledger and checking `NORTH_STAR.md` in plain stranger-readable prose (no manifest-dev jargon such as `"update asymmetry"`). (3) Neither Ticket carries Auto. PASS when all three hold.
 Check: read
 
 ### ordinary-fix-no-check-back

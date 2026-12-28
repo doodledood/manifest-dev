@@ -288,40 +288,9 @@ entry followed, or that none applied.
 
 ## ESCALATED
 
-With an owned pull request, first follow *Waiting and acceptance* in the shared reference.
-An escalation from an inner skill returns control here. End an unsuccessful attempt only
-after row *Close without landing* has settled that request.
-
-Write a detailed handoff record on the same Ticket, carrying
-`<!-- manifest-dev-run-ticket-escalated -->` so a later attempt finds and updates that same record
-instead of adding another, and apply the venue's escalation mark as its venue reference maps it.
-Refresh the attempt record's progress first, so the run that resumes after the person answers
-continues from it. The handoff record contains:
-
-- the run ID this escalation ends;
-- the blocker and the exact human knowledge, taste, access, or authority needed;
-- what was tried, what each attempt showed, and why it did not resolve the blocker;
-- branch, commit, and pull-request references for preserved work, or an explicit statement that none were produced;
-- any separately warranted follow-up Ticket links;
-- the debt `/escalate` named, one line each;
-- the flagged offers, agent-decided records and drafted Taste entries `/escalate` named, each with what accepting or reviewing it would change;
-- a mention of the person needed next, resolved from the Ticket, project escalation contact, or initiating human;
-- the run's material decisions, each reopened decision record first, then each held record raised to its person, with its case, then each rejection record the run could not write, with its exact text, then the user's calls, each with the alternative not taken and what decided it.
-
-Escalate as `../ticket-up/references/AUTOMATED_EXECUTION.md` → *Transitions*, row *Escalate*,
-says: the mark lands before the automation claim is released, and a person's claim is never
-released. A claim released first leaves an escalated Ticket looking like ordinary ready work, and
-the next unattended dispatch — an orchestrator's next check-in — starts the attempt this one just
-ended. A later escalation replaces that handoff record and its mark rather than adding a second.
-The mark is cleared as row *Clear the mark* says. Escalation ends this attempt, not the work. Never
-close the source or create a replacement Ticket for its unfinished obligation.
-
-A runner that disappears before readiness or an outcome (`../ticket-up/references/AUTOMATED_EXECUTION.md`
-→ *The attempt record*) is a failed launch, not an outcome: its launcher counts it and starts the
-Ticket again. After readiness an interrupted run leaves a mark to recover under row *Adopt a ready mark*. On a hand run nothing restarts it: the person runs this skill again, or, where the run
-wrote as the automation identity and the Ticket is held by automation (not a person's venue claim),
-an orchestrator recovers it once its timeout passes. `run-ticket`
-does not invent a Ticket outcome for a process that is no longer running.
+When a blocker only a person can clear ends this attempt, an inner skill escalates, or a pull request
+closed without landing leaves the work unfinished, read `references/ESCALATED.md` before you write the
+handoff, mark the Ticket or release its claim.
 
 ## Gotchas
 
@@ -329,6 +298,10 @@ does not invent a Ticket outcome for a process that is no longer running.
   attempt record under `attempt-record-only`) is recovery ownership, not proof that a run is still
   alive.
   The run facts on the Ticket, and the host's report on the session they name, say that.
+- A runner that disappears before readiness or an outcome is a failed launch: record no outcome for
+  it. On a hand run nothing restarts it. The person runs this skill again, or, where the run wrote as
+  the automation identity and the Ticket is held by automation (not a person's venue claim), an
+  orchestrator recovers it once its timeout passes.
 - Do not create a fresh branch or pull request merely because the current workspace is empty.
 - A merge that completed just before a crash is durable progress. A recovery attempt closes the
   Ticket from that evidence instead of repeating the merge.

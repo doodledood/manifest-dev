@@ -10,9 +10,20 @@ a phone, a snapshot written before the page's optional explanation fields existe
 malformed snapshot after a good one. It writes a normal and a blurred screenshot of each, and fails
 on the facts a script can decide.
 
+## Goal
+
+Agent-set (delegated: owner instruction in #583)
+
+The status page serves a person who left many runs working and looks in for a moment, often on a phone. In that moment they see whether anything needs them, what it is and what to do about it, and otherwise that the work is moving. It fails if something that needs them does not stand out, if a page that stopped being updated looks alive, if a bad snapshot blanks the page, or if opening a Ticket does not tell what it is and where it stands. Seeing what needs them wins over showing everything.
+
 ## What must hold
 
 - A finished empty plan with an unresolved outcome still shows its evidence wait and concrete manual continuation on desktop and phone; unknown outcome states are refused. Older queue snapshots remain valid.
+
+## Non-goals
+
+- Acting on a Ticket from the page.
+- Keeping any state of its own: the Tickets and their records stay the source.
 
 ## How a user reaches it
 

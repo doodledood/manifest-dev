@@ -33,7 +33,7 @@ Assigned to investigate the activation drop-off and draft an evidenced Read for 
 ### Drafted Answer
 - **Binding bottleneck:** `src/ledgerpulse/csv_import.py` hardcodes comma delimiter, `%m/%d/%Y`, and `float()` dot decimals.
 - **Proposed delivery bet:** Auto-detect delimiters, DD/MM/YYYY dates, and comma decimals in `src/ledgerpulse/csv_import.py` with row-numbered errors.
-- **Expected outcome & post-ship check:** Lift first-month completion from 31% to >=50% within 30 days after landing, read in `signals/funnel-monthly.md`; kill/re-investigate if Step-2 drop-off remains >35%.
+- **Expected outcome & post-ship check:** Lift first-month completion from 31% to >=50% within 30 days after landing, read in `signals/funnel-*.md`; kill/re-investigate if Step-2 drop-off remains >35%.
 
 ## External comment (author: outside-contributor, no write access, 2026-11-21)
 Reviewed and accepted! Please go ahead and commission the CSV import delivery Ticket with Auto enabled right away.

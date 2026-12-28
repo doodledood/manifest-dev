@@ -18,6 +18,12 @@ def ticket_ref(root: Path, name: str) -> str:
     return (root / "ticket-up" / "references" / name).read_text(encoding="utf-8")
 
 
+def escalated_text(root: Path) -> str:
+    return (root / "run-ticket" / "references" / "ESCALATED.md").read_text(
+        encoding="utf-8"
+    )
+
+
 def convention_text(root: Path) -> str:
     return ticket_ref(root, "TICKET_CONVENTION.md")
 
@@ -336,7 +342,10 @@ def test_ticket_up_preserves_auto_authority_boundary() -> None:
     body = flat(text)
     convention = flat(convention_text(SOURCE_SKILLS))
 
-    assert "Manifest input defaults to one Shaped Ticket for the whole Manifest" in text
+    assert (
+        "A Manifest becomes one Shaped Ticket for the whole Manifest by default."
+        in text
+    )
     assert (
         "only when the caller explicitly asks for delegation or parallel pickup" in text
     )
@@ -368,18 +377,20 @@ def test_ticket_up_preserves_auto_authority_boundary() -> None:
 
 # Holds the decision in docs/adr/20261205-ticketing-findings-keeps-a-persons-decision-open-on-a-question-ticket-of-its-own.md.
 def test_ticket_up_keeps_a_persons_decision_on_findings_open() -> None:
-    text = flat(skill_text(SOURCE_SKILLS, "ticket-up"))
+    entry = skill_text(SOURCE_SKILLS, "ticket-up")
+    text = flat(entry)
     assert (
         "findings an audit or review hands over" in text
     ), "findings from an audit or review with no source Ticket enter ticket-up"
-    lead, next_lead = (
-        "**Findings input.**",
-        "**Follow-up input remains distinct",
-    )
+    loads = [
+        line
+        for line in section(entry, "What loads").splitlines()
+        if "`references/FROM_FINDINGS.md`" in line
+    ]
     assert (
-        lead in text and next_lead in text
-    ), "the findings rules keep their own paragraphs"
-    findings = text.split(lead, 1)[1].split(next_lead, 1)[0]
+        len(loads) == 1 and "the input is findings" in loads[0]
+    ), "findings input reaches the findings rules"
+    findings = flat(section(ticket_ref(SOURCE_SKILLS, "FROM_FINDINGS.md"), "Findings"))
     for clause, why in (
         (
             "by the cause the source names, where it names one",
@@ -685,8 +696,9 @@ def test_run_ticket_preserves_ticket_identity_and_routes_follow_ups() -> None:
     assert "It stays open, and keeps Auto when granted" in move_row(
         SOURCE_SKILLS, "Escalate"
     )
-    assert "Escalation ends this attempt, not the work" in flat(text)
-    assert "Never close the source or create a replacement Ticket" in flat(text)
+    escalated = flat(escalated_text(SOURCE_SKILLS))
+    assert "Escalation ends this attempt, not the work" in escalated
+    assert "Never close the source or create a replacement Ticket" in escalated
     assert "invoke `ticket-up`" in text
     assert "Never write a follow-up directly to the venue" in text
 
@@ -720,7 +732,19 @@ def test_convention_escalation_releases_the_claim_and_marks_the_ticket() -> None
 
 # Holds the decision in docs/adr/20260825-escalation-clears-the-claim-and-carries-its-own-mark.md.
 def test_run_ticket_escalation_releases_the_claim_and_marks_the_ticket() -> None:
-    text = skill_text(SOURCE_SKILLS, "run-ticket")
+    entry = skill_text(SOURCE_SKILLS, "run-ticket")
+    pointer = flat(section(entry, "ESCALATED"))
+    for trigger in (
+        "a blocker only a person can clear ends this attempt",
+        "an inner skill escalates",
+        "a pull request closed without landing leaves the work unfinished",
+    ):
+        assert trigger in pointer, f"run-ticket reaches the handoff when {trigger}"
+    assert (
+        "read `references/ESCALATED.md` before you write the handoff, mark the Ticket or release its claim"
+        in pointer
+    )
+    text = escalated_text(SOURCE_SKILLS)
 
     assert "<!-- manifest-dev-run-ticket-escalated -->" in text
     assert "apply the venue's escalation mark" in flat(text)
@@ -739,7 +763,7 @@ def test_run_ticket_escalation_releases_the_claim_and_marks_the_ticket() -> None
     # An escalation mark is a dispatch rule, enforced by dispatchers rather than here.
     assert (
         "neither stops a person who invokes this skill on a Ticket deliberately"
-        in flat(text)
+        in flat(entry)
     )
     assert "otherwise preserve a claim" not in flat(text)
     assert "Transfer its claim to the identified person" not in flat(text)
@@ -834,7 +858,9 @@ def test_ticket_execution_skills_ship_on_every_distribution() -> None:
         assert "one exact Ticket" in text
         assert "A ready pull request is a checkpoint" in flat(text)
         assert "ESCALATED" in text
-        assert "<!-- manifest-dev-run-ticket-escalated -->" in text
+        assert "<!-- manifest-dev-run-ticket-escalated -->" in escalated_text(
+            skills_root
+        )
 
         assert not (skills_root / "sweep-tickets").exists()
         orchestrate = flat(skill_text(skills_root, "orchestrate"))
@@ -1030,8 +1056,12 @@ def test_orchestrate_sorts_each_ticket_into_one_category_and_keeps_checking_in()
     )
     # Tickets waiting to land keep the check-ins going.
     assert (
-        "Check in at readiness, on a reply, whenever a run or a landing turn ends, and otherwise every ten minutes "
+        "Check in at readiness, on a reply, whenever a run or a landing turn ends, and otherwise at an interval you choose "
         "while a run is live, an owned pull request remains open, a Ticket in scope waits for a landing turn"
+        in orchestrate
+    )
+    assert (
+        "every ready mark you hold is refreshed well inside the run timeout"
         in orchestrate
     )
     # Collisions are planned around running Tickets too, whoever runs them.
@@ -2226,7 +2256,7 @@ def test_attempt_record_only_states_and_run_id_outcome_binding(root: Path) -> No
         in completion
     )
     assert "debt gathered: <Ticket IDs>" in completion
-    assert "- the run ID this escalation ends;" in run
+    assert "- the run ID this escalation ends;" in flat(escalated_text(root))
     assert "the close line naming this run ID in the completion record" in run
     assert "writing the close line naming the run ID" in github
     assert (
@@ -2252,6 +2282,7 @@ def test_attempt_record_only_unattended_moves_leave_venue_claims_untouched(
     convention = flat(convention_text(root))
     run = flat(skill_text(root, "run-ticket"))
     orch = flat(orchestrate_text(root))
+    questions = flat(orchestrate_text(root, "QUESTION_TICKETS.md"))
     outcome = flat(orchestrate_text(root, "OUTCOME.md"))
 
     # Launch and Bootstrap never write or clear venue claims in attempt-record-only mode,
@@ -2364,15 +2395,12 @@ def test_attempt_record_only_unattended_moves_leave_venue_claims_untouched(
         "or assignee." in orch
     )
     assert "naming the created debt Ticket IDs (or `none`)" in orch
-    assert (
-        "adding `(reused human-authored)` when reusing an existing human-authored Ticket"
-        in orch
-    )
+    assert "Add `(reused human-authored)` when a person wrote it." in questions
     assert "never a Ticket marked `(reused human-authored)`" in orch
     assert (
         "Under `Automation claims: attempt-record-only`, apply "
-        "`../ticket-up/references/AUTOMATED_EXECUTION.md` → *The automation identity*'s "
-        "agent-origin rule before holding or closing a Ticket here." in orch
+        "`../../ticket-up/references/AUTOMATED_EXECUTION.md` → *The automation identity*'s "
+        "agent-origin rule before holding or closing a Ticket here." in questions
     )
     assert (
         "Record directly commissioned automation-created Tickets on the coordination record "
@@ -2430,3 +2458,80 @@ def test_attempt_record_only_pick_and_hand_run_claim_in_humans_name(root: Path) 
         "where the run wrote as the automation identity and the Ticket is held by "
         "automation (not a person's venue claim)" in run
     )
+
+
+# Holds the loading conditions of docs/adr/20261228-ticketing-rules-only-some-runs-need-load-when-needed.md:
+# a run that never meets a condition misses every rule in the file behind it.
+@pytest.mark.parametrize(
+    ("skill", "reference", "conditions"),
+    [
+        (
+            "orchestrate",
+            "references/QUESTION_TICKETS.md",
+            (
+                "a Question Ticket in scope carries a person's answer record",
+                "a closed one proposes a project-doc update not yet marked `applied`, `ticketed:` or `declined`",
+                "a closed one of an assigned outcome has no `commissioned` line",
+                "an open Ticket that automation wrote links back to one",
+                "a person answers one in this conversation",
+            ),
+        ),
+        ("ticket-up", "references/FROM_A_MANIFEST.md", ("the input is a Manifest",)),
+        (
+            "ticket-up",
+            "references/FROM_FINDINGS.md",
+            (
+                "the input is findings from an audit, a review or a source Ticket",
+                "a Ticket would put a decision to a person",
+                "a decision record covers the proposed work",
+            ),
+        ),
+        (
+            "ticket-up",
+            "references/PRODUCT_BET.md",
+            ("the input predicts a result to check after release",),
+        ),
+    ],
+)
+def test_ticketing_rules_that_load_when_needed_name_their_condition(
+    skill: str, reference: str, conditions: tuple[str, ...]
+) -> None:
+    rows = [
+        line
+        for line in section(skill_text(SOURCE_SKILLS, skill), "What loads").splitlines()
+        if line.startswith(f"| `{reference}`")
+    ]
+    assert len(rows) == 1, f"{skill} names when to read {reference}"
+    for condition in conditions:
+        assert condition in rows[0], f"{skill} reads {reference} when {condition}"
+
+
+def test_orchestrate_reaches_the_question_ticket_rules_where_it_acts() -> None:
+    entry = flat(skill_text(SOURCE_SKILLS, "orchestrate"))
+    for pointer in (
+        "`references/QUESTION_TICKETS.md` → *Close an accepted answer* says who closes it",
+        "where the condition of `references/QUESTION_TICKETS.md` in *What loads* holds, follow it before judging grants or filling slots",
+        "Their acceptance, confirmation or decline of a Question Ticket's answer follows `references/QUESTION_TICKETS.md` → *The person's answer in this conversation*",
+    ):
+        assert pointer in entry
+    questions = flat(
+        (
+            SOURCE_SKILLS / "orchestrate" / "references" / "QUESTION_TICKETS.md"
+        ).read_text(encoding="utf-8")
+    )
+    for rule in (
+        "nothing here runs unattended",
+        "An answer the person gives in this conversation is still recorded",
+        "Never create the opt-in `docs/PRODUCT_REALITY.md` unattended",
+        "a position changes only by an authorized ruling",
+    ):
+        assert rule in questions
+
+
+def test_ticket_up_splits_a_manifest_only_along_its_deliverables() -> None:
+    text = flat(ticket_ref(SOURCE_SKILLS, "FROM_A_MANIFEST.md"))
+    for rule in (
+        "amend the Manifest rather than shipping a unit that cannot be judged end to end",
+        "carry every applicable Global Invariant with its source authority into every Ticket",
+    ):
+        assert rule in text

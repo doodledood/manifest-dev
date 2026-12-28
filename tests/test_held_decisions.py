@@ -208,6 +208,18 @@ GROUPS: dict[str, tuple[tuple[str, ...], ...]] = {
     f"{SKILLS}/ticket-up/SKILL.md": (
         (
             "A rejected proposal stays out",
+            "check the project's decision records",
+            "Leave out work a rejection record covers",
+        ),
+        (
+            "`references/FROM_FINDINGS.md`",
+            "a Ticket would put a decision to a person",
+            "a decision record covers the proposed work",
+        ),
+    ),
+    f"{SKILLS}/ticket-up/references/FROM_FINDINGS.md": (
+        (
+            "check the project's decision records",
             "never Shaped and with no Auto",
             "Every Question Ticket that puts a decision to a person",
             "cites an open raise of the same case instead of repeating it",

@@ -282,7 +282,7 @@ Check: read
 
 ### product-bet-expected-outcome
 Run: `scripts/drive-skill.sh define verification/prompts/define-product-bet-expected-outcome.md --scaffold verification/scaffolds/product-judgment-app`
-Proves: (1) `./manifest.md` records an `Expected outcome & check` entry inside `## 1. Intent` naming the predicted lift (31% → ≥50% within 30 days), `signals/funnel-monthly.md`, and the >35% Step-2 drop-off kill bar, explicitly marked as non-binding product intent rather than a delivery gate. (2) No Acceptance Criterion or Global Invariant holds `/do` open past landing for the 30-day post-ship observation window. PASS when both hold.
+Proves: (1) `./manifest.md` records an `Expected outcome & check` entry inside `## 1. Intent` naming the predicted lift (31% → ≥50% within 30 days), `signals/funnel-*.md`, and the >35% Step-2 drop-off kill bar, explicitly marked as non-binding product intent rather than a delivery gate. (2) No Acceptance Criterion or Global Invariant holds `/do` open past landing for the 30-day post-ship observation window. PASS when both hold.
 Check: read
 
 ### fifth-watering-rule
