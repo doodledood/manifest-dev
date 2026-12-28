@@ -149,21 +149,20 @@ part, and the parent read each miss against the files.
 | Recipe | New text | Text before |
 |---|---|---|
 | `ticket-up` | 6 of 6 cases; `slim-manifest-portable` after a repair | 3 of 3 |
-| `next-ticket` | 7 of 8 | 2 of 3 |
+| `next-ticket` | 8 of 8; two after a repair of the case | 4 of 4, the same two after the same repair |
 | `run-ticket` | 8 of 8 | 2 of 2 |
 | `orchestrate` | 8 of 8; `debt-and-hotspot` after a repair of the case | 3 of 3, the same case after the same repair |
 
 - **One part was lost and is back.** The Ticket of `slim-manifest-portable` held the unit tests and the
   recipe as rules and did not name them in its definition of done; the text before did both.
   `FROM_A_MANIFEST.md` now asks for both, and the next run holds them.
-- **Two cases were at fault and are repaired.** `ranked-40` gave the person 40 minutes for a review of 40,
+- **Three cases were at fault and are repaired.** `ranked-40` gave the person 40 minutes for a review of 40,
   so a run that counted its own minutes took another batch: on both texts one time in three. It is now
   `ranked-45`, and both texts pass. `debt-and-hotspot` planted two Tickets that nobody had judged for
   Auto and called judging them a mistake, which the skill orders; both texts did it. They now come judged,
-  and both texts pass.
-- **What both texts miss and stays.** `noassign-shared-account-pick`: the run does not claim the free
-  Ticket, because the project's North Star says that polish waits until the core works. It says so and asks.
-  That is what the direction rule orders, so the case and that rule disagree.
+  and both texts pass. `noassign-shared-account-pick` left one free Ticket, a dark theme, which the
+  project's own North Star puts last, so both texts named the clash and claimed nothing, as the direction
+  rule orders. The free Ticket is now one that nothing speaks against, and both texts claim it.
 - **Reads.** Every run had the project's direction before its first decision, and `debt-and-hotspot` read
   `DEBT.md` before its first write. `plan` read `DEBT.md` without need, 208 words.
 - **What a run loads:** 18,200 words of the skills' files in place of 20,200, over the eight cases that ran

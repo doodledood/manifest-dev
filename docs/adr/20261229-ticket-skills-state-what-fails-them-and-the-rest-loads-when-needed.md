@@ -60,9 +60,10 @@ runs and the marking done by readers who did not know the side. The table is in
 
 - **One part was lost and is back.** 30 cases ran on the new text, 12 of them on both. One Ticket named two
   hard checks as rules and left them out of its definition of done; the repaired text holds them.
-- **Two cases tested the wrong thing and are repaired:** one gave a review of 40 minutes 40 minutes, so a
+- **Three cases tested the wrong thing and are repaired:** one gave a review of 40 minutes 40 minutes, so a
   run that counted its own time picked another batch, on both texts one time in three; one called a grant
-  decision that the skill owes a mistake. One miss is shared by both texts and stays.
+  decision that the skill owes a mistake; one asked for a pick that its own North Star speaks against. Both
+  texts pass all three now.
 - **A run loads 10% fewer words** of the skills' files, 18,200 in place of 20,200, over the eight cases that
   ran on both for cost. Time shows nothing.
 - **Two readers who had not written the text found 29 rules that it had lost or weakened,** before any run.
