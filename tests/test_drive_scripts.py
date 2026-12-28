@@ -38,6 +38,8 @@ WALK = REPO_ROOT / "scripts" / "walk-claude.sh"
 RUN_EVAL = REPO_ROOT / "scripts" / "evals" / "run_eval.sh"
 LIB = REPO_ROOT / "scripts" / "lib" / "claude-cli.sh"
 RECIPES = REPO_ROOT / "verification" / "recipes"
+# Only catches a script that hangs. A machine busy with other work can take minutes over one.
+HANG_LIMIT_SECONDS = 300
 PLUGIN = REPO_ROOT / "claude-plugins" / "manifest-dev"
 VERSION = "9.9.9 (Claude Code)"
 STAMP = "20990101T000000Z"
@@ -233,7 +235,7 @@ def drive(
         env=env,
         capture_output=True,
         text=True,
-        timeout=60,
+        timeout=HANG_LIMIT_SECONDS,
     )
 
 
@@ -726,7 +728,7 @@ def drive_from(
         env=env,
         capture_output=True,
         text=True,
-        timeout=60,
+        timeout=HANG_LIMIT_SECONDS,
     )
 
 
@@ -793,7 +795,7 @@ def test_a_walk_runs_the_cli_with_no_tools_and_no_plugin(
         env=env,
         capture_output=True,
         text=True,
-        timeout=60,
+        timeout=HANG_LIMIT_SECONDS,
     )
     assert result.returncode == 0, result.stderr
     assert result.stdout.startswith(f"CLI: {VERSION}\n")
@@ -816,7 +818,11 @@ def run_eval(
         [str(RUN_EVAL), *wait, "suite", str(out), "--tag", "define", *rest]
     )
     return subprocess.run(
-        ["bash", "-c", command], env=env, capture_output=True, text=True, timeout=60
+        ["bash", "-c", command],
+        env=env,
+        capture_output=True,
+        text=True,
+        timeout=HANG_LIMIT_SECONDS,
     )
 
 
@@ -908,7 +914,7 @@ def test_preflight_only_records_instrument_without_starting_a_suite(
         env=env,
         capture_output=True,
         text=True,
-        timeout=60,
+        timeout=HANG_LIMIT_SECONDS,
     )
     assert result.returncode == 0, result.stderr
     assert calls(tmp_path) == []
@@ -939,7 +945,7 @@ def test_an_eval_result_path_is_relative_to_the_plugin_by_default(
             env=env,
             capture_output=True,
             text=True,
-            timeout=60,
+            timeout=HANG_LIMIT_SECONDS,
         )
         assert result.returncode == 1, result.stderr  # no result is not success
         (call,) = calls(tmp_path)
@@ -964,7 +970,7 @@ def test_with_no_claude_on_path_each_script_exits_3_naming_it(
 ) -> None:
     env = setup(tmp_path, toolbox, claude=False)
     result = subprocess.run(
-        command, env=env, capture_output=True, text=True, timeout=60
+        command, env=env, capture_output=True, text=True, timeout=HANG_LIMIT_SECONDS
     )
     assert result.returncode == 3, result.stdout + result.stderr
     assert "the claude CLI is not on PATH" in result.stderr
@@ -1043,7 +1049,11 @@ def test_a_store_inside_the_checkout_is_refused_before_anything_is_made(
         else ["suite", str(tmp_path / "out.json")]
     )
     result = subprocess.run(
-        [str(script), *args], env=env, capture_output=True, text=True, timeout=60
+        [str(script), *args],
+        env=env,
+        capture_output=True,
+        text=True,
+        timeout=HANG_LIMIT_SECONDS,
     )
     assert result.returncode == 1, result.stderr
     assert "inside this checkout" in result.stderr and variable in result.stderr
@@ -1279,7 +1289,7 @@ def test_a_drive_never_reuses_an_evidence_directory(
     ]
     try:
         for each in drives:
-            each.communicate(timeout=60)
+            each.communicate(timeout=HANG_LIMIT_SECONDS)
     finally:
         for each in drives:
             each.kill()
@@ -1504,7 +1514,7 @@ def test_a_walk_passes_on_a_failed_session_and_says_so(
         env=setup(tmp_path, toolbox, STANDIN_EXIT="1"),
         capture_output=True,
         text=True,
-        timeout=60,
+        timeout=HANG_LIMIT_SECONDS,
     )
     assert result.returncode == 1 and "reader session exited 1" in result.stderr
 
@@ -1560,7 +1570,7 @@ def test_eval_result_path_cannot_be_overridden_before_preflight(
         env=env,
         capture_output=True,
         text=True,
-        timeout=60,
+        timeout=HANG_LIMIT_SECONDS,
     )
     assert result.returncode != 0
     assert calls(tmp_path) == []

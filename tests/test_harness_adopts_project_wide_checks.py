@@ -21,9 +21,8 @@ REFERENCES = (
 )
 # The update pass, which audits a harness that exists.
 UPDATE = REFERENCES / "UPDATE.md"
-# The guides whose step builds a harness (v3: the move into one) or adds the whole-tree recipe
-# (v5); each guide offers only what the next version gives (test_setup_project_versions.py).
-GUIDES = [REFERENCES / "upgrades" / f"v{n}-to-current.md" for n in (3, 5)]
+# The version that gave a harness the whole-tree recipe: a project older than it reads that step here.
+WHOLE_TREE_VERSION = REFERENCES / "changes" / "v6.md"
 
 # Per file: the clause that has a run adopt the checks run across the whole tree.
 ADOPTION = {
@@ -36,7 +35,8 @@ ADOPTION = {
     / "upgrades/MOVE_TO_HARNESS.md": (
         "The checks the project runs across the whole tree get a recipe too"
     ),
-    **dict.fromkeys(GUIDES, "across the whole tree"),
+    WHOLE_TREE_VERSION: "A harness built by moving an older surface's entries, or seeded without "
+    "them, gains that recipe",
 }
 
 

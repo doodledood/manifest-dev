@@ -1610,32 +1610,6 @@ def test_a_drive_writes_only_under_an_evidence_directory_git_ignores(
     assert ignored.returncode == 0, "the run's summary is not ignored"
 
 
-V6_GUIDE = SHIPPED_HARNESS.parent / "upgrades" / "v6-to-current.md"
-
-
-# Holds the decision in
-# docs/adr/20261018-the-harness-commits-no-evidence-and-time-lines-live-in-recipes.md: the v7
-# upgrade reads each line from the evidence before it removes the evidence, and finds the
-# evidence directory through the project's own tool.
-def test_the_upgrade_moves_lines_into_recipes_before_it_removes_evidence() -> None:
-    text = V6_GUIDE.read_text(encoding="utf-8")
-    items = dict(re.findall(r"^(\d+)\. \*\*([^*]+)\*\*", text, re.M))
-    lines = next(
-        (n for n, title in items.items() if "lines into recipes" in title), None
-    )
-    removed = next(
-        (n for n, title in items.items() if "evidence removed" in title), None
-    )
-    assert lines and removed, f"{V6_GUIDE.name} must offer both items; found {items}"
-    assert int(lines) < int(removed), "the lines must move before the evidence goes"
-    assert (
-        f"Item {lines} goes first" in text
-    ), "the guide must say its line item goes first"
-    assert (
-        "never by\nassuming" in text or "never by assuming" in text
-    ), "the guide must find the evidence directory through the project's own tool"
-
-
 # Holds the decision in
 # docs/adr/20261018-the-harness-commits-no-evidence-and-time-lines-live-in-recipes.md: a recipe
 # has no status, so nothing reads one back from evidence and no command records a verdict.

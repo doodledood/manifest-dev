@@ -35,7 +35,7 @@ The user
 - Each new surfaces version updates every upgrade guide.
 
 ## Enforced by
-partly — `tests/test_harness_adopts_project_wide_checks.py` fails when `VERIFICATION_HARNESS.md`, setup-project's audit items, an upgrade guide or `MOVE_TO_HARNESS.md` loses the adoption of the checks run across the whole tree, or when the example recipe is removed. Whether a setup run actually offers the recipe on a real project stays judgment until an eval case measures it.
+partly — `tests/test_harness_adopts_project_wide_checks.py` fails when `VERIFICATION_HARNESS.md`, setup-project's audit items, `changes/v6.md` or `MOVE_TO_HARNESS.md` loses the adoption of the checks run across the whole tree, or when the example recipe is removed. Whether a setup run actually offers the recipe on a real project stays judgment until an eval case measures it.
 
 ## Source
 - Session: the owner's ruling on what going through the harness guarantees, 2026-10-15
