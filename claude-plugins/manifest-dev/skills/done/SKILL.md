@@ -4,8 +4,8 @@ description: 'Completion marker for the /do workflow. Outputs a plain-prose summ
 user-invocable: false
 ---
 
-Close a finished run with a report that the person can act on and check, in plain prose, as long as the
-task is complex.
+Close a finished run with a report that the person can act on and check, in plain prose, at a length
+that fits the task.
 
 Receive the manifest path from `/do`, along with the basis on which the Outcome and each Acceptance Criterion and Global Invariant was judged to hold, and the disposition of its bounded mandatory build work.
 
@@ -36,8 +36,9 @@ order:
    item by item, only what could not be fixed, offering `ticket-up`; a finding below a gate's bar is no
    debt. Name the execution log's path when `/do` kept one.
 
-*The project's direction* and *The user's call* hold here as `/do` read them; read
-`../ticket-up/references/DIRECTION.md` where neither is in context. What others can read, such as a
+*The project's direction* and *The user's call* hold here as `/do` read them. Read
+`references/DIRECTION.md` unless both are in your context word for word. Load nothing again that `/do`
+gathered, and ask nothing. What others can read, such as a
 pull request, a shared Ticket or Slack, never carries a personal principle, a private surface of this
 repository or a path in somebody's home folder.
 

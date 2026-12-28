@@ -177,7 +177,10 @@ GROUPS: dict[str, tuple[tuple[str, ...], ...]] = {
         ),
         ("unless adopting it spends more money",),
     ),
-    f"{SKILLS}/ticket-up/references/DIRECTION.md": (
+    f"{SKILLS}/figure-out/references/DIRECTION.md": (
+        ("held record whose premise failed", SEAM),
+    ),
+    f"{SKILLS}/do/references/DIRECTION.md": (
         ("held record whose premise failed", SEAM),
     ),
     # Only the holder settles a raise's answer through the store.

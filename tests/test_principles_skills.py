@@ -160,7 +160,7 @@ def test_a_principle_holds_unless_the_person_chose_the_departure() -> None:
     assert "the principle holds unless the" in flat(METHOD.read_text(encoding="utf-8"))
     for path in (
         METHOD,
-        SKILLS / "ticket-up" / "references" / "DIRECTION.md",
+        SKILLS / "figure-out" / "references" / "DIRECTION.md",
         SKILLS / "define" / "SKILL.md",
     ):
         text = flat(path.read_text(encoding="utf-8"))
@@ -656,7 +656,7 @@ def test_figure_out_has_a_read_checked_once_and_waives_no_principle() -> None:
             "a compact `Assumptions & bounds` block follows",
             "No block where there is nothing to put in it.",
         ),
-        ("..", "ticket-up", "references", "DIRECTION.md"): (
+        ("references", "DIRECTION.md"): (
             "Never waive one silently: an exclusion you inferred with nobody there waives nothing without evidence that its yield holds",
             "machinery that a rule asks for only under conditions the case does not meet stays out",
             "A personal principle that disagrees with a repository rule yields silently.",

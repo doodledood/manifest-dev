@@ -251,7 +251,7 @@ def test_saved_goal_structural_and_safety_invariants_across_shipped_skills(
     )
     assert "`references/SAVED_GOAL.md`" in do_skill
     # Who may write or ratify one comes from the shared direction, which every run reads.
-    assert "`../ticket-up/references/DIRECTION.md`" in do_skill
+    assert "`references/DIRECTION.md`" in do_skill
     do_saved = flat_file(core / "do" / "references" / "SAVED_GOAL.md")
     assert (
         "person-confirmed or explicitly delegated page or feature `## Goal`" in do_saved

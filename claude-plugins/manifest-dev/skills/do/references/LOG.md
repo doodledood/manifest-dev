@@ -36,7 +36,7 @@ Record what the finished state will not reconstruct on its own:
 - **Decisions** — material autonomous choices with their rationale, each reopened decision
   record first with the reason set aside and what reversing would cost, then each record a person
   holds that the run raised to them, with its case, then each rejection record the run could not
-  write, with its exact text, then the user's calls (as `../../ticket-up/references/DIRECTION.md` defines them), each with the alternative not taken and what decided it; any
+  write, with its exact text, then the user's calls (as `DIRECTION.md` defines them), each with the alternative not taken and what decided it; any
   Appetite revision with its benefit and added complexity.
 - **Blockers** — the obligation, the evidence, the intervention needed, and whether it cleared.
 - **Departures** — Deliverable-order changes and actual changes of plan, including the reason and

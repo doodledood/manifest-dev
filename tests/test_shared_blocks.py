@@ -441,8 +441,6 @@ DIRECTION_DECIDE_SKILLS = frozenset(
         f"{SKILLS}/define",
         f"{SKILLS}/design",
         f"{SKILLS}/do",
-        f"{SKILLS}/done",
-        f"{SKILLS}/escalate",
         f"{SKILLS}/next-ticket",
         f"{SKILLS}/orchestrate",
         f"{SKILLS}/run-ticket",
@@ -462,6 +460,8 @@ DIRECTION_REVIEW_SKILLS = frozenset(
 )
 DIRECTION_TERMINAL_OR_HELPER_SKILLS = frozenset(
     {
+        f"{SKILLS}/done",
+        f"{SKILLS}/escalate",
         f"{TOOLS}/babysit-pr",
         f"{TOOLS}/review-pr-holistic",
         f"{TOOLS}/review-pr-judgment",
@@ -476,18 +476,18 @@ DIRECTION_ROLES: dict[str, tuple[str, frozenset[str]]] = {
         DIRECTION_TERMINAL_OR_HELPER_SKILLS,
     ),
 }
-# A skill keeps its block in SKILL.md, or names one reference that holds it for several skills and
-# says when it loads. One file means that a session running several of them, as `auto` does, reads
-# the block once, and that a session deciding nothing reads it never.
-SHARED_DIRECTION = f"{SKILLS}/ticket-up/references/DIRECTION.md"
-DIRECTION_REFERENCE = {
-    f"{SKILLS}/{name}": "../ticket-up/references/DIRECTION.md"
-    for name in ("figure-out", "do", "done", "escalate")
-}
+# A skill keeps its block in SKILL.md, or in a reference of its own that SKILL.md loads unless the
+# block is in context already. The words are the same in every skill, so a session that runs several
+# of them, as `auto` does, reads the block once, and each skill still works installed alone.
+# Holds docs/adr/20261228-do-done-and-escalate-are-outcome-contracts-and-direction-is-read-once.md.
+DIRECTION_IN_REFERENCE = frozenset(
+    f"{SKILLS}/{name}" for name in ("figure-out", "do", "done", "escalate")
+)
 
 
 def _direction_file(skill: str) -> str:
-    return SHARED_DIRECTION if skill in DIRECTION_REFERENCE else f"{skill}/SKILL.md"
+    in_reference = skill in DIRECTION_IN_REFERENCE
+    return f"{skill}/references/DIRECTION.md" if in_reference else f"{skill}/SKILL.md"
 
 
 ALL_DIRECTION_FILES = frozenset(
@@ -596,7 +596,10 @@ BLOCKS: dict[str, tuple[str, str, frozenset[str]]] = {
         "**The user's call.**",
         frozenset(
             {
-                SHARED_DIRECTION,
+                f"{SKILLS}/figure-out/references/DIRECTION.md",
+                f"{SKILLS}/do/references/DIRECTION.md",
+                f"{SKILLS}/done/references/DIRECTION.md",
+                f"{SKILLS}/escalate/references/DIRECTION.md",
                 f"{SKILLS}/define/SKILL.md",
                 f"{SKILLS}/run-ticket/SKILL.md",
             }
@@ -615,7 +618,9 @@ BLOCKS: dict[str, tuple[str, str, frozenset[str]]] = {
     "direction-terminal-or-helper": (
         DIRECTION_TERMINAL_OR_HELPER,
         "apply the project direction the caller supplies",
-        frozenset(f"{skill}/SKILL.md" for skill in DIRECTION_TERMINAL_OR_HELPER_SKILLS),
+        frozenset(
+            _direction_file(skill) for skill in DIRECTION_TERMINAL_OR_HELPER_SKILLS
+        ),
     ),
 }
 
@@ -691,8 +696,8 @@ def test_every_skill_carries_the_direction_or_says_why_not() -> None:
     )
     unnamed = [
         skill
-        for skill, reference in DIRECTION_REFERENCE.items()
-        if f"`{reference}`" not in shipped[f"{skill}/SKILL.md"]
+        for skill in sorted(DIRECTION_IN_REFERENCE)
+        if "`references/DIRECTION.md`" not in shipped[f"{skill}/SKILL.md"]
     ]
     assert (
         not unnamed

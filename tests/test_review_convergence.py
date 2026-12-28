@@ -71,8 +71,8 @@ def test_repair_history_survives_finding_and_commit_identity_changes(
     plugins: Path,
 ) -> None:
     executor = skill(plugins, "do")
-    assert "Count repairs by the promise they serve" in executor
-    assert "across finding IDs and commits" in executor
+    assert "Count repairs by the promise they serve" in flat(executor)
+    assert "across finding IDs and commits" in flat(executor)
     assert "two repairs on that promise have failed" in flat(executor)
     assert "ask first whether the promise is owed by the contract" in flat(executor)
     assert "whatever a commit message claims" in flat(executor)

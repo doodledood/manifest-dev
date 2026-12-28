@@ -1,4 +1,4 @@
-# ADR: do, done and escalate are outcome contracts, and the project's direction has one home
+# ADR: do, done and escalate are outcome contracts, and the project's direction is read once a session
 
 ## Status
 Accepted
@@ -12,16 +12,14 @@ The user, for giving every shipped skill the treatment `figure-out` got
 merged without them, part by part, once each part does its job at least as well as before.
 
 An agent under that delegation, in an unattended run, with no review, for the rest: the wording, what
-moved where, the shared file, the cases and the rules that judged them.
+moved where, the cases and the rules that judged them.
 
 ## Context
 `do/SKILL.md` had 5,539 words. A run that `auto` drives through `figure-out`, `define`, `do` and `done`
-read the same two blocks four times: what a project has set down binds, and what is the user's call.
-Each skill carried its own copy, since a shipped skill was meant to stand alone.
-
-That reason has weakened. Every skill of this plugin that carries the blocks already opens by reading a
-file of `ticket-up`, `references/AUTHORITY.md`, so none of them runs without its neighbours. What still
-holds is that `manifest-dev-tools` is a plugin of its own and cannot count on this one's files.
+read the same two blocks at every step: what a project has set down binds, and what is the user's call.
+Each skill carries its own copy because a shipped skill has to work when it is installed alone
+(`prompt-principles` → *Keep shipped skills standalone*). The copy stood in `SKILL.md`, so a run paid for
+it again whether or not the words were in front of it.
 
 ## Decision
 - **`do/SKILL.md` says what a run is for and what fails it,** in 3,509 words: what the Manifest binds,
@@ -30,9 +28,11 @@ holds is that `manifest-dev-tools` is a plugin of its own and cannot count on th
 - **What only some runs need loads on its condition:** `references/AMENDMENTS.md` when the Manifest has
   to change, `references/SAVED_GOAL.md` when a page or feature gets or changes its saved purpose,
   resuming in `references/LOG.md`.
-- **The direction block and the user's call have one home,** `ticket-up/references/DIRECTION.md`, beside
-  `AUTHORITY.md`. A skill reads it unless its text is in the context already, so a session that passes
-  through several skills reads it once. A summary of it does not count.
+- **The direction block and the user's call stand in a reference of each skill's own,**
+  `references/DIRECTION.md`. A skill reads it unless both blocks are in the context word for word, from
+  whichever skill, so a session that passes through several reads them once and each skill still works
+  alone. The role stays: `do` carries the block for skills that decide, `done` and `escalate` the one for
+  helpers, which gathers nothing again and asks nothing.
 - **What must hold before any reference could load stays in `SKILL.md`:** the goal block word for word,
   every limit on GitHub, and keeping private things out of what others can read.
 - **A judgment gate looks again only at what changed; a deterministic one runs again in full, once its
@@ -41,21 +41,20 @@ holds is that `manifest-dev-tools` is a plugin of its own and cannot count on th
 
 This keeps the reasons of earlier records and moves where they are met:
 - 20261206-every-call-and-finding-brings-the-projects-direction-to-bear: every skill that makes calls,
-  `done` among them, brings the project's direction to bear without being asked. It still does. That
-  each skill holds the text itself was the means.
+  `done` among them, brings the project's direction to bear without being asked. It still does. That the
+  words stand in `SKILL.md` was the means.
 - 20261225-role-scoped-direction-blocks-and-disclosed-saved-goals and
-  20261227-compress-standalone-direction-blocks-and-reconcile-babysit-pr-role: the three states of a
-  saved goal, and what may not reach others, are word for word as they were. `done` and `escalate` take
-  the block that `do` uses instead of the one for helpers, since they run in the same session.
+  20261227-compress-standalone-direction-blocks-and-reconcile-babysit-pr-role: the blocks, their roles,
+  the three states of a saved goal and what may not reach others are word for word as they were.
 - 20261227-single-contract-manifests-and-thin-do: the Manifest stays the one contract.
 
 ## Alternatives Considered
-- **Keep a copy in each skill:** each can be read alone. Not chosen: it was about a fifth of `do` and
-  half of `done` and `escalate`, paid again at every step of one session.
+- **Leave the copies in `SKILL.md`:** nothing can be missed. Not chosen: they were a sixth of `do` and
+  most of `done` and `escalate`, paid again at every step of one session.
+- **One shared file that all skills read:** no copies to keep alike. Tried, and dropped in review: a
+  skill installed alone would point at a file that is not there.
 - **Shorten the blocks:** less to read everywhere. Not chosen: a tighter form saved 5 to 9%, and each
   sentence holds a ruling.
-- **Let `do` carry the text and the others count on it:** no new file. Not chosen: a skill called alone
-  would run without it.
 
 ## Evidence
 Measured on 2026-12-28 on made-up projects, one model and one host, with the rules written before the
@@ -70,18 +69,18 @@ runs and the marking done by readers who did not know the side. The table is in
 - **Time shows nothing.** The new text took 10% less in total and more in 11 of the 17 cases, at one run
   a side on a busy machine.
 - **The first draft had lost or weakened 13 rules** that its author did not see. A reader who had not
-  written it found them by holding the old text beside the new one.
+  written it found them by holding the old text beside the new one, and a second one found five more in
+  the text that had passed the runs. The pull request accounts for every rule of the old text.
 
 ## Consequences
-- Positive: what a run owes stands on a few pages, and a rule about direction is changed in one place.
+- Positive: what a run owes stands on a few pages.
 - Negative: a rule behind a condition can be missed when the condition is misread. The cases above are
   there to catch it.
-- Negative: `ticket-up` is now needed by every skill that reads direction. It already was, for authority.
-- Neutral: the skills not named here keep their copies until they get the same treatment.
+- Neutral: the skills not named here keep the blocks in `SKILL.md` until they get the same treatment.
 
 ## Enforced by
-partly — `tests/test_shared_blocks.py` pins the blocks in the shared file word for word and that each
-skill named here loads it; `tests/test_goal_contract_blocks.py` pins the goal block. Whether a run reads
+partly — `tests/test_shared_blocks.py` pins the blocks word for word in each copy and that each skill
+named here loads its own; `tests/test_goal_contract_blocks.py` pins the goal block. Whether a run reads
 a reference when it should is behavior, held by the scenarios of `verification/recipes/do.md` when they
 are run.
 
@@ -91,7 +90,7 @@ A run misses a rule because its reference was not read, or `do/SKILL.md` passes 
 ## Source
 - The user's request in the session that asked for this change, and
   https://github.com/doodledood/manifest-dev/issues/591
-- Related: Amends 20261225-role-scoped-direction-blocks-and-disclosed-saved-goals,
-  20261227-compress-standalone-direction-blocks-and-reconcile-babysit-pr-role and
+- Related: Amends 20261225-role-scoped-direction-blocks-and-disclosed-saved-goals
+  and 20261227-compress-standalone-direction-blocks-and-reconcile-babysit-pr-role; extends
   20261228-figure-out-is-an-outcome-contract-and-the-rest-loads-when-needed; implements
   20261227-zero-how-outcome-contract-default-and-starter-agent-line-surfaces-v53

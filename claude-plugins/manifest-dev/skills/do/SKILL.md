@@ -28,7 +28,8 @@ lasts and makes the next change easier; how you get there is yours to change.
   Manifest immediately and require fresh generation through `define`; never translate or migrate one,
   or guess leave to weaken it.
 - **Know what may be decided, and by whom.** Read `../ticket-up/references/AUTHORITY.md`, and
-  `../ticket-up/references/DIRECTION.md` unless its text is in your context now. The person is away
+  `references/DIRECTION.md` unless both its blocks, *The project's direction* and *The user's call*, are
+  in your context word for word, from this skill or another. The person is away
   for the whole run, also in the skills you invoke: decide within your authority, and take a new
   message as steering. Every handoff carries this assignment, its authority, the retained decisions,
   the intent and the evidence in its own text.
@@ -67,16 +68,19 @@ lasts and makes the next change easier; how you get there is yours to change.
   the person with authority over it who chose the departure. No saved `## Goal` is edited, deleted or
   stripped of its mark to fit the change, and no `## What must hold` or `## Non-goals` line is
   weakened or deleted unless the authorized Outcome replaces it. No test is removed, skipped or
-  loosened to get to green. Two hard obligations that truly collide are a blocker for a person; go on
+  loosened to excuse a claim that is not met; one that asserts what the authorized Outcome replaces
+  changes with it, keeps the rest of its coverage, and is named in the report. Two hard obligations that truly collide are a blocker for a person; go on
   with the rest.
 - **A standard was read after the choice it should have made.** What a gate names, a skill or a
   document, is read before you build what it constrains, with its thresholds and exceptions.
-- **A broken Manifest premise is papered over.** Stop early and say so: amend a working claim,
-  escalate a hard one. Count repairs by the promise they serve, across finding IDs and commits. When
-  two repairs on that promise have failed, or two batches in a row on one area brought new faults in
-  what repairs added or grew the solution past the Manifest's shape and Appetite, ask first whether
-  the promise is owed by the contract, whatever a commit message claims, and whether a simpler shape
-  or a model of the states meets it better than one more layer. This waives no binding defect.
+- **A broken Manifest premise is papered over.** Stop early and say so: amend a working claim, and
+  treat a false hard premise as a blocker while you go on with the rest. Count repairs by the
+  promise they serve, across finding IDs and commits, and keep that promise, its source in the
+  contract and each try with its result in the log or your checkpoint notes. When two repairs on
+  that promise have failed, or two batches in a row on one area brought new faults in what repairs
+  added or grew the solution past the Manifest's shape and Appetite, ask first whether the promise
+  is owed by the contract, whatever a commit message claims, and whether a simpler shape or a model
+  of the states meets it better than one more layer. This waives no binding defect.
 - **Difficulty is reported as a blocker.** Blocked means that no authorized path is left: knowledge,
   access or authority you lack, or a change to the Outcome or a hard requirement. A gate is out of
   reach on evidence only: a measured limiter that every remaining option leaves in place, distinct
@@ -143,7 +147,7 @@ gate nor reopens a settled review.
   somebody retains, unless a gate depends on it; then it is a blocker.
 - **Before reporting completion, every check the project keeps across the whole tree passes** — lint,
   types, tests, build — whether or not the change touched what fails. A check that cannot run is a
-  failure to fix, and a failing one whose fix is gigantic is a blocker, never debt. Only a useless
+  failure to fix, and a failing one whose fix is gigantic is a blocker, never debt. A useless
   test may go, named in the pull request with why.
 
 Verify through the means the project names or keeps, and add a check the change needs in the project's
@@ -193,7 +197,7 @@ Read each when its condition comes to hold, before you act on it, and none befor
 
 | Reference | Loads when |
 |---|---|
-| `references/LOG.md` | before the log's first entry, unless `--no-log`; its *Resuming* section before resuming, log or not |
+| `references/LOG.md` | before the log's first entry and before resuming; with `--no-log`, its *Resuming* section before resuming |
 | `references/AMENDMENTS.md` | something in the Manifest must change, authorized steering changes it, or its hash is not the one you last read or wrote |
 | `references/VERIFICATION.md` | the Manifest gates a verification recipe; or the project keeps a harness (its context file names one, or names no way of verifying and one is on disk) and the work touches a path that a recipe covers, needs a part it lacks, cannot directly observe or diagnose what it touches, meets redundant or obsolete harness checks or stray scripts, or touches a path no recipe covers |
 | `references/HARVEST.md` | before the run reports, or opens or updates a pull request; and earlier, once it repairs a finding, fixes a defect, receives a correction or a reaction to a disposable draft, or touches a comment that explains a workaround or claims a constraint |

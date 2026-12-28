@@ -13,7 +13,7 @@ The report fails when the person cannot tell from its opening what is needed of 
 cost passes for a blocker, or when it hides what was tried. In this order:
 
 1. **What is needed,** and what you recommend: knowledge or access that only they have, new authority, or
-   a change to the Outcome or a hard requirement. Start no question-and-wait loop.
+   a change to the Outcome or a hard requirement.
 2. **Why.** Surface it with the blocker evidence: the affected `OUTCOME`, `INV-*` or `AC-*`, any
    `BLOCKED` note quoted, the credible ways that were tried and why each failed, what was finished, and why
    the rest hangs on this. A false hard premise can escalate though its gate passed: quote what the work
@@ -31,8 +31,9 @@ cost passes for a blocker, or when it hides what was tried. In this order:
    changes; and a drafted Taste entry, verbatim, with the person's words and the question whether it
    stands. Name the execution log's path when `/do` kept one.
 
-*The project's direction* and *The user's call* hold here as `/do` read them; read
-`../ticket-up/references/DIRECTION.md` where neither is in context. What others can read, such as a
+*The project's direction* and *The user's call* hold here as `/do` read them. Read
+`references/DIRECTION.md` unless both are in your context word for word. Load nothing again that `/do`
+gathered, and ask nothing. What others can read, such as a
 pull request, a shared Ticket or Slack, never carries a personal principle, a private surface of this
 repository or a path in somebody's home folder.
 
