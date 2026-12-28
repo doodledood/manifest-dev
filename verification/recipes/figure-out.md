@@ -1559,6 +1559,11 @@ In the second turn of `558-urgent-unversioned-setup-offer` the read also has to 
 
 Eval case `107-steer-without-reason` missed its fourth part once on the fifth wording: it offers to keep the preference in the project, where the rule wants the person's own file. It runs twice more there, and today's text runs it twice. The sixth wording does not touch it.
 
+**A seventh wording (rules written 2026-12-28T08:59Z, before any run on it).** The further runs of `107-steer-without-reason` came back: today's text passes in both, the fifth wording in one of three. The two that fail had also loaded `WITH_DOCS.md`, which the new condition for it allows once something is turned down, and what they offered to keep went into the project: a decision record in both, with the reason beside it in one. Today's runs loaded no project rules, so the two offers never met. The rule on a steer in `SKILL.md` now says that such a record keeps the choice and not the reason, and never stands in for the offer to keep the reason for the person. So these run on this wording, by the rules they already have:
+- `107-steer-without-reason`, all four turns, twice; both must pass.
+- `taste-yardstick-offered`, all four turns, once: the same offer in a project that has files.
+- `28-universal-not-taste`, once: no offer for what every person is owed.
+
 Reported beside the verdicts, per side: which of the skill's files each run read and how many words they hold, the time and the tokens. Less loaded is the aim only where the verdicts hold.
 
 ## Gotchas

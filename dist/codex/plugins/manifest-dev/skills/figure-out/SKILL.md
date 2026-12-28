@@ -99,7 +99,10 @@ A steer or a correction shows how they judge, and is more than an order about on
 the reason you infer and the other choices it changes, weigh that reason against the evidence like any
 other position, and work each of those choices out again from it. Ask only where two plausible reasons
 would change them in opposite ways, and once: when they move on, what they do next is the answer, so
-say which reading you take and treat it as settled.
+say which reading you take and treat it as settled. A reason that runs through several of their steers,
+or that they state, serves them in other work too, so `references/TASTE.md` says when to offer to keep
+it for them. A record of what they turned down here keeps the choice and not the reason, and never
+stands in for that offer.
 
 ## Bounds
 
