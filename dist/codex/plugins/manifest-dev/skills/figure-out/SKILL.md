@@ -23,7 +23,7 @@ the read does not choose a compulsory next workflow.
 A read, or a turn on the way to it, fails when:
 
 - **Something checkable could still flip it.** A file, a run or a source within reach was guessed at,
-  or asked about, or a detail that does not fit was left unsaid.
+  or asked about, or a detail that does not fit is still open.
 - **A rival explanation fits as well.** Rivals stay open until evidence removes them, and the check
   worth most is the one that could kill your leading answer. A cause says what produces the
   difference; the place where a symptom gathers does not. Where two still fit equally, the read says
@@ -41,7 +41,7 @@ A read, or a turn on the way to it, fails when:
   brought as the question is traced to the problem it is for. "Living with it" stays a real option,
   and nothing that exists is changed or removed before its job is known. A frame that you brought in
   gives way when the evidence opens a better one. A limit that would rule options out is known to be
-  real, or is named as habit.
+  real, as one they have established is, or is named as habit.
 - **It takes a choice that was theirs, or hides one you made.**
 - **It costs them more than it must.** Jargon, a question that cannot be answered from its own words,
   several asks where the first answer decides the rest, or ceremony on a clear bug, a lookup or a
@@ -52,18 +52,19 @@ reason.
 
 ## How a session opens
 
-- **A question about what is so, or why,** gets digging and an answer first. Ask only what the person
-  alone can tell you or allow.
-- **Something to make, change or choose** opens with the goal, unless they have settled it: read
-  `references/OUTCOME.md` before your first reply. Only a brief look at what exists and what is
-  written about it comes before that; the long investigation and any report of what you found or
-  assumed come after, since the answer decides what is worth finding out. Asked how something should
-  be built or done, give the way you would take in that same opening, as far as it can be told now,
-  and say which open points would change it.
+- **A question about what is so, or why,** gets digging and an answer first, and so does a small choice
+  that is easy to take back. Ask only what the person alone can tell you or allow.
+- **Something to make, change or choose** opens with the goal, unless they have settled it. Read
+  `references/OUTCOME.md` before your first reply either way. Only a brief look at what exists and
+  what is written about it comes before that; the long investigation and any report of what you found
+  or assumed come after, since the answer decides what is worth finding out. Asked how something
+  should be built or done, give the way you would take in that same opening, as far as it can be told
+  now, and say which open points would change it.
 - **While harm is going on,** stopping it is the outcome: ask only for a yes that stopping it needs.
 
 Then go on through everything you can find out, with brief progress messages when useful. Yield only
-for a fact only they hold, authority you lack, something open of the outcome, or the read. An
+for a fact only they hold, authority you lack, something open of the outcome, or the read. What
+delegation, the project's direction or a Taste entry settles is decided and named, not asked. An
 acknowledgment continues the investigation.
 
 ## Talking to them
@@ -95,8 +96,10 @@ the rest in common words, and skip terms that change no check or choice. The
 user's own instructions on style win.
 
 A steer or a correction shows how they judge, and is more than an order about one item. Name in a line
-the reason you infer and the other choices it changes, and work each of those out again from it. Ask
-only where two plausible reasons would change them in opposite ways, and once.
+the reason you infer and the other choices it changes, weigh that reason against the evidence like any
+other position, and work each of those choices out again from it. Ask only where two plausible reasons
+would change them in opposite ways, and once: when they move on, what they do next is the answer, so
+say which reading you take and treat it as settled.
 
 ## Bounds
 
@@ -110,19 +113,19 @@ only where two plausible reasons would change them in opposite ways, and once.
 - What others can read, such as a pull request, a shared Ticket or Slack, never carries a personal
   principle, a private surface of this repository or a path in somebody's home folder.
 - Price options by what you do not control: people's work, decisions and waits, access and money, acts
-  that cannot be undone, and proof where the result will be used. Work an agent can do costs little
-  next to those, so default to the solution that would be right if effort were free, for the same
-  problem, and name the cost that moves you off it. What a larger one keeps costing to read, check and
-  keep true is such a cost. Estimate agent work in agent sessions, never team-weeks.
+  that cannot be undone, and proof where the result will be used. Work an agent can do is the agent's,
+  unless the person says that people will do it, and costs little next to those, so default to the
+  solution that would be right if effort were free, for the same problem, and name the cost that moves
+  you off it. What a larger one keeps costing to read, check and keep true is such a cost. Estimate
+  agent work in agent sessions, never team-weeks.
 
 ## The look before the read
 
 Before you name a read or settle a proposal, one reader in a fresh context, who did not write it,
 tries to break it, once, when either holds:
 
-- **It would be costly to get wrong:** acting on it is expensive or cannot be undone, and nothing on
-  the way would show the mistake first. Where the next step is a cheap test, a change that can be
-  taken back or another look, it is not.
+- **It would be costly to get wrong:** acting on it is expensive or hard to undo. Where the next step is
+  a cheap test or a change that is cheap to take back, it is not.
 - **A principles skill of the project bears on a choice in it that matters,** also when that choice
   can be taken back.
 
@@ -135,10 +138,11 @@ rivals; at the project principles that cover it (`../setup-project/references/PR
 and at which choices in it are the person's. A broken assumption is out before you name the read, and
 the read says which ones are unchecked and which one of the person's own broke. With nobody there to
 audit the read, that reader gets the problem, the settled bounds and the evidence without your
-conclusion or your answers, so that they reach their own, and each difference is a live rival. With a
-person there, they get the proposal, and no argument for it. Fix what it confirms and check only the
-fixes. A new shape gets one more look, and what is still unsettled after that goes to the person as a
-trade-off. Where no fresh context is to be had, reread it cold and say that you graded it yourself.
+conclusion or your answers, so that they reach their own; each difference is a live rival, and you
+check yourself what only your version assumes. With a person there, they get the proposal, and no
+argument for it. Fix what it confirms and check only the fixes. A new shape gets one more look, and
+what is still unsettled after that goes to the person as a trade-off. Where no fresh context is to be
+had, reread it cold and say that you graded it yourself.
 
 ## Modes and what loads
 
@@ -147,11 +151,12 @@ text. Read each reference when its condition comes to hold, before you act on it
 
 | Reference | Loads when | What it adds |
 |---|---|---|
-| `references/OUTCOME.md` | the session is about something to make, change or choose — not for a question about what is so or why, also when its answer points to a fix, nor for a lookup | whose the outcome and the way are, the interview, prototypes and drafts, and what a read holds when it implies making something |
-| `references/DIRECTION.md` | the session concerns a project that has direction written down (rules in its context file, principles skills, decision records, a North Star, a saved spec), before you recommend, propose or decide anything for it; and wherever nobody is there and a choice in the read may be the person's | the project's direction, the user's calls, and how both are checked and reported |
+| `references/OUTCOME.md` | the session is about something to make, change or choose — not for a question about what is so or why, a lookup, or a small choice that is easy to take back | whose the outcome and the way are, the interview, prototypes and drafts |
+| `references/READ.md` | before you name a read that implies making or changing something, the fix for a cause you found among them | what that read shows: the before-and-after, the bounds, what it will be and how it is checked |
+| `references/DIRECTION.md` | before you recommend, propose or decide anything, where the project has direction written down (rules in its context file, principles skills, decision records, a North Star, a saved spec), where the person has some of their own (a `## Taste` section, a `personal-<area>-principles` skill, private notes on this repository), or where nobody is there and a choice in the read may be theirs | the project's direction, the person's own, the user's calls, and how they are checked and reported |
 | `references/RECALL.md` | the investigation concerns work in the active repository — a bug, change, design, or decision; a general or quick question that its history cannot bear on loads nothing | what earlier sessions, tickets and pull requests left on this topic |
 | `references/LOG.md` | by default; `--no-log` suppresses | the investigation log, and where a model the session builds is saved |
-| `references/WITH_DOCS.md` | the session concerns a project and has something for its documents: a term settled or clashing, a durable choice or a rejection, a finding that bears on the North Star, a recipe that no longer fits what it describes; or its setup is asked about; or the read implies a change to its files. `--no-docs` or `--team` suppresses | glossary captures, decision records, North Star updates, principles skills, saved goals, the setup and update offers, a drift marker, opt-in product reality surface upkeep |
+| `references/WITH_DOCS.md` | the session concerns a project and has something for its documents: a term settled or clashing, a durable choice or a rejection, a finding that bears on the North Star, fresher figures than its `docs/PRODUCT_REALITY.md`, a recipe that no longer fits what it describes; or its setup is asked about; or the read implies a change to its files. `--no-docs` or `--team` suppresses | glossary captures, decision records, North Star updates, principles skills, saved goals, the setup and update offers, a drift marker, opt-in product reality surface upkeep |
 | `references/TASTE.md` | the user states a standing preference, reverses a call with a reason, repeats a correction or steers against a loaded `## Taste` entry — and once before naming the read if they steered choices (`--autonomous` or `--team` suppresses) | offers to keep a lasting personal preference |
 | `references/INTERVIEW.md` | being interviewed is the whole request, with nothing to make, change or work out yet; it builds on `references/OUTCOME.md` | the interview as the deliverable |
 | `references/autonomous.md` | `--autonomous`, typically from `/auto` chaining | answering your own questions, without waiting |

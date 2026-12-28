@@ -1,9 +1,11 @@
-# Deciding with a project's direction
+# Deciding by what people have set down
 
-Look first for `~/.manifest-dev/projects/<repo-key>/mode.md`, the repository's recorded mode, as
-`../../setup-project/references/PRIVATE_SURFACES.md` resolves it. Then read the project's glossary
-(`CONTEXT.md`) and its `NORTH_STAR.md`, where they exist and are not in context yet. `--no-docs` and
-`--team` stop writes to project documents, not this reading.
+In a project, look first for `~/.manifest-dev/projects/<repo-key>/mode.md`, the repository's recorded
+mode, as `../../setup-project/references/PRIVATE_SURFACES.md` resolves it. Then read its
+`NORTH_STAR.md` and, unless `--no-docs` is set, its glossary (`CONTEXT.md`, or the one that
+`CONTEXT-MAP.md` names for this part of it), where they exist and are not in context yet. `--no-docs`
+and `--team` stop writes to project documents, not the reading of its direction. With no project,
+*The user's call* below is what applies.
 
 **The project's direction.** What the project's people set down outranks this skill's defaults:
 context-file rules, the principles skills it points to, decision records, the North Star, and any

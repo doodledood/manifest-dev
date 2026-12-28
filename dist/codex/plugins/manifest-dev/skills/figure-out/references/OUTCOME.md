@@ -108,7 +108,8 @@ nothing new, the interview is over. It is over too when they leave the rest to y
 ahead after your first question: take your recommendations, say so, and drop nothing they asked for.
 Leaving one question to you settles only that one.
 
-Those questions go out as `SKILL.md` → *Talking to them* says. A plain fault with one cause, a factual
+Those questions go out as `SKILL.md` → *Talking to them* says: the ones that need none of each other's
+answers together, the rest in later rounds. A plain fault with one cause, a factual
 lookup, an aim that is already settled (such as a play-back they confirmed) and harm that is going on
 get no interview, nor its closing question. With nobody there (`--autonomous`), you answer the closing
 question yourself as `references/autonomous.md` says, and what they required stays hard. Where a
@@ -123,26 +124,8 @@ and do not read it on a bug fix, a wording or spacing tweak, a refactor, a dispo
 throwaway work, a session with no project, or a project with nothing people use; never backfill
 untouched pages or features.
 
-## What the read holds when it implies making something
+## What you propose
 
-- **A before-and-after, right after the conclusion line** and ahead of its confidence and evidence: one
-  line naming a task of the person it is for, then a table with a Before row and an After row, each
-  saying, from that person's side, what they do and what they get or notice. Where the read leaves a choice
-  between options open, give each option its own After row. Each After row claims only what the read
-  supports: it explains, never sells or proves. Mark an example made up to illustrate as one.
-- **The settled bounds and what is assumed.** Where material bounds were settled, something was
-  ruled out, or an assumption it leans on is still unchecked, a compact `Assumptions & bounds` block
-  follows (after any reported decision records and user's calls), with the settled apart from the
-  assumed, and each `Not owed / out of bounds` line with who ruled it or what shows it. No block where
-  there is nothing to put in it.
-- **Exactly what it will be and how it will be checked.** In a project, the check takes the way that
-  the verification bullet of the context file's project-surfaces section names: its verification harness, its one
-  command for checking a result, with a recipe per feature, skill, document walk,
-  eval suite, and one for the checks run across the whole tree, whose `list` is where a report or a change is placed first; or the
-  project's own commands and steps; or, with no bullet, the verification assets the
-  project keeps (a harness among them counts as chosen, and the read suggests recording its
-  bullet), never a harness the project did not choose. A touched check that is broken or not fit to
-  trust is repaired as part of the work. With no project, it is a check this session can run or read.
 - **Only what earns its place.** Each requirement, component or step does a job that the result needs.
   Where an unspoken operating bound would add major machinery, or decides whether a rule applies,
   settle that bound first and design inside it.
@@ -152,8 +135,6 @@ untouched pages or features.
 - **What each use needs.** It is for someone: whoever the project's North Star names, or whom you find
   out, at the moment this artifact serves. Take their seat and go through every use they would make of
   it, the rare ones too. What a use needs and the proposal lacks is a gap.
-
-A read that implies making nothing carries none of these.
 
 ## Drafts
 

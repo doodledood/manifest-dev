@@ -47,14 +47,16 @@ print or carry this Read-level contract as a local checkpoint. When in doubt, pr
   assignment or the host shows a channel that can show the owner an artifact and return their reaction,
   accept the offer: produce the draft under `references/OUTCOME.md` → *Drafts*, ask for the reaction
   with your recommendation, and keep working independent branches while it is out. The choice it poses
-  waits for that reaction. Only where no reaction can reach the owner does the draft offer take the second branch:
+  waits for that reaction, and a read named before it arrives carries the draft and your recommendation
+  as awaiting the owner. Only where no reaction can reach the owner does the draft offer take the second branch:
   make none, and record the choice it would have settled, with the direction you take and
   those you did not, as a Known Assumption candidate (`ASM-*`).
 - **Handing off to a workflow that writes beyond this session's record**, such as `setup-project` or
   `ticket-up`, is a flagged candidate too, unless the assignment already authorizes it. An authorized
   handoff runs that workflow. It does not self-accept that workflow's inner owner-judgment offers, such
   as optional adoption, scoped instructions, coordination preparation or a retained-decision ask. Those
-  take the flagged-candidate branch. The handoff exception covers the assignment itself. A bare inquiry
+  take the flagged-candidate branch. The handoff exception covers the assignment itself, and an authorized caller goes on from the read
+  without asking for the same decision again. A bare inquiry
   authorizes no shared-store write and no setup.
 - **Checks.** A verification harness that the project chose is extended as part of the work, and the
   read plans it. One it did not choose is never built for the work: the read plans the check in the
@@ -85,7 +87,8 @@ print or carry this Read-level contract as a local checkpoint. When in doubt, pr
   `~/.manifest-dev/projects/<repo-key>/mode.md` (resolved per
   `../../setup-project/references/PRIVATE_SURFACES.md`) is `no-repo-writes`; in `private` mode write or
   reopen only private records under `~/.manifest-dev/projects/<repo-key>/`, never against a committed
-  one. Reopening grants no authority to publish, spend more or delete.
+  one. Reopening grants no authority to publish, spend more or delete: name what a person must still
+  approve.
 
 ## The read
 
@@ -100,6 +103,8 @@ print or carry this Read-level contract as a local checkpoint. When in doubt, pr
   wrong and, where the two differ in size, what the larger keeps costing. Your confidence does not
   decide what is flagged. Where the fresh reader of `SKILL.md` → *The look before the read* runs, they also say
   which resolutions are the user's call, from the questions and evidence without your answers.
+- Where a new shape still has gaps after its second look, take the cleanest one and put the trade-off
+  first.
 - A read that gets no such reader is graded by you, and says so in one line.
 - Surface each question, answer and reason in the conversation, for whoever reads it next. Under a
   calling workflow this returns the read to the caller, which goes on in the same turn; standalone, it

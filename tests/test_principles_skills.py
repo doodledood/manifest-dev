@@ -646,11 +646,13 @@ def test_figure_out_has_a_read_checked_once_and_waives_no_principle() -> None:
             "Fix what it confirms and check only the fixes.",
             "A new shape gets one more look, and what is still unsettled after that goes to the person as a trade-off.",
             "reread it cold and say that you graded it yourself",
-            "Where the next step is a cheap test, a change that can be taken back or another look, it is not.",
+            "acting on it is expensive or hard to undo. Where the next step is a cheap test or a change that is cheap to take back, it is not.",
             "A lookup, a draft and a small, local call that is easy to reverse get neither.",
         ),
         ("references", "OUTCOME.md"): (
             "Where an unspoken operating bound would add major machinery, or decides whether a rule applies, settle that bound first and design inside it.",
+        ),
+        ("references", "READ.md"): (
             "a compact `Assumptions & bounds` block follows",
             "No block where there is nothing to put in it.",
         ),

@@ -28,6 +28,7 @@ SKILLS = (
     / "skills"
 )
 OUTCOME = SKILLS / "figure-out" / "references" / "OUTCOME.md"
+READ = SKILLS / "figure-out" / "references" / "READ.md"
 AUTONOMOUS = SKILLS / "figure-out" / "references" / "autonomous.md"
 DRAFT = SKILLS / "figure-out" / "references" / "DRAFT.md"
 DEFINE = SKILLS / "define" / "references" / "MANIFEST.md"
@@ -87,12 +88,7 @@ def test_the_design_step_runs_no_review_loop_on_a_draft() -> None:
 
 
 def test_a_check_met_by_the_work_is_repaired_and_a_draft_has_none() -> None:
-    read = flat(
-        section(
-            OUTCOME.read_text(encoding="utf-8"),
-            "What the read holds when it implies making something",
-        )
-    )
+    read = flat(READ.read_text(encoding="utf-8"))
     assert "repaired as part of the work" in read
     assert "draft" not in read, "a draft carries none of what the read must hold"
 

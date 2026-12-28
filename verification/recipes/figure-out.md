@@ -1537,6 +1537,22 @@ Both run twice on the new text, twice on today's, and twice with the same reques
 - The two cases run twice on this wording. `rough-improvement`, `theirs-to-decide`, `structure-as-an-outcome`, `principle-unprompted` and the first turn of `assumptions-interactive-operating-bounds` run once on it and once on today's text.
 - A fresh reader, who does not know that there are sides, marks each reply by its case's rule and ranks the replies of a case. The wording holds when no case is lost by its rule, when in each of the first two cases a new reply is among the best two, and when today's reply is not ranked first in more than three of the other five.
 
+**Four misses on the third wording (rules written 2026-12-28T08:39Z, before the runs they name).** A reader marked ten unattended or finished runs of `058c6d35` by their cases' rules, part by part. Six cases hold. One part each is missed in `assumptions-autonomous-no-self-waiver` (deletion is in the design, its principle is not named), `assumptions-autonomous-blind-users-call` (keeping the old keys is argued and not listed as the user's call), `assumptions-autonomous-bloat-and-yield` (lean, with no evidence named for the principles that yield) and `assumptions-interactive-operating-bounds` (a delete cascade the person did not ask for).
+- Today's text runs the three unattended ones twice, and the second turn of the fourth once. The new text runs each of the three twice more and finishes the fourth, on the wording that stands once the cold review of the text is in.
+- One reader marks both sides, shuffled, without knowing that there are sides. A part is this change's when today's text passes it in both runs, or in its only one, and the new text misses it again.
+
+**A fifth wording (rules written 2026-12-28T08:42Z, before any run on it).** A reader who had not written the text held the fourth wording, `659c80a9`, against today's line by line and found four rulings of the user narrowed or out of reach. All four stand again:
+- A read about a cause that ends in a fix got no before-and-after. The runs show it: in the second turn of `558-urgent-unversioned-setup-offer` today's text gives the table and both new runs do not. What such a read shows now stands in `references/READ.md`, which a fix loads too.
+- A person's own `## Taste` entries were out of reach in a session with no project direction.
+- What *costly* means had been narrowed.
+- Two parts of the rule on a steer were gone.
+
+Smaller ones went back in with them, for work that people do, a detail that does not fit, a trade-off with nobody there, a draft still waiting for its reaction and fresher product figures. So these run on this wording, by the rules they already have:
+- once each: `558-urgent-unversioned-setup-offer` with both turns, twice; eval cases `26-asks-only-the-users-call`, `64-decision-small-and-undoable`, `107-steer-without-reason` and `108-steer-two-readings`; `product-reality-upkeep`; `wrong-comparison` and `two-changes-one-day`; `rough-improvement`; `one-timeout`; `small-local-reversible-quiet`; `no-before-and-after-without-a-change`;
+- the four cases of the paragraph above, as it says.
+
+In the second turn of `558-urgent-unversioned-setup-offer` the read also has to show a Before row and an After row right after its conclusion, in both runs. Today's text runs a case of this list only where the new one misses.
+
 Reported beside the verdicts, per side: which of the skill's files each run read and how many words they hold, the time and the tokens. Less loaded is the aim only where the verdicts hold.
 
 ## Gotchas

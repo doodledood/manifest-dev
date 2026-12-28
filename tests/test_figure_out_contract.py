@@ -64,6 +64,10 @@ def test_every_reference_the_core_loads_has_a_condition() -> None:
         "Several reports of one observation count once.",
         "this is investigation, never execution",
         "gets digging and an answer first",
+        # A fix needs its before-and-after as much as a feature does; the read of a cause lost it once.
+        "the fix for a cause you found among them",
+        "when they move on, what they do next is the answer",
+        "where the person has some of their own (a `## Taste` section",
     ],
 )
 def test_the_core_keeps_what_the_skill_is_for(bar: str) -> None:
