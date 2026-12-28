@@ -27,7 +27,8 @@ SKILLS = (
     / "manifest-dev"
     / "skills"
 )
-FIGURE_OUT = SKILLS / "figure-out" / "SKILL.md"
+OUTCOME = SKILLS / "figure-out" / "references" / "OUTCOME.md"
+READ = SKILLS / "figure-out" / "references" / "READ.md"
 AUTONOMOUS = SKILLS / "figure-out" / "references" / "autonomous.md"
 DRAFT = SKILLS / "figure-out" / "references" / "DRAFT.md"
 DEFINE = SKILLS / "define" / "references" / "MANIFEST.md"
@@ -38,15 +39,13 @@ DO_TASTE = SKILLS / "do" / "references" / "TASTE_ON_REVERSAL.md"
 HARVEST = SKILLS / "do" / "references" / "HARVEST.md"
 
 
-def _bullet(text: str, opening: str) -> str:
-    """The figure-out spine bullet that opens with `opening`, up to the next bullet."""
-    start = text.index(f"- {opening}")
-    end = text.find(" - ", start + 2)
-    return text[start:] if end == -1 else text[start:end]
+def _drafts() -> str:
+    """The draft rules, which figure-out keeps with everything else about making something."""
+    return flat(section(OUTCOME.read_text(encoding="utf-8"), "Drafts"))
 
 
-def test_the_draft_bullet_states_its_purpose_and_that_nothing_checks_it() -> None:
-    draft = _bullet(_flat(FIGURE_OUT), "When something is to be made, offer to render")
+def test_the_draft_rules_state_their_purpose_and_that_nothing_checks_it() -> None:
+    draft = _drafts()
     assert "a way for the user to judge what they cannot put into words" in draft
     assert (
         "draws out criteria they cannot state and agrees a general direction" in draft
@@ -63,15 +62,15 @@ def test_the_draft_bullet_states_its_purpose_and_that_nothing_checks_it() -> Non
     assert "The user's reaction is its only check." in draft
 
 
-def test_the_draft_bullet_bounds_the_time_and_says_what_to_cut() -> None:
-    draft = _bullet(_flat(FIGURE_OUT), "When something is to be made, offer to render")
+def test_the_draft_rules_bound_the_time_and_says_what_to_cut() -> None:
+    draft = _drafts()
     assert "within about 15 minutes of agent working time" in draft
     assert "keep each iteration to minutes" in draft
     assert "cut it down to the question being judged rather than show it late" in draft
     assert "one standalone throwaway file with fake data" in draft
     assert "the draft is done" in draft
     assert "changes again only when the user asks" in draft
-    # The draft bullet sends a run to the draft mechanics before the first draft.
+    # The draft rules send a run to the draft mechanics before the first draft.
     assert "Before making the first draft, read `references/DRAFT.md`" in draft
     # A settled variant is the direction, so no line may read as refining it after.
     mechanics = _flat(DRAFT)
@@ -88,15 +87,10 @@ def test_the_design_step_runs_no_review_loop_on_a_draft() -> None:
     assert "no review skill, no instrument, no second pass" not in draft
 
 
-def test_the_verification_bullet_excludes_a_draft() -> None:
-    check = _bullet(
-        _flat(FIGURE_OUT), "When the read implies making something, state exactly"
-    )
-    assert "repaired as part of the work" in check
-    assert (
-        "None of this applies to a disposable draft (next bullet), which nothing checks."
-        in check
-    )
+def test_a_check_met_by_the_work_is_repaired_and_a_draft_has_none() -> None:
+    read = flat(READ.read_text(encoding="utf-8"))
+    assert "repaired as part of the work" in read
+    assert "draft" not in read, "a draft carries none of what the read must hold"
 
 
 def test_autonomous_mode_shows_a_draft_to_an_owner_it_can_reach() -> None:
@@ -105,7 +99,10 @@ def test_autonomous_mode_shows_a_draft_to_an_owner_it_can_reach() -> None:
         "a channel that can show the owner an artifact and return their reaction"
         in text
     )
-    assert "accept the offer: produce the draft under `SKILL.md`'s draft rules" in text
+    assert (
+        "accept the offer: produce the draft under `references/OUTCOME.md` → *Drafts*"
+        in text
+    )
     assert "keep working independent branches while it is out" in text
     assert (
         "Only where no reaction can reach the owner does the draft offer take the second branch"

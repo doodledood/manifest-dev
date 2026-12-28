@@ -59,8 +59,8 @@ def test_autonomous_reopen_writes_no_record_under_no_docs_or_team() -> None:
 
 
 def test_saved_goals_write_nothing_under_no_docs_team_or_interview_only() -> None:
-    skill_text = flat((REFERENCES.parent / "SKILL.md").read_text(encoding="utf-8"))
-    assert "`references/SAVED_GOAL.md`" in skill_text
+    outcome_text = flat((REFERENCES / "OUTCOME.md").read_text(encoding="utf-8"))
+    assert "`references/SAVED_GOAL.md`" in outcome_text
     saved_goal_text = flat((REFERENCES / "SAVED_GOAL.md").read_text(encoding="utf-8"))
     assert (
         "with zero repository writes under `--no-docs`, `--team`, interview-only mode,"

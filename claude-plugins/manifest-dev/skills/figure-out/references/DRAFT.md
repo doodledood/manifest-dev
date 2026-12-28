@@ -1,7 +1,7 @@
 # Making a draft
 
-How to make the disposable draft or the prototypes `SKILL.md` speaks of. Its draft rules there still
-hold: nothing checks the draft, the time bound, the default form, and when the draft is done.
+How to make the disposable draft or the prototypes `references/OUTCOME.md` speaks of. Its draft rules
+still hold: nothing checks the draft, the time bound, the default form, and when the draft is done.
 
 Before the first draft, settle what that person came to do and what the user would reject the
 artifact over, asking what the conversation has not answered: a draft made before that gets polished
@@ -16,7 +16,7 @@ things live and how the person moves through it follow from the idea.
 
 Show the draft as soon as the current idea can be judged. Of variants built on guesses, say which
 guess each tests and which you would take, and ask what is wrong with them for the people they
-serve before which they take. Let the reaction, read against the outcome as `SKILL.md`
+serve before which they take. Let the reaction, read against the outcome as `references/OUTCOME.md`
 says, choose what changes in the next iteration. Leave details until the direction is settled,
 unless the user asks to explore them now.
 

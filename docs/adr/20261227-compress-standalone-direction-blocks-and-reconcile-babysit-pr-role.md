@@ -1,7 +1,7 @@
 # ADR: Compress standalone direction blocks across 21 skills and reconcile babysit-pr's direction role
 
 ## Status
-Accepted
+Accepted; amended by 20261228-figure-out-is-an-outcome-contract-and-the-rest-loads-when-needed: `figure-out` carries its block in `references/DIRECTION.md` instead of `SKILL.md`, word for word
 
 ## Area
 Project context

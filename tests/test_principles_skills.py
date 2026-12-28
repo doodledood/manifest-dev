@@ -160,7 +160,7 @@ def test_a_principle_holds_unless_the_person_chose_the_departure() -> None:
     assert "the principle holds unless the" in flat(METHOD.read_text(encoding="utf-8"))
     for path in (
         METHOD,
-        SKILLS / "figure-out" / "SKILL.md",
+        SKILLS / "figure-out" / "references" / "DIRECTION.md",
         SKILLS / "define" / "SKILL.md",
     ):
         text = flat(path.read_text(encoding="utf-8"))
@@ -623,47 +623,54 @@ def _codex_skill(plugin: str, *parts: str) -> Path:
     return ROOT / "dist" / "codex" / "plugins" / plugin / "skills" / Path(*parts)
 
 
-def test_figure_out_bounds_cold_principles_critique_with_exemptions_and_exit() -> None:
-    """figure-out settles unspoken operating bounds early, unifies its pre-read cold check
-    (assumptions, covering principles, conclusion-stripped re-derivation, and answer-stripped
-    user's-call classification) into one fresh-context pass with split exemptions, blocks
-    unattended principle self-waiver, emits a conditional Assumptions & bounds block, and keeps
-    single-reshape exit, collision stop, and personal-principles silent yield intact.
+def test_figure_out_has_a_read_checked_once_and_waives_no_principle() -> None:
+    """A read that would be costly to get wrong, or that a project principle bears on, gets one look
+    by somebody who did not write it, with a bounded end and nothing for small calls; no covering principle is waived in silence; and the
+    bounds a read rests on are shown.
 
     Holds docs/adr/20261215-bounded-cold-principles-critique-and-checkable-gates-surfaces-v40.md,
     docs/adr/20261217-starter-principles-coherence-triggers-and-method-cleanup-surfaces-v43.md,
     docs/adr/20261221-figure-out-attacks-unspoken-assumptions-and-records-operating-bounds.md,
-    and docs/adr/20261227-simplify-figure-out-to-root-outcomes-unified-cold-check-and-lazy-docs.md.
+    docs/adr/20261224-match-decision-rule-to-payoff-shape-and-tighten-figure-out-assumptions-surfaces-v50.md,
+    docs/adr/20261227-simplify-figure-out-to-root-outcomes-unified-cold-check-and-lazy-docs.md
+    and docs/adr/20261228-figure-out-is-an-outcome-contract-and-the-rest-loads-when-needed.md.
     """
-    for path in (
-        SKILLS / "figure-out" / "SKILL.md",
-        _codex_skill("manifest-dev", "figure-out", "SKILL.md"),
-    ):
-        text = flat(path.read_text(encoding="utf-8"))
-        where = path.relative_to(ROOT)
-        for clause in (
-            "if unspoken operating bounds or obligations would add major machinery or trigger a rule or gate, settle that envelope as a parent crux before designing (never assuming heavy defaults or dumping a checklist) and design inside it rather than importing machinery for unmet rule conditions.",
-            "add a compact `Assumptions & bounds` block after the before-and-after (and any reported decision records and user's calls): separate those settled bounds and exclusions (citing user ruling or verified yield evidence; never letting an unattended inferred exclusion waive a covering principle) from unverified assumptions outside user's calls, skipping verified facts already in the read and empty routine blocks. A read that implies making nothing carries neither.",
-            "Before presenting or settling any substantive, principle-bearing, or load-bearing proposal, decision, plan, or read — attended or unattended — test it so self-anchoring cannot hide a flaw",
-            "Skip completely on small, local, reversible calls, factual lookups, and disposable reaction drafts.",
-            "Sessions with no project (see *Modes and what loads*) skip project-principles checking and skip the fresh-context spawn on cheap-to-reverse reads, while load-bearing reads still run the unified cold fresh-context check even with no project.",
-            "without a self-graded label in attended runs; `--autonomous` follows `references/autonomous.md`'s one-line self-graded disclosure on cheap-to-reverse reads",
-            "run **one** unified cold check in a fresh context that did not author it (never stacking separate redundant fresh-context passes or re-running re-derivation after the check settles)",
-            "**Load-bearing / `--autonomous` blind path**",
-            "never your conclusion, drafted proposal, or chosen answers",
-            "**Interactive concrete-proposal path**",
-            "state that the check was self-graded",
-            "When two loaded principles genuinely collide and no shape satisfies both — whether evident before drafting a concrete proposal or surfaced by the check — stop iterating without spending a fresh critique on an unwritten proposal and surface the trade-off naming both lines",
-            "while never letting an unattended inferred exclusion waive a covering project principle whose conditions hold without verified yield evidence",
-            "checking only the revised parts against their findings and then stopping",
-            "only a structural reshape introducing a shape no cold look has seen gets one further cold look on the same path",
-            "if structural gaps or departures still remain afterward instead of settling cleanly into local fixes, stop reshaping and surface the competing shapes and unresolved trade-offs",
-            "personal principle disagreeing with a repository rule yields silently rather than becoming a conflict",
+    clauses = {
+        ("SKILL.md",): (
+            "one reader in a fresh context, who did not write it, tries to break it, once, when either holds",
+            "A principles skill of the project bears on a choice in it that matters,** also when that choice can be taken back.",
+            "beneath the goals and beneath your own recommendation and test too",
+            "say of each assumption whether it stands, holds more narrowly, is unchecked or is broken",
+            "A broken assumption is out before you name the read",
+            "without your conclusion or your answers, so that they reach their own",
+            "Fix what it confirms and check only the fixes.",
+            "A new shape gets one more look, and what is still unsettled after that goes to the person as a trade-off.",
+            "reread it cold and say that you graded it yourself",
+            "acting on it is expensive or hard to undo. Where the next step is a cheap test or a change that is cheap to take back, it is not.",
+            "A lookup, a draft and a small, local call that is easy to reverse get neither.",
+        ),
+        ("references", "OUTCOME.md"): (
+            "Where an unspoken operating bound would add major machinery, or decides whether a rule applies, settle that bound first and design inside it.",
+        ),
+        ("references", "READ.md"): (
+            "a compact `Assumptions & bounds` block follows",
+            "No block where there is nothing to put in it.",
+        ),
+        ("references", "DIRECTION.md"): (
+            "Never waive one silently: an exclusion you inferred with nobody there waives nothing without evidence that its yield holds",
+            "machinery that a rule asks for only under conditions the case does not meet stays out",
+            "A personal principle that disagrees with a repository rule yields silently.",
+            "Where two principles collide and no shape satisfies both, stop and show the trade-off, naming both lines and what each option gives up.",
+        ),
+    }
+    for parts, wanted in clauses.items():
+        for path in (
+            SKILLS.joinpath("figure-out", *parts),
+            _codex_skill("manifest-dev", "figure-out", *parts),
         ):
-            assert clause in text, f"{where} lost {clause!r}"
-        assert "projectless sessions" not in text, where
-        assert "until a check finds none" not in text, where
-        assert "until none remain" not in text, where
+            text = flat(path.read_text(encoding="utf-8"))
+            for clause in wanted:
+                assert clause in text, f"{path.relative_to(ROOT)} lost {clause!r}"
 
 
 def test_define_and_review_bind_task_principles_and_audit_shape_without_loops() -> None:
@@ -946,8 +953,10 @@ def test_v50_payoff_shape_starter_and_figure_out_tightenings_are_pinned() -> Non
     ):
         text = flat(path.read_text(encoding="utf-8"))
         for clause in (
-            "An option the person picked from your own opening framing is a provisional starting point, not an established constraint — when later evidence or a cleaner payoff shape opens a better frame, surface the re-frame rather than staying locked inside your earlier menu.",
-            "Include assumptions inside your own proposed recommendation or validation test, check cheap live ground truth for external, runtime, or document claims instead of trusting prior docs or summaries at face value (treating doc claims about live state as unverified premises), and in the critique classify each load-bearing assumption as standing, narrowed, unverified, or broken — dropping broken premises before naming the read, recording the breakdown in the log when kept, and surfacing in the read only the surviving unverified or narrowed assumptions plus any broken premise the user's framing relied on without repeating verified facts.",
+            "A frame that you brought in gives way when the evidence opens a better one.",
+            "A document's word about a live state, a cited source and a check made earlier are leads until you look again.",
+            "An option you recommend is known to be available, or the advice says what it hangs on.",
+            "A premise of theirs that did not hold is named.",
         ):
             assert clause in text, f"{path.relative_to(ROOT)} lost {clause!r}"
 

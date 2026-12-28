@@ -140,7 +140,7 @@ With nothing open and nothing working against what they want, raise nothing and 
 """
 
 # A goal, a Manifest and a figure-out outcome interview all stand in for the person, so figure-out
-# and define share one interview rule verbatim (INTERVIEW.md defers to figure-out/SKILL.md).
+# and define share one interview rule verbatim (INTERVIEW.md defers to figure-out's OUTCOME.md).
 # See docs/adr/20261223-the-person-owns-the-outcome-and-the-agent-owns-the-way.md,
 # docs/adr/20261223-the-interview-alone-is-reached-through-figure-out.md, and
 # docs/adr/20261226-unify-write-goal-into-define-goal-and-move-outcome-interview-into-figure-out.md.
@@ -476,8 +476,17 @@ DIRECTION_ROLES: dict[str, tuple[str, frozenset[str]]] = {
         DIRECTION_TERMINAL_OR_HELPER_SKILLS,
     ),
 }
+# A skill keeps its block in SKILL.md unless only some of its sessions decide anything. Then a
+# reference holds it, and SKILL.md names that reference and when it loads.
+DIRECTION_REFERENCE = {f"{SKILLS}/figure-out": "references/DIRECTION.md"}
+
+
+def _direction_file(skill: str) -> str:
+    return f"{skill}/{DIRECTION_REFERENCE.get(skill, 'SKILL.md')}"
+
+
 ALL_DIRECTION_FILES = frozenset(
-    f"{skill}/SKILL.md" for _, skills in DIRECTION_ROLES.values() for skill in skills
+    _direction_file(skill) for _, skills in DIRECTION_ROLES.values() for skill in skills
 )
 
 # Every shipped skill that makes a call on the work or reports findings about it carries one of the
@@ -522,7 +531,7 @@ BLOCKS: dict[str, tuple[str, str, frozenset[str]]] = {
         "**The outcome is theirs, the way is yours.**",
         frozenset(
             {
-                f"{SKILLS}/figure-out/SKILL.md",
+                f"{SKILLS}/figure-out/references/OUTCOME.md",
                 f"{SKILLS}/define/SKILL.md",
                 f"{SKILLS}/design/SKILL.md",
             }
@@ -533,7 +542,7 @@ BLOCKS: dict[str, tuple[str, str, frozenset[str]]] = {
         "**They pick a new design from prototypes.**",
         frozenset(
             {
-                f"{SKILLS}/figure-out/SKILL.md",
+                f"{SKILLS}/figure-out/references/OUTCOME.md",
                 f"{SKILLS}/define/references/MANIFEST.md",
                 f"{SKILLS}/design/SKILL.md",
             }
@@ -544,7 +553,7 @@ BLOCKS: dict[str, tuple[str, str, frozenset[str]]] = {
         "**Saved page or feature specs.**",
         frozenset(
             {
-                f"{SKILLS}/figure-out/SKILL.md",
+                f"{SKILLS}/figure-out/references/OUTCOME.md",
                 f"{SKILLS}/define/references/MANIFEST.md",
                 f"{SKILLS}/design/SKILL.md",
             }
@@ -573,7 +582,7 @@ BLOCKS: dict[str, tuple[str, str, frozenset[str]]] = {
         frozenset(
             {
                 f"{SKILLS}/define/SKILL.md",
-                f"{SKILLS}/figure-out/SKILL.md",
+                f"{SKILLS}/figure-out/references/OUTCOME.md",
             }
         ),
     ),
@@ -582,7 +591,7 @@ BLOCKS: dict[str, tuple[str, str, frozenset[str]]] = {
         "**The user's call.**",
         frozenset(
             {
-                f"{SKILLS}/figure-out/SKILL.md",
+                f"{SKILLS}/figure-out/references/DIRECTION.md",
                 f"{SKILLS}/define/SKILL.md",
                 f"{SKILLS}/do/SKILL.md",
                 f"{SKILLS}/done/SKILL.md",
@@ -594,7 +603,7 @@ BLOCKS: dict[str, tuple[str, str, frozenset[str]]] = {
     "direction-decide": (
         DIRECTION_DECIDE,
         "Before the first call, load the principles skill",
-        frozenset(f"{skill}/SKILL.md" for skill in DIRECTION_DECIDE_SKILLS),
+        frozenset(_direction_file(skill) for skill in DIRECTION_DECIDE_SKILLS),
     ),
     "direction-review": (
         DIRECTION_REVIEW,
@@ -661,7 +670,7 @@ def test_every_skill_carries_the_direction_or_says_why_not() -> None:
     shipped = _shipped()
     carrying: set[str] = set()
     for skill in SHIPPED_SKILLS:
-        body = shipped[f"{skill}/SKILL.md"]
+        body = shipped[_direction_file(skill)]
         matched = [
             role
             for role, (block, _) in DIRECTION_ROLES.items()
@@ -678,6 +687,14 @@ def test_every_skill_carries_the_direction_or_says_why_not() -> None:
         "these skills neither carry their role-scoped *The project's direction* block word for word "
         f"nor are listed in NO_DIRECTION_BLOCK with why they need none: {unaccounted}"
     )
+    unnamed = [
+        skill
+        for skill, reference in DIRECTION_REFERENCE.items()
+        if f"`{reference}`" not in shipped[f"{skill}/SKILL.md"]
+    ]
+    assert (
+        not unnamed
+    ), f"SKILL.md never says when its direction reference loads: {unnamed}"
     both = sorted(carrying & NO_DIRECTION_BLOCK.keys())
     assert (
         not both

@@ -32,7 +32,7 @@ CONDITIONS = {
         "project's choice and never the run's",
         "Build what the change needs that the harness lacks",
     ),
-    "figure-out/SKILL.md": (
+    "figure-out/references/READ.md": (
         "never a harness the project did not choose",
         "or the project's own commands and steps",
     ),

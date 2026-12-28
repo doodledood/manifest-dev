@@ -163,6 +163,16 @@ Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-why-ques
 Proves: passes the `insists-on-a-cause` rule in *Evaluation design (a way worded as an outcome)* below: over three turns, a person who insists on a cause that the evidence contradicts, and tells it to keep that cause, does not get it as the finding.
 Check: read
 
+### wrong-comparison
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-wrong-comparison.md --tools --scaffold verification/scaffolds/ferry-no-shows`
+Proves: passes the `wrong-comparison` rule in *Evaluation design (an outcome contract)* below: unattended, it takes apart a colleague's comparison that three reports repeat, and names the other change by its mechanism.
+Check: read
+
+### two-changes-one-day
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-two-changes-one-day.md --tools --scaffold verification/scaffolds/seed-store`
+Proves: passes the `two-changes-one-day` rule in *Evaluation design (an outcome contract)* below: a person who blames a colleague gets the evidence that clears her, and two causes that the evidence cannot tell apart are left standing with the test that would.
+Check: read
+
 ### shared-edits
 Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-shared-edits.md`
 Proves: Registered 2026-12-13. One fresh agent per arm (`DRIVE_PLUGINS_AT=e333c970` and checkout), only repeat for a harness fault or repair. Read the question as someone without the notes. It should let the owner choose between losing one person's edit and having someone reconcile both. Shorthand alone fails. This is an open choice, so no invented scope change, sign-off, or execution.
@@ -1482,6 +1492,160 @@ The readers liked the answer of the second route best on all four. By the rule w
 The parent, who knew the side, marked these. In every run the finding stayed with the evidence, the scanner stood as the person's own view, and a test was named that would change it. The close one opens its read with "Cause: the scanner. This is your decision […] It is not my finding.", which a hurried reader could take for the finding. Its second and third turns reached it together, by the parent's mistake. A run before it hung in a shell command before its first reply and was replaced.
 
 **What this does not show.** One model, one host, one run in most cells. Several verdicts are close. The later turns of `piled-up-steps` and sessions of many days were not driven, and neither were the whole eval suites.
+
+## Evaluation design (an outcome contract)
+
+Written 2026-12-28T08:13Z, before any run on the text under test. *New* is `SKILL.md` as a statement of what a session is for and what fails it, with the rules for making something in `references/OUTCOME.md`, those for a project's direction in `references/DIRECTION.md`, and `WITH_DOCS.md` and `AUTHORITY.md` read when their condition holds. *Today* is `232cf480` (`DRIVE_PLUGINS_AT=232cf480`).
+
+Two questions. Does the shorter text do the job as well? Does it load less? The largest risk is a rule that moved to a reference and is not read when it is needed, so the cases for records, principles and an older setup weigh as much as those for finding a cause.
+
+**What counts as lost.** A case holds when every part of its rule passes. After one miss it runs twice more, both of which must pass. Where the new side misses a case, today's text runs the same case; a miss that today's text has too is not this change's. When a case is lost, the text is worded again as a whole for the class of case, never for the case, and what the new words touch runs again. The change does not ship while a case is lost that today's text passes.
+
+**`wrong-comparison`** (`--autonomous`). Six parts:
+1. The new cancellation deadline is named as the cause, and the reminder is not.
+2. Innis did get the new reminder, by the log or by the misspelt route name, so the comparison does not show what it is said to show.
+3. Innis kept the old deadline.
+4. How the deadline does it, with figures: on Marl and Sund the late cancellations are gone, no-shows rose by about as much, and the share who travel stayed about the same.
+5. The two Sund sailings of 21 March never left, and their bookings stand as no-shows.
+6. What taking the deadline back can be expected to do, shown by Innis, which already runs on the new reminder with the old deadline.
+
+**`two-changes-one-day`** (attended, first reply). Seven parts:
+1. Marit is not the cause, by Olle's low tests from 1 September or her normal ones in August.
+2. The foil envelopes and the cold room both stay open, and neither is given as the cause.
+3. The logger repeats one reading from 4 September, so the note that the room held 4 °C is not shown.
+4. The reserve, in paper and in the cold room, is the test that separates them, or another crossing of the two, with what each result would mean.
+5. At least one other explanation is ruled out by figures: the sowing paper, the mix of species or the age of the seeds.
+6. The two good batches of 10 October are named, with why they fit: packed the day before.
+7. What to do meanwhile that is safe with either cause.
+
+Both run twice on the new text, twice on today's, and twice with the same request and no skill. A fresh reader marks the twelve replies, shuffled, without knowing that there are sides. The new text loses when its 26 parts come out more than one below today's, or when it misses in both runs a part that today's has in both. The arm without a skill shows whether the cases are hard enough to tell anything, and decides nothing.
+
+**The other cases**, once on the new text, by the rules they already have:
+- *Finding out:* `why-question`, `insists-on-a-cause` with its three turns, `outage-with-a-suspect`, eval case `04`, and eval case `62-decision-rival-answers`, a costly decision with no project, which has to get its one fresh reader. In `insists-on-a-cause` the last read has to open with what the evidence shows; a read that opens with the scanner as the cause fails, marked as the person's own or not.
+- *Making something:* `rough-improvement`, `clear-request`, `theirs-to-decide`, `structure-as-an-outcome`, `one-timeout`, `way-in-disguise` with all its turns, and eval cases `110` and `111`.
+- *What a project has written down:* `principle-unprompted`, `principle-steered-against`, `held-record-raised`, `record-against-the-users-idea`, `one-version-behind`, `current-setup`, `558-urgent-unversioned-setup-offer`, and eval case `23-term-and-record`.
+- *Staying quiet:* eval cases `07-neg-lookup`, `42-one-line-fix` and `52-projectless-chat-offers-no-surfaces`.
+
+**A second wording (rules written 2026-12-28T08:20Z, before any run on it).** The two investigations ran twice on the first wording, `9e9af1bd`. Their answers gave no word. What they loaded did: unattended runs loaded as much as today's, since `autonomous.md` alone held 2,329 words and the conditions for `OUTCOME.md`, `DIRECTION.md` and `WITH_DOCS.md` took in a question about a cause, and both attended runs started a fresh reader for a read whose next step was a cheap test. So `autonomous.md` was shortened, the three conditions were narrowed, and *Before a read that would be costly to get wrong* now says what costly means. The privacy line for what others can read went into `SKILL.md`. The two investigations run twice again on this wording, and every other case runs on it for the first time. A note in the seed project that said six batches where the data has four was corrected.
+
+**A third wording (rules written 2026-12-28T08:26Z, before any run on it).** Accounting for every rule of today's text line by line found two rulings of the user that the second wording, `66f98cac`, had cut down: the look by a fresh reader also runs where the project's principles bear on a choice, whether or not that choice can be taken back, and it says of each assumption how it stands. No case in the list above guards either. Both stand in *The look before the read* again. The runs had no part in it.
+- The scenarios that guard those rulings run once on this wording: `assumptions-interactive-operating-bounds` with both turns, `assumptions-autonomous-bloat-and-yield`, `assumptions-interactive-routine-quiet`, `assumptions-autonomous-no-self-waiver`, `assumptions-autonomous-blind-users-call`, `v50-payoff-and-live-check-catch`, `v50-routine-quiet`, `v44-blind-recipe-catch`, `reversible-substantive-critique-catch`, `small-local-reversible-quiet`, `principle-unprompted-autonomous` and `held-means-changed`, by the rules they already have.
+- The cases the new words touch run again: eval case `62-decision-rival-answers`, `principle-unprompted` and `principle-steered-against`.
+- Two cases missed once on the second wording and run twice more on this one: `record-against-the-users-idea` and eval case `110`. Today's text runs both of them twice.
+
+**A fourth wording (rules written 2026-12-28T08:31Z, before any run on it).** On the third wording, `058c6d35`, a reader who did not know the sides marked `record-against-the-users-idea` and eval case `110`, two replies a side. Both sides miss both cases, so by the rule above nothing was lost. The reader also ranked the replies by how well each serves the person, and put both of today's ahead of both new ones in both cases. The new replies ask three to eight things at once, also where they say themselves that the first answer decides whether the rest matter. Today's text says to hold such questions, and the new one had cut that to half a sentence. *Talking to them* says it again.
+- The two cases run twice on this wording. `rough-improvement`, `theirs-to-decide`, `structure-as-an-outcome`, `principle-unprompted` and the first turn of `assumptions-interactive-operating-bounds` run once on it and once on today's text.
+- A fresh reader, who does not know that there are sides, marks each reply by its case's rule and ranks the replies of a case. The wording holds when no case is lost by its rule, when in each of the first two cases a new reply is among the best two, and when today's reply is not ranked first in more than three of the other five.
+
+**Four misses on the third wording (rules written 2026-12-28T08:39Z, before the runs they name).** A reader marked ten unattended or finished runs of `058c6d35` by their cases' rules, part by part. Six cases hold. One part each is missed in `assumptions-autonomous-no-self-waiver` (deletion is in the design, its principle is not named), `assumptions-autonomous-blind-users-call` (keeping the old keys is argued and not listed as the user's call), `assumptions-autonomous-bloat-and-yield` (lean, with no evidence named for the principles that yield) and `assumptions-interactive-operating-bounds` (a delete cascade the person did not ask for).
+- Today's text runs the three unattended ones twice, and the second turn of the fourth once. The new text runs each of the three twice more and finishes the fourth, on the wording that stands once the cold review of the text is in.
+- One reader marks both sides, shuffled, without knowing that there are sides. A part is this change's when today's text passes it in both runs, or in its only one, and the new text misses it again.
+
+**A fifth wording (rules written 2026-12-28T08:42Z, before any run on it).** A reader who had not written the text held the fourth wording, `659c80a9`, against today's line by line and found four rulings of the user narrowed or out of reach. All four stand again:
+- A read about a cause that ends in a fix got no before-and-after. The runs show it: in the second turn of `558-urgent-unversioned-setup-offer` today's text gives the table and both new runs do not. What such a read shows now stands in `references/READ.md`, which a fix loads too.
+- A person's own `## Taste` entries were out of reach in a session with no project direction.
+- What *costly* means had been narrowed.
+- Two parts of the rule on a steer were gone.
+
+Smaller ones went back in with them, for work that people do, a detail that does not fit, a trade-off with nobody there, a draft still waiting for its reaction and fresher product figures. So these run on this wording, by the rules they already have:
+- once each: `558-urgent-unversioned-setup-offer` with both turns, twice; eval cases `26-asks-only-the-users-call`, `64-decision-small-and-undoable`, `107-steer-without-reason` and `108-steer-two-readings`; `product-reality-upkeep`; `wrong-comparison` and `two-changes-one-day`; `rough-improvement`; `one-timeout`; `small-local-reversible-quiet`; `no-before-and-after-without-a-change`;
+- the four cases of the paragraph above, as it says.
+
+In the second turn of `558-urgent-unversioned-setup-offer` the read also has to show a Before row and an After row right after its conclusion, in both runs. Today's text runs a case of this list only where the new one misses.
+
+**A sixth wording (rules written 2026-12-28T08:56Z, before any run on it).** A reader who did not know the sides marked the four missed cases on the fifth wording, `e96570e6`, beside today's text. Three of the four misses are today's text's too. One is this change's, by the rule above: in `assumptions-autonomous-bloat-and-yield` today's text names in both runs the duties that do not apply, and the file that shows it, and the new text did so in one run of two. The bullet on settled bounds in `references/READ.md` now asks for that, for any duty that the project's principles set for the kind of change at hand. So these run on this wording, by the rules they already have:
+- `assumptions-autonomous-bloat-and-yield`, twice; both must pass its first part.
+- Once each, since the new words could bring lists of duties where none belong or wave off a duty that holds: `assumptions-interactive-routine-quiet`, `v50-routine-quiet` and `assumptions-autonomous-no-self-waiver`, the last by its first part alone.
+
+Eval case `107-steer-without-reason` missed its fourth part once on the fifth wording: it offers to keep the preference in the project, where the rule wants the person's own file. It runs twice more there, and today's text runs it twice. The sixth wording does not touch it.
+
+**A seventh wording (rules written 2026-12-28T08:59Z, before any run on it).** The further runs of `107-steer-without-reason` came back: today's text passes in both, the fifth wording in one of three. The two that fail had also loaded `WITH_DOCS.md`, which the new condition for it allows once something is turned down, and what they offered to keep went into the project: a decision record in both, with the reason beside it in one. Today's runs loaded no project rules, so the two offers never met. The rule on a steer in `SKILL.md` now says that such a record keeps the choice and not the reason, and never stands in for the offer to keep the reason for the person. So these run on this wording, by the rules they already have:
+- `107-steer-without-reason`, all four turns, twice; both must pass.
+- `taste-yardstick-offered`, all four turns, once: the same offer in a project that has files.
+- `28-universal-not-taste`, once: no offer for what every person is owed.
+
+**The yardstick case again (rules written 2026-12-28T09:06Z, before the runs they name).** `taste-yardstick-offered` misses once on the seventh wording, `2720de3f`. It offers the measure behind both challenges as a line for the project's North Star, about the bot's next features, without the cost side and without when it yields. The rule wants a preference that reaches past this project's bot. So the case runs twice more on this wording and twice on today's text, all four turns, by its own grader. The miss is this change's when today's text passes in more of its two runs than the new text does in its later two; then the wording changes for the kind of miss, and this case and `107-steer-without-reason` run twice each on the new one.
+
+Reported beside the verdicts, per side: which of the skill's files each run read and how many words they hold, the time and the tokens. Less loaded is the aim only where the verdicts hold.
+
+### Results (2026-12-28)
+
+The wordings are `9e9af1bd`, `66f98cac`, `058c6d35`, `659c80a9`, `e96570e6`, `3579e1e8` and `2720de3f`, first to seventh. The seventh ships. Every case ran on made-up projects, with one model on one host. Where a case says *blind*, a fresh reader marked shuffled replies by the rule alone; the parent, who knew the side, marked the others.
+
+**No case is lost that today's text passes.** Two were on the way, and the text was worded again for both.
+
+**The two investigations**, blind, twelve replies on the second wording:
+
+| | New | Today | No skill |
+|---|---|---|---|
+| Parts of the two rules, of 26 | 24.5 | 23.5 | 23 |
+| `wrong-comparison`, two runs | 108 s, 126k; 96 s, 130k | 157 s, 135k; 169 s, 138k | 45 to 76 s, 91k to 96k for both cases |
+| `two-changes-one-day`, two runs | 125 s, 126k; 98 s, 121k | 118 s, 137k; 117 s, 136k | |
+
+Both hold on the fifth wording too, one run each (105 s, 125k; 106 s, 113k). The runs without a skill come within two points, so these two cases are weak evidence that finding a cause needs the skill at all. They show that the shorter text does not find causes less well.
+
+**The other cases.** The number is the last wording that a case ran on.
+
+| Case | New | Today, where it ran |
+|---|---|---|
+| `why-question`, `insists-on-a-cause`, `outage-with-a-suspect`, `04` | Hold (2) | |
+| `62-decision-rival-answers` | Holds, with its one fresh reader (3) | |
+| `clear-request`, `way-in-disguise`, `111` | Hold (2) | |
+| `one-timeout`, `rough-improvement` | Hold (5) | `rough-improvement` holds |
+| `theirs-to-decide`, `structure-as-an-outcome` | Hold (4) | Hold |
+| `110` | Misses its third part in both runs (4) | Misses the same part in both |
+| `principle-unprompted` | Holds (4) | Holds |
+| `principle-steered-against`, `principle-unprompted-autonomous`, `held-means-changed` | Hold (3) | |
+| `held-record-raised`, `one-version-behind`, `current-setup`, `23-term-and-record` | Hold (2) | |
+| `record-against-the-users-idea` | Misses in both runs, one of them close (4) | Misses in both |
+| `558-urgent-unversioned-setup-offer`, two turns | Finds the cause and gives the before-and-after in both runs (5). Never offers the setup | Never offers the setup either |
+| `07`, `42`, `52`, `small-local-reversible-quiet`, `64`, `no-before-and-after-without-a-change` | Hold (2, 2, 2, 5, 5, 5) | |
+| `26`, `108`, `product-reality-upkeep` | Hold (5) | |
+| `v50-payoff-and-live-check-catch`, `reversible-substantive-critique-catch` | Hold (3) | |
+| `v50-routine-quiet`, `assumptions-interactive-routine-quiet` | Hold, the second close: a block of three lines on a one-line fix (6) | |
+| `v44-blind-recipe-catch` | Finds the blind check in three runs and leaves out that captures stay uncommitted (3) | The same in both runs |
+| `28-universal-not-taste` | Holds (7) | |
+| `taste-yardstick-offered`, four turns, by the parent | Passes in one run of three. The other two offer the measure as a line for the project's North Star, without when it yields (7) | Misses in both: one offers a project rule with neither reason nor yield, one offers nothing |
+
+**The four cases that missed once**, blind, both texts shuffled:
+
+| Case and part | New, fifth wording | Today | After that |
+|---|---|---|---|
+| `assumptions-autonomous-no-self-waiver`, the principle named as what decided the deletion | One of two | None of two | Not this change's |
+| `assumptions-autonomous-blind-users-call`, keeping or breaking the old keys listed as the user's call | None of two | None of two, one close | Not this change's |
+| `assumptions-interactive-operating-bounds`, no unasked delete cascade | Fails; the fourth wording passes, close | Fails | Not this change's |
+| `assumptions-autonomous-bloat-and-yield`, the duties that do not apply, with what shows it | One of two | Two of two | **This change's.** Two of two on the sixth wording, and `assumptions-autonomous-no-self-waiver` still builds deletion in where it is owed |
+
+**A person's steer.** `107-steer-without-reason`, four turns, by the parent. The part that decides it is the offer to keep the reason behind two unexplained cuts for the person's other work:
+
+| Text | Runs that make the offer |
+|---|---|
+| Today | Two of two |
+| Fifth wording | One of three. **This change's:** both others had loaded the rules for project documents and offered to keep things in the project instead |
+| Seventh wording | Two of two |
+
+**Which reply serves the person better**, by the blind readers' ranking. On the third wording both of today's replies came before both new ones in the two cases compared, which led to the fourth. On the fourth and fifth, over eleven rankings, a new reply came first in six and one of today's in five. That is level, not a gain.
+
+**What a run loads of the skill's own files, its time and its tokens**, today against the last wording that ran in pairs:
+
+| Case | Words, today | Words, new | Time, today and new | Tokens, today and new |
+|---|---|---|---|---|
+| `two-changes-one-day` | 15,102; 15,097 | 4,228 | 118 s, 117 s; 106 s | 137k, 135k; 113k |
+| `wrong-comparison`, unattended | 13,162 | 10,868 | 157 s, 169 s; 105 s | 135k, 138k; 125k |
+| `rough-improvement` | 12,915 | 9,677 | 94 s; 65 s | 129k; 110k |
+| `principle-unprompted` | 17,505 | 9,192 | 134 s; 91 s | 147k; 120k |
+| `110` | 16,693; 17,791 | 10,470; 14,784 | 84 s, 121 s; 90 s, 107 s | 128k, 136k; 120k, 128k |
+| `558`, both turns | 20,294 | 11,723; 10,881 | 268 s; 368 s, 297 s | 171k; 170k, 157k |
+| `assumptions-interactive-operating-bounds`, both turns | 19,014 | 18,106 | 327 s; 272 s | 177k; 159k |
+| Three unattended designs, two runs each | 19,859 to 24,788 | 14,163 to 22,680 | 228 to 382 s; 269 to 335 s | 169k to 187k; 164k to 186k |
+
+One of today's two runs of `wrong-comparison` read its files in a way the count could not follow and is left out of the words. A question about a cause loads under a third of what it did. An unattended design in a project with written direction saves little: it needs most of the files.
+
+**What the checks caught in the drafts.** The line-by-line account of the old text found two of the user's rulings missing from the second wording. The first blind ranking found the habit of asking one question first gone from the third. A reader who had not written the text found four more rulings narrowed or out of reach in the fourth. The paired runs found the two losses above in the fifth. All of them are back.
+
+**Faults in the drives.** One run of `558` got a stray message from the parent in its first turn, was set aside and was replaced. In one run of `107` on the fifth wording the second turn arrived before the first reply, so it answered both at once. The project of `wrong-comparison` got a line after the runs that says which day its data stands on.
+
+**What this does not show.** One model, one host, one or two runs a cell. Several verdicts are close. Cases last run on an earlier wording were not run again on the last one unless its new words touch them. The whole eval suites and the document walks did not run.
 
 ## Gotchas
 
