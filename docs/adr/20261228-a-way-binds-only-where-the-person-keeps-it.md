@@ -18,6 +18,8 @@ The user, for these rulings:
   small and clear requests, or leaves old ways stuck.
 - Unattended investigations must not get worse at finding a cause.
 - People start with `/figure-out` whatever they bring. It decides the next step.
+- This ships although its held-out case is lost, and "keep" settles a costly requirement: they were
+  shown both, with what each costs, before it was merged.
 
 An agent under the user's delegation for this change, with no review, for the rest: the test that
 tells the two apart, the wording, where each skill carries it, and the cases.
@@ -70,8 +72,8 @@ This changes two parts of earlier records:
 - 20261116-figure-out-presses-on-need-by-what-rests-on-it gave a costly requirement a second question
   after a bare "keep", and holds the owner's rejection of *Never re-press after "keep"*. The ruling
   above, that the skills listen once the person pushes back, reverses that rejection: the person hears
-  the cost once, and "keep" settles it. The user gave the ruling without that record in front of them,
-  so the change names it first. Putting the second question back is one sentence in the shared text and
+  the cost once, and "keep" settles it. The user first gave the ruling without that record in front of
+  them, and then agreed to the reversal when it was put to them. Putting the second question back is one sentence in the shared text and
   the graders of case `111`.
 - 20261223-the-person-owns-the-outcome-and-the-agent-owns-the-way let everything a person asked for
   stand until they let it go, and had `figure-out` settle first what an answer is for, also for a
@@ -102,7 +104,7 @@ design (a way worded as an outcome)*.
   they show rough versions of a week plan and ask which one the person wants, where the rule wants no
   question about the how. Their other parts pass. Today's text fails that part too, and two more. By
   the rule written before the runs, the change does not ship with this case lost unless the maintainer
-  says so.
+  says so, and they did.
 - **Small and clear requests stay quiet.** The clear, small and settled requests met no question
   about a way.
 - **"Keep" is taken as an answer.** Today's text asked for the reason once more. On the new text the
