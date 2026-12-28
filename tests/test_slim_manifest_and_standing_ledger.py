@@ -201,7 +201,7 @@ def test_thin_do_retires_standing_ledger_and_keeps_permanent_github_safety_and_r
 
     # Permanent multi-repo Repos: traversal and GitHub runtime safety floor live in do/SKILL.md.
     for clause in (
-        "## Multi-repo traversal and runtime GitHub safety",
+        "## On GitHub",
         "When `Repos:` is declared in Intent, one run covers every listed repository",
         "No force-push, no push to a base branch",
         "matches the PR's current head SHA",

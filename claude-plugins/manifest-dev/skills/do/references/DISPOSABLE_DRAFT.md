@@ -1,6 +1,6 @@
 # Making a disposable draft
 
-How a run makes a disposable draft, and what waits on the choice it poses; `../SKILL.md` → *Autonomous execution* defines one.
+How a run makes a disposable draft, and what waits on the choice it poses; `../SKILL.md` → *What loads* defines one.
 
 Keep it outside the project's files, as finished as the person who will react to it expects, shown in minutes rather than late, and never perfected or verified beyond reaching that person with the question it poses. The choice it poses waits for that person's reaction, and work that depends on the choice is blocked on that reaction until it arrives. What the run makes durable is the decision and the criteria their reaction draws out, never the draft.
 
@@ -12,7 +12,7 @@ a check should stop. By default the reaction steers the direction the draft was 
 the design behind it, and installs no lock and drafts no Taste entry.
 
 Capture every reaction, whatever else it does. The direction picked and each criterion the
-reaction surfaced go, through an amendment (`../SKILL.md` → *Amendments*), into the Manifest — as
+reaction surfaced go, through an amendment (`AMENDMENTS.md`), into the Manifest — as
 gates on the real work where they bind it, and as Known Assumptions recording the person's call —
 into any Ticket the work is tracked on, and into a decision record where the choice meets the
 project's bar for one. They never go back into the draft, which changes again only when the person

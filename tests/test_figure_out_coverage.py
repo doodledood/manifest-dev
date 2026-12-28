@@ -25,9 +25,15 @@ README = EVALS / "README.md"
 DISPLAY_ONLY = {"skill-fired", "autonomous-flag-passed"}
 PROBE = re.compile(r"^- \*\*(.+?)\*\*", re.MULTILINE)
 TRADE_OFF = re.compile(r"^- (.+?) — ", re.MULTILINE)
+SHARED_REF = re.compile(r"^\| `(\.\./[\w-]+/references/[\w-]+\.md)` \|", re.MULTILINE)
 GRADER_REF = re.compile(r"`([^`/]+)/([^`/]+)`")
 SKILL_FILE = "SKILL.md"
 WHOLE_FILE = "(whole file)"
+
+
+def _skill_text(skill: Path) -> str:
+    path = skill / SKILL_FILE
+    return path.read_text(encoding="utf-8") if path.is_file() else ""
 
 
 def _section(text: str, heading: str) -> str:
@@ -61,6 +67,8 @@ def expected_units(skill: Path) -> set[tuple[str, str]]:
     units |= {
         (f"references/{ref.name}", WHOLE_FILE) for ref in _files(skill / "references")
     }
+    # A reference that several skills share sits in another skill; the loading table names it.
+    units |= {(ref, WHOLE_FILE) for ref in SHARED_REF.findall(_skill_text(skill))}
     return units
 
 

@@ -441,6 +441,8 @@ DIRECTION_DECIDE_SKILLS = frozenset(
         f"{SKILLS}/define",
         f"{SKILLS}/design",
         f"{SKILLS}/do",
+        f"{SKILLS}/done",
+        f"{SKILLS}/escalate",
         f"{SKILLS}/next-ticket",
         f"{SKILLS}/orchestrate",
         f"{SKILLS}/run-ticket",
@@ -460,8 +462,6 @@ DIRECTION_REVIEW_SKILLS = frozenset(
 )
 DIRECTION_TERMINAL_OR_HELPER_SKILLS = frozenset(
     {
-        f"{SKILLS}/done",
-        f"{SKILLS}/escalate",
         f"{TOOLS}/babysit-pr",
         f"{TOOLS}/review-pr-holistic",
         f"{TOOLS}/review-pr-judgment",
@@ -476,13 +476,18 @@ DIRECTION_ROLES: dict[str, tuple[str, frozenset[str]]] = {
         DIRECTION_TERMINAL_OR_HELPER_SKILLS,
     ),
 }
-# A skill keeps its block in SKILL.md unless only some of its sessions decide anything. Then a
-# reference holds it, and SKILL.md names that reference and when it loads.
-DIRECTION_REFERENCE = {f"{SKILLS}/figure-out": "references/DIRECTION.md"}
+# A skill keeps its block in SKILL.md, or names one reference that holds it for several skills and
+# says when it loads. One file means that a session running several of them, as `auto` does, reads
+# the block once, and that a session deciding nothing reads it never.
+SHARED_DIRECTION = f"{SKILLS}/ticket-up/references/DIRECTION.md"
+DIRECTION_REFERENCE = {
+    f"{SKILLS}/{name}": "../ticket-up/references/DIRECTION.md"
+    for name in ("figure-out", "do", "done", "escalate")
+}
 
 
 def _direction_file(skill: str) -> str:
-    return f"{skill}/{DIRECTION_REFERENCE.get(skill, 'SKILL.md')}"
+    return SHARED_DIRECTION if skill in DIRECTION_REFERENCE else f"{skill}/SKILL.md"
 
 
 ALL_DIRECTION_FILES = frozenset(
@@ -591,11 +596,8 @@ BLOCKS: dict[str, tuple[str, str, frozenset[str]]] = {
         "**The user's call.**",
         frozenset(
             {
-                f"{SKILLS}/figure-out/references/DIRECTION.md",
+                SHARED_DIRECTION,
                 f"{SKILLS}/define/SKILL.md",
-                f"{SKILLS}/do/SKILL.md",
-                f"{SKILLS}/done/SKILL.md",
-                f"{SKILLS}/escalate/SKILL.md",
                 f"{SKILLS}/run-ticket/SKILL.md",
             }
         ),

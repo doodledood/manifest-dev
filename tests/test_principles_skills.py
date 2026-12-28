@@ -160,7 +160,7 @@ def test_a_principle_holds_unless_the_person_chose_the_departure() -> None:
     assert "the principle holds unless the" in flat(METHOD.read_text(encoding="utf-8"))
     for path in (
         METHOD,
-        SKILLS / "figure-out" / "references" / "DIRECTION.md",
+        SKILLS / "ticket-up" / "references" / "DIRECTION.md",
         SKILLS / "define" / "SKILL.md",
     ):
         text = flat(path.read_text(encoding="utf-8"))
@@ -656,7 +656,7 @@ def test_figure_out_has_a_read_checked_once_and_waives_no_principle() -> None:
             "a compact `Assumptions & bounds` block follows",
             "No block where there is nothing to put in it.",
         ),
-        ("references", "DIRECTION.md"): (
+        ("..", "ticket-up", "references", "DIRECTION.md"): (
             "Never waive one silently: an exclusion you inferred with nobody there waives nothing without evidence that its yield holds",
             "machinery that a rule asks for only under conditions the case does not meet stays out",
             "A personal principle that disagrees with a repository rule yields silently.",
@@ -838,10 +838,11 @@ def test_do_blocks_author_self_waiver_on_principles() -> None:
         text = flat(path.read_text(encoding="utf-8"))
         where = path.relative_to(ROOT)
         for clause in (
-            "Authoring the change gives no authority over a project principle",
-            "or an applicable local personal principle where no repository rule conflicts",
-            "this run's own say-so does not show a yield",
-            "repair an unchosen principle departure, prove its yield from evidence beyond this run's assertion, cite a departure a person with authority chose, amend a conflicting working claim (*Amendments*), or surface a blocker and escalate when two hard obligations genuinely collide without source authorization.",
+            "your own word waives no project principle that covers the change",
+            "nor a personal one where no repository rule conflicts",
+            "show from evidence beyond your say-so that the principle yields here",
+            "or cite the person who chose it",
+            "Two hard obligations that truly collide go to `/escalate`.",
         ):
             assert clause in text, f"{where} lost {clause!r}"
 

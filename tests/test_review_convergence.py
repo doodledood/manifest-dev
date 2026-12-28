@@ -71,12 +71,11 @@ def test_repair_history_survives_finding_and_commit_identity_changes(
     plugins: Path,
 ) -> None:
     executor = skill(plugins, "do")
-    assert "underlying promise" in executor
+    assert "Count repairs by the promise they serve" in executor
     assert "across finding IDs and commits" in executor
-    assert "two repairs on that promise have failed" in executor
-    assert "before a third" in executor
-    assert "contract, Appetite and scope" in executor
-    assert "commit wording does not strengthen acceptance" in executor
+    assert "two repairs on that promise have failed" in flat(executor)
+    assert "ask first whether the promise is owed by the contract" in flat(executor)
+    assert "whatever a commit message claims" in flat(executor)
     recovery = skill(plugins, "do", "references/LOG.md")
     assert "underlying promise and its accepted source" in recovery
     review_code = flat(skill(plugins, "review-code"))
@@ -130,7 +129,7 @@ def test_nit_classification_does_not_encode_caller_optionality(
     low_row = next(line for line in docs.splitlines() if line.startswith("| **LOW**"))
     assert "serial commas" in low_row
     executor = flat(skill(plugins, "do"))
-    assert "Manifest's chosen severities, categories and acceptance" in executor
+    assert "by the Manifest's own severities and acceptance where it sets them" in executor
     assert "before applying that policy" in executor
     assert "Shared review gates pass" not in executor
     assert "optional polish" not in executor
@@ -219,9 +218,8 @@ def test_findings_are_adjudicated_without_losing_real_obligations(
 ) -> None:
     executor = flat(skill(plugins, "do"))
     for boundary in (
-        "material uncertainty and necessary missing evidence remain unresolved",
-        "absence of a criterion is not a dismissal",
-        "amend it before treating it as settled",
+        "doubt about one is no refutation, and evidence that is needed and missing stays owed",
+        "A finding that shows a missing or mistaken claim is an amendment.",
         "your disposition cannot clear it",
         "new code, changed criteria, argument or evidence can reopen them",
         "the bounded mandatory build work above is settled",
@@ -339,11 +337,9 @@ REVIEW_CONVERGENCE_CLASS: dict[tuple[str, str], tuple[str, ...]] = {
         "catch broken multi-writer, cross-record or crash-recovery transitions",
     ),
     ("manifest-dev", "do/SKILL.md"): (
-        "when two consecutive repair batches on the same area introduce new defects in what those"
-        " repairs added or materially expand the solution beyond the Manifest's initial shape and"
-        " Appetite",
-        "stepping back to simplify, reshape, or model the interactions (such as state transitions"
-        " with a scratch state-explorer script)",
+        "two batches in a row broke what the last one added or grew the solution past the Manifest's"
+        " shape and Appetite",
+        "a simpler shape or a model of the states meets it better than one more layer",
     ),
     ("manifest-dev", "ticket-up/references/AUTOMATED_EXECUTION.md"): (
         "which judgment gates' reviews are done, on which head and under which criteria, and the"

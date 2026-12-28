@@ -123,7 +123,7 @@ def test_define_loads_no_task_file_for_a_draft() -> None:
 
 def test_do_keeps_the_draft_throwaway_and_makes_the_decision_durable() -> None:
     text = _flat(DO)
-    assert "A disposable draft is the exception: a throwaway rendering" in text
+    assert "a disposable draft, a throwaway rendering" in text
     assert (
         "made only so a person can react to what they cannot yet put into words" in text
     )
@@ -131,8 +131,7 @@ def test_do_keeps_the_draft_throwaway_and_makes_the_decision_durable() -> None:
     # and that run reads them before it starts, so a relaunched run waiting on a reaction holds the
     # dependent work too.
     assert (
-        "read `references/DISPOSABLE_DRAFT.md` before making one or doing work that depends on "
-        "the choice one poses." in text
+        "before making one, or doing work that depends on the choice one poses" in text
     )
     assert "never perfected or verified" not in text
     making = _flat(DO_DRAFT)
@@ -155,16 +154,16 @@ def test_do_reads_the_draft_rule_when_a_reaction_arrives() -> None:
     text = _flat(DO)
     assert "receives a correction or a reaction to a disposable draft" in text
     assert (
-        "a reaction to a draft steers the work's direction and locks only what reaches past it"
-        in text
+        "A reaction to a disposable draft is not a correction"
+        in _flat(DO.parent / "references/HARVEST.md")
     )
     # The Taste rule loads only when a steer reverses a call with a reason; the trigger stays in
     # SKILL.md, where a run reads it before the load it gates. It covers a call an earlier run on
     # the same Manifest made, which a relaunched run continues, and loads when the message arrives,
     # while the person's exact words are still in context to quote.
     assert (
-        "When a steering message reverses a call this run or an earlier run on this Manifest made "
-        "and states why, read `references/TASTE_ON_REVERSAL.md` when that message arrives"
+        "a steering message reverses a call this run or an earlier run on this Manifest made and "
+        "states why"
         in text
     )
     assert "draft a Taste entry in three parts" not in text

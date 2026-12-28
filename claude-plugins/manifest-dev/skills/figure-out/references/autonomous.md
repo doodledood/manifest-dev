@@ -97,7 +97,7 @@ print or carry this Read-level contract as a local checkpoint. When in doubt, pr
   the flags below; then your other resolutions. A North Star line that covers the case is followed, and
   its challenge goes to the owner. A line or record whose words and reason do not cover the case cuts
   nothing: say why, and keep the option when the fit is in doubt.
-- **Flags.** Each resolution that is the user's call, as `references/DIRECTION.md` defines it, and each
+- **Flags.** Each resolution that is the user's call, as `../../ticket-up/references/DIRECTION.md` defines it, and each
   guess at the outcome or at a fact only the user holds, is a Known Assumption candidate that `/define`
   records as `ASM-*`: the answer adopted, the alternative not taken, what decided it, the impact if
   wrong and, where the two differ in size, what the larger keeps costing. Your confidence does not

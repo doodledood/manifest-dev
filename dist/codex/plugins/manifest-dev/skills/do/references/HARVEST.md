@@ -23,7 +23,7 @@ mistake fails for every later contributor, with or without this workflow.
   are debt.
 - **Across the repository:** run the lock everywhere and fix its hits on this pull request, in a
   commit of their own; report a cleanup instead only when it is gigantic, or the project's own rules keep fixes unrelated
-  to the change out, as `../SKILL.md` → *What holds for every gate* says. A lock local to the fix ships with it.
+  to the change out, as `../SKILL.md` → *What you meet on the way* says. A lock local to the fix ships with it.
 - **The record:** where a decision record's decision is what the lock holds, update the record's
   `Enforced by` line, and give the check a comment citing the record. In `no-repo-writes` or
   `private` mode (per `../../setup-project/references/PRIVATE_SURFACES.md`), never edit a
@@ -38,7 +38,7 @@ mistake fails for every later contributor, with or without this workflow.
   uncommitted). Every change also deletes one-off throwaway scripts and consolidates or removes
   redundant or obsolete checks met on the way without weakening coverage. Leave frozen scoring or
   grading suites untouched, respect project rules that keep unrelated edits out
-  (`../SKILL.md` → *What holds for every gate*) and `no-repo-writes` / `private` manifest-dev
+  (`../SKILL.md` → *What you meet on the way*) and `no-repo-writes` / `private` manifest-dev
   surface boundaries (`../../setup-project/references/PRIVATE_SURFACES.md` — never installing a
   harness or editing repository context files or `.gitignore` in the repository), and where an
   extension or cleanup is gigantic, name the gap as debt. A slow check is sped up, or, where that
@@ -64,7 +64,7 @@ draft* before installing a lock or drafting a Taste entry from one.
 ## Comments in touched code
 
 These hold for code the change touches. A comment that only a fix on the way or a repair passes
-joins only as `../SKILL.md` → *What holds for every gate* says.
+joins only as `../SKILL.md` → *What you meet on the way* says.
 
 - A comment that explains a workaround in code the project owns is a refactor flag: reshape the
   code so the workaround is no longer needed, and delete the comment. Where the reshape is
@@ -78,7 +78,7 @@ joins only as `../SKILL.md` → *What holds for every gate* says.
 ## The debt the run leaves
 
 Debt is what the run found and could not fix on its pull request: each gigantic item, as
-`../SKILL.md` → *What holds for every gate* defines it — lock hits, a reshape, a constraint to
+`../SKILL.md` → *What you meet on the way* defines it — lock hits, a reshape, a constraint to
 encode, harness friction other than run time, or a drifting recipe whose fix is a project of its
 own — with why; new suppressions; and ask-first
 recipes the change touched and did not run, and anything else that needs access, authority or a

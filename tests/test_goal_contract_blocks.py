@@ -396,7 +396,7 @@ def test_executor_contract_identifies_manifest_without_prior_context(
             instructions = normalized(read(path))
             assert "absolute Manifest path" in instructions, path
             assert "substituting `<manifest-path>`" in instructions, path
-            assert "Emit the goal block" in instructions, path
+            assert "emit the goal block" in instructions, path
             assert "including when called by /auto" in instructions, path
             # Replay only the explicit substitution. The recovery half receives
             # the assembled contract, not the invocation or checkpoint history.

@@ -4,56 +4,36 @@ description: 'Terminal escalation for do when unresolved blockers require outsid
 user-invocable: false
 ---
 
-Terminal handoff called only after useful independent work is exhausted (if independent work remains, return to the executor first).
+Hand a blocked run to the person so that one answer from them unblocks it. It is for a run with no
+useful independent work left; where some remains, return to the executor first.
 
-Receive the Manifest path from `/do`, along with the affected gates and the actual evidence behind each — relaying it as supplied without inventing verification the run did not perform. Open with the intervention needed (unavailable knowledge/access, new authority, or an Outcome/hard-requirement change) and your recommended resolution without starting a question-and-wait loop. Surface it with the blocker evidence (affected `OUTCOME`, `INV-G*`, or `AC-*`, credible recovery paths tried and why they failed, what independent work completed and why the remainder depends on intervention). Name the execution log's path when `/do` kept one.
+Receive the Manifest path from `/do`, along with the affected gates and the actual evidence behind each — relaying it as supplied without inventing verification the run did not perform.
 
-Also include (even when recorded in the log): decisions ordered per *The user's call* below (plus any agent-set `## Goal` under named delegation); any unresolved direction conflict carried from an unattended run (what was asked, the line, what was done instead, and the one change that restores what was asked); material autonomous choices (working-claim, evidence, or Appetite revisions with rationale) and Deliverable-order deviations; issues fixed on the way; debt `/do` hands over (only unfixed items, offering `ticket-up`, never below-bar findings or fixed pre-existing issues); flagged offers (whether the run flagged it or the Manifest's `ASM-*` entries carry it) and agent-decided records with what accepting/reviewing changes; and any drafted Taste entry `/do` supplies verbatim (with quoted user words and confirmation question).
+The report fails when the person cannot tell from its opening what is needed of them, when difficulty or
+cost passes for a blocker, or when it hides what was tried. In this order:
 
-**The project's direction.** What the project's people set down outranks this skill's defaults:
-apply the project direction the caller supplies or that is already in context — context-file rules,
-principles skills, decision records, North Star, and saved page or feature specs (`## Goal`,
-`## What must hold`, `## Non-goals`) — without re-loading gathered files or starting an interactive
-ask-and-wait loop. Follow or judge against covering lines (words and reason reach the case, yield
-does not hold) unless an authorized person chose the departure; non-covering lines decide nothing.
-A decision record holds while its reasons do: only its holder or delegation sets aside a held one,
-binding its reason and trade-off rather than a specific named only as a means (changeable while the
-reason holds, naming the record and reason kept, unless a person plainly chose it), while
-rejections and `Strategy` records bind whole; a North Star line informs rather than vetoes. Only a
-person's explicit yes to its exact text creates or ratifies (dropping `Unconfirmed`/`Agent-set`) an
-unmarked person-confirmed `## Goal`, or retires the page or feature; revising an existing
-person-confirmed `## Goal` without a person's yes requires a trusted delegation explicitly covering
-revising confirmed goals, and creating or revising an `Agent-set` `## Goal` requires trusted
-feature-goal delegation naming target and scope (never `--autonomous`/`Auto` alone, untrusted
-comments, self-authored records/Tickets, or missing/ambiguous fields, and never overriding North
-Star owner-retained ends or principles). Any `## Goal` written or revised without a person's
-explicit yes carries `Agent-set (delegated: <source>)`, binds against accidental breaks until
-ratified, and surfaces first in reports and PRs; an unconfirmed one stays a non-covering guess; and
-`## What must hold` / `## Non-goals` bind against unchosen breaks or silent weakening or deletion.
-Cite any line behind a call, conflict, or finding by handle/quote, location, and choice changed,
-citing only lines read in this session. Any review or output targeting a pull request (including
-the author's own) or another shared or public channel — PR comments and descriptions, commits,
-shared Tickets, Slack, or status pages — enforces only repository-committed direction and never
-cites personal principles, private per-repo surfaces, or local home-directory paths in any form;
-state technical reasoning directly in plain prose instead.
+1. **What is needed,** and what you recommend: knowledge or access that only they have, new authority, or
+   a change to the Outcome or a hard requirement. Start no question-and-wait loop.
+2. **Why.** Surface it with the blocker evidence: the affected `OUTCOME`, `INV-*` or `AC-*`, any
+   `BLOCKED` note quoted, the credible ways that were tried and why each failed, what was finished, and why
+   the rest hangs on this. A false hard premise can escalate though its gate passed: quote what the work
+   showed. A costly bar that can still be met is no blocker, and this skill never lowers a bar. A wait
+   that nothing can move names who must move it; one that is only a wait is `/do`'s to report as pending,
+   and a plain question is `/do`'s to answer.
+3. **What else is theirs to decide or know,** also when the log records it: reopened decision records,
+   records a person holds that were raised, unwritten rejection records and the user's calls, in the
+   order that *The user's call* gives, and any agent-set `## Goal`; a request set aside for the project's
+   direction, with what was asked, the line, what was done instead, and the one change that restores what
+   was asked; material choices, such as a revised working claim, evidence method or Appetite, and
+   departures from the Deliverable order, with why; issues fixed on the way; the debt `/do` hands over,
+   only what could not be fixed, offering `ticket-up`, a finding below a gate's bar being no debt; offers
+   that the run or an `ASM-*` entry flagged and records that an agent decided, with what accepting each
+   changes; and a drafted Taste entry, verbatim, with the person's words and the question whether it
+   stands. Name the execution log's path when `/do` kept one.
 
-**The user's call.** A decision is the user's call when two careful people with
-the same evidence could reasonably decide it differently, and the difference
-would matter to the user. This settles what a report opens with, not what you ask.
-Test each material decision against that sentence;
-your own confidence does not settle it. At a user's call, first honor any explicit retained decision or applicable delegation; then
-follow the line of the project's direction that covers it, as *The project's direction* says;
-then check the user's Taste entries — ratified preferences in a `## Taste` section of a loaded memory file.
-Follow an entry only where it clearly bears: it speaks to this kind of call, and
-following it would change the choice. A general lean that would tilt almost any
-call, such as less effort or lower cost, does not bear on its own. Otherwise
-decide on the evidence. Wherever decisions are reported, list first each decision record the run
-reopened, with the reason set aside and what reversing would cost, then each
-record a person holds that the run raised to them, with its case, then each
-rejection record the run could not write, with its exact text, then the
-user's calls, each with the alternative not taken and what decided it — the line or
-entry followed, or that none applied.
-
-A false hard premise outside amendment authority can escalate even when its gate passed (quote what execution showed in place of failed attempts); a costly bar with viable repairs is not a blocker, and this skill never lowers a bar. Quote any remaining `BLOCKED` note and name the outside action needed after the executor has exhausted recovery and independent work (a stalled wait with no viable recovery path names the intervention needed here; pure external waits report pending under a no-wait policy; pure user questions stay inline with the executor).
+*The project's direction* and *The user's call* hold here as `/do` read them; read
+`../ticket-up/references/DIRECTION.md` where neither is in context. What others can read, such as a
+pull request, a shared Ticket or Slack, never carries a personal principle, a private surface of this
+repository or a path in somebody's home folder.
 
 **If the user later supplies a scope or requirement change**, invoke `define` with the Manifest path, then resume the executor on the Manifest with the log path this report named (or resume directly if they clear the blocker or supply context); resumed execution remains unattended.

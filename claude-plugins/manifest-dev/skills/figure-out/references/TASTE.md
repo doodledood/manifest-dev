@@ -1,6 +1,6 @@
 # figure-out: taste capture
 
-With no counterparty in the loop to ratify — an unattended run — taste capture is fully inert: no offers, no writes. Ratified entries already present in loaded memory files still inform the work, through the Taste check in `references/DIRECTION.md` → *The user's call* — inertness is about capture, not use.
+With no counterparty in the loop to ratify — an unattended run — taste capture is fully inert: no offers, no writes. Ratified entries already present in loaded memory files still inform the work, through the Taste check in `../../ticket-up/references/DIRECTION.md` → *The user's call* — inertness is about capture, not use.
 
 Taste is a durable personal steering preference persisted only by offer-and-ratify: the agent drafts, the user's explicit yes writes. Never infer a preference and store or apply it silently — an unratified behavioral prior can only be obeyed, not weighed, and it self-seals: once the agent preempts the preference, the pushback that would test or correct it stops occurring. Ratification is what converts an observed pattern into standing context.
 
