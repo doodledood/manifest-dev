@@ -39,17 +39,18 @@ def test_changed_criteria_take_a_new_full_look() -> None:
             "When a judgment gate's criteria change, its next evaluation is a new full look"
             in text
         ), path
-        assert (
-            "A gate's criteria are its text and every Manifest section its claim reads"
-            in (text)
-        ), path
-        assert "re-verifies after every amendment" in text, path
         # Work judged under criteria since changed is work no look covered, so it gets its own.
         assert "Work no look covered" in text, path
         assert "the ceiling when Appetite changes" not in text, path
         assert (
             "new code, changed criteria, argument or evidence can reopen them" in text
         ), path
+    for path, text in flat("do/references/AMENDMENTS.md"):
+        assert (
+            "A gate's criteria are its text and every Manifest section its claim reads"
+            in (text)
+        ), path
+        assert "re-verifies after every amendment" in text, path
     for path, text in flat("review-code/SKILL.md"):
         assert (
             "Criteria that changed since that evaluation make this a fresh review"
@@ -94,7 +95,7 @@ def test_a_resumed_run_detects_a_changed_manifest() -> None:
         assert (
             "When the Manifest still hashes to the entry's hash, it did not" in text
         ), path
-    for path, text in flat("do/SKILL.md"):
+    for path, text in flat("do/references/AMENDMENTS.md"):
         assert (
             "mark the amendment pending there before invoking `define` and close it after"
             " the re-read" in text
@@ -149,6 +150,9 @@ def test_every_launch_on_a_manifest_finds_its_log() -> None:
 def test_a_manifest_changed_by_another_writer_is_noticed() -> None:
     for path, text in flat("do/SKILL.md"):
         assert "Hash the Manifest each time you read it" in text, path
+        assert "again before amending and before reporting completion" in text, path
+        assert "its hash is not the one you last read or wrote" in text, path
+    for path, text in flat("do/references/AMENDMENTS.md"):
         assert (
             "Before amending and before reporting completion, hash it again" in text
         ), path
@@ -179,7 +183,7 @@ def test_a_manifest_changed_by_another_writer_is_noticed() -> None:
 # whichever path the run ends on.
 def test_every_terminal_path_carries_the_debt() -> None:
     for path, text in flat("do/SKILL.md"):
-        assert "**How a run ends.** A run ends on one of" in text, path
+        assert "## How a run ends A run ends on one of" in text, path
         assert "the debt `references/HARVEST.md` lists" in text, path
         for lead in (
             "**Completion**",

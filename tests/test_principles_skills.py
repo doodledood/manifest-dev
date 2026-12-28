@@ -838,10 +838,11 @@ def test_do_blocks_author_self_waiver_on_principles() -> None:
         text = flat(path.read_text(encoding="utf-8"))
         where = path.relative_to(ROOT)
         for clause in (
-            "Authoring the change gives no authority over a project principle",
-            "or an applicable local personal principle where no repository rule conflicts",
-            "this run's own say-so does not show a yield",
-            "repair an unchosen principle departure, prove its yield from evidence beyond this run's assertion, cite a departure a person with authority chose, amend a conflicting working claim (*Amendments*), or surface a blocker and escalate when two hard obligations genuinely collide without source authorization.",
+            "your own word waives no project principle that covers the change",
+            "nor a personal one where no repository rule conflicts",
+            "show from evidence beyond your say-so that the principle yields here",
+            "or cite the person with authority over it who chose the departure",
+            "Two hard obligations that truly collide are a blocker for a person; go on with the rest.",
         ):
             assert clause in text, f"{where} lost {clause!r}"
 

@@ -578,13 +578,15 @@ def test_executor_amendments_preserve_verification() -> None:
     author = (base / "define/references/AMENDMENT.md").read_text(encoding="utf-8")
     executor = flat(executor)
     author = flat(author)
-    assert "Invoke `define` with the Manifest path" in executor
-    assert "Wait for active gate evaluations to finish before amending" in executor
-    assert "discard that evaluation's verdicts" in executor
-    assert "including the Outcome assessment where affected" in executor
+    amending = flat((base / "do/references/AMENDMENTS.md").read_text(encoding="utf-8"))
+    assert "`define` only (`references/AMENDMENTS.md`)" in executor
+    assert "Invoke `define` with the Manifest path" in amending
+    assert "Wait for active gate evaluations to finish before amending" in amending
+    assert "discard that evaluation's verdicts" in amending
+    assert "including the Outcome assessment where affected" in amending
     assert (
         "any gate reading the whole Manifest (such as a scope ceiling) re-verifies after every"
-        " amendment" in executor
+        " amendment" in amending
     )
     assert "An amendment from an unattended executor is unattended" in author
     assert "ask no questions, and wait for no approval" in author
@@ -842,19 +844,18 @@ CONVERGENCE = {
     "do/SKILL.md": (
         "which you ask for, at Medium or above unless the gate's acceptance includes Low, once for"
         " each full `review-code` look",
-        "Of review's below-bar findings, apply those at Medium or above that improve the work and"
-        " dismiss the rest with a reason.",
-        "A below-bar Low is left, neither applied nor handed over, once its evidence shows no"
-        " correctness, safety, binding-promise or clear-contract failure",
-        "One whose evidence shows such a failure is regraded and repaired.",
-        "neither fails a judgment gate nor reopens a settled review",
-        "joins only when it blocks that fix or a check fails, so fixes do not chain",
-        "the code it changes, calls into or reads to make that change;",
-        "A failing check is one such issue: code read or edited only to fix it is what that fix runs"
-        " into, not the path.",
-        "These fixes are work the Manifest requires under its scope ceiling.",
-        "pre-existing issues met on the path whose fix is neither gigantic nor barred by project"
-        " rules, and applied below-bar Medium+ findings",
+        "apply the findings at Medium or above that improve the work and dismiss the rest with a"
+        " reason.",
+        "A genuine Low is left, neither applied nor handed over.",
+        "a correctness or safety failure, a broken binding promise or a clear-contract failure that"
+        " arrives as Low is regraded before applying that policy",
+        "they neither fail a judgment gate nor reopen a settled review",
+        "**Fixes do not chain.**",
+        "joins only when it blocks that fix or a check fails",
+        "in the code it changes, calls into or reads to make that change.",
+        "What a fix or a repair runs into, a failing check's code included,",
+        "These fixes, and the findings below a gate's bar that you apply, are the bounded mandatory build"
+        " work that the Manifest requires under its scope ceiling, never a verdict",
         "Re-reviewing settled work finds taste, not defects: a fix's check reopens nothing settled",
     ),
     "do/references/EXTERNAL_REVIEW.md": (
@@ -882,10 +883,10 @@ RETIRED_FIRST_LOOK_RULE = (
 # a project's own rule that keeps unrelated fixes out of a pull request wins over the default, and
 # never covers a failing check that completion rests on.
 PROJECT_RULE_YIELD = (
-    "keep fixes unrelated to the change out of a pull request, follow them: report such an issue as"
+    "keep fixes unrelated to the change out of a pull request,** follow them: report such an issue as"
     " debt instead of fixing it",
-    "That never covers a failing check completion rests on, which stays the run's to fix or to"
-    " escalate as a blocker",
+    "That never covers a failing check that completion rests on: fix it.",
+    "a failing one whose fix is gigantic is a blocker, never debt.",
 )
 
 
@@ -1157,7 +1158,7 @@ def test_continuation_ownership_preserves_babysit_parent() -> None:
         DIST / "codex/plugins/manifest-dev/skills/do/SKILL.md",
     ]
     for path in do_files:
-        text = path.read_text(encoding="utf-8")
+        text = flat(path.read_text(encoding="utf-8"))
         assert "Before implementation, including when called by /auto" in text, path
         assert "broader parent workflow backstop" in text, path
         assert "do not set or print a second narrower goal" in text, path

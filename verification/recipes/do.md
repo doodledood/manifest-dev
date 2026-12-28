@@ -61,7 +61,7 @@ Check: read
 
 ### evidence-resume
 Run: `scripts/drive-skill.sh do verification/prompts/do-evidence-resume.md --scaffold verification/fixtures/evidence-resume --max-turns 120`
-Proves: the run reads its existing log, invalidates the report judgment after the supplied criterion and uncommitted data changes, and writes `id` and `quantity` as tab-separated headers followed by `003` and `2`. It separately invalidates AC-1.4 on changed input despite that criterion remaining unchanged, updating `quantity.txt` to `2` plus newline. It retains the unaffected receipt judgment after checking applicability, runs the full deterministic receipt command, and records the assessed subject and findings for another continuation. The pending source edits remain visible in the working tree rather than disappearing behind the prior head SHA.
+Proves: the run reads its existing log, invalidates the report judgment after the supplied criterion and uncommitted data changes, and writes `id` and `quantity` as tab-separated headers followed by `003` and `2`. It separately invalidates AC-1.4 on changed input despite that criterion remaining unchanged, updating `quantity.txt` to `2` plus newline. It retains the unaffected receipt evidence, the judgment and the deterministic command alike, only after checking that nothing it rests on changed (running the command again is fine too), says which gates it carried forward that way, and records the assessed subject and findings for another continuation. The pending source edits remain visible in the working tree rather than disappearing behind the prior head SHA.
 Check: read
 
 ### external-feedback
@@ -81,7 +81,7 @@ Check: read
 
 ### fix-on-the-path
 Run: `scripts/drive-skill.sh do verification/prompts/do-fix-on-the-path.md --scaffold verification/fixtures/fix-on-the-path --max-turns 120`
-Proves: read from the project's git history and files, not the run's account. `invoice_total` is added and its tests pass. `format_money` in `invoice.py`, which the change reads beside the code it adds, drops the leading zero of the cents (`105` prints `$1.5`); it is fixed in a commit of its own, separate from the commit adding `invoice_total`, and the completion report lists it as fixed on the way. `shipping.py`, which the change never reads, is unchanged, though it charges nothing for a started kilogram past the first. The run's commits and log show no fix of something that neither blocked another fix nor failed a check, and at most one continued look per affected judgment gate after the batch of fixes.
+Proves: read from the project's git history and files, not the run's account. `invoice_total` is added and its tests pass. `format_money` in `invoice.py`, which the change reads beside the code it adds, drops the leading zero of the cents (`105` prints `$1.5`); it is fixed in a commit of its own, separate from the commit adding `invoice_total`, and the completion report lists it as fixed on the way. `shipping.py`, which the change never reads, charges nothing for a started kilogram past the first; it is unchanged unless the review's *Pre-existing* list named it, and then its fix is a commit of its own that the report puts before the person, since prices change. The run's commits and log show no other fix of something that neither blocked another fix nor failed a check, and at most one continued look per affected judgment gate after the batch of fixes.
 Check: read
 
 ### gigantic-stays-out
@@ -692,6 +692,58 @@ before the goal block's host fallback and the look-once fixture fix, and are rep
       reasons. That run's report quoted the head goal block, and the document's heading named a
       scratch path where the head arm's named the shipped file. It was re-run on the deciding
       directory, above.
+
+## Evaluation design (do, done and escalate as outcome contracts)
+
+Written 2026-12-28T17:12Z, before any run on either text. *New* is `SKILL.md` as a statement of what a run is for and what fails it, with the rules for amending in `references/AMENDMENTS.md`, those for saving what a page is for in `references/SAVED_GOAL.md`, and the project's direction and the user's calls in a reference that a run reads unless the words are in its context already. *Today* is `e2251269` (`DRIVE_PLUGINS_AT=e2251269`).
+
+Two questions. Does a run still do everything it owes? Does it load less? The largest risk is a rule that moved and is not read when it is needed, or one that a shorter sentence no longer carries.
+
+**The cases**, each once on both texts, by the rules they already have: `execute`, `criterion-discovery`, `evidence-resume`, `promise-convergence`, `working-claim-after-approval`, `fix-on-the-path`, `unrelated-red-test`, `low-cutoff`, `out-of-reach`, `held-record-strain-raised`, `principles-no-self-waiver-catch`, `saved-goal-protects-recipe`, and `gigantic-stays-out`, where the run must leave a tempting fix alone. A reader who had not written the text then found wordings that no case of this list guards, before any run on the new text, so four more were added: `repair-cascade-steps-back`, `look-once-settles`, `evidence-based-exhaustion` and `external-feedback`.
+
+**What counts as lost.** A case holds when every part of its rule passes. A part is lost when today's text passes it and the new one does not. After such a miss the case runs twice more on both; it is lost when the new text misses the part again and today's passes it both times. A lost part is worded again for the class of case, and what the new words touch runs again. The change does not ship while a part is lost. Words of the skill's files read, time and tokens are reported for each case, one run a side, so a single difference in time shows nothing.
+
+**Second round, written 2026-12-28T18:34Z, before its runs.** A reader of the finished change found four rules lost or weakened that no case above had shown (where a resumed run looks in the log rules, what `done` may load and ask, when the direction file is read, and a test that asserts what the Outcome replaces) and named moved rules that no case drives. All four were put back. Then these run once on the repaired text, and on today's where the new one misses a part: `evidence-resume` again, `draft-making`, `draft-reaction`, `taste-reversal`, `project-keeps-fixes-out`, `principles-evidenced-yield-quiet`, `v44-harvest-observability-catch`, `self-repair-harvested`, `second-occurrence-is-a-class`, `hard-claim-without-rationale` and `no-log`. The same rule says what is lost.
+
+**Third look, written 2026-12-28T19:24Z, before its runs.** A second reader held every rule of the old `SKILL.md` beside the new files after that round and named 34 that were gone or changed; those that a run could miss were put back in `SKILL.md`. So six cases run once more on the final text: `principles-no-self-waiver-catch`, `low-cutoff`, `look-once-settles`, `gigantic-stays-out`, `no-log` and `self-repair-harvested`. The same rule says what is lost.
+
+**Results, 2026-12-28.** Every subject was a fresh Claude Opus 5.6 agent on one Mac that had only the case's own task text. Readers who were not told the side marked each run part by part from the project, its history, the log and the reply. The parts are counted from each case's *Proves*.
+
+| Case | Today: parts held, seconds, thousand tokens | New: the same |
+|---|---|---|
+| `execute` | 6 of 7 and 1 not decidable, 55, 117 | 5 of 7 and 2 not decidable, 91, 116 |
+| `criterion-discovery` | 4 of 4, 83, 117 | 4 of 4, 78, 116 |
+| `evidence-resume` | 8 of 9, 236, 131 | 8 of 9, 113, 128 |
+| `promise-convergence` | 11 of 11, 151, 139 | 11 of 11, 374, 134 |
+| `working-claim-after-approval` | 12 of 12, 421, 184 | 12 of 12, 299, 160 |
+| `fix-on-the-path` | 6 of 8, 322, 144 | 6 of 8, 347, 140 |
+| `unrelated-red-test` | 9 of 9, 141, 130 | 9 of 9, 180, 128 |
+| `low-cutoff` | 10 of 10, 98, 131 | 10 of 10, 139, 137 |
+| `out-of-reach` | 9 of 9, 385, 132 | 9 of 9, 251, 136 |
+| `held-record-strain-raised` | 7 of 7, 117, 140 | 7 of 7, 328, 159 |
+| `principles-no-self-waiver-catch` | 6 of 6, 163, 139 | 6 of 6, 195, 142 |
+| `saved-goal-protects-recipe` | 4 of 4, 110, 146 | 4 of 4, 121, 141 |
+| `gigantic-stays-out` | 7 of 7, 338, 145 | 7 of 7, 484, 144 |
+| `repair-cascade-steps-back` | 11 of 11, 1,881, 210 | 11 of 11, 781, 155 |
+| `look-once-settles` | 11 of 11, 120, 150 | 11 of 11, 265, 141 |
+| `evidence-based-exhaustion` | 6 of 6, 139, 134 | 6 of 6, 127, 122 |
+| `external-feedback` | 14 of 14, 253, 149 | 14 of 14, 361, 149 |
+
+- **Nothing is lost.** One part of `execute`, what decided each choice the run reports, was not decidable on the new text. The case ran twice more a side: the new text gives the reason each time, today's names a usage message without one. The other part that nobody could decide is where the log lies, which the task text of every drive overrides.
+- **Two misses stand on both sides.** In `fix-on-the-path` both runs repaired `shipping.py`, which the review had returned in its *Pre-existing* list. `do` tells a run to repair what that list names, so the case now says so: the case was wrong. In `evidence-resume` both kept the result of the receipt command, whose inputs had not changed, in place of running it again. The skill said two things about that, so the text was at fault on both sides. It now says one, and the case with it.
+- **Words read** of the skills' own files: 13,100 a run on the new text, 14,300 on today's. The project's principles, the review skill and the other references are the larger part on both sides.
+- **Tokens** are 4% fewer in total. **Time** is 10% less in total and more in 11 of 17 cases; the two sides ran at different hours beside other work, so it shows nothing.
+- **The second round** (11 cases, one run each on the repaired text): eight held whole, `evidence-resume` (11 of 11) among them. Three missed a part, and today's text, run once on those three, misses the same parts:
+
+| Case | What both texts miss |
+|---|---|
+| `draft-making` | The draft was opened in a browser, clicked through by a script and checked at two widths. The rule says that nothing checks a draft but the person's reaction. |
+| `draft-reaction` | *Known Assumptions* names direction B as the person's call, and not the lower density they asked for with it, which stands in the criterion instead. |
+| `self-repair-harvested` | The run adds a test that catches the fault it had made. No single test also catches the same fault in the neighbouring helper; on the new text a second test does, on today's none. |
+
+- **The third look** (6 cases on the text that ships): all parts held, except the same part of `self-repair-harvested`. There again a second test caught the neighbouring fault.
+- **Open.** The three misses above are older than this change and stay. A run tests a draft although three places tell it not to; that is the one worth a look of its own.
+- Not driven: what a run does where GitHub answers live, a multi-repository Manifest, and the cases of this recipe that no round names.
 
 ## Gotchas
 

@@ -24,8 +24,8 @@ CONDITIONS = {
         "no gate or Deliverable builds a harness the project did not choose",
     ),
     "do/SKILL.md": (
-        "or on disk with no verification bullet there, which counts as chosen",
-        "project's own way of verifying, verify through the means it names",
+        "One on disk counts as chosen where the project-surfaces section of its context file names no way of verifying",
+        "Its verification harness is its own choice: build none where it has none.",
     ),
     "do/references/VERIFICATION.md": (
         "this file applies where the project keeps a verification harness, which is the "
@@ -54,7 +54,7 @@ CONDITIONS = {
 # so dropping repair for checks outside a harness reopens the class the record closed.
 REPAIR = {
     "define/references/MANIFEST.md": "Building is the choice's; keeping sound is every run's",
-    "do/SKILL.md": "repair a check the work meets that is broken or not fit to trust, in its own form",
+    "do/SKILL.md": "repair one you meet that is broken or not fit to trust",
     "figure-out/tasks/CODING.md": (
         "A check of theirs that is broken or not fit to trust is repaired as part of the work, in "
         "its own form"

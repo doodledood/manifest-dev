@@ -38,7 +38,7 @@ its own `--help`.
   and remove its `Drift (…)` line when the repair lands. A recipe the change does not touch that
   the run finds drifting is repaired too, in a commit of its own; only where that repair is
   gigantic, or the project's own rules keep fixes unrelated to the change out (`../SKILL.md` →
-  *What holds for every gate*), does it get a dated
+  *What you meet on the way*), does it get a dated
   `Drift (YYYY-MM-DD): <what differs>` line, reported as debt — while no gate and no whole-tree
   check rests on it; otherwise it is a blocker. In `no-repo-writes` or `private` mode
   (`../../setup-project/references/PRIVATE_SURFACES.md`), never write a `Drift` marker or
@@ -51,11 +51,11 @@ its own `--help`.
   unfitness invalidates necessary evidence, establish adequate evidence through an authorized
   alternative or keep the obligation unresolved; a gigantic repair does not turn missing proof into
   debt. A gigantic maintenance improvement may be debt only when required checks still run and pass
-  and the acceptance evidence remains valid (`../SKILL.md` → *What holds for every gate*).
+  and the acceptance evidence remains valid (`../SKILL.md` → *What you meet on the way*).
 - **Cleanup and consolidation:** keep the harness clean on contact per
   `../../setup-project/references/VERIFICATION_HARNESS.md` → *Keeping the harness clean*, reporting
   a gigantic overhaul or edits barred by project rules as debt
-  (`../SKILL.md` → *What holds for every gate*).
+  (`../SKILL.md` → *What you meet on the way*).
 - **Run time:** follow `../../setup-project/references/VERIFICATION_HARNESS.md` → *Run time*.
   When a check the work meets has grown slow, find where the time went from the runner's own
   timings and speed it up — a slow new test, a sleep, waste in shared code alike; where that is
@@ -66,7 +66,7 @@ its own `--help`.
   service — the report names, as unverified, what the stand-in provided that the target will not.
 - **Never weaken a check** to make it pass or run faster; only a useless or tautological test may
   go, named in the pull request description with why. A check that fails because the product
-  is broken, or that cannot run, is fixed as `../SKILL.md` → *What holds for every gate* says;
+  is broken, or that cannot run, is fixed as `../SKILL.md` → *What you meet on the way* says;
   only a gigantic fix is a blocker, escalated with its evidence.
 
 - **Agent-driven recipes:** where a project recipe invokes a fresh agent to drive a scenario or

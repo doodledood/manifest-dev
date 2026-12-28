@@ -395,7 +395,7 @@ def test_no_repo_writes_and_private_mode_guarded_across_all_writers() -> None:
         ),
         (
             "do/SKILL.md",
-            "in `no-repo-writes` or `private` mode, never write manifest-dev surfaces",
+            "says `no-repo-writes` or `private`; there you never write manifest-dev surfaces or edit its context files",
         ),
         (
             "do/references/HARVEST.md",

@@ -245,21 +245,22 @@ def test_saved_goal_structural_and_safety_invariants_across_shipped_skills(
     # do + VERIFICATION.md: protect confirmed goals and out-of-repo write modes.
     do_skill = flat_file(core / "do" / "SKILL.md")
     assert (
-        "person-confirmed or explicitly delegated page or feature `## Goal`" in do_skill
+        "No saved `## Goal` is edited, deleted or stripped of its mark to fit the change, and no "
+        "`## What must hold` or `## Non-goals` line is weakened or deleted unless an authorized "
+        "change replaces it." in do_skill
     )
+    assert "`references/SAVED_GOAL.md`" in do_skill
+    # Who may write or ratify one comes from the shared direction, which every run reads.
+    assert "`references/DIRECTION.md`" in do_skill
+    do_saved = flat_file(core / "do" / "references" / "SAVED_GOAL.md")
     assert (
-        "never edit or delete a person-confirmed `## Goal` to fit the change"
-        in do_skill
+        "person-confirmed or explicitly delegated page or feature `## Goal`" in do_saved
     )
-    assert "never drop an `Unconfirmed` or `Agent-set`" in do_skill
-    assert (
-        "never edit or delete an `Agent-set` `## Goal` without a person's yes or trusted feature-goal delegation"
-        in do_skill
-    )
-    assert "~/.manifest-dev/projects/<repo-key>/docs/goals/" in do_skill
+    assert "`Agent-set (delegated: <source>)`" in do_saved
+    assert "~/.manifest-dev/projects/<repo-key>/docs/goals/" in do_saved
     assert (
         "in `no-repo-writes` mode, skip writing any goal file beyond `mode.md`"
-        in do_skill
+        in do_saved
     )
 
     do_verify = flat_file(core / "do" / "references" / "VERIFICATION.md")

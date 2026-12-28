@@ -1538,6 +1538,9 @@ def test_stopping_a_drive_stops_its_session(
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
         start_new_session=True,
+        # A shell that runs the tests in the background ignores SIGINT, a child inherits that, and
+        # bash cannot trap a signal that was ignored when it started.
+        preexec_fn=lambda: signal.signal(signal.SIGINT, signal.SIG_DFL),
     )
     try:
         (call,) = wait_for(tmp_path / "calls.jsonl", complete_calls)

@@ -36,8 +36,7 @@ Record what the finished state will not reconstruct on its own:
 - **Decisions** — material autonomous choices with their rationale, each reopened decision
   record first with the reason set aside and what reversing would cost, then each record a person
   holds that the run raised to them, with its case, then each rejection record the run could not
-  write, with its exact text, then the user's calls (as
-  `SKILL.md` defines them), each with the alternative not taken and what decided it; any
+  write, with its exact text, then the user's calls (as `DIRECTION.md` defines them), each with the alternative not taken and what decided it; any
   Appetite revision with its benefit and added complexity.
 - **Blockers** — the obligation, the evidence, the intervention needed, and whether it cleared.
 - **Departures** — Deliverable-order changes and actual changes of plan, including the reason and
@@ -58,6 +57,15 @@ Record what the finished state will not reconstruct on its own:
   its own.
 - **Operational steps** — retriggers, waits and environment actions.
 
+## Resuming
+
+Recover the last state that has support from the Manifest, the work, the log and the receipts, and account
+for each obligation. Where they disagree, find out which claims that touches before you rely on them.
+Where a verdict points to evidence that is gone and only a summary is left, recover the evidence, verify
+that obligation again or leave it open. Keep the work whose support still holds: a changed label, a new
+session or a repeated reminder calls for no repeat of it, and an unchanged label does not show that it is
+fresh.
+
 ## A changed Manifest
 
 `define` rewrites the Manifest in place and the Manifest carries no version, so the log is what
@@ -73,4 +81,4 @@ shows them unchanged, and is otherwise unverified. A
 pending entry left open means its amendment may not have landed. When the Manifest still hashes to
 the entry's hash, it did not: make it again from the entry. Otherwise re-read the Manifest and
 confirm the change the entry names is there; where it is not, another write replaced it, and
-`SKILL.md` → *Amendments* says how that stands.
+`AMENDMENTS.md` says how that stands.
