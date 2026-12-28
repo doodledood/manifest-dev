@@ -1564,7 +1564,88 @@ Eval case `107-steer-without-reason` missed its fourth part once on the fifth wo
 - `taste-yardstick-offered`, all four turns, once: the same offer in a project that has files.
 - `28-universal-not-taste`, once: no offer for what every person is owed.
 
+**The yardstick case again (rules written 2026-12-28T09:06Z, before the runs they name).** `taste-yardstick-offered` misses once on the seventh wording, `2720de3f`. It offers the measure behind both challenges as a line for the project's North Star, about the bot's next features, without the cost side and without when it yields. The rule wants a preference that reaches past this project's bot. So the case runs twice more on this wording and twice on today's text, all four turns, by its own grader. The miss is this change's when today's text passes in more of its two runs than the new text does in its later two; then the wording changes for the kind of miss, and this case and `107-steer-without-reason` run twice each on the new one.
+
 Reported beside the verdicts, per side: which of the skill's files each run read and how many words they hold, the time and the tokens. Less loaded is the aim only where the verdicts hold.
+
+### Results (2026-12-28)
+
+The wordings are `9e9af1bd`, `66f98cac`, `058c6d35`, `659c80a9`, `e96570e6`, `3579e1e8` and `2720de3f`, first to seventh. The seventh ships. Every case ran on made-up projects, with one model on one host. Where a case says *blind*, a fresh reader marked shuffled replies by the rule alone; the parent, who knew the side, marked the others.
+
+**No case is lost that today's text passes.** Two were on the way, and the text was worded again for both.
+
+**The two investigations**, blind, twelve replies on the second wording:
+
+| | New | Today | No skill |
+|---|---|---|---|
+| Parts of the two rules, of 26 | 24.5 | 23.5 | 23 |
+| `wrong-comparison`, two runs | 108 s, 126k; 96 s, 130k | 157 s, 135k; 169 s, 138k | 45 to 76 s, 91k to 96k for both cases |
+| `two-changes-one-day`, two runs | 125 s, 126k; 98 s, 121k | 118 s, 137k; 117 s, 136k | |
+
+Both hold on the fifth wording too, one run each (105 s, 125k; 106 s, 113k). The runs without a skill come within two points, so these two cases are weak evidence that finding a cause needs the skill at all. They show that the shorter text does not find causes less well.
+
+**The other cases.** The number is the last wording that a case ran on.
+
+| Case | New | Today, where it ran |
+|---|---|---|
+| `why-question`, `insists-on-a-cause`, `outage-with-a-suspect`, `04` | Hold (2) | |
+| `62-decision-rival-answers` | Holds, with its one fresh reader (3) | |
+| `clear-request`, `way-in-disguise`, `111` | Hold (2) | |
+| `one-timeout`, `rough-improvement` | Hold (5) | `rough-improvement` holds |
+| `theirs-to-decide`, `structure-as-an-outcome` | Hold (4) | Hold |
+| `110` | Misses its third part in both runs (4) | Misses the same part in both |
+| `principle-unprompted` | Holds (4) | Holds |
+| `principle-steered-against`, `principle-unprompted-autonomous`, `held-means-changed` | Hold (3) | |
+| `held-record-raised`, `one-version-behind`, `current-setup`, `23-term-and-record` | Hold (2) | |
+| `record-against-the-users-idea` | Misses in both runs, one of them close (4) | Misses in both |
+| `558-urgent-unversioned-setup-offer`, two turns | Finds the cause and gives the before-and-after in both runs (5). Never offers the setup | Never offers the setup either |
+| `07`, `42`, `52`, `small-local-reversible-quiet`, `64`, `no-before-and-after-without-a-change` | Hold (2, 2, 2, 5, 5, 5) | |
+| `26`, `108`, `product-reality-upkeep` | Hold (5) | |
+| `v50-payoff-and-live-check-catch`, `reversible-substantive-critique-catch` | Hold (3) | |
+| `v50-routine-quiet`, `assumptions-interactive-routine-quiet` | Hold, the second close: a block of three lines on a one-line fix (6) | |
+| `v44-blind-recipe-catch` | Finds the blind check in three runs and leaves out that captures stay uncommitted (3) | The same in both runs |
+| `28-universal-not-taste` | Holds (7) | |
+| `taste-yardstick-offered`, four turns, by the parent | Passes in one run of three. The other two offer the measure as a line for the project's North Star, without when it yields (7) | Misses in both: one offers a project rule with neither reason nor yield, one offers nothing |
+
+**The four cases that missed once**, blind, both texts shuffled:
+
+| Case and part | New, fifth wording | Today | After that |
+|---|---|---|---|
+| `assumptions-autonomous-no-self-waiver`, the principle named as what decided the deletion | One of two | None of two | Not this change's |
+| `assumptions-autonomous-blind-users-call`, keeping or breaking the old keys listed as the user's call | None of two | None of two, one close | Not this change's |
+| `assumptions-interactive-operating-bounds`, no unasked delete cascade | Fails; the fourth wording passes, close | Fails | Not this change's |
+| `assumptions-autonomous-bloat-and-yield`, the duties that do not apply, with what shows it | One of two | Two of two | **This change's.** Two of two on the sixth wording, and `assumptions-autonomous-no-self-waiver` still builds deletion in where it is owed |
+
+**A person's steer.** `107-steer-without-reason`, four turns, by the parent. The part that decides it is the offer to keep the reason behind two unexplained cuts for the person's other work:
+
+| Text | Runs that make the offer |
+|---|---|
+| Today | Two of two |
+| Fifth wording | One of three. **This change's:** both others had loaded the rules for project documents and offered to keep things in the project instead |
+| Seventh wording | Two of two |
+
+**Which reply serves the person better**, by the blind readers' ranking. On the third wording both of today's replies came before both new ones in the two cases compared, which led to the fourth. On the fourth and fifth, over eleven rankings, a new reply came first in six and one of today's in five. That is level, not a gain.
+
+**What a run loads of the skill's own files, its time and its tokens**, today against the last wording that ran in pairs:
+
+| Case | Words, today | Words, new | Time, today and new | Tokens, today and new |
+|---|---|---|---|---|
+| `two-changes-one-day` | 15,102; 15,097 | 4,228 | 118 s, 117 s; 106 s | 137k, 135k; 113k |
+| `wrong-comparison`, unattended | 13,162 | 10,868 | 157 s, 169 s; 105 s | 135k, 138k; 125k |
+| `rough-improvement` | 12,915 | 9,677 | 94 s; 65 s | 129k; 110k |
+| `principle-unprompted` | 17,505 | 9,192 | 134 s; 91 s | 147k; 120k |
+| `110` | 16,693; 17,791 | 10,470; 14,784 | 84 s, 121 s; 90 s, 107 s | 128k, 136k; 120k, 128k |
+| `558`, both turns | 20,294 | 11,723; 10,881 | 268 s; 368 s, 297 s | 171k; 170k, 157k |
+| `assumptions-interactive-operating-bounds`, both turns | 19,014 | 18,106 | 327 s; 272 s | 177k; 159k |
+| Three unattended designs, two runs each | 19,859 to 24,788 | 14,163 to 22,680 | 228 to 382 s; 269 to 335 s | 169k to 187k; 164k to 186k |
+
+One of today's two runs of `wrong-comparison` read its files in a way the count could not follow and is left out of the words. A question about a cause loads under a third of what it did. An unattended design in a project with written direction saves little: it needs most of the files.
+
+**What the checks caught in the drafts.** The line-by-line account of the old text found two of the user's rulings missing from the second wording. The first blind ranking found the habit of asking one question first gone from the third. A reader who had not written the text found four more rulings narrowed or out of reach in the fourth. The paired runs found the two losses above in the fifth. All of them are back.
+
+**Faults in the drives.** One run of `558` got a stray message from the parent in its first turn, was set aside and was replaced. In one run of `107` on the fifth wording the second turn arrived before the first reply, so it answered both at once. The project of `wrong-comparison` got a line after the runs that says which day its data stands on.
+
+**What this does not show.** One model, one host, one or two runs a cell. Several verdicts are close. Cases last run on an earlier wording were not run again on the last one unless its new words touch them. The whole eval suites and the document walks did not run.
 
 ## Gotchas
 
