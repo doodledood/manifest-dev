@@ -43,7 +43,7 @@ list of strategy choices in force.
   was left alone and stops only after resolving every owned pull request. An outcome assignment takes the
   continue/wait/finish decision in `references/OUTCOME.md` instead.
 - **Work that could go on stands still.** A Ticket waiting on the person holds no slot; a wait releases
-  the landing turn; a finished run, a lost worker or a cleared outage is met soon after it happens.
+  the landing turn; and the next check-in comes soon enough (*Check in*).
 - **Two runs collide.** Tickets likely to touch the same code run one after another (*Start*).
 - **The person has to dig, or is asked twice** (*What waits on the person*).
 
@@ -94,7 +94,7 @@ list of strategy choices in force.
    - *To recover*: the state of that name.
    - *Ready*: dispatchable, and matching any type filter.
 
-   As you sort, put what `../ticket-up/references/TICKET_CONVENTION.md` → *Tidy pass* says a reader names on the list of what waits on the person, and record and close each merged Ticket as it says. On an effort carrying a person's `Paused:` line, commission nothing from a settled Read, file no Ticket, reconcile no closed Question Ticket and judge no grant (stopping work on that effort once no run is live, per row *Hold a paused effort*). Otherwise, run *Check in* step 4's reconciliation, then (under `--autonomous`) its Grant step — before checking what is runnable or writing the plan, planning any Ticket that files or releases from the Question-linked hold.
+   As you sort, put what `../ticket-up/references/TICKET_CONVENTION.md` → *Tidy pass* says a reader names on the list of what waits on the person, and record and close each merged Ticket as it says. On an effort carrying a person's `Paused:` line, commission nothing from a settled Read, file no Ticket, reconcile no closed Question Ticket and judge no grant (stopping work on that effort once no run is live, per row *Hold a paused effort*). Otherwise, run *Check in* step 4's reconciliation, then (under `--autonomous`) its Grant step — before checking what is runnable or writing the plan, planning any Ticket that files or releases from the Question-linked hold. When nothing is running, to land, to recover or ready, a queue assignment ends here, as *What fails it* says.
 6. **Rank** recovery first, then ready work, by the convention's delay-loss rule; across efforts,
    weigh each destination against the goal and measures of the project's North Star where it has
    one: its *Goal* and *How we know* sections, or the `Winning, and the number watched` field of a
@@ -145,7 +145,7 @@ A Ticket whose run facts name another orchestrator's run belongs to an orchestra
 
 Check in at readiness, on a reply, whenever a run or a landing turn ends, and otherwise at an interval you choose while a run is live,
 an owned pull request remains open, a Ticket in scope waits for a landing turn, or an effort in scope carries an orchestrator's pause
-whose cause can clear without the person, waiting in whatever way the host allows. Choose it by how soon what you watch can change: every ready mark you hold is refreshed well inside the run timeout. At each check-in:
+whose cause can clear without the person, waiting in whatever way the host allows. Choose it by how soon what you watch can change: a finished run, a lost worker or a cleared outage is met soon after it happens, and every ready mark you hold is refreshed well inside the run timeout. At each check-in:
 
 1. **Re-read every Ticket in scope.** For an outcome assignment, also recover its compact coordination record and changed designated evidence as `references/OUTCOME.md` says. List open pull requests, including drafts, in each repository you coordinate, and match each against the trusted attempt, branch and session. Before resuming, launching, adopting or closing, recheck scope and type filter, ownership, the plan or delegation, pauses, and current Ticket and request states. Reconcile a merge or unmerged closure before doing any more work. If a live worker has lost its coordinator, restore the original coordinator and reconnect the worker. If restoration needs help, alert the person and keep the worker in its thread.
    - For an owned request with no live owner, resume the original session. If it is gone, use *Taking over* and *Launch* or adopt its ready mark, respecting the timeout, pauses and grants. Recover on the same branch and request. If the work is superseded or withdrawn, confirm authority and follow row *Close without landing* as the automation identity.
@@ -156,7 +156,7 @@ whose cause can clear without the person, waiting in whatever way the host allow
    - **Lift.** At start and each check-in test each cause and apply row *Lift a pause*. Keep checking while an outage may clear on its own. If only a person can resolve it, leave that cause on the list. Retire an obsolete orchestrator pause for a code failure under that row and reconcile any existing work before duplicating a fix.
 3. **Give out one landing turn at a time** across the scope, to the eligible Auto Ticket whose delay costs most. Row *Land* says which Tickets are landed here. Give the live worker the instruction to land in its own thread. For an adopted mark follow `../ticket-up/references/AUTOMATED_EXECUTION.md` → *Landing* yourself. Re-read the Ticket before each merge, close or mark change. The worker keeps the turn during active repair, including when the base moves. A wait releases the turn. Skip held results until their condition changes, then grant a fresh turn after rechecking eligibility. When a person has merged a Ticket's pull request, record the landing reference and close the Ticket as row *Merge by a person* says, whoever holds its claim.
 4. **Settle what landed and what was written.**
-   - **Debt:** where a landed Ticket's completion record has no line saying its debt was gathered, follow `references/DEBT.md`.
+   - **Debt:** where a landed Ticket's completion record has no line saying its debt was gathered, or debt in one area has come from three or more runs and no refactor of it is settled, follow `references/DEBT.md`.
    - **Question Tickets:** where the condition of `references/QUESTION_TICKETS.md` in *What loads* holds, follow it before judging grants or filling slots. A Ticket it holds back until its source Question Ticket settles stays *Left alone*.
    - **Grant step:** On efforts without a person's `Paused:` line, every Ticket an agent wrote — one a dedicated non-human automation identity authored, or, under `Automation claims: attempt-record-only` without a dedicated automation identity, a Ticket whose automation creation is established under `../ticket-up/references/AUTOMATED_EXECUTION.md` → *The automation identity* (such as a follow-up or debt Ticket named in its source Ticket's trusted completion record, a directly commissioned Ticket on the coordination record, or a Ticket created in this check-in; never bare authorship alone and never a Ticket marked `(reused human-authored)`) — that is not judged and not held above goes to the mode's grant step (`../ticket-up/references/AUTOMATED_EXECUTION.md` → *Transitions*, rows *Grant* and *Withhold*). Where a Ticket carries two grant decisions, `../ticket-up/references/AUTOMATED_EXECUTION.md` → *The attempt record* says which decides.
 5. **Rebuild the status pages** from the store, one page per effort in scope, each showing only
@@ -210,12 +210,12 @@ Read each when its condition comes to hold, before you act on it.
 | Reference | Loads when |
 |---|---|
 | `../ticket-up/references/TICKET_CONVENTION.md`, the venue reference, `../ticket-up/references/AUTOMATED_EXECUTION.md` | always, before reading the store |
-| `references/DIRECTION.md` | before the first sort, unless its block, *The project's direction*, is in your context word for word, from this skill or another; again after a compaction |
+| `references/DIRECTION.md` | before *Start* step 2, unless its block, *The project's direction*, is in your context word for word, from this skill or another. The one meant is the full block, where *a covered call is decided, not asked*; a review skill's is shorter. Again after a compaction |
 | `references/PROPOSE_AND_WAIT.md` | by default |
 | `references/AUTONOMOUS.md` | `--autonomous` |
 | `references/OUTCOME.md` | the caller assigns a project outcome, in either interaction mode |
 | `references/QUESTION_TICKETS.md` | a Question Ticket in scope carries a person's answer record, a closed one proposes a project-doc update not yet marked `applied`, `ticketed:` or `declined`, a closed one of an assigned outcome has no `commissioned` line, an open Ticket that automation wrote links back to one, or a person answers one in this conversation |
-| `references/DEBT.md` | a Ticket in scope landed and its completion record has no line saying its debt was gathered |
-| `references/NEW_WORK.md` | the person asks to add work to a queue assignment |
+| `references/DEBT.md` | a Ticket in scope landed and its completion record has no line saying its debt was gathered, or debt in one area has come from three or more runs |
+| `references/NEW_WORK.md` | the person asks to add work |
 | `references/STATUS_PAGE.md` | at each check-in |
-| `../ticket-up/references/RANKED_BACKLOG.md` | only when `Ranked backlog:` in store config covers work in scope: *Reading the order* in place of whole reads for ranking at the start and at check-in, and *Close and reopen* on closure |
+| `../ticket-up/references/RANKED_BACKLOG.md` | only when `Ranked backlog:` in store config covers work in scope, from *Start* step 1 on: *Reading the order* in place of whole reads for ranking at the start and at check-in, and *Close and reopen* on closure. The plan, its approval, the status page and the check-ins stay the same |

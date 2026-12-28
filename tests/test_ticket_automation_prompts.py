@@ -2508,6 +2508,7 @@ def test_attempt_record_only_pick_and_hand_run_claim_in_humans_name(root: Path) 
             "references/DEBT.md",
             (
                 "a Ticket in scope landed and its completion record has no line saying its debt was gathered",
+                "debt in one area has come from three or more runs",
             ),
         ),
         (
@@ -2518,7 +2519,9 @@ def test_attempt_record_only_pick_and_hand_run_claim_in_humans_name(root: Path) 
         (
             "run-ticket",
             "references/RECORDED_MANIFEST.md",
-            ("the attempt record carries a Manifest, or names one by path",),
+            (
+                "record from an earlier attempt carries a Manifest, or names one by path",
+            ),
         ),
         (
             "next-ticket",

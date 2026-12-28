@@ -11,8 +11,8 @@ Leave Tickets that somebody holding nothing else can pick up, carry out and clos
 
 A reader starting from the Ticket alone knows why the work exists, whose progress matters and in what
 circumstances, what result settles it, the evidence that takes, and whose permission reaches which
-action. `ticket-up` is the only way work enters the project's store: every skill that has work to
-record hands it here. It takes a finished Manifest; a direct work request; one or more questions that
+action. `ticket-up` is the single Ticket-authoring boundary: every skill that has work to record hands
+it here. It takes a finished Manifest; a direct work request; one or more questions that
 need separate management; or findings an audit or review hands over, or that a run discovered on a
 source Ticket, with their source identified. Without explicit input, use a recent Manifest only when
 the conversation already establishes it as the intended source; otherwise ask what should become a
@@ -29,8 +29,9 @@ Ticket.
 - **There is nothing to run.** Wherever work splits, each Shaped Ticket is a slice somebody can
   exercise end to end; the convention's *The Ticket unit* says how to cut one, and what to do with a
   boundary somebody required.
-- **More Tickets than there are things to manage.** One Ticket is one independently schedulable
-  lifecycle; not every Deliverable, question or minor finding is one.
+- **More Tickets than there are things to manage.** Whatever the input, search the open set first: work
+  that an open Ticket already covers goes there. One Ticket is one independently schedulable lifecycle;
+  not every Deliverable, question or minor finding is one.
   - **A Manifest becomes one Shaped Ticket for the whole Manifest by default.** Split it into one
     Ticket per Deliverable only when the caller explicitly asks for delegation or parallel pickup.
   - **Question input gets a separate Question Ticket only when the question needs its own lifecycle.**
@@ -38,8 +39,7 @@ Ticket.
     inside the containing Ticket. Related questions managed together become one Question Ticket. An
     explicit request to track or delegate a question establishes that separate lifecycle; a list of
     small questions does not.
-  - **Findings** are folded into an open Ticket that already covers the work, and otherwise grouped by
-    cause. A remedy that is still a person's decision goes on a Question Ticket of its own.
+  - **Findings** that no open Ticket covers are grouped by cause. A remedy that is still a person's decision goes on a Question Ticket of its own.
 - **It raises again what a person turned down.** Before authoring proposed work from any input, check
   the project's decision records. **A rejected proposal stays out:** Leave out work a rejection record
   covers, naming the record. Only a strong case that something material changed since brings it back,
@@ -49,7 +49,8 @@ Ticket.
   unless the finding genuinely belongs elsewhere.
 - **Auto stands where nobody entitled gave it**, or where the work still needs a person (*Auto grant*).
 - **An edge says what is only a preference.** Encode `Depends on:` only when one Ticket's outcome is
-  required to do or judge another; a related follow-up only links to its source. Work that waits until
+  required to do or judge another; a follow-up that is merely related links to its source without
+  blocking on it. Work that waits until
   something holds in the world — a number crossing a line, a release shipping, a date passing —
   carries `Revisit when`: the condition and where a picker can read it, such as a dashboard, a file, a
   release page or a date, since one no picker can read keeps the Ticket in front of the person on every
@@ -88,8 +89,8 @@ Read each when its condition holds, before authoring.
 | Reference | Loads when |
 |---|---|
 | `references/TICKET_CONVENTION.md` | always: the unit, kinds, anatomy, lifecycle and priority every venue preserves |
-| `references/DIRECTION.md` | always, unless its block, *The project's direction*, is in your context word for word, from this skill or another |
-| `references/STORE_CONFIG.md`, then the venue reference it names | before rendering or filing |
+| `references/DIRECTION.md` | always, unless its block, *The project's direction*, is in your context word for word, from this skill or another. The one meant is the full block, where *a covered call is decided, not asked*; a review skill's is shorter |
+| `references/STORE_CONFIG.md`, then the venue reference it names | before rendering, filing or recording a grant |
 | `references/FROM_A_MANIFEST.md` | the input is a Manifest |
 | `references/FROM_FINDINGS.md` | the input is findings from an audit, a review or a source Ticket; or a Ticket would put a decision to a person, or a decision record covers the proposed work |
 | `references/PRODUCT_BET.md` | the input predicts a result to check after release: a signal, where it is read, and by when |

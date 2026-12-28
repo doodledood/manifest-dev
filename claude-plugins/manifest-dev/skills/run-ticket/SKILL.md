@@ -13,8 +13,8 @@ that a person can act on. How is yours.
 ## What it is for
 
 Whoever starts the run chooses the Ticket; this skill owns recovery, execution, and the records on the
-Ticket. In the end the assigned outcome holds on the target branch, or the answer or the blocker stands
-on that same Ticket, and whoever opens it sees what was done, on what evidence, and what is theirs to
+Ticket. In the end the assigned outcome holds where the Ticket wants it, or the answer or the blocker
+stands on that same Ticket, and whoever opens it sees what was done, on what evidence, and what is theirs to
 decide. A ready pull request is a checkpoint, a draft included: Stay in this thread until you observe
 its merge or confirm its closure with the reason recorded on the Ticket. A Question Ticket ends with
 its answer recorded and has no pull request.
@@ -53,7 +53,8 @@ its answer recorded and has no pull request.
 
 Accept an explicit Ticket reference or an active event context that identifies exactly one Ticket.
 Missing or ambiguous input stops before any work begins.
-Never scan the store, rank work, or invoke `next-ticket` to fill the gap. Read the store config for the venue, automation identity, and claim
+Never scan the store, rank work, or invoke `next-ticket` to fill the gap. Read
+`tickets/store-config.md` (or the configured store config) for the venue, automation identity, and claim
 mode, failing closed on any invalid or conflicting claim-mode setting
 (`../ticket-up/references/AUTOMATED_EXECUTION.md` → *The automation identity*).
 
@@ -93,7 +94,8 @@ record's run facts first — the first trusted comment carrying its marker, as
   Any other claim stops the attempt without changing it. Under `attempt-record-only`, row *Hand run*
   still assigns the human starter's own account when unassigned (including when the starter shares an
   account with automation), not a separate non-human automation account.
-  Nothing restarts a hand run that disappears: the person runs this skill again, or, where the run wrote
+  A run that disappears before readiness or an outcome is a failed launch: record no outcome for it.
+  Nothing restarts a hand run: the person runs this skill again, or, where the run wrote
   as the automation identity and the Ticket is held by automation (not a person's venue claim), an
   orchestrator recovers it once its timeout passes.
 
@@ -120,8 +122,8 @@ Reconcile the farthest durable state first:
   and the close, not a replacement branch; that merge is the observed landing, whoever made it —
   unless the Ticket was reopened after that merge. A reopened Ticket is new work: clear the ready
   mark, and work it on the same branch through a new pull request.
-  A merge that completed just before a crash is durable progress. If it exists without a completion
-  record, re-verify the Ticket's definition of done, as *Execute* says, before recording it and closing.
+  A merge that completed just before a crash is durable progress. Where a merge exists without a
+  completion record, re-verify the Ticket's definition of done, as *Execute* says, before recording it and closing.
 - A request closed without merge needs its reason reconciled under row *Close without landing*.
   Resume that work only on trusted continuation, reopening the same request where possible.
   Without it, record the closure and follow *ESCALATED* for unfinished work.
@@ -160,8 +162,8 @@ Do not invoke `auto`, `define` or `do` merely because the answer proposes implem
 retained decision blocks the inquiry, escalate this Ticket. Preserve inquiry progress in the attempt
 record so a later attempt can resume from it without repeating settled research.
 
-**A Shaped Ticket** commissions its defined work. Where the attempt record carries or names a Manifest,
-resume that agreement as `references/RECORDED_MANIFEST.md` says. Otherwise invoke `auto` with the
+**A Shaped Ticket** commissions its defined work. Where an earlier attempt's record carries or names a
+Manifest, resume that agreement as `references/RECORDED_MANIFEST.md` says. Otherwise invoke `auto` with the
 Ticket's complete prose anatomy, kind, definition of done, source reference, durable progress, and
 relevant project context as the task. As soon as define reports the Manifest path, write the Manifest
 into the attempt record, before do starts work. Keep the Ticket's identity available throughout the run
@@ -183,7 +185,8 @@ run, row *Land* leaves its landing to a person. Stay with the pull request while
 
 ## Findings beyond the Ticket
 
-Work the source Ticket requires stays on it: finish it there, or escalate that Ticket. Required gate
+Work the source Ticket requires stays on it: finish it there, or escalate that Ticket when a blocker
+prevents completion. Required gate
 failures always follow *Landing* step 4, including before readiness.
 
 A discovered item earns a follow-up Ticket only when it is genuinely separate work that someone could assign, prioritize, block on, and close independently. A pre-existing issue the work meets is not: `/do` fixes it on the pull request unless the fix is a project of its own or the project's own rules keep unrelated fixes out, and names it as debt otherwise.
@@ -213,10 +216,10 @@ decisions (each reopened decision record first, then each held record raised to 
 run friction or blockers encountered, the issues fixed on the way, any test removed as useless or
 tautological (with why), and a "Debt left" section carrying the debt `/done` named, one line each.
 
-Then write the completion record and mark the attempt ready with this run ID, the verified
-head and the base it passed against, before seeking a turn, and bring a draft out of draft. Only on a
-local branch with no pull request facility and no instruction to land, leave the verified result for the
-person and finish. Follow `../ticket-up/references/AUTOMATED_EXECUTION.md` → *Landing*:
+Bring a draft out of draft when ready for review. Then write the completion record and mark the attempt
+ready with this run ID, the verified head and the base it passed against, before seeking a turn. Only on
+a local branch with no pull request facility and no instruction to land, leave the verified result for
+the person and finish. Follow `../ticket-up/references/AUTOMATED_EXECUTION.md` → *Landing*:
 
 - A hand run takes `--land` or an equivalent trusted instruction as the request to merge. Without it,
   ask for that decision.
@@ -240,7 +243,7 @@ re-claim it for automation.
 | Reference | Loads when |
 |---|---|
 | `../ticket-up/references/TICKET_CONVENTION.md`, the project's venue reference (`../ticket-up/references/GITHUB_STORE.md`, `../ticket-up/references/FILE_STORE.md`, or the one the store config names), and `../ticket-up/references/AUTOMATED_EXECUTION.md` | always, before changing store state. The last owns every move a Ticket makes and who may make it (*Transitions*), the records this skill writes on the Ticket, and the one landing procedure |
-| `references/DIRECTION.md` | before the first decision, unless its two blocks, *The project's direction* and *The user's call*, are in your context word for word, from this skill or another; again after a compaction |
-| `references/RECORDED_MANIFEST.md` | the attempt record carries a Manifest, or names one by path |
+| `references/DIRECTION.md` | before the first decision, unless both its blocks, *The project's direction* and *The user's call*, are in your context word for word, from this skill or another; again after a compaction |
+| `references/RECORDED_MANIFEST.md` | *Execute* takes up a Shaped Ticket whose record from an earlier attempt carries a Manifest, or names one by path |
 | `references/ESCALATED.md` | the attempt ends in *ESCALATED* |
 | `../ticket-up/references/RANKED_BACKLOG.md` | only when the store config's `Ranked backlog:` covers this Ticket and its closure is confirmed: *Close and reopen* |
