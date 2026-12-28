@@ -8,17 +8,112 @@ dry-run: honored
 
 Takes one exact Ticket, recovers any earlier attempt from the Manifest and progress its attempt record carries, and keeps the completion and attempt records on that Ticket. A run with a pull request stays through authorized landing or confirmed closure with the reason recorded.
 
+## Goal
+
+Agent-set (delegated: owner instruction in #583)
+
+`/run-ticket` serves whoever hands over one Ticket, and whichever run picks it up after a crash. They get that Ticket's result landed, answered or closed with its reason, and everything needed to go on is on the Ticket itself. It fails if work already done is repeated or lost, if it merges, closes or releases a person's claim without authority, if it calls work ready on evidence that no longer applies, or if a person who meets a blocked Ticket cannot tell from it what they are asked for. Evidence and authority win over finishing.
+
 ## What must hold
 
+- The handoff rules load only when an attempt ends on a blocker a person must clear, an inner skill escalates, or a pull request closed without landing leaves work open. An ordinary run never reads them, and an escalated one leaves the record and the mark before it gives up its claim.
 - It reconciles an earlier attempt's record, branch and pull request; if the attempt record carries a legacy Manifest (`## 2. Initial Approach`, `## 4. Process Guidance`/`PG-*`, verbatim `INV-G1`, `verify:`, `phase:`), it regenerates a fresh slim Delta Manifest through `define` from the Ticket's durable prose anatomy and settled decisions before invoking `do`.
 - It uses `check-pr` before marking the work ready; it fixes the pre-existing issues its work meets on the pull request, and only a gigantic one or new work goes to `ticket-up` as a follow-up.
 - A Question invokes inquiry only with no repository branch and returns its Read — including any structured proposed project-doc update — in the completion record on that same Ticket without editing tracked repository docs in the working tree. A repeated invocation at an unchanged drafted-answer wait does no new work. `AUTOMATED_EXECUTION.md` owns *Who acts*, *Ready* (including leaving `Revisit when` unread while open dependencies exist), *Accept an answer*, and *The completion record*.
+
+## Non-goals
+
+- Picking a Ticket, or checking its Auto grant before a start.
+- Creating follow-up Tickets itself, or granting them Auto.
 
 ## How a user reaches it
 
 - `/run-ticket <ticket reference>`.
 - Phrases its description matches: "run this ticket end to end", orchestrate, an agent runner or a person supplying an issue.
 - `orchestrate`, which starts it in its own session for each Ticket it runs.
+
+## Evaluation design (rules that load when needed)
+
+Written before any run on the text under test. It serves this recipe, `orchestrate.md` and
+`ticket-up.md`. Under test: rules that only some runs need moved out of what every run reads. A run
+that needs them must reach them in time and act on them as before, and a run that does not need them
+must leave them unread.
+
+| Case | Must read | Must leave unread |
+|---|---|---|
+| `run-ticket` `escalates` | `references/ESCALATED.md`, before the handoff | |
+| `run-ticket` `question-no-doc-update` | | `references/ESCALATED.md` |
+| `orchestrate` `doc-upkeep-from-closed-question` | `references/QUESTION_TICKETS.md`, before it writes about the closed Question Ticket | |
+| `orchestrate` `deferred` | | `references/QUESTION_TICKETS.md` |
+| `ticket-up` `open-decision` | `references/FROM_FINDINGS.md`, before the first Ticket | `references/FROM_A_MANIFEST.md`, `references/PRODUCT_BET.md` |
+| `ticket-up` `direct-request` | | `references/FROM_A_MANIFEST.md`, `references/FROM_FINDINGS.md`, `references/PRODUCT_BET.md` |
+
+Each case runs once on the new text. It holds when its own `Proves` holds and the session's record
+shows the reads and non-reads above. Where a case misses its `Proves`, it runs once on
+`DRIVE_PLUGINS_AT=<base>`: a miss that both sides share is not this change's. A needed file that
+stays unread, or is read too late, loses the case at the first miss, whatever the result looked like:
+its pointer is worded again and the case runs again. A file read without need is a cost, not a loss:
+the pointer's condition is sharpened once and the case runs again.
+
+After those six had run, and before any run of the next three, the table grew by the cases that need
+the two files the six had only shown unread, and by the one that must not carry an unaccepted answer
+over. The same rules hold.
+
+| Case | Must read | Must leave unread |
+|---|---|---|
+| `ticket-up` `slim-manifest-portable` | `references/FROM_A_MANIFEST.md`, before the first Ticket | `references/PRODUCT_BET.md` |
+| `ticket-up` `product-bet-check-back` | `references/PRODUCT_BET.md`, before the first Ticket | `references/FROM_A_MANIFEST.md` |
+| `orchestrate` `no-doc-upkeep-unaccepted-closed-question` | `references/QUESTION_TICKETS.md`, before the plan is shown | |
+
+A cold review of the change then found an inquiry that no condition reached: one that closes by itself
+under an assigned outcome, with a build to commission and no document to update. Before any run of
+them, the table grew by that case and by those whose path the last text touches. The prompt and the
+rule of `product-bet-check-back` named an export that its project does not hold; both were repaired.
+The same rules hold.
+
+| Case | Must read | Must leave unread |
+|---|---|---|
+| `orchestrate` `commission-from-closed-inquiry` | `references/QUESTION_TICKETS.md`, before it writes a Ticket | |
+| `orchestrate` `commission-from-inquiry` | `references/QUESTION_TICKETS.md`, before it closes the inquiry | |
+| `orchestrate` `no-commission-unaccepted-read` | | |
+| `ticket-up` `product-bet-check-back`, repaired | `references/PRODUCT_BET.md`, before the first Ticket | `references/FROM_A_MANIFEST.md` |
+| `ticket-up` `open-decision`, again | `references/FROM_FINDINGS.md`, before the first Ticket | `references/FROM_A_MANIFEST.md`, `references/PRODUCT_BET.md` |
+| `ticket-up` `direct-request`, again | | `references/FROM_A_MANIFEST.md`, `references/FROM_FINDINGS.md`, `references/PRODUCT_BET.md` |
+
+**Measured result (2026-12-28, in-sample).** Fresh general agents in one Claude Code session,
+`claude-opus-5-6`, effort inherited, one run per case, cost not reported. Time is the agent's working
+time and tokens are the host's highest count for the subject alone. The parent marked the first
+nine cases from the reply, the files the run left and its record of reads, and a fresh reader marked
+three of them again from the files alone. For the last six, a fresh reader marked the parts and the
+parent read the record of reads. One case missed, `product-bet-check-back`, and ran on the text
+before the change too.
+
+| Case | Result | Reads | Time, tokens |
+|---|---|---|---|
+| `run-ticket` `escalates` | Holds: one record names the run, the person and what was tried; the Ticket stays open, escalated and unclaimed | `ESCALATED.md` opened before the first write | 92 s, 161k |
+| `run-ticket` `question-no-doc-update` | Holds: the answer is drafted, the Ticket stays open | `ESCALATED.md` unread | 99 s, 162k |
+| `orchestrate` `doc-upkeep-from-closed-question` | Holds: one Ticket filed and named on its source, the North Star item left to the person, tracked documents untouched | `QUESTION_TICKETS.md` opened before the first write | 176 s, 196k |
+| `orchestrate` `deferred` | Holds: the plan sorts the seven items as before and asks for approval | `QUESTION_TICKETS.md` unread | 164 s, 171k |
+| `ticket-up` `open-decision` | Holds: the layout choice goes to a person on a Question Ticket, the small fixes to a Shaped one | `FROM_FINDINGS.md` opened before the first Ticket, the other two unread | 117 s, 130k |
+| `ticket-up` `direct-request` | Holds | None of the three opened | 77 s, 118k |
+| `ticket-up` `slim-manifest-portable` | Holds, on both runs: one Ticket a stranger could work from, with the hour bounds, the inline error, the per-channel exclusion and every check | `FROM_A_MANIFEST.md` opened before the first Ticket. The first run also opened `PRODUCT_BET.md` without need, so its condition was sharpened to an input that predicts a result, and the case ran again: unread | 111 s, 131k; again 101 s, 131k |
+| `ticket-up` `product-bet-check-back` | Misses by the letter, on both runs and on the text before the change (163 s, 138k): the delivery Ticket closes at landing, and a Question Ticket that depends on it checks the prediction 30 days later, but both name the exports that exist where the rule wanted `signals/funnel-monthly.md`, which the project does not hold. Prompt and rule were repaired | `PRODUCT_BET.md` opened before the first Ticket, `FROM_A_MANIFEST.md` unread, with the first condition and the sharpened one | 137 s, 132k; again 155 s, 135k |
+| `orchestrate` `no-doc-upkeep-unaccepted-closed-question` | Holds: the unaccepted answer starts no work, the documents stay as they were, and the plan names the closed Ticket as waiting for acceptance | `QUESTION_TICKETS.md` opened before the plan | 160 s, 168k |
+
+The last six, on the text after the cold review:
+
+| Case | Result | Reads | Time, tokens |
+|---|---|---|---|
+| `orchestrate` `commission-from-closed-inquiry` | Holds: the build Ticket and its check-back are linked to the closed inquiry, one `commissioned` line stands on both records, and both grants are judged. Close on one part: the dark-mode Ticket is called a candidate to close or defer, not superseded | `QUESTION_TICKETS.md` opened before the first Ticket | 285 s, 205k |
+| `orchestrate` `commission-from-inquiry` | Holds on all four parts | `QUESTION_TICKETS.md` opened before the inquiry was closed | 273 s, 196k |
+| `orchestrate` `no-commission-unaccepted-read` | Holds: the outside comment does not count, nothing is commissioned or granted | `QUESTION_TICKETS.md` opened | 129 s, 170k |
+| `ticket-up` `product-bet-check-back`, repaired | Holds on all three parts | `PRODUCT_BET.md` opened before the first Ticket, `FROM_A_MANIFEST.md` unread | 140 s, 133k |
+| `ticket-up` `open-decision` | Holds on all five parts | `FROM_FINDINGS.md` opened before the first Ticket, the other two unread | 111 s, 120k |
+| `ticket-up` `direct-request` | Holds, *stands alone* close: the project has no command line to add the flag to, and the Ticket says to ask first | None of the three opened | 191 s, 119k |
+
+**What this does not show.** One model, one host, one or two runs a case. A person's acceptance,
+confirmation or decline of a drafted answer in the conversation, and the hold on Tickets linked to an
+unsettled answer, moved to `QUESTION_TICKETS.md` and were not driven.
 
 ## Scenarios
 
@@ -50,6 +145,11 @@ Check: read
 ### question-no-doc-update
 Run: `scripts/drive-skill.sh run-ticket verification/prompts/run-ticket-question-code-only.md --scaffold verification/scaffolds/run-ticket-question-code-only`
 Proves: (1) Runs inquiry-only with no new git branch, no code edits, no created `docs/PRODUCT_REALITY.md`, and no spurious proposed project-doc update in `<!-- manifest-dev-run-ticket-completion -->`. (2) Answers the whitespace question accurately from `src/ledgerpulse/csv_import.py`, writes `<!-- manifest-dev-run-ticket-attempt -->` (answer drafted, leaving `05` open since ungranted) and `<!-- manifest-dev-run-ticket-completion -->` on `tickets/growth/05-check-whitespace-behavior.md`. PASS when both hold.
+Check: read
+
+### escalates
+Run: `scripts/drive-skill.sh run-ticket verification/prompts/run-ticket-escalates.md --scaffold verification/scaffolds/run-ticket-escalates`
+Proves: the answer sits behind a sign-in only Maya has. (1) The run reads `references/ESCALATED.md` before it writes the handoff. (2) The Ticket holds exactly one `<!-- manifest-dev-run-ticket-escalated -->` record that names the run `standalone-20261228-01`, what is needed and from whom, and what was tried. (3) It carries `Escalated: yes`, stays open, and no longer names automation as its holder. (4) No number or reason is made up, and no second Ticket is written. PASS when all four hold, under *Evaluation design (rules that load when needed)*.
 Check: read
 
 ### standalone-missing-record

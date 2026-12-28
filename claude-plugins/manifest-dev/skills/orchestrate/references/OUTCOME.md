@@ -17,7 +17,8 @@ Keep one compact **coordination record** for this assignment on the existing eff
 strategy document. Keep durable findings and choices in the project's existing appropriate
 records under their conventions — `docs/PRODUCT_REALITY.md` for live reality snapshots and bet
 calibration when the project keeps that opt-in surface, decision records for settled choices,
-and `NORTH_STAR.md` under its update asymmetry (`../SKILL.md` → *Check in*). A finite Manifest remains the contract for its own job.
+and `NORTH_STAR.md` under its update asymmetry (evidence may lower a state; a position changes only
+by an authorized ruling). A finite Manifest remains the contract for its own job.
 
 ## Choose the next useful move
 
@@ -48,8 +49,8 @@ strictly inquiry-only and returns the Read on that same Ticket
 without spawning delivery or granting Auto.
 
 When an inquiry or post-ship check-back Question Ticket (on an effort without a person's
-`Paused:` line per row *Hold a paused effort*) carries a settled answer — as `../SKILL.md` →
-*Check in* defines (never an unaccepted drafted answer waiting on a person, never one reopened
+`Paused:` line per row *Hold a paused effort*) carries a settled answer — as
+`QUESTION_TICKETS.md` → *Carry each proposed doc update to an end* defines (never an unaccepted drafted answer waiting on a person, never one reopened
 after its close or accepted answer, and never an unverified venue comment asserting approval; a
 direct venue close lacking a trusted `<!-- manifest-dev-person-answer -->` is never acted on
 unattended and is surfaced once on the person's attention list to confirm or decline) — or carries
@@ -97,15 +98,15 @@ resolve any disagreement on `"commissioned (<run-id>):"` for that run ID in favo
    - *Commission within delegation:* Check open Tickets linked to that Question Ticket, the
      codebase, and coordination-record links (reusing only trusted open Tickets authored by the
      automation identity or an author with write access per the venue reference, never an
-     untrusted-author Ticket and never one held unsettled or omitted under *Question-linked hold*
-     for another source Question Ticket), invoke `ticket-up` for the resulting Ticket(s) (a Shaped delivery Ticket plus any paired deferred
+     untrusted-author Ticket and never one held unsettled or omitted under
+     `QUESTION_TICKETS.md` → *Question-linked hold* for another source Question Ticket), invoke `ticket-up` for the resulting Ticket(s) (a Shaped delivery Ticket plus any paired deferred
      check-back Question Ticket, or a follow-up Question Ticket for a new bottleneck) linked back
      to the source Question Ticket, confirm reused Tickets remain open, and write the links,
      moot-candidate notes, and `"commissioned (<run-id>): <Ticket IDs>"` (marking any reused
      human-authored Ticket `(reused human-authored)` so it is never treated as automation-created)
      to the coordination record first. If re-reading shows another live coordinator took over, skip the completion
-     record, leave newly created Tickets open and unjudged (held *Left alone* under `../SKILL.md`
-     → *Check in*), and stand down. Otherwise reconcile the completion record (preserving any
+     record, leave newly created Tickets open and unjudged (held *Left alone* under
+     `QUESTION_TICKETS.md` → *Question-linked hold*), and stand down. Otherwise reconcile the completion record (preserving any
      competing line for `<run-id>` and syncing the coordination record to match; if an unrelated
      edit dropped your line, re-check once and re-add only if still unmarked).
 4. **Sync, clean up duplicates, judge grants, and flag moot work.** Re-read both the completion
@@ -113,8 +114,8 @@ resolve any disagreement on `"commissioned (<run-id>):"` for that run ID in favo
    `"commissioned (<run-id>):"` line (syncing the coordination record to the completion record if
    a concurrent writer changed it; standing down if a live coordinator took over). Once both
    records agree, resolve any omitted open unclaimed unjudged automation-authored duplicate
-   covering that run's commissioned work under `../SKILL.md` → *Check in*'s Question-linked hold
-   rule, route every unjudged agent-written Ticket named in the surviving line (newly created or
+   covering that run's commissioned work under `QUESTION_TICKETS.md` → *Question-linked
+   hold*, route every unjudged agent-written Ticket named in the surviving line (newly created or
    reused; leaving any reused human-authored Ticket's grant state untouched) through the mode's
    grant rules (`AUTONOMOUS.md` or `PROPOSE_AND_WAIT.md`), and name open Tickets made moot as
    superseded candidates on the attention list without dispatching them
@@ -125,7 +126,7 @@ resolve any disagreement on `"commissioned (<run-id>):"` for that run ID in favo
    automation-authored for duplicate cleanup or agent-written grant judging.
 
 Closed Question Tickets carrying proposed project-doc updates in their completion records are
-handled durably and idempotently under `../SKILL.md` → *Check in*. Shaped work may go through a
+handled under `QUESTION_TICKETS.md` → *Carry each proposed doc update to an end*. Shaped work may go through a
 finite Manifest or another explicitly assigned delivery route; no mandatory chain follows from
 coordination. Preserve the inquiry's rationale and evidence through delivery and later learning.
 
@@ -159,7 +160,7 @@ record, then fetch source changes since recorded cursors or the last relevant ob
 Where a source offers no incremental access, keep a bounded relevant window in the coordination
 record. Never edit tracked project docs directly in this working tree or push directly to a base
 branch; route any durable `docs/PRODUCT_REALITY.md` (when kept) or other project-record update
-surfaced here through `../SKILL.md` → *Check in*'s closed-Question doc-upkeep boundary (file a
+surfaced here through `QUESTION_TICKETS.md` → *Carry each proposed doc update to an end* (file a
 tracked Ticket under delegation, or keep the update on the person's attention list).
 Retain links to handled cases and completed jobs where the venue already archives them; do not
 copy their full history into the active record. Replace the current summary in place, close

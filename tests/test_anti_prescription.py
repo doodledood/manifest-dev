@@ -46,6 +46,15 @@ REVIEW_SKILL_FILES = sorted(
 
 CHECK_PR = CORE / "check-pr" / "SKILL.md"
 TEAM_POLLING = CORE / "figure-out" / "references" / "team.md"
+# STATUS_PAGE.md is left out: the seconds and minutes there are the page's data contract.
+ORCHESTRATE_POLLING = [
+    CORE / "orchestrate" / "SKILL.md",
+    *(
+        path
+        for path in sorted((CORE / "orchestrate" / "references").glob("*.md"))
+        if path.name != "STATUS_PAGE.md"
+    ),
+]
 
 _NEGATION_BEFORE = re.compile(
     r"\b(?:never|not|don't|do not|without|no|avoid)\s+(?:\w+\s+){0,3}$", re.I
@@ -95,14 +104,19 @@ REVIEW_PROCEDURE_PATTERNS: dict[str, re.Pattern[str]] = {
     ),
 }
 
-_DURATION = r"~?\b\d+[\s-]*(?:s|sec|secs|seconds?|m|min|mins|minutes?)\b"
-_POLL_CONTEXT = r"\b(?:wait(?:ing|s)?|poll(?:ing)?|cadence|wake-up|cycle|pending|flight|scanner|reinvok(?:e|ing))\b"
+_NUMBER_WORD = r"(?:one|two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty|thirty|forty|sixty|ninety)"
+_DURATION = (
+    r"(?:~?\b\d+[\s-]*(?:s|sec|secs|seconds?|m|min|mins|minutes?|hours?)\b"
+    rf"|\b{_NUMBER_WORD}[\s-](?:seconds?|minutes?|hours?)\b)"
+)
+_POLL_CONTEXT = r"\b(?:check(?:ing)?[\s-]ins?|wait(?:ing|s)?|poll(?:ing)?|cadence|wake-up|cycle|pending|flight|scanner|reinvok(?:e|ing))\b"
 
 CHECK_PR_HARDCODED_WAIT_PATTERNS: dict[str, re.Pattern[str]] = {
     "hardcoded-wait-directive": re.compile(
         r"\bwait\s+\d+\s*(?:s|sec|secs|seconds?|m|min|mins|minutes?)?\s*;\s*reinvoke\b",
         re.I,
     ),
+    "hardcoded-interval": re.compile(rf"\bevery\s+{_DURATION}", re.I),
     "hardcoded-wait-duration": re.compile(
         rf"(?:{_DURATION}[^.;!?\n]{{0,80}}{_POLL_CONTEXT}"
         rf"|{_POLL_CONTEXT}[^.;!?\n]{{0,80}}{_DURATION})",
@@ -161,7 +175,7 @@ def test_review_skills_carry_no_procedure_or_fixed_pass_loops(path: Path) -> Non
 
 @pytest.mark.parametrize(
     "path",
-    [CHECK_PR, TEAM_POLLING],
+    [CHECK_PR, TEAM_POLLING, *ORCHESTRATE_POLLING],
     ids=lambda p: p.relative_to(ROOT).as_posix(),
 )
 def test_polling_skills_carry_no_hardcoded_wait_durations(path: Path) -> None:
@@ -289,6 +303,10 @@ def test_review_procedure_detector_allows_outcome_led_reviews(good: str) -> None
         (
             "hardcoded-wait-duration",
             "arm a recurring wake-up at a 2-minute default cadence",
+        ),
+        (
+            "hardcoded-interval",
+            "Check in at readiness, on a reply, whenever a run or a landing turn ends, and otherwise every ten minutes while a run is live",
         ),
     ],
 )

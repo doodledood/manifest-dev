@@ -334,11 +334,12 @@ def test_saved_goal_structural_and_safety_invariants_across_shipped_skills(
     )
 
     # ticket-up authority & privacy isolation.
-    ticket_up = flat_file(core / "ticket-up" / "SKILL.md")
+    ticket_refs = core / "ticket-up" / "references"
     assert (
         "changing or removing a person-confirmed saved page or feature `## Goal`"
-        in ticket_up
+        in flat_file(ticket_refs / "FROM_FINDINGS.md")
     )
+    ticket_up = flat_file(ticket_refs / "FROM_A_MANIFEST.md")
     assert (
         "never cite private `~/.manifest-dev/projects/...` goal paths or emit private-only goal writes into shared Tickets"
         in ticket_up

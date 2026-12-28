@@ -8,11 +8,22 @@ dry-run: honored
 
 Reads the Ticket store, picks the best feasible first Ticket, claims it, and presents it with why it leads. It does not run the Ticket.
 
+## Goal
+
+Agent-set (delegated: owner instruction in #583)
+
+`/next-ticket` serves a person who has time now and a store full of open Tickets. They get the one Ticket that is worth most in the time and means they have, already claimed for them, with a reason they can check. It fails if the Ticket cannot be started or finished with what they have, if something that costs more by waiting is passed over without a word, if somebody else's claim is taken, or if it claims a second Ticket or begins the work. A choice they can check wins over a full ranking.
+
 ## What must hold
 
 - It ranks open Tickets across efforts. In an enabled scope, a request to plan the ranked backlog reviews the order and stops without selecting.
 - It reads each deferred Ticket's `Revisit when` condition once all of its open dependencies have closed (leaving `Revisit when` unread while any dependency stays open), and reads each strategy signpost in the North Star at the source the line names.
 - Selection remains selection only. A met signpost supplies evidence, not an assignment or authority to change strategy.
+
+## Non-goals
+
+- Running the Ticket.
+- Changing a saved order, a grant or the strategy while it selects.
 
 ## How a user reaches it
 
