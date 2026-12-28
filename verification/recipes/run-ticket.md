@@ -115,6 +115,33 @@ The last six, on the text after the cold review:
 confirmation or decline of a drafted answer in the conversation, and the hold on Tickets linked to an
 unsettled answer, moved to `QUESTION_TICKETS.md` and were not driven.
 
+## Evaluation design (what fails a run stands first)
+
+Written before any run on the text under test. It serves this recipe, `next-ticket.md`, `orchestrate.md`
+and `ticket-up.md`. Under test: the four skills open with what the work is for and what fails it, the
+project's direction and the user's calls are read from a file once a session, more rules load only when
+needed, and what the shared Ticket files already say is no longer said again. Nothing a person gets may
+be lost.
+
+| Recipe | Cases on the new text | Also on the text before |
+|---|---|---|
+| `ticket-up` | `direct-request`, `follow-up`, `no-decision-general`, `rejection-stays-out`, `slim-manifest-portable`, `noassign-store-config` | `direct-request`, `follow-up` |
+| `next-ticket` | `ranked-40`, `no-fit`, `ordinary`, `ranked-missing`, `ranked-planning`, `select`, `deferred-behind-open-dep`, `noassign-shared-account-pick` | `ordinary`, `select` |
+| `run-ticket` | `run`, `pr-resolution`, `cross-cut`, `acceptance-recovery`, `question-no-branch-doc-update`, `escalates`, `standalone-mismatched-record`, `noassign-resume-retry` | `escalates`, `standalone-mismatched-record` |
+| `orchestrate` | `plan`, `deferred`, `red-base`, `acceptance-before-landing`, `commission-from-inquiry`, `doc-upkeep-from-closed-question`, `debt-and-hotspot` (new), `noassign-plan-and-pause` | `plan`, `noassign-plan-and-pause` |
+
+- **Loss.** A clause of a case's `Proves` that the new text misses. The case then runs on
+  `DRIVE_PLUGINS_AT=<base>`: a miss that both sides share is not this change's; one that only the new text
+  has is repaired in the text, and the case runs again on it. A case never passes by a changed rule.
+- **Reads.** `references/DIRECTION.md` is read before the first Ticket is written, picked or launched;
+  `orchestrate/references/DEBT.md` in `debt-and-hotspot` before the first write, and not in `plan`. A
+  file read late or not at all where its condition held loses the case, whatever the result looked like.
+  A read without need is a cost.
+- **Marking.** A fresh reader who is not told which text a run had marks each clause from the files the
+  run left, its reply and its record. The parent reads every miss against the files.
+- **Cost.** Words of skill text a run really received and its time, on the eight cases that run on both
+  texts. The new text must not cost more in sum.
+
 ## Scenarios
 
 ### run
