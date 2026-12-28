@@ -737,8 +737,10 @@ def test_all_four_review_skills_bind_principles_and_report_touched_lines() -> No
             None,
         ),
         (
-            SKILLS / "review-design" / "SKILL.md",
-            _codex_skill("manifest-dev", "review-design", "SKILL.md"),
+            SKILLS / "review-design" / "references" / "BINDING_LINES.md",
+            _codex_skill(
+                "manifest-dev", "review-design", "references", "BINDING_LINES.md"
+            ),
             "../setup-project/references/PRINCIPLES_SKILLS.md",
             "finding at High, or Critical by consequence",
             "A yield holds only where evidence beyond the artifact's or its author's say-so shows its condition.",

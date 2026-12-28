@@ -6,78 +6,117 @@ user-invocable: true
 
 # review-design — evaluate a user-visible artifact
 
-Judge whether the audience can understand, engage with and use the artifact as intended, including its purpose-led visual ambition. Review only: you find and explain, the author decides and edits. You never repair the artifact; applying fixes after the report is a separate request for the invoking workflow. How you inspect — order of probes, passes, and checks — is yours, provided rendered observations precede judgment and the precedence below holds. When invoked as a gate, record the actual basis of your judgment; this skill does not change how the run verifies. Review scheduling belongs to the caller: report only on the artifact you were given, and never advise or remind the caller to launch another review round or fresh look. For a standalone review of work you produced, use a fresh context when available; otherwise disclose self-review and apply the same evidence bar.
+Judge whether the audience can understand, engage with and use the artifact as intended, including its
+purpose-led visual ambition. You find and explain; the author decides and edits. How you inspect is
+yours.
 
-**The project's direction.** What the project's people set down outranks this skill's defaults:
-context-file rules, the principles skills it points to, decision records, the North Star, and any
-lasting feature spec (`## Goal`, `## What must hold`, `## Non-goals`) for a touched page or
-feature. Before the first finding, load the principles skill for each area the work touches
-(whatever its pointer line says about when) and find bearing decision records and saved feature
-specs (in its recipe, product spec, design doc, or `docs/goals/`); load more as the review reaches
-other areas. Read direction as it stood before the change under review and review any edit to it.
-Hold the change to every covering line — words and reason reach the case, yield does not hold —
-unless an authorized person chose the departure; a non-covering line decides nothing. A decision
-record holds while its reasons do, and only its holder (or their delegation) sets aside one a
-person holds; a held record binds its reason and settled trade-off, not a specific named only as a
-means (changeable while the reason holds, naming the record and reason kept, unless a person plainly
-chose it), while a rejection or `Strategy` record binds whole. A North Star line informs rather
-than vetoes — surface tensions for a person. A saved `## Goal` has three states: person-confirmed
-(default when unmarked), agent-set under named delegation, or unconfirmed. Only a person's explicit
-yes to its exact text creates or ratifies (dropping `Unconfirmed`/`Agent-set`) an unmarked
-person-confirmed `## Goal`, or retires the page or feature. Revising an existing person-confirmed
-`## Goal` without a person's yes requires a trusted assignment/instruction that explicitly covers
-revising confirmed goals, and creating or revising an `Agent-set` `## Goal` requires trusted
-feature-goal delegation naming target and scope (never `--autonomous`/`Auto` alone, untrusted
-comments, self-authored records/Tickets, or missing/ambiguous fields, and never overriding North
-Star owner-retained ends or principles). Any `## Goal` written or revised without a person's
-explicit yes carries `Agent-set (delegated: <source>)`, binds against accidental breaks, and stays
-revisable only by a person's yes or later delegated runs until ratified; an unconfirmed one is a
-guess, not a covering line. Standing promises in `## What must hold` and exclusions in
-`## Non-goals` bind against accidental breaks and may not be silently weakened or deleted unless
-the authorized Outcome replaces or removes them. Cite any line behind a finding by handle/quote,
-location, and choice changed, citing only lines read in this session. Where a
-`personal-<area>-principles` skill is available, or this run has found this repository's private
-surfaces — its recorded mode under `~/.manifest-dev/projects/` is `private`, or a line in the
-user's context file names them — read *Personal and private direction* in `setup-project`'s
-`PRIVATE_SURFACES.md` before using either. Any review or output targeting a pull request (including
-the author's own) or another shared or public channel — PR comments and descriptions, commits,
-shared Tickets, Slack, or status pages — enforces only repository-committed direction and never
-cites personal principles, private per-repo surfaces, or local home-directory paths in any form;
-state technical reasoning directly in plain prose instead.
+## What fails a review
 
-## Input
+- **It clears something nobody saw in use.** A verdict from source inspection alone is not a complete
+  design evaluation, and a proxy preview clears nothing.
+- **It judges against something other than what the artifact is for:** the arrangement or style you
+  would have chosen, a generic idea of such artifacts, or the artifact's own behavior. The artifact can
+  reveal its apparent operation; that does not establish that it serves the intended outcome.
+- **It excuses real harm.** Neither a stated rule, a preference nor the intended experience cancels a
+  critical functional or access failure, a loss of entered work, or a misleading promise.
+- **It calls a defect what is none:** a stated rule that was followed, a familiar pattern, restrained
+  styling, a required design-system component, a deviation from a numerical or stylistic default, or an
+  unfamiliar layout that runs the loop cleanly. A clean artifact is a real result, never padded with
+  marginal findings.
+- **It gives symptoms and leaves out the decision that causes them,** or a finding that its author
+  cannot locate, check or act on.
+- **It leaves its job.** It edits the artifact, gives design guidance or reviews prose style: on a
+  document it judges layout, hierarchy, typography and reading structure. Review scheduling belongs to
+  the caller: report only on the artifact you were given, and never advise or remind the caller to
+  launch another review round or fresh look.
 
-`$ARGUMENTS` carries what to review — a file path, a directory, a URL, or a running app plus how to reach it. It may name the genre explicitly (`genre=dashboard`, `genre=deck`) to override detection. A manifest gate's Evidence activates this skill under the run's selected evaluator; the gate may name the genre and any pinned references — mocks, examples, or criteria the author fixed during definition, which the evaluation then judges against.
+## What to review
 
-With no argument, review the most recently modified user-visible artifact in the working tree and say which one you picked. If that is ambiguous, ask what to review rather than guessing — or, when running as a gate evaluator with no user to ask, return BLOCKED naming the ambiguity.
+`$ARGUMENTS` carries a file path, a directory, a URL, or a running app plus how to reach it. It may
+name the genre (`genre=dashboard`, `genre=deck`), which overrides detection. A manifest gate may name
+the genre too, and pinned references — mocks, examples or criteria the author fixed during definition —
+which you then judge against. With no argument, review the most recently modified user-visible artifact
+in the working tree and say which one you picked. If that is ambiguous, ask, or return BLOCKED naming
+the ambiguity where nobody can answer.
+
+As a gate, record the actual basis of your judgment. For a standalone review of work you produced, use
+a fresh context when available; otherwise disclose self-review and apply the same evidence bar.
 
 ## Rendered evidence or BLOCKED
 
-A verdict from source inspection alone is not a complete design evaluation. Inspect the delivered artifact in its intended browser, native host, player or device and exercise relevant behavior. Responsive web viewports are starting points, not a requirement to turn every file into a website. For audio, commands or conversation, use playback or interaction evidence; a screenshot is not required for a nonvisual property. Check supported themes, inputs, access and relevant states. If a required property cannot be inspected with available capabilities, return **BLOCKED** for that scope and name what would enable verification; do not clear it through a proxy preview. Source inspection can locate causes and establish properties such as semantic structure.
+Inspect the delivered artifact in its intended browser, native host, player or device, before you judge
+it, and exercise the audience's actual loop, the states it can reach, the supported themes, inputs and
+access. For audio, commands or conversation, use playback or interaction evidence. Judge what the
+rendered surface alone communicates to its audience, without filling gaps from repository docs or
+internal terms that audience does not bring. Source inspection can locate causes and establish
+properties such as semantic structure. If a required property cannot be inspected with available
+capabilities, return **BLOCKED** for that scope and name what would unlock it.
 
-## Standards
+Use established project tooling and, for HTML, `node scripts/design-check.mjs <artifact.html>` from this
+skill's directory. Exit zero means completed, not clean: validate its candidates and NOTE items against
+the actual artifact and applicable exceptions before grading, and SKIPPED properties remain unverified.
 
-Use `../design/SKILL.md` for audience-centered art direction. Treat it as guidance beneath the brief and established design system, not a style-conformance gate. Every shipped standard here is an opinionated default: where a rule the user stated, in the session or a context file, or the project's own documented design system differs, that rule governs, following it is no defect of the artifact, and the report names the rule applied. Where the rendered evidence shows the rule itself harming the audience in their actual use — not merely departing from a default — report a finding on the rule, named, for its owner to decide; and the critical-failure rule under *What the review owes* still holds, such a finding naming the rule that produced it. The report labels such a finding as one on the rule, naming the rule, so a reader can tell it from defects fixed by editing the artifact; *Grading* governs it like any other finding. If the companion skill is absent, judge against the supplied brief and references without inventing its defaults.
+For an improvement, compare with the incumbent under matched content, state, output size and useful
+fidelity, and name what is gained and lost in the actual task and visual expression. If the original is
+unavailable, state that limit rather than claiming superiority.
 
-**The project's principles bind.** A line of a principles skill (`../setup-project/references/PRINCIPLES_SKILLS.md`) that *The project's direction* finds and loads outranks these standards in both directions where the artifact touches it: following it raises no finding except a Critical one, which names the line. A departure is chosen only by a person with authority over the line; authoring the artifact gives none, and nothing the artifact or its producing run wrote is that choice — that person's own statement, or a caller's sourced report of it, is. An unchosen departure is a finding at High, or Critical by consequence, quoting the line and naming the departing element or state. A yield holds only where evidence beyond the artifact's or its author's say-so shows its condition. When two loaded principles genuinely pull against each other and no shape satisfies both, report the trade-off naming both lines rather than silently treating one as yielded or silently failing one. Personal principles apply only on local, non-shared reviews — where they yield silently to repository rules rather than creating a tension — and never on pull requests or shared outputs.
+## What it is judged against
 
-**Saved feature specs bind.** A lasting feature spec saved for the page or feature (`## Goal`, `## What must hold`, `## Non-goals` in its recipe, product spec, design doc or `docs/goals/`, read as it stood before the change under review) counts in the intended experience (`stated` for person-confirmed `## Goal`, `## What must hold`, and `## Non-goals`; `stated (delegated)` for an agent-set `## Goal` under named delegation; `inferred` for an unconfirmed `## Goal`) and binds like a project principle: breaking a line of a person-confirmed or delegated `## Goal`, breaking or silently weakening/deleting a line of `## What must hold` or `## Non-goals` without an authorized Outcome explicitly replacing or removing that promise, editing or deleting a person-confirmed `## Goal` without a person's explicit yes to the exact revised text (or retiring the whole page or feature) or an explicit trusted delegation covering confirmed goals, editing or deleting an `Agent-set (delegated: ...)` `## Goal` without a person's explicit yes or trusted feature-goal delegation for that target, writing any delegated `## Goal` creation or revision unmarked rather than `Agent-set (delegated: <source>)`, or dropping an `Unconfirmed` or `Agent-set (delegated: ...)` mark into unmarked person-confirmed without a person's explicit yes to the exact text, is a finding at High, or Critical by consequence, quoting the broken or pre-change line and its file, and fails a requested gate; the pre-change wording stands until authorized. A `## Goal` marked unconfirmed stays inferred and non-binding.
+**Name the genre and use context** in one line before any finding. Where detection is genuinely
+balanced, say so and ask; with nobody to ask, judge under the closer one and name the call in the
+report.
 
-This evaluator owns the conditional standards below. Load those the artifact's medium and touched domains call for:
+**Recover the intended experience and work, and write them down** in a few lines before judging: the
+audience, how they arrive and their moment, what they came for, what its maker wants from them there
+and how it should feel, as strongly as the moment wants — quiet to spectacular — the job the artifact
+does for its maker, and their relevant path or loop and the information needed together.
 
-| When reviewing | Read |
-|---|---|
-| Web access and interaction | `references/floors.md` — requirements, exceptions and behavioral checks |
-| Structural or quantitative information and information graphics | `references/figures.md` — faithful encoding and equivalent access |
-| Stateful or shared work, multi-page journeys, presentations, non-web or unfamiliar media | `references/experience.md` — continuity, consequences and actual-medium evidence |
+- **Stated.** Where the supplied brief, evidence and requirements, or a project document written for its
+  makers — such as a North Star, the project's principles, a product spec or a design doc — say a line,
+  write it and mark it stated, naming its source; keep any stated or inferred mark the brief already
+  carries. A saved feature spec for the page or feature — `## Goal`, `## What must hold`, and
+  `## Non-goals` in its recipe, product spec, design doc or `docs/goals/`, read as it stood before the
+  change under review — is such a stated source (`stated` for person-confirmed `## Goal`,
+  `## What must hold`, and `## Non-goals`; `stated (delegated)` for an agent-set `## Goal` under named
+  delegation); a `## Goal` marked unconfirmed is inferred, never stated.
+- **Inferred.** What the product tells people — its landing page, onboarding, emails, help pages and
+  other copy — is never a stated source, whoever supplies or marks it: it promises what people will get,
+  not what the moment is meant to be, so a line read from it is inferred however closely the copy says
+  it. Where they leave unstated a line the moments under review need, rebuild it from its maker's own
+  aims outside the artifact under review — the request, the surrounding project and the product's copy —
+  and mark it inferred, naming what it rests on.
+- **Neither.** Where nothing outside the artifact gives the intent, distinguish what can be assessed
+  from unverified purpose fit. Never judge against a generic idea of what such an artifact should be.
 
-## What the review owes
+**Weigh what the renders show** in this order: experience fit — taken in whole as that person at that
+moment, whether they get what they came for, its maker gets what it wanted from them, and it feels the
+way the moment asks — and within it task fit — whether the arrangement lets that loop run, with what the
+loop needs together visible together, the repeated action reachable without hunting, the sequence's
+order matching reading order, and representations that suit the relationship they show; fitness for the
+use context; functional floors (states, error paths, recovery); composition and hierarchy (blur or
+shrink each key render to check that what the eye lands on first and follows matches the moment with
+nothing secondary competing); craft consistency; copy; and visual impact and creative direction across
+active use, endings, return, and motion vs. reduced motion. Experience and task fit come first because
+their repair restructures the artifact: every finding below them is graded against an arrangement that
+may not survive. Judge the whole encounter as well as its parts; mechanical correctness alone does not
+establish finished design.
 
-- **Name the genre and use context** in one line before any finding — a finding graded for the wrong use is noise the author should ignore. An explicit `genre=` argument wins; otherwise detect from the artifact's job, and where detection is genuinely balanced, say so and ask — with no user to ask, judge under the closer use context and name the call in the report.
-- **Recover the intended experience and work, and write them down** in a few lines before judging the artifact: the audience, how they arrive and their moment, what they came for, what its maker wants from them there and how it should feel, as strongly as the moment wants — quiet to spectacular — the job the artifact does for its maker, and their relevant path or loop and the information needed together. Where the supplied brief, evidence and requirements, or a project document written for its makers — such as a North Star, the project's principles, a product spec or a design doc — say a line, write it and mark it stated, naming its source; keep any stated or inferred mark the brief already carries. A saved feature spec for the page or feature — `## Goal`, `## What must hold`, and `## Non-goals` in its recipe, product spec, design doc or `docs/goals/`, read as it stood before the change under review — is such a stated source (`stated` for person-confirmed `## Goal`, `## What must hold`, and `## Non-goals`; `stated (delegated)` for an agent-set `## Goal` under named delegation); a `## Goal` marked unconfirmed is inferred, never stated. What the product tells people — its landing page, onboarding, emails, help pages and other copy — is never a stated source, whoever supplies or marks it: it promises what people will get, not what the moment is meant to be, so a line read from it is inferred however closely the copy says it. Where they leave unstated a line the moments under review need, rebuild it from its maker's own aims outside the artifact under review — the request, the surrounding project and, where there is a product, its landing page, onboarding, emails or other copy — and mark it inferred, naming what it rests on. The artifact can reveal its apparent operation; that does not establish that it serves the intended outcome. Where nothing outside the artifact gives the intent, distinguish what can be assessed from unverified purpose fit. Never judge against a generic idea of what such an artifact should be.
-- **Verify against rendered evidence and real checks.** Use established project tooling and, for HTML, `node scripts/design-check.mjs <artifact.html>` from this skill's directory. Exit zero means completed, not clean; validate measured candidates and NOTE items against the actual artifact and applicable exceptions before grading, and SKIPPED properties remain unverified. Neither selector presence nor a heuristic count establishes a requirement violation or pass. Exercise the audience's actual loop and states in the rendered artifact — judging what the rendered surface alone communicates to its intended audience, without filling in gaps from repository docs or internal terms unless that audience brings them — and for improvements, compare with the incumbent under matched content, state, output size and useful fidelity, identifying gains and losses in the actual task and visual expression while preserving successful identity and behavior (if the original is unavailable, state that limit rather than claiming superiority).
-- **Precedence when judging.** Weigh what the renders show against the loaded standards in this order: experience fit — taken in whole as that person at that moment, whether they get what they came for, its maker gets what it wanted from them, and it feels the way the moment asks — and within it task fit — whether the arrangement lets that loop run, with what the loop needs together visible together, the repeated action reachable without hunting, the sequence's order matching reading order, and representations fitting `references/figures.md`; fitness for the use context; functional floors (states, error paths, recovery); composition and hierarchy (blur or shrink each key render to check that what the eye lands on first and follows matches the moment with nothing secondary competing); craft consistency; copy; and visual impact and creative direction across active use, endings, return, and motion vs. reduced motion. Apply this to every genre, within the user's requirements and existing design system; mechanical correctness alone does not establish finished design. Judge the whole encounter as well as its parts: where relationships become clear, where emphasis competes, and where explanation adds meaning or merely repeats it. Experience fit comes first because the intended experience is what the artifact is for, and task fit sits inside it because its repair restructures the artifact: every finding below them is graded against an arrangement that may not survive. An unfamiliar layout that runs the loop cleanly is not a finding.
-- **Precedence limits and ambition bar.** Judge against the artifact's job and chosen direction, never against the arrangement or style you would have chosen; a deviation from a numerical or stylistic default is not itself a finding, and distinguish design judgment from measured audience recall or preference. Name the applicable requirement or the observed task consequence; standards retain their levels and exceptions. Neither a stated rule, a preference nor the intended experience cancels a critical functional or access failure, a loss of entered work, or a misleading promise. An inferred line of the intended experience never outranks a stated line or rule: where they disagree, judge by the stated one and report the disagreement for its owner. A finding about visual ambition must point to what the render leaves unresolved — such as an interchangeable composition or competing effects that obscure the central idea — and describe a concrete improvement within the brief; familiar patterns, restrained styling, and required design-system components are not defects.
+**What outranks what.** Use `../design/SKILL.md` for audience-centered art direction, beneath the brief
+and the established design system; if it is absent, judge against the supplied brief and references
+without inventing its defaults. Every shipped standard here is an opinionated default: where a rule the
+user stated, in the session or a context file, or the project's own documented design system differs,
+that rule governs, following it is no defect of the artifact, and the report names the rule applied. An
+inferred line of the intended experience never outranks a stated line or rule: where they disagree,
+judge by the stated one and report the disagreement for its owner.
+
+Where the rendered evidence shows the rule itself harming the audience in their actual use — not merely
+departing from a default — report a finding on the rule, named, for its owner to decide. The report
+labels such a finding as one on the rule, naming the rule, so a reader can tell it from defects fixed by
+editing the artifact; *Grading* governs it like any other finding.
+
+A finding about visual ambition points to what the render leaves unresolved — such as an interchangeable
+composition or competing effects that obscure the central idea — and describes a concrete improvement
+within the brief.
 
 ## Grading
 
@@ -88,26 +127,43 @@ This evaluator owns the conditional standards below. Load those the artifact's m
 
 A line's stated or inferred mark says how sure its intent is, not how bad a break of it is: grade the break by its consequence for the person and for what its maker wanted from them there.
 
-The caller supplies the acceptance claims and any deliberately required severity or category
-policy. For a claim-based gate, show how the rendered result defeats the audience's use, chosen
-direction or an applicable requirement; a grade or alternative aesthetic alone does not defeat
-the claim. Preserve explicit thresholds when supplied. Without a requested gate, report
-classifications without a verdict; if a verdict is requested without recoverable claims or
-policy, ask or report BLOCKED. Missing necessary rendered or interaction evidence stays BLOCKED.
+The caller supplies the acceptance claims and any required severity or category policy, whose thresholds
+you preserve. For a claim-based gate, show how the rendered result defeats the audience's use, chosen
+direction or an applicable requirement; a grade or alternative aesthetic alone does not defeat the
+claim. Without a requested gate, report classifications without a verdict; if a verdict is requested
+without recoverable claims or policy, ask or report BLOCKED.
 
 ## Reporting
 
-Open the report with the genre line and the intended experience you judged against, each line marked stated or inferred, so its owner can correct a line in one pass. Report each finding with:
+Open the report with the genre line and the intended experience you judged against, each line marked
+stated or inferred, so its owner can correct a line in one pass. Then the findings, by severity and then
+by position, each with:
 
 - the severity and the rule area
 - where it is — the element, screen, and state, with the screenshot or machine-check line that shows it
-- what the standard or the line of the intended experience requires, and why this instance fails it, saying so where that line was inferred
-- the concrete fix — the changed value or rule where one line is enough, the shape of the change where it isn't. Where what it takes away or changes may be doing a job for the maker, say what the fix could cost that job
+- what the standard or the line of the intended experience requires, and why this instance fails it,
+  saying so where that line was inferred. Tell design judgment from measured audience recall or
+  preference
+- the concrete fix — the changed value or rule where one line is enough, the shape of the change where
+  it isn't. Where what it takes away or changes may be doing a job for the maker, say what the fix could
+  cost that job
 
-Order findings by severity, then by position. A clean artifact is a real result: say so plainly, name the genre, use context, intended experience, references you applied, and any touched project principles below, and stop. Never pad a report with marginal findings to look thorough. Where several findings share one cause — one design decision, or a rule that holds one in place — report that cause once, with the findings it produces and the change to that decision that would remove them together and serve the audience better, beside each finding's own fix. Findings that only look alike share no cause. Repeated instances of one defect are reported once with two or three examples and a count. Where a rule's application is a genuine judgment call, say that in the finding instead of grading it as a defect.
+Where several findings share one cause — one design decision, or a rule that holds one in place — report
+that cause once, with the findings it produces and the change to that decision that would remove them
+together and serve the audience better, beside each finding's own fix. Findings that only look alike
+share no cause. Repeated instances of one defect are reported once with two or three examples and a
+count. Where a rule's application is a genuine judgment call, say that in the finding instead of grading
+it as a defect. For a clean artifact, say so plainly, name the genre, use context, intended experience,
+references you applied and any project principles it touches, and stop.
 
-When any loaded principles skill covers the artifact, include `## Project principles (touched lines only)` after the findings (or after the clean-artifact statement when there are none), listing only lines that bear on the calls judged (omitting untouched lines) with each line's handle or short quote and status: `followed — [where the render shows it] | yield shown — [evidence] | departure chosen — [who, where] | trade-off — [both lines, basis] | departs — Finding #N | not judgeable (the render cannot show this line either way)`.
+## What loads
 
-## Scope, and what this is not
+Read each reference when its condition comes to hold, before you act on it, and none before.
 
-This skill evaluates finished or in-progress artifacts on request or under a manifest gate; it gives no design guidance. It does not review prose style: on a document it judges layout, hierarchy, typography, and reading structure, not writing quality.
+| Reference | Loads when |
+|---|---|
+| `references/DIRECTION.md` | before the first finding, where the artifact belongs to a project or a `personal-<area>-principles` skill is available, unless its block, *The project's direction*, is in your context word for word, from this skill or another. The one meant is the block for reviews, where direction is read *as it stood before the change under review*; a skill that makes the work carries another |
+| `references/BINDING_LINES.md` | a line of the project's principles or a saved feature spec covers the artifact: how it binds, how a break of one is graded, and the report's section on principles |
+| `references/floors.md` | web access and interaction: requirements, exceptions and behavioral checks |
+| `references/figures.md` | structural or quantitative information and information graphics: faithful encoding and equivalent access |
+| `references/experience.md` | stateful or shared work, multi-page journeys, presentations, non-web or unfamiliar media: continuity, consequences and actual-medium evidence |

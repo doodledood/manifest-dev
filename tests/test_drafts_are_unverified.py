@@ -231,9 +231,12 @@ def test_figure_out_and_define_do_not_take_a_draft_reaction_as_taste() -> None:
 
 # Holds in part docs/adr/20261225-existing-surface-prototypes-include-today-and-toggleable-subtle-change-markers.md.
 def test_existing_surface_prototypes_include_today_and_subtle_change_toggle() -> None:
-    design = _flat(SKILLS / "design" / "SKILL.md")
+    design = _flat(SKILLS / "design" / "references" / "PROTOTYPES.md")
     draft = _flat(DRAFT)
-    for text, label in ((design, "design/SKILL.md"), (draft, "DRAFT.md")):
+    for text, label in (
+        (design, "design/references/PROTOTYPES.md"),
+        (draft, "DRAFT.md"),
+    ):
         assert (
             "clearly labelled as `Today`" in text and "same switcher" in text
         ), f"{label} must label today's version as Today in the comparison switcher"
@@ -258,7 +261,7 @@ def test_existing_surface_prototypes_include_today_and_subtle_change_toggle() ->
         ), f"{label} must skip subtle-change markers on whole-layout redesigns"
     assert (
         "off at first so the clean surface can be judged before any marks" in design
-    ), "design/SKILL.md must keep subtle-change markers off by default"
+    ), "design/references/PROTOTYPES.md must keep subtle-change markers off by default"
     assert (
         "off by default so the clean surface is judged first" in draft
     ), "DRAFT.md must keep subtle-change markers off by default"

@@ -289,10 +289,11 @@ def test_saved_goal_structural_and_safety_invariants_across_shipped_skills(
     # design: standalone write-scoping, mode check, and no unattended/unconfirmed writes.
     design_skill = flat_file(core / "design" / "SKILL.md")
     design_ref = flat_file(core / "design" / "references" / "SAVED_GOAL.md")
-    assert "never when another workflow calls this skill" in design_skill
-    assert "out-of-repo mode under `~/.manifest-dev/projects/`" in design_skill
+    assert "its *Standalone design sessions* once the goal is settled" in design_skill
     assert "## Standalone design sessions" in design_ref
     design_sec = design_ref.split("## Standalone design sessions", 1)[1]
+    assert "never when another workflow calls this skill" in design_sec
+    assert "out-of-repo mode under `~/.manifest-dev/projects/`" in design_sec
     assert "Write nothing unattended" in design_sec
     assert "Agent-set (delegated: <source>)" in design_sec
     assert "never a North Star, decision record or project principle" in design_sec
@@ -302,7 +303,9 @@ def test_saved_goal_structural_and_safety_invariants_across_shipped_skills(
     )
 
     # Reviewers & downstream skills bind saved feature specs and isolate private paths.
-    review_design = flat_file(core / "review-design" / "SKILL.md")
+    review_design = flat_file(
+        core / "review-design" / "references" / "BINDING_LINES.md"
+    )
     assert "**Saved feature specs bind.**" in review_design
     assert "`stated (delegated)`" in review_design
     assert (

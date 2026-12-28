@@ -26,11 +26,13 @@ SKILLS = Path(__file__).resolve().parent.parent / "claude-plugins/manifest-dev/s
 EVERY_RUN: dict[str, set[str]] = {
     "figure-out": {"decision-ask"},
     "define": {"decision-ask"},
+    "design": set(),
     "do": set(),
     "done": set(),
     "escalate": set(),
     "next-ticket": set(),
     "orchestrate": set(),
+    "review-design": set(),
     "run-ticket": set(),
     "ticket-up": set(),
 }
@@ -38,9 +40,11 @@ EVERY_RUN: dict[str, set[str]] = {
 LOADS = {
     "figure-out": "Modes and what loads",
     "define": "What loads",
+    "design": "What loads",
     "do": "What loads",
     "next-ticket": "What loads",
     "orchestrate": "What loads",
+    "review-design": "What loads",
     "run-ticket": "What loads",
     "ticket-up": "What loads",
 }

@@ -42,6 +42,10 @@ def test_the_audit_writes_the_intended_experience_and_judges_against_it_first() 
     assert "references/POST_READ.md" in text
     for clause in (
         "**Write down the intended experience before judging.**",
+        "A surface was judged before the intended experience was written down, or the report leaves"
+        " out a line it was judged by.",
+        "A kind of person, a journey or a flow in the scope has no account: walked, `BLOCKED` with"
+        " what unlocks it, or out of scope.",
         # Coming back is a journey every kind of person takes, so no run leaves it out of the note.
         "the first time, the everyday task, something gone wrong, as this product has them, and"
         " coming back, for every kind of person",
@@ -55,58 +59,45 @@ def test_the_audit_writes_the_intended_experience_and_judges_against_it_first() 
         # The note and the walk cover each kind of person on each journey, so a surface several
         # kinds of person reach is judged for each rather than for its main user alone.
         "Name each kind of person the scope serves and the journeys each takes",
-        "for each kind of person on each journey write how they arrive",
-        "A surface several kinds of person reach gets a line for each — what it should give and want"
-        " from them can differ even where the surface looks the same — or one line naming each of"
-        " them where that is the same and the source its mark names covers each of them.",
+        "For each of them on each journey, write how they arrive",
+        "One line may name several kinds of person only where all of that and its source are the"
+        " same for them.",
         "onto whichever surface it points to",
-        "for each kind of person on each journey that takes it, coming back included, as the person"
-        " on that journey",
+        "Walk each flow end to end as each kind of person on each journey that takes it",
         # A line the note shares between kinds of person does not let one walk stand for the others.
-        "a line of the note that names several kinds of person is still walked as each of them;",
-        "a flow on the list that no journey in the note takes means the note has missed a kind of"
-        " person or a journey — unless nothing in the product leads to that flow, which is a finding"
-        " of its own — and a journey in the note that takes no flow on the list means the list has"
-        " missed one; add what is missing before walking.",
+        "No walk stands for another, also where one line of the note names several kinds of person.",
+        "a flow that no journey takes, or a journey that takes no flow, is a gap in one of them, or"
+        " in the product, which is a finding.",
         # A return the run cannot reach is BLOCKED, never reported as missing from the product, and
         # a journey with no flow still has a row in the report.
-        "A journey that never enters the scope is out of scope. Where the run finds no way into a"
-        " journey, that journey is `BLOCKED` with what unlocks it if its way in may need a state the"
-        " run cannot reach or lie where it cannot look, such as saved progress or an email; otherwise"
-        " the missing way in is what its walk found, a finding of its own where a line of the note"
-        " wants that person back.",
+        "Where you find no way into a journey, it is `BLOCKED` if its way in may need a state you"
+        " cannot reach or lie where you cannot look, such as saved progress or an email. Otherwise"
+        " the missing way in is a finding where the note wants that person back.",
         "passing each walk with the kind of person, journey and arrival it was walked as",
-        "is reported as `BLOCKED` for each kind of person and journey it blocks, with what would"
-        " unlock it,",
-        "never graded from source or from another kind of person's or another journey's walk; the"
-        " walks it did get are judged as usual.",
-        "give a coverage table listing each flow or area as checked, `BLOCKED` (with what unlocks"
-        " it), or out of scope (areas excluded by the target), and under each flow, each kind of"
-        " person on each journey that takes it, marked checked or `BLOCKED` (with what unlocks it);"
-        " a flow is checked only where every walk under it is. List too, under its kind of person,"
-        " each journey that takes no flow, with what its walk found or `BLOCKED` (with what unlocks"
-        " it).",
+        "is `BLOCKED` for each kind of person and journey it blocks, never graded from source or"
+        " from another walk; the walks you did get are judged as usual.",
+        "give a coverage table: each flow or area, and under it each kind of person on each journey"
+        " that takes it, as checked, `BLOCKED` (with what unlocks it) or out of scope. A flow is"
+        " checked only where every walk under it is. List each journey that takes no flow too,"
+        " under its kind of person, with what you found.",
         "Mark each line stated, naming its source, or inferred, naming what it rests on.",
         "the project context file",
-        "rebuild it from the product's own promises and what the project does state, and mark it"
-        " inferred",
-        "one surface's promise can be what another surface's inferred line rests on, never its"
-        " own.",
-        "Where nothing the project states, and no promise outside that surface, speaks to a"
-        " moment, say so",
+        "Rebuild a line the project leaves unstated from the product's own promises and what the"
+        " project does state, and mark it inferred",
+        "A surface's own promise never supports its own line.",
+        "Where nothing outside the surface speaks to a moment, say so",
         "mark its purpose fit unverified",
         "judge every finding and cause against it first and against general standards second",
-        "as the person on that journey, arriving the way the note says they arrive",
-        "the intended experience, each line with its stated or inferred mark, as the yardstick it"
-        " judges each walk against first",
-        "say what it breaks in the intended experience",
+        "arriving the way the note says they arrive",
+        "the lines of the intended experience it is judged against first, with their marks",
+        "what it breaks in the intended experience",
         "which part of the intended experience it restores",
         "A finding, cause or core change that rests only on inferred lines says so.",
         # Principles skills ground the note whatever area word a project gives them.
         "the project context file, its principles skills, design guides",
         # The owner corrects the note in one pass only where the report carries all of it.
         "give the whole intended experience you judged against in the report itself, every line"
-        " with its mark and what that mark names, never only a summary of it or a file the report"
+        " with its mark and what that mark names, never a summary of it or a file the report"
         " points to",
         "present the whole read to the person as the audit's report, the intended experience"
         " included",
@@ -218,11 +209,9 @@ def test_building_a_surface_starts_from_the_same_yardstick() -> None:
 SHARED_WITH_REVIEW_DESIGN = (
     "a project document written for its makers",
     "keep any stated or inferred mark the brief already carries",
-    "a saved feature spec for the page or feature — `## goal`, `## what must hold`, and `## non-goals` in its recipe, product spec, design doc or `docs/goals/`",
-    "is such a stated source (`stated` for person-confirmed `## goal`, `## what must hold`, and `## non-goals`; `stated (delegated)` for an agent-set `## goal` under named delegation); a `## goal` marked unconfirmed is inferred, never stated",
+    "`stated (delegated)` for an agent-set `## goal`",
     "is never a stated source, whoever supplies or marks it: it promises what people will get, not"
-    " what the moment is meant to be, so a line read from it is inferred however closely the copy"
-    " says it",
+    " what the moment is meant to be",
     "never judge against a generic idea of what such",
     "neither a stated rule, a preference nor the intended experience cancels a critical functional"
     " or access failure, a loss of entered work, or a misleading promise",

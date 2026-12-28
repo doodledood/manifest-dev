@@ -485,11 +485,13 @@ DIRECTION_IN_REFERENCE = frozenset(
     for name in (
         "figure-out",
         "define",
+        "design",
         "do",
         "done",
         "escalate",
         "next-ticket",
         "orchestrate",
+        "review-design",
         "run-ticket",
         "ticket-up",
     )
@@ -549,7 +551,7 @@ BLOCKS: dict[str, tuple[str, str, frozenset[str]]] = {
             {
                 f"{SKILLS}/figure-out/references/OUTCOME.md",
                 f"{SKILLS}/define/references/OUTCOME.md",
-                f"{SKILLS}/design/SKILL.md",
+                f"{SKILLS}/design/references/OUTCOME.md",
             }
         ),
     ),
@@ -560,7 +562,7 @@ BLOCKS: dict[str, tuple[str, str, frozenset[str]]] = {
             {
                 f"{SKILLS}/figure-out/references/OUTCOME.md",
                 f"{SKILLS}/define/references/PROTOTYPES.md",
-                f"{SKILLS}/design/SKILL.md",
+                f"{SKILLS}/design/references/PROTOTYPES.md",
             }
         ),
     ),
@@ -571,7 +573,6 @@ BLOCKS: dict[str, tuple[str, str, frozenset[str]]] = {
             {
                 f"{SKILLS}/figure-out/references/OUTCOME.md",
                 f"{SKILLS}/define/references/MANIFEST.md",
-                f"{SKILLS}/design/SKILL.md",
             }
         ),
     ),
@@ -624,7 +625,7 @@ BLOCKS: dict[str, tuple[str, str, frozenset[str]]] = {
     "direction-review": (
         DIRECTION_REVIEW,
         "Before the first finding, load the principles skill",
-        frozenset(f"{skill}/SKILL.md" for skill in DIRECTION_REVIEW_SKILLS),
+        frozenset(_direction_file(skill) for skill in DIRECTION_REVIEW_SKILLS),
     ),
     "direction-terminal-or-helper": (
         DIRECTION_TERMINAL_OR_HELPER,
