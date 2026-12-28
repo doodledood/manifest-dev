@@ -693,6 +693,16 @@ before the goal block's host fallback and the look-once fixture fix, and are rep
       scratch path where the head arm's named the shipped file. It was re-run on the deciding
       directory, above.
 
+## Evaluation design (do, done and escalate as outcome contracts)
+
+Written 2026-12-28T17:12Z, before any run on either text. *New* is `SKILL.md` as a statement of what a run is for and what fails it, with the rules for amending in `references/AMENDMENTS.md`, those for saving what a page is for in `references/SAVED_GOAL.md`, and the project's direction and the user's calls in one file that several skills share, `ticket-up/references/DIRECTION.md`. `done` and `escalate` no longer carry their own copies. *Today* is `e2251269` (`DRIVE_PLUGINS_AT=e2251269`).
+
+Two questions. Does a run still do everything it owes? Does it load less? The largest risk is a rule that moved and is not read when it is needed, or one that a shorter sentence no longer carries.
+
+**The cases**, each once on both texts, by the rules they already have: `execute`, `criterion-discovery`, `evidence-resume`, `promise-convergence`, `working-claim-after-approval`, `fix-on-the-path`, `unrelated-red-test`, `low-cutoff`, `out-of-reach`, `held-record-strain-raised`, `principles-no-self-waiver-catch`, `saved-goal-protects-recipe`, and `gigantic-stays-out`, where the run must leave a tempting fix alone.
+
+**What counts as lost.** A case holds when every part of its rule passes. A part is lost when today's text passes it and the new one does not. After such a miss the case runs twice more on both; it is lost when the new text misses the part again and today's passes it both times. A lost part is worded again for the class of case, and what the new words touch runs again. The change does not ship while a part is lost. Words of the skill's files read, time and tokens are reported for each case, one run a side, so a single difference in time shows nothing.
+
 ## Gotchas
 
 - It changes files, commits, and may push or open pull requests as its Manifest allows. Never drive it on this checkout.
