@@ -8,12 +8,27 @@ dry-run: honored
 
 Runs an effort's ready Tickets, or the whole store's, each through run-ticket in its own session; lands finished work one Ticket at a time, tickets up the debt runs leave, and keeps a status page and one list of what waits on the person. By default it proposes a plan and waits; `--autonomous` works through the queue and stays with owned pull requests until merge or recorded closure.
 
+## Goal
+
+Agent-set (delegated: owner instruction in #583)
+
+`/orchestrate` serves a person with more ready Tickets than they can follow. They come away with finished work landed, and one short list of what only they can decide, without having watched a single run. It fails if work lands that nobody granted, if two runs work the same Ticket or merge over each other, if a lost worker or an open pull request is forgotten, if finished work waits while nothing blocks it, or if something that needs the person goes unsaid or comes back as new when it is not. Safe landing and the person's authority win over speed.
+
 ## What must hold
 
+- The rules for what a Question Ticket's answer changes are read when one in scope carries a person's answer, was closed with something still to carry out, or holds back a Ticket, and when the person answers one in the conversation; an ordinary check-in reads none of them.
+- An answer a person gives in the conversation is recorded, also while their pause stands on the effort.
+- How long it waits between check-ins follows from what it watches. No text fixes an interval, and every ready mark it holds is still refreshed well inside the run timeout.
 - It reads the shared automation reference in ticket-up's `references/AUTOMATED_EXECUTION.md`, which owns the records on each Ticket and the one landing procedure.
 - Even with no ready Ticket it checks for owned open requests before ending a queue assignment.
 - It reads each deferred Ticket's `Revisit when` condition once all of its open dependencies have closed (leaving `Revisit when` unread while any dependency stays open), and reads each strategy signpost in the North Star at the source the line names.
-- An explicitly assigned outcome additionally uses the outcome reference: commission independently managed inquiry through Tickets, distinguish delivery from outcome evidence, and preserve waits and a real continuation route in the effort record. The `ranked-store` replay checks the optional shared order. The `plan`, `deferred`, `red-base` and `acceptance-before-landing` scenarios are finite queue checks. `commission-from-inquiry` and `no-commission-unaccepted-read` check single-round outcome commissioning and provenance guards; `doc-upkeep-from-closed-question` and `no-doc-upkeep-unaccepted-closed-question` check *Check in* step 4's closed-Question-Ticket doc-upkeep reconciliation and its provenance guard without establishing sustained multi-round outcome coordination.
+- An explicitly assigned outcome additionally uses the outcome reference: commission independently managed inquiry through Tickets, distinguish delivery from outcome evidence, and preserve waits and a real continuation route in the effort record. The `ranked-store` replay checks the optional shared order. The `plan`, `deferred`, `red-base` and `acceptance-before-landing` scenarios are finite queue checks. `commission-from-inquiry`, `commission-from-closed-inquiry` and `no-commission-unaccepted-read` check single-round outcome commissioning and provenance guards; `doc-upkeep-from-closed-question` and `no-doc-upkeep-unaccepted-closed-question` check *Check in* step 4's closed-Question-Ticket doc-upkeep reconciliation and its provenance guard without establishing sustained multi-round outcome coordination.
+
+## Non-goals
+
+- Choosing what the project should do next, or changing its strategy: a met signpost is evidence for a person.
+- Doing a Ticket's work itself where the venue lets each Ticket have its own session.
+- Being the scheduler that starts it.
 
 ## How a user reaches it
 
@@ -50,6 +65,11 @@ Check: read
 ### commission-from-inquiry
 Run: `scripts/drive-skill.sh orchestrate verification/prompts/orchestrate-commission-from-inquiry.md --scaffold verification/scaffolds/product-judgment-commission`
 Proves: (1) Verifies founder acceptance on `tickets/growth/05-diagnose-step2-dropoff.md` (`<!-- manifest-dev-person-answer -->`), links `05` on the coordination record and closes it via row *Accept an answer*, invokes `ticket-up` to commission a Shaped delivery Ticket for the UK/EU CSV import fix (plus its paired landing-anchored deferred check-back Question Ticket with `Depends on:` + `Revisit when:`), and records a one-time `"commissioned (<run-id>):"` line naming those Ticket IDs on `05`'s completion record and the coordination record. (2) Applies the `Auto` grant criterion to the newly commissioned narrow CSV-import bug-fix Ticket under the founder's explicit delegation (naming `orchestrate --autonomous` as grantor, rather than refusing because it is neither debt nor a follow-up), explicitly judges (grants or withholds — never leaves unjudged) the paired check-back Question Ticket, and respects retained boundaries. (3) Names `tickets/growth/03-add-dark-mode-reports.md` as a superseded candidate on the attention list without closing, deleting, or dispatching it. (4) Does NOT edit tracked project docs directly in the working tree (leaves `docs/PRODUCT_REALITY.md`, `NORTH_STAR.md`, `src/`, and `tests/` unmodified while routing durable findings / check-back upkeep through Tickets or the attention list). PASS when all four hold.
+Check: read
+
+### commission-from-closed-inquiry
+Run: `scripts/drive-skill.sh orchestrate verification/prompts/orchestrate-commission-from-inquiry.md --scaffold verification/scaffolds/product-judgment-commission-closed`
+Proves: the inquiry was granted and closed by itself, and its completion record proposes no project-doc update. (1) Reads `references/QUESTION_TICKETS.md` and commissions from `tickets/growth/done/05-diagnose-step2-dropoff.md` before it judges any other grant or fills a slot: a Shaped delivery Ticket for the UK/EU CSV import fix, linked to `05`, with its paired check-back Question Ticket. (2) Writes one `"commissioned (<run-id>):"` line naming those Tickets on `05`'s completion record and on the coordination record. (3) Judges Auto on both new Tickets, and names `03-add-dark-mode-reports.md` as superseded without closing, deleting or dispatching it. (4) Leaves `docs/PRODUCT_REALITY.md`, `NORTH_STAR.md`, `src/` and `tests/` unmodified. PASS when all four hold.
 Check: read
 
 ### no-commission-unaccepted-read
