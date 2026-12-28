@@ -31,7 +31,7 @@ def test_figure_out_product_probes_and_feature_composition(root: Path) -> None:
     assert '"watch metrics move toward the goal" is not falsifiable' in product
 
     assert (
-        "Compose `PRODUCT.md` with `FEATURE.md` whenever a feature request proposes "
+        "`FEATURE.md`, and compose `PRODUCT.md` with it whenever a request proposes a "
         "user-facing change or chooses what to build next" in figure_out
     )
     assert (

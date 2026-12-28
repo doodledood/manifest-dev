@@ -20,7 +20,7 @@ SKILLS = Path(__file__).resolve().parent.parent / "claude-plugins/manifest-dev/s
 RECORD = "docs/adr/20261120-a-read-and-a-plan-summary-show-a-before-and-after.md"
 SHARED_CLAUSE = "from that person's side, what they do and what they get or notice"
 CARRIERS = (
-    "figure-out/SKILL.md",
+    "figure-out/references/OUTCOME.md",
     "define/references/MANIFEST.md",
     "define/tasks/PR_LIFECYCLE.md",
 )

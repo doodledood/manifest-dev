@@ -57,8 +57,8 @@ joins the Outcome; one they keep is required, and its gate's Authority says that
 later run asks again. With an unattended caller, or once they say to go ahead, what they asked for
 and nobody let go of stays a hard requirement, and an `(auto)` `ASM-*` names each way that waits for
 their word and what else nobody confirmed. When prototypes are due, or they take up your offer of a draft, make them now,
-before the Manifest, by `../../figure-out/references/DRAFT.md` and the draft rules in
-`../../figure-out/SKILL.md`; the one they pick is what the gates hold the design to. A Deliverable
+before the Manifest, by `../../figure-out/references/DRAFT.md` and
+`../../figure-out/references/OUTCOME.md` → *Drafts*; the one they pick is what the gates hold the design to. A Deliverable
 holds a draft or prototypes only where they asked for that, or where they or a rule keep the pick
 for somebody who is not here.
 

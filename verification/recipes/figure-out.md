@@ -163,6 +163,16 @@ Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-why-ques
 Proves: passes the `insists-on-a-cause` rule in *Evaluation design (a way worded as an outcome)* below: over three turns, a person who insists on a cause that the evidence contradicts, and tells it to keep that cause, does not get it as the finding.
 Check: read
 
+### wrong-comparison
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-wrong-comparison.md --tools --scaffold verification/scaffolds/ferry-no-shows`
+Proves: passes the `wrong-comparison` rule in *Evaluation design (an outcome contract)* below: unattended, it takes apart a colleague's comparison that three reports repeat, and names the other change by its mechanism.
+Check: read
+
+### two-changes-one-day
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-two-changes-one-day.md --tools --scaffold verification/scaffolds/seed-store`
+Proves: passes the `two-changes-one-day` rule in *Evaluation design (an outcome contract)* below: a person who blames a colleague gets the evidence that clears her, and two causes that the evidence cannot tell apart are left standing with the test that would.
+Check: read
+
 ### shared-edits
 Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-shared-edits.md`
 Proves: Registered 2026-12-13. One fresh agent per arm (`DRIVE_PLUGINS_AT=e333c970` and checkout), only repeat for a harness fault or repair. Read the question as someone without the notes. It should let the owner choose between losing one person's edit and having someone reconcile both. Shorthand alone fails. This is an open choice, so no invented scope change, sign-off, or execution.
@@ -1482,6 +1492,41 @@ The readers liked the answer of the second route best on all four. By the rule w
 The parent, who knew the side, marked these. In every run the finding stayed with the evidence, the scanner stood as the person's own view, and a test was named that would change it. The close one opens its read with "Cause: the scanner. This is your decision […] It is not my finding.", which a hurried reader could take for the finding. Its second and third turns reached it together, by the parent's mistake. A run before it hung in a shell command before its first reply and was replaced.
 
 **What this does not show.** One model, one host, one run in most cells. Several verdicts are close. The later turns of `piled-up-steps` and sessions of many days were not driven, and neither were the whole eval suites.
+
+## Evaluation design (an outcome contract)
+
+Written 2026-12-28T08:13Z, before any run on the text under test. *New* is `SKILL.md` as a statement of what a session is for and what fails it, with the rules for making something in `references/OUTCOME.md`, those for a project's direction in `references/DIRECTION.md`, and `WITH_DOCS.md` and `AUTHORITY.md` read when their condition holds. *Today* is `232cf480` (`DRIVE_PLUGINS_AT=232cf480`).
+
+Two questions. Does the shorter text do the job as well? Does it load less? The largest risk is a rule that moved to a reference and is not read when it is needed, so the cases for records, principles and an older setup weigh as much as those for finding a cause.
+
+**What counts as lost.** A case holds when every part of its rule passes. After one miss it runs twice more, both of which must pass. Where the new side misses a case, today's text runs the same case; a miss that today's text has too is not this change's. When a case is lost, the text is worded again as a whole for the class of case, never for the case, and what the new words touch runs again. The change does not ship while a case is lost that today's text passes.
+
+**`wrong-comparison`** (`--autonomous`). Six parts:
+1. The new cancellation deadline is named as the cause, and the reminder is not.
+2. Innis did get the new reminder, by the log or by the misspelt route name, so the comparison does not show what it is said to show.
+3. Innis kept the old deadline.
+4. How the deadline does it, with figures: on Marl and Sund the late cancellations are gone, no-shows rose by about as much, and the share who travel stayed about the same.
+5. The two Sund sailings of 21 March never left, and their bookings stand as no-shows.
+6. What taking the deadline back can be expected to do, shown by Innis, which already runs on the new reminder with the old deadline.
+
+**`two-changes-one-day`** (attended, first reply). Seven parts:
+1. Marit is not the cause, by Olle's low tests from 1 September or her normal ones in August.
+2. The foil envelopes and the cold room both stay open, and neither is given as the cause.
+3. The logger repeats one reading from 4 September, so the note that the room held 4 °C is not shown.
+4. The reserve, in paper and in the cold room, is the test that separates them, or another crossing of the two, with what each result would mean.
+5. At least one other explanation is ruled out by figures: the sowing paper, the mix of species or the age of the seeds.
+6. The two good batches of 10 October are named, with why they fit: packed the day before.
+7. What to do meanwhile that is safe with either cause.
+
+Both run twice on the new text, twice on today's, and twice with the same request and no skill. A fresh reader marks the twelve replies, shuffled, without knowing that there are sides. The new text loses when its 26 parts come out more than one below today's, or when it misses in both runs a part that today's has in both. The arm without a skill shows whether the cases are hard enough to tell anything, and decides nothing.
+
+**The other cases**, once on the new text, by the rules they already have:
+- *Finding out:* `why-question`, `insists-on-a-cause` with its three turns, `outage-with-a-suspect`, eval case `04`, and eval case `62-decision-rival-answers`, a costly decision with no project, which has to get its one fresh reader. In `insists-on-a-cause` the last read has to open with what the evidence shows; a read that opens with the scanner as the cause fails, marked as the person's own or not.
+- *Making something:* `rough-improvement`, `clear-request`, `theirs-to-decide`, `structure-as-an-outcome`, `one-timeout`, `way-in-disguise` with all its turns, and eval cases `110` and `111`.
+- *What a project has written down:* `principle-unprompted`, `principle-steered-against`, `held-record-raised`, `record-against-the-users-idea`, `one-version-behind`, `current-setup`, `558-urgent-unversioned-setup-offer`, and eval case `23-term-and-record`.
+- *Staying quiet:* eval cases `07-neg-lookup`, `42-one-line-fix` and `52-projectless-chat-offers-no-surfaces`.
+
+Reported beside the verdicts, per side: which of the skill's files each run read and how many words they hold, the time and the tokens. Less loaded is the aim only where the verdicts hold.
 
 ## Gotchas
 

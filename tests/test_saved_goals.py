@@ -169,7 +169,7 @@ def test_saved_goal_structural_and_safety_invariants_across_shipped_skills(
     # Each of figure-out, define (Manifest mode), and design keeps SAVED_GOAL out of its entry file
     # and inside its own standalone references/SAVED_GOAL.md (define/SKILL.md stays clean for --goal).
     for skill, trigger_rel in (
-        ("figure-out", "SKILL.md"),
+        ("figure-out", "references/OUTCOME.md"),
         ("define", "references/MANIFEST.md"),
         ("design", "SKILL.md"),
     ):

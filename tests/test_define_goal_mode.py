@@ -154,24 +154,27 @@ def test_figure_out_outcome_interview_reconciliation_and_caller_agnostic_suppres
     core: Path,
 ) -> None:
     fo = flat_file(core / "figure-out" / "SKILL.md")
+    outcome = flat_file(core / "figure-out" / "references" / "OUTCOME.md")
     interview = flat_file(core / "figure-out" / "references" / "INTERVIEW.md")
     auto = flat_file(core / "figure-out" / "references" / "autonomous.md")
 
-    # figure-out/SKILL.md reconciles OUTCOME_INTERVIEW with 20261018, stay-quiet guards,
-    # --autonomous override, and caller-agnostic downstream prototype delegation.
+    # The interview's home reconciles it with how figure-out talks to people, the cases that get no
+    # interview, --autonomous, and a caller that leaves prototypes to whoever builds the work.
     for clause in (
-        "using the host's question-selection capability by default to batch independent open outcome asks",
-        "Stay quiet and skip the interview — including its closing rejection question — on clear requests, plain single-cause bugs, factual lookups, already-settled aims (such as a settled play-back), and active live harm",
-        'Under `--autonomous`, where no person is present to answer, `"Only their answer closes it"` yields to `references/autonomous.md`',
-        "When a caller's assignment delegates visual prototypes to a downstream executing agent, settle the outcome and return the Read without building prototypes in this session unless the person explicitly asks for them now.",
+        "Those questions go out as `SKILL.md` → *Talking to them* says.",
+        "A plain fault with one cause, a factual lookup, an aim that is already settled (such as a play-back they confirmed) and harm that is going on get no interview, nor its closing question.",
+        "you answer the closing question yourself as `references/autonomous.md` says, and what they required stays hard",
+        "settle the outcome and return the read without building any, unless the person asks for them now",
     ):
         assert (
-            clause in fo
-        ), f"figure-out/SKILL.md lost reconciliation clause: {clause!r}"
+            clause in outcome
+        ), f"figure-out/references/OUTCOME.md lost reconciliation clause: {clause!r}"
+    assert "Ask through the host's question-selection capability by default" in fo
 
     # No --goal switchboard leaked into figure-out.
     for text, label in (
         (fo, "figure-out/SKILL.md"),
+        (outcome, "figure-out/references/OUTCOME.md"),
         (interview, "figure-out/references/INTERVIEW.md"),
         (auto, "figure-out/references/autonomous.md"),
     ):
@@ -179,8 +182,10 @@ def test_figure_out_outcome_interview_reconciliation_and_caller_agnostic_suppres
             "--goal" not in text
         ), f"{label} leaked caller-specific --goal switchboard"
 
-    # INTERVIEW.md points to SKILL.md rather than duplicating OUTCOME_INTERVIEW.
-    assert "`SKILL.md` → *Interview until the outcome is precise*" in interview
+    # INTERVIEW.md points to OUTCOME.md rather than duplicating OUTCOME_INTERVIEW.
+    assert (
+        "`references/OUTCOME.md` → *Interview until the outcome is precise*" in interview
+    )
     assert "**Interview until the outcome is precise.**" not in interview
 
     # autonomous.md keeps caller-agnostic text-only continuation suppression.
