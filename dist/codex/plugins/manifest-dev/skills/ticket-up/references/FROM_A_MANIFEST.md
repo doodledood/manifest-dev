@@ -38,5 +38,5 @@ Carry granted finding-disposition authority and supported decisions needed to co
 translation nor overall approval makes a working choice hard. Carry repository-committed saved page or feature specs (`## Goal`, `## What must hold`, `## Non-goals`, plus any person-confirmed or explicitly delegated goal text a Shaped Ticket must save to its one lasting repository home, naming the destination path and any named delegation) in plain
 prose as hard rules without manifest-dev jargon; never cite private `~/.manifest-dev/projects/...`
 goal paths or emit private-only goal writes into shared Tickets (state technical reasoning in plain
-prose instead, per `../SKILL.md` → *The project's direction*); keep any unconfirmed `## Goal` as a working
+prose instead, per `DIRECTION.md`); keep any unconfirmed `## Goal` as a working
 interpretation to confirm, and withhold Auto while an unsettled goal requires a person's yes (never treating `Auto` alone as feature-goal delegation).

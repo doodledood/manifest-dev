@@ -28,12 +28,20 @@ EVERY_RUN: dict[str, set[str]] = {
     "do": set(),
     "done": set(),
     "escalate": set(),
+    "next-ticket": set(),
+    "orchestrate": set(),
+    "run-ticket": set(),
+    "ticket-up": set(),
 }
 # The heading of the table that says when each reference loads.
 LOADS = {
     "figure-out": "Modes and what loads",
     "define": "What loads",
     "do": "What loads",
+    "next-ticket": "What loads",
+    "orchestrate": "What loads",
+    "run-ticket": "What loads",
+    "ticket-up": "What loads",
 }
 # Named beside a reference that has a row, and read with it.
 READ_WITH_ANOTHER = {"references/PRODUCT_KNOWLEDGE.md"}

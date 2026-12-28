@@ -176,7 +176,7 @@ comes first.
 | `cost` | string, optional | What the wait holds back, such as "#153 depends on it". |
 | `startLine` | string, optional | A line the person copies to start a session, such as the start line for a deep-planning session. The page shows it with a Copy button. |
 
-Every item on the orchestrator's list of what waits on the person (`../SKILL.md` → *Check in*)
+Every item on the orchestrator's list (`../SKILL.md` → *What waits on the person*)
 is here, each its own item, never a count standing in for several. Give each the `pick`, `risk` and
 `evidence` that let the person decide it from the page; the page shows them under the ask, and in
 the Ticket's detail.

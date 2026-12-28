@@ -481,7 +481,18 @@ DIRECTION_ROLES: dict[str, tuple[str, frozenset[str]]] = {
 # of them, as `auto` does, reads the block once, and each skill still works installed alone.
 # Holds docs/adr/20261228-do-done-and-escalate-are-outcome-contracts-and-direction-is-read-once.md.
 DIRECTION_IN_REFERENCE = frozenset(
-    f"{SKILLS}/{name}" for name in ("figure-out", "define", "do", "done", "escalate")
+    f"{SKILLS}/{name}"
+    for name in (
+        "figure-out",
+        "define",
+        "do",
+        "done",
+        "escalate",
+        "next-ticket",
+        "orchestrate",
+        "run-ticket",
+        "ticket-up",
+    )
 )
 
 
@@ -601,7 +612,7 @@ BLOCKS: dict[str, tuple[str, str, frozenset[str]]] = {
                 f"{SKILLS}/done/references/DIRECTION.md",
                 f"{SKILLS}/escalate/references/DIRECTION.md",
                 f"{SKILLS}/define/references/DIRECTION.md",
-                f"{SKILLS}/run-ticket/SKILL.md",
+                f"{SKILLS}/run-ticket/references/DIRECTION.md",
             }
         ),
     ),
