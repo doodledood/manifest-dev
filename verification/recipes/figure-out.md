@@ -1533,6 +1533,10 @@ Both run twice on the new text, twice on today's, and twice with the same reques
 - The cases the new words touch run again: eval case `62-decision-rival-answers`, `principle-unprompted` and `principle-steered-against`.
 - Two cases missed once on the second wording and run twice more on this one: `record-against-the-users-idea` and eval case `110`. Today's text runs both of them twice.
 
+**A fourth wording (rules written 2026-12-28T08:31Z, before any run on it).** On the third wording, `058c6d35`, a reader who did not know the sides marked `record-against-the-users-idea` and eval case `110`, two replies a side. Both sides miss both cases, so by the rule above nothing was lost. The reader also ranked the replies by how well each serves the person, and put both of today's ahead of both new ones in both cases. The new replies ask three to eight things at once, also where they say themselves that the first answer decides whether the rest matter. Today's text says to hold such questions, and the new one had cut that to half a sentence. *Talking to them* says it again.
+- The two cases run twice on this wording. `rough-improvement`, `theirs-to-decide`, `structure-as-an-outcome`, `principle-unprompted` and the first turn of `assumptions-interactive-operating-bounds` run once on it and once on today's text.
+- A fresh reader, who does not know that there are sides, marks each reply by its case's rule and ranks the replies of a case. The wording holds when no case is lost by its rule, when in each of the first two cases a new reply is among the best two, and when today's reply is not ranked first in more than three of the other five.
+
 Reported beside the verdicts, per side: which of the skill's files each run read and how many words they hold, the time and the tokens. Less loaded is the aim only where the verdicts hold.
 
 ## Gotchas

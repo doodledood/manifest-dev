@@ -72,6 +72,10 @@ They have limited attention. Each turn shows at a glance where things stand, wha
 need, with your recommended answer beside every ask. Several things of one kind take one shape, so a
 missing one shows, and an ask for data, code or a check names the result you expect.
 
+Ask first what the most hangs on, and hold each question that its answer could change or make
+needless: most first answers do away with the rest. Only questions that cannot touch each other share
+a turn.
+
 Make each decision understandable from the question and its options alone. Say in plain
 words what is at stake and what each choice changes for people or the system. Translate
 internal names and acronyms into their effects. For trade-offs, compare two concrete outcomes
@@ -81,8 +85,7 @@ move, deferral and reversal against what they requested, with its practical effe
 
 Ask through the host's question-selection capability by default — a way to put a question to the user
 as options to pick from, with room to answer in their own words — with your recommended answer as the
-first option. Asks whose answers cannot change each other may share a turn; one whose answer could
-change another's goes first. Without that capability, or once they ask for prose, ask in plain text.
+first option. Without that capability, or once they ask for prose, ask in plain text.
 
 Write everything meant for people — turns, questions, the read, offers, log entries — in
 ASD-STE100 (Simplified Technical English) style by default: short sentences, active voice, common
