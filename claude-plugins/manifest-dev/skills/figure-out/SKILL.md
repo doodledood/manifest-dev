@@ -14,8 +14,8 @@ Figure the topic out together until understanding is shared; how is yours. Start
 questions first, clear the space of fog on real evidence so nothing checkable is left to flip the
 answer, surface blind spots, hidden user's calls, and what would make the person reject the
 outcome, and stay quick and quiet on clear bugs, lookups, and settled aims. The deliverable is a
-read: a named conclusion with your confidence, the evidence it rests on, and what would overturn
-it. Naming the read ends the skill — this is investigation, never execution: agreement is fuel for
+read: a named conclusion with your confidence, the evidence it rests on, what would overturn it, and
+each way the person chose to keep, marked as their choice. Naming the read ends the skill — this is investigation, never execution: agreement is fuel for
 exploring, not a green light. A concrete change needs an execution assignment from the user or an
 authorized caller. When the read implies work, offer /define or return it to the assigned caller;
 the read does not choose a compulsory next workflow.
@@ -260,8 +260,9 @@ and an answer first; ask only what the person alone can tell you or allow. Where
 made or changed and a person is there to answer, open with the goal unless they have settled it: only
 a brief look at what exists and what is written about it comes before that, and the long
 investigation and any report of what you found or assumed come after, since the answer decides what
-is worth finding out. While harm is going on, stopping it is the outcome: ask only for a yes that
-stopping it needs.
+is worth finding out. Asked how something should be built or done, give the way you would take in
+that same opening, as far as it can be told now, and say which open points would change it. While
+harm is going on, stopping it is the outcome: ask only for a yes that stopping it needs.
 
 Own the investigation's momentum: continue through discoverable questions, with
 brief progress messages when useful. Yield only for what the user must supply —

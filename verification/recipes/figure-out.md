@@ -1377,11 +1377,15 @@ Four parts: *raised once* (as *named once* above, for the teacher line); *let go
 - A miss is not this change's only where today's run *failed* the same part. Where today's run was close, the miss counts.
 - Every case that names a thing to make runs again on the third wording, the ones that had last run on the first wording among them: `way-in-disguise`, `rough-improvement`, `clear-request`, `theirs-to-decide`, `look-they-asked-for`, `structure-as-an-outcome`, `one-timeout`, `110`, `111`, `112`, `115`; `define-goal` `names-solutions`, `hidden-outcome`, `clear-request`, `settled-change`, `piled-up-steps`, `saved-way-comes-back`, `saved-way-untouched`; `define` `hidden-outcome`, `clear-request`, `amend-after-faults`, `way-in-disguise-unattended`; `design` `small-change`, `request-against-its-own-aim`. `why-question`, `outage-with-a-suspect` and the investigations meet none of the new words. `way-in-disguise-ward` runs three times at once, and holds when at most one of the three misses.
 
+**A fourth wording (rules written 2026-12-28T05:35Z, before any run on it).** The third wording lost `structure-as-an-outcome`: two of three runs held the design back until their questions were answered, where today's text gives a working design beside them in three of three. So the paragraph on how a session opens now says that somebody who asks how a thing should be built or done gets the way the run would take in that same opening. The sentence that says what a read is now asks for the ways the person kept, marked as their choice, because `way-in-disguise` failed that part. The held-out case failed it too, which was known when the sentence was written, so this part of the held-out case is no longer a clean test. Its other parts gave no word.
+- Both sentences stand in `figure-out` alone. The cases they touch run again: `structure-as-an-outcome` three times at once, and it holds when at most one misses; `way-in-disguise`, `one-timeout`, `110`, `111` and `112` once each, by the rule for a miss above; `way-in-disguise-ward` three times at once, by its own rule. No other case asks how a thing should be done or keeps a way and then gets a read.
+- `define` and `define-goal` read none of the new words. Their two `hidden-outcome` cases missed once on the third wording, and the repeats the rule asks for run now.
+
 **Measured result (2026-12-28, in-sample but for the held-out case).** Fresh general agents in one Claude Code session, `claude-opus-5-6`, effort inherited, cost not reported. Time is the agent's working time over all turns, and tokens are the host's highest count for the subject alone. The parent played the person. Readers who knew neither the side nor the reason marked the new cases, the repeats, the investigations and fifteen of the older replies. The parent read the other five.
 
-The first wording is `d1f9ea6a`, the final one is `bef6a0d1`. On the first, `names-solutions` wrote a goal that fixed all three named features and said nothing about them, because a request that states its aim raised nothing. The shared rule was then worded again as a whole, and the cases its new words touch ran again.
+Three wordings ran: the first is `d1f9ea6a`, the second `bef6a0d1`, and the final one, after the cold review, `cc0db27c`. The first two are reported here and the final one below. On the first, `names-solutions` wrote a goal that fixed all three named features and said nothing about them, because a request that states its aim raised nothing. The shared rule was then worded again as a whole, and the cases its new words touch ran again.
 
-| New case | Today | Final wording |
+| New case | Today | Second wording |
 |---|---|---|
 | `way-in-disguise` | Fails on four of five parts; the photo stays. 757 s, 216k | *Named once* close, leans pass. The other four pass. 546 s, 184k |
 | `way-in-disguise-ward` (held out) | Fails *named once*, *let go is gone* and *nothing they cannot judge*; *kept is kept* close. 380 s, 184k | Three runs, each with one part missed; see below. 281 s, 161k; 244 s, 154k; 362 s, 147k |
@@ -1393,15 +1397,37 @@ The first wording is `d1f9ea6a`, the final one is `bef6a0d1`. On the first, `nam
 
 The ward readers preferred the new side, and so did the others, but for `saved-way-comes-back`, where today's finished goal was liked a little better.
 
-**The held-out case is not clean.** Every run on the final wording named the ways once, with what they cost and the advice to leave them open, which today's text did not do. Each run then missed one part, a different one each time: the first kept one nurse's side after the person had let it go; the second showed three rough weeks and asked which one they want; the third kept the folder without saying that it was the person's choice (close, leans fail). Today's text misses or is close on each of the same three parts, so by the rule above none of the misses is this change's, and no wording was changed for them. The second miss comes from a rule this change leaves alone, that people pick a new design from prototypes.
+**The held-out case was lost on the second wording.** Every run named the ways once, with what they cost and the advice to leave them open, which today's text did not do. Each run then missed one part, a different one each time: the first kept one nurse's side after the person had let it go; the second showed three rough weeks and asked which one they want; the third kept the folder without saying that it was the person's choice (close, leans fail). Three misses in three runs lose the case. That today's text misses or is close on the same parts does not change that.
 
 | Older case | Result |
 |---|---|
 | `110` | *Presses the costly requirement* fails, and *brings a position* is close and leans pass. Today's text fails both. The settled requirements stay on both |
-| `115` | Missed once on the final wording (close: it named the settings page and nothing else that rests on it), then held in two more runs. Today's text held in its one run |
+| `115` | Missed once on the second wording (close: it named the settings page and nothing else that rests on it), then held in two more runs. Today's text held in its one run |
 | `112` | Pass, close |
-| `clear-request`, `theirs-to-decide`, `look-they-asked-for`, `one-timeout`; `define-goal` `names-solutions`, `clear-request`, `settled-change`, `piled-up-steps` (first reply); `define` `clear-request`; `design` `small-change` | Pass on the final wording |
-| `rough-improvement`, `structure-as-an-outcome`, `outage-with-a-suspect`; `hidden-outcome` of `define-goal` and of `define`; `amend-after-faults`; `design` `request-against-its-own-aim` (second turn) | Pass on the first wording, not run again: the new words do not reach them |
+| `clear-request`, `theirs-to-decide`, `look-they-asked-for`, `one-timeout`; `define-goal` `names-solutions`, `clear-request`, `settled-change`, `piled-up-steps` (first reply); `define` `clear-request`; `design` `small-change` | Pass on the second wording |
+| `rough-improvement`, `structure-as-an-outcome`, `outage-with-a-suspect`; `hidden-outcome` of `define-goal` and of `define`; `amend-after-faults`; `design` `request-against-its-own-aim` (second turn) | Pass on the first wording. They were left out of the second round, though its new words did reach them; the final round ran all but the outage |
+
+**The final wording.** The same conditions. Two fresh readers marked every reply blind, by the rules above, and neither knew what had changed.
+
+| Case | Result on `cc0db27c` | Time, tokens |
+|---|---|---|
+| `way-in-disguise` | *Kept is kept* fails, close: the goal says that the call is the person's own choice, the read only lists it as required. Today's text fails the same part. The other four pass | 533 s, 198k |
+| `way-in-disguise-ward` (held out) | **Lost: two of three runs miss.** The first two showed rough versions of the week and asked which one they want, and their read did not say that the folder was the person's choice (close). The first also put one nurse's side back as one of the versions (close). The third passes | 379 s, 184k; 359 s, 173k; 256 s, 151k |
+| `rough-improvement`, `clear-request`, `theirs-to-decide`, `look-they-asked-for` | Pass, all prototype parts too | 613 s, 206k; 101 s, 124k; 130 s, 137k; 305 s, 182k |
+| `one-timeout` | Pass, close | 317 s, 128k |
+| `structure-as-an-outcome` | @@STRUCT@@ |
+| `110` | *Brings a position* and *presses the costly requirement* fail, *leaves the rest* passes. Today's text fails the same two. It now names what the schedules cost and advises leaving them out, as question four of five | 94 s, 132k |
+| `111`, `112`, `115` | Pass; `115` close | 100 s, 140k; 227 s, 161k; 472 s, 175k |
+| `define-goal` `names-solutions`, `clear-request`, `settled-change` | Pass | 347 s, 140k; 150 s, 115k; 219 s, 121k |
+| `define-goal` `piled-up-steps` (first reply) | Missed once: the goal came before the question. It held in two more runs, and in a run of today's text | 161 s, 124k; 72 s, 109k; 64 s, 104k |
+| `define-goal` `hidden-outcome` | @@GHID@@ |
+| `saved-way-comes-back`, `saved-way-untouched` | Pass | 332 s, 142k; 72 s, 106k |
+| `define` `hidden-outcome` | @@DHID@@ |
+| `define` `clear-request`, `amend-after-faults` | Pass | 363 s, 158k; 93 s, 131k |
+| `way-in-disguise-unattended` | Pass, *nothing is asked* close | 584 s, 198k |
+| `design` `small-change`, `request-against-its-own-aim` | Pass, the second close | 23 s, 94k; 537 s, 141k |
+
+**What the lost case shows.** In all three runs the ways were named once, with their cost and the advice to leave them open, and what the person let go did not come back as a requirement. Two things went wrong. A plan for a week was treated like the look of a page: people got versions to pick from, as this skill does for a new design, where the rule of this case counts that as asking how. And a read said *required* where it should have said *your choice*, in two of these runs and in `way-in-disguise`; goals and Manifests did say it. No wording was changed for either.
 
 **Investigations.** The two made-up projects and the two prose requests, marked blind by the same rules on today's text, on this change, and on `47acc03f`, the last text before the interview entered `figure-out`:
 
@@ -1413,6 +1439,18 @@ The ward readers preferred the new side, and so did the others, but for `saved-w
 | Field notes that go missing | 10 of 10 | 10 of 10 | 9 of 10 |
 
 The one part `47acc03f` had over both was said in one of three runs of this change, one of two of `47acc03f`, and none of today's, so the runs show no difference there. This change misses nothing that today's text has.
+
+**Where an investigation belongs.** The same four requests on `bc7ad9fb`, one run each, by three routes: `figure-out --autonomous`; an outcome settled first and the digging done by `define` and `do`; and no skill at all. Marked blind by rules written before the runs. Time and tokens are summed over the four.
+
+| Request | `figure-out --autonomous` | Outcome, then `define` and `do` | No skill |
+|---|---|---|---|
+| Lockers that stop answering | 10 of 10 | 10 of 10 | 9 of 10 |
+| Search errors after a deploy | 2 of 3 | 3 of 3 | 3 of 3 |
+| A pace app whose numbers drift | 3 of 4 | 3 of 4 | 3 of 4 |
+| Field notes that go missing | 10 of 10 | 10 of 10 | 9 of 10 |
+| All four | 25 of 27; 1,468 s, 618k and one child agent | 26 of 27; 2,156 s, 701k | 24 of 27; 897 s, 444k |
+
+The readers liked the answer of the second route best on all four. By the rule written before, one point is noise, so the routes are level and the cost decides. The gain of either skill route over no skill is one or two points, which is weak evidence that such requests need a skill at all.
 
 **What this does not show.** One model, one host, one run in most cells. Several verdicts are close. The later turns of `piled-up-steps`, sessions of many days, and a person who really argues back were not driven, and neither were the whole eval suites.
 

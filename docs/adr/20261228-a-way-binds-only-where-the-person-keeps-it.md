@@ -11,7 +11,8 @@ The user, for these rulings:
 
 - A way worded as an outcome or a feeling (a "soft how") is only an idea, like a named solution.
 - A way the person accepted gets done. The skills still try to move people off ways and toward
-  freedom for the agent, given precise goals, and once the person pushes back they listen.
+  freedom for the agent, given precise goals, and once the person pushes back, after hearing that the
+  way ties the agent down, they listen.
 - Prototypes stay, as a way to draw out a reaction.
 - The result is wrong when it asks what the person cannot judge, lets goals turn vague, argues over
   small and clear requests, or leaves old ways stuck.
@@ -67,7 +68,11 @@ Five earlier changes had each answered one kind of case with a topic, a list or 
 
 This changes two parts of earlier records:
 - 20261116-figure-out-presses-on-need-by-what-rests-on-it gave a costly requirement a second question
-  after a bare "keep". The person now hears the cost once, and "keep" settles it.
+  after a bare "keep", and holds the owner's rejection of *Never re-press after "keep"*. The ruling
+  above, that the skills listen once the person pushes back, reverses that rejection: the person hears
+  the cost once, and "keep" settles it. The user gave the ruling without that record in front of them,
+  so the change names it first. Putting the second question back is one sentence in the shared text and
+  the graders of case `111`.
 - 20261223-the-person-owns-the-outcome-and-the-agent-owns-the-way let everything a person asked for
   stand until they let it go, and had `figure-out` settle first what an answer is for, also for a
   question about a cause.
@@ -81,7 +86,7 @@ This changes two parts of earlier records:
 - **Ask about every way**: nothing slips through. Not chosen: it argues over small, clear requests.
 - **Move investigations out of `figure-out`**, into a Manifest that `do` carries out: keeps one skill
   for goals alone. It was tried on four requests against `figure-out --autonomous` and was as good
-  (*Evidence*). Not chosen: it cost more and nothing was wrong with what it would replace. It stays
+  (*Evidence*). Not chosen: it took longer and nothing was wrong with what it would replace. It stays
   the first thing to try again if investigations get worse or the skill grows past one job.
 
 ## Evidence
@@ -104,8 +109,9 @@ design (a way worded as an outcome)*.
 - **Investigations did not get worse.** On four requests the new text found all that today's text
   found.
 - **Settling the outcome first and letting `define` and `do` dig** scored 26 of 27 points, against 25
-  for `figure-out --autonomous` and 24 with no skill. One point is noise at one run each. It took
-  about half as long again and an eighth more tokens.
+  for `figure-out --autonomous` and 24 with no skill, in about half as much time again. One point is
+  noise at one run each. The table is in the same section of the recipe, under *Where an
+  investigation belongs*.
 
 ## Consequences
 - Positive: a goal keeps its precision and leaves the way open, and an old way does not outlive the
