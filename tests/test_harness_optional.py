@@ -24,7 +24,7 @@ CONDITIONS = {
         "no gate or Deliverable builds a harness the project did not choose",
     ),
     "do/SKILL.md": (
-        "One on disk counts as chosen where the project's context file names no way of verifying",
+        "One on disk counts as chosen where the project-surfaces section of its context file names no way of verifying",
         "Its verification harness is its own choice: build none where it has none.",
     ),
     "do/references/VERIFICATION.md": (

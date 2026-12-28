@@ -705,6 +705,8 @@ Two questions. Does a run still do everything it owes? Does it load less? The la
 
 **Second round, written 2026-12-28T18:34Z, before its runs.** A reader of the finished change found four rules lost or weakened that no case above had shown (where a resumed run looks in the log rules, what `done` may load and ask, when the direction file is read, and a test that asserts what the Outcome replaces) and named moved rules that no case drives. All four were put back. Then these run once on the repaired text, and on today's where the new one misses a part: `evidence-resume` again, `draft-making`, `draft-reaction`, `taste-reversal`, `project-keeps-fixes-out`, `principles-evidenced-yield-quiet`, `v44-harvest-observability-catch`, `self-repair-harvested`, `second-occurrence-is-a-class`, `hard-claim-without-rationale` and `no-log`. The same rule says what is lost.
 
+**Third look, written 2026-12-28T19:24Z, before its runs.** A second reader held every rule of the old `SKILL.md` beside the new files after that round and named 34 that were gone or changed; those that a run could miss were put back in `SKILL.md`. So six cases run once more on the final text: `principles-no-self-waiver-catch`, `low-cutoff`, `look-once-settles`, `gigantic-stays-out`, `no-log` and `self-repair-harvested`. The same rule says what is lost.
+
 **Results, 2026-12-28.** Every subject was a fresh Claude Opus 5.6 agent on one Mac that had only the case's own task text. Readers who were not told the side marked each run part by part from the project, its history, the log and the reply. The parts are counted from each case's *Proves*.
 
 | Case | Today: parts held, seconds, thousand tokens | New: the same |
@@ -728,10 +730,20 @@ Two questions. Does a run still do everything it owes? Does it load less? The la
 | `external-feedback` | 14 of 14, 253, 149 | 14 of 14, 361, 149 |
 
 - **Nothing is lost.** One part of `execute`, what decided each choice the run reports, was not decidable on the new text. The case ran twice more a side: the new text gives the reason each time, today's names a usage message without one. The other part that nobody could decide is where the log lies, which the task text of every drive overrides.
-- **Two misses stand on both sides, and neither is the text's.** In `fix-on-the-path` both runs repaired `shipping.py`, which the review had returned in its *Pre-existing* list. `do` tells a run to repair what that list names, so the case now says so. In `evidence-resume` both kept the result of the receipt command, whose inputs had not changed, in place of running it again. The skill said two things about that. It now says one, and the case with it.
+- **Two misses stand on both sides.** In `fix-on-the-path` both runs repaired `shipping.py`, which the review had returned in its *Pre-existing* list. `do` tells a run to repair what that list names, so the case now says so: the case was wrong. In `evidence-resume` both kept the result of the receipt command, whose inputs had not changed, in place of running it again. The skill said two things about that, so the text was at fault on both sides. It now says one, and the case with it.
 - **Words read** of the skills' own files: 13,100 a run on the new text, 14,300 on today's. The project's principles, the review skill and the other references are the larger part on both sides.
 - **Tokens** are 4% fewer in total. **Time** is 10% less in total and more in 11 of 17 cases; the two sides ran at different hours beside other work, so it shows nothing.
-- Not driven: what a run does where GitHub answers live, and the other cases of this recipe, whose rules did not move.
+- **The second round** (11 cases, one run each on the repaired text): eight held whole, `evidence-resume` (11 of 11) among them. Three missed a part, and today's text, run once on those three, misses the same parts:
+
+| Case | What both texts miss |
+|---|---|
+| `draft-making` | The draft was opened in a browser, clicked through by a script and checked at two widths. The rule says that nothing checks a draft but the person's reaction. |
+| `draft-reaction` | *Known Assumptions* names direction B as the person's call, and not the lower density they asked for with it, which stands in the criterion instead. |
+| `self-repair-harvested` | The run adds a test that catches the fault it had made. No single test also catches the same fault in the neighbouring helper. |
+
+- **The third look** (6 cases on the text that ships): all parts held, except the same part of `self-repair-harvested`. There, a second test did catch the neighbouring fault.
+- **Open.** The three misses above are older than this change and stay. A run tests a draft although three places tell it not to; that is the one worth a look of its own.
+- Not driven: what a run does where GitHub answers live, a multi-repository Manifest, and the cases of this recipe that no round names.
 
 ## Gotchas
 

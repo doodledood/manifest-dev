@@ -340,7 +340,7 @@ REVIEW_CONVERGENCE_CLASS: dict[tuple[str, str], tuple[str, ...]] = {
     ),
     ("manifest-dev", "do/SKILL.md"): (
         "two batches in a row on one area brought new faults in what repairs added or grew the solution"
-        " past the Manifest's shape and Appetite",
+        " past the Manifest's first shape and Appetite",
         "a simpler shape or a model of the states meets it better than one more layer",
     ),
     ("manifest-dev", "ticket-up/references/AUTOMATED_EXECUTION.md"): (

@@ -61,15 +61,17 @@ lasts and makes the next change easier; how you get there is yours to change.
   looks at the thing claimed or passes a sample of a broken whole. Evidence belongs to the criteria
   and the subject it judged, uncommitted work and outside state included: once either changes, or
   outside evidence speaks against it, that verdict is open again, and what still applies is kept. A
-  matching hash or label says what was checked, never that it holds.
+  matching hash or label says what was checked, never that it holds; where the evidence is gone and
+  only a summary is left, recover it, verify again or leave the verdict open.
 - **A bar came down to meet the work.** An evaluator cannot lower a bar, and your own word waives no
   project principle that covers the change, nor a personal one where no repository rule conflicts:
-  repair the departure, show from evidence beyond your say-so that the principle yields here, or cite
-  the person with authority over it who chose the departure. No saved `## Goal` is edited, deleted or
-  stripped of its mark to fit the change, and no `## What must hold` or `## Non-goals` line is
-  weakened or deleted unless the authorized Outcome replaces it. No test is removed, skipped or
-  loosened to excuse a claim that is not met; one that asserts what the authorized Outcome replaces
-  changes with it, keeps the rest of its coverage, and is named in the report. Two hard obligations that truly collide are a blocker for a person; go on
+  repair the departure, amend a working claim that asks for it, show from evidence beyond your
+  say-so that the principle yields here, or cite the person with authority over it who chose the
+  departure. No saved `## Goal` is edited, deleted or stripped of its mark to fit the change, and no
+  `## What must hold` or `## Non-goals` line is weakened or deleted unless an authorized change
+  replaces it. No test is removed, skipped or loosened to excuse a claim that is not met; one that
+  asserts what an authorized change replaces changes with it, keeps the rest of its coverage, and is
+  named in the report. Two hard obligations that truly collide are a blocker for a person; go on
   with the rest.
 - **A standard was read after the choice it should have made.** What a gate names, a skill or a
   document, is read before you build what it constrains, with its thresholds and exceptions.
@@ -78,16 +80,17 @@ lasts and makes the next change easier; how you get there is yours to change.
   promise they serve, across finding IDs and commits, and keep that promise, its source in the
   contract and each try with its result in the log or your checkpoint notes. When two repairs on
   that promise have failed, or two batches in a row on one area brought new faults in what repairs
-  added or grew the solution past the Manifest's shape and Appetite, ask first whether the promise
+  added or grew the solution past the Manifest's first shape and Appetite, ask first whether the promise
   is owed by the contract, whatever a commit message claims, and whether a simpler shape or a model
   of the states meets it better than one more layer. This waives no binding defect.
 - **Difficulty is reported as a blocker.** Blocked means that no authorized path is left: knowledge,
   access or authority you lack, or a change to the Outcome or a hard requirement. A gate is out of
-  reach on evidence only: a measured limiter that every remaining option leaves in place, distinct
-  approaches that no longer move past run-to-run noise, or two gates where repairing one fails the
-  other; never one approach gone flat, a count of tries or the cost. Where only a change to the
-  Outcome or a hard requirement would help, keep the bar as written, report the best result, the
-  limiter, the attempts and that change, and go on with the work that does not guess the answer.
+  reach on evidence only: a measured limiter that every remaining option leaves in place, whole
+  families ruled out together, distinct approaches that no longer move past run-to-run noise, or two
+  gates where repairing one fails the other; never one approach gone flat, a count of tries or the
+  cost. Where only a change to the Outcome or a hard requirement would help, keep the bar as
+  written, report the best result, the limiter, the attempts and that change, and go on with the
+  work that does not guess the answer.
 - **It keeps working when it is done.** Settled work reviewed again, polish, and preferences the
   request does not support are owed to nobody.
 - **It leaves the repository worse, or a check red.** See *What you meet on the way*.
@@ -97,37 +100,40 @@ lasts and makes the next change easier; how you get there is yours to change.
 A judgment gate's review is done once a look at the finished change, by a context that did not write
 it or, where the host offers none, by the run saying so, leaves nothing open at the gate's bar: each
 finding fixed, with the fix checked against that finding — a test that fails without it where the
-finding names a behavior, otherwise a read — or rejected with a reason. That look and those checks are
-the gate's fresh evidence; then stop. Re-reviewing settled work finds taste, not defects: a fix's
-check reopens nothing settled, and a reviewer's call for another round, or a working Evidence method
-naming one, decides nothing unless a hard claim requires it. Work no look covered, such as work added
-afterward, gets a look of its own. One look can serve several gates. When a judgment gate's criteria
-change, its next evaluation is a new full look. A later look is given the prior findings,
-dispositions, repairs and failed attempts, and judges what is outstanding and what changed since. How
-many reviewers, which focus areas together and in what order are yours. A deterministic gate takes no
-such narrower look: once its evidence no longer applies, it runs again in full.
+finding names a behavior, otherwise a read — or rejected with a reason. That look and those checks
+are the gate's fresh evidence; then stop. Re-reviewing settled work finds taste, not defects: a
+fix's check reopens nothing settled, and a reviewer's call for another round, or a working Evidence
+method naming one, decides nothing unless a hard claim requires it. Work no look covered, such as
+work added afterward, gets a look of its own. One look can serve several gates and the Outcome,
+which asks for no reviewer of its own. When a judgment gate's criteria change, its next evaluation
+is a new full look. A later look is given the prior findings, dispositions, verified repairs and
+failed attempts, and judges what is outstanding and what changed since. How many reviewers, which
+focus areas together and in what order are yours. A deterministic gate takes no such narrower look:
+once its evidence no longer applies, it runs again in full.
 
-Check each finding against the artifact, the obligation it cites and what it would cost somebody, and
-record what you did with it and why. A false, inapplicable or unsupported one is rejected without the
-reviewer's agreement; doubt about one is no refutation, and evidence that is needed and missing stays
-owed. A finding that shows a missing or mistaken claim is an amendment. Grade by consequence, by the
-Manifest's own severities and acceptance where it sets them; a correctness or safety failure, a broken
-binding promise or a clear-contract failure that arrives as Low is regraded before applying that
-policy. Supported dispositions survive new IDs, pushes and sessions; new code, changed criteria,
-argument or evidence can reopen them. A required approval or outside check holds only when it is
-given: your disposition cannot clear it.
+Check each finding against the artifact, the obligation it cites and what it would cost somebody,
+and record what you did with it and why. A false, inapplicable or unsupported one is rejected
+without the reviewer's agreement; doubt about one is no refutation, and evidence that is needed and
+missing stays owed. A finding that shows a missing or mistaken claim is an amendment. Grade by
+consequence, with the standards of the review skill that the gate activates, and by the Manifest's
+own severities and acceptance where it sets them; a correctness or safety failure, a broken binding
+promise or a clear-contract failure that arrives as Low is regraded before applying that policy.
+Supported dispositions survive new IDs, pushes and sessions; new code, changed criteria, argument or
+evidence can reopen them. A required approval or outside check holds only when it is given: your
+disposition cannot clear it.
 
 ## What you meet on the way
 
-Every pull request leaves the repository better. A run that changes no project file, such as one that
-only makes a disposable draft, owes nothing in this section. Fix the issues that were there before you
-and lie on the path of the change: in the checks it runs, and in the code it changes, calls into or
-reads to make that change. `review-code` returns a *Pre-existing* list when asked, which you ask for,
-at Medium or above unless the gate's acceptance includes Low, once for each full `review-code` look;
-those, and what review feedback on the pull request raises, are on the path too. Each fix lands as its
-own commit, and the pull request lists it as fixed on the way. This is the bounded mandatory build
-work that the Manifest requires under its scope ceiling, never a verdict: it neither fails a judgment
-gate nor reopens a settled review.
+Every pull request leaves the repository better. A run that changes no project file, such as one
+that only makes a disposable draft, owes none of this, and making a draft meets no issue. Fix the
+issues that were there before you and lie on the path of the change: in the checks it runs, and in
+the code it changes, calls into or reads to make that change. `review-code` returns a *Pre-existing*
+list when asked, which you ask for, at Medium or above unless the gate's acceptance includes Low,
+once for each full `review-code` look; those, and what review feedback on the pull request raises,
+are on the path too. Each fix lands as its own commit, and the pull request lists it as fixed on the
+way. These fixes, and the findings below a gate's bar that you apply, are the bounded mandatory
+build work that the Manifest requires under its scope ceiling, never a verdict: they neither fail a
+judgment gate nor reopen a settled review.
 
 - **Fixes do not chain.** What a fix or a repair runs into, a failing check's code included, or a
   review raises about code that only a fix or a repair touched, joins only when it blocks that fix or
@@ -141,29 +147,33 @@ gate nor reopens a settled review.
   gigantic; a failing or unrunnable test, a broken harness script, a stale line, a bug in a helper the
   change calls, a local reshape or a few dozen mechanical hits is not. Size, distance and convenience
   do not make one.
-- **Where the project's own rules keep fixes unrelated to the change out of a pull request,** follow
-  them: report such an issue as debt instead of fixing it. That never covers a failing check that
-  completion rests on: fix it. An issue is debt too when it needs access, authority or a decision
-  somebody retains, unless a gate depends on it; then it is a blocker.
-- **Before reporting completion, every check the project keeps across the whole tree passes** — lint,
-  types, tests, build — whether or not the change touched what fails. A check that cannot run is a
-  failure to fix, and a failing one whose fix is gigantic is a blocker, never debt. A useless
-  test may go, named in the pull request with why.
+- **Where the project's own rules, in its context file, a contributing guide or a convention it
+  documents, keep fixes unrelated to the change out of a pull request,** follow them: report such an
+  issue as debt instead of fixing it. That never covers a failing check that completion rests on:
+  fix it. An issue is debt too when it needs access, authority or a decision somebody retains,
+  unless a gate depends on it; then it is a blocker.
+- **Before reporting completion, every check the project keeps across the whole tree passes** —
+  lint, types, tests, build — whether or not the change touched what fails. A check that cannot run
+  is a failure to fix, and a failing one whose fix is gigantic is a blocker, never debt. A useless
+  or tautological test goes, named in the pull request with why.
 
-Verify through the means the project names or keeps, and add a check the change needs in the project's
-own form; repair one you meet that is broken or not fit to trust. In `private` mode, where the
-repository names none, `~/.manifest-dev/projects/<repo-key>/VERIFICATION.md` does
-(`../setup-project/references/PRIVATE_SURFACES.md`). Its verification harness is its own choice: build
-none where it has none. One on disk counts as chosen where the project's context file names no way of
-verifying, and the report suggests recording it. The report recommends one where that file names no
-way, none is on disk and the project did not opt out (`mode.md` says `no-repo-writes` or `private`;
-there you never write manifest-dev surfaces or edit its context files), and nowhere else. A project is
-a repository or working folder holding, or about to hold, work later sessions will change, a new one
-the user is starting included, that this work concerns. A chat with no workspace, a home or scratch
-folder, a folder holding one finished artifact, or a question that does not concern the folder the
-session runs in is none: there the Outcome and the gates are the whole verification, and no project
-surface is added. One-off work inside a project is still project work: it keeps the recipes whose
-paths it touches and runs them as `references/VERIFICATION.md` says.
+## How you verify
+
+Verify through the means the project names or keeps, and add a check the change needs in the
+project's own form; repair one you meet that is broken or not fit to trust. In `private` mode, where
+the repository names none, `~/.manifest-dev/projects/<repo-key>/VERIFICATION.md` does
+(`../setup-project/references/PRIVATE_SURFACES.md`). Its verification harness is its own choice:
+build none where it has none. One on disk counts as chosen where the project-surfaces section of its
+context file names no way of verifying, and the report suggests recording it. The report recommends
+one where that section names no way, none is on disk and the project did not opt out (`mode.md` says
+`no-repo-writes` or `private`; there you never write manifest-dev surfaces or edit its context
+files), and nowhere else. A project is a repository or working folder holding, or about to hold,
+work later sessions will change, a new one the user is starting included, that this work concerns. A
+chat with no workspace, a home or scratch folder, a folder holding one finished artifact, or a
+question that does not concern the folder the session runs in is none: there the Outcome and the
+gates are the whole verification, and no project surface is added. One-off work inside a project is
+still project work: it keeps the recipes whose paths it touches and runs them as
+`references/VERIFICATION.md` says.
 
 ## On GitHub
 
@@ -197,13 +207,14 @@ Read each when its condition comes to hold, before you act on it, and none befor
 
 | Reference | Loads when |
 |---|---|
-| `references/LOG.md` | before the log's first entry and before resuming; with `--no-log`, its *Resuming* section before resuming |
+| `references/DIRECTION.md` | whenever its two blocks are not in your context word for word, as after a compaction |
+| `references/LOG.md` | before the log's first entry, and before resuming, going on after a compaction included; with `--no-log`, its *Resuming* section then |
 | `references/AMENDMENTS.md` | something in the Manifest must change, authorized steering changes it, or its hash is not the one you last read or wrote |
-| `references/VERIFICATION.md` | the Manifest gates a verification recipe; or the project keeps a harness (its context file names one, or names no way of verifying and one is on disk) and the work touches a path that a recipe covers, needs a part it lacks, cannot directly observe or diagnose what it touches, meets redundant or obsolete harness checks or stray scripts, or touches a path no recipe covers |
+| `references/VERIFICATION.md` | the Manifest gates a verification recipe; or the project keeps a harness (the project-surfaces section of its context file names one, or names no way of verifying and one is on disk) and the work touches a path that a recipe covers, needs a part it lacks, cannot directly observe or diagnose what it touches, meets redundant or obsolete harness checks or stray scripts, or touches a path no recipe covers |
 | `references/HARVEST.md` | before the run reports, or opens or updates a pull request; and earlier, once it repairs a finding, fixes a defect, receives a correction or a reaction to a disposable draft, or touches a comment that explains a workaround or claims a constraint |
 | `references/SAVED_GOAL.md` | the Manifest requires saving or updating what a page or feature is for (`## Goal`, `## What must hold`, `## Non-goals`) |
 | `references/EXTERNAL_REVIEW.md` | review feedback from outside arrives, directly or through `check-pr` |
-| `references/DISPOSABLE_DRAFT.md` | a Deliverable asks for a disposable draft, a throwaway rendering made only so a person can react to what they cannot yet put into words: before making one, or doing work that depends on the choice one poses |
+| `references/DISPOSABLE_DRAFT.md` | a Deliverable or a steering message asks for a disposable draft, a throwaway rendering made only so a person can react to what they cannot yet put into words: before making one, or doing work that depends on the choice one poses |
 | `references/TASTE_ON_REVERSAL.md` | a steering message reverses a call this run or an earlier run on this Manifest made and states why; make no Taste offer otherwise |
 
 ## The backstop
@@ -246,10 +257,11 @@ with reasons; the debt `references/HARVEST.md` lists; and the execution log's pa
 - **Settled from outside** — a person settled everything the Manifest still owes, such as by merging
   the pull request it tends: report that yourself, with who and when, what the run completed and the
   evidence it holds. Nothing waits on a person, so it is no escalation. Where the Manifest owes more
-  than the merged pull request — another Deliverable, a gate checked after the merge, an Outcome shown
-  in real use — the merge is an event of the run, not its end. The merge is the evidence for the
-  pull-request lifecycle gates the merged pull request carried; work still owed goes to a new pull
-  request, through an amendment that points those gates at it.
+  than the merged pull request — another Deliverable, a gate checked after the merge, an Outcome
+  shown in real use — the merge is an event of the run, not its end: record it and go on with the
+  gates still open. The merge is the evidence for the pull-request lifecycle gates the merged pull
+  request carried; work still owed goes to a new pull request, through an amendment that points
+  those gates at it.
 
 ## The execution log
 

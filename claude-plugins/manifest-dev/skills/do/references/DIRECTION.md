@@ -1,11 +1,5 @@
 # do: deciding by what people have set down
 
-In a project, look first for `~/.manifest-dev/projects/<repo-key>/mode.md`, the repository's recorded
-mode, as `../../setup-project/references/PRIVATE_SURFACES.md` resolves it. Then read its
-`NORTH_STAR.md` and its glossary (`CONTEXT.md`, or the one that `CONTEXT-MAP.md` names for this part of
-it), where they exist and are not in context yet. With no project, *The user's call* below is what
-applies.
-
 **The project's direction.** What the project's people set down outranks this skill's defaults:
 context-file rules, the principles skills it points to, decision records, the North Star, and any
 lasting feature spec (`## Goal`, `## What must hold`, `## Non-goals`) for a touched page or
@@ -50,13 +44,6 @@ commits, shared Tickets, Slack, or status pages — enforces only repository-com
 never cites personal principles, private per-repo surfaces, or local home-directory paths in any
 form; state technical reasoning directly in plain prose instead.
 
-A decision record or North Star line is grounds, not an
-established constraint: weigh its reasons against the case, keeping the option it cuts against in
-view; one whose words and reason, read as written, do not cover the case counts nothing against
-it, and neither does a record whose premise no longer holds — except that a run with no person
-present follows a held record whose premise failed and raises it to the person who holds it, as
-`../../ticket-up/references/AUTHORITY.md` → *A decision a person holds* says.
-
 **The user's call.** A decision is the user's call when two careful people with
 the same evidence could reasonably decide it differently, and the difference
 would matter to the user. This settles what a report opens with, not what you ask.
@@ -73,6 +60,3 @@ record a person holds that the run raised to them, with its case, then each
 rejection record the run could not write, with its exact text, then the
 user's calls, each with the alternative not taken and what decided it — the line or
 entry followed, or that none applied.
-
-Where two principles collide and no shape satisfies both, the trade-off goes first in the report, with
-both lines and what each option gives up, and only what hangs on it waits.

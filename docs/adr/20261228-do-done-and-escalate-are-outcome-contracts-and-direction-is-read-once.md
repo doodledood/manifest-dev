@@ -22,9 +22,9 @@ Each skill carries its own copy because a shipped skill has to work when it is i
 it again whether or not the words were in front of it.
 
 ## Decision
-- **`do/SKILL.md` says what a run is for and what fails it,** in 3,509 words: what the Manifest binds,
+- **`do/SKILL.md` says what a run is for and what fails it,** in 3,722 words: what the Manifest binds,
   what fails a run, how a judgment gate is settled, what a run fixes on the way, the limits on GitHub,
-  and how a run ends. `done` goes from 1,029 to 546 words and `escalate` from 986 to 525.
+  and how a run ends. `done` goes from 1,029 to 575 words and `escalate` from 986 to 534.
 - **What only some runs need loads on its condition:** `references/AMENDMENTS.md` when the Manifest has
   to change, `references/SAVED_GOAL.md` when a page or feature gets or changes its saved purpose,
   resuming in `references/LOG.md`.
@@ -61,16 +61,18 @@ Measured on 2026-12-28 on made-up projects, one model and one host, with the rul
 runs and the marking done by readers who did not know the side. The table is in
 `verification/recipes/do.md` → *Evaluation design (do, done and escalate as outcome contracts)*.
 
-- **Nothing is lost.** 17 cases ran on both texts. The two texts miss the same parts of the same two
-  cases, and both misses were faults of the case or of a rule that contradicted itself. One part was
-  unsure on the new text and ran twice more a side: it holds there both times.
-- **What it saves is modest:** 13,100 words of the skills' files per run in place of 14,300, and 4%
+- **Nothing is lost.** 17 cases ran on both texts, 11 more on the new one after repairs, and 6 on the
+  text that ships. Each part that the new text misses, today's misses too: two came from a case or a
+  rule that contradicted itself and are repaired, and three stay open and are named in the recipe. One
+  part was unsure on the new text and ran twice more a side: it holds there both times.
+- **What it saves is modest** (first round): 13,100 words of the skills' files per run in place of 14,300, and 4%
   fewer tokens. Most of what a run reads is the review skill and the references, which this does not touch.
 - **Time shows nothing.** The new text took 10% less in total and more in 11 of the 17 cases, at one run
   a side on a busy machine.
 - **The first draft had lost or weakened 13 rules** that its author did not see. A reader who had not
-  written it found them by holding the old text beside the new one, and a second one found five more in
-  the text that had passed the runs. The pull request accounts for every rule of the old text.
+  written it found them by holding the old text beside the new one. Two later ones found more in text
+  that had passed the runs, so the runs alone would have shipped those losses. The pull request accounts
+  for every rule of the old text.
 
 ## Consequences
 - Positive: what a run owes stands on a few pages.

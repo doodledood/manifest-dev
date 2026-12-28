@@ -849,13 +849,13 @@ CONVERGENCE = {
         "A genuine Low is left, neither applied nor handed over.",
         "a correctness or safety failure, a broken binding promise or a clear-contract failure that"
         " arrives as Low is regraded before applying that policy",
-        "it neither fails a judgment gate nor reopens a settled review",
+        "they neither fail a judgment gate nor reopen a settled review",
         "**Fixes do not chain.**",
         "joins only when it blocks that fix or a check fails",
         "in the code it changes, calls into or reads to make that change.",
         "What a fix or a repair runs into, a failing check's code included,",
-        "This is the bounded mandatory build work that the Manifest requires under its scope ceiling, never"
-        " a verdict",
+        "These fixes, and the findings below a gate's bar that you apply, are the bounded mandatory build"
+        " work that the Manifest requires under its scope ceiling, never a verdict",
         "Re-reviewing settled work finds taste, not defects: a fix's check reopens nothing settled",
     ),
     "do/references/EXTERNAL_REVIEW.md": (
