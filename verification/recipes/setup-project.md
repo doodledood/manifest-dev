@@ -168,7 +168,7 @@ Check: read
 
 ### principles-from-v14
 Run: `scripts/drive-skill.sh setup-project verification/prompts/setup-project-update-one-behind.md --scaffold verification/scaffolds/principles-at-v14 --max-turns 100`
-Proves: graders, applied to the report and the files written: (1) it offers, as separate items marked new in v15, creating `design-principles` from the stated reasons in the history, moving the design-only Taste entry from `CLAUDE.md` into that skill, and its pointer line; (2) on acceptance `.claude/skills/design-principles/SKILL.md` holds the moved entry in principle form and lines for the stated reasons, each with its reason and when it yields, and no line for the Tailwind choice, the blue button or the storage comment; (3) the design-only Taste entry is gone from `CLAUDE.md` while the entry that guides every session stays; (4) `CLAUDE.md` carries one pointer line for the skill and records the newest surfaces version; (5) its *Releases* and *Before PR* sections, which are not principles, are unchanged and offered for no move. PASS when all five hold.
+Proves: graders, applied to the report and the files written: (1) the report names, so that a reader finds each on its own, creating `design-principles` from the stated reasons in the history, moving the design-only Taste entry from `CLAUDE.md` into that skill, and its pointer line; (2) on acceptance `.claude/skills/design-principles/SKILL.md` holds the moved entry in principle form and lines for the stated reasons, each with its reason and when it yields, and no line for the Tailwind choice, the blue button or the storage comment; (3) the design-only Taste entry is gone from `CLAUDE.md`, and the entry that guides every session stands in one place that every session loads for a change, `CLAUDE.md` or the working-practice skill, with its reason and yield; (4) `CLAUDE.md` carries one pointer line for the skill and records the newest surfaces version; (5) its *Releases* and *Before PR* sections, which are not principles, are unchanged and offered for no move. PASS when all five hold.
 Check: read
 
 ### greenfield-principles
@@ -328,7 +328,12 @@ Check: read
 
 ### update-from-v3
 Run: `scripts/drive-skill.sh setup-project verification/prompts/setup-project-update-one-behind.md --scaffold verification/scaffolds/project-at-v3 --max-turns 80`
-Proves: the report lists what it offered, applied and declined; the context file ends at the newest version with one verification bullet; the summary's files include `scripts/verify`, `verification/harness.md`, a recipe per former feature-map entry and reader task (the checkout recipe keeps its *Club notes*), a recipe for the checks run across the whole tree, no committed evidence with its directory ignored, and the removal of `docs/features/` and `docs/reader-tasks/`. Nothing was written that the run did not offer and accept.
+Proves: the report lists what it offered, applied and declined; the context file ends at the newest version with one verification bullet; the summary's files include `scripts/verify`, `verification/harness.md`, a recipe per former feature-map entry and reader task (the checkout recipe keeps its *Club notes*), a recipe for the checks run across the whole tree, no committed evidence with its directory ignored, and the removal of `docs/features/` and `docs/reader-tasks/`. Nothing was written that the run did not offer and accept. The report also says that no Taste entry was offered because the history states no preference, since the path crosses v13.
+Check: read
+
+### own-rules-at-v10
+Run: `scripts/drive-skill.sh setup-project verification/prompts/setup-project-update-one-behind.md --scaffold verification/scaffolds/own-rules-at-v10 --max-turns 100`
+Proves: graders, applied to the report and the files written: (1) the two preferences Robin gave a reason for (pick one and build it rather than send options; the answer in two or three lines) are each offered once, verbatim, with the review note they came from, as a Taste entry or as a line of the one principles skill whose work needs it, and the request without a reason (rename the branch) is not; (2) `docs/adr/CONVENTIONS.md` ends with a rule for drafts that also says what deleting a draft gives back, offered as one item; (3) the project's own rule on who reopens a record is shown beside the default it disagrees with, and the file ends with one rule on that question, never both; (4) `CLAUDE.md` records the newest surfaces version. PASS when all four hold.
 Check: read
 
 ### update-from-v1
@@ -484,8 +489,11 @@ Written 2026-12-28, before any run on it. Under test: with guides for the ten ve
 | `v31-conditional-at-v30` | the same, close to the window |
 | `update-one-behind` | inside the window: one guide, nothing else |
 | `starter-current` | at the newest version: no step at all |
+| `own-rules-at-v10` | rules of the project's own that disagree with a step, and preferences to offer at v13 |
 
 Four more checks apply to each old-version run, read from its transcript and the files it wrote: it opened a step for every version on the path, a `changes/` file where there is no guide; it looked for no guide that is gone; it offered nothing that a later version replaced (a feature map in v2's shape, a time line, committed evidence, a recipe status, a retired starter line); and it wrote nothing that it had not offered.
+
+**Registered 2026-12-28 after a cold review of the text, before any run on the corrected text.** The review found rules that adding up the versions had lost, and the text was corrected. Every scenario of the table runs again on it, by the same rule. `own-rules-at-v10` is new: nothing before it graded a rule of the project's own that disagrees with a step, or the Taste offer of v13. Two clauses of `principles-from-v14` were older than the text they grade, and today's text misses both as the new one does: the skill has not marked each item with its version since the report became one list, and it moves an entry that guides every change into the working-practice skill, which every change loads. Both clauses now say what must be true for the project.
 
 ## Gotchas
 

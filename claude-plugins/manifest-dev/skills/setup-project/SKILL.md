@@ -50,10 +50,10 @@ own, or when anyone asks for project-specific adjustments to what the skills do.
 A run with no person present does not treat absence as wanted or as an answer. Inference from
 existing instructions does not make an optional item wanted when no person is present. Items that
 write delegated or retained decisions, or that prepare coordination, are owner-judgment items: only
-a person's answer, or a choice the project already records, settles them, so the run flags them and
-writes nothing. Mechanical items, the steps the assignment to run this setup already covers, may
-proceed where it authorizes them. The surfaces version is not written until each flagged item has an
-answer.
+a person's answer, or a choice the project already records, settles them, so the run flags them in
+its report and leaves them unwritten. Mechanical items, the steps the assignment to run this setup
+already covers, may proceed where it authorizes them, and the run flags the rest the same way. The
+surfaces version is not written until each flagged item has an answer.
 
 ### The surfaces version
 

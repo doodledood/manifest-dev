@@ -22,7 +22,9 @@ import re
 import subprocess
 from pathlib import Path
 
-from tests.prose import flat
+import pytest
+
+from tests.prose import flat, section
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SKILLS = REPO_ROOT / "claude-plugins" / "manifest-dev" / "skills"
@@ -524,6 +526,60 @@ def test_setup_project_follows_every_step_from_the_recorded_version_on() -> None
     update = flat((SETUP / "UPDATE.md").read_text("utf-8"))
     assert "An item a later version replaces is not offered" in update
     assert "for an older one its `changes/` file, which is then the guide" in update
+
+
+# The deleted guides repeated these rules one by one, so nothing else holds them now.
+@pytest.mark.parametrize(
+    "rule",
+    [
+        "**Offer each thing once, as it stands today.**",
+        "an item two files name is offered once in its newest form",
+        "Offer what adds to or changes the project's files, and whatever a `changes/` file says is offered",
+        "A change that every principles skill takes in the same way is one offer for all of them",
+        "a change to a conventions file, which goes before any item that writes records or North Star lines under it",
+        "Find the recipes, settings and evidence through the project's own tool, never by assuming the default paths",
+        "add the missing rule to it, beside the nearest rule where it has no matching section",
+        "show both, and keep the project's unless the person picks the default",
+        "declining it changes what the project's files tell other tools and people, not what these skills do",
+        "**Never offer a starter line that a later version retires.**",
+        "moves only where the project keeps both skills, and leaves no second copy",
+    ],
+)
+def test_adding_up_the_versions_keeps_each_rule_the_guides_repeated(rule: str) -> None:
+    update = (SETUP / "UPDATE.md").read_text("utf-8")
+    assert rule in flat(section(update, "Adding up the versions"))
+
+
+# What only a deleted guide said and a project still needs, in the file of the version it gives.
+@pytest.mark.parametrize(
+    ("version", "sentence"),
+    [
+        (9, "Only what the owner rules, or a trusted delegation covers, is written"),
+        (13, "A project set up at an earlier version is offered this once"),
+        (13, "this offer is all that the version gives a project"),
+        (14, "offer the rule together with this addition, as one item"),
+        (14, "the person decides whether it gets its earlier Status back"),
+        (
+            29,
+            "a record with no `Decided by` now counts as a person's, and never adds the field itself",
+        ),
+        (
+            37,
+            "Where they state no bar for raising a held record, the example has nothing to sit in",
+        ),
+        (43, "where a reviewer that checks only design reads only that file"),
+    ],
+)
+def test_a_moved_sentence_stays_in_its_versions_file(
+    version: int, sentence: str
+) -> None:
+    assert sentence in flat((CHANGES_DIR / f"v{version}.md").read_text("utf-8"))
+
+
+def test_an_unattended_setup_reports_what_it_leaves_unwritten() -> None:
+    skill = flat((SKILLS / "setup-project" / "SKILL.md").read_text("utf-8"))
+    assert "so the run flags them in its report and leaves them unwritten" in skill
+    assert "and the run flags the rest the same way" in skill
 
 
 # A project whose ADR conventions never had the draft rule had nowhere to put v14's

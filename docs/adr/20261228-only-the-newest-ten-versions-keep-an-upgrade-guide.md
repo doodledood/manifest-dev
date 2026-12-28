@@ -24,13 +24,16 @@ difference, and leaving a project's own words alone.
 
 ## Decision
 - **The ten versions before the newest keep a guide.** A new version adds one and deletes the oldest.
-- **An older version's step is its `changes/` file.** That file is written once per version anyway and
-  the digest test keeps it, so an old project still has one step per version and skips none.
+- **An older version's step is its `changes/` file.** That file is written once per version anyway, so an
+  old project still has one step per version and skips none.
 - **What only a guide said moved before the guide went.** A sentence a project still needs is in the
   `changes/` file of the version it belongs to. The rules that every guide repeated are stated once, in
   `UPDATE.md` → *Adding up the versions*. What a later version replaced is gone.
-- **No milestone guide is kept.** Each deleted guide was read for something that a `changes/` file could
-  not carry, and none was found. The two guides that follow a project's shape instead of its version,
+- **No milestone guide is kept.** Each deleted guide was read, by its remover and again by a fresh reader,
+  for something that a `changes/` file could not carry, and none was found. The fresh reader did find
+  conditions that had been left behind: the draft rule offered with its v14 addition, the one-time Taste
+  offer, a project's own rule that differs from the item, one offer for all principles skills, and what
+  declining does. They were put back. The two guides that follow a project's shape instead of its version,
   the move into the harness and the North Star reshape, stay and load by that shape as before.
 - **The audit of the whole setup is unchanged** and runs whatever version is recorded, so it finds
   what a step for an old version would miss.
@@ -61,7 +64,8 @@ partly — `tests/test_setup_project_versions.py`
 (`test_the_newest_versions_keep_a_guide_each_covering_only_the_next`,
 `test_no_setup_text_names_a_version_guide_that_is_gone`,
 `test_setup_project_follows_every_step_from_the_recorded_version_on`) holds the window and the way
-through it. Whether a sentence only the oldest guide held was worth moving stays judgment.
+through it, `test_adding_up_the_versions_keeps_each_rule_the_guides_repeated` the general rules, and
+`test_a_moved_sentence_stays_in_its_versions_file` the sentences that moved. Whether a sentence only the oldest guide held was worth moving stays judgment.
 
 ## Source
 - https://github.com/doodledood/manifest-dev/issues/590, with the user's rulings on the audit behind it
