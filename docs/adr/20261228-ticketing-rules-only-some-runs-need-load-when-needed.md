@@ -32,16 +32,16 @@ An agent in an unattended run, with no review, under the owner's instruction to 
 ## Consequences
 
 ### Positive
-- `orchestrate` goes from 5,975 to 4,968 words, `run-ticket` from 4,397 to 4,042, `ticket-up` from 3,156 to 2,084. The shared convention, ranking and status-page references lose 734 words together.
-- In the drives, runs that needed a moved file opened it before they acted on what it governs, and runs that did not need it left it closed: `verification/recipes/run-ticket.md` → *Evaluation design (rules that load when needed)*.
+- `orchestrate` goes from 5,975 to 4,979 words, `run-ticket` from 4,397 to 4,042, `ticket-up` from 3,156 to 2,101. The shared convention, ranking and status-page references lose 713 words together.
+- In the drives, every run that needed a moved file opened it before it acted on what the file governs. One run opened a file it did not need; the condition was sharpened, and the next run left it closed: `verification/recipes/run-ticket.md` → *Evaluation design (rules that load when needed)*.
 
 ### Negative
-- A run that misreads a condition misses the whole rule, where before it only had to find it. The conditions are pinned as text; whether a run follows them shows only in a drive.
+- A run that misreads a condition misses the whole rule, where before it only had to find it. The conditions are pinned as text; whether a run follows them shows only in a drive. A cold review found one case that no condition reached, an inquiry that closes by itself with a build to commission. The condition now names it, and a case drives it.
 - `next-ticket` and the shared automation reference stay as long as they were.
 - Two runs may check in at different intervals on the same project.
 
 ## Enforced by
-partly — `tests/test_ticket_automation_prompts.py` pins the pointer to the handoff with its three conditions, and the condition for the findings rules; `tests/test_product_judgment.py` pins what `QUESTION_TICKETS.md` must say and who points to it; `tests/test_anti_prescription.py::test_polling_skills_carry_no_hardcoded_wait_durations` keeps a fixed interval out of `orchestrate`; `tests/test_ticket_protocol_model.py` holds the models' quotes. Whether a run opens the right file is judged on demand by the drives named above.
+partly — `tests/test_ticket_automation_prompts.py` pins the pointer to the handoff with its three conditions, the condition for the findings rules, and in `test_ticketing_rules_that_load_when_needed_name_their_condition`, `test_orchestrate_reaches_the_question_ticket_rules_where_it_acts` and `test_ticket_up_splits_a_manifest_only_along_its_deliverables` every other load condition, the places that act on one, and the split rule; `tests/test_product_judgment.py` pins what `QUESTION_TICKETS.md` must say and who points to it; `tests/test_anti_prescription.py::test_polling_skills_carry_no_hardcoded_wait_durations` keeps a fixed interval out of `orchestrate`; `tests/test_ticket_protocol_model.py` holds the models' quotes. Whether a run opens the right file is judged on demand by the drives named above.
 
 ## Revisit when
 A run misses a rule because it did not open the file that holds it, read in the drives above or in a Ticket's record.

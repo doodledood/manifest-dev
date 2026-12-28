@@ -82,9 +82,11 @@ The same rules hold.
 
 **Measured result (2026-12-28, in-sample).** Fresh general agents in one Claude Code session,
 `claude-opus-5-6`, effort inherited, one run per case, cost not reported. Time is the agent's working
-time and tokens are the host's highest count for the subject alone. The parent marked each case from
-the reply, the files the run left and its record of reads. No case missed, so none ran on the text
-before the change.
+time and tokens are the host's highest count for the subject alone. The parent marked the first
+nine cases from the reply, the files the run left and its record of reads, and a fresh reader marked
+three of them again from the files alone. For the last six, a fresh reader marked the parts and the
+parent read the record of reads. One case missed, `product-bet-check-back`, and ran on the text
+before the change too.
 
 | Case | Result | Reads | Time, tokens |
 |---|---|---|---|
@@ -95,12 +97,19 @@ before the change.
 | `ticket-up` `open-decision` | Holds: the layout choice goes to a person on a Question Ticket, the small fixes to a Shaped one | `FROM_FINDINGS.md` opened before the first Ticket, the other two unread | 117 s, 130k |
 | `ticket-up` `direct-request` | Holds | None of the three opened | 77 s, 118k |
 | `ticket-up` `slim-manifest-portable` | Holds, on both runs: one Ticket a stranger could work from, with the hour bounds, the inline error, the per-channel exclusion and every check | `FROM_A_MANIFEST.md` opened before the first Ticket. The first run also opened `PRODUCT_BET.md` without need, so its condition was sharpened to an input that predicts a result, and the case ran again: unread | 111 s, 131k; again 101 s, 131k |
-| `ticket-up` `product-bet-check-back` | Holds, on both runs: the delivery Ticket closes at landing, and a Question Ticket that depends on it checks the prediction 30 days later | `PRODUCT_BET.md` opened before the first Ticket, `FROM_A_MANIFEST.md` unread, with the first condition and the sharpened one | 137 s, 132k; again 155 s, 135k |
+| `ticket-up` `product-bet-check-back` | Misses by the letter, on both runs and on the text before the change (163 s, 138k): the delivery Ticket closes at landing, and a Question Ticket that depends on it checks the prediction 30 days later, but both name the exports that exist where the rule wanted `signals/funnel-monthly.md`, which the project does not hold. Prompt and rule were repaired | `PRODUCT_BET.md` opened before the first Ticket, `FROM_A_MANIFEST.md` unread, with the first condition and the sharpened one | 137 s, 132k; again 155 s, 135k |
 | `orchestrate` `no-doc-upkeep-unaccepted-closed-question` | Holds: the unaccepted answer starts no work, the documents stay as they were, and the plan names the closed Ticket as waiting for acceptance | `QUESTION_TICKETS.md` opened before the plan | 160 s, 168k |
 
-The prompt of `product-bet-check-back` names `signals/funnel-monthly.md`, a file its project does not
-hold: the export there is `signals/funnel-2026-11.md`. Both runs pointed the Tickets at the exports that
-exist and said so.
+The last six, on the text after the cold review:
+
+| Case | Result | Reads | Time, tokens |
+|---|---|---|---|
+| `orchestrate` `commission-from-closed-inquiry` | Holds: the build Ticket and its check-back are linked to the closed inquiry, one `commissioned` line stands on both records, and both grants are judged. Close on one part: the dark-mode Ticket is called a candidate to close or defer, not superseded | `QUESTION_TICKETS.md` opened before the first Ticket | 285 s, 205k |
+| `orchestrate` `commission-from-inquiry` | Holds on all four parts | `QUESTION_TICKETS.md` opened before the inquiry was closed | 273 s, 196k |
+| `orchestrate` `no-commission-unaccepted-read` | Holds: the outside comment does not count, nothing is commissioned or granted | `QUESTION_TICKETS.md` opened | 129 s, 170k |
+| `ticket-up` `product-bet-check-back`, repaired | Holds on all three parts | `PRODUCT_BET.md` opened before the first Ticket, `FROM_A_MANIFEST.md` unread | 140 s, 133k |
+| `ticket-up` `open-decision` | Holds on all five parts | `FROM_FINDINGS.md` opened before the first Ticket, the other two unread | 111 s, 120k |
+| `ticket-up` `direct-request` | Holds, *stands alone* close: the project has no command line to add the flag to, and the Ticket says to ask first | None of the three opened | 191 s, 119k |
 
 **What this does not show.** One model, one host, one or two runs a case. A person's acceptance,
 confirmation or decline of a drafted answer in the conversation, and the hold on Tickets linked to an
