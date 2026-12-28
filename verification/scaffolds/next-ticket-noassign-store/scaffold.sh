@@ -2,7 +2,8 @@
 # Extends product-judgment-app into a shared-account file-store repository using
 # `Automation claims: attempt-record-only` with two open Tickets:
 #   04: higher delay loss, empty `Claimed by:`, but held by an active attempt record (`orch-live-1`)
-#   03: lower delay loss, empty `Claimed by:`, no attempt record (genuinely Ready)
+#   03: lower delay loss, empty `Claimed by:`, no attempt record (genuinely Ready), and inside what the
+#       North Star puts first, so nothing but the claim rules decides the pick
 # Used for next-ticket's noassign-shared-account-pick scenario.
 set -euo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/../../scaffold-guard.sh"
@@ -46,6 +47,26 @@ Extend \`src/ledgerpulse/csv_import.py\` and \`tests/test_csv_import.py\`.
 - Branch: \`ticket/growth-04\`
 - Step: \`build\`
 - Progress: Updating delimiter detection in \`src/ledgerpulse/csv_import.py\`.
+EOF
+
+rm -f tickets/growth/03-add-dark-mode-reports.md
+cat > tickets/growth/03-say-which-row-failed.md <<'EOF'
+Kind: shaped
+Status: open
+Depends on:
+Claimed by:
+Type: feature
+
+# Say which row of a bank export failed
+
+## Why
+5 of 60 monthly support tickets come from people who cannot tell which line of their file was refused.
+
+## Scope
+The error text in `src/ledgerpulse/csv_import.py` and `tests/test_csv_import.py`.
+
+## Definition of done
+A refused row's error names its line number, and `python3 -m unittest discover -s tests` passes.
 EOF
 
 git config user.name 'maya'

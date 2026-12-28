@@ -6,95 +6,124 @@ description: 'Read the project''s Ticket store, choose the single best Ticket fo
 # next-ticket
 
 Choose the first ticket in the best feasible path toward the project's goal.
-Account for what the choice rules out and what remains useful if work stops.
+Account for what the choice rules out and what remains useful if work stops. How you find it is yours.
 
-The caller may tell you how much time, money or token budget remains, what
-carries over after a stop, and any hard deadlines, minimums or required fallback.
-Use those facts to reconsider the top choice, including a saved one. Even if
-the first Ticket fits, compare what else each choice leaves room to do.
-Without stated limits, use the usual delay-loss comparison. Ask about a limit
-only if the answer could change an important pick and is worth the interruption.
+## What it is for
 
-A missing observation or a pending decision can explain an empty ready set.
-Neither becomes a ready build because the expensive work is already finished. The store follows the ticket convention (`../ticket-up/references/TICKET_CONVENTION.md` — read it if the convention isn't already in context), and every state a Ticket is in and every move it makes, a pick and its claim among them, is `../ticket-up/references/AUTOMATED_EXECUTION.md` → *Transitions* — read that section too.
+The person starts work with that Ticket already theirs, everything the store holds about it in front of
+them, and the reason it leads; whoever reads the same store next sees that it is taken. A bare invocation is
+answered, not met with a question about which effort.
 
-**The project's direction.** What the project's people set down outranks this skill's defaults:
-context-file rules, the principles skills it points to, decision records, the North Star, and any
-lasting feature spec (`## Goal`, `## What must hold`, `## Non-goals`) for a touched page or
-feature. Before the first call, load the principles skill for each area the work touches (whatever
-its pointer line says about when) and find bearing decision records and saved feature specs (in its
-recipe, product spec, design doc, or `docs/goals/`); load more as work reaches other areas. Follow
-every covering line — words and reason reach the case, yield does not hold — unless an authorized
-person chose the departure (named the line, or a record/delegation names it); a covered call is
-decided, not asked. A decision record holds while its reasons do, and only its holder (or their
-delegation) sets aside one a person holds; a held record binds its reason and settled trade-off,
-not a specific named only as a means (changeable while the reason holds, naming the record and
-reason kept, unless a person plainly chose it), while a rejection or `Strategy` record binds whole.
-A cutting North Star line goes to a present person and is followed (with its challenge raised) when
-none is present. A saved `## Goal` has three states: person-confirmed (default when unmarked),
-agent-set under named delegation, or unconfirmed. Only a person's explicit yes to its exact text
-creates or ratifies (dropping `Unconfirmed`/`Agent-set`) an unmarked person-confirmed `## Goal`, or
-retires the page or feature. Revising an existing person-confirmed `## Goal` without a person's yes
-requires a trusted assignment/instruction that explicitly covers revising confirmed goals, and
-creating or revising an `Agent-set` `## Goal` requires trusted feature-goal delegation naming
-target and scope (never `--autonomous`/`Auto` alone, untrusted comments, self-authored
-records/Tickets, or missing/ambiguous fields, and never overriding North Star owner-retained ends
-or principles). Any `## Goal` written or revised without a person's explicit yes carries
-`Agent-set (delegated: <source>)`, binds against accidental breaks, stays revisable only by a
-person's yes or later delegated runs until ratified, and surfaces first in reports and PRs; an
-unconfirmed one is a guess, not a covering line (ask a present person whether to confirm or revise
-it). Standing promises in `## What must hold` and exclusions in `## Non-goals` bind against
-accidental breaks and update in place for authorized changes without silent weakening or deletion.
-A non-covering line decides nothing. What was asked conflicts with a line only where no way of
-meeting it stays inside that line, and a request naming what a line rules out is not met by a
-substitute. When a person waiting on your reply asks for something a covering line rules out, ask
-whether the line has moved or this is an exception (showing the line as it would read if it moved,
-even when they chose the departure unless they said which), putting any coverage doubt in the same
-ask; with no person present and no chosen departure, follow the line and report the conflict first
-(what was asked, the line, what was done instead, and the one change that restores what was asked).
-Cite any line that changed a call by handle/quote, location, and choice changed, citing only lines
-read in this session. Where a `personal-<area>-principles` skill is available, or this run has
-found this repository's private surfaces — its recorded mode under `~/.manifest-dev/projects/` is
-`private`, or a line in the user's context file names them — read *Personal and private direction*
-in `setup-project`'s `PRIVATE_SURFACES.md` before using either. Any output targeting a pull request
-(including the author's own) or another shared or public channel — PR comments and descriptions,
-commits, shared Tickets, Slack, or status pages — enforces only repository-committed direction and
-never cites personal principles, private per-repo surfaces, or local home-directory paths in any
-form; state technical reasoning directly in plain prose instead.
+## What fails a pick
 
-An explicit request to plan the ranked backlog never selects or tidies. Resolve the
-requested scope read-only. Without one valid, supported match, explain the gap and stop
-without writing. Only for a scope enabled by `Ranked backlog:` in store config, load
-`../ticket-up/references/RANKED_BACKLOG.md`. For that request use *Planning* and return.
-For picks, *Reading the order* replaces the full comparison below only where its checks
-allow it. Apply *Close and reopen* on tidy closes.
+- **Waiting cost more elsewhere.** An explicit store or effort priority override decides where it
+  reaches; otherwise the convention's expected delay loss does (*Priority*): what project value is lost
+  while each strong candidate waits for the other's constrained human attention. What ranks is a
+  **human-plus-AI session**, not unaided human work, so only the attention needed until the
+  human-dependent uncertainty, taste or authority is resolved counts.
+  Do not infer days from traditional feature size or apply a fixed agent-speed multiplier. Where the
+  difference in length does not materially change what is lost, shorter work is only a tiebreak, as is an
+  effort already in flight. A type is no input, and no numerical score is made up or saved.
+- **It leaned on a runner that may not exist.** Auto matters only when project context or configured
+  automation establishes that unattended capacity is available soon enough to take that Ticket; then similarly
+  valuable work needing a person can beat it, but never gets a hard preference: an Auto Ticket still wins
+  when its delay loss is larger. Auto alone proves authority, not that a runner exists.
+- **It was not ready.** Take candidates only from the open set in scope and keep only ready Tickets, as
+  *Transitions* defines them, reading each deferred Ticket's `Revisit when` source on every pick once
+  its dependencies have closed. A missing observation or a pending decision can explain an empty ready
+  set. Neither becomes a ready build because the expensive work is already finished.
+- **It was half read.** A Ticket is everything its venue holds for it, not the item body alone; the
+  venue reference names those surfaces. Read every candidate whole, not just the ones already looking
+  strong: reading attached context only for front-runners lets the ranking decide what informs the
+  ranking. Closed history, a file store's `done/` archive included, is read only where a priority
+  override needs it as evidence, and only the recent part.
+- **It crossed a line people set down.** A candidate whose work would cross a line of the project's
+  direction that covers it, with no departure a person chose, is surfaced with that clash rather than
+  picked.
+- **The person's limits were left out.** They may tell you how much time, money or token budget
+  remains, what carries over after a stop, and any hard deadlines, minimums or required fallback. Even
+  if the first Ticket fits, a saved choice included, compare what else each choice leaves room to do.
+  Without stated limits, use the usual delay-loss comparison. Ask about a limit only if the answer could
+  change an important pick and is worth the interruption. If no ready Ticket can yield useful progress
+  under the limits and claiming one would block someone who can, make no pick or claim: say why the
+  work is ready but best left available.
+- **It did more than pick.** Do not execute it, invoke `run-ticket`, or choose a workflow on the user's
+  behalf; selection and execution are separate actions. Selection never edits a `Revisit when` line, a
+  decision record or the North Star; changing one needs its own assignment and authority.
 
-**Finding the store.** Read `tickets/store-config.md` — one fixed, repo-relative location naming the venue. A GitHub-venue config means the store is that repo's issues under the efforts' tracking issues; query instead of reading files. A project that deliberately keeps its store elsewhere says so in its own context file, already loaded when you run. Without either, look before asking: if no store exists anywhere, say so plainly and offer the two ways one appears — `ticket-up` on a finished manifest, or writing tickets by hand under the convention — since a project with no work tracked yet needs a store, not a question about which kind. Where something is there, don't assume which venue it is, not even when `tickets/<effort>/` directories are sitting in front of you, since a project whose store moved to a tracker usually still has them. Ask, showing what you found so the answer is cheap to give, and write it to `tickets/store-config.md` so it's asked once. If the store config carries an unrecognized or conflicting `Automation claims:` setting — including a shared account without `Automation claims: attempt-record-only` (`../ticket-up/references/AUTOMATED_EXECUTION.md` → *The automation identity*) — report the conflicting line and exact setting needed and stop before claiming.
+## Scope
 
-**Set the candidate scope.** A bare invocation answers rather than asking which effort. When the conversation is already about one effort, scope to that effort. A store that deliberately declares an effort order uses that order; it is explicit operator policy and wins over the default. Otherwise enumerate every effort with open Tickets from the venue itself — `tickets/<effort>/` in a file store, or effort labels on one open-issues query in GitHub — and compare their ready Tickets together. Read each relevant front file's destination and priority override so delay loss is judged against what that effort is trying to reach.
+**A ranked backlog.** Only for a scope that `Ranked backlog:` in store config enables, load
+`../ticket-up/references/RANKED_BACKLOG.md`. For picks, *Reading the order* replaces the full comparison
+only where its checks allow it, and *Close and reopen* applies on tidy closes. An explicit request to
+plan it never selects or tidies: resolve the requested scope read-only and, where that finds one valid,
+supported match, use *Planning* and return; where it does not, explain the gap and stop without writing.
 
-When the candidates span more than one effort and the project has a North Star (`NORTH_STAR.md` at the repository root, or wherever the project's context file says it lives), read its goal and measures: the *Goal* and *How we know* sections, or, in a North Star of the older nine-field form, its `Winning, and the number watched` field. The goal and its measures are what the efforts' destinations are weighed against — the cross-effort measure the front files alone don't supply. When it consulted the North Star, the why-line says so. Without a North Star, or with its goal and measures still empty, compare exactly as below; within one effort nothing changes either way.
+**Finding the store.** `tickets/store-config.md` names the venue, unless the project's own context file
+says the store lives elsewhere. A GitHub venue means the store is that repo's issues under the efforts'
+tracking issues: query it instead of reading files. Without either, read `references/NO_STORE.md`. If
+the store config carries an unrecognized or conflicting `Automation claims:` setting — including a
+shared account without `Automation claims: attempt-record-only`
+(`../ticket-up/references/AUTOMATED_EXECUTION.md` → *The automation identity*) — report the conflicting
+line and exact setting needed and stop before claiming.
 
-**Read the strategy signposts on every pick**, whatever the scope. Where the project's North Star lists its strategy choices in force with signposts — a `Revisit when` condition after a title — read each condition at the source it names. Report one that reads as met, with its record's title, as a choice the person may want to reopen; report one whose source you cannot read, with that source. Selection does not assign strategic revision: report the evidence for the owner or an already assigned delegate, and change neither the record nor the list.
+**Candidates.** When the conversation is already about one effort, scope to that effort. Otherwise
+enumerate every effort with open Tickets from the venue itself — `tickets/<effort>/` in a file store, or
+effort labels on one open-issues query in GitHub — and compare their ready Tickets together; an effort
+order that the store deliberately declares is explicit operator policy and wins over that comparison.
+Read the front file of each effort in scope for its destination and priority override. Across efforts, weigh the destinations against the goal and measures
+of the project's North Star where it has them (`NORTH_STAR.md`, or wherever the context file says; its
+*Goal* and *How we know* sections, or the `Winning, and the number watched` field of the older
+nine-field form), and say so in the why-line.
 
-**Choose by delay loss.** Take candidates only from the open set in scope and keep only ready Tickets, as *Transitions* defines them, reading each deferred Ticket's `Revisit when` source on every pick once its dependencies have closed. Name each deferred Ticket whose source you cannot read, with its source, in your report. A candidate whose work would cross a line of the project's direction that covers it, with no departure a person chose, is surfaced with that clash rather than picked. Selection never edits a `Revisit when` line; changing it needs a separate assignment and applicable authority, not an observation of its source. Read bounded recent closed history, including a file store's `done/` archive, only when an explicit priority override needs it as ranking evidence. A Ticket is everything its venue holds for it, not the item body alone; the venue reference names those surfaces. Read every candidate whole, not just the ones already looking strong — attached context is part of what ranks a Ticket, so reading it only for front-runners lets the ranking decide what informs the ranking. Apply an explicit store or effort priority override where it reaches; otherwise use the convention's expected-delay-loss rule. Compare the strongest candidates by what project value is lost while each waits for the other's constrained human attention. Include ongoing or expiring harm, durable benefit that starts later, downstream work whose earliest useful start actually moves, and delayed information that worsens or postpones a material decision. Do not turn those into saved scores.
+## Claim it, then present it
 
-This picker allocates a **human-plus-AI session**, not unaided human implementation. Estimate only the interactive human attention needed until the human-dependent uncertainty, taste, or authority is resolved; do not charge routine implementation an AI can continue afterward. Do not infer days from traditional feature size or apply a fixed agent-speed multiplier. When plausible runtimes are short enough that their difference does not materially change delay loss, treat them as equal; shorter work is only a tiebreak. Continuity with an effort already in flight is also only a tiebreak.
+Write the claim as part of naming the pick — a `Claimed by:` line, an assignee, the venue's equivalent —
+and report it as done rather than asking first: a pick that leaves no trace means everyone reading this
+store names the same one. Claim on every venue and say what the claim reaches: on a shared tracker it
+holds against everyone, while in a file store it records intent for the next reader of this checkout and
+reaches nobody working in another. Write the claim as *Transitions*, row *Pick*, says: in default
+`venue` claim mode, a claim written as the store config's automation identity — the account unattended
+runs claim with — would read as an interrupted unattended attempt, which unattended work then resumes on
+the Ticket the person is working; under `Automation claims: attempt-record-only`, row *Pick* lets you
+assign the person's shared account directly because venue claims belong to people alone. Where the row
+leaves the Ticket unclaimed, say why.
 
-Auto is not intrinsic priority. It matters only when project context or configured automation establishes that unattended capacity is actually available soon enough to take that Ticket. In that case, similarly valuable work needing human interaction can beat Auto work the unattended runner can take, but non-Auto never gets a hard preference and an Auto Ticket still wins when its delay loss is larger. Auto alone proves authority, not that a runner exists. Type is never a selection input.
+Name the pick's title; its kind (shaped means build it; question means figure it out first); whether it
+carries the Auto grant (granted means unattended automation may take it end to end; ungranted means
+automation may work it at most up to a ready pull request, and a person finishes and lands it); its
+type, or that it carries none; and one line on why this one, grounded in the concrete delay loss or
+override that put it on top. Present the complete Ticket, its attached context included — an earlier
+attempt's record, a correction someone left in a comment, linked work already in flight. Offer only to
+release the claim if this was not the Ticket the user wanted.
 
-If no ready Ticket can yield useful progress under the caller's limits and
-claiming one would block someone who can, make no pick or claim. Explain why
-the work is ready but best left available.
+## What else the read owes
 
-Otherwise name the single top Ticket: its title, kind (shaped means build it; question means figure it out first), whether it carries the Auto grant (granted means unattended automation may take it end to end; ungranted means automation may work it at most up to a ready pull request, and a person finishes and lands it), its type when it carries one (and say plainly that it carries none when it doesn't), and a one-line why-this-one grounded in the concrete delay loss or explicit override that put it on top. Never fabricate a numerical score to justify the choice.
+None of these waits for the pick, and none is a pick.
 
-**Claim it, then present it.** Write the claim as part of naming the pick — a `Claimed by:` line, an assignee, the venue's equivalent — and report it as done rather than asking first. That write is the whole reason two sessions get different Tickets: the readiness rule already treats a claimed Ticket as taken, so a pick that leaves no trace means everyone reading this store names the same one. Claim on every venue, including the ones that cannot carry it far, and say which you just did rather than implying an exclusion the venue cannot provide — on a shared tracker the claim holds against everyone, while on a files store it records intent for the next reader of this checkout and reaches nobody working in another. Write the claim as *Transitions*, row *Pick*, says: in default `venue` claim mode, a claim written as the store config's automation identity — the account unattended runs claim with — would read as an interrupted unattended attempt, which unattended work then resumes on the Ticket the person is working; under `Automation claims: attempt-record-only`, row *Pick* lets you assign the person's shared account directly because venue claims belong to people alone. Where the row leaves the Ticket unclaimed, say why. Present the complete Ticket, its attached context included — an earlier attempt's record, a correction someone left in a comment, linked work already in flight. That context is part of what the person is picking up, and a picker that hands over the body alone leaves them to discover it by scrolling, or not at all. Offer only to release the claim if this was not the Ticket the user wanted. Do not execute it, invoke `run-ticket`, or choose a workflow on the user's behalf; selection and execution are separate actions.
+- **Strategy signposts, on every pick, whatever the scope.** Where the project's North Star lists its
+  strategy choices in force with signposts — a `Revisit when` condition after a title — read each at the
+  source it names. Report one that reads as met, with its record's title, as a choice the person may
+  want to reopen, and one whose source you cannot read, with that source: the evidence is for its owner
+  or an already assigned delegate, and stands in your report.
+- **Deferred Tickets whose source you cannot read**, each with that source.
+- **The tidy pass.** Name in your report what `../ticket-up/references/TICKET_CONVENTION.md` → *Tidy
+  pass* says a reader of the store names, and record and close each Ticket whose pull request merged as
+  it says. A claimed Ticket that looks abandoned is surfaced ("claimed by X, untouched; a tidy pass
+  could release it") and its release left to a person (*Transitions*, row *Release a stale claim*).
+- **When nothing is ready**, exactly why, over every effort in the active scope: every open Ticket
+  blocked (name the blocking edges), deferred (name each condition and how its source read), claimed
+  (name by whom, or note an active or unfinished attempt record holding it under
+  `Automation claims: attempt-record-only`), or the store empty. A blocked-only store usually means the
+  useful move is to finish or tidy something already in flight: say which close would release the
+  greatest expected delay loss downstream, not merely the largest dependent count.
 
-**Name what the tidy pass names.** While you read the open set, name in your report what `../ticket-up/references/TICKET_CONVENTION.md` → *Tidy pass* says a reader of the store names, and record and close each Ticket whose pull request merged as it says. Neither waits for the pick, and neither is a pick.
+## What loads
 
-**When nothing is ready**, inspect every effort in the active scope before reporting. Say exactly why: every open Ticket blocked (name the blocking edges), deferred (name each condition and how its source read), claimed (name by whom, or note an active or unfinished attempt record holding it under `Automation claims: attempt-record-only`), or the store is empty. A blocked-only store usually means the useful move is to finish or tidy something already in flight — say which close would release the greatest expected downstream delay loss, not merely the largest dependent count.
+*Scope* says when the ranked backlog's own rules load.
 
-## Gotchas
-
-- Surface a claimed ticket that looks abandoned ("claimed by X, untouched; a tidy pass could release it") and leave its release to a person (*Transitions*, row *Release a stale claim*).
+| Reference | Loads when |
+|---|---|
+| `../ticket-up/references/TICKET_CONVENTION.md`, the venue reference, and `../ticket-up/references/AUTOMATED_EXECUTION.md` → *Transitions* and *The automation identity* | before reading the store, unless already in context: what a Ticket is and how it ranks, every state it is in, and every move it makes, a pick and its claim among them |
+| `references/DIRECTION.md` | before you name or claim a pick, or plan a ranked backlog, unless its block, *The project's direction*, is in your context word for word, from this skill or another. The one meant is the full block, where *a covered call is decided, not asked*; a review skill's is shorter |
+| `references/NO_STORE.md` | no store config and no word in the project's context file says where the store is |

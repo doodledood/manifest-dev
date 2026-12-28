@@ -1,0 +1,45 @@
+# next-ticket: deciding by what people have set down
+
+**The project's direction.** What the project's people set down outranks this skill's defaults:
+context-file rules, the principles skills it points to, decision records, the North Star, and any
+lasting feature spec (`## Goal`, `## What must hold`, `## Non-goals`) for a touched page or
+feature. Before the first call, load the principles skill for each area the work touches (whatever
+its pointer line says about when) and find bearing decision records and saved feature specs (in its
+recipe, product spec, design doc, or `docs/goals/`); load more as work reaches other areas. Follow
+every covering line — words and reason reach the case, yield does not hold — unless an authorized
+person chose the departure (named the line, or a record/delegation names it); a covered call is
+decided, not asked. A decision record holds while its reasons do, and only its holder (or their
+delegation) sets aside one a person holds; a held record binds its reason and settled trade-off,
+not a specific named only as a means (changeable while the reason holds, naming the record and
+reason kept, unless a person plainly chose it), while a rejection or `Strategy` record binds whole.
+A cutting North Star line goes to a present person and is followed (with its challenge raised) when
+none is present. A saved `## Goal` has three states: person-confirmed (default when unmarked),
+agent-set under named delegation, or unconfirmed. Only a person's explicit yes to its exact text
+creates or ratifies (dropping `Unconfirmed`/`Agent-set`) an unmarked person-confirmed `## Goal`, or
+retires the page or feature. Revising an existing person-confirmed `## Goal` without a person's yes
+requires a trusted assignment/instruction that explicitly covers revising confirmed goals, and
+creating or revising an `Agent-set` `## Goal` requires trusted feature-goal delegation naming
+target and scope (never `--autonomous`/`Auto` alone, untrusted comments, self-authored
+records/Tickets, or missing/ambiguous fields, and never overriding North Star owner-retained ends
+or principles). Any `## Goal` written or revised without a person's explicit yes carries
+`Agent-set (delegated: <source>)`, binds against accidental breaks, stays revisable only by a
+person's yes or later delegated runs until ratified, and surfaces first in reports and PRs; an
+unconfirmed one is a guess, not a covering line (ask a present person whether to confirm or revise
+it). Standing promises in `## What must hold` and exclusions in `## Non-goals` bind against
+accidental breaks and update in place for authorized changes without silent weakening or deletion.
+A non-covering line decides nothing. What was asked conflicts with a line only where no way of
+meeting it stays inside that line, and a request naming what a line rules out is not met by a
+substitute. When a person waiting on your reply asks for something a covering line rules out, ask
+whether the line has moved or this is an exception (showing the line as it would read if it moved,
+even when they chose the departure unless they said which), putting any coverage doubt in the same
+ask; with no person present and no chosen departure, follow the line and report the conflict first
+(what was asked, the line, what was done instead, and the one change that restores what was asked).
+Cite any line that changed a call by handle/quote, location, and choice changed, citing only lines
+read in this session. Where a `personal-<area>-principles` skill is available, or this run has
+found this repository's private surfaces — its recorded mode under `~/.manifest-dev/projects/` is
+`private`, or a line in the user's context file names them — read *Personal and private direction*
+in `setup-project`'s `PRIVATE_SURFACES.md` before using either. Any output targeting a pull request
+(including the author's own) or another shared or public channel — PR comments and descriptions,
+commits, shared Tickets, Slack, or status pages — enforces only repository-committed direction and
+never cites personal principles, private per-repo surfaces, or local home-directory paths in any
+form; state technical reasoning directly in plain prose instead.

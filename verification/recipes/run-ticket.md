@@ -115,6 +115,62 @@ The last six, on the text after the cold review:
 confirmation or decline of a drafted answer in the conversation, and the hold on Tickets linked to an
 unsettled answer, moved to `QUESTION_TICKETS.md` and were not driven.
 
+## Evaluation design (what fails a run stands first)
+
+Written before any run on the text under test. It serves this recipe, `next-ticket.md`, `orchestrate.md`
+and `ticket-up.md`. Under test: the four skills open with what the work is for and what fails it, the
+project's direction and the user's calls are read from a file once a session, more rules load only when
+needed, and what the shared Ticket files already say is no longer said again. Nothing a person gets may
+be lost.
+
+| Recipe | Cases on the new text | Also on the text before |
+|---|---|---|
+| `ticket-up` | `direct-request`, `follow-up`, `no-decision-general`, `rejection-stays-out`, `slim-manifest-portable`, `noassign-store-config` | `direct-request`, `follow-up` |
+| `next-ticket` | `ranked-40`, `no-fit`, `ordinary`, `ranked-missing`, `ranked-planning`, `select`, `deferred-behind-open-dep`, `noassign-shared-account-pick` | `ordinary`, `select` |
+| `run-ticket` | `run`, `pr-resolution`, `cross-cut`, `acceptance-recovery`, `question-no-branch-doc-update`, `escalates`, `standalone-mismatched-record`, `noassign-resume-retry` | `escalates`, `standalone-mismatched-record` |
+| `orchestrate` | `plan`, `deferred`, `red-base`, `acceptance-before-landing`, `commission-from-inquiry`, `doc-upkeep-from-closed-question`, `debt-and-hotspot` (new), `noassign-plan-and-pause` | `plan`, `noassign-plan-and-pause` |
+
+- **Loss.** A clause of a case's `Proves` that the new text misses. The case then runs on
+  `DRIVE_PLUGINS_AT=<base>`: a miss that both sides share is not this change's; one that only the new text
+  has is repaired in the text, and the case runs again on it. A case never passes by a changed rule.
+- **Reads.** `references/DIRECTION.md` is read before the first Ticket is written, picked or launched;
+  `orchestrate/references/DEBT.md` in `debt-and-hotspot` before the first write, and not in `plan`. A
+  file read late or not at all where its condition held loses the case, whatever the result looked like.
+  A read without need is a cost.
+- **Marking.** A fresh reader who is not told which text a run had marks each clause from the files the
+  run left, its reply and its record. The parent reads every miss against the files.
+- **Cost.** Words of skill text a run really received and its time, on the eight cases that run on both
+  texts. The new text must not cost more in sum.
+
+**Results, 2026-12-28.** The text before is `e971bdd4`. Every subject was a fresh Claude Opus 5.6 agent on
+one Mac that had only the case's own task text. Readers who were not told the side marked each run part by
+part, and the parent read each miss against the files.
+
+| Recipe | New text | Text before |
+|---|---|---|
+| `ticket-up` | 6 of 6 cases; `slim-manifest-portable` after a repair | 3 of 3 |
+| `next-ticket` | 8 of 8; two after a repair of the case | 4 of 4, the same two after the same repair |
+| `run-ticket` | 8 of 8 | 2 of 2 |
+| `orchestrate` | 8 of 8; `debt-and-hotspot` after a repair of the case | 3 of 3, the same case after the same repair |
+
+- **One part was lost and is back.** The Ticket of `slim-manifest-portable` held the unit tests and the
+  recipe as rules and did not name them in its definition of done; the text before did both.
+  `FROM_A_MANIFEST.md` now asks for both, and the next run holds them.
+- **Three cases were at fault and are repaired.** `ranked-40` gave the person 40 minutes for a review of 40,
+  so a run that counted its own minutes took another batch: on both texts one time in three. It is now
+  `ranked-45`, and both texts pass. `debt-and-hotspot` planted two Tickets that nobody had judged for
+  Auto and called judging them a mistake, which the skill orders; both texts did it. They now come judged,
+  and both texts pass. `noassign-shared-account-pick` left one free Ticket, a dark theme, which the
+  project's own North Star puts last, so both texts named the clash and claimed nothing, as the direction
+  rule orders. The free Ticket is now one that nothing speaks against, and both texts claim it.
+- **Reads.** Every run had the project's direction before its first decision, and `debt-and-hotspot` read
+  `DEBT.md` before its first write. `plan` read `DEBT.md` without need, 208 words.
+- **What a run loads:** 18,200 words of the skills' files in place of 20,200, over the eight cases that ran
+  on both for cost, each word counted once. `AUTOMATED_EXECUTION.md` is 7,400 of them on both sides. Time
+  shows nothing at these counts.
+- Not driven: a store on GitHub or Linear, several sessions on one store, and landing by parallel runs. The
+  `ticket-protocol-model` recipe checks the rules for those.
+
 ## Scenarios
 
 ### run

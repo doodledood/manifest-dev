@@ -308,7 +308,7 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
     )
     assert (
         "recording the person's conversation request in its authority/origin section."
-        in orchestrate
+        in flat_file(root / "orchestrate" / "references" / "NEW_WORK.md")
     )
     assert (
         "on an open Ticket that was not reopened after that acceptance and is not "

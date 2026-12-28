@@ -158,13 +158,13 @@ def test_single_contract_slim_manifest_schema_and_legacy_rejection_hold_across_c
     ):
         assert clause in babysit, f"babysit-pr/SKILL.md lost {clause!r}"
 
-    run_ticket = flat_file(core / "run-ticket" / "SKILL.md")
+    run_ticket = flat_file(core / "run-ticket" / "references" / "RECORDED_MANIFEST.md")
     for clause in (
         "must declare an `Outcome` in `## 1. Intent` and `Authority:` plus `Judgment gate.` / `Deterministic gate.` on every gate",
         verbatim_inv_g1,
         "do not pass it to `do` — regenerate a fresh slim Manifest through `define` from the Ticket's durable prose anatomy",
     ):
-        assert clause in run_ticket, f"run-ticket/SKILL.md lost {clause!r}"
+        assert clause in run_ticket, f"RECORDED_MANIFEST.md lost {clause!r}"
 
     # No undefined internal ADR shorthand ("Shape A") leaks into shipped skills.
     for shipped in (manifest_doc, babysit_mode, goal_ref, ticket_up):

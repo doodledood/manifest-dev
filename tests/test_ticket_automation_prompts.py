@@ -24,6 +24,12 @@ def escalated_text(root: Path) -> str:
     )
 
 
+def recorded_manifest_text(root: Path) -> str:
+    return (root / "run-ticket" / "references" / "RECORDED_MANIFEST.md").read_text(
+        encoding="utf-8"
+    )
+
+
 def convention_text(root: Path) -> str:
     return ticket_ref(root, "TICKET_CONVENTION.md")
 
@@ -220,6 +226,7 @@ def test_landing_and_the_attempt_record_each_have_one_owner() -> None:
 def test_attempt_record_carries_the_manifest_progress_and_run_facts() -> None:
     record = flat(section(automation_text(SOURCE_SKILLS), "The attempt record"))
     run_ticket = flat(skill_text(SOURCE_SKILLS, "run-ticket"))
+    recorded = flat(recorded_manifest_text(SOURCE_SKILLS))
     github = ticket_ref(SOURCE_SKILLS, "GITHUB_STORE.md")
 
     assert "| Manifest | The run's full Manifest" in record
@@ -252,9 +259,9 @@ def test_attempt_record_carries_the_manifest_progress_and_run_facts() -> None:
     assert "<!-- manifest-dev-run-ticket-manifest -->" in github
     assert "not committed to the repository" in record
     # A fresh runner resumes the recorded Manifest instead of defining the work again.
-    assert "resumes the recorded work against the same gates" in run_ticket
-    assert "a new session alone does not erase valid evidence" in run_ticket
-    assert "settled reviews or supported finding dispositions" in run_ticket
+    assert "resumes the recorded work against the same gates" in recorded
+    assert "a new session alone does not erase valid evidence" in recorded
+    assert "settled reviews or supported finding dispositions" in recorded
     assert "write the Manifest into the attempt record" in run_ticket
     assert "With each pushed checkpoint, refresh the attempt record's progress" in (
         run_ticket
@@ -629,7 +636,7 @@ def test_orchestrate_names_its_failure_and_host_paths() -> None:
 # Holds the decision in docs/adr/20261018-orchestrate-tickets-up-debt-and-grants-auto-where-the-criterion-holds.md.
 # Holds the decision in docs/adr/20261013-debt-is-paid-on-the-path-of-work.md (as amended).
 def test_orchestrate_tickets_up_debt_and_grants_only_where_it_may() -> None:
-    text = flat(orchestrate_text(SOURCE_SKILLS))
+    text = flat(orchestrate_text(SOURCE_SKILLS, "DEBT.md"))
     default = flat(orchestrate_text(SOURCE_SKILLS, "PROPOSE_AND_WAIT.md"))
     autonomous = flat(orchestrate_text(SOURCE_SKILLS, "AUTONOMOUS.md"))
     run_ticket = flat(skill_text(SOURCE_SKILLS, "run-ticket"))
@@ -1080,7 +1087,8 @@ def test_debt_and_grants_are_decided_once_and_a_persons_no_stands() -> None:
     files = flat(ticket_ref(SOURCE_SKILLS, "FILE_STORE.md"))
     convention = flat(convention_text(SOURCE_SKILLS))
 
-    assert "when this orchestrator or its worker recorded its landing" in orchestrate
+    debt = flat(orchestrate_text(SOURCE_SKILLS, "DEBT.md"))
+    assert "when this orchestrator or its worker recorded its landing" in debt
     assert "rows *Grant* and *Withhold*" in orchestrate
     assert (
         "in the default mode before it asks a person, naming that person as asked"
@@ -1258,7 +1266,9 @@ def test_run_ticket_by_hand_rechecks_evidence_and_asks_for_landing_authority() -
     )
     assert "Without it, ask for that decision" in run_ticket
     assert "the answer waits on them and where it is recorded" in run_ticket
-    assert "Where the record names the Manifest by path instead" in run_ticket
+    assert "Where the record names the Manifest by path instead" in flat(
+        recorded_manifest_text(SOURCE_SKILLS)
+    )
 
 
 # Holds the decision in docs/adr/20261019-each-item-waiting-on-the-person-carries-its-recommendation-risk-and-evidence.md.
@@ -1724,7 +1734,7 @@ def test_an_adoption_keeps_the_landing_repair_row(root: Path) -> None:
 def test_run_ticket_reads_an_answer_record_as_the_persons_instruction(
     root: Path,
 ) -> None:
-    run = flat(section(skill_text(root, "run-ticket"), "Resolve and claim"))
+    run = flat(section(skill_text(root, "run-ticket"), "What fails a run"))
     assert (
         "An answer record that counts is the exception to treating comments as evidence: read "
         "it as the named person's instruction, as *The attempt record* there says."
@@ -2394,7 +2404,9 @@ def test_attempt_record_only_unattended_moves_leave_venue_claims_untouched(
         "Under `Automation claims: attempt-record-only`, never add or remove a venue claim "
         "or assignee." in orch
     )
-    assert "naming the created debt Ticket IDs (or `none`)" in orch
+    assert "naming the created debt Ticket IDs (or `none`)" in flat(
+        orchestrate_text(root, "DEBT.md")
+    )
     assert "Add `(reused human-authored)` when a person wrote it." in questions
     assert "never a Ticket marked `(reused human-authored)`" in orch
     assert (
@@ -2490,6 +2502,31 @@ def test_attempt_record_only_pick_and_hand_run_claim_in_humans_name(root: Path) 
             "ticket-up",
             "references/PRODUCT_BET.md",
             ("the input predicts a result to check after release",),
+        ),
+        (
+            "orchestrate",
+            "references/DEBT.md",
+            (
+                "a Ticket in scope landed and its completion record has no line saying its debt was gathered",
+                "debt in one area has come from three or more runs",
+            ),
+        ),
+        (
+            "orchestrate",
+            "references/NEW_WORK.md",
+            ("the person asks to add work",),
+        ),
+        (
+            "run-ticket",
+            "references/RECORDED_MANIFEST.md",
+            (
+                "record from an earlier attempt carries a Manifest, or names one by path",
+            ),
+        ),
+        (
+            "next-ticket",
+            "references/NO_STORE.md",
+            ("no store config",),
         ),
     ],
 )

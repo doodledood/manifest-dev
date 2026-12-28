@@ -52,7 +52,8 @@ venue reference keeps it apart from what a person writes on the front item, so r
 replaces a person's `Paused:` line. At the start of every plan, and when a new orchestrator session
 starts on the effort, read that link and update the page it names instead of making a new one. If
 the link no longer opens, or the host will not let you update that page, publish a new one and
-replace the link.
+replace the link. Others read the front item, so a path under a person's home directory never goes there:
+write such a page under the system's temporary directory.
 
 The page holds Ticket titles and the person's open questions. On a host where pages can be shared,
 leave it private unless the person shares it.
@@ -176,7 +177,7 @@ comes first.
 | `cost` | string, optional | What the wait holds back, such as "#153 depends on it". |
 | `startLine` | string, optional | A line the person copies to start a session, such as the start line for a deep-planning session. The page shows it with a Copy button. |
 
-Every item on the orchestrator's list of what waits on the person (`../SKILL.md` → *Check in*)
+Every item on the orchestrator's list (`../SKILL.md` → *What waits on the person*)
 is here, each its own item, never a count standing in for several. Give each the `pick`, `risk` and
 `evidence` that let the person decide it from the page; the page shows them under the ask, and in
 the Ticket's detail.

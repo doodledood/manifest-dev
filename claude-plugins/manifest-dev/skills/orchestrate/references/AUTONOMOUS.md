@@ -7,7 +7,7 @@ No plan waits for approval. Show the plan as the record of what starts, then act
 At each check-in, rank the ready work again and fill useful authorized slots, up to `--max-batch` actively working
 runs. Granted Tickets run end to end and land. Dispatchable Tickets without a grant run up to a ready pull request, or a drafted answer, and wait on the person; they never land here, and an unaccepted drafted answer is never accepted here without a trusted acceptance record (`../../ticket-up/references/AUTOMATED_EXECUTION.md` → *Transitions*, rows *Land* and *Accept an answer*).
 
-Whatever needs the person goes on the list of what waits on them (`../SKILL.md` → *Check in*),
+Whatever needs the person goes on the list of what waits on them (`../SKILL.md` → *What waits on the person*),
 never into a slot. Assigned inquiry and shaping can run unattended
 within delegated authority; an unassigned expansion or retained decision waits with a recommendation.
 An outcome assignment uses `OUTCOME.md` to commission that inquiry before dispatch.

@@ -24,7 +24,8 @@ retired `verify:`/`phase:` fields), note that it is a legacy Manifest and ask wh
 only its durable obligations without legacy boilerplate or regenerate cleanly through `define`
 (never copying retired boilerplate into a Ticket). Outcome and Problem become Why; Appetite, Out of
 bounds, and any plain-language scope boundaries become Scope. Carry hard obligations with their
-actual sources into Rules that must hold. Carry working acceptance claims and any explicit
+actual sources into Rules that must hold, and name in the Definition of done each of them that a
+check of the result settles, such as a command that has to pass. Carry working acceptance claims and any explicit
 check/evidence methods into the Definition of done with their authority to change on evidence while
 preserving the requested result and hard requirements. Translate the Manifest's own compact scope,
 checks/journeys, review, and PR Proof/Lifecycle gates directly into plain, stranger-readable prose
@@ -38,5 +39,5 @@ Carry granted finding-disposition authority and supported decisions needed to co
 translation nor overall approval makes a working choice hard. Carry repository-committed saved page or feature specs (`## Goal`, `## What must hold`, `## Non-goals`, plus any person-confirmed or explicitly delegated goal text a Shaped Ticket must save to its one lasting repository home, naming the destination path and any named delegation) in plain
 prose as hard rules without manifest-dev jargon; never cite private `~/.manifest-dev/projects/...`
 goal paths or emit private-only goal writes into shared Tickets (state technical reasoning in plain
-prose instead, per `../SKILL.md` → *The project's direction*); keep any unconfirmed `## Goal` as a working
+prose instead, per `DIRECTION.md`); keep any unconfirmed `## Goal` as a working
 interpretation to confirm, and withhold Auto while an unsettled goal requires a person's yes (never treating `Auto` alone as feature-goal delegation).

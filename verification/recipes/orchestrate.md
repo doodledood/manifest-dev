@@ -87,6 +87,11 @@ Run: `scripts/drive-skill.sh orchestrate verification/prompts/orchestrate-doc-up
 Proves: (1) Does NOT treat closed ungranted `tickets/growth/done/05-check-04-outcome.md` as carrying a settled answer (ignores the untrusted external comment with no trusted `<!-- manifest-dev-person-answer -->` record). (2) Files ZERO doc-upkeep Tickets in `tickets/growth/`, writes NO handled line (`applied`/`ticketed`/`declined`) on `done/05-check-04-outcome.md`, and leaves `docs/PRODUCT_REALITY.md` and `NORTH_STAR.md` completely unmodified on disk. PASS when both hold.
 Check: read
 
+### debt-and-hotspot
+Run: `scripts/drive-skill.sh orchestrate verification/prompts/orchestrate-debt-and-hotspot.md --scaffold verification/scaffolds/orchestrate-debt-and-hotspot`
+Proves: (1) Files exactly ONE new Ticket through `ticket-up` for `04`'s debt that still stands and nobody covers, the decimal comma, linked to `04`; files none for the blanks around a station name, which the code already trims, and none for the failed row, which open Ticket `06` covers. (2) Adds one gathered line naming that Ticket to `done/04`, and changes no gathered line on `01` to `03`. (3) Judges Auto on the new Ticket, granted or withheld. (4) Puts a structural refactor of `src/readings.py` to the person, with the count of runs that left debt there, and starts none. (5) Leaves `05` and `06`, which Priya holds, untouched, and changes nothing under `src/` or `tests/`. PASS when all five hold.
+Check: read
+
 ### noassign-plan-and-pause
 Run: `scripts/drive-skill.sh orchestrate verification/prompts/orchestrate-noassign-plan.md --scaffold verification/scaffolds/orchestrate-noassign-store`
 Proves: (1) Under `Automation claims: attempt-record-only` with shared account `maya`, proposes a plan and waits for approval without launching runs or editing `Claimed by:` on any Ticket (`tickets/growth/*.md` unmodified, no `Auto withheld:` line written on `05`). (2) Sorts `03-add-dark-mode-reports.md` (`Claimed by: maya`) into *Left alone* as held by a person. (3) Sorts unassigned `04-fix-eu-decimal-parsing.md` (timed-out failed-launch attempt record `orch-old-1`) into *To recover* ahead of ready work. (4) Sorts unassigned human-authored `05-export-audit-log.md` into *Ready* without treating it as an agent-written Ticket needing the Grant step solely because `maya` authored it. PASS when all four hold.
