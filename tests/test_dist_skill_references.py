@@ -578,9 +578,7 @@ def test_executor_amendments_preserve_verification() -> None:
     author = (base / "define/references/AMENDMENT.md").read_text(encoding="utf-8")
     executor = flat(executor)
     author = flat(author)
-    amending = flat(
-        (base / "do/references/AMENDMENTS.md").read_text(encoding="utf-8")
-    )
+    amending = flat((base / "do/references/AMENDMENTS.md").read_text(encoding="utf-8"))
     assert "`define` only (`references/AMENDMENTS.md`)" in executor
     assert "Invoke `define` with the Manifest path" in amending
     assert "Wait for active gate evaluations to finish before amending" in amending

@@ -153,9 +153,8 @@ def test_do_keeps_the_draft_throwaway_and_makes_the_decision_durable() -> None:
 def test_do_reads_the_draft_rule_when_a_reaction_arrives() -> None:
     text = _flat(DO)
     assert "receives a correction or a reaction to a disposable draft" in text
-    assert (
-        "A reaction to a disposable draft is not a correction"
-        in _flat(DO.parent / "references/HARVEST.md")
+    assert "A reaction to a disposable draft is not a correction" in _flat(
+        DO.parent / "references/HARVEST.md"
     )
     # The Taste rule loads only when a steer reverses a call with a reason; the trigger stays in
     # SKILL.md, where a run reads it before the load it gates. It covers a call an earlier run on
@@ -163,8 +162,7 @@ def test_do_reads_the_draft_rule_when_a_reaction_arrives() -> None:
     # while the person's exact words are still in context to quote.
     assert (
         "a steering message reverses a call this run or an earlier run on this Manifest made and "
-        "states why"
-        in text
+        "states why" in text
     )
     assert "draft a Taste entry in three parts" not in text
     taste = _flat(DO_TASTE)

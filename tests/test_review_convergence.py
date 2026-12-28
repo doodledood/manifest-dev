@@ -129,7 +129,9 @@ def test_nit_classification_does_not_encode_caller_optionality(
     low_row = next(line for line in docs.splitlines() if line.startswith("| **LOW**"))
     assert "serial commas" in low_row
     executor = flat(skill(plugins, "do"))
-    assert "by the Manifest's own severities and acceptance where it sets them" in executor
+    assert (
+        "by the Manifest's own severities and acceptance where it sets them" in executor
+    )
     assert "before applying that policy" in executor
     assert "Shared review gates pass" not in executor
     assert "optional polish" not in executor

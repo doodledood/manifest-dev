@@ -247,8 +247,7 @@ def test_saved_goal_structural_and_safety_invariants_across_shipped_skills(
     assert (
         "No saved `## Goal` is edited, deleted or stripped of its mark to fit the change, and no "
         "`## What must hold` or `## Non-goals` line is weakened or deleted unless the authorized Outcome "
-        "replaces it."
-        in do_skill
+        "replaces it." in do_skill
     )
     assert "`references/SAVED_GOAL.md`" in do_skill
     # Who may write or ratify one comes from the shared direction, which every run reads.

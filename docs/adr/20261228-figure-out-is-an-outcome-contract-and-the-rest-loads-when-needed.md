@@ -1,7 +1,7 @@
 # ADR: figure-out is an outcome contract, and the rest loads when it is needed
 
 ## Status
-Accepted
+Accepted; amended by 20261228-do-done-and-escalate-are-outcome-contracts-and-direction-has-one-home: `references/DIRECTION.md` moved to `ticket-up/references/DIRECTION.md`, where other skills read it too
 
 ## Area
 figure-out

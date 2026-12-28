@@ -100,8 +100,8 @@ naming one, decides nothing unless a hard claim requires it. Work no look covere
 afterward, gets a look of its own. One look can serve several gates. When a judgment gate's criteria
 change, its next evaluation is a new full look. A later look is given the prior findings,
 dispositions, repairs and failed attempts, and judges what is outstanding and what changed since. How
-many reviewers, which focus areas together and in what order are yours. A deterministic gate re-runs
-in full.
+many reviewers, which focus areas together and in what order are yours. A deterministic gate takes no
+such narrower look: once its evidence no longer applies, it runs again in full.
 
 Check each finding against the artifact, the obligation it cites and what it would cost somebody, and
 record what you did with it and why. A false, inapplicable or unsupported one is rejected without the

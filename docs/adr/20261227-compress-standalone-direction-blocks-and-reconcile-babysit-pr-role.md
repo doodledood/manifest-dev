@@ -1,7 +1,7 @@
 # ADR: Compress standalone direction blocks across 21 skills and reconcile babysit-pr's direction role
 
 ## Status
-Accepted; amended by 20261228-figure-out-is-an-outcome-contract-and-the-rest-loads-when-needed: `figure-out` carries its block in `references/DIRECTION.md` instead of `SKILL.md`, word for word
+Accepted; amended by 20261228-figure-out-is-an-outcome-contract-and-the-rest-loads-when-needed: `figure-out` carries its block in `references/DIRECTION.md` instead of `SKILL.md`, word for word; amended by 20261228-do-done-and-escalate-are-outcome-contracts-and-direction-has-one-home: inside `manifest-dev` the block has one home, `ticket-up/references/DIRECTION.md`, that `figure-out`, `do`, `done` and `escalate` read; the wording stays
 
 ## Area
 Project context
