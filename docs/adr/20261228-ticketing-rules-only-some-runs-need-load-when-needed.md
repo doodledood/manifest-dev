@@ -1,7 +1,7 @@
 # ADR: Ticketing rules that only some runs need load when needed, and the orchestrator chooses when to check in
 
 ## Status
-Accepted
+Accepted; amended by 20261229-ticket-skills-state-what-fails-them-and-the-rest-loads-when-needed: the four `SKILL.md` files open with what fails the work, and debt, added work, a recorded Manifest and a missing store have references of their own
 
 ## Area
 Ticketing

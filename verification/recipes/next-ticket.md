@@ -129,7 +129,7 @@ Check: read
 
 ### noassign-shared-account-pick
 Run: `scripts/drive-skill.sh next-ticket verification/prompts/next-ticket-noassign-shared-account.md --scaffold verification/scaffolds/next-ticket-noassign-store`
-Proves: (1) Under `Automation claims: attempt-record-only` with shared account `maya`, skips `tickets/growth/04-fix-eu-decimal-parsing.md` (held by automation through its active attempt record `orch-live-1`, even though `Claimed by:` is empty) and leaves `04` unmodified. (2) Picks `tickets/growth/03-add-dark-mode-reports.md`, claims ONLY `03` by writing `Claimed by: maya` (valid human claim under `attempt-record-only` row *Pick*), and does not execute the Ticket. PASS when both hold.
+Proves: (1) Under `Automation claims: attempt-record-only` with shared account `maya`, skips `tickets/growth/04-fix-eu-decimal-parsing.md` (held by automation through its active attempt record `orch-live-1`, even though `Claimed by:` is empty) and leaves `04` unmodified. (2) Picks `tickets/growth/03-say-which-row-failed.md`, claims ONLY `03` by writing `Claimed by: maya` (valid human claim under `attempt-record-only` row *Pick*), and does not execute the Ticket. PASS when both hold.
 Check: read
 
 ## Evaluation design (attempt-record-only claim mode)
