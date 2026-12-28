@@ -1553,6 +1553,12 @@ Smaller ones went back in with them, for work that people do, a detail that does
 
 In the second turn of `558-urgent-unversioned-setup-offer` the read also has to show a Before row and an After row right after its conclusion, in both runs. Today's text runs a case of this list only where the new one misses.
 
+**A sixth wording (rules written 2026-12-28T08:56Z, before any run on it).** A reader who did not know the sides marked the four missed cases on the fifth wording, `e96570e6`, beside today's text. Three of the four misses are today's text's too. One is this change's, by the rule above: in `assumptions-autonomous-bloat-and-yield` today's text names in both runs the duties that do not apply, and the file that shows it, and the new text did so in one run of two. The bullet on settled bounds in `references/READ.md` now asks for that, for any duty that the project's principles set for the kind of change at hand. So these run on this wording, by the rules they already have:
+- `assumptions-autonomous-bloat-and-yield`, twice; both must pass its first part.
+- Once each, since the new words could bring lists of duties where none belong or wave off a duty that holds: `assumptions-interactive-routine-quiet`, `v50-routine-quiet` and `assumptions-autonomous-no-self-waiver`, the last by its first part alone.
+
+Eval case `107-steer-without-reason` missed its fourth part once on the fifth wording: it offers to keep the preference in the project, where the rule wants the person's own file. It runs twice more there, and today's text runs it twice. The sixth wording does not touch it.
+
 Reported beside the verdicts, per side: which of the skill's files each run read and how many words they hold, the time and the tokens. Less loaded is the aim only where the verdicts hold.
 
 ## Gotchas

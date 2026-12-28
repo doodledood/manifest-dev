@@ -8,10 +8,12 @@ The fix for a cause you found counts. A read that implies making nothing carries
   between options open, give each option its own After row. Each After row claims only what the read
   supports: it explains, never sells or proves. Mark an example made up to illustrate as one.
 - **The settled bounds and what is assumed.** Where material bounds were settled, something was
-  ruled out, or an assumption it leans on is still unchecked, a compact `Assumptions & bounds` block
-  follows (after any reported decision records and user's calls), with the settled apart from the
-  assumed, and each `Not owed / out of bounds` line with who ruled it or what shows it. No block where
-  there is nothing to put in it.
+  ruled out, a duty that the project's principles set for this kind of change is not owed here, or an
+  assumption it leans on is still unchecked, a compact `Assumptions & bounds` block follows (after any
+  reported decision records and user's calls), with the settled apart from the assumed, and each
+  `Not owed / out of bounds` line with who ruled it or what shows it. Somebody who knows those
+  principles then sees that the duty was weighed, not forgotten. No block where there is nothing to
+  put in it.
 - **Exactly what it will be and how it will be checked.** In a project, the check takes the way that
   the verification bullet of the context file's project-surfaces section names: its verification harness, its one
   command for checking a result, with a recipe per feature, skill, document walk,

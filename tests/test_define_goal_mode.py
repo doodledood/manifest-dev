@@ -184,7 +184,8 @@ def test_figure_out_outcome_interview_reconciliation_and_caller_agnostic_suppres
 
     # INTERVIEW.md points to OUTCOME.md rather than duplicating OUTCOME_INTERVIEW.
     assert (
-        "`references/OUTCOME.md` → *Interview until the outcome is precise*" in interview
+        "`references/OUTCOME.md` → *Interview until the outcome is precise*"
+        in interview
     )
     assert "**Interview until the outcome is precise.**" not in interview
 

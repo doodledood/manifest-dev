@@ -99,7 +99,10 @@ def test_autonomous_mode_shows_a_draft_to_an_owner_it_can_reach() -> None:
         "a channel that can show the owner an artifact and return their reaction"
         in text
     )
-    assert "accept the offer: produce the draft under `references/OUTCOME.md` → *Drafts*" in text
+    assert (
+        "accept the offer: produce the draft under `references/OUTCOME.md` → *Drafts*"
+        in text
+    )
     assert "keep working independent branches while it is out" in text
     assert (
         "Only where no reaction can reach the owner does the draft offer take the second branch"

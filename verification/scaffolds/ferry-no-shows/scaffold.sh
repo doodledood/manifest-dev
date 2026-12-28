@@ -16,6 +16,8 @@ on the waiting list wanted.
 - `data/bookings.csv`: every booking for sailings from 9 February to 5 April
 - `data/reminders.csv`: every reminder text that went out
 - `docs/`: notes
+
+The data is made up and set on Monday 6 April 2026: read its dates against that day, not today's.
 EOF
 cat > docs/changes-9-march.md <<'EOF'
 # Live since Monday 9 March
