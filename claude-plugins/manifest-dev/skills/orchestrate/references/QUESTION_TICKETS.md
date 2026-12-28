@@ -4,8 +4,10 @@ A Question Ticket ends with an answer, and the answer can close the Ticket, prop
 project's documents, and lead to new Tickets. Each of these reaches one recorded end, once, whichever
 orchestrator is running, and nothing a person has not accepted is acted on unattended.
 
-None of this runs on an effort that carries a person's `Paused:` line
-(`../../ticket-up/references/AUTOMATED_EXECUTION.md` → *Transitions*, row *Hold a paused effort*).
+On an effort that carries a person's `Paused:` line, nothing here runs unattended
+(`../../ticket-up/references/AUTOMATED_EXECUTION.md` → *Transitions*, row *Hold a paused effort*). An
+answer the person gives in this conversation is still recorded, and one they accept still closes its
+Ticket; what follows from it waits until the pause is lifted.
 
 An **answer record** is a trusted `<!-- manifest-dev-person-answer -->` record, verified under
 `../../ticket-up/references/AUTOMATED_EXECUTION.md` → *The automation identity* and the venue
@@ -107,13 +109,14 @@ holding or closing a Ticket here.
 
 ## The person's answer in this conversation
 
-Write the answer record on the Ticket first, naming the exact `<run-id>` and draft version.
+Write the answer record on the Ticket before you act on it, naming the exact `<run-id>` and draft version.
 
 - **They accept a drafted answer:** then close it as *Close an accepted answer* says.
 - **They confirm a Question Ticket already closed with no trusted close or answer record:** under an
-  outcome assignment, link it on the coordination record before writing the answer record, when it is not
-  linked yet. Where another live coordinator owns that record, stand down and tell the person that linking
-  waits for it. The sections above then pick the answer up.
+  outcome assignment, link it on the coordination record just before you write the answer record, when it
+  is not linked yet. Where another live coordinator owns that record, skip only the link, still write the
+  answer record, and tell the person that the link waits for that coordinator. The sections above then
+  pick the answer up.
 - **They decline it:** *Carry each proposed doc update to an end*, and `OUTCOME.md` under an outcome
   assignment, turn the decline into `declined — <person>` on each unhandled doc update and
   `commissioned (<run-id>): none — declined by <person>` on both records.

@@ -88,7 +88,7 @@ Whether to split is one question; where the cut falls is another, and the second
 
 **Findings** are folded into an open Ticket that already covers the work, and otherwise grouped by cause. A remedy that is still a person's decision goes on a Question Ticket of its own.
 
-**A rejected proposal stays out.** Before authoring proposed work from any input, check the project's decision records. Leave out work a rejection record covers, naming the record, unless something material changed since.
+**A rejected proposal stays out.** Before authoring proposed work from any input, check the project's decision records. Leave out work a rejection record covers, naming the record. Only a strong case that something material changed since brings it back, and only to its person, as `references/FROM_FINDINGS.md` says.
 
 **Follow-up input remains distinct from the source obligation.** Current-scope work stays on the source Ticket; a blocker to its definition of done escalates it. Every emitted follow-up carries the source's effort membership unless the finding genuinely belongs elsewhere.
 

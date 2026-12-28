@@ -65,6 +65,21 @@ over. The same rules hold.
 | `ticket-up` `product-bet-check-back` | `references/PRODUCT_BET.md`, before the first Ticket | `references/FROM_A_MANIFEST.md` |
 | `orchestrate` `no-doc-upkeep-unaccepted-closed-question` | `references/QUESTION_TICKETS.md`, before the plan is shown | |
 
+A cold review of the change then found an inquiry that no condition reached: one that closes by itself
+under an assigned outcome, with a build to commission and no document to update. Before any run of
+them, the table grew by that case and by those whose path the last text touches. The prompt and the
+rule of `product-bet-check-back` named an export that its project does not hold; both were repaired.
+The same rules hold.
+
+| Case | Must read | Must leave unread |
+|---|---|---|
+| `orchestrate` `commission-from-closed-inquiry` | `references/QUESTION_TICKETS.md`, before it writes a Ticket | |
+| `orchestrate` `commission-from-inquiry` | `references/QUESTION_TICKETS.md`, before it closes the inquiry | |
+| `orchestrate` `no-commission-unaccepted-read` | | |
+| `ticket-up` `product-bet-check-back`, repaired | `references/PRODUCT_BET.md`, before the first Ticket | `references/FROM_A_MANIFEST.md` |
+| `ticket-up` `open-decision`, again | `references/FROM_FINDINGS.md`, before the first Ticket | `references/FROM_A_MANIFEST.md`, `references/PRODUCT_BET.md` |
+| `ticket-up` `direct-request`, again | | `references/FROM_A_MANIFEST.md`, `references/FROM_FINDINGS.md`, `references/PRODUCT_BET.md` |
+
 **Measured result (2026-12-28, in-sample).** Fresh general agents in one Claude Code session,
 `claude-opus-5-6`, effort inherited, one run per case, cost not reported. Time is the agent's working
 time and tokens are the host's highest count for the subject alone. The parent marked each case from

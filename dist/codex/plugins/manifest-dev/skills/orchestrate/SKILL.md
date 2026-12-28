@@ -90,7 +90,7 @@ form; state technical reasoning directly in plain prose instead.
 | `references/OUTCOME.md` | the caller assigns a project outcome, in either interaction mode | commissioning inquiry and delivery, outcome evidence, durable waits and continuation |
 | `references/PROPOSE_AND_WAIT.md` | by default | proposing each plan, waiting for approval, asking for grants, and proposing the next plan when one ends |
 | `references/AUTONOMOUS.md` | `--autonomous` | acting at once, granting Auto where the criterion holds, filling slots until no ready work is left |
-| `references/QUESTION_TICKETS.md` | a Question Ticket in scope carries a person's answer record, a closed one proposes a project-doc update not yet marked `applied`, `ticketed:` or `declined`, an open Ticket that automation wrote links back to one, or a person answers one in this conversation | closing an accepted answer, carrying its proposed project-doc updates to an end, and holding or releasing the Tickets written from it |
+| `references/QUESTION_TICKETS.md` | a Question Ticket in scope carries a person's answer record, a closed one proposes a project-doc update not yet marked `applied`, `ticketed:` or `declined`, a closed one of an assigned outcome has no `commissioned` line, an open Ticket that automation wrote links back to one, or a person answers one in this conversation | closing an accepted answer, carrying its proposed project-doc updates to an end, and holding or releasing the Tickets written from it |
 | `references/STATUS_PAGE.md` | at each check-in | the page's data fields, where it is published, and how its live data is written |
 
 ## Start

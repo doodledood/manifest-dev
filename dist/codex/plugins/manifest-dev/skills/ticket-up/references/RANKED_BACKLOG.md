@@ -127,7 +127,8 @@ If needed, stage whole-line continuation comments with
 `<!-- manifest-dev-ranked-backlog-part: <edition> <part>/<total> -->` using
 a fresh unique edition. Read them back, then publish the root last with ordered
 links, edition and content hashes for all parts. Only those exact parts count.
-Use SHA-256 of each exact UTF-8 payload. A missing, edited or mixed part
+Use SHA-256 of each exact UTF-8 payload, its final newline included and the part marker and
+trailer block left out. A missing, edited or mixed part
 invalidates the whole. Retire only verified superseded automation parts under
 the same exclusion. Never truncate or publish
 a partial ranking.

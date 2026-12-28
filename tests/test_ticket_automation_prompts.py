@@ -2458,3 +2458,80 @@ def test_attempt_record_only_pick_and_hand_run_claim_in_humans_name(root: Path) 
         "where the run wrote as the automation identity and the Ticket is held by "
         "automation (not a person's venue claim)" in run
     )
+
+
+# Holds the loading conditions of docs/adr/20261228-ticketing-rules-only-some-runs-need-load-when-needed.md:
+# a run that never meets a condition misses every rule in the file behind it.
+@pytest.mark.parametrize(
+    ("skill", "reference", "conditions"),
+    [
+        (
+            "orchestrate",
+            "references/QUESTION_TICKETS.md",
+            (
+                "a Question Ticket in scope carries a person's answer record",
+                "a closed one proposes a project-doc update not yet marked `applied`, `ticketed:` or `declined`",
+                "a closed one of an assigned outcome has no `commissioned` line",
+                "an open Ticket that automation wrote links back to one",
+                "a person answers one in this conversation",
+            ),
+        ),
+        ("ticket-up", "references/FROM_A_MANIFEST.md", ("the input is a Manifest",)),
+        (
+            "ticket-up",
+            "references/FROM_FINDINGS.md",
+            (
+                "the input is findings from an audit, a review or a source Ticket",
+                "a Ticket would put a decision to a person",
+                "a decision record covers the proposed work",
+            ),
+        ),
+        (
+            "ticket-up",
+            "references/PRODUCT_BET.md",
+            ("the input predicts a result to check after release",),
+        ),
+    ],
+)
+def test_ticketing_rules_that_load_when_needed_name_their_condition(
+    skill: str, reference: str, conditions: tuple[str, ...]
+) -> None:
+    rows = [
+        line
+        for line in section(skill_text(SOURCE_SKILLS, skill), "What loads").splitlines()
+        if line.startswith(f"| `{reference}`")
+    ]
+    assert len(rows) == 1, f"{skill} names when to read {reference}"
+    for condition in conditions:
+        assert condition in rows[0], f"{skill} reads {reference} when {condition}"
+
+
+def test_orchestrate_reaches_the_question_ticket_rules_where_it_acts() -> None:
+    entry = flat(skill_text(SOURCE_SKILLS, "orchestrate"))
+    for pointer in (
+        "`references/QUESTION_TICKETS.md` → *Close an accepted answer* says who closes it",
+        "where the condition of `references/QUESTION_TICKETS.md` in *What loads* holds, follow it before judging grants or filling slots",
+        "Their acceptance, confirmation or decline of a Question Ticket's answer follows `references/QUESTION_TICKETS.md` → *The person's answer in this conversation*",
+    ):
+        assert pointer in entry
+    questions = flat(
+        (
+            SOURCE_SKILLS / "orchestrate" / "references" / "QUESTION_TICKETS.md"
+        ).read_text(encoding="utf-8")
+    )
+    for rule in (
+        "nothing here runs unattended",
+        "An answer the person gives in this conversation is still recorded",
+        "Never create the opt-in `docs/PRODUCT_REALITY.md` unattended",
+        "a position changes only by an authorized ruling",
+    ):
+        assert rule in questions
+
+
+def test_ticket_up_splits_a_manifest_only_along_its_deliverables() -> None:
+    text = flat(ticket_ref(SOURCE_SKILLS, "FROM_A_MANIFEST.md"))
+    for rule in (
+        "amend the Manifest rather than shipping a unit that cannot be judged end to end",
+        "carry every applicable Global Invariant with its source authority into every Ticket",
+    ):
+        assert rule in text

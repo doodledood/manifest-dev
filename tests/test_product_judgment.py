@@ -172,16 +172,16 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
         in questions
     )
     assert (
-        "Write the answer record on the Ticket first, naming the exact `<run-id>` and draft version."
+        "Write the answer record on the Ticket before you act on it, naming the exact `<run-id>` and draft version."
         in questions
     )
     assert "it counts only while the Ticket was not reopened after it" in questions
     assert (
-        "link it on the coordination record before writing the answer record, when it is not linked yet"
+        "link it on the coordination record just before you write the answer record, when it is not linked yet"
         in questions
     )
     assert (
-        "Where another live coordinator owns that record, stand down and tell the person that linking waits for it."
+        "Where another live coordinator owns that record, skip only the link, still write the answer record, and tell the person that the link waits for that coordinator."
         in questions
     )
     assert (
@@ -233,7 +233,7 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
         in orchestrate
     )
     assert (
-        "None of this runs on an effort that carries a person's `Paused:` line"
+        "On an effort that carries a person's `Paused:` line, nothing here runs unattended"
         in questions
     )
     assert (
