@@ -143,8 +143,8 @@ or a surfaces-update offer on a repository that records no surfaces version:
   With no person present, write nothing and report the missing line.
 - Never create `CLAUDE.local.md` or edit `.gitignore` inside a team repository — local repo files
   break across git worktrees and risk accidental staging.
-- **Output-channel privacy:** private per-repo surfaces, `mode.md`, and local home-directory paths
-  in any form (`~/...`, `$HOME/...`, or resolved absolute paths) are strictly local and never
+- **Output-channel privacy:** `personal-<area>-principles` skills, private per-repo surfaces,
+  `mode.md`, and local home-directory paths in any form (`~/...`, `$HOME/...`, or resolved absolute paths) are strictly local and never
   appear in commits, pull request descriptions, pull request reviews (including the author's own
   PR), shared Tickets, Slack messages, or status pages. State technical reasoning in plain prose
   instead.

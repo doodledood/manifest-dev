@@ -69,8 +69,7 @@ partly — `tests/test_verify.py`: `test_a_drive_writes_only_under_an_evidence_d
 (a drive in a fixture repository leaves nothing to commit),
 `test_no_command_reports_or_records_a_status` (`list` and `help` show no status; `judge` is gone),
 `test_a_whole_tree_recipe_is_selected_yet_covers_no_path_in_particular`,
-`test_no_command_writes_a_recipe_or_the_settings`,
-`test_the_upgrade_moves_lines_into_recipes_before_it_removes_evidence`, and
+`test_no_command_writes_a_recipe_or_the_settings`, and
 `test_this_repository_tracks_no_evidence` (this repository's evidence directory, read from
 `verify --help`, holds no tracked file). Whether an upgrade found the project's own evidence
 directory stays judgment.

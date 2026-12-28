@@ -40,45 +40,20 @@ Read before writing, and never overwrite a surface the project already maintains
 
 ### Intended use and scoped adjustments
 
-Read applicable project and personal instructions first. `../ticket-up/references/AUTHORITY.md`
-defines assignment, delegated decisions and retained acceptance; use it for any scoped
-adjustments. Setup configures how later assignments run. It does not assign project operation.
-
-Infer intended use from the request and existing instructions before asking. Coordination here
-means the `orchestrate` skill running the project's Tickets, or an outcome assigned to it, in
-sessions of their own. Project-only setup needs no coordination, no Ticket store (where the
-project's Tickets live: files in the repository, GitHub Issues or another tracker) and no
-notification configuration. For intended coordination, load
-`../ticket-up/references/STORE_CONFIG.md` and resolve through it the existing Ticket store, the
-tracker it lives on, the account automation acts as, and who is told when a run needs a person,
-without authoring Tickets. Discover the evidence the project already names for judging progress
-on its outcome, and its notification sources; ask only material unresolved choices, and check
-available access. Name any missing capability or access that would prevent starting. Where a
-person wants it, use a capability the host already offers for keeping a run going until its work
-is done; setup installs no scheduler.
-
-Keep the skills' current defaults. Offer only project-specific adjustments that matter to the
-intended use, stating scope, responsible actor, delegated decisions and retained decisions in
-plain language. For example, direction may be delegated while acceptance of the rendered result
-stays with the user. Show the exact proposed text and destination before persisting a new user
-choice: shared rules in the detected project context file or its reachable companion, personal
-rules in the existing private instruction mechanism. Reuse decisions already supplied; no empty
-policy document or exhaustive permission matrix is required.
-
-When a person accepts coordination, or asks for scoped adjustments, ask which decisions they
-retain. Capture each as a principle with an example they give, not a closed list, and show the
-proposed text before writing it into the existing scoped-instructions slot. The owner names the
-set. Project-only setup gets no such prompt. If the project already
-coordinates and its scoped instructions name no retained decisions, offer that same ask as its
-own item when a person is present.
+Setup configures how later assignments run and assigns none. Read the project's and the person's
+instructions first, and take the intended use from them and the request. Project-only setup, the
+usual case, needs no coordination, no Ticket store (where the project's Tickets live) and no
+notifications, and gets no question about them. Read `references/COORDINATION.md` when the person
+or the project's instructions mean sessions to run the project's Tickets, or an outcome, on their
+own, or when anyone asks for project-specific adjustments to what the skills do.
 
 A run with no person present does not treat absence as wanted or as an answer. Inference from
-existing instructions does not make an optional item wanted when no person is present. Optional
-items that write delegated or retained decisions, or that prepare coordination, are owner-judgment
-items: only a person's answer, or a choice the project already records, settles them. They are
-flagged in the report and not written. Mechanical items, the steps the assignment to run this
-setup already covers, may proceed where the assignment authorizes them; the run flags the rest,
-and the surfaces version is not written until each flagged item has an answer.
+existing instructions does not make an optional item wanted when no person is present. Items that
+write delegated or retained decisions, or that prepare coordination, are owner-judgment items: only
+a person's answer, or a choice the project already records, settles them, so the run flags them in
+its report and leaves them unwritten. Mechanical items, the steps the assignment to run this setup
+already covers, may proceed where it authorizes them, and the run flags the rest the same way. The
+surfaces version is not written until each flagged item has an answer.
 
 ### The surfaces version
 
@@ -90,15 +65,15 @@ The recorded version also decides which differences in a copy the project owns a
 
 ### The update pass
 
-When the context file records a surfaces version, or the project already has `docs/adr/CONVENTIONS.md`, `docs/NORTH_STAR_CONVENTIONS.md`, `NORTH_STAR.md` or a project-surfaces section in the context file, the run is an update: read `references/UPDATE.md` before offering or writing anything. It says what the update covers, how each gap is offered and reported, and how a copy the project owns is compared. Which upgrade guides it adds up depends on the version the project records:
+When the context file records a surfaces version, or the project already has `docs/adr/CONVENTIONS.md`, `docs/NORTH_STAR_CONVENTIONS.md`, `NORTH_STAR.md` or a project-surfaces section in the context file, the run is an update: read `references/UPDATE.md` before offering or writing anything. It says what the update covers, how each gap is offered and reported, and how a copy the project owns is compared. What it adds up depends on the version the project records:
 
 | Recorded version | Loads |
 |---|---|
-| vN, older than the newest `CHANGES.md` lists | `references/upgrades/vN-to-current.md`, then each later `vM-to-current.md` in that folder |
+| vN, older than the newest `CHANGES.md` lists | for vN and each later version vM but the newest, `references/upgrades/vM-to-current.md`; where that folder has none, the `references/changes/` file of the version after vM, which is that step's guide |
 | the newest | no guide |
 | none | no version guide |
 
-Whatever version is recorded, the newest included, also load `references/upgrades/MOVE_TO_HARNESS.md` while the project has a feature map, a reader-task list or a verification-surface README to move, and offer the move as one item — the one `v3-to-current.md` names, where that guide loads: the project's shape, not the number it records, says whether the move is owed. Likewise load `references/upgrades/RESHAPE_NORTH_STAR.md` while the project's `NORTH_STAR.md` is still in the older nine-field form, and offer its reshape as one item: an owner who has not yet ruled its lines is offered it again on every run.
+Whatever version is recorded, the newest included, also load `references/upgrades/MOVE_TO_HARNESS.md` while the project has a feature map, a reader-task list or a verification-surface README to move, and offer the move as one item: the project's shape, not the number it records, says whether the move is owed. Likewise load `references/upgrades/RESHAPE_NORTH_STAR.md` while the project's `NORTH_STAR.md` is still in the older nine-field form, and offer its reshape as one item: an owner who has not yet ruled its lines is offered it again on every run.
 
 ## The run
 

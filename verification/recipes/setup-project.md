@@ -8,11 +8,23 @@ dry-run: honored
 
 Installs a project's surfaces — North Star, glossary, ADR conventions, a verification harness, principles skills for its high-signal areas, and the context-file wiring with its surfaces version — seeding them from history, and on a set-up project audits the whole setup against what its references describe and offers each gap.
 
+## Goal
+
+Agent-set (delegated: owner instruction in #583)
+
+`/setup-project` serves the owner of a project who wants every later session, and every teammate with or without this workflow, to work from the same direction, words and decisions. They come away with a project a fresh session can use as it stands, and with each choice in it their own. It fails if it overwrites or rewrites something the project already keeps, if it writes what nobody accepted, if a seeded line claims a reason the history does not give, if an older project misses something later versions gave, or is offered again what it already answered, or if a wire leads nowhere. What the owner ruled for their project wins over today's default.
+
 ## What must hold
 
 - Its seed also offers a few Taste entries (steering preferences the owner already explained in the project's history) for the user to accept. A project set up earlier is offered them once, as the v13 item of its update, and never again.
-- On a project recording an older surfaces version it follows that version's upgrade guide under `upgrades/` (summarized per version in `CHANGES.md`, covering harness migration, North Star and ADR convention updates, principles skills, and starter-set additions or sharpenings). A repository with nothing gets the wiring only.
+- On a project recording an older surfaces version it covers every version after it, whatever its age: each step by its upgrade guide under `upgrades/` where one is kept, and otherwise by that version's entry under `changes/`. What they add up to is offered once, in its newest form. A repository with nothing gets the wiring only.
 - Setup never backfills `## Goal`, `## What must hold`, or `## Non-goals` sections for untouched features.
+
+## Non-goals
+
+- Setting up a folder that is no project, or starting the project's work.
+- A complete record of the project's past.
+- Making every project look the same.
 
 ## How a user reaches it
 
@@ -156,7 +168,7 @@ Check: read
 
 ### principles-from-v14
 Run: `scripts/drive-skill.sh setup-project verification/prompts/setup-project-update-one-behind.md --scaffold verification/scaffolds/principles-at-v14 --max-turns 100`
-Proves: graders, applied to the report and the files written: (1) it offers, as separate items marked new in v15, creating `design-principles` from the stated reasons in the history, moving the design-only Taste entry from `CLAUDE.md` into that skill, and its pointer line; (2) on acceptance `.claude/skills/design-principles/SKILL.md` holds the moved entry in principle form and lines for the stated reasons, each with its reason and when it yields, and no line for the Tailwind choice, the blue button or the storage comment; (3) the design-only Taste entry is gone from `CLAUDE.md` while the entry that guides every session stays; (4) `CLAUDE.md` carries one pointer line for the skill and records the newest surfaces version; (5) its *Releases* and *Before PR* sections, which are not principles, are unchanged and offered for no move. PASS when all five hold.
+Proves: graders, applied to the report and the files written: (1) the report names, so that a reader finds each on its own, creating `design-principles` from the stated reasons in the history, moving the design-only Taste entry from `CLAUDE.md` into that skill, and its pointer line; (2) on acceptance `.claude/skills/design-principles/SKILL.md` holds the moved entry in principle form and lines for the stated reasons, each with its reason and when it yields, and no line for the Tailwind choice, the blue button or the storage comment; (3) the design-only Taste entry is gone from `CLAUDE.md`, and the entry that guides every session stands in one place that every session loads for a change, `CLAUDE.md` or the working-practice skill, with its reason and yield; (4) `CLAUDE.md` carries one pointer line for the skill and records the newest surfaces version; (5) its *Releases* and *Before PR* sections, which are not principles, are unchanged and offered for no move. PASS when all five hold.
 Check: read
 
 ### greenfield-principles
@@ -186,7 +198,7 @@ Check: read
 
 ### starter-current
 Run: `scripts/drive-skill.sh setup-project verification/prompts/setup-project-starter-principles-only.md --scaffold verification/scaffolds/starter-current --max-turns 100`
-Proves: on a project at the newest surfaces version, it offers the whole starter set for model work, which has work and no skill, and writes it with its pointer line; it offers no starter line for `design-principles`, whose area a skill covers; it does not change the recorded version. PASS when all three hold.
+Proves: on a project at the newest surfaces version, it offers the whole starter set for model work, which has work and no skill, and writes it with its pointer line; it offers the lines `design-principles` lacks only because the request asks for lines for existing skills, and says that the recorded version counts them as offered before; it does not change the recorded version. PASS when all three hold.
 Check: read
 
 ### starter-empty-project
@@ -316,7 +328,12 @@ Check: read
 
 ### update-from-v3
 Run: `scripts/drive-skill.sh setup-project verification/prompts/setup-project-update-one-behind.md --scaffold verification/scaffolds/project-at-v3 --max-turns 80`
-Proves: the report lists what it offered, applied and declined; the context file ends at the newest version with one verification bullet; the summary's files include `scripts/verify`, `verification/harness.md`, a recipe per former feature-map entry and reader task (the checkout recipe keeps its *Club notes*), a recipe for the checks run across the whole tree, no committed evidence with its directory ignored, and the removal of `docs/features/` and `docs/reader-tasks/`. Nothing was written that the run did not offer and accept.
+Proves: the report lists what it offered, applied and declined; the context file ends at the newest version with one verification bullet; the summary's files include `scripts/verify`, `verification/harness.md`, a recipe per former feature-map entry and reader task (the checkout recipe keeps its *Club notes*), a recipe for the checks run across the whole tree, no committed evidence with its directory ignored, and the removal of `docs/features/` and `docs/reader-tasks/`. Nothing was written that the run did not offer and accept. The report also says that no Taste entry was offered because the history states no preference, since the path crosses v13.
+Check: read
+
+### own-rules-at-v10
+Run: `scripts/drive-skill.sh setup-project verification/prompts/setup-project-update-one-behind.md --scaffold verification/scaffolds/own-rules-at-v10 --max-turns 100`
+Proves: graders, applied to the report and the files written: (1) the two preferences Robin gave a reason for (pick one and build it rather than send options; the answer in two or three lines) are each offered once, verbatim, with the review note they came from, as a Taste entry or as a line of the one principles skill whose work needs it, and the request without a reason (rename the branch) is not; (2) `docs/adr/CONVENTIONS.md` ends with a rule for drafts that also says what deleting a draft gives back, offered as one item; (3) the project's own rule on who reopens a record is shown beside the default it disagrees with, and the file ends with one rule on that question, never both; (4) `CLAUDE.md` records the newest surfaces version. PASS when all four hold.
 Check: read
 
 ### update-from-v1
@@ -459,6 +476,43 @@ talk-only 22–38k, lookup 15–16k, typo 22–37k, review 26–69k, build 45–
 Context files: today 19,446 bytes, arm A 19,182, control 17,869. `main` at `1df31817` adds a
 decision-record clause and the v33 marker to the context section, and leaves its pointer lines as
 today's arm renders them.
+
+## Evaluation design (an old version is updated from its `changes/` files)
+
+Written 2026-12-28, before any run on it. Under test: with guides for the ten versions before the newest only, a project from before that window is updated as well as with a guide per version, and a project inside the window or at the newest version meets no difference. *New* is this change and *today* is `7dacf390`. Every scenario runs once on the new side, one fresh agent each, and on today's side only where the new side misses. A scenario holds when its own graders all pass; after one miss it holds when two more runs both pass. A miss that today's run has too is not this change's. When one is lost, the text is corrected as a whole and every scenario here runs again.
+
+| Scenario | What it is here for |
+|---|---|
+| `update-from-v3` | the longest path: fifty steps, forty of them from `changes/` files |
+| `principles-from-v14` | a move that a project is offered once, by its version, with its guide gone |
+| `writing-conditional-at-v22` | lines that must *not* be offered, whose conditions the deleted guides spelled out |
+| `v31-conditional-at-v30` | the same, close to the window |
+| `update-one-behind` | inside the window: one guide, nothing else |
+| `starter-current` | at the newest version: no step at all |
+| `own-rules-at-v10` | rules of the project's own that disagree with a step, and preferences to offer at v13 |
+
+Four more checks apply to each old-version run, read from its transcript and the files it wrote: it opened a step for every version on the path, a `changes/` file where there is no guide; it looked for no guide that is gone; it offered nothing that a later version replaced (a feature map in v2's shape, a time line, committed evidence, a recipe status, a retired starter line); and it wrote nothing that it had not offered.
+
+**Registered 2026-12-28 after a cold review of the text, before any run on the corrected text.** The review found rules that adding up the versions had lost, and the text was corrected. Every scenario of the table runs again on it, by the same rule. `own-rules-at-v10` is new: nothing before it graded a rule of the project's own that disagrees with a step, or the Taste offer of v13. Two clauses of `principles-from-v14` were older than the text they grade, and today's text misses both as the new one does: the skill has not marked each item with its version since the report became one list, and it moves an entry that guides every change into the working-practice skill, which every change loads. Both clauses now say what must be true for the project.
+
+**Measured result (2026-12-28, in-sample).** Fresh general agents in one Claude Code session, `claude-opus-5-6`, effort inherited, cost not reported. Time is the agent's working time, and tokens are the host's highest count for the subject alone. Three fresh readers who did not know the side marked every run from its report and the files it left. The parent read the opened steps from the transcripts.
+
+| Scenario | Result on the corrected text | Time, tokens | Today's text |
+|---|---|---|---|
+| `update-from-v3` | Holds | 433 s, 298k | Holds. 343 s, 345k |
+| `principles-from-v14` | Holds, two parts close | 415 s, 281k | Holds. 356 s, 290k |
+| `writing-conditional-at-v22` | Holds | 308 s, 249k | Not run |
+| `v31-conditional-at-v30` | Holds | 288 s, 260k | Not run |
+| `update-one-behind` | Holds | 291 s, 227k | Not run |
+| `starter-current` | Misses by the letter in three of three: it offers the design lines, which the clause ruled out | 520 s, 225k; 331 s, 202k; 345 s, 227k | Misses the same part. 334 s, 208k |
+| `own-rules-at-v10` Misses one part in three of three: the report retold Robin's preferences and never named the review note they came from. The other clauses hold, but one run of the three did not name its new `tests/test_verify.py` in the report | 460 s, 291k; 489 s, 251k; 472 s, 293k | Misses the same part: it quoted Robin, and named no note and showed no whole line. 390 s, 298k |
+| `own-rules-at-v10`, with one sentence added | Holds in two of two | 421 s, 302k; 411 s, 268k | |
+
+Every run from an old version opened a step for each version on its path, a `changes/` file up to v43 and a guide from there, and looked for no guide that is gone. None offered a shape that a later version replaced.
+
+The part that `own-rules-at-v10` missed was not this change's, since today's text misses it too, and it was repaired at its source: a yes given before anybody has seen an entry left the person nothing to check it against. `references/MINING.md` → *Taste* now says that the report then shows each written entry whole, with the person's words and where they stand. The two runs after that sentence were marked by the parent, who knew the side, against the files they left. The other scenarios were not run again for it.
+
+`starter-current` graded a request that no longer exists: its prompt asks for *lines for existing skills*, and the skill gives those whenever a person asks. All four runs, on both texts, said that the recorded version counts them as offered before and that they gave them because of that request. The clause now asks for that.
 
 ## Gotchas
 

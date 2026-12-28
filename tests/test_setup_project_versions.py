@@ -22,7 +22,9 @@ import re
 import subprocess
 from pathlib import Path
 
-from tests.prose import flat
+import pytest
+
+from tests.prose import flat, section
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SKILLS = REPO_ROOT / "claude-plugins" / "manifest-dev" / "skills"
@@ -91,12 +93,12 @@ def emitted_digest() -> str:
             path.relative_to(SETUP.parent.parent).as_posix().encode("utf-8") + b"\n"
         )
         digest.update(flat(text).strip().encode("utf-8") + b"\n")
-    for name, section in (("fit", fit_section()), ("shape", shape_section())):
+    for name, text_of_part in (("fit", fit_section()), ("shape", shape_section())):
         digest.update(
             f"setup-project/references/PRINCIPLES_SKILLS.md#{name}\n".encode()
         )
         digest.update(
-            flat(HTML_COMMENT.sub("", section)).strip().encode("utf-8") + b"\n"
+            flat(HTML_COMMENT.sub("", text_of_part)).strip().encode("utf-8") + b"\n"
         )
     return digest.hexdigest()
 
@@ -429,11 +431,15 @@ def test_a_new_version_replaces_the_one_behind_case_instead_of_adding_one() -> N
 
 GUIDE = re.compile(r"^v(\d+)-to-current\.md$")
 VERSION_NAMED = re.compile(r"\bv(\d+)\b")
+# How many of the newest versions keep a guide of their own. An older version's step is read from
+# its `changes/` file, so the folder stops growing by a file per version.
+GUIDES_KEPT = 10
 
 
 # Holds the decision in docs/adr/20261014-one-verification-harness-per-project.md.
-def test_one_upgrade_guide_per_older_version_each_covering_only_the_next() -> None:
-    # A project follows its own version's guide and then every later one, and setup-project
+# Holds the decision in docs/adr/20261228-only-the-newest-ten-versions-keep-an-upgrade-guide.md.
+def test_the_newest_versions_keep_a_guide_each_covering_only_the_next() -> None:
+    # A project follows its own version's step and then every later one, and setup-project
     # adds up what they offer (SKILL.md -> *The update pass*). So a guide says only what the next
     # version gives a project at its own version: one naming a later version, or recording one,
     # restates a step another guide owns, and a new version would have to edit it.
@@ -441,10 +447,11 @@ def test_one_upgrade_guide_per_older_version_each_covering_only_the_next() -> No
     guides = {
         int(m.group(1)): p for p in UPGRADES.glob("*.md") if (m := GUIDE.match(p.name))
     }
-    assert sorted(guides) == list(range(1, newest)), (
-        f"{UPGRADES.relative_to(REPO_ROOT)} must hold v1-to-current.md … "
-        f"v{newest - 1}-to-current.md and none for v{newest}; found "
-        f"{sorted(p.name for p in guides.values())}"
+    assert sorted(guides) == list(range(newest - GUIDES_KEPT, newest)), (
+        f"{UPGRADES.relative_to(REPO_ROOT)} must hold v{newest - GUIDES_KEPT}-to-current.md … "
+        f"v{newest - 1}-to-current.md and no other version's guide; found "
+        f"{sorted(p.name for p in guides.values())}. Before you delete the oldest, move what only "
+        "it says into the `changes/` file of the version it gives"
     )
     for number, path in guides.items():
         text = path.read_text(encoding="utf-8")
@@ -459,6 +466,18 @@ def test_one_upgrade_guide_per_older_version_each_covering_only_the_next() -> No
             f"{path.relative_to(REPO_ROOT)} records a version; setup-project records the "
             "newest once every guide on the path has an answer"
         )
+
+
+def test_no_setup_text_names_a_version_guide_that_is_gone() -> None:
+    # A step that sends a run to a deleted guide leaves it with nothing to follow.
+    setup = SKILLS / "setup-project"
+    gone = sorted(
+        f"{path.relative_to(REPO_ROOT)}: {name}"
+        for path in setup.rglob("*.md")
+        for name in re.findall(r"\bv\d+-to-current\.md", path.read_text("utf-8"))
+        if not (UPGRADES / name).is_file()
+    )
+    assert not gone, gone
 
 
 def test_shape_guides_load_whatever_version_is_recorded() -> None:
@@ -494,28 +513,77 @@ def test_shape_guides_load_whatever_version_is_recorded() -> None:
     ), "MOVE_TO_HARNESS.md restates its own load trigger; setup-project/SKILL.md owns it"
 
 
-def test_setup_project_follows_every_guide_from_the_recorded_version_on() -> None:
-    # The other half of the rule above: the loading layer walks the whole path and adds the
-    # guides up, so no single guide has to take a project to the newest version.
-    skill = re.sub(
-        r"\s+", " ", (SKILLS / "setup-project" / "SKILL.md").read_text("utf-8")
-    )
+def test_setup_project_follows_every_step_from_the_recorded_version_on() -> None:
+    # The other half of the rule above: the loading layer walks the whole path, an older version's
+    # step included, and adds the steps up, so no single guide has to take a project to the newest
+    # version and a project older than the oldest guide misses none.
+    skill = flat((SKILLS / "setup-project" / "SKILL.md").read_text("utf-8"))
     assert (
-        "`references/upgrades/vN-to-current.md`, then each later `vM-to-current.md`"
-        in skill
-    )
-    update = re.sub(
-        r"\s+", " ", (SKILLS / "setup-project/references/UPDATE.md").read_text("utf-8")
-    )
-    assert "an item a later version replaces is not offered" in update
+        "for vN and each later version vM but the newest, "
+        "`references/upgrades/vM-to-current.md`; where that folder has none, the "
+        "`references/changes/` file of the version after vM"
+    ) in skill
+    update = flat((SETUP / "UPDATE.md").read_text("utf-8"))
+    assert "An item a later version replaces is not offered" in update
+    assert "for an older one its `changes/` file, which is then the guide" in update
+
+
+# The deleted guides repeated these rules one by one, so nothing else holds them now.
+@pytest.mark.parametrize(
+    "rule",
+    [
+        "**Offer each thing once, as it stands today.**",
+        "an item two files name is offered once in its newest form",
+        "Offer what adds to or changes the project's files, and whatever a `changes/` file says is offered",
+        "A change that every principles skill takes in the same way is one offer for all of them",
+        "a change to a conventions file, which goes before any item that writes records or North Star lines under it",
+        "Find the recipes, settings and evidence through the project's own tool, never by assuming the default paths",
+        "add the missing rule to it, beside the nearest rule where it has no matching section",
+        "show both, and keep the project's unless the person picks the default",
+        "declining it changes what the project's files tell other tools and people, not what these skills do",
+        "**Never offer a starter line that a later version retires.**",
+        "moves only where the project keeps both skills, and leaves no second copy",
+    ],
+)
+def test_adding_up_the_versions_keeps_each_rule_the_guides_repeated(rule: str) -> None:
+    update = (SETUP / "UPDATE.md").read_text("utf-8")
+    assert rule in flat(section(update, "Adding up the versions"))
+
+
+# What only a deleted guide said and a project still needs, in the file of the version it gives.
+@pytest.mark.parametrize(
+    ("version", "sentence"),
+    [
+        (9, "Only what the owner rules, or a trusted delegation covers, is written"),
+        (13, "A project set up at an earlier version is offered this once"),
+        (13, "this offer is all that the version gives a project"),
+        (14, "offer the rule together with this addition, as one item"),
+        (14, "the person decides whether it gets its earlier Status back"),
+        (
+            29,
+            "a record with no `Decided by` now counts as a person's, and never adds the field itself",
+        ),
+        (
+            37,
+            "Where they state no bar for raising a held record, the example has nothing to sit in",
+        ),
+        (43, "where a reviewer that checks only design reads only that file"),
+    ],
+)
+def test_a_moved_sentence_stays_in_its_versions_file(
+    version: int, sentence: str
+) -> None:
+    assert sentence in flat((CHANGES_DIR / f"v{version}.md").read_text("utf-8"))
+
+
+def test_an_unattended_setup_reports_what_it_leaves_unwritten() -> None:
+    skill = flat((SKILLS / "setup-project" / "SKILL.md").read_text("utf-8"))
+    assert "so the run flags them in its report and leaves them unwritten" in skill
+    assert "and the run flags the rest the same way" in skill
 
 
 # A project whose ADR conventions never had the draft rule had nowhere to put v14's
-# sentence, so a run following the v13 guide offered it nothing. The guide offers the
-# rule with the sentence, and the change file states the item standalone.
+# sentence, so a run that read the item as an addition to that rule offered it nothing.
 def test_the_v14_draft_item_reaches_conventions_without_a_draft_rule() -> None:
-    guide = flat((UPGRADES / "v13-to-current.md").read_text())
-    assert "Where the project's conventions have no draft rule" in guide
-    assert "offer that rule with the sentence, as one item" in guide
     change = flat((CHANGES_DIR / "v14.md").read_text())
     assert "The ADR conventions gain, or extend, their rule for drafts" in change

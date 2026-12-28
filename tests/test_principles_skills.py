@@ -177,11 +177,9 @@ def test_a_principle_holds_unless_the_person_chose_the_departure() -> None:
 
 REVIEW_CODE = SKILLS / "review-code" / "SKILL.md"
 REVIEW_CODE_REFERENCES = {"defect-class", "state-machines"}
-# The shared review paragraph opens and closes on these; everything between them must match word for
-# word. review-code's copy opens with two sentences of its own (which dimension reports a departure;
-# its grade), which this pattern leaves out; the test asserts both separately.
+# The method's review rule opens and closes on these.
 REVIEW_RULE = re.compile(
-    r"A\s+project's\s+principles\s+skills\s+are\s+project\s+skills\s+named\s.*?"
+    r"A\s+review\s+holds\s+the\s+work\s+to\s+the\s+principles\s+in\s+the\s+same\s+way.*?"
     r"naming\s+the\s+principle\s+that\s+produced\s+it\.",
     re.S,
 )
@@ -384,13 +382,22 @@ def test_user_level_principles_shape_and_rules_are_pinned() -> None:
         "## Personal principles",
         "symlink",
         "non-symlink",
-        "Per-area project fallback",
-        "Silent repo-wins yield",
-        "Output-channel privacy",
+        "Direction ranks in strict order",
+        "`PRIVATE_SURFACES.md` → *Personal and private direction*",
+        "*The private-notes line and output privacy*",
+        "starter lines the project struck do not come back",
         "~/.manifest-dev/personal-state.md",
         "<!-- setup-project personal-principles update declined through vM -->",
     ):
         assert marker in section, f"User-level principles section lost {marker!r}"
+    # The rules those two pointers reach, which this section states nowhere else.
+    private = flat(METHOD.with_name("PRIVATE_SURFACES.md").read_text(encoding="utf-8"))
+    for marker in (
+        "a project principles skill covering an area supersedes the user's for that area",
+        "yields silently to any rule, convention, or record the repository commits",
+        "**Output-channel privacy:** `personal-<area>-principles` skills",
+    ):
+        assert marker in private, f"PRIVATE_SURFACES.md lost {marker!r}"
 
 
 # Holds docs/adr/20261220-user-level-working-practice-triggers-wrapper-audit-and-migration-deletion-surfaces-v45.md.
