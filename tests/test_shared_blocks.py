@@ -481,7 +481,7 @@ DIRECTION_ROLES: dict[str, tuple[str, frozenset[str]]] = {
 # of them, as `auto` does, reads the block once, and each skill still works installed alone.
 # Holds docs/adr/20261228-do-done-and-escalate-are-outcome-contracts-and-direction-is-read-once.md.
 DIRECTION_IN_REFERENCE = frozenset(
-    f"{SKILLS}/{name}" for name in ("figure-out", "do", "done", "escalate")
+    f"{SKILLS}/{name}" for name in ("figure-out", "define", "do", "done", "escalate")
 )
 
 
@@ -537,7 +537,7 @@ BLOCKS: dict[str, tuple[str, str, frozenset[str]]] = {
         frozenset(
             {
                 f"{SKILLS}/figure-out/references/OUTCOME.md",
-                f"{SKILLS}/define/SKILL.md",
+                f"{SKILLS}/define/references/OUTCOME.md",
                 f"{SKILLS}/design/SKILL.md",
             }
         ),
@@ -548,7 +548,7 @@ BLOCKS: dict[str, tuple[str, str, frozenset[str]]] = {
         frozenset(
             {
                 f"{SKILLS}/figure-out/references/OUTCOME.md",
-                f"{SKILLS}/define/references/MANIFEST.md",
+                f"{SKILLS}/define/references/PROTOTYPES.md",
                 f"{SKILLS}/design/SKILL.md",
             }
         ),
@@ -586,7 +586,7 @@ BLOCKS: dict[str, tuple[str, str, frozenset[str]]] = {
         "**Interview until the outcome is precise.**",
         frozenset(
             {
-                f"{SKILLS}/define/SKILL.md",
+                f"{SKILLS}/define/references/OUTCOME.md",
                 f"{SKILLS}/figure-out/references/OUTCOME.md",
             }
         ),
@@ -600,7 +600,7 @@ BLOCKS: dict[str, tuple[str, str, frozenset[str]]] = {
                 f"{SKILLS}/do/references/DIRECTION.md",
                 f"{SKILLS}/done/references/DIRECTION.md",
                 f"{SKILLS}/escalate/references/DIRECTION.md",
-                f"{SKILLS}/define/SKILL.md",
+                f"{SKILLS}/define/references/DIRECTION.md",
                 f"{SKILLS}/run-ticket/SKILL.md",
             }
         ),

@@ -15,8 +15,7 @@ migration path.
 Change only what the amendment reaches. Follow the effect through the whole agreement, including
 evidence seams, permissions, plain-language scope overrides, and stopping conditions. An abandoned
 constraint cannot survive in a test or a later handoff. An unaffected one cannot disappear with a
-proposed solution. Leave the file reading as current state (`MANIFEST.md` → *What belongs in a slim
-Delta Manifest*).
+proposed solution. Leave the file reading as current state (`MANIFEST.md` → *Manifest Schema*).
 
 - **Replace, don't add.** Delete what the amendment replaces rather than keeping it beside the new
   text, and replace a Known Assumption it supersedes rather than adding a second. A deleted item's
@@ -32,8 +31,7 @@ Delta Manifest*).
   against what the manifest now covers, and re-read existing gates for under-coverage over the
   widened area.
 - **An instance report locates the missed obligation.** With someone there to answer, faults found
-  in finished work go through the interview first (`SKILL.md` → *Interview until the outcome is
-  precise*). Then ask which claim should cover each one, and distinguish a claim drawn too narrowly
+  in finished work go through the interview first (`OUTCOME.md` → *Interview until the outcome is precise*). Then ask which claim should cover each one, and distinguish a claim drawn too narrowly
   from an inadequate evidence method or an evaluation that missed evidence. Repair that part in
   place. Broaden the claim only when its region was too narrow; do not add a sibling criterion for
   each reported instance.

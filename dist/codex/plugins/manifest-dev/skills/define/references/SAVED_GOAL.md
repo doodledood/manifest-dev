@@ -92,7 +92,9 @@ project with nothing people use; never backfill untouched pages or features.
   scenarios to any existing stub recipe rather than creating a second file, and never routing a
   page or feature spec into `NORTH_STAR.md`, `docs/adr/`, or a project principle. Show that exact
   spec text and destination path in the digest's opening confirm-or-veto block (surfacing any
-  agent-set `## Goal` first).
+  agent-set `## Goal` first). Where the person is there and said what the page is for, but has not yet
+  said yes to the text you made of it, the requirement is `hard` too: it says that the text is written
+  only on that yes, and the digest asks for it.
 - **Out-of-repo modes and unattended runs:** in `no-repo-writes` or `private` mode per
   `../../setup-project/references/PRIVATE_SURFACES.md`, skip repository feature-spec writes —
   targeting `~/.manifest-dev/projects/<repo-key>/docs/goals/` in `private` mode only on local,

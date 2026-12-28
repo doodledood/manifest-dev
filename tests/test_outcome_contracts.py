@@ -1,0 +1,70 @@
+"""A skill's `SKILL.md` states what a run is for and what fails it; what only some runs need stands in a
+reference, with the condition it loads on.
+
+Holds docs/adr/20261228-figure-out-is-an-outcome-contract-and-the-rest-loads-when-needed.md,
+docs/adr/20261228-do-done-and-escalate-are-outcome-contracts-and-direction-is-read-once.md and
+docs/adr/20261228-define-states-what-fails-a-contract-and-the-rest-loads-when-needed.md.
+
+A cap on words was rejected before (docs/adr/20261225-role-scoped-direction-blocks-and-disclosed-saved-goals.md),
+so these checks hold where a rule lives, not how long a file is.
+"""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+import pytest
+
+from tests.prose import flat, section
+from tests.test_shared_blocks import BLOCKS
+
+SKILLS = Path(__file__).resolve().parent.parent / "claude-plugins/manifest-dev/skills"
+
+# The shared blocks that every run of the skill needs, so that its SKILL.md carries them.
+EVERY_RUN: dict[str, set[str]] = {
+    "figure-out": {"decision-ask"},
+    "define": {"decision-ask"},
+    "do": set(),
+    "done": set(),
+    "escalate": set(),
+}
+# The heading of the table that says when each reference loads.
+LOADS = {
+    "figure-out": "Modes and what loads",
+    "define": "What loads",
+    "do": "What loads",
+}
+# Named beside a reference that has a row, and read with it.
+READ_WITH_ANOTHER = {"references/PRODUCT_KNOWLEDGE.md"}
+
+
+def _core(skill: str) -> str:
+    return (SKILLS / skill / "SKILL.md").read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("skill", sorted(EVERY_RUN))
+def test_the_core_carries_no_shared_block_that_only_some_runs_need(skill: str) -> None:
+    core = flat(_core(skill))
+    carried = {name for name, (_, marker, _) in BLOCKS.items() if marker in core}
+    assert carried == EVERY_RUN[skill], (
+        "a shared block that only some runs need belongs in a reference, with the condition it "
+        f"loads on in SKILL.md: {sorted(carried ^ EVERY_RUN[skill])}"
+    )
+
+
+@pytest.mark.parametrize("skill", sorted(LOADS))
+def test_every_reference_the_core_loads_has_a_condition(skill: str) -> None:
+    core = _core(skill)
+    rows = {
+        name: condition.strip()
+        for name, condition in re.findall(
+            r"^\| `(references/[\w-]+\.md)`[^|]*\| ([^|]+) \|",
+            section(core, LOADS[skill]),
+            re.MULTILINE,
+        )
+    }
+    named = set(re.findall(r"`(references/[\w-]+\.md)`", core))
+    missing = sorted(named - rows.keys() - READ_WITH_ANOTHER)
+    assert not missing, f"no row in the table says when these load: {missing}"
+    assert all(rows.values()), rows
