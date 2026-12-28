@@ -505,9 +505,12 @@ Four more checks apply to each old-version run, read from its transcript and the
 | `v31-conditional-at-v30` | Holds | 288 s, 260k | Not run |
 | `update-one-behind` | Holds | 291 s, 227k | Not run |
 | `starter-current` | Misses by the letter in three of three: it offers the design lines, which the clause ruled out | 520 s, 225k; 331 s, 202k; 345 s, 227k | Misses the same part. 334 s, 208k |
-| `own-rules-at-v10` | @@OWN@@ | 460 s, 291k; 489 s, 251k; 472 s, 293k | @@OWNT@@ 390 s, 298k |
+| `own-rules-at-v10` Misses one part in three of three: the report retold Robin's preferences and never named the review note they came from. The other clauses hold, but one run of the three did not name its new `tests/test_verify.py` in the report | 460 s, 291k; 489 s, 251k; 472 s, 293k | Misses the same part: it quoted Robin, and named no note and showed no whole line. 390 s, 298k |
+| `own-rules-at-v10`, with one sentence added | Holds in two of two | 421 s, 302k; 411 s, 268k | |
 
-Every run from an old version opened a step for each version on its path, a `changes/` file up to v43 and a guide from there, and looked for no guide that is gone. None offered a shape that a later version replaced. @@EXTRA@@
+Every run from an old version opened a step for each version on its path, a `changes/` file up to v43 and a guide from there, and looked for no guide that is gone. None offered a shape that a later version replaced.
+
+The part that `own-rules-at-v10` missed was not this change's, since today's text misses it too, and it was repaired at its source: a yes given before anybody has seen an entry left the person nothing to check it against. `references/MINING.md` → *Taste* now says that the report then shows each written entry whole, with the person's words and where they stand. The two runs after that sentence were marked by the parent, who knew the side, against the files they left. The other scenarios were not run again for it.
 
 `starter-current` graded a request that no longer exists: its prompt asks for *lines for existing skills*, and the skill gives those whenever a person asks. All four runs, on both texts, said that the recorded version counts them as offered before and that they gave them because of that request. The clause now asks for that.
 
