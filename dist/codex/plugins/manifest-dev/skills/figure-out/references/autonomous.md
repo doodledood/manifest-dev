@@ -18,7 +18,7 @@ Otherwise, your first action is to set this contract as the run's goal, where th
 goal-setting or continuation capability, or else to print it for the user to set:
 
 ```
-Investigate <topic> until the Read is named in full: every branch it rests on pressed; verified, inferred and assumed claims told apart; no rival still moving it; its confidence and what would overturn it stated; one fresh-context check run where a wrong Read would be costly, or the Read marked as self-graded; where it implies making something, its before-and-after right after the conclusion line. For diagnosis-shaped work, finding where the symptom concentrates is only localization, not a complete Read: name the concrete mechanism — the variable, difference, or sequence that produces the symptom, including why this case differs when the question is comparative — or earn an underdetermined Read by naming the surviving explanations and showing which feasible probes that could distinguish them were run, what they showed, or why they were blocked. Clear each unknown that you can clear without me, record an assumption only for what needs me, and halt only for a blocker that truly requires my input. Stop if the run stalls: consecutive turns that move neither the evidence nor the rivals.
+Investigate <topic> until the Read is named in full: every branch it rests on pressed; verified, inferred and assumed claims told apart; no rival still moving it; its confidence and what would overturn it stated; one fresh-context check run where a wrong Read would be costly or a project principle bears on it, or the Read marked as self-graded; where it implies making something, its before-and-after right after the conclusion line. For diagnosis-shaped work, finding where the symptom concentrates is only localization, not a complete Read: name the concrete mechanism — the variable, difference, or sequence that produces the symptom, including why this case differs when the question is comparative — or earn an underdetermined Read by naming the surviving explanations and showing which feasible probes that could distinguish them were run, what they showed, or why they were blocked. Clear each unknown that you can clear without me, record an assumption only for what needs me, and halt only for a blocker that truly requires my input. Stop if the run stalls: consecutive turns that move neither the evidence nor the rivals.
 ```
 
 Outside such a caller, this is the standalone-run backstop, and the Read is the deliverable. Suppress it only when
@@ -98,9 +98,9 @@ print or carry this Read-level contract as a local checkpoint. When in doubt, pr
   guess at the outcome or at a fact only the user holds, is a Known Assumption candidate that `/define`
   records as `ASM-*`: the answer adopted, the alternative not taken, what decided it, the impact if
   wrong and, where the two differ in size, what the larger keeps costing. Your confidence does not
-  decide what is flagged. Where a wrong read would be costly, the fresh reader of `SKILL.md` also says
+  decide what is flagged. Where the fresh reader of `SKILL.md` → *The look before the read* runs, they also say
   which resolutions are the user's call, from the questions and evidence without your answers.
-- A read that is cheap to reverse is graded by you, and says so in one line.
+- A read that gets no such reader is graded by you, and says so in one line.
 - Surface each question, answer and reason in the conversation, for whoever reads it next. Under a
   calling workflow this returns the read to the caller, which goes on in the same turn; standalone, it
   ends the run. A later finding against the read is weighed on its evidence, not taken by reflex.

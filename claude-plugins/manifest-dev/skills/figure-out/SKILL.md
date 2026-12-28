@@ -112,21 +112,30 @@ only where two plausible reasons would change them in opposite ways, and once.
   problem, and name the cost that moves you off it. What a larger one keeps costing to read, check and
   keep true is such a cost. Estimate agent work in agent sessions, never team-weeks.
 
-## Before a read that would be costly to get wrong
+## The look before the read
 
-A read is costly when acting on it is expensive or cannot be undone, and nothing on the way would show
-the mistake first. Where the next step is a cheap test, a change that can be taken back or another
-look, it is not, and gets none of this; nor does a lookup or a draft.
+Before you name a read or settle a proposal, one reader in a fresh context, who did not write it,
+tries to break it, once, when either holds:
 
-One reader in a fresh context, who did not write it, tries to break it, once: its assumptions, those
-beneath the goals and beneath your own recommendation among them, its rivals, the project principles
-that cover it (`../setup-project/references/PRINCIPLES_SKILLS.md`), and which choices in it are the
-person's. With nobody there to audit the read, that reader gets the problem, the settled bounds and
-the evidence without your conclusion or your answers, so that they reach their own, and each
-difference is a live rival. With a person there, they get the proposal, and no argument for it. Fix
-what it confirms and check only the fixes. A new shape gets one more look, and what is still unsettled
-after that goes to the person as a trade-off. Where no fresh context is to be had, reread it cold and
-say that you graded it yourself.
+- **It would be costly to get wrong:** acting on it is expensive or cannot be undone, and nothing on
+  the way would show the mistake first. Where the next step is a cheap test, a change that can be
+  taken back or another look, it is not.
+- **A principles skill of the project bears on a choice in it that matters,** also when that choice
+  can be taken back.
+
+Any other read you look over yourself for the same things. A lookup, a draft and a small, local call
+that is easy to reverse get neither.
+
+They look at what it assumes, beneath the goals and beneath your own recommendation and test too, and
+say of each assumption whether it stands, holds more narrowly, is unchecked or is broken; at its
+rivals; at the project principles that cover it (`../setup-project/references/PRINCIPLES_SKILLS.md`);
+and at which choices in it are the person's. A broken assumption is out before you name the read, and
+the read says which ones are unchecked and which one of the person's own broke. With nobody there to
+audit the read, that reader gets the problem, the settled bounds and the evidence without your
+conclusion or your answers, so that they reach their own, and each difference is a live rival. With a
+person there, they get the proposal, and no argument for it. Fix what it confirms and check only the
+fixes. A new shape gets one more look, and what is still unsettled after that goes to the person as a
+trade-off. Where no fresh context is to be had, reread it cold and say that you graded it yourself.
 
 ## Modes and what loads
 

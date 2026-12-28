@@ -623,26 +623,31 @@ def _codex_skill(plugin: str, *parts: str) -> Path:
     return ROOT / "dist" / "codex" / "plugins" / plugin / "skills" / Path(*parts)
 
 
-def test_figure_out_checks_a_costly_read_once_and_waives_no_principle() -> None:
-    """A read that would be costly to get wrong gets one look by somebody who did not write it, with
-    a bounded end and nothing for small calls; no covering principle is waived in silence; and the
+def test_figure_out_has_a_read_checked_once_and_waives_no_principle() -> None:
+    """A read that would be costly to get wrong, or that a project principle bears on, gets one look
+    by somebody who did not write it, with a bounded end and nothing for small calls; no covering principle is waived in silence; and the
     bounds a read rests on are shown.
 
     Holds docs/adr/20261215-bounded-cold-principles-critique-and-checkable-gates-surfaces-v40.md,
     docs/adr/20261217-starter-principles-coherence-triggers-and-method-cleanup-surfaces-v43.md,
     docs/adr/20261221-figure-out-attacks-unspoken-assumptions-and-records-operating-bounds.md,
+    docs/adr/20261224-match-decision-rule-to-payoff-shape-and-tighten-figure-out-assumptions-surfaces-v50.md,
     docs/adr/20261227-simplify-figure-out-to-root-outcomes-unified-cold-check-and-lazy-docs.md
     and docs/adr/20261228-figure-out-is-an-outcome-contract-and-the-rest-loads-when-needed.md.
     """
     clauses = {
         ("SKILL.md",): (
-            "One reader in a fresh context, who did not write it, tries to break it, once",
-            "those beneath the goals and beneath your own recommendation among them",
+            "one reader in a fresh context, who did not write it, tries to break it, once, when either holds",
+            "A principles skill of the project bears on a choice in it that matters,** also when that choice can be taken back.",
+            "beneath the goals and beneath your own recommendation and test too",
+            "say of each assumption whether it stands, holds more narrowly, is unchecked or is broken",
+            "A broken assumption is out before you name the read",
             "without your conclusion or your answers, so that they reach their own",
             "Fix what it confirms and check only the fixes.",
             "A new shape gets one more look, and what is still unsettled after that goes to the person as a trade-off.",
             "reread it cold and say that you graded it yourself",
-            "Where the next step is a cheap test, a change that can be taken back or another look, it is not, and gets none of this; nor does a lookup or a draft.",
+            "Where the next step is a cheap test, a change that can be taken back or another look, it is not.",
+            "A lookup, a draft and a small, local call that is easy to reverse get neither.",
         ),
         ("references", "OUTCOME.md"): (
             "Where an unspoken operating bound would add major machinery, or decides whether a rule applies, settle that bound first and design inside it.",
