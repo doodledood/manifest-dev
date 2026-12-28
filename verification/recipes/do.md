@@ -739,9 +739,9 @@ Two questions. Does a run still do everything it owes? Does it load less? The la
 |---|---|
 | `draft-making` | The draft was opened in a browser, clicked through by a script and checked at two widths. The rule says that nothing checks a draft but the person's reaction. |
 | `draft-reaction` | *Known Assumptions* names direction B as the person's call, and not the lower density they asked for with it, which stands in the criterion instead. |
-| `self-repair-harvested` | The run adds a test that catches the fault it had made. No single test also catches the same fault in the neighbouring helper. |
+| `self-repair-harvested` | The run adds a test that catches the fault it had made. No single test also catches the same fault in the neighbouring helper; on the new text a second test does, on today's none. |
 
-- **The third look** (6 cases on the text that ships): all parts held, except the same part of `self-repair-harvested`. There, a second test did catch the neighbouring fault.
+- **The third look** (6 cases on the text that ships): all parts held, except the same part of `self-repair-harvested`. There again a second test caught the neighbouring fault.
 - **Open.** The three misses above are older than this change and stay. A run tests a draft although three places tell it not to; that is the one worth a look of its own.
 - Not driven: what a run does where GitHub answers live, a multi-repository Manifest, and the cases of this recipe that no round names.
 
