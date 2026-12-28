@@ -24,7 +24,7 @@ from suggestions still under discussion.
 
 - **In-project direction on fresh or open requests:** Inside a project (per `SKILL.md`'s project
   definition; projectless runs skip project surfaces), on a fresh or open request honor standing
-  repository-committed direction read-only per `../SKILL.md` → *The project's direction* —
+  repository-committed direction read-only per `DIRECTION.md` → *The project's direction* —
   context-file rules, repository area principles, decision records, North Star, and check
   any saved goal for the page or feature it touches (its lasting feature spec: `## Goal`,
   `## What must hold`, and `## Non-goals` in its recipe, product spec, design doc, or
@@ -93,8 +93,7 @@ Choose the direct path vs `figure-out` deliberately:
   goal), and visual prototypes for a new or reworked design are delegated to the executing agent
   downstream (do not build prototypes during this session unless the person explicitly asks for them
   now). Use its Read directly as your settled source without repeating settled questions. If
-  `figure-out` is unavailable, say so and interview directly here per `SKILL.md` → *Interview until
-  the outcome is precise* (or stop without a goal if investigation cannot proceed).
+  `figure-out` is unavailable, say so and interview directly here per `OUTCOME.md` → *Interview until the outcome is precise* (or stop without a goal if investigation cannot proceed).
 
 **How `--goal` delegates method and prototypes.** Leave execution method open to the agent that does
 the work. New or reworked look-and-flow prototypes belong to that executing agent too: where look
@@ -104,8 +103,7 @@ write the goal so the executing agent shows the person two or three distinct pro
 as far as it can go toward the whole outcome, recommending one with trade-offs — and builds the
 picked one (or, unattended, builds the recommended one and names it first). Build prototypes
 yourself only when the person explicitly asks you to (kept outside the project's files). On updates,
-ask only where the outcome changes — or where faults share an unstated quality, following
-`SKILL.md` → *Interview until the outcome is precise* across the open outcome points those faults
+ask only where the outcome changes — or where faults share an unstated quality, following `OUTCOME.md` → *Interview until the outcome is precise* across the open outcome points those faults
 reopen; treat a Manifest's hard claims as settled unless flagged unconfirmed. Turn a released feature or method into a
 replaceable idea beside its purpose, omit a released testing routine once its outcome is stated, and
 say of each way they keep that it is their choice, so later runs do not re-ask. Ask in plain words with
@@ -156,8 +154,7 @@ evidence-backed working-claim rules. Add no unrequested metric, budget, format, 
 review step, or destination-supplied policy. Count characters programmatically (spaces and
 punctuation included) to at most 4,000; the ceiling is not a target.
 
-**Cold read (one fresh context, goal first).** Give one fresh context the goal alone plus
-`../SKILL.md` and this file (`GOAL.md`) as the standard — reviewing only, drafting nothing — and ask
+**Cold read (one fresh context, goal first).** Give one fresh context the goal alone plus `../SKILL.md`, `OUTCOME.md` and this file (`GOAL.md`) as the standard — reviewing only, drafting nothing — and ask
 what it would build, its limits, a substantially different valid solution it could still choose, and
 how it would judge done. Then supply the sources as text (Manifest file, read text + log path, or
 quoted settling conversation messages), user amendments, and your list (as a claim to check, not
@@ -187,6 +184,8 @@ or command prefix). Add a brief note below only if an unattended request conflic
 repository-committed direction (reported first in that note: what was asked, the covering
 repository-committed line, what was done instead, and the one change that restores what was asked),
 a reference file must be sent alongside the goal, a finding was rejected (with reason), something
-stayed unconfirmed, or the review was self-graded; otherwise return the fence alone. Apart from
+stayed unconfirmed, or the review was self-graded; otherwise return the fence alone. The list of user's calls that
+`DIRECTION.md` asks a report to open with is for a Manifest's digest: nothing here stands before the
+fence. Apart from
 drafts or prototypes explicitly requested outside the project's files, this mode drafts text only —
 never editing sources, emitting a `/do` handoff, setting a running goal, or starting the work.

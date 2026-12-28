@@ -75,7 +75,7 @@ Deterministic gate.
 ## Cross-repo gates and PR shipping
 
 Cross-repo verification often depends on prerequisites the user controls ("all PRs deployed to
-staging"). Such a criterion stays an AC, as `MANIFEST.md` → *Verdicts* says of every criterion that
+staging"). Such a criterion stays an AC, as the end of `MANIFEST.md` says of every criterion that
 waits on outside action, naming the prerequisite in its claim or `Check:` so an evaluation that
 cannot reach it reports the wait and what is pending.
 

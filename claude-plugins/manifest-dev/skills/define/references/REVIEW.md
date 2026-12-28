@@ -23,7 +23,7 @@ the consequence. A good alternative cannot overrule a deliberately required meth
 
 Check it against two things, both handed to you:
 
-- **The rules it was written under** — `/define`'s `SKILL.md` and `MANIFEST.md` (including its slim
+- **The rules it was written under** — `/define`'s `SKILL.md`, `OUTCOME.md`, `DIRECTION.md` and `MANIFEST.md` (including its slim
   4-section schema), the task files the session loaded, the project context file, the area
   principles handed to you, any saved page or feature specs handed to you, and any Taste entries.
   Read them first and check against what they say, exceptions included; they are the standard, not

@@ -161,7 +161,7 @@ def test_a_principle_holds_unless_the_person_chose_the_departure() -> None:
     for path in (
         METHOD,
         SKILLS / "figure-out" / "references" / "DIRECTION.md",
-        SKILLS / "define" / "SKILL.md",
+        SKILLS / "define" / "references" / "DIRECTION.md",
     ):
         text = flat(path.read_text(encoding="utf-8"))
         where = path.relative_to(ROOT)

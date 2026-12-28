@@ -1,6 +1,7 @@
 # Taste on reversal
 
-The Taste entry `MANIFEST.md` → *Taste on reversal* has you offer before the handoff.
+The Taste entry that `MANIFEST.md` → *What the conversation settles, and what stays open* has you offer
+before the handoff.
 
 Show the drafted generalized entry verbatim — quoting the user's exact words beside it — in three parts: the preference, stated as a principle that carries to
 calls never discussed and naming the kind of call it covers; the rationale, built

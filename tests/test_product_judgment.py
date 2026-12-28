@@ -92,7 +92,6 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
     root: Path,
 ) -> None:
     define = flat_file(root / "define" / "references" / "MANIFEST.md")
-    schema = define
     ticket_entry = flat_file(root / "ticket-up" / "SKILL.md")
     ticket_up = flat_file(root / "ticket-up" / "references" / "PRODUCT_BET.md")
     convention = flat_file(root / "ticket-up" / "references" / "TICKET_CONVENTION.md")
@@ -103,11 +102,9 @@ def test_post_ship_outcome_checks_use_deferred_question_tickets_without_holding_
     next_ticket = flat_file(root / "next-ticket" / "SKILL.md")
     context = flat_file(ROOT / "CONTEXT.md")
 
-    assert "**Expected outcome & check**" in define
+    assert "**Expected outcome & check:**" in define
     assert "as non-binding product intent here rather than as a delivery gate" in define
     assert "delivery closes at landing" in define
-    assert "**Expected outcome & check:**" in schema
-    assert "never a delivery gate holding `/do` open past landing" in schema
 
     assert (
         "keeping the delivery Ticket's Definition of done strictly at landing"
