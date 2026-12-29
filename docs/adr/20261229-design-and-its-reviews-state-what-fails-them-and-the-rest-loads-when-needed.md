@@ -21,7 +21,7 @@ fifths of the text, and a change of one label read all of them. What makes a des
 between them.
 
 ## Decision
-- **Each of the three opens with what the work is for and what fails it,** 6,607 words together.
+- **Each of the three opens with what the work is for and what fails it,** 6,651 words together.
 - **In `design` the shared rules stand in references of its own,** word for word, each read on a condition a
   run can see: `references/OUTCOME.md` before it asks about the outcome or makes something while a point of
   it is open, `references/PROTOTYPES.md` once a person is there to pick a look that nobody has settled,
@@ -54,7 +54,7 @@ Measured on 2026-12-29 on made-up projects, one model and one host, with the rul
 and the marking done by readers who did not know the side. The table is in `verification/recipes/design.md`
 → *Evaluation design (design, design review and the UX audit as outcome contracts)*.
 
-- **Nothing is lost.** 33 cases ran on the new text, nine of them on both.
+- **Nothing is lost.** 34 cases ran on the new text, ten of them on both.
 - **Three fixtures held faults nobody meant,** and are repaired. The console that must come out clean of a
   review showed why it refused a number, but off the screen in a low window. The review found it.
 - **A small change loads 2,330 words of the skill's files in place of 3,552,** a review of a reading page
@@ -63,6 +63,9 @@ and the marking done by readers who did not know the side. The table is in `veri
   request that listed three faults would have been patched in three places, and an audit of one page would
   have reported every journey that passes it by. All were repaired first. The pull request accounts for
   every rule of the old text.
+- **A second reader, of the finished change, found what the first had not:** that spending and what cannot be
+  undone wait for a yes stood only in a reference that a settled request does not load. A limit like that
+  stands in `SKILL.md` in front of every condition.
 
 ## Consequences
 - Positive: what a design or a review must not get wrong stands on the first page of each skill.
@@ -72,7 +75,7 @@ and the marking done by readers who did not know the side. The table is in `veri
 
 ## Enforced by
 partly — `tests/test_outcome_contracts.py` pins that each skill's references have a row that says when they
-load; `tests/test_shared_blocks.py` the shared blocks word for word; `tests/test_intended_experience.py`,
+load, and the limit on spending in `design/SKILL.md`; `tests/test_shared_blocks.py` the shared blocks word for word; `tests/test_intended_experience.py`,
 `tests/test_audits_find_causes.py` and `tests/test_audit_ux.py` what the reviews judge against. Whether a
 run reads a reference when it should is behavior, held by the cases of the three recipes when they are run.
 
