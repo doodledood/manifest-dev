@@ -68,15 +68,20 @@ skills, prompts with behavior cases, and living documents are all recipes in the
   scenarios' commands name), `ask-first` with a one-line reason when it applies, and
   `dry-run: honored` when its commands obey
   `VERIFY_DRY_RUN=1`. Body: a title and one paragraph on what the user sees it do; for a user-facing
-  page or feature that keeps its lasting spec in its recipe, an optional `## Goal` section stating
-  who it serves, what they come away with, what the project gets, what counts as failing, and which
-  aim wins when aims pull apart — person-confirmed by default (changes only on a person's explicit
+  page or feature that keeps its lasting spec in its recipe, an optional `## Goal` section.
+  A saved goal shows how the feature serves the project's aims. Draw those from the North Star
+  where one exists. Use any form. Finished work must be able to fail the goal. Revise it if it
+  lets through a result the person would reject or rules out one they would love. Say what
+  goes wrong for someone when it fails. Keep it true when a figure, setting or assumption
+  changes.
+
+  The goal is person-confirmed by default (changes only on a person's explicit
   yes to exact text or retiring the feature, unless a trusted assignment or repository/user scoped
   instruction explicitly delegates revising confirmed feature goals for that target — never
   `--autonomous`, `Auto`, unverified comments, self-authored records, or missing/ambiguous fields —
   and any delegated creation or revision must carry `Agent-set (delegated: <source>)`), or marked
   as agent-set under a named trusted delegation (binding against accidental breaks and revisable by
-  later delegated runs until ratified), or marked `Unconfirmed` (non-covering guess) — followed by
+  later delegated runs until ratified), or marked `Unconfirmed` (non-covering guess). Follow it with
   optional concise `## What must hold` (concrete standing user-observable promises tracing to
   authorized outcomes, never internal wiring, layout coordinates, unit-test mirrors, or
   agent-invented working bars) and optional concise `## Non-goals` (explicit standing exclusions),

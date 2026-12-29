@@ -1,5 +1,7 @@
 # define eval suite
 
+**December 29, 2026, preparing surfaces v54.** The saved-goal guidance changes in the verification tool. The harness in the unfit-recipe fixture follows the shipped copy. Earlier suite measurements remain stale. No suite ran for this change.
+
 **December 29, 2026, every bug is solved where it comes from (`manifest-dev` 17.16.0).** All suite measurements remain stale. `define/SKILL.md` gains one line in *What fails it*: a Manifest that asks for a fix says what in the design allows the bug, which earlier fixes that weakness needed, where else it sits, and the design in which it cannot happen, and from the second of a kind on it owes that the bug can no longer happen. A goal from `--goal` carries none of it. No case and no grader of this suite changed, and no suite ran for it. Drives in `verification/recipes/{define,define-goal}.md` check the change; how they are read is in `verification/recipes/do.md` → *Evaluation design (a bug is fixed where it comes from)*.
 
 **December 28, 2026, a way binds only where the person keeps it (`manifest-dev` 17.8.0).** All suite measurements remain stale. `define` carries the same shared rule as `figure-out`: one test tells a way from an outcome, ways that much rests on are named once and bind only where the person keeps them, and a small or clear request is built as asked. The reviews of a goal and of a Manifest look for a way worded as a result that no source shows the person asking for. Drives in `verification/recipes/{define,define-goal,figure-out}.md` check the change; no suite ran for it.
