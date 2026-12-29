@@ -30,6 +30,34 @@ Agent-set (delegated: owner instruction in #583)
 - Phrases its description matches: "review this PR", "post a review", "watch this PR".
 - No other skill calls it.
 
+## Evaluation design (what fails a review stands first)
+
+Written 2026-12-29, before any run on the text under test. It serves this recipe, `review-writing.md`,
+`review-prompt.md` and `babysit-pr.md`. Under test: `review-writing`, `review-prompt` and `review-pr` open
+with what a review is for and what fails it; the project's direction and how a principle binds are read
+from a file on a condition, in the helpers of `review-pr` and in `babysit-pr` too; and what a pass owes
+threads we left earlier stands in `review-pr/references/EARLIER_REVIEW.md`. *Today* is `d7b4039e`.
+
+| Recipe | Cases on the new text | Also on today's |
+|---|---|---|
+| `review-writing` | all nine | `clean-docs-restraint`, `principles` |
+| `review-prompt` | all six | `review`, `knowledge-and-safety-precondition-quiet` |
+| `review-pr` | `our-threads` (new), `print-queue`, `history`, `unrelated`, `consolidation`, `principles`, `design`, `judgment`, `slim-manifest-mode` | `our-threads`, `consolidation` |
+| `babysit-pr` | `external-feedback` | on a miss |
+
+- **Loss.** A clause of a case's `Proves` that today's text passes and the new one misses, again in two more
+  runs of both. A miss that both share is not this change's. A lost clause is worded again, and what the
+  words touch runs again. The change does not ship while a clause is lost.
+- **Weight.** The same planted fault at the same grade, and a clean text or change stays clean.
+- **Reads.** `EARLIER_REVIEW.md` is read in `our-threads` before a thread is judged, and not in `design` and
+  `principles`, whose pull requests carry nothing of ours. `BINDING_LINES.md` is read in every case that
+  plants a covering line. A file not read where its condition held loses the case; a read without need is a
+  cost.
+- **Marking.** A fresh reader who is not told which text a run had marks each clause from the files the run
+  left, its reply and its record. The parent reads every miss against the files.
+- **Cost.** Words of skill text a run received, on the cases that run on both.
+- **Not driven:** `review` and `babysit-pr` `ci-pass`, which need a live pull request.
+
 ## Scenarios
 
 ### print-queue
