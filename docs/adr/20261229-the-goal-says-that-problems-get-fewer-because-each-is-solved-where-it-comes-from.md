@@ -22,9 +22,9 @@ over time but fewer, and solving a problem where it comes from is how.
 The goal in `NORTH_STAR.md` gains one sentence: "Problems get fewer as the work continues, because each
 is solved where it comes from."
 
-No other position changes. *How we know* has no measure for it, and gets no `empty` entry until the user
-answers the one offered. The bet on convergence still says that every correction becomes a check. Both are
-put to the user as offers and not written here.
+Its measure is a ruling of its own, in `20261229-the-north-star-counts-the-bugs-that-come-back`. No other
+position changes. The bet on convergence still says that every correction becomes a check; a change there is
+put to the user as an offer and not written here.
 
 ## Alternatives Considered
 - **Leave it to the starter principle and the skills** — Not chosen: they say how a problem is handled,
@@ -38,7 +38,7 @@ put to the user as offers and not written here.
 - A session can weigh a patch that leaves the kind of problem in place against the goal itself.
 
 ### Negative
-- The goal promises something that nothing measures yet.
+- The goal promises something that nobody has counted yet.
 
 ## Enforced by
 none — a position the owner ruled; the North Star informs and never binds.
@@ -49,3 +49,4 @@ none — a position the owner ruled; the North Star informs and never binds.
 - Related: 20261102-the-convergence-bet-counts-debt-paid-on-the-change-that-meets-it holds the bet named
   above
 - Related: 20261229-every-bug-a-skill-meets-is-solved-where-it-comes-from is the rule that serves it
+- Related: 20261229-the-north-star-counts-the-bugs-that-come-back is its measure

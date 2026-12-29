@@ -166,6 +166,13 @@ recognition is welcome as a consequence, never a target traded against those end
 
   — empty: the trust part of the goal has no measure. What would fill it: the eval baseline or our own projects reporting rework. 2026-10-21
 
+- **Bugs that come back** — among the bugs fixed after they shipped, the share that a better fix of an
+  earlier shipped bug would have prevented: one change of design, within reach at the time, that stops
+  both; down. Whoever marks a repeat names that change. Read it beside the number of bugs, since
+  fewer one-offs alone push the share up.
+
+  — empty: nobody has counted a period yet. What would fill it: two periods of one of our own projects, each marked from its history by someone who made none of the fixes. 2026-12-29. Records: The North Star counts the bugs that come back.
+
 - **A codebase that gets easier to change correctly** — corrections that became checks, and debt
   paid on the path of later changes; up.
 

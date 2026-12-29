@@ -105,8 +105,9 @@ and case, marked by readers who did not know which text made which. The table is
 `verification/recipes/do.md` → *Evaluation design (a bug is fixed where it comes from)*.
 
 These runs can show one thing: whether a run does what the rule asks, which is to find the design and build
-it. They cannot show what that saves afterwards. So a tie here is no ground for taking the rule out, and a
-miss asks for a better way to reach the design.
+it. They cannot show what that saves afterwards, which the North Star's measure *Bugs that come back* is
+there to count. So a tie here is no ground for taking the rule out, and a miss asks for a better way to
+reach the design.
 
 - **The step before a fix changed no result.** In the three cases made for it, a bug that is the third of its
   kind in `do`, in `figure-out` beside another topic, and in `define` beside a feature, every run on the
@@ -157,5 +158,5 @@ Issues.
 - Related: 20261229-in-do-a-fix-covers-its-weakness-everywhere-and-a-design-comes-before-a-check changes
   what in `do` pulled the other way
 - Related: 20261229-the-goal-says-that-problems-get-fewer-because-each-is-solved-where-it-comes-from states
-  the outcome it serves
+  the outcome it serves, and 20261229-the-north-star-counts-the-bugs-that-come-back what would show it
 - Related: 20261013-the-users-rules-override-plugin-defaults is why a project's own rule wins
