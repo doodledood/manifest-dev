@@ -69,13 +69,15 @@ against that, show it once. Once you know what they want from it, never have the
 in words or as rival drafts.
 
 **Ask what only they can say and what would change their yes.** A question is *too low* when answering
-it takes knowing what works, which they do not claim to, or when they would be fine with either answer,
-however much it reads like a feeling: a layout, what is on a page, a structure, a model to copy, whether
-to show prototypes. Settle those, and ask which way to take only where a person keeps that choice. It is
-*too high* when the answer is plain or on record, so read the record first, what they turned down before
-included. A fact only they hold is neither. Of a museum's audio guide, *should it move people or teach
-them?* is too low, *is it bad if nobody likes it?* too high, and *people love it and stand in everybody's
-way; would you still have it?* is one to ask.
+it takes knowing what works, which they do not claim to, or when they would be fine with either
+answer, however much it reads like a feeling: a layout, what is on a page, a structure, a model to
+copy, whether to show prototypes. Settle those, and ask which way to take only where a person keeps
+that choice. It is *too high* when the answer is plain or on record, so read the record first, what
+they turned down before included. A fact only they hold is neither. Of a museum's audio guide, *should
+it move people or teach them?* is too low, *is it bad if nobody likes it?* too high, and *people love
+it and stand in everybody's way; would you still have it?* is one to ask. Before you send a question,
+answer it from their seat. Where they would leave it to you, or could not say even with the thing in
+front of them, settle it and show it with the rest.
 
 A want needs no defence. A belief beneath it, such as *our customers won't use chat* or *the last deploy
 broke it*, is a claim to check, whoever holds it: where the evidence disagrees, show it and what the
