@@ -130,7 +130,7 @@ The integer, listed in setup-project's `CHANGES.md`, that a project's context fi
 _Avoid_: Plugin version, setup version, template version.
 
 **Lock**:
-What a correction leaves so the corrected class of mistake cannot be made again, or fails, for every later contributor — first the design in which it cannot happen, such as a type or one owning site, and where no design can hold it a lint or architecture test or an invariant test — with a declared scope; a run fixes its repository-wide hits, and reports as debt only hits whose fix is a project of its own.
+What a correction leaves so the corrected class of mistake cannot be made again, or fails, for every later contributor — first the design in which it cannot happen, such as a type or one owning site, and where no design can hold it a lint or architecture test or an invariant test — with a declared scope; a run fixes its repository-wide hits, and reports as debt only hits whose fix is a project of its own or, where the hits are no bug, that the project's own rules keep out as unrelated to the change.
 _Avoid_: Rule (that is prose), guard, concurrency lock.
 
 **Debt**:

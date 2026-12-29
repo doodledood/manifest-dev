@@ -479,13 +479,14 @@ project of its own stays as Debt. A repair also stays as Debt if the rules of yo
 unrelated fixes out of a pull request.
 
 ### Lock
-<!-- context: e7821af1deec -->
+<!-- context: a72c1854142f -->
 A Lock is what a run adds after a correction, so that no later contributor makes the same kind of
 mistake again. The first choice is a design in which the mistake cannot occur. Examples are a type,
 or one place that all callers go through. A lint rule or a test is for what no design can prevent.
 
 A Lock has a declared scope. The run fixes the existing violations that it finds. It reports them as
-Debt only when the fix is a project of its own.
+Debt only when the fix is a project of its own. It also reports violations that are not bugs as Debt
+if the rules of your project keep unrelated fixes out of a pull request.
 
 ### Debt
 <!-- context: a59755edc032 -->

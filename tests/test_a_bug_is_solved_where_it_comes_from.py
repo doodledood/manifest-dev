@@ -31,10 +31,14 @@ SHARED = (
     "what in the design allows the bug, which earlier fixes that weakness needed, where else it"
     " sits, and the design in which it cannot happen",
     "A first of its kind is",
-    "in every place it sits. From the second on, that design is",
-    "the earlier fixes come out; where it is",
-    "Beyond the fix's own test, a check is",
-    "A true one-off gets a small fix. A project's own rule on this point wins",
+    "in every place it sits. From the second on,",
+    "the earlier fixes answered",
+    "they come out",
+    "a choice somebody",
+    "the bug is still fixed in every place it sits, and the",
+    "Beyond the fix's own test, a check is only for what no design can hold",
+    "A true one-off, which sits nowhere else and is not shown to come back, gets a small fix, and one"
+    " line saying so instead of the rest. A project's own rule on how a bug is fixed wins",
 )
 
 
@@ -57,11 +61,14 @@ def test_each_skill_holds_every_bug_to_the_rule(skills: Path, name: str) -> None
 
 @pytest.mark.parametrize("skills", [SOURCE, CODEX], ids=["source", "codex"])
 def test_each_skill_says_which_bugs_it_covers(skills: Path) -> None:
-    assert "its own, one on the path, or one a review or a person reports" in _rule(skills, "do")
+    assert (
+        "the one it was asked for, its own, one on the path, or one a review or a person reports"
+        in _rule(skills, "do")
+    )
     assert "also where the bug is not the topic" in _rule(skills, "figure-out")
     assert "also where the bug is a small part of the work" in _rule(skills, "define")
     # The owner turned the step down for goals: docs/adr/20261224-rejected-the-step-before-a-fix-…
-    assert "a goal (`--goal`) carries none of this" in _rule(skills, "define")
+    assert "With `--goal`, add none of this to what the sources settle" in _rule(skills, "define")
 
 
 @pytest.mark.parametrize("skills", [SOURCE, CODEX], ids=["source", "codex"])
@@ -70,6 +77,6 @@ def test_nothing_in_do_cuts_a_weakness_short_or_puts_the_check_first(skills: Pat
     harvest = flat_file(skills / "do/references/HARVEST.md")
     assert "The other places of a fix's own weakness are no different issue" in entry
     assert "is reported as debt, with why and with the design that would end it" in entry
-    assert "(*What you meet on the way*) or a choice somebody retains, the report names it" in entry
+    assert "crosses a hard limit of the Manifest or is a choice somebody retains" in entry
     assert harvest.index("**Design before check:**") < harvest.index("**The bar:**")
     assert "A check covers what no design can hold" in harvest

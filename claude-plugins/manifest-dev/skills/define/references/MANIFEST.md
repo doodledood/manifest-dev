@@ -63,7 +63,8 @@ Taste entry does; one repository's Taste entry narrows nothing in another.
 
 - **Scope ceiling** (`INV`, hard, Judgment gate): the work added stays within what this Manifest
   authorizes and its Appetite, plus the bounded mandatory build work met on the path (pre-existing
-  fixes, applied Medium+ review repairs, required rule sweeps). The gate itself says that a diff
+  fixes, the other places and the design that a bug's fix takes in, applied Medium+ review repairs,
+  required rule sweeps). The gate itself says that a diff
   which was there before, such as a `--babysit` pull request's or a merged base branch, is not judged
   again as excess.
 - **Project checks, real use and a cold review** (one or two gates, by the surfaces touched). Whole-tree
@@ -148,10 +149,10 @@ Taste entry does; one repository's Taste entry narrows nothing in another.
 - **It ranges over the region, not an inventory.** For *no X anywhere in R*, the evaluator enumerates R.
   Where nobody can look at all of it, name a closed set, its source and its limits.
 - **All gates can hold together** within the stated scope and conditions.
-- **A fix by guard, fallback, wrapper or threshold,** also one they asked for, is checked against the
-  code and its history first. Where earlier fixes rest on the same assumption, the rule on a bug's kind
-  applies (`SKILL.md` → *What fails it*), and what takes the place of the fix they asked for is raised
-  to the owner, or ahead of everything else in the digest.
+- **A fix by guard, fallback, wrapper or threshold** that they asked for is checked against the code
+  and its history first. Where earlier fixes rest on the same assumption, it stays owed until they let
+  it go, and the design that would take its place (`SKILL.md` → *What fails it*) is raised to the
+  owner, or ahead of everything else in the digest.
 - **Assumptions are sorted.** One that would only redo work goes to an `ASM-*`; one that would sink the
   approach is settled now. A criterion nobody can check and nobody required is sharpened or dropped with
   an `ASM-*`; one they required becomes a judgment gate.

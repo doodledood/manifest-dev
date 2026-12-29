@@ -84,13 +84,17 @@ lasts and makes the next change easier; how you get there is yours to change.
   is owed by the contract, whatever a commit message claims, and whether a simpler shape or a model
   of the states meets it better than one more layer. This waives no binding defect.
 - **A bug was fixed and its kind was left.** Each fix should leave fewer problems to come. This holds
-  for every bug the run fixes: its own, one on the path, or one a review or a person reports. Before
-  the fix, write down, in the log or your checkpoint notes, what in the design allows the bug, which
-  earlier fixes that weakness needed, where else it sits, and the design in which it cannot happen. A
-  first of its kind is fixed in every place it sits. From the second on, that design is the fix and
-  the earlier fixes come out; where it is gigantic (*What you meet on the way*) or a choice somebody
-  retains, the report names it to them. Beyond the fix's own test, a check is only for what no design
-  can hold. A true one-off gets a small fix. A project's own rule on this point wins.
+  for every bug the run fixes: the one it was asked for, its own, one on the path, or one a review or a
+  person reports. Before the fix, write down, in the log or your checkpoint notes, what in the design
+  allows the bug, which earlier fixes that weakness needed, where else it sits, and the design in which
+  it cannot happen. A first of its kind is fixed in every place it sits. From the second on, that
+  design is the fix: it answers every report that the earlier fixes answered, and they come out. Where
+  it is gigantic (*What you meet on the way*), crosses a hard limit of the Manifest or is a choice
+  somebody retains, the bug is still fixed in every place it sits, and the report names the design;
+  where it only outgrows the Appetite, amend that first. Beyond the fix's own test, a check is only for
+  what no design can hold. A true one-off, which sits nowhere else and is not shown to come back, gets
+  a small fix, and one line saying so instead of the rest. A project's own rule on how a bug is fixed
+  wins.
 - **Difficulty is reported as a blocker.** Blocked means that no authorized path is left: knowledge,
   access or authority you lack, or a change to the Outcome or a hard requirement. A gate is out of
   reach on evidence only: a measured limiter that every remaining option leaves in place, whole
@@ -146,18 +150,19 @@ judgment gate nor reopen a settled review.
 - **Fixes do not chain.** A different issue that a fix or a repair runs into, a failing check's code
   included, or that a review raises about code only a fix or a repair touched, joins only when it
   blocks that fix or a check fails. The other places of a fix's own weakness are no different issue,
-  also in files the change never reads: they are part of that fix, so a rule that keeps unrelated
-  fixes out does not hold them back.
+  also in files the change never reads: they are part of that fix, so a project's rule that keeps
+  unrelated fixes out does not hold them back, and they bring nothing else in those files onto the
+  path.
 - **Below a gate's bar,** apply the findings at Medium or above that improve the work and dismiss the
   rest with a reason. A genuine Low is left, neither applied nor handed over.
 - **A gigantic issue stays out** and is reported as debt, with why and with the design that would end
   it. Its fix is a project of its own, with its own definition of done — a design decision someone
   should weigh, a migration or rollout beyond this repository's code, or a review that would bury the
-  change the pull request exists for.
-  Replacing a framework, redesigning a module the change only passes through or migrating live data is
-  gigantic; a failing or unrunnable test, a broken harness script, a stale line, a bug in a helper the
-  change calls, a local reshape or a few dozen mechanical hits is not. Size, distance and convenience
-  do not make one.
+  change the pull request exists for. Replacing a framework, redesigning a module the change only
+  passes through or migrating live data is gigantic; a failing or unrunnable test, a broken harness
+  script, a stale line, a bug in a helper the change calls, a local reshape, the design that ends a
+  bug's kind within the code that holds the weakness, or a few dozen mechanical hits is not. Size,
+  distance and convenience do not make one.
 - **Where the project's own rules, in its context file, a contributing guide or a convention it
   documents, keep fixes unrelated to the change out of a pull request,** follow them: report such an
   issue as debt instead of fixing it. That never covers a failing check that completion rests on:

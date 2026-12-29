@@ -86,9 +86,10 @@ can confidently leave the project alone."*
 *"My project makes progress that matters to the people it serves. I can use one skill or delegate
 an outcome, keep the decisions I care about, and trust the work enough to use it with minimal
 review. When I return, it still knows what it is for, what the evidence says, and what needs me.
-The code and other project artifacts get easier to change correctly as the work continues."*
+The code and other project artifacts get easier to change correctly as the work continues.
+Problems get fewer as the work continues, because each is solved where it comes from."*
 
-— ruled: 2026-10-23. Records: Projects advance toward assigned outcomes within delegated authority; The promise includes a codebase that gets easier to change correctly.
+— ruled: 2026-10-23, and its last sentence 2026-12-29 by the owner. Records: Projects advance toward assigned outcomes within delegated authority; The promise includes a codebase that gets easier to change correctly; The goal says that problems get fewer because each is solved where it comes from.
 
 The ambition includes ongoing operation of a business within the authority its owner grants —
 driven directly by a person or through an agent platform built on manifest-dev — and progress on

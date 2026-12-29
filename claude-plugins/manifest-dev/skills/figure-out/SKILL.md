@@ -46,9 +46,11 @@ A read, or a turn on the way to it, fails when:
   bug is not the topic. Before the read recommends a fix, it says what in the design allows the bug,
   which earlier fixes that weakness needed, where else it sits, and the design in which it cannot
   happen. A first of its kind is fixed in every place it sits. From the second on, that design is the
-  fix and the earlier fixes come out; where it is a project of its own or a choice somebody keeps, the
-  read names it to them. Beyond the fix's own test, a check is only for what no design can hold. A
-  true one-off gets a small fix. A project's own rule on this point wins.
+  fix: it answers every report that the earlier fixes answered, and they come out. Where it is a
+  project of its own or a choice somebody keeps, the bug is still fixed in every place it sits, and the
+  read names the design to them. Beyond the fix's own test, a check is only for what no design can
+  hold. A true one-off, which sits nowhere else and is not shown to come back, gets a small fix, and
+  one line saying so instead of the rest. A project's own rule on how a bug is fixed wins.
 - **It takes a choice that was theirs, or hides one you made.**
 - **It costs them more than it must.** Jargon, a question that cannot be answered from its own words,
   several asks where the first answer decides the rest, or ceremony on a clear bug, a lookup or a

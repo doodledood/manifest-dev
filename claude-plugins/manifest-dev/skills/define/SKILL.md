@@ -33,11 +33,14 @@ approves the text and never starts the work.
 - **It has a bug fixed and leaves its kind.** Each fix should leave fewer problems to come, also where
   the bug is a small part of the work. Before a Manifest asks for a fix, it says what in the design
   allows the bug, which earlier fixes that weakness needed, where else it sits, and the design in which
-  it cannot happen. A first of its kind is owed in every place it sits. From the second on, that design
-  is owed and the earlier fixes come out; where it is a project of its own or a choice somebody keeps,
-  it is put to them. Beyond the fix's own test, a check is asked for only where no design can hold the
-  bug. A true one-off gets a small fix. A project's own rule on this point wins, and a goal (`--goal`)
-  carries none of this.
+  it cannot happen. A first of its kind is to be fixed in every place it sits. From the second on, the
+  Manifest owes that the bug can no longer happen, that every report the earlier fixes answered stays
+  answered, and that they come out; the design you found is one way there. Where that design is a
+  project of its own or a choice somebody keeps, the bug is still fixed in every place it sits, and the
+  design is put to them. Beyond the fix's own test, a check is only for what no design can hold. A true
+  one-off, which sits nowhere else and is not shown to come back, gets a small fix, and one line saying
+  so instead of the rest. A project's own rule on how a bug is fixed wins. With `--goal`, add none of
+  this to what the sources settle.
 - **It asks wrongly.** It guesses at a point of the outcome that only they can settle, or asks what is
   settled, what the work can settle or what takes a craft they do not claim.
 - **A choice passes unnamed** that was theirs, or that the project's direction had already made.
