@@ -254,24 +254,26 @@ hard requirement needs its source's word: ask, or unattended leave it, with what
 a new Manifest records each rejected or unapplied finding in an `(auto)` `ASM-*`; an amendment lists
 them as open items of its digest.
 
-**The digest** reads like talking to a colleague: no codes, no schema words. It opens with what needs the
-person, set apart from the rest and never left for the end. Whatever waits for their yes, such as the text
-of a saved spec, stands there in full. In this order:
+**The digest** is all that the person judges the Manifest by, so nothing that would change their yes
+stands only in the Manifest, and it stays short enough to take in at one reading. It reads like talking to
+a colleague: no codes, no schema words. It opens with what needs the person, set apart from the rest and
+never left for the end. Whatever waits for their yes, such as the text of a saved spec, stands there in
+full. In this order:
 1. a conflict with a principle or a saved spec, then any agent-set `## Goal`, then the user's calls, each
    as `DIRECTION.md` says. When you picked a design in their absence, lead those calls with the
    direction they can still change and one you passed over. Put any hold on going live beside it;
 2. a line `Task: <a task that person does>`, then a table with a Before row, the pain, and an After row,
    the intended result, each saying, from that person's side, what they do and what they get or notice.
    Only they can confirm the pain, and an invented Problem shows here. The After row claims only what
-   the plan supports, and a made-up example is marked as one;
-3. what is theirs to confirm or veto: every change to what they asked for, any saved page or feature spec
-   text and path to write or revise, what a rework or removal takes away from people or the spec, each
-   answer about the outcome that is your guess, and in plain words every number, and every fixed rule, method or
-   likeness, that a gate holds the work to.
+   the Manifest supports, and a made-up example is marked as one;
+3. what they want and what would make them turn the result down, with your guesses named as guesses;
+4. what else is theirs to confirm or veto, each with its reason in a few words: every change to what they asked for, any saved page or feature spec
+   text and path to write or revise, what a rework or removal takes away from people or the spec,
+   and in plain words every number, and every fixed rule, method or likeness, that a gate holds the work to.
 
-Then the rest: what must stay fixed, what the agent may revise, the Deliverables, any check or override
-that is not obvious, and the holes the review found and how each was settled. A search that found none is
-no proof that the Manifest is sound.
+Then, in a few lines, what the work will consist of, any check or override that is not obvious, and each
+hole the review found that changed something they said or would notice. What the agent may revise and how
+the work is cut stay in the Manifest.
 
 Wait for a yes, unless the caller is unattended or this is an amendment that leaves the Outcome as it
 was. Then emit the handoff (`<manifest-path>` is the absolute path you wrote):
@@ -283,7 +285,7 @@ To execute: /do <manifest-path>
 For unattended execution, invoke /do <manifest-path> as the execution entrypoint. /do reads the manifest and owns the manifest-completion contract: it sets that completion contract when the active harness exposes a goal-setting or continuation capability, or prints the manual copy-paste contract when not. /define does not set a separate /do goal.
 ```
 
-Then stop. A yes to the plan approves the Manifest, not its execution: /do runs only when the user or a
+Then stop. A yes approves the Manifest, not its execution: /do runs only when the user or a
 calling workflow invokes it, so the lines above are for them, never an instruction to you.
 
 ## Manifest Schema

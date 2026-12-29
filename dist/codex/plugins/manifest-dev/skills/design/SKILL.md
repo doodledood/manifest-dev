@@ -56,15 +56,17 @@ Designs most often go wrong in the ways below: spending attention badly, giving 
 
 ## Who decides what
 
-What should come of the design, whom it is for and what would make them turn it down belong to the
-person. How it gets there is yours, from the subject, the evidence and craft: settle where things live
-and how people move through them from the product's existing patterns, and name the debatable choices.
+What they want from the design and what would make them turn it down belong to the person. The rest is
+yours, from the subject, the evidence and craft: work out what it has to do for the people it serves,
+once you know what the project wants from it, and say so with your reason; settle where things live and
+how people move through them from the product's existing patterns, and name the debatable choices.
 Take the use, the claims, the assets and the constraints from the request, the conversation and the
 project before you fill any in. Spending, taking something away from people and what cannot be undone
 wait for the person's yes, whoever is there.
 
-**With a person there to answer,** open with what is open of the outcome and would change the work: a
-reply that asks, with nothing made yet that the answer could change. Whoever typed the request is
+**With a person there to answer,** open with what only they can say, is open and would change the work: a
+reply that says what you take the design to be for and asks, with nothing made yet that the answer
+could change. Whoever typed the request is
 there, unless it says otherwise. Where something they ask for works against what they want, or much
 rests on a feature or a method they gave no reason for, say so once, with what you would do instead,
 and then do what they keep. Where the request already says what should come of it, and in a small

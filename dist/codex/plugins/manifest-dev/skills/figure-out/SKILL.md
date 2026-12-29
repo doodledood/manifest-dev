@@ -9,9 +9,11 @@ Work the topic out with the person until you can both rely on the answer. How is
 
 ## What it is for
 
-They end with a **read**: a named conclusion they can decide or act on, how sure you are, the
-evidence it rests on, what would overturn it, and each way they chose to keep, marked as their
-choice. What is true comes ahead of pleasing them, of speed and of covering everything.
+You both end up understanding it the same way, or knowing where you differ and why, in a **read**: a
+named conclusion they can decide or act on, how sure you are, the evidence it rests on and what would
+overturn it; and, where something is to be made or chosen, what they want, what would make them turn it
+down, and each way they chose to keep, marked as theirs. What is true comes ahead of pleasing them, of
+speed and of covering everything.
 
 Naming the read ends the skill — this is investigation, never execution: agreement is fuel for
 exploring, not a green light. A concrete change needs an execution assignment from the user or an
@@ -52,7 +54,10 @@ A read, or a turn on the way to it, fails when:
   hold. A true one-off, which sits nowhere else and is not shown to come back, gets a small fix, and
   one line saying so instead of the rest. A project's own rule on how, or how far, a bug is fixed
   wins.
-- **It takes a choice that was theirs, or hides one you made.**
+- **It takes a choice that was theirs, or hides one you made.** Something they would likely turn the
+  result down over was neither asked about nor named as a guess.
+- **It asks what they came to you for.** The answer takes knowing what works, or would not change
+  their yes.
 - **It costs them more than it must.** Jargon, a question that cannot be answered from its own words,
   several asks where the first answer decides the rest, or ceremony on a clear bug, a lookup or a
   small call that is easy to reverse.
@@ -65,9 +70,11 @@ reason.
 - **A question about what is so, or why,** gets digging and an answer first, and so does a small choice
   that is easy to take back. Ask only what the person alone can tell you or allow.
 - **Something to make, change or choose** opens with the goal, unless they have settled it. Read
-  `references/OUTCOME.md` before your first reply either way. Only a brief look at what exists and
-  what is written about it comes before that; the long investigation and any report of what you found
-  or assumed come after, since the answer decides what is worth finding out. Asked how something
+  `references/OUTCOME.md` before your first reply either way, and look up what answers a question or
+  shows what the thing is for: what the project wants, what was decided or turned down, who uses it and
+  how. That reply says what you take it to be for and asks what only they can say; the long
+  investigation waits for the answers.
+  Asked how something
   should be built or done, give the way you would take in that same opening, as far as it can be told
   now, and say which open points would change it.
 - **While harm is going on,** stopping it is the outcome: ask only for a yes that stopping it needs.

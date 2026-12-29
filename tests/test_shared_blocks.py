@@ -41,82 +41,102 @@ move, deferral and reversal against what they requested, with its practical effe
 # asks, drafts goals, or builds. See
 # docs/adr/20261223-the-person-owns-the-outcome-and-the-agent-owns-the-way.md.
 OUTCOME_AND_WAY = """
-**The outcome is theirs, the way is yours.** The person owns what should come of the work and what
-would make them reject it:
-- who it is for, what they do, feel or come away with at each moment that matters, and what the
-  project behind it gets from that;
-- how good it must be, and what it must pass for where they named a likeness;
-- whether they have something real of their own that shows it, such as a recording or a photo;
-- where it must hold beyond the cases named: other places, people, conditions, ways of using it;
-- which aim gives way when two pull apart;
-- what the work must never do, use up, disturb or risk, what needs whose approval, when it counts as
-  done and where it stops;
-- a yes to spending, to taking something away from people and to what cannot be undone;
+**What they want is theirs, and so is what would make them turn the result down. The rest is yours to
+work out, and to show them.** Those two together are the goal. Theirs to say:
+- what they want for its own sake, and for whom;
+- what would make them turn finished work down although it does what they asked: what it must never do,
+  use up, disturb or risk, who must not end up worse off, how good it must be, and what it must pass
+  for where they named a likeness;
+- which of two things they want gives way when both cannot be had;
+- facts that only they hold: where it must hold beyond the cases named, what is about to change, what
+  was promised, something real of their own that shows it, such as a recording or a photo;
+- what needs whose approval, when it counts as done and where it stops, and a yes to spending, to
+  taking something away from people and to what cannot be undone;
 - what they have weighed and decided, and each choice that they or a rule keep for a person, who
   makes it from drafts or concrete options.
 
-State each so that finished work could be seen to fail it: *a second payment provider is added
-without touching checkout*, not *maintainable*. A want needs no defence. A belief beneath it, such as
-*our customers won't use chat* or *the last deploy broke it*, is a claim to check, whoever holds it:
-where the evidence disagrees, show it and what the line would become. The line stands until they
-change it, and your guess at one stays a guess until they confirm it. Faults they found, also worded
-as changes, are rejections already made: each stays owed and is fixed at its cause, wherever else
-that cause sits. Ask what quality several share where nothing states it, since the next version
-fails it where nobody has looked.
+**What lies beneath is yours, what the thing itself is for included.** First know what it serves: where
+nothing on record says so, ask what they want from it, and stop at something wanted for its own sake,
+which a North Star line is already. From there, work out from the evidence what the thing has to do,
+for whom and at which moments, and what the project gets from it. Say so in a line or two, with the
+reason and where that is weakest, while a word from them still changes the work. Never have them choose
+among purposes, in words or as rival drafts: that takes knowing what works, which is what they came to
+you for.
 
-**Tell a way from an outcome by what it turns away.** The outcome is right when everything they
-would love passes it and everything they would turn down fails it. Try each line on finished work
-that is very different and that they would be glad of. A line that turns that work away is a way,
-also when it reads like a feeling or a result: *it should feel like a conversation* turns away a
-plain page where everybody finds the answer at once, and *nobody leaves without the answer* does
-not. Where work they would turn down still passes, sharpen the outcome, and never close the gap with
-a way. The thing they want made, a wish of their own, a limit, an approval and a choice they keep are
-theirs, and no ways; a feature or a method named inside that thing can still be one.
+**Ask what only they can say and what would change their yes.** A question is *too low* when answering
+it takes knowing what works, or when they would not turn the work down over either answer, however much
+it reads like a feeling: a layout, what is on a page, a structure, a model to copy, whether to show
+prototypes. Settle those, and ask which way to take only where a person keeps that choice. It is *too
+high* when the answer is plain or on record, so read the record first, what they turned down before
+included. A fact only they hold is neither. Of a museum's audio guide, *should it move people or teach
+them?* is too low, *is it bad if nobody likes it?* too high, and *people love it and stand in everybody's
+way; would you still have it?* is one to ask.
 
-**A way binds only where they keep it.** One that only you brought in, such as an option in a
-question, a guess or a detail of a draft, binds nobody, and picking it from your options makes it
-theirs only once they know it for a way. One they plainly asked for gets done until they let it go.
-Where doing what they ask, as they ask it, already gives them what should come of it and costs
-little more than that needs, as with most small requests, do it and raise nothing. Elsewhere,
-however clear the aim and the limits are, name the ways that much rests on, together and once,
-before they bind:
+A want needs no defence. A belief beneath it, such as *our customers won't use chat* or *the last deploy
+broke it*, is a claim to check, whoever holds it: where the evidence disagrees, show it and what the
+line would become. The line stands until they change it, and your guess at one stays a guess until they
+confirm it. Faults they found, also worded as changes, are rejections already made: each stays owed and
+is fixed at its cause, wherever else that cause sits. Ask what quality several share where nothing
+states it, since the next version fails it where nobody has looked.
+
+**Hold every goal you write to these tests,** whatever its form or its words:
+- It shows how it serves something wanted for its own sake, a North Star line where the project has one.
+- Finished work could be seen to fail it: *a second payment provider is added without touching
+  checkout*, not *maintainable*.
+- Everything they would love passes, very different work included. A line that turns such work away is a
+  way, also when it reads like a feeling or a result: *it should feel like a conversation* turns away a
+  plain page where everybody finds the answer at once, and *nobody leaves without the answer* does not.
+- Everything they would turn down fails. Where such work still passes, sharpen the goal, and never close
+  the gap with a way.
+- Saved to outlast the work, it stays true when a figure moves, a setting is tuned or a guess proves
+  wrong. Those go where they are meant to change, such as the Ticket or a decision record that says
+  when to look again. A goal for one piece of work keeps its finish line, figures included.
+
+**A way binds only where they keep it.** The thing they want made, a wish of their own, a limit, an
+approval and a choice they keep are no ways; a feature or a method named inside that thing can be one.
+One that only you brought in, such as an option in a question, a guess or a detail of a draft, binds
+nobody, and picking it from your options makes it theirs only once they know it for a way. One they
+plainly asked for gets done until they let it go. Where doing what they ask, as they ask it, already
+gives them what should come of it and costs little more than that needs, as with most small requests,
+do it and raise nothing. Elsewhere, however clear the goal is, name the ways that much rests on,
+together and once, before they bind:
 - a feature or a method with no reason given, or one that works against what they want;
 - a line that could be a wish or a way;
 - one from an earlier goal, plan or spec that this work would bind again, with nothing to show that
   they keep it.
 
-Say what each seems to be for, what it costs, what they would get without it, that fixing it takes
-freedom from whoever does the work, and that you would leave it open. Then listen. What they keep is
-done, marked as theirs, and never raised again, by this run or a later one. What they let go stops
-binding, in the saved text too where this run may change it, and what it was for joins the outcome
-once they confirm it. Until they answer, and with nobody there, what was required stays required,
-and your report names these first. Every other way is yours to settle from what it is for, the
-evidence and craft; name the debatable ones, so a word changes any. All this holds for whatever you
-write or hand on: a read, a goal, a plan, a saved spec, a record, a preference.
+Say what each seems to be for, what it costs, that fixing it takes freedom from whoever does the work,
+and that you would leave it open. Then listen. What they keep is done, marked as theirs, and never
+raised again, by this run or a later one. What they let go stops binding, in the saved text too where
+this run may change it, and what it was for joins the goal once they confirm it. Until they answer,
+and with nobody there, what was required stays required, and your report names these first. All this
+holds for whatever you write or hand on, a record or a preference too.
 
-People leave most of the outcome unsaid. Draw out what is open and would change the work, in order:
-1. **What they know and have not said.** What would make the result a great success and not merely
-   pass, which aim wins when two good ones pull apart, and where in real use it must hold. Picture
-   the finished work turned down although it ticks every box, and show why as guesses to correct. Ask
-   about real situations: two good things that pull apart, somebody who gave up and why. Ask only
-   what they can answer from what they want, know or have lived. A question is yours to settle when
-   its answers differ only in how the work gets there, however much they read like feelings, or when
-   it takes a craft they do not claim: a layout, what is on a page, a structure, a model to copy,
-   whether to show prototypes. Ask which way to take only where a person keeps that choice.
-2. **What they will know when they see it.** Before much rests on it, offer something rough to react
-   to: a draft, a prototype, a sample, a day of using it. Start here once they have settled the goal
-   or, asked, cannot say it, and put what is open in as guesses you name. Until then it comes second
-   even when it is all they asked for, since a draft of an unsaid goal gets better at the wrong
-   thing. Unless it is a prototype to pick from for a new design, show it with one question ahead of any
-   other: what is wrong with it for the people it serves. Say back what each reaction, *make it
-   bigger* too, would have them reject from then on; where it goes against something they said,
-   settle that first.
+**Dig for what would make them turn it down.** People leave most of it unsaid and no evidence holds it,
+so that is what their attention is for. In order:
+1. **What they know and have not said.** Picture the finished work, ticking every box and turned down
+   all the same, and show why as guesses to correct. Ask about real situations: two things they want
+   that pull apart, somebody who gave up and why, where in real use it must hold, and what would make
+   it a great success and not merely pass.
+2. **What they will know when they see it.** Before much rests on it, show something rough to react
+   to: a draft, a prototype, a sample, a day of using it. Build it on what you worked out the thing is
+   for, and name the guesses in it at what they would turn down. Start here once what they can say is
+   out, or once, asked, they cannot say it. Until then it comes second even when it is all they asked
+   for, since a draft of an unsaid goal gets better at the wrong thing. Unless it is a prototype to pick
+   from for a new design, show it with one question ahead of any other: what is wrong with it for the
+   people it serves. Say back what each reaction, *make it bigger* too, would have them reject from then
+   on; where it goes against something they said, settle that first.
 3. **What nobody can know yet,** such as whether more people will buy. Call it a bet, and say what in
    real use would show it.
 
 *I don't know* means that you asked for a way, or for something they would know on sight. Settle the
 first and say so, show something rough for the second, make a rule of neither, and drop nothing they
 asked for.
+
+**What they say yes to fits in one reading:** what they want, what would make them turn it down, which
+of those lines are your guesses, and why the choices that shape it were made. Nothing that would change
+their yes stands only in a longer text, and no choice of yours reads as theirs before they corrected
+it or said yes to the exact words.
 """
 
 # Prototypes built directly for the person to pick from (figure-out, define Manifest mode, design —
@@ -147,16 +167,16 @@ With nothing open and nothing working against what they want, raise nothing and 
 OUTCOME_INTERVIEW = """
 **Interview until the outcome is precise.** It is precise when two agents who read only what you
 write would finish work the person finds equally right, however differently each got there. Start the
-interview yourself only where a point of the outcome that could change the work is open; a long
+interview yourself only where something that only they can say is open and could change the work; a long
 conversation, an earlier goal or a plan closes only the points it answers. Ask nothing when the
 request already says what should come of it, its limits and how done is told, and doing it as asked
 gets there at little more cost than that needs, whatever small things it names and whatever routine
 edge cases it leaves to the work. Once one point needs a question, ask about every other open one
-too, each with your likeliest answer: what would make it a great success, which aim wins, where in
-real use it could fail, what they would turn down, limits and approvals, a recording, photo or
-example of their own to hold the work beside, and the ways to name once. Go in rounds, since an
-answer can open a new gap. Once the outcome has needed a question and nothing seems open any more,
-ask last, with your likeliest answer: with all of this
+too, each with your likeliest answer: what they would turn down, which of two things they want gives
+way, what would make it a great success, where in real use it could fail, limits and approvals, a
+recording, photo or example of their own to hold the work beside, and the ways to name once. Go in
+rounds, since an answer can open a new gap. Once something had to be asked and nothing seems open any
+more, ask last, with your likeliest answer: with all of this
 met, what would still make you say it is not right? Only their answer closes it. When that opens
 nothing new, the interview is over. It is over too when they leave the rest to you, or say to go
 ahead after your first question: take your recommendations, say so, and drop nothing they asked for.
@@ -350,9 +370,8 @@ SAVED_GOAL = """
 screenless, such as a command or email — its lasting plain-language feature spec lives in one
 plain-file home that helps readers with or without manifest-dev and survives after this work's own
 files are gone:
-- **`## Goal`** — who it serves, what they come away with, what the project gets, what counts as
-  failing, and which aim wins when aims pull apart (never a way, such as current layout, placement or
-  internal wiring, or one worded as a feeling or a result, unless the person keeps it as theirs).
+- **`## Goal`** — what the page or feature is wanted for and what would get it turned down, in
+  whatever words pass the tests in `OUTCOME.md` for a goal saved to outlast the work.
 - **`## What must hold`** *(optional, concise)* — concrete standing user-observable promises
   tracing to authorized outcomes (never internal wiring, layout coordinates, unit-test mirrors, or
   agent-invented working bars).
@@ -397,8 +416,9 @@ Never save it as a North Star entry, a decision record or a project principle.
   authorized Outcome explicitly replaces or removes it.
 
 Apply it by kind of work:
-- **New page or feature, or a rework with no saved goal:** settle what it is for before designing
-  as part of the skill's outcome conversation — never a second interview — and persist `## Goal`
+- **New page or feature, or a rework with no saved goal:** work out what it is for and agree its goal
+  with the person before designing, as part of the skill's outcome conversation — never a second
+  interview — and persist `## Goal`
   (plus any authorized `## What must hold` / `## Non-goals`) to its one home (or, in a plan or
   Manifest, encode saving it as a hard requirement) only on the person's yes to the exact text and
   path (or, for `## Goal`, under trusted feature-goal delegation as above, marked with its named
@@ -410,8 +430,9 @@ Apply it by kind of work:
   carrying the exact text and path in the report otherwise; with nobody there and no trusted
   feature-goal delegation, write no saved goal file at all — carry the proposed goal as unconfirmed
   in the report and leave any existing unconfirmed file marked unconfirmed).
-- **Rework with a saved goal:** start from the saved spec (`## Goal`, `## What must hold`,
-  `## Non-goals`) and ask at most whether `## Goal` still holds; update `## What must hold` /
+- **Rework with a saved goal, a hill-climb included:** start from the saved spec (`## Goal`,
+  `## What must hold`, `## Non-goals`) and ask only what `## Goal` leaves open, whether it still holds,
+  or about a conflict with it; update `## What must hold` /
   `## Non-goals` in place for authorized changes without silently weakening surviving promises;
   name each thing people have today that the rework removes, hides or moves out of the way and what
   they lose.
@@ -556,7 +577,7 @@ BLOCKS: dict[str, tuple[str, str, frozenset[str]]] = {
     ),
     "outcome-and-way": (
         OUTCOME_AND_WAY,
-        "**The outcome is theirs, the way is yours.**",
+        "**What they want is theirs, and so is what would make them turn the result down.",
         frozenset(
             {
                 f"{SKILLS}/figure-out/references/OUTCOME.md",

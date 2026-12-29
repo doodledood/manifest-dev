@@ -46,7 +46,7 @@ What each source owes:
   requirements. Preserve whether review findings are evidence the executor adjudicates or a
   deliberately required threshold/approval, and carry granted disposition authority with its duty
   to record support (real unmet claims and material uncertainty stay unresolved). Rationale and
-  non-binding `Notes` bind nothing; overall plan approval never hardens working choices, and
+  non-binding `Notes` bind nothing; a yes to the whole Manifest never hardens working choices, and
   missing authority is a source gap rather than a license to reclassify. Translate the Manifest's
   own compact scope, checks/journeys, review, and PR gates directly into plain language (zero
   manifest-dev jargon and zero manifest-dev workflow skill names such as `review-code`,

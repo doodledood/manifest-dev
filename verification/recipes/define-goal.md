@@ -1,6 +1,6 @@
 ---
 kind: feature
-covers: claude-plugins/manifest-dev/skills/define/SKILL.md, claude-plugins/manifest-dev/skills/define/references/GOAL.md
+covers: claude-plugins/manifest-dev/skills/define/SKILL.md, claude-plugins/manifest-dev/skills/define/references/GOAL.md, claude-plugins/manifest-dev/skills/define/references/OUTCOME.md
 ask-first: uses model quota for a fresh writer per scenario, plus fresh readers for the revision checks
 dry-run: honored
 ---
