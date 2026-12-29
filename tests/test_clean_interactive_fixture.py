@@ -121,6 +121,26 @@ def test_phone_input_forgives_and_keeps_work(seen: dict[str, Any], width: str) -
 
 
 @pytest.mark.parametrize("width", WIDTHS)
+def test_a_refused_number_shows_why_in_a_low_window(
+    seen: dict[str, Any], width: str
+) -> None:
+    at = _choice(seen, width, "low window")
+    assert at["field and reason in view"] == [True, True]
+    assert at["row buttons moved"] is False
+
+
+@pytest.mark.parametrize("width", WIDTHS)
+def test_the_form_asks_only_for_what_can_be_done(
+    seen: dict[str, Any], width: str
+) -> None:
+    at = _choice(seen, width, "all archived")
+    assert (
+        at["form heading"]
+        == "All appointments are archived. Undo one to update its phone number."
+    )
+
+
+@pytest.mark.parametrize("width", WIDTHS)
 def test_an_sms_names_the_number_it_texts(seen: dict[str, Any], width: str) -> None:
     at = _choice(seen, width, "SMS")
     assert at["dialog beside a draft"].endswith(
