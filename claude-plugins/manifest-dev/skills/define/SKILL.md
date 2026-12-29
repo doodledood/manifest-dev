@@ -44,8 +44,8 @@ Writing the text is the whole assignment: a yes to it approves the text and neve
   wins. With `--goal`, add none of this to what the sources settle.
 - **It leaves out what only they can say.** A want, a limit, an approval or something else they would
   likely turn the work down over was neither asked about nor named to them as a guess.
-- **It asks what is not theirs to answer.** Answering takes knowing what works, they would be fine
-  either way, or it is plain or on record. A fact only they hold is always theirs.
+- **It asks what is not theirs to answer.** It takes expertise they do not claim, they would be fine
+  either way, or it is plain or on record. A fact only they hold is theirs.
 - **A choice passes unnamed** that was theirs, or that the project's direction had already made.
 - **They cannot judge it quickly.** A Manifest's digest takes more than one reading, or leaves out
   something that would change their yes or why a choice in it was made.

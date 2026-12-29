@@ -27,6 +27,8 @@ follow the eye. The design fails when one of these is true:
   mends a spot they named and leaves its cause to show elsewhere.
 - Somebody who could answer finds a choice of theirs already made that nothing they or the project set
   down decides: what they want from the design or would turn it down over, or which of several new designs to have.
+- They are asked something that takes a designer to answer, that they would be fine with either way, or
+  that is plain or on record.
 - Nobody could answer, and the report does not open with what waits for a person and what was decided
   for them.
 

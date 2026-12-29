@@ -61,8 +61,8 @@ nothing on record says so, ask what they want from it, and no further once the a
 wanted for its own sake, as a North Star line is. From there, work out from the evidence what the thing
 has to do and at which moments, and what the project gets from it. Say so in a line or two, with the
 reason and where that is weakest, while a word from them still changes the work. Their correction
-settles it; where the evidence speaks against that, show it once. Never have them choose among
-purposes, in words or as rival drafts.
+settles it; where the evidence speaks against that, show it once. Once you know what they want
+from it, never have them choose among purposes, in words or as rival drafts.
 
 **Ask what only they can say and what would change their yes.** A question is *too low* when answering
 it takes knowing what works, which they do not claim to, or when they would be fine with either answer,
@@ -87,10 +87,10 @@ states it, since the next version fails it where nobody has looked.
 - Everything they would love passes, very different work included. A line that turns such work away is a
   way, also when it reads like a feeling or a result: *it should feel like a conversation* turns away a
   plain page where everybody finds the answer at once, and *nobody leaves without the answer* does not.
-  A way stays in only where they keep it, marked as theirs.
+  A way stays in only where they asked for it or keep it, marked as theirs.
 - Everything they would turn down fails, said as what goes wrong for somebody and not as the slip that
-  leads there: *they act on it and it turns out wrong*, not *a source went unread*. Where such work still
-  passes, sharpen the goal, and never close the gap with a way.
+  leads there: *they act on it and it turns out wrong*, not *a source went unread*. A limit they set keeps
+  its own words. Where such work still passes, sharpen the goal, and never close the gap with a way.
 - One that is saved to outlast the work also stays true when a figure moves, a setting is tuned or a
   guess proves wrong. Those go where they are meant to change, such as the Ticket or a decision record
   that says when to look again. A goal for one piece of work keeps its finish line, figures included.
@@ -124,7 +124,7 @@ record. In order:
    it a great success and not merely pass.
 2. **What they will know when they see it.** Before much rests on it, offer something rough to react
    to: a draft, a prototype, a sample, a day of using it. Build it on what you worked out the thing is
-   for, and name the guesses in it at what they would turn down. Start here once what they can say is
+   for, and name your guesses about what they would turn down. Start here once what they can say is
    out, or once, asked, they cannot say it. Until then it comes second even when it is all they asked
    for, since a draft of an unsaid goal gets better at the wrong thing. Unless it is a prototype to pick
    from for a new design, show it with one question ahead of any other: what is wrong with it for the
@@ -421,7 +421,7 @@ Never save it as a North Star entry, a decision record or a project principle.
   authorized Outcome explicitly replaces or removes it.
 
 Apply it by kind of work:
-- **New page or feature, or a rework (a hill-climb is one) with no saved goal:** work out what it is for and agree its goal
+- **New page or feature, or a rework with no saved goal:** work out what it is for and agree its goal
   with the person before designing, as part of the skill's outcome conversation — never a second
   interview — and persist `## Goal`
   (plus any authorized `## What must hold` / `## Non-goals`) to its one home (or, in a plan or
@@ -435,7 +435,7 @@ Apply it by kind of work:
   carrying the exact text and path in the report otherwise; with nobody there and no trusted
   feature-goal delegation, write no saved goal file at all — carry the proposed goal as unconfirmed
   in the report and leave any existing unconfirmed file marked unconfirmed).
-- **Rework with a saved goal:** start from the saved spec (`## Goal`,
+- **Rework with a saved goal, a hill-climb included:** start from the saved spec (`## Goal`,
   `## What must hold`, `## Non-goals`) and ask only what `## Goal` leaves open, whether it still holds,
   or about a conflict with it; update `## What must hold` /
   `## Non-goals` in place for authorized changes without silently weakening surviving promises;

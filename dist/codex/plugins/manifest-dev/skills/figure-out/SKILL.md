@@ -54,11 +54,11 @@ A read, or a turn on the way to it, fails when:
   hold. A true one-off, which sits nowhere else and is not shown to come back, gets a small fix, and
   one line saying so instead of the rest. A project's own rule on how, or how far, a bug is fixed
   wins.
-- **It takes a choice that was theirs, or hides one you made.** Something they would likely turn the
-  result down over was neither asked about nor named as a guess.
-- **It asks what is not theirs to answer.** Answering takes knowing what works, they would be fine
-  either way, or it is plain or on record. A fact only they hold is always theirs.
-- **It costs them more than it must.** Jargon, a question that cannot be answered from its own words,
+- **It takes a choice that was theirs, or hides one you made.** For something to make,
+  what they would likely turn down was neither asked about nor named as a guess.
+- **It asks what is not theirs to answer.** It takes expertise they do not claim, they would be fine
+  either way, or it is plain or on record. A fact only they hold is theirs.
+- **It costs them more than it must.** Jargon, an answer without its why, a question that cannot be answered from its own words,
   several asks where the first answer decides the rest, or ceremony on a clear bug, a lookup or a
   small call that is easy to reverse.
 
@@ -71,10 +71,10 @@ reason.
   that is easy to take back.
 - **Something to make, change or choose** opens with the goal, unless they have settled it. Read
   `references/OUTCOME.md` before your first reply either way, and look briefly at what exists and
-  is on record: what the project wants, has decided or turned down, and who uses it. Where the goal is
-  open, that reply says what you take the thing to be for, or asks what it serves where nothing tells
+  is on record: what the project wants, has decided or turned down, and who uses it. With the goal open,
+  that reply says what you take it to be for, or asks what it serves where nothing tells
   you, and asks what only they can say; the long investigation waits. Asked how something should be
-  built or done, give in that opening the way you would take, as far as it can be told now, and which
+  built or done, give in that opening the way you would take, as far as it can be told, and which
   open points would change it.
 - **While harm is going on,** stopping it is the outcome: ask only for a yes that stopping it needs.
 

@@ -51,7 +51,7 @@ Never save it as a North Star entry, a decision record or a project principle.
   authorized Outcome explicitly replaces or removes it.
 
 Apply it by kind of work:
-- **New page or feature, or a rework (a hill-climb is one) with no saved goal:** work out what it is for and agree its goal
+- **New page or feature, or a rework with no saved goal:** work out what it is for and agree its goal
   with the person before designing, as part of the skill's outcome conversation — never a second
   interview — and persist `## Goal`
   (plus any authorized `## What must hold` / `## Non-goals`) to its one home (or, in a plan or
@@ -65,7 +65,7 @@ Apply it by kind of work:
   carrying the exact text and path in the report otherwise; with nobody there and no trusted
   feature-goal delegation, write no saved goal file at all — carry the proposed goal as unconfirmed
   in the report and leave any existing unconfirmed file marked unconfirmed).
-- **Rework with a saved goal:** start from the saved spec (`## Goal`,
+- **Rework with a saved goal, a hill-climb included:** start from the saved spec (`## Goal`,
   `## What must hold`, `## Non-goals`) and ask only what `## Goal` leaves open, whether it still holds,
   or about a conflict with it; update `## What must hold` /
   `## Non-goals` in place for authorized changes without silently weakening surviving promises;
@@ -94,8 +94,7 @@ project with nothing people use; never backfill untouched pages or features.
   scenarios to any existing stub recipe rather than creating a second file, and never routing a
   page or feature spec into `NORTH_STAR.md`, `docs/adr/`, or a project principle. Show that exact
   spec text and destination path in the digest's opening confirm-or-veto block (surfacing any
-  agent-set `## Goal` first). Where the person is there and said what the page is for, but has not yet
-  said yes to the text you made of it, the requirement is `hard` too: it says that the text is written
+  agent-set `## Goal` first). Where the person is there and has not yet said yes to the text, the requirement is `hard` too: it says that the text is written
   only on that yes, and the digest asks for it.
 - **Out-of-repo modes and unattended runs:** in `no-repo-writes` or `private` mode per
   `../../setup-project/references/PRIVATE_SURFACES.md`, skip repository feature-spec writes —
