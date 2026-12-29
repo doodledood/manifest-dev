@@ -660,14 +660,22 @@ def refuse_seen_hints(transcript: Path, run: Path) -> None:
     if not transcript.is_file():
         fail(f"there is no transcript at {transcript}")
     seen = transcript.read_text(errors="replace")
+    try:
+        lines = [json.loads(line) for line in seen.splitlines() if line.strip()]
+    except json.JSONDecodeError as error:
+        fail(f"{transcript} is not whole JSON lines: {error}")
     hints: list[str] = []
-    for line in filter(str.strip, seen.splitlines()):
-        for text in strings(json.loads(line)):
-            for state in GIT_STATE.finditer(text):
+    for line in lines:
+        for text in strings(line):
+            states = list(GIT_STATE.finditer(text))
+            if "Current branch:" in text and "Main branch" in text and not states:
+                hints.append("a checkout state that this check cannot read")
+            for state in states:
                 if state["branch"] not in {"HEAD", state["main"]}:
                     hints.append(f"the branch {state['branch']}")
                 if state["status"].strip() != "(clean)":
-                    hints.append("changed files")
+                    files = ", ".join(state["status"].split("\n")).strip(", ")
+                    hints.append(f"changed files ({files})")
                 hints += [
                     f"the commit {commit}"
                     for commit in state["commits"].splitlines()
