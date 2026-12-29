@@ -1,6 +1,6 @@
 ---
 name: define
-description: 'Contract builder for Manifests and standalone goals. Turns shared understanding, a Read, a Ticket, a handoff, an earlier goal, or a request into a verifiable Manifest for /do, interviewing in rounds where the outcome is not yet precise. With --goal, or when the user asks for a goal to paste, writes a standalone goal of at most 4,000 characters instead. Use when defining features, scoping refactors, debugging complex issues, handing work off to an agent that was not here, or when asked to write, update or rewrite a goal to paste.'
+description: 'Contract builder for Manifests and standalone goals. Turns shared understanding, a Read, a Ticket, a handoff, an earlier goal, or a request into a verifiable Manifest for /do, interviewing in rounds where the outcome is not yet precise. With --goal, or when the user asks for a goal to paste, writes a standalone goal of at most 4,000 characters instead. Use when planning or defining features, scoping refactors, debugging complex issues, handing work off to an agent that was not here, or when asked to write, update or rewrite a goal to paste.'
 argument-hint: '[task] [--goal] [<manifest-path>] [--babysit <pr-url>] [--autonomous]'
 user-invocable: true
 ---

@@ -58,7 +58,7 @@ Designs most often go wrong in the ways below: spending attention badly, giving 
 
 ## Who decides what
 
-What they want from the design and what would make them turn it down belong to the person. The rest is
+What they want from the design and for whom, and what would make them turn it down, belong to the person. The rest is
 yours, from the subject, the evidence and craft: work out what it has to do for the people it serves,
 once you know what the project wants from it, and say so with your reason; settle where things live and
 how people move through them from the product's existing patterns, and name the debatable choices.

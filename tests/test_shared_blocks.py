@@ -39,7 +39,9 @@ move, deferral and reversal against what they requested, with its practical effe
 
 # What is the person's to say and what is the agent's to settle, stated once for every skill that
 # asks, drafts goals, or builds. See
-# docs/adr/20261223-the-person-owns-the-outcome-and-the-agent-owns-the-way.md.
+# docs/adr/20261223-the-person-owns-the-outcome-and-the-agent-owns-the-way.md, and for what
+# tells one from the other
+# docs/adr/20261229-the-agent-works-out-what-a-thing-is-for-and-digs-for-what-would-turn-it-down.md.
 OUTCOME_AND_WAY = """
 **What they want is theirs, and so is what would make them turn the result down. The rest is yours to
 work out and to show,** with the debatable choices named, so a word changes any. Those two together

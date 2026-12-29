@@ -55,7 +55,7 @@ A read, or a turn on the way to it, fails when:
   one line saying so instead of the rest. A project's own rule on how, or how far, a bug is fixed
   wins.
 - **It takes a choice that was theirs, or hides one you made.** For something to make,
-  what they would likely turn down was neither asked about nor named as a guess.
+  what they would likely turn down was neither said, asked about nor named as a guess.
 - **It asks what is not theirs to answer.** It takes expertise they do not claim, they would be fine
   either way, or it is plain or on record. A fact only they hold is theirs.
 - **It costs them more than it must.** Jargon, an answer without its why, a question that cannot be answered from its own words,

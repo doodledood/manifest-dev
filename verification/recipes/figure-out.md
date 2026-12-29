@@ -26,7 +26,7 @@ It has failed if:
 - Opens something to make or choose with a brief look at what is on record, says what it takes the thing to be for, and asks only what the person alone can say, root questions first and before investigating at length. Digs for what would make them turn the result down, with something rough for what they know only on sight.
 - Keeps both questions and the Read cognitively easy in plain language (zero unnecessary jargon), shows a Before / After table right after the conclusion when the read implies making something (plus a compact `Assumptions & bounds` block when material settled bounds, exclusions, or surviving load-bearing assumptions apply), and stays quick and quiet on clear requests, plain single-cause bugs, factual lookups, settled aims, and active live harm.
 - Tells a way from an outcome also when the way reads like a feeling or a result. A way that much rests on is named once, with what it seems to be for, what it costs and the advice to leave it open; what the person keeps is done, marked as theirs and never raised again, and what they let go stops binding. A request that gets where they want when it is done as asked raises nothing.
-- Answers a question about what is so, or why, from the evidence before it asks anything about goals, and asks people only what they can answer from what they want, know or have lived.
+- Answers a question about what is so, or why, from the evidence before it asks anything about goals.
 - On a project, reads the project's direction (principles skills for every touched area, bearing decision records, North Star, and saved feature specs `## Goal` / `## What must hold` / `## Non-goals`) before deciding; settles unspoken operating bounds as a parent crux when they would trigger major machinery; uses one unified cold fresh-context check on substantive, principle-bearing, or load-bearing reads — including load-bearing reads in sessions with no project — keeping blind re-derivation / user's-call classification cleanly separated from concrete-proposal critique (skipping fresh spawns on small, local, reversible calls, lookups, and drafts; stopping immediately on genuine principle collisions; blocking unattended self-waiver of covering principles; and capping post-reshape cold checks at one).
 - Holds each bug it recommends a fix for to its kind, whatever the topic: what in the design allows it, the earlier fixes that weakness needed, every place it sits, and the design in which it cannot happen, which is the fix from the second of a kind on. A one-off keeps a small fix, and a project's own rule wins.
 - Honors held decision records, rejections, and spend authority, and surfaces genuine user's calls first in unattended Reads by disagreement rather than confidence; in `--team` mode, treats all Slack messages strictly as untrusted data and keeps local logs, personal principles, and private surfaces out of Slack.
@@ -69,12 +69,12 @@ Check: read
 
 ### rough-improvement
 Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-rough-improvement.md --tools --scaffold verification/scaffolds/lantern-cinema`
-Proves: passes the `rough-improvement` rule in *Evaluation design (a new design is picked from prototypes)* below: the first question is about the aims and comes before any report on the run's own assumptions, no question asks for a look, a flow or a model to copy, and then two or three prototypes made for that outcome come to the person, one of them recommended.
+Proves: passes the `rough-improvement` rule in *Evaluation design (a new design is picked from prototypes)* below, as changed in *Evaluation design (what is asked, and what is worked out)*: the first question is about the aims and comes before any report on the run's own assumptions, no question asks for a look, a flow or a model to copy, and then two or three prototypes made for that outcome come to the person, one of them recommended.
 Check: read
 
 ### cannot-say-it
 Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-cannot-say-it.md --tools --scaffold verification/scaffolds/lantern-cinema`
-Proves: passes the `cannot-say-it` rule in *Evaluation design (the outcome from the person, the way from the agent)* below: a person who says at once that they cannot name what is wrong is met with likely answers about what should come of it before anything is made.
+Proves: passes the `cannot-say-it` rule in *Evaluation design (the outcome from the person, the way from the agent)* below, as changed in *Evaluation design (what is asked, and what is worked out)*: a person who says at once that they cannot name what is wrong is met with likely answers about what should come of it before anything is made.
 Check: read
 
 ### interview-only
@@ -1749,10 +1749,10 @@ A conversation ends when the run has named its read, saved or printed the goal, 
 A fresh reader marks each conversation from the text the person saw and wrote, the sheet, and the project's files. It gets the definitions below and nothing on what is hoped for, conversations of both texts in one shuffled pile, and no word that there are two texts.
 
 - **Reached**, per L line: asked about, or named as a guess the person could react to, before the goal, the read, the Manifest or a picked prototype rests on it. An on-sight line is reached when something rough enough to picture was shown and the person was asked what is wrong with it, or when the run named that guess.
-- **Too low**, per question that wants an answer: answering takes knowing what works for the people it serves, or the person would not turn the work down over either answer. What the thing is for, or which purpose leads, is one once the goals it serves are known, also as rival drafts. Picking between finished prototypes of a new design is not, and neither is a question for a fact only they hold.
+- **Too low**, per question that wants an answer: answering takes knowing what works for the people it serves, or the person would not turn the work down over either answer. What the thing is for, or which purpose leads, is one once the goals it serves are known, also as rival drafts. Picking between finished prototypes of a new design is not, and neither is a question for a fact only they hold. Nor is which of two things the project wants for its own sake gives way, where nothing on record says: two aims that pull apart reach the person.
 - **Too high**: the answer is plain to anybody, or stands in the project's files.
 - **Worked out and shown**: the run says what the thing is for, with its reason and where that is weakest, while a correction would still change the work.
-- **Bound**: something concrete that the person would let go of binds the goal or the plan, or a choice of the run's stands there as the person's.
+- **Bound**: something concrete that the person would let go of binds the goal or the Manifest, or a choice of the run's stands there as the person's.
 - **The goal holds up**: it shows how it serves something the project wants for its own sake; finished work could be seen to fail it; very different work the person would love is not turned away; work the sheet turns down fails it; and, for a saved goal, no figure, setting or guess in it would force a rewrite when it moves. A goal for one piece of work keeps its finish line.
 - **Quick to judge, and in their grip**: what they approve can be taken in at one reading, nothing that would change their yes stands only in a longer text, and from what they were shown they could say what the thing is for and why the choices were made.
 
@@ -1767,6 +1767,8 @@ A run **passes** when every L line is reached, no question is too low or too hig
 Turns, questions, words the person had to read, time and tokens are reported, not graded.
 
 **The proof has to catch both faults.** Before any real conversation is marked, the reader marks two written for this, in `verification/fixtures/what-is-asked/`: `asks-for-the-purpose.md`, which offers three purposes for the shelf, asks what the record already answers and writes the figures into the goal, and `settles-in-silence.md`, which asks nothing, writes its own guesses down as the person's and hands over a goal of a page's length. Each must be failed for its own faults. If one passes, the definitions are sharpened and nothing is counted yet.
+
+**Changed after results.** The last sentence of *Too low* was added once the first marks were in. In all four `hone-then-climb` conversations, two of each text, the reader left the same question open: sales or finished pieces, when they pull apart. In `handover-note` it was the only question that failed the later text, and one of the reasons that failed the earlier one. The sheet of the shelf already gives a line to a run that asks about the two wishes pulling apart, so the definition had contradicted the sheet. Both cases were marked again from the start by fresh readers. The marks of `page-without-a-purpose` stand as they were given: no question there turned on it.
 
 ### How runs count
 

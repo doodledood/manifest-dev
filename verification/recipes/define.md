@@ -35,7 +35,7 @@ It has failed if:
 
 ## Non-goals
 
-- Implementing the work, starting `/do` merely because a plan was approved, or mutating project files during planning or `--goal`.
+- Implementing the work, starting `/do` merely because a Manifest was approved, or mutating project files while defining or under `--goal`.
 - Prescribing unasked internal architecture, implementation steps, or test/review procedures.
 - Silently migrating legacy Manifests or hiding obligations outside the Manifest.
 

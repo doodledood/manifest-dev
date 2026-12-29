@@ -16,8 +16,8 @@ The user, for these rulings:
   and too high, when its answer is obvious or on record.
 - A goal ties to the project's North Star. A saved one is timeless. No format for goals is built into the
   skills. What fails it is said as what goes wrong for somebody, and not as the step that was missed.
-- What they approve is quick to judge and leaves them their grip on the work. A Manifest is for the
-  agent that carries it out, and its summary is for them.
+- What they approve is quick to judge and leaves them their grip on the work. A Manifest defines an
+  outcome, for the agent that carries it out, and is not called a plan. Its summary is for them.
 - `define` gives a goal to paste only when it is asked for one.
 - Questions stay options to pick from, the recommended one first, with room for their own words.
 - Finding the cause of something must not get worse.
@@ -51,12 +51,12 @@ question: 20261222-write-goal-and-define-interview-until-the-outcome-is-precise,
 
 ## Decision
 - **Two things are the person's: what they want for its own sake, and what would make them turn the
-  result down.** With them go the facts, limits, approvals and choices that only they hold or keep. All
-  beneath is the agent's, what the thing is for included. The agent finds out what it serves, works out
+  result down.** With them go the facts, limits, approvals and choices that only they hold or keep. Everything
+  else is the agent's, including what the thing is for. The agent finds out what it serves, works out
   what it has to do, and shows that with the reason and the weakest point while a word still changes
   the work.
 - **A question is judged by its height, not by its topic.** Too low, and the agent settles it. Too high,
-  and the record already answers it. A fact that only the person holds is neither. *What is this for?*
+  and the answer is obvious or on record. A fact that only the person holds is neither. *What is this for?*
   ends at something wanted for its own sake, which a line of the North Star is already.
 - **The attention this frees goes to digging** for what they would turn down: first what they know and
   have not said, then what they see only in something rough.
@@ -64,8 +64,9 @@ question: 20261222-write-goal-and-define-interview-until-the-outcome-is-precise,
   it, all that the person would love passes, and all that they would turn down fails, said as what goes
   wrong for somebody. How a run slips stays in the skill's instructions. A saved goal stays true when a
   figure, a setting or a guess moves. A goal for one piece of work keeps its finish line.
-- **The goals of the three skills are the user's.** They said yes to the exact words now in the recipes of
-  `figure-out`, `define` and `design`, which an agent had written before.
+- **The goals of the three skills are the user's.** They said yes to the exact words of the `## Goal`
+  sections in the recipes of `figure-out`, `define` and `design`. These replace goals that an agent had
+  set under delegation.
 - **What they say yes to fits in one reading,** and nothing that would change their yes stands only in
   a longer text.
 - **The record is read before the first question.** The long investigation still waits for the answers.
@@ -73,24 +74,35 @@ question: 20261222-write-goal-and-define-interview-until-the-outcome-is-precise,
 This changes parts of earlier records:
 
 - It reopens the list of what a person owns in 20261223-the-person-owns-the-outcome-and-the-agent-owns-the-way,
-  which an agent had decided. Its reason stands: the person owns the outcome. The topics go, because one
-  of them handed the person a question that takes knowing what works.
-- It narrows, by the user's word, two of their rulings. A page's goal was to be settled with the person
-  before design (20261224-page-and-feature-goals-persist-in-one-lasting-home-and-govern-later-changes);
-  now the agent works it out and shows it, and the person corrects it and says yes to its words. Root
-  questions came before looking
-  (20261227-simplify-figure-out-to-root-outcomes-unified-cold-check-and-lazy-docs); now the skill first
-  looks up what is on record.
+  which an agent had decided. Its reason stands: the person owns the outcome. One topic goes,
+  what the thing is for, because it handed the person a question that takes knowing what works. The
+  others stay, grouped under what they want and what would make them turn the result down.
+- It narrows, by the user's word, two of their rulings. What a page is for was to be settled with the
+  person before design
+  (20261224-page-and-feature-goals-persist-in-one-lasting-home-and-govern-later-changes); now the agent
+  works that out and shows it, and the person corrects it. The page's goal is still agreed with them
+  before design, and saved only on their yes to its exact words. Root questions came first, after at
+  most a brief look (20261227-simplify-figure-out-to-root-outcomes-unified-cold-check-and-lazy-docs).
+  They still come before the long investigation, but the brief look now has to cover what the project
+  wants, has decided or turned down, and who uses it, so that nothing on record is asked.
+- It lifts, by the user's word, the set form of a saved goal in that same record of December 24 and in
+  20261226-widened-living-feature-specs-and-three-state-goal-delegation-surfaces-v51: who it serves, what
+  they come away with, what the project gets, what fails it and which aim wins. A goal may still say all
+  of these. Its tests decide, not its parts.
 - It amends 20261228-a-way-binds-only-where-the-person-keeps-it: its test for whether a question is the
   person's becomes the test of height. That a way binds only where they keep it, and that it is named
   once, stand.
 
-Two smaller rules become looser with it, by the agent's choice:
+Four smaller things change with it, by the agent's choice:
 
 - The digest of a Manifest used to report every hole that the review found. It now reports each finding
   that was rejected, and each hole that touched something the person said or would notice.
 - A rework with a saved goal could ask at most whether the goal still holds. It may now also ask about
   something the goal leaves open, or a conflict with it.
+- The digest no longer lists the pieces of work one by one, nor what the agent may revise on the way. It
+  says in a few lines what the work will consist of and which debatable choices are left open.
+- `define` no longer says of itself that it hands work off "as a copyable definition of done". Asked in
+  those words, it now writes a Manifest unless a goal to paste is asked for.
 
 ## Alternatives Considered
 - **Take purposes off the list and add a line that bans asking about them**: the smallest edit. Not
@@ -113,12 +125,13 @@ Two smaller rules become looser with it, by the agent's choice:
 partly — `tests/test_shared_blocks.py` pins the shared text (`OUTCOME_AND_WAY`, `OUTCOME_INTERVIEW`)
 word for word in the skills that carry it. The scenarios `page-without-a-purpose`, `hone-then-climb`,
 `handover-note` and `which-goal-fails` of `verification/recipes/figure-out.md`, `after-goal-talk` of
-`define.md`, `finished-page` of `design.md` and `helper-goal` of `prompt-engineering.md` hold the
-behavior when they are run. How high a question sits stays judgment.
+`define.md` and `finished-page` of `design.md` hold the behavior when they are run. `helper-goal` of
+`prompt-engineering.md` holds the same tests of a goal for a skill that this change leaves as it is. How high a question sits stays judgment.
 
 ## Source
 - Session: the user's rulings in the session that asked for this change
 - Related: narrows 20261223-the-person-owns-the-outcome-and-the-agent-owns-the-way,
   20261224-page-and-feature-goals-persist-in-one-lasting-home-and-govern-later-changes and
   20261227-simplify-figure-out-to-root-outcomes-unified-cold-check-and-lazy-docs; amends
+  20261226-widened-living-feature-specs-and-three-state-goal-delegation-surfaces-v51 and
   20261228-a-way-binds-only-where-the-person-keeps-it

@@ -255,8 +255,8 @@ a new Manifest records each rejected or unapplied finding in an `(auto)` `ASM-*`
 them as open items of its digest.
 
 **The digest** is all that the person judges the Manifest by, in one reading: cut whatever would not
-change their yes. It reads like talking to
-a colleague: no codes, no schema words. It opens with what needs the person, set apart from the rest and
+change their yes. What is listed below always stays: group it, and cut the words around it. It reads like
+talking to a colleague: no codes, no schema words. It opens with what needs the person, set apart from the rest and
 never left for the end. Whatever waits for their yes, such as the text of a saved spec, stands there in
 full. In this order:
 1. a conflict with a principle or a saved spec, then any agent-set `## Goal`, then the user's calls, each
@@ -267,7 +267,8 @@ full. In this order:
    Only they can confirm the pain, and an invented Problem shows here. The After row claims only what
    the Manifest supports, and a made-up example is marked as one;
 3. what they want and what would make them turn the result down, with each guess of yours marked as
-   one, also about a fact, a limit or an approval;
+   one, also about a fact, a limit or an approval; and, where you worked out what the thing is for, that,
+   with your reason and where it is weakest;
 4. what else is theirs to confirm or veto, each with its reason in a few words: every change to what they asked for, any saved page or feature spec
    text and path to write or revise, what a rework or removal takes away from people or the spec,
    and in plain words every number, and every fixed rule, method or likeness, that a gate holds the work to.

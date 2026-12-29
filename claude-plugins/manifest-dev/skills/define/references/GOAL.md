@@ -112,8 +112,8 @@ recommendations (using structured options where offered, grouping independent ou
 
 After an interview that shaped the outcome — whether conducted directly here or through `figure-out`
 — unless the person already explicitly confirmed a play-back of the settled picture (or left the
-rest to you, or said to write the goal now), play it back in a few plain lines — outcome points,
-user moments in order, requested items as fixed or free, open look-and-flow delegated to prototypes
+rest to you, or said to write the goal now), play it back in a few plain lines — what you take the thing to be
+for, with your reason and where it is weakest, unless they said it, outcome points, user moments in order, requested items as fixed or free, open look-and-flow delegated to prototypes
 unless settled, and your guesses — and end the turn for correction before drafting. When nobody can
 answer (`--autonomous` or unattended), ask nothing, keep every unreleased requirement and check,
 encode your recommendations as revisable working choices, and list what stayed unconfirmed in the
@@ -186,7 +186,7 @@ or command prefix). Add a brief note below only if an unattended request conflic
 repository-committed direction (reported first in that note: what was asked, the covering
 repository-committed line, what was done instead, and the one change that restores what was asked),
 a reference file must be sent alongside the goal, a finding was rejected (with reason), something
-stayed unconfirmed, or the review was self-graded; otherwise return the fence alone. The list of user's calls that
+stayed unconfirmed (what you took the thing to be for included), or the review was self-graded; otherwise return the fence alone. The list of user's calls that
 `DIRECTION.md` asks a report to open with is for a Manifest's digest: nothing here stands before the
 fence. Apart from
 drafts or prototypes explicitly requested outside the project's files, this mode drafts text only —

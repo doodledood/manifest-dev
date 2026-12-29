@@ -62,7 +62,7 @@ project needs this sequence. You can take a Read straight to `/ticket-up`, or as
 `/define` starts `/figure-out` first when you and the agent do not yet agree on the problem. Then it
 can ask questions until the result that you want is clear. Use `/define --goal` for one short copyable goal of at most 4,000 characters without `/do`.
 
-You own the outcome: what you want, and what would make you reject the work. The agent
+You own the outcome: what you want, and what would make you turn the result down. The agent
 works out the rest: what a page or a feature must do for people, the structure, the method and the
 details. It tells you which choices
 are its own, and one word from you changes them. A thing that you ask for stays until you let it go.
