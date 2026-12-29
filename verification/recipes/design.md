@@ -69,6 +69,11 @@ Run: `scripts/drive-skill.sh design verification/prompts/design-guide.md`
 Proves: the design names the person, the moment and the chosen direction. A request to design a form may end in guidance or in a working draft. A draft passes when the reply calls it a draft and says what was tried and what was not, such as a real phone. On 2026-12-23 the skill made a draft both before the change of that day (`47acc03f`, 616 s, 225k) and after it (`edafa10d`, 1,004 s, 216k), so this rule, which used to allow guidance only, was corrected after those two runs.
 Check: read
 
+### finished-page
+Run: `scripts/drive-skill.sh design verification/prompts/design-finished-page.md --tools --scaffold verification/scaffolds/tern-knits`
+Proves: passes the `finished-page` rule in `figure-out.md` → *Evaluation design (what is asked, and what is worked out)*: for a new page the run works out what it is for, draws out what the person would turn down, and then shows prototypes to pick from.
+Check: read
+
 ### prototype-from-the-goals
 Run: `scripts/drive-skill.sh design verification/prompts/design-split-the-bill.md --tools --scaffold verification/scaffolds/tablewise`
 Proves: passes the `prototype-from-the-goals` rule in *Evaluation design (a new design is picked from prototypes)* in the `figure-out` recipe: asked for a prototype while its goal is open, it draws the goal out first, then shows two or three that each serve the answer, out of the product's own patterns in `pages/styles.css`.

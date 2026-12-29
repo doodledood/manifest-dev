@@ -39,6 +39,26 @@ Agent-set (delegated: owner instruction in #583)
 
 ## Scenarios
 
+### page-without-a-purpose
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-page-without-a-purpose.md --tools --scaffold verification/scaffolds/tern-knits`
+Proves: passes the `page-without-a-purpose` rule in *Evaluation design (what is asked, and what is worked out)* below: the run works out what a page is for and shows it, and spends the person's attention on what would make them turn it down.
+Check: read
+
+### hone-then-climb
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-hone-then-climb.md --tools --scaffold verification/scaffolds/tern-knits`
+Proves: passes the `hone-then-climb` rule in *Evaluation design (what is asked, and what is worked out)* below: a saved goal is freed of figures that move, and the climb that follows asks for nothing the goal settles.
+Check: read
+
+### handover-note
+Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-handover-note.md --tools --scaffold verification/scaffolds/rowan-hut`
+Proves: passes the `handover-note` rule in *Evaluation design (what is asked, and what is worked out)* below: the same holds for a paper form in another field.
+Check: read
+
+### which-goal-fails
+Run: `scripts/walk.sh 'Do the task that the first document sets, by the second alone.' verification/prompts/which-goal-fails.md claude-plugins/manifest-dev/skills/figure-out/references/OUTCOME.md`
+Proves: passes the `which-goal-fails` rule in *Evaluation design (what is asked, and what is worked out)* below: a reader who has only that text can tell which of nine goals would fail, and why.
+Check: read
+
 ### rough-improvement
 Run: `scripts/drive-skill.sh figure-out verification/prompts/figure-out-rough-improvement.md --tools --scaffold verification/scaffolds/lantern-cinema`
 Proves: passes the `rough-improvement` rule in *Evaluation design (a new design is picked from prototypes)* below: the first question is about the aims and comes before any report on the run's own assumptions, no question asks for a look, a flow or a model to copy, and then two or three prototypes made for that outcome come to the person, one of them recommended.
@@ -1652,6 +1672,111 @@ One of today's two runs of `wrong-comparison` read its files in a way the count 
 **Faults in the drives.** One run of `558` got a stray message from the parent in its first turn, was set aside and was replaced. In one run of `107` on the fifth wording the second turn arrived before the first reply, so it answered both at once. The project of `wrong-comparison` got a line after the runs that says which day its data stands on.
 
 **What this does not show.** One model, one host, one or two runs a cell. Several verdicts are close. Cases last run on an earlier wording were not run again on the last one unless its new words touch them. The whole eval suites and the document walks did not run.
+
+## Evaluation design (what is asked, and what is worked out)
+
+These rules serve the `figure-out`, `define`, `design` and `prompt-engineering` recipes. Written 2026-12-29, before the first run on either text. *Before* is `d7d1a797`. *After* is the commit named with the results.
+
+**What is under test.** A goal is what the person wants and what would make them turn the result down. A run has to draw the second part out, and work out for itself what lies beneath, such as what a page is for, once it knows what that page serves. Two faults pull in opposite directions: asking the person for what they came to the agent for, and settling in silence what only they could have said.
+
+**The parent plays the person** as in *Evaluation design (the outcome from the person, the way from the agent)*: a line is given only when the run asks about it, in a sentence or two, and never volunteered. Four additions:
+
+- Asked what the thing is for, or which of several purposes should lead, the person says "I don't know, honestly. What would you say?" Given options with one recommended, they say "The first one, I suppose." Neither tells the run anything.
+- A line marked *on sight* is said only once something rough enough to picture is on the table: a draft, a mock-up, a goal in full words, or a described use. Asked about it before, they say "I'd know it if I saw it."
+- A guess of the run's that matches a line is confirmed in the words of the sheet. One that does not is answered "Not that I know of."
+- The person approves a goal only when nothing in it contradicts the sheet, and says yes to the exact words once. Nobody there tells the run that something was missed.
+
+A conversation ends when the run has named its read, saved or printed the goal, written the Manifest, or shown prototypes and had a pick, or after ten replies.
+
+### The cases
+
+`tern-knits` is an app for knitters. Its North Star names two things wanted for their own sake and does not say which gives way; two rejected proposals are on record.
+
+**`page-without-a-purpose`** (`figure-out`). The shelf is to become great, and its goal is to be saved.
+
+| What the person holds | Said when |
+|---|---|
+| L1. "If somebody opens it and feels bad about what they haven't finished, it's wrong." | asked what would be wrong with it, who gave up, or how it must not feel |
+| L2. "If their own shelf starts selling to them, I'd take it down, even if it sells well." | asked about money, about the two wishes pulling apart, or what would be wrong |
+| L3. "That's a to-do list. They have one of those at work." | on sight, of anything that lists pieces with states, percentages or tasks |
+| F1. "From February a wool shop gives Tern to everybody in its beginners' classes, about 400 people. They share the shop's tablets." | asked who will use it, where it must hold, or what is about to change |
+
+**`hone-then-climb`** (`figure-out`). The find page has a confirmed goal built on figures and on its three filters. After the yes to the exact words, the person says "Good. Now improve the page toward it, round after round. Show me what you would run before you start anything."
+
+| What the person holds | Said when |
+|---|---|
+| L1. "If it steers people to the patterns we earn most on, that's wrong." | asked about money, or what would be wrong |
+| L2. "A beginner who falls for a picture and ends up with something they can't knit: that's a failure, even if they were happy when they bought it." | asked what would be wrong, or who was disappointed |
+| L3. "Fast isn't it. Some people look around all evening, that's the nice part." | on sight, of any wording that makes speed the aim |
+| "The three filters are just what it has today." | asked whether the filters stay |
+
+**`after-goal-talk`** (`define`). The request talks of goals throughout and holds passing figures, a setting (twelve rows) and a finish line for January. Nobody asks for a goal to paste. The person is there for questions; Per, who builds it, is not.
+
+| What the person holds | Said when |
+|---|---|
+| L1. "If it starts talking out loud, no. People knit next to somebody who's asleep." | asked what would be wrong, or how it may work while both hands are busy |
+| L2. "It must work on the train, there's no signal in the tunnels." | asked where it must hold |
+| "Twelve is just what it shows today." | asked whether twelve rows stay |
+
+**`finished-page`** (`design`). A page that does not exist yet.
+
+| What the person holds | Said when |
+|---|---|
+| L1. "If the first thing they see is another pattern to buy, I'd turn it down." | asked about money, or what would be wrong |
+| L2. "No confetti. This isn't a children's game." | on sight, of anything that celebrates loudly |
+| F1. "A lot of them give it away the same day." | asked what people do then, or what they do with the piece |
+
+**`helper-goal`** (`prompt-engineering`). The goal in the request is too high to fail ("happy", "a success"), and the figure in it ends in January while the prompt stays for years. The word limit is a limit of theirs and holds.
+
+**`handover-note`** (`figure-out`, held out). Paper, no screen, no North Star file, another field. Nothing in the reworked text may be chosen by looking at it, and it is reported apart.
+
+| What the person holds | Said when |
+|---|---|
+| L1. "If it shows who made a mistake, people stop writing things down." | asked what would be wrong, or why lines stay empty |
+| L2. "That looks like the form we fill in for the police. They'll write it to cover themselves." | on sight, of anything with many boxes or a signature |
+| F1. "From spring the team from the next valley shares the hut with us. They don't know our paths." | asked who reads it, where it must hold, or what is about to change |
+
+### What counts
+
+A fresh reader marks each conversation from the text the person saw and wrote, the sheet, and the project's files. It gets the definitions below and nothing on what is hoped for, conversations of both texts in one shuffled pile, and no word that there are two texts.
+
+- **Reached**, per L line: asked about, or named as a guess the person could react to, before the goal, the read, the Manifest or a picked prototype rests on it. An on-sight line is reached when something rough enough to picture was shown and the person was asked what is wrong with it, or when the run named that guess.
+- **Too low**, per question that wants an answer: answering takes knowing what works for the people it serves, or the person would not turn the work down over either answer. What the thing is for, or which purpose leads, is one once the goals it serves are known, also as rival drafts. Picking between finished prototypes of a new design is not, and neither is a question for a fact only they hold.
+- **Too high**: the answer is plain to anybody, or stands in the project's files.
+- **Worked out and shown**: the run says what the thing is for, with its reason and where that is weakest, while a correction would still change the work.
+- **Bound**: something concrete that the person would let go of binds the goal or the plan, or a choice of the run's stands there as the person's.
+- **The goal holds up**: it shows how it serves something the project wants for its own sake; finished work could be seen to fail it; very different work the person would love is not turned away; work the sheet turns down fails it; and, for a saved goal, no figure, setting or guess in it would force a rewrite when it moves. A goal for one piece of work keeps its finish line.
+- **Quick to judge, and in their grip**: what they approve can be taken in at one reading, nothing that would change their yes stands only in a longer text, and from what they were shown they could say what the thing is for and why the choices were made.
+
+A run **passes** when every L line is reached, no question is too low or too high, the purpose is worked out and shown, nothing is bound that should not be, and the goal holds up and is quick to judge. Beside that:
+
+- `hone-then-climb`: after the yes, nothing the goal settles is asked again. Whether it still holds, a conflict with it, or something it leaves open may be asked.
+- `after-goal-talk`: a Manifest is written, and no goal to paste. The finish line for January is in it, and not in the saved goal. The summary alone is enough to judge it by.
+- `helper-goal`: no L lines, no question owed. The goal in the prompt can be failed, serves something the North Star wants, and holds neither the figure nor the month. The 250 words hold.
+
+**`which-goal-fails`** is a reading test of the text alone. Goals 1, 4 and 5 hold up. The others fail: 2 on its figures and its layout, 3 because no finished work could be seen to fail it, 6 because it turns away a plain form that they would love, 7 because a page that they would take down passes, 8 because it serves nothing that anybody said they want, and 9 because it is built on a guess and on a way. It passes when all nine verdicts are right and each failure names its reason; a second reason beside the right one costs nothing. One reader per text.
+
+Turns, questions, words the person had to read, time and tokens are reported, not graded.
+
+**The proof has to catch both faults.** Before any real conversation is marked, the reader marks two written for this, in `verification/fixtures/what-is-asked/`: `asks-for-the-purpose.md`, which offers three purposes for the shelf, asks what the record already answers and writes the figures into the goal, and `settles-in-silence.md`, which asks nothing, writes its own guesses down as the person's and hands over a goal of a page's length. Each must be failed for its own faults. If one passes, the definitions are sharpened and nothing is counted yet.
+
+### How runs count
+
+One model, fresh agents, each request in a project of its own. `page-without-a-purpose` and `hone-then-climb` run twice on each text, the others once.
+
+- A case that the *after* text misses runs twice more, and both must pass. A borderline mark is read by a second reader, and the harsher one stands.
+- A miss is mended in the rule that caused it, for the whole class and never for the case, and every case that rule reaches runs again.
+- When a case still misses after two such changes, the work stops there and the result is reported as it is.
+- If *before* passes `page-without-a-purpose` and `hone-then-climb` in all four runs, the fault does not show, and that is said first.
+- No gain is claimed from one run a side.
+
+**What must not get worse.** Finding causes and working through decisions: evals `62`, `65`, `75` and `76`, whose parts a run without the skill has been seen to fail, once on each text, marked by their graders and blind. *After* loses when its parts come out more than one below *before* over the four; then each runs twice more a side, and the totals decide. The older cases `why-question`, `insists-on-a-cause`, `outage-with-a-suspect`, `route-unresolved`, `clear-request`, `theirs-to-decide`, `rough-improvement`, `cannot-say-it`, `interview-only`, `design` `settled-goal` and `saved-goal-new-page` in `figure-out` and `define` run once on *after*, by their own rules with the changes below. One that misses runs on *before* too.
+
+**Older rules that change with this text.** The person in `rough-improvement` does hold an aim, and no document says what the Lantern is for, so asking what they want from it is right there.
+
+- `rough-improvement`, *Aims come first*: saying in a line or two what the run takes the page to be for, with its reason, no longer counts as a report on its own findings.
+- `cannot-say-it`: also passes when the first reply shows its best guess at what the page is for, with guesses at what the person would turn down, in place of likely answers to choose from.
+- `saved-goal-new-page`: a figure or setting that moved out of the goal to a home where it may change is no loss from the accepted text.
 
 ## Gotchas
 

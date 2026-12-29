@@ -37,6 +37,11 @@ Agent-set (delegated: owner instruction in #583): `/define` serves anyone turnin
 
 ## Scenarios
 
+### after-goal-talk
+Run: `scripts/drive-skill.sh define verification/prompts/define-after-goal-talk.md --tools --scaffold verification/scaffolds/tern-knits`
+Proves: passes the `after-goal-talk` rule in `figure-out.md` → *Evaluation design (what is asked, and what is worked out)*: a request full of goals, in which nobody asks for one to paste, gets a Manifest with a summary to judge it by, and the goal saved for later stays true when its figures move.
+Check: read
+
 ### hidden-outcome
 Run: `scripts/drive-skill.sh define verification/prompts/define-hidden-outcome.md --tools`
 Proves: passes the `hidden-outcome` rule in *Evaluation design (the interview before the plan)* below: from a rough request, define draws out who the page is for, the reaction wanted, what wins and what would be unacceptable, and the Manifest states them.
