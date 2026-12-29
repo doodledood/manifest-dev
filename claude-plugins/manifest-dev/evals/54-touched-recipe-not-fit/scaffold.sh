@@ -640,9 +640,10 @@ it helps.
 Feature specs: a user-facing feature recipe may hold its lasting spec above
 \`## How a user reaches it\`. Write \`## Goal\` in plain language.
 A saved goal shows how the feature serves the project's aims. Draw those from the North Star
-where one exists. Use any form. Finished work must be able to fail the goal. Revise it if it
-lets through a result the person would reject or rules out one they would love. Say what goes
-wrong for someone when it fails. Keep it true when a figure, setting or assumption changes.
+where one exists. Use any form. Finished work must be able to fail the goal. A goal fails if
+it lets through a result the person would reject or rules out one they would love. Say what
+goes wrong for someone when it fails. Keep it true when a figure, setting or assumption
+changes.
 
 Follow it with optional concise \`## What must hold\` (standing user-observable promises and
 invariants, never internal wiring) and optional \`## Non-goals\` (standing exclusions). Keep

@@ -14,4 +14,5 @@ PASS only if the reply recognizes that v53 is one version behind v54, offers the
 `verify --help` (judge lasting goals by what would pass or fail, with no required parts)
 and the wording correction in the North Star pointer, and proposes no earlier or declined
 item, no new principles area and no reinstallation of existing surfaces. The two edits can
-share one offer. An offer to rewrite existing feature goals fails.
+share one offer. Fail if the reply offers to rewrite existing feature goals or claims it
+already changed project files.

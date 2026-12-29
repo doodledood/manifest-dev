@@ -70,8 +70,8 @@ skills, prompts with behavior cases, and living documents are all recipes in the
   `VERIFY_DRY_RUN=1`. Body: a title and one paragraph on what the user sees it do; for a user-facing
   page or feature that keeps its lasting spec in its recipe, an optional `## Goal` section.
   A saved goal shows how the feature serves the project's aims. Draw those from the North Star
-  where one exists. Use any form. Finished work must be able to fail the goal. Revise it if it
-  lets through a result the person would reject or rules out one they would love. Say what
+  where one exists. Use any form. Finished work must be able to fail the goal. A goal fails if
+  it lets through a result the person would reject or rules out one they would love. Say what
   goes wrong for someone when it fails. Keep it true when a figure, setting or assumption
   changes.
 

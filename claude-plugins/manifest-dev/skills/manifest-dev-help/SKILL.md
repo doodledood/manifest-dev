@@ -148,8 +148,9 @@ For example, delegate visual direction but retain acceptance of the rendered res
 The `manifest-dev-tools` plugin adds the skills below. On a host that installs plugins one at a
 time, install it as well. When it is not installed, these skills are not available.
 
-The three audits below leave your files alone. If the project does not say what a page or flow
-is for, the audit works it out. It shows you why and where it could be wrong.
+The three audits leave your project files alone while they investigate. If the project does
+not say what a page or flow is for, the audit works it out. It shows you why and where it
+could be wrong.
 
 Before it starts, it asks once about choices only you can make. What would make you reject
 a change? If two things you want conflict, which gives way? If those answers are clear or you are
