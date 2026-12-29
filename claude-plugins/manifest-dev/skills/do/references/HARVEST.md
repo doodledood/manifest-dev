@@ -27,9 +27,10 @@ version right and stops the same mistake for every later contributor, with or wi
   fails only when a change adds more. Noisy hits across the repository mean the scope or the rule is wrong, not that the hits
   are debt.
 - **Across the repository:** run the lock everywhere and fix its hits on this pull request, in a
-  commit of their own; report a cleanup instead only when it is gigantic or, where the
-  hits are no bug, when the project's own rules keep unrelated fixes out, as `../SKILL.md` →
-  *What you meet on the way* says. A lock local to the fix ships with it.
+  commit of their own; report a cleanup instead only when it is gigantic, when a project's own
+  rule on how far a fix goes holds it back or, where the hits are no bug, when its rules keep
+  unrelated fixes out, as `../SKILL.md` → *What you meet on the way* says. A lock local to the fix
+  ships with it.
 - **The record:** where a decision record's decision is what the lock holds, update the record's
   `Enforced by` line, and give the check a comment citing the record. In `no-repo-writes` or
   `private` mode (per `../../setup-project/references/PRIVATE_SURFACES.md`), never edit a

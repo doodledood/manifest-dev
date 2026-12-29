@@ -39,7 +39,8 @@ Three rules of `do` worked against solving a bug where it comes from:
   every place.
 - **Debt that is a project of its own names the design that would end it,** in the report, the pull
   request and the log. A design that ends the kind of a bug the run fixes, within the code that holds the
-  weakness, is not a project of its own, also where the change only passes through that code.
+  weakness, is not a project of its own, also where the change only passes through that code, unless its
+  review would bury the change.
 
 ## Alternatives Considered
 - **Report the other places and leave them** — Not chosen: they hold a bug the run has just understood, and

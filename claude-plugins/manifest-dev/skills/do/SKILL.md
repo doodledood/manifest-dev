@@ -95,7 +95,8 @@ lasts and makes the next change easier; how you get there is yours to change.
   limits keep out; where it only outgrows an Appetite that makes no room for it, amend that first.
   Beyond the fix's own test, a check is only for what no design can hold. A true one-off, which sits
   nowhere else and is not shown to come back, gets a small fix, and one line saying so instead of the
-  rest. A project's own rule on how, or how far, a bug is fixed wins.
+  rest. A project's own rule on how, or how far, a bug is fixed wins, and the report names what it
+  leaves.
 - **Difficulty is reported as a blocker.** Blocked means that no authorized path is left: knowledge,
   access or authority you lack, or a change to the Outcome or a hard requirement. A gate is out of
   reach on evidence only: a measured limiter that every remaining option leaves in place, whole
@@ -163,8 +164,8 @@ judgment gate nor reopen a settled review.
   passes through or migrating live data is gigantic; a failing or unrunnable test, a broken harness
   script, a stale line, a bug in a helper the change calls, a local reshape or a few dozen mechanical
   hits is not. Neither is the design that ends the kind of a bug this run fixes, within the code that
-  holds the weakness, also where the change only passes through that code. Size, distance and
-  convenience do not make one.
+  holds the weakness, also where the change only passes through that code, unless its review would
+  bury the change. Size, distance and convenience do not make one.
 - **Where the project's own rules, in its context file, a contributing guide or a convention it
   documents, keep fixes unrelated to the change out of a pull request,** follow them: report such an
   issue as debt instead of fixing it. That never covers a failing check that completion rests on:

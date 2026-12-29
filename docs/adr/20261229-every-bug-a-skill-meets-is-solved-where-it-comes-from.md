@@ -61,7 +61,7 @@ says how a bug is fixed and never which bugs a run takes on.
   named to whoever decides. In `do`, a place that such a limit keeps out is named with it.
 - **A check,** beyond the fix's own test, covers only what no design can hold.
 - **A true one-off** gets a small fix, and one line saying so.
-- **A project's own rule wins,** on how a bug is fixed and on how far.
+- **A project's own rule wins,** on how a bug is fixed and on how far. `do` reports what that leaves.
 
 `figure-out` holds what it recommends to the rule, `define` holds the Manifest it writes, and `do` holds
 what it builds. A goal from `define --goal` carries none of it: the user turned that down
