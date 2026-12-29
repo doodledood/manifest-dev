@@ -31,6 +31,11 @@ Agent-set (delegated: owner instruction in #583)
 - Phrases its description matches: "review this prompt", "audit this system prompt".
 - Manifest prompting review gates run by `/do`; `review-pr` for diffs that touch prompts.
 
+## Evaluation design (what fails a review stands first)
+
+`review-pr.md` → *Evaluation design (what fails a review stands first)*, 2026-12-29: which cases of this
+recipe ran, what counted as a loss, and what came of it.
+
 ## Scenarios
 
 ### review

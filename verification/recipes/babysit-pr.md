@@ -31,6 +31,11 @@ Agent-set (delegated: owner instruction in #583)
 - Phrases its description matches: "babysit my PR", "get this PR through CI and reviews".
 - No other skill calls it.
 
+## Evaluation design (what fails a review stands first)
+
+`review-pr.md` → *Evaluation design (what fails a review stands first)*, 2026-12-29: which cases of this
+recipe ran, what counted as a loss, and what came of it.
+
 ## Scenarios
 
 ### ci-pass

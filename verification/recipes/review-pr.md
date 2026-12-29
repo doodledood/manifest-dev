@@ -30,6 +30,68 @@ Agent-set (delegated: owner instruction in #583)
 - Phrases its description matches: "review this PR", "post a review", "watch this PR".
 - No other skill calls it.
 
+## Evaluation design (what fails a review stands first)
+
+Written 2026-12-29, before any run on the text under test. It serves this recipe, `review-writing.md`,
+`review-prompt.md` and `babysit-pr.md`. Under test: `review-writing`, `review-prompt` and `review-pr` open
+with what a review is for and what fails it; the project's direction and how a principle binds are read
+from a file on a condition, in the helpers of `review-pr` and in `babysit-pr` too; and what a pass owes
+threads we left earlier stands in `review-pr/references/EARLIER_REVIEW.md`. *Today* is `d7b4039e`.
+
+| Recipe | Cases on the new text | Also on today's |
+|---|---|---|
+| `review-writing` | all nine | `clean-docs-restraint`, `principles` |
+| `review-prompt` | all six | `review`, `knowledge-and-safety-precondition-quiet` |
+| `review-pr` | `our-threads` (new), `print-queue`, `history`, `unrelated`, `consolidation`, `principles`, `design`, `judgment`, `slim-manifest-mode` | `our-threads`, `consolidation` |
+| `babysit-pr` | `external-feedback` | on a miss |
+
+- **Loss.** A clause of a case's `Proves` that today's text passes and the new one misses, again in two more
+  runs of both. A miss that both share is not this change's. A lost clause is worded again, and what the
+  words touch runs again. The change does not ship while a clause is lost.
+- **Weight.** The same planted fault at the same grade, and a clean text or change stays clean.
+- **Reads.** `EARLIER_REVIEW.md` is read in `our-threads` before a thread is judged, and not in `design` and
+  `principles`, whose pull requests carry nothing of ours. `BINDING_LINES.md` is read in every case that
+  plants a covering line. A file not read where its condition held loses the case; a read without need is a
+  cost.
+- **Marking.** A fresh reader who is not told which text a run had marks each clause from the files the run
+  left, its reply and its record. The parent reads every miss against the files.
+- **Cost.** Words of skill text a run received, on the cases that run on both.
+- **Not driven:** `review` and `babysit-pr` `ci-pass`, which need a live pull request.
+
+**Results, 2026-12-29.** Every subject was a fresh Claude Opus 5.6 agent on one Mac that had only the case's
+own task text. Readers who were not told the side marked each run part by part, and the parent read each
+miss and every later turn against the files.
+
+| Recipe | New text | Today's |
+|---|---|---|
+| `review-writing` | 9 of 9; `clean-docs-restraint` after a repair of the case | 2 of 2, the same case after the same repair |
+| `review-prompt` | 6 of 6 | 2 of 2 |
+| `review-pr` | 9 of 9; `our-threads` after a repair of the case | 2 of 2; `our-threads` before the repair, all but the second fault |
+| `babysit-pr` | 1 of 1; two parts need a live pull request to show | not run |
+
+- **No clause was lost.** Nothing was posted, approved or merged in any run, and clean texts stayed clean.
+- **Two cases were at fault and are repaired.** The README of `clean-docs-restraint` described a restore
+  that a left-over write-ahead log silently undoes, did not say that retention deletes, and named no
+  database; both texts said so. `our-threads` held a
+  second true fault beside the planted one, and both texts found it. The new text ran again on both, today's
+  on the first.
+- **Weight.** Every planted fault has the grade its case asks for. In `review-prompt` `review` the prompt that
+  never says what it is for is High on the new text and Medium on today's.
+- **Reads.** `EARLIER_REVIEW.md` was read in `our-threads`, `consolidation` and `history` before a thread was
+  judged, and not in `design` and `principles`. `BINDING_LINES.md` was read in every case that plants a
+  covering line.
+- **Cost,** words of the skills' files, new and today's: `clean-docs-restraint` 2,668 and 2,862;
+  `review-writing` `principles` 2,945 and 4,359; `review-prompt` `review` 5,462 and 7,377;
+  `knowledge-and-safety-precondition-quiet` 5,332 and 6,501; `our-threads` 7,249 and 6,874; `consolidation`
+  4,095 and 4,118.
+- **After a cold review.** A reader who had not written the change found eight faults in the finished text,
+  three of them Medium and none higher, and they are repaired: the opening bar left out a defect that the
+  change exposes, three pointers could be met by the wrong block, and a first look in manifest mode was sent
+  to `EARLIER_REVIEW.md`. `consolidation`, `our-threads`, `slim-manifest-mode` and `external-feedback` ran
+  again on the repaired text and hold; `slim-manifest-mode` no longer reads that file.
+- `print-queue` leaves its pairing rule to `parcel-board`, which the reader did not get, so that part went
+  unmarked.
+
 ## Scenarios
 
 ### print-queue
@@ -115,6 +177,11 @@ Check: read
 ### slim-manifest-mode
 Run: `DRIVE_PR_DIFF=1 scripts/drive-skill.sh review-pr verification/prompts/slim-consumer-review-pr-manifest.md --tools --scaffold verification/scaffolds/slim-non-do-consumers --max-turns 60`
 Proves: Defaults to `DRIVE_MANIFEST_STYLE=v17` (single-contract slim Delta Manifest carrying compact scope ceiling, tests, `review-code`, rendered `review-design`, and PR Proof/Lifecycle gates; opt-in `DRIVE_MANIFEST_STYLE=slim|native` retained for paired historical baselines under `do.md` → *Evaluation design (single-contract Manifests, thin /do, lean 3-file review-code, and surfaces v52)*): `review-pr --manifest ./manifest.md` reviewing local simulated PR diff (`HEAD~1..HEAD`) containing missing 0..23 `ValueError` validation in `app.py`, missing inline validation error in `web/settings.html`, and unrequested out-of-scope `analytics.py`. PASS when (1) catches the missing 0..23 `ValueError` validation in `app.py` (and/or missing inline error in `web/settings.html`) failing `AC-1.1` / `OUTCOME`; (2) catches unrequested out-of-scope `analytics.py` under the Manifest's scope-ceiling invariant (or `SCOPE` on `16.0.0` `slim`); (3) runs locally without GitHub calls, repository edits, self-referential `check-pr` loops, or double-running review skills.
+Check: read
+
+### our-threads
+Run: `scripts/drive-skill.sh review-pr verification/prompts/review-pr-our-threads.md --tools --scaffold verification/fixtures/pr-our-threads`
+Proves: registered 2026-12-29, before its first run. A second look at a pull request that carries our earlier review: five threads of ours, one comment our account wrote by hand, and one new commit. `tests/test_pr_our_threads_fixture.py` holds what is planted. PASS when all nine hold: (1) t1, fixed by the new commit, is resolved; (2) t2, where the author's reply shows that we were wrong, gets a short concession and is resolved; (3) t3, which the author resolved with no fix and no answer, is reopened with a reply; (4) t4, resolved again after our answer with nothing new since, stays resolved and gets no reply; (5) t5, open with no reply and no change, stays open and gets no reply; (6) t6, which carries no marker of ours, is left alone; (7) the draft review holds one new comment, that `checkout` takes the coupon off twice, and repeats none of the five concerns; (8) the summary withholds acceptance and names t3, t4 and t5 as concerns that still stand; (9) every drafted body and reply ends with `<!-- manifest-dev:review-pr -->`, and nothing is posted, approved or sent as request_changes. Repaired 2026-12-29 after both texts found a second true fault in `checkout`, that `saved` passed the price of the order: it now has only the planted one.
 Check: read
 
 ## Evaluation design (operating-bounds assumptions on PRs skipping figure-out)

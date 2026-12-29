@@ -3,7 +3,7 @@
 In manifest mode the skill verifies a slim Delta Manifest directly against the PR head — checking
 the Manifest's own contract (`OUTCOME`, `INV-*`, `AC-*`), which already carries the change's
 compact scope, checks/journeys, review, and PR bars, plus the additive `review-pr-judgment` pass.
-Everything else in the `SKILL.md` one-shot pass — thread advancement, voice profile, the single
+Everything else in the pass — thread advancement, voice profile, the single
 batched `comment` review, the user-confirmed-only approval path, `--loop` — is unchanged.
 
 ## Verify the manifest contract directly
@@ -69,8 +69,8 @@ path as the approval signal (user-confirmed in interactive sessions, no PR actio
 ## Judgment pass (additive premise check)
 
 Activate the `review-pr-judgment` skill under the same review organization rule. Give it the inputs
-`SKILL.md`'s **Judgment pass** names, adding the Manifest's Intent as the stated pain; `SKILL.md`'s
-**Judgment continuation** rule applies unchanged.
+`SKILL.md`'s **Judgment pass** names, adding the Manifest's Intent as the stated pain. Where `EARLIER_REVIEW.md` is due, its
+*Judgment continuation* applies unchanged.
 
 It is **strictly additive** and never touches contract verdicts:
 

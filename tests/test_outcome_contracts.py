@@ -4,8 +4,9 @@ reference, with the condition it loads on.
 Holds docs/adr/20261228-figure-out-is-an-outcome-contract-and-the-rest-loads-when-needed.md,
 docs/adr/20261228-do-done-and-escalate-are-outcome-contracts-and-direction-is-read-once.md,
 docs/adr/20261228-define-states-what-fails-a-contract-and-the-rest-loads-when-needed.md,
-docs/adr/20261229-ticket-skills-state-what-fails-them-and-the-rest-loads-when-needed.md and
-docs/adr/20261229-design-and-its-reviews-state-what-fails-them-and-the-rest-loads-when-needed.md.
+docs/adr/20261229-ticket-skills-state-what-fails-them-and-the-rest-loads-when-needed.md,
+docs/adr/20261229-design-and-its-reviews-state-what-fails-them-and-the-rest-loads-when-needed.md and
+docs/adr/20261229-the-reviews-state-what-fails-them-and-the-rest-loads-when-needed.md.
 
 A cap on words was rejected before (docs/adr/20261225-role-scoped-direction-blocks-and-disclosed-saved-goals.md),
 so these checks hold where a rule lives, not how long a file is.
@@ -21,7 +22,7 @@ import pytest
 from tests.prose import flat, section
 from tests.test_shared_blocks import BLOCKS
 
-SKILLS = Path(__file__).resolve().parent.parent / "claude-plugins/manifest-dev/skills"
+PLUGINS = Path(__file__).resolve().parent.parent / "claude-plugins"
 
 # The shared blocks that every run of the skill needs, so that its SKILL.md carries them.
 EVERY_RUN: dict[str, set[str]] = {
@@ -34,6 +35,12 @@ EVERY_RUN: dict[str, set[str]] = {
     "next-ticket": set(),
     "orchestrate": set(),
     "review-design": set(),
+    "review-pr": {"direction-review"},
+    "review-pr-holistic": set(),
+    "review-pr-thread-verify": set(),
+    "review-prompt": set(),
+    "review-writing": set(),
+    "babysit-pr": set(),
     "run-ticket": set(),
     "ticket-up": set(),
 }
@@ -46,15 +53,29 @@ LOADS = {
     "next-ticket": "What loads",
     "orchestrate": "What loads",
     "review-design": "What loads",
+    "review-pr": "What loads",
+    "review-prompt": "What loads",
+    "review-writing": "What loads",
     "run-ticket": "What loads",
     "ticket-up": "What loads",
 }
-# Named beside a reference that has a row, and read with it.
-READ_WITH_ANOTHER = {"references/PRODUCT_KNOWLEDGE.md"}
+# Named beside a reference that has a row and read with it, or with the register that a text has.
+READ_WITH_ANOTHER = {
+    "references/PRODUCT_KNOWLEDGE.md",
+    "references/DOCS-STYLE-REFERENCE.md",
+    "references/PROSE-FLOOR-REFERENCE.md",
+    "references/WRITING-REFERENCE.md",
+}
+# Reached from another reference of the same skill, or by another skill, not from its SKILL.md.
+NAMED_ELSEWHERE = {
+    "figure-out": {"ADR_FORMAT.md", "DRAFT.md", "SAVED_GOAL.md", "slack-mrkdwn.md"},
+    "ticket-up": {"AUTHORITY.md", "FILE_STORE.md", "GITHUB_STORE.md"},
+}
 
 
 def _core(skill: str) -> str:
-    return (SKILLS / skill / "SKILL.md").read_text(encoding="utf-8")
+    (path,) = PLUGINS.glob(f"manifest-dev*/skills/{skill}/SKILL.md")
+    return path.read_text(encoding="utf-8")
 
 
 @pytest.mark.parametrize("skill", sorted(EVERY_RUN))
@@ -93,3 +114,13 @@ def test_design_says_in_its_core_what_waits_for_a_yes() -> None:
     )
     assert limit in core
     assert core.index(limit) < core.index("## What loads")
+
+
+@pytest.mark.parametrize("skill", sorted(EVERY_RUN))
+def test_the_core_names_every_reference_it_ships(skill: str) -> None:
+    """A row that is dropped leaves its reference unread, and nothing else would show it."""
+    core = _core(skill)
+    (folder,) = PLUGINS.glob(f"manifest-dev*/skills/{skill}")
+    shipped = {path.name for path in folder.glob("references/*.md")}
+    unnamed = {name for name in shipped if f"references/{name}" not in core}
+    assert unnamed == NAMED_ELSEWHERE.get(skill, set())
