@@ -10,13 +10,12 @@ want to choose it now, offer concrete options in words.
 Look briefly at what exists and what is written about its aims, then run
 `references/OUTCOME.md` → *Interview until the outcome is precise*, opening with a line or two at most on what you looked at.
 
-Then play the answers back in a few plain lines, in the user's own words where they gave them: what
-you take the thing to be for, with your reason and where it is weakest, unless they said it, each point
-of the outcome, what people go through as moments in order, what needs the user's yes, each
-thing they asked for as fixed or free, and which lines are your guesses. How a new design looks and
-flows appears as theirs to pick from two or three prototypes, except what they asked for or left to
-whoever makes it; where somebody else keeps that choice, it appears as that person's. Close with one
-line saying that prototypes, a Manifest or a goal can start from these lines, and end the turn. A
-correction changes them, and opens a question only where it leaves a gap. Once they stand, add them
-to the investigation log when one is kept. A request to go on starts from them and asks none of it
-again.
+Then play the answers back in a few plain lines, in the user's own words where they gave them: what the
+thing is for, with your reason and where it is weakest where that is your own reading, each point of
+the outcome, what people go through as moments in order, what needs the user's yes, each thing they
+asked for as fixed or free, and which lines are your guesses. How a new design looks and flows appears
+as theirs to pick from two or three prototypes, except what they asked for or left to whoever makes it;
+where somebody else keeps that choice, it appears as that person's. Close with one line saying that
+prototypes, a Manifest or a goal can start from these lines, and end the turn. A correction changes
+them, and opens a question only where it leaves a gap. Once they stand, add them to the investigation
+log when one is kept. A request to go on starts from them and asks none of it again.

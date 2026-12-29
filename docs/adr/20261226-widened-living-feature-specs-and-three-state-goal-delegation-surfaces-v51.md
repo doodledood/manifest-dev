@@ -1,7 +1,7 @@
 # ADR: Widened living feature specs and three-state Goal delegation (surfaces v51)
 
 ## Status
-Accepted; amended by 20261227-compress-standalone-direction-blocks-and-reconcile-babysit-pr-role: compresses the Agent-decided wording of the three-state `## Goal` / `## What must hold` / `## Non-goals` rules inside `DIRECTION_DECIDE`, `DIRECTION_REVIEW`, `DIRECTION_TERMINAL_OR_HELPER`, and `do/SKILL.md`'s anti-self-waiver paragraph while keeping every user-held governance and deny-unless-positively-verified security rail intact; amended by 20261229-the-agent-works-out-what-a-thing-is-for-and-digs-for-what-would-turn-it-down: `## Goal` has no set form, and is held to tests instead of to a list of parts
+Accepted; amended by 20261227-compress-standalone-direction-blocks-and-reconcile-babysit-pr-role: compresses the Agent-decided wording of the three-state `## Goal` / `## What must hold` / `## Non-goals` rules inside `DIRECTION_DECIDE`, `DIRECTION_REVIEW`, `DIRECTION_TERMINAL_OR_HELPER`, and `do/SKILL.md`'s anti-self-waiver paragraph while keeping every user-held governance and deny-unless-positively-verified security rail intact; amended by 20261229-the-agent-works-out-what-a-thing-is-for-and-digs-for-what-would-turn-it-down: lifts the list of parts that a `## Goal` had to state, and holds it to tests instead
 
 ## Area
 Project context

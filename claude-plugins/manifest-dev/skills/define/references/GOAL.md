@@ -110,15 +110,15 @@ replaceable idea beside its purpose, omit a released testing routine once its ou
 say of each way they keep that it is their choice, so later runs do not re-ask. Ask in plain words with
 recommendations (using structured options where offered, grouping independent outcome asks).
 
-After an interview that shaped the outcome — whether conducted directly here or through `figure-out`
-— unless the person already explicitly confirmed a play-back of the settled picture (or left the
-rest to you, or said to write the goal now), play it back in a few plain lines — what you take the thing to be
-for, with your reason and where it is weakest, unless they said it, outcome points, user moments in order, requested items as fixed or free, open look-and-flow delegated to prototypes
-unless settled, and your guesses — and end the turn for correction before drafting. When nobody can
-answer (`--autonomous` or unattended), ask nothing, keep every unreleased requirement and check,
-encode your recommendations as revisable working choices, and list what stayed unconfirmed in the
-note below the goal. Stop without a goal if the outcome remains too open to judge done or lacks an
-approval boundary.
+After an interview that shaped the outcome — whether conducted directly here or through `figure-out` —
+unless the person already explicitly confirmed a play-back of the settled picture (or left the rest to
+you, or said to write the goal now), play it back in a few plain lines — what the thing is for, with
+your reason and where it is weakest where that is your own reading, outcome points, user moments in
+order, requested items as fixed or free, open look-and-flow delegated to prototypes unless settled, and
+your guesses — and end the turn for correction before drafting. When nobody can answer (`--autonomous`
+or unattended), ask nothing, keep every unreleased requirement and check, encode your recommendations
+as revisable working choices, and list what stayed unconfirmed in the note below the goal. Stop without
+a goal if the outcome remains too open to judge done or lacks an approval boundary.
 
 **List, then draft.** Before drafting, list every obligation, scope limit, exclusion, stopping
 condition, and approval boundary the sources owe (applying amendments across dependencies, dropping

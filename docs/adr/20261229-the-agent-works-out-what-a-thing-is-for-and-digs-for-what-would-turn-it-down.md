@@ -64,6 +64,9 @@ question: 20261222-write-goal-and-define-interview-until-the-outcome-is-precise,
   it, all that the person would love passes, and all that they would turn down fails, said as what goes
   wrong for somebody. How a run slips stays in the skill's instructions. A saved goal stays true when a
   figure, a setting or a guess moves. A goal for one piece of work keeps its finish line.
+- **A guess that the person cannot judge in words is shown to them before their yes**, drawn roughly or
+  told as a moment. One that stays open stands beside the goal and goes along with the work. A saved
+  goal takes it only once they confirm it.
 - **The goals of the three skills are the user's.** They said yes to the exact words of the `## Goal`
   sections in the recipes of `figure-out`, `define` and `design`. These replace goals that an agent had
   set under delegation.
@@ -88,7 +91,9 @@ This changes parts of earlier records:
 - It lifts, by the user's word, the set form of a saved goal in that same record of December 24 and in
   20261226-widened-living-feature-specs-and-three-state-goal-delegation-surfaces-v51: who it serves, what
   they come away with, what the project gets, what fails it and which aim wins. A goal may still say all
-  of these. Its tests decide, not its parts.
+  of these. Its tests decide, not its parts. `setup-project` still lists the parts, in its harness
+  reference and in the harness that projects receive. That text was outside this change and waits in
+  https://github.com/doodledood/manifest-dev/issues/610.
 - It amends 20261228-a-way-binds-only-where-the-person-keeps-it: its test for whether a question is the
   person's becomes the test of height. That a way binds only where they keep it, and that it is named
   once, stand.
@@ -111,6 +116,9 @@ Four smaller things change with it, by the agent's choice:
   judge the options, however good they are.
 - **Ask nothing and show a finished result**: least effort for them. Not chosen: what they know and have
   not said is on no record, and they would meet it only as a fault.
+- **Write an open guess into the goal they say yes to**, pointed out as the agent's: nothing is lost.
+  Tried during this work and not kept: a saved goal has no mark for one line, so the yes turned a guess
+  into a rule for every later run.
 - **Give goals a set form**, such as who, what and what fails it: easy to check. Not chosen: the user
   ruled it out, and a goal can fill the form and still let through what they would turn down.
 

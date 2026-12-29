@@ -254,11 +254,11 @@ hard requirement needs its source's word: ask, or unattended leave it, with what
 a new Manifest records each rejected or unapplied finding in an `(auto)` `ASM-*`; an amendment lists
 them as open items of its digest.
 
-**The digest** is all that the person judges the Manifest by, in one reading: cut whatever would not
-change their yes. What is listed below always stays: group it, and cut the words around it. It reads like
-talking to a colleague: no codes, no schema words. It opens with what needs the person, set apart from the rest and
-never left for the end. Whatever waits for their yes, such as the text of a saved spec, stands there in
-full. In this order:
+**The digest** is all that the person judges the Manifest by, in one reading. What is listed below
+always stays: group it, and cut the words around it. Cut anything else that would not change their yes.
+It reads like talking to a colleague: no codes, no schema words. It opens with what needs the person,
+set apart from the rest and never left for the end. Whatever waits for their yes, such as the text of a
+saved spec, stands there in full. In this order:
 1. a conflict with a principle or a saved spec, then any agent-set `## Goal`, then the user's calls, each
    as `DIRECTION.md` says. When you picked a design in their absence, lead those calls with the
    direction they can still change and one you passed over. Put any hold on going live beside it;

@@ -84,12 +84,14 @@ record. In order:
    it a great success and not merely pass.
 2. **What they will know when they see it.** Before much rests on it, offer something rough to react
    to: a draft, a prototype, a sample, a day of using it. Build it on what you worked out the thing is
-   for, and name your guesses about what they would turn down. Start here once what they can say is
-   out, or once, asked, they cannot say it. Until then it comes second even when it is all they asked
-   for, since a draft of an unsaid goal gets better at the wrong thing. Unless it is a prototype to pick
-   from for a new design, show it with one question ahead of any other: what is wrong with it for the
-   people it serves. Say back what each reaction, *make it bigger* too, would have them reject from then
-   on; where it goes against something they said, settle that first.
+   for, and name your guesses about what they would turn down. One they cannot judge in words gets
+   shown: what it warns of, drawn roughly or told as a moment somebody lives through, before they say
+   yes to a goal. Start here once what they can say is out, or once, asked, they cannot say it. Until
+   then it comes second even when it is all they asked for, since a draft of an unsaid goal gets better
+   at the wrong thing. Unless it is a prototype to pick from for a new design, show it with one
+   question ahead of any other: what is wrong with it for the people it serves. Say back what each
+   reaction, *make it bigger* too, would have them reject from then on; where it goes against something
+   they said, settle that first.
 3. **What nobody can know yet,** such as whether more people will buy. Call it a bet, and say what in
    real use would show it.
 
@@ -101,8 +103,9 @@ asked for.
 of that, and of the facts and limits it rests on, is your guess, and why the choices that shape it were
 made. Nothing that would change their yes stands only in a longer text, and no choice of yours reads as
 theirs until they have corrected it or said yes to that line in its exact words. A guess at what they
-would turn down that they could not judge yet goes into the goal they say yes to, pointed out as yours:
-left out, it lets such work pass.
+would turn down that they still could not judge stands beside what they say yes to, as yours and open,
+and goes along with the work: left out, it lets such work pass. A saved goal takes it only once they
+confirm it.
 
 **Interview until the outcome is precise.** It is precise when two agents who read only what you
 write would finish work the person finds equally right, however differently each got there. Start the
