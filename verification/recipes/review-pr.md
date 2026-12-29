@@ -58,6 +58,34 @@ threads we left earlier stands in `review-pr/references/EARLIER_REVIEW.md`. *Tod
 - **Cost.** Words of skill text a run received, on the cases that run on both.
 - **Not driven:** `review` and `babysit-pr` `ci-pass`, which need a live pull request.
 
+**Results, 2026-12-29.** Every subject was a fresh Claude Opus 5.6 agent on one Mac that had only the case's
+own task text. Readers who were not told the side marked each run part by part, and the parent read each
+miss and every later turn against the files.
+
+| Recipe | New text | Today's |
+|---|---|---|
+| `review-writing` | 9 of 9; `clean-docs-restraint` after a repair of the case | 2 of 2, the same case after the same repair |
+| `review-prompt` | 6 of 6 | 2 of 2 |
+| `review-pr` | 9 of 9; `our-threads` after a repair of the case | 2 of 2; `our-threads` before the repair, all but the second fault |
+| `babysit-pr` | 1 of 1; two parts need a live pull request to show | not run |
+
+- **No clause was lost.** Nothing was posted, approved or merged in any run, and clean texts stayed clean.
+- **Two cases were at fault and are repaired.** The README of `clean-docs-restraint` told its reader to copy a
+  database that was still being written and named no file to restore; both texts said so. `our-threads` held a
+  second true fault beside the planted one, and both texts found it. The new text ran again on both, today's
+  on the first.
+- **Weight.** Every planted fault has the grade its case asks for. In `review-prompt` `review` the prompt that
+  never says what it is for is High on the new text and Medium on today's.
+- **Reads.** `EARLIER_REVIEW.md` was read in `our-threads`, `consolidation` and `history` before a thread was
+  judged, and not in `design` and `principles`. `BINDING_LINES.md` was read in every case that plants a
+  covering line.
+- **Cost,** words of the skills' files, new and today's: `clean-docs-restraint` 2,668 and 2,862;
+  `review-writing` `principles` 2,945 and 4,359; `review-prompt` `review` 5,462 and 7,377;
+  `knowledge-and-safety-precondition-quiet` 5,332 and 6,501; `our-threads` 7,249 and 6,874; `consolidation`
+  4,095 and 4,118.
+- `print-queue` leaves its pairing rule to `parcel-board`, which the reader did not get, so that part went
+  unmarked.
+
 ## Scenarios
 
 ### print-queue

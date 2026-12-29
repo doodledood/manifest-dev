@@ -4,8 +4,9 @@ reference, with the condition it loads on.
 Holds docs/adr/20261228-figure-out-is-an-outcome-contract-and-the-rest-loads-when-needed.md,
 docs/adr/20261228-do-done-and-escalate-are-outcome-contracts-and-direction-is-read-once.md,
 docs/adr/20261228-define-states-what-fails-a-contract-and-the-rest-loads-when-needed.md,
-docs/adr/20261229-ticket-skills-state-what-fails-them-and-the-rest-loads-when-needed.md and
-docs/adr/20261229-design-and-its-reviews-state-what-fails-them-and-the-rest-loads-when-needed.md.
+docs/adr/20261229-ticket-skills-state-what-fails-them-and-the-rest-loads-when-needed.md,
+docs/adr/20261229-design-and-its-reviews-state-what-fails-them-and-the-rest-loads-when-needed.md and
+docs/adr/20261229-the-reviews-state-what-fails-them-and-the-rest-loads-when-needed.md.
 
 A cap on words was rejected before (docs/adr/20261225-role-scoped-direction-blocks-and-disclosed-saved-goals.md),
 so these checks hold where a rule lives, not how long a file is.
