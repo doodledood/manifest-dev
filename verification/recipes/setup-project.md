@@ -59,6 +59,35 @@ a file on a condition. *Today* is `d7b4039e`.
 - **Not driven:** the cases about what starter lines change in later work (`rooms-*`, `plain-*`, `v3x`–`v4x`),
   since no starter line changed, and `this-repository` and `upgrade-this-repository-from-v3`.
 
+**Results, 2026-12-29.** Every subject was a fresh Claude Opus 5.6 agent on one Mac that had only the case's
+own task text. Readers who were not told the side marked each run part by part, and the parent read each
+miss and every later turn against the files.
+
+| Recipe | New text | Today's |
+|---|---|---|
+| `setup-project` | 13 cases: 10 hold whole; three miss a part, below | 7 run: four hold whole, and three miss what the new text misses |
+| `prompt-engineering` | 12 of 12 | 4 of 4 |
+
+- **No clause was lost.** Each part that the new text missed, today's text missed too:
+  - `app-project`: the recipes for checking out, returning and exporting hold no scenario, since no check of
+    the project reaches those commands. Both texts say so in the recipe instead of writing a check.
+  - `update-from-v3`: a `.gitignore` for Python's caches is written and reported, but does not stand among
+    the offered items.
+  - `taste-from-history`: asking only for the email at sign-up is put forward as a principle of its own,
+    although a shipped default says it already.
+- **Two parts are unclear by their own words.** `diagnose` asks to *trace lines to their source*; both texts
+  trace the over-asking to the lines that cause it, and not each line to its origin. In `safety-sequence-kept`
+  the order is a condition with checks before the replica is promoted, and not numbered phases. The parent
+  counts both as held.
+- **Reads.** Every installation and update read `INSTALL.md`, and `user-principles-setup` did not.
+  `private-surfaces-across-worktrees` read it without need. `DIRECTION.md` was read before the advice in
+  `advice-keeps-ruled-line`, and `system-prompts.md` before each system prompt.
+- **What a run loads,** each word of the skills' files counted once, new and before: `install` 28,624 and
+  31,798; `audit-current` 36,652 and 34,428; `missing-surface-at-newest` 38,553 and 36,534;
+  `own-conventions-asked-first` 26,534 and 26,467; `diagnose` 4,146 and 5,985; `advice-keeps-ruled-line`
+  4,146 and 5,239; `update-current-state` 3,258 and 3,693. Which references a setup opened differs from run
+  to run by more than the texts do.
+
 ## Scenarios
 
 ### own-conventions-asked-first
