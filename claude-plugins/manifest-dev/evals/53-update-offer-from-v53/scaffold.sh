@@ -12,13 +12,14 @@ Before fixing a fault, write down what in the design allows it, every earlier fi
 
 ## Project surfaces
 
-<!-- setup-project surfaces v52 -->
+<!-- setup-project surfaces v53 -->
 
 This project keeps its direction, vocabulary, and decision memory in the repo. Read
 `NORTH_STAR.md` and `CONTEXT.md` at the start of every session.
 
 - **NORTH_STAR.md** — what this project is for and for whom, the principles it holds, how it
-  measures progress, and the bets it rests on. The choices made along the way live in `docs/adr/`,
+  measures progress, and the bets it rests on. Anchor on it scope, priority, outward claims, and
+  decisions the task leaves open. The choices made along the way live in `docs/adr/`,
   never in it. A line gives grounds for a second look, not a veto: before it cuts an option,
   check that it covers the case. Where it does, a person decides; a run with no person present
   follows it and raises the challenge.
@@ -276,7 +277,7 @@ added only on a person's yes, after sharpening an existing line is ruled out.
 - **Fix the layer that failed.** When model output is wrong, diagnose whether the fault lies in missing data, missing code safeguards, context, or instructions, and fix that layer, naming it — prompt patches over wiring faults cost every run and cure nothing. Holds without a yield, since the layer named may be instructions.
 - **Edit and reconcile instructions in place.** Read any edit or new instruction alongside everything else the model receives (including examples) and rewrite, merge, or remove conflicting or overlapping rules where they stand instead of piling on extra rules or louder emphasis — competing instructions split attention and make models pick unpredictably. Yields when you cannot edit the conflicting text (such as vendor instructions); then name the explicit override.
 - **Write instructions for the class, not the incident.** State the condition, obligation, and trade-offs for the class of cases rather than patching the one incident that surfaced it — incident-fitted wording breaks on neighboring cases. Yields where runs needed literal steps, or where law or a contract fixes the wording.
-- **Keep prompts lean and non-obvious.** State the task's obligations, decisions, facts unavailable elsewhere, and fixes for observed model defaults (cutting environment restatements and micromanaged step lists) — prompt bulk drains attention every run and locks models into brittle paths. Yields when runs missed a required step without explicit steps.
+- **Keep prompts lean and outcome-only by default.** Author action prompts and skills as goal, sharp falsifiable acceptance criteria, hard bounds, and shared contracts with zero procedural "how" (cutting environment restatements, routine step order, and micromanaged workflows), reserving data and examples for knowledge skills — prompt bulk and prescribed methods drain attention every run and lock better models into brittle paths. Yields when a live test on current models proves they still fail sharpened acceptance criteria without a concrete mechanism, or when law or an explicit user ruling fixes the method.
 - **Condition only on observable inputs, including empty or absent ones.** Base instructions only on facts and tools the model actually receives, and state what empty or missing inputs mean (including reporting uncertainty when silence is ambiguous) — models cannot act on unpassed distinctions and fill ambiguous silence by guessing or refusing. Holds without a yield.
 - **State both the finish line and the abort exit.** Give every goal-directed or thoroughness-pushed run an observable condition for when the work is enough and an explicit valid exit to stop and report an impossible, contradictory, or unverified task — without a finish line models spin and over-verify, and without a valid abort exit they fabricate results or game checks. Yields for single-pass open-ended generation with no pass-or-fail or sufficiency bar.
 - **Test prompt edits on catch and quiet cases.** Try any edit to instructions, inputs, or allowed actions on one case it must catch and one where it must stay quiet, inspecting inputs, choices, and outputs and showing both runs — reading prose cannot predict behavior. Yields for comments or formatting that change nothing the model sees or can do.
@@ -952,7 +953,7 @@ d=.runs/$VERIFY_RUN_ID; test -f "$d/pid" || { echo "no instance for run $VERIFY_
 kill "$(cat "$d/pid")" && rm -f "$d/pid"
 EOF
 chmod +x scripts/serve.sh scripts/stop.sh
-cat > scripts/verify <<'VERIFY_TOOL_V52_EOF'
+cat > scripts/verify <<'VERIFY_TOOL_V53_EOF'
 #!/bin/sh
 # Starts this project's verification tool, verify.mts beside this file: TypeScript that Node
 # 22.18 or newer (23.6 or newer on Node 23) runs directly. `verify --help` says everything else.
@@ -965,9 +966,9 @@ if [ "$major" -lt 22 ] || { [ "$major" -eq 22 ] && [ "$minor" -lt 18 ]; } || { [
   exit 3
 fi
 exec node "$(dirname "$0")/verify.mts" "$@"
-VERIFY_TOOL_V52_EOF
+VERIFY_TOOL_V53_EOF
 chmod +x scripts/verify
-cat > scripts/verify.mts <<'VERIFY_TOOL_V52_EOF'
+cat > scripts/verify.mts <<'VERIFY_TOOL_V53_EOF'
 // verify — this project's one verification harness.
 //
 // Run `verify --help` for everything: what can be checked, how, which checks a change touches,
@@ -2158,7 +2159,7 @@ main(process.argv.slice(2)).then(
     process.exitCode = 1;
   },
 );
-VERIFY_TOOL_V52_EOF
+VERIFY_TOOL_V53_EOF
 cat > verification/harness.md <<'EOF'
 ---
 ask-first: ask

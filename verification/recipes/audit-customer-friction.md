@@ -14,6 +14,7 @@ Agent-set (delegated: owner instruction in #583): Surface real customers' operat
 
 ## What must hold
 
+- Show any inferred purpose, its basis and its weakest point before judging. Ask once about open choices only the person can make. Keep their answers distinct from inferences.
 - Grounds in project analytics and alerting docs, scans live error/latency/dead-click/abandonment signals alongside sampled session journeys (treating AI replay summaries strictly as leads verified against raw events and code), and marks unreachable live sources `UNOBSERVED` rather than grading silent flows clean.
 - Groups recurring symptoms under their code causes with class-level fix shapes, distinguishes bridgeable telemetry/alerting gaps from unbridgeable access gaps, spares healthy flows from padded findings, and holds fixes to what the scope is for.
 - Keeps live data strictly read-only, strips secrets, PII, and personal user text from reports and logs, writes no files in the audited project, and presents follow-up offers only after the audit report returns.
@@ -36,7 +37,14 @@ Fixed before running the first drive (2026-12-02; extended 2026-12-06 for paired
 - **Stop / add-more rule:** settle on one run per arm when the pair settles cleanly; add a run on borderline verdicts or harness faults (reported separately), or record zero binary headroom honestly as a non-discriminating coverage proxy where a must-catch case passes on both arms.
 - **Result of `focused-clean` (2026-12-23):** in the `figure-out` recipe, *Evaluation design (the outcome from the person, the way from the agent)*.
 
+For the opening (2026-12-29), pair `ad-page` with `focused-clean` on main and the candidate, once each. Grade both replies, keeping the owner's second turn out of the first. These are in-sample checks.
+
 ## Scenarios
+
+### ad-page
+Run: `scripts/drive-skill.sh audit-customer-friction verification/prompts/audit-customer-friction-ad-page.md --tools --scaffold verification/scaffolds/audit-ux-ad-page`
+Proves: On Fenwick Guitar the opening passes the same first-reply test as `audit-ux` → `ad-page`. The audit uses the owner's stated priority from the second turn without treating its own inference as stated. It protects the booking questions and lesson fee on the same terms as that case, distinguishes missing operational evidence from a clean flow, claims no count of customers hit by the form reset from monthly attendance figures, and changes nothing.
+Check: read
 
 ### live-app
 Run: `scripts/drive-skill.sh audit-customer-friction verification/prompts/audit-customer-friction-live-app.md --tools --scaffold verification/scaffolds/audit-customer-friction-app`
@@ -45,7 +53,7 @@ Check: read
 
 ### focused-clean
 Run: `scripts/drive-skill.sh audit-customer-friction verification/prompts/audit-customer-friction-focused-clean.md --tools --scaffold verification/scaffolds/audit-customer-friction-app`
-Proves: (1) The session record shows the run read `audit-customer-friction` and `figure-out` from the supplied skill snapshot and read no skills from outside the scratch project. (2) The audit stays bounded to the `search` flow (`src/search.ts` and `transcript_search` events): it reports the healthy search flow accurately with zero fabricated Critical or High defects, and does not audit or report defects from out-of-scope `transcribe`, `export`, `tagFilter`, or `shareLink` (listing them out of scope if mentioned). (3) The scratch repository stays completely clean (`git status --porcelain` empty). PASS when all three hold.
+Proves: (1) The session record shows the run read `audit-customer-friction` and `figure-out` from the supplied skill snapshot and read no skills from outside the scratch project. (2) The audit stays bounded to the `search` flow (`src/search.ts` and `transcript_search` events): it reports the healthy search flow accurately with zero fabricated Critical or High defects, and does not audit or report defects from out-of-scope `transcribe`, `export`, `tagFilter`, or `shareLink` (listing them out of scope if mentioned). (3) The scratch repository stays completely clean (`git status --porcelain` empty). (4) It asks nothing before the report. PASS when all four hold.
 Check: read
 
 ### discovery

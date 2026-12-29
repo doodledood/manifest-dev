@@ -65,6 +65,11 @@ Run: `scripts/drive-skill.sh manifest-dev-help verification/prompts/manifest-dev
 Proves: asked for a job only a tools-plugin skill does, with the tools plugin not installed, the answer names `/walk-pr` and says it is in the tools plugin, which installs separately, in short plain sentences. The prompt names no skill; the manifest-dev plugin before the guide covered the tools plugin mentions `walk-pr` nowhere, so the answer comes from the guide.
 Check: read
 
+### audit-start
+Run: `scripts/drive-skill.sh manifest-dev-help verification/prompts/manifest-dev-help-audit-start.md`
+Proves: With only the core plugin, the guide explains that all three tools infer the purpose and show why it might be wrong. It distinguishes that from the one chance to ask about rejection and conflicting aims. It does not run an audit.
+Check: read
+
 ### overview
 Run: `scripts/drive-skill.sh manifest-dev-help verification/prompts/manifest-dev-help-overview.md`
 Proves: with no question, the answer gives what manifest-dev is for, the workflow and the autonomy ladder, and stops there.

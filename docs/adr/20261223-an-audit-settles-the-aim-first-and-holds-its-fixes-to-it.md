@@ -1,7 +1,7 @@
 # ADR: An audit settles what its scope is for first, and holds every fix to it
 
 ## Status
-Accepted; amended by 20261224-a-new-design-is-picked-from-prototypes-made-for-the-outcome-surfaces-v48: the prototype round shows two or three prototypes to pick from
+Accepted; amended by 20261224-a-new-design-is-picked-from-prototypes-made-for-the-outcome-surfaces-v48: the prototype round shows two or three prototypes to pick from; narrowed by 20261229-audits-infer-purpose-and-ask-about-rejection: the agent infers an unstated purpose and asks only what the person can settle
 
 ## Area
 Design skills
@@ -68,8 +68,8 @@ spare a turn. An agent made that choice, before anybody had seen what a wrong gu
 
 ## Enforced by
 partly — `tests/test_shared_blocks.py` holds both paragraphs the same in the three audits, and out of
-every other skill. The `ad-page` scenarios of the `audit-ux` and `audit-customer-anxiety` recipes
-exercise them. No case of its own exercises them in `audit-customer-friction`. Whether an audit sees
+every other skill. The `ad-page` scenarios of all three audits
+exercise them. Whether an audit sees
 the job a thing is doing stays judgment.
 
 ## Source

@@ -94,9 +94,8 @@ This changes parts of earlier records:
 - It lifts, by the user's word, the set form of a saved goal in that same record of December 24 and in
   20261226-widened-living-feature-specs-and-three-state-goal-delegation-surfaces-v51: who it serves, what
   they come away with, what the project gets, what fails it and which aim wins. A goal may still say all
-  of these. Its tests decide, not its parts. `setup-project` still lists the parts, in its harness
-  reference and in the harness that projects receive. That text was outside this change and waits in
-  https://github.com/doodledood/manifest-dev/issues/610.
+  of these. Its tests decide, not its parts. `setup-project` and the harness that projects receive say
+  the same since https://github.com/doodledood/manifest-dev/pull/611.
 - It amends 20261228-a-way-binds-only-where-the-person-keeps-it: its test for whether a question is the
   person's becomes the test of height. That a way binds only where they keep it, and that it is named
   once, stand.
