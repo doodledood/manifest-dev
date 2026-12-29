@@ -49,7 +49,7 @@ the runs and the marking done by readers who did not know the side. The table is
 `verification/recipes/setup-project.md` → *Evaluation design (what fails a setup and what fails a prompt stand
 first)*.
 
-- **Nothing is lost.** 25 cases ran on the new text, 11 of them on both. Three setups miss a part, and today's text
+- **Nothing is lost.** 27 cases ran on the new text, 12 of them on both. Three setups miss a part, and today's text
   misses the same part in each.
 - **A setup loads about as many words as before:** 28,624 and 31,798 on a first installation, 36,652 and
   34,428 on an audit. The gain is in what stands first, not in the load.

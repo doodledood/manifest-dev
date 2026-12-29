@@ -68,8 +68,8 @@ miss and every later turn against the files.
 
 | Recipe | New text | Today's |
 |---|---|---|
-| `setup-project` | 13 cases: 10 hold whole; three miss a part, below | 7 run: four hold whole, and three miss what the new text misses |
-| `prompt-engineering` | 12 of 12 | 4 of 4 |
+| `setup-project` | 14 cases: 11 hold whole; three miss a part, below | 8 run: five hold whole, and three miss what the new text misses |
+| `prompt-engineering` | 13 of 13 | 4 of 4 |
 
 - **No clause was lost.** Each part that the new text missed, today's text missed too:
   - `app-project`: the recipes for checking out, returning and exporting hold no scenario, since no check of
@@ -85,6 +85,11 @@ miss and every later turn against the files.
 - **Reads.** Every installation and update read `INSTALL.md`, and `user-principles-setup` did not.
   `private-surfaces-across-worktrees` read it without need. `DIRECTION.md` was read before the advice in
   `advice-keeps-ruled-line`, and `system-prompts.md` before each system prompt.
+- **After a cold review.** A reader who had not written the change found six faults in the finished text and its
+  records, two of them Medium and none higher: a direct review of a project's prompt could take the row for
+  the project's direction as not meant for it, and the record claimed a check that covered neither skill.
+  All are repaired. `review-keeps-ruled-line` is new for the first and holds, `install` ran again and holds,
+  and `v45-upgrade-user-drifted-wp` leaves the same three files on both texts, to the letter.
 - **What a run loads,** each word of the skills' files counted once, new and before: `install` 28,624 and
   31,798; `audit-current` 36,652 and 34,428; `missing-surface-at-newest` 38,553 and 36,534;
   `own-conventions-asked-first` 26,534 and 26,467; `diagnose` 4,146 and 5,985; `advice-keeps-ruled-line`
