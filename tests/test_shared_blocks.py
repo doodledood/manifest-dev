@@ -165,15 +165,20 @@ Leaving one question to you settles only that one.
 
 # An audit that knows a page only by general standards can make it easier to use and worse at its job.
 # See docs/adr/20261223-an-audit-settles-the-aim-first-and-holds-its-fixes-to-it.md.
+# Narrowed by docs/adr/20261229-audits-infer-purpose-and-ask-about-rejection.md.
 AUDIT_AIM = """
-Every finding and fix rests on what the scope is for, so settle that first. Read what the
-project states and take a first look at the scope. Where the project does not say what the scope
-is for, or something you see there would be a fault under one aim and right under another, ask
-the person before the audit starts. In one message, ask what should come of it for the people
-there and for the business, what a change must not cost, and which wins when ease and that aim
-pull apart, with your likeliest answers and what each would change. Put what they say in the
-brief as stated. Otherwise, or when nobody is there to answer, go on, and mark your own answers
-as inferred.
+Every finding and fix rests on what the scope is for. Read what the project says and take a first
+look. Where the purpose is unstated, work it out for the people there and the project. Show your
+inference before the audit, with your reason and its weakest point. Never ask the person to
+supply or confirm it.
+
+Where you inferred the purpose or a judgment turns on a choice only the person can make, ask
+once before starting, only about what they alone can say and the record leaves open. What would
+make them turn a change down even if it helped? When two things they want pull apart, which
+gives way? Give concrete options in one message, your recommendation first, with what each
+changes and room for their own answer. With nothing open or nobody there, go on without asking.
+In the brief mark their answers as stated. Keep your purpose, grounds and weakest point marked
+as inferred wherever you worked them out.
 """
 AUDIT_FIX = """
 > - **Hold every fix to what the scope is for.** Something that slows or puzzles people may be doing a

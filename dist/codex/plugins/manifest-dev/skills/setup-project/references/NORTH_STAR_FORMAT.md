@@ -264,14 +264,14 @@ the entry itself does not explain.
 ```markdown
 ## Project surfaces
 
-<!-- setup-project surfaces v53 -->
+<!-- setup-project surfaces v54 -->
 
 This project keeps its direction, vocabulary, and decision memory in the repo — shared
 ground for every contributor and agent, regardless of tooling. Read `NORTH_STAR.md` and
 `CONTEXT.md` at the start of every session.
 
 - **NORTH_STAR.md** — what this project is for and for whom, the principles it holds, how it
-  measures progress, and the bets it rests on. Anchor on it scope, priority, outward claims, and
+  measures progress, and the bets it rests on. Anchor on it for scope, priority, outward claims, and
   any call the work's own contract does not settle — a mid-run pivot, whether to act on a
   review comment, what to leave alone. The choices made along the way live in `docs/adr/`,
   never in it. Each position carries a dated state

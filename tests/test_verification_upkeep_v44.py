@@ -150,9 +150,7 @@ def test_verify_help_prints_standalone_plain_english_upkeep_paragraph() -> None:
 
 def test_v44_upgrade_guide_segments_harness_own_way_and_user_scopes() -> None:
     guide = flat(
-        (
-            SOURCE_SKILLS / "setup-project/references/upgrades/v43-to-current.md"
-        ).read_text("utf-8")
+        (SOURCE_SKILLS / "setup-project/references/changes/v44.md").read_text("utf-8")
     )
     assert (
         "offer this update only to a project that keeps a verification harness" in guide

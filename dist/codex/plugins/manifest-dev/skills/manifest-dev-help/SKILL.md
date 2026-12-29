@@ -148,11 +148,19 @@ For example, delegate visual direction but retain acceptance of the rendered res
 The `manifest-dev-tools` plugin adds the skills below. On a host that installs plugins one at a
 time, install it as well. When it is not installed, these skills are not available.
 
+The three audits leave your project files alone while they investigate. If the project does
+not say what a page or flow is for, the audit works it out. It shows you why and where it
+could be wrong.
+
+Before it starts, it asks once about choices only you can make. What would make you reject
+a change? If two things you want conflict, which gives way? If those answers are clear or you are
+away, it goes ahead.
+
 | Skill | Use it to |
 |---|---|
-| `/audit-ux` | Audit a whole app or a named part for UI and UX issues using rendered evidence. When the project leaves open what the pages are for, or which aim wins, it asks you first. It does not change files while it audits. |
-| `/audit-customer-friction` | Audit real customers' operational friction and observability gaps from live signals and code. When the project leaves open what the flow is for, or which aim wins, it asks you first. It does not change files during the audit pass. |
-| `/audit-customer-anxiety` | Audit why real customers hesitate, drop off, or decline to pay or return using live evidence and shipped flows. When the project leaves open what the flow is for, or which aim wins, it asks you first. It does not change files during the audit pass. |
+| `/audit-ux` | Audit a whole app or a named part for UI and UX issues using rendered evidence. |
+| `/audit-customer-friction` | Audit real customers' operational friction and observability gaps from live signals and code. |
+| `/audit-customer-anxiety` | Audit why real customers hesitate, drop off, or decline to pay or return using live evidence and shipped flows. |
 | `/babysit-pr` | Move your open pull request through CI, review comments and conflicts until it can merge. It does not merge. |
 | `/review-pr` | Review a pull request and post comments under your account. |
 | `/walk-pr` | Go through a pull request or a large diff with the agent, one part at a time. |

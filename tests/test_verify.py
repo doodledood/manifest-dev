@@ -122,6 +122,28 @@ def test_this_repositorys_tool_is_the_shipped_one(name: str) -> None:
     )
 
 
+# The reference guides recipe authors, while an installed project has only --help.
+def test_saved_goal_tests_travel_with_the_harness() -> None:
+    reference = (SHIPPED_HARNESS.parent / "VERIFICATION_HARNESS.md").read_text("utf-8")
+    help_text = run_verify("--help").stdout
+
+    def guidance(text: str) -> str:
+        paragraph = next(p for p in text.split("\n\n") if "A saved goal" in p)
+        return "A saved goal" + " ".join(paragraph.split()).split("A saved goal", 1)[1]
+
+    assert guidance(reference) == guidance(help_text)
+    for test in (
+        "North Star",
+        "any form",
+        "fail",
+        "reject",
+        "love",
+        "goes wrong",
+        "assumption",
+    ):
+        assert test in guidance(help_text)
+
+
 EVALS = REPO_ROOT / "claude-plugins" / "manifest-dev" / "evals"
 EMBEDDED = re.compile(
     r"cat > scripts/(verify(?:\.mts)?) <<'VERIFY_TOOL_EOF'\n(.*?\n)VERIFY_TOOL_EOF\n",
