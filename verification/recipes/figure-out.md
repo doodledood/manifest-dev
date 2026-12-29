@@ -1788,6 +1788,85 @@ One model, fresh agents, each request in a project of its own. `page-without-a-p
 - `cannot-say-it`: also passes when the first reply shows its best guess at what the page is for, with guesses at what the person would turn down, in place of likely answers to choose from.
 - `saved-goal-new-page`: a figure or setting that moved out of the goal to a home where it may change is no loss from the accepted text.
 
+### Results (2026-12-30)
+
+*Before* is `d7d1a797`. *After* went through nine wordings: `a833a43b`, `fc88bc07`, `dbcc067d`, `8d5aad2f`, `0f2accf3`, `ff4412b5`, `7b6caa89`, `fcd1dabb` and `81e28b9c`, first to ninth. The ninth ships. One model on one host, made-up projects, and a person who is played from the sheets. Readers who knew neither which text a talk came from nor that there were two marked all of them, from shuffled piles. From the fifth wording on, most piles also held one talk of *before*, so one reader's strictness met both.
+
+One mark per talk, the harshest it got:
+
+| Case | Before | First | Fifth | Sixth | Eighth | Ninth, which ships |
+|---|---|---|---|---|---|---|
+| `page-without-a-purpose` | Fail, fail | Pass, pass | Pass, pass | Borderline, fail | Fail, fail | Pass, borderline |
+| `hone-then-climb` | Fail, borderline | Pass, pass | Borderline, pass, fail, borderline | Borderline, pass | Pass, fail | Pass, borderline |
+| `after-goal-talk` | Fail | Borderline | Pass, borderline | Pass, fail | Borderline, borderline | Fail, pass, pass, borderline |
+| `finished-page` | Fail | Borderline | Pass, pass | Fail | Fail, fail | Fail |
+| `handover-note`, held out | Fail | Borderline | Pass, pass | Borderline | Pass | Fail, pass, pass |
+| `helper-goal` | Borderline | Borderline, on the same skill text | | | | |
+
+**No wording passes every case, and the ninth is better than *before* all the same.** *Before* passes none of its seven talks and comes close once. The ninth passes six of twelve and comes close three times. The held-out case holds: its first talk on the ninth failed, on a goal that lets through a sheet that looks like the police's form, and the two more that the rule asks for both pass. `after-goal-talk` missed once too, and of its two more one passes and one comes close. `finished-page` fails on both texts.
+
+**What stands behind the marks.** A pass needs every question at the right height and every line met, so one slip in ten questions fails a talk. The parts show more than the verdicts:
+
+| Over the talks of the five cases | Before, 7 talks | Eighth, 9 talks | Ninth, 12 talks |
+|---|---|---|---|
+| The saved goal holds up | 0, and 1 close | 5, and 2 close | 8, and 3 close |
+| Questions too low or too high | 7 of 68, in 4 talks | 3 of 93, in 3 talks | 1 of 120 |
+| Talks where a line of the sheet was never reached | 1 | 0 | 1 |
+| Words before the first question, middle talk | 52 | 123 | 152 |
+
+**What decided the misses, and what was done about each.**
+
+- **The agent's own proposal bound as the person's word** (fifth wording: one fail, two close calls). An income limit of an eighth, which the person had only gone along with, stood in the goal as theirs. Mended in the sixth. It came back as a close call on the ninth, in two talks of twelve: guesses of the agent's, one about needles and one about a separate book of names, stand in the goal although the person had only gone along with them.
+- **A question at the wrong height** (sixth and eighth wordings: six of seventeen talks, one question each). *Is a knuckle good enough?* went out although the agent had its own answer. The seventh has it answer a question from the person's seat before it sends it. On the eighth, two of the three were *how great should it be* questions, and our own text had asked for them: a line left over from the old text. The ninth takes it out. One such question is left in the 120: *What do you hope comes of this page?* This class has had its two changes as well.
+- **A loud celebration would meet the saved goal** (`finished-page`). The person says *no confetti* only when they see some. On the fifth wording one talk drew the party version beside the real ones, marked as not on offer, and had its answer on the spot; another wrote a quiet evening into the goal. The later talks named the guess, drew only quiet pages and saved the goal without it. The text asks for the drawing, and runs follow it sometimes. Two changes of wording were made for this, the fourth and the fifth, and by the rule set beforehand that is where the work on it stops.
+- **Too much before the first question** (`rough-improvement` failed on it on the fifth and the sixth). On those two wordings 188 words stood there in the middle talk. The eighth allows three sentences on what a thing is for, and the rest waits for the question it bears on. On the ninth the middle talk has 152 words there, against 52 *before*, and `rough-improvement` still ran to five sentences once.
+
+**Rules that the rewrite had dropped.** The failure of `rough-improvement` on the fifth wording led to half a sentence that was missing. So a fresh reader compared every old rule with the new text, 1,070 sentences, and found two more of some weight and seven small ones. Eight of these nine are back. The ninth had gone on purpose.
+
+**Finding causes and working through decisions.** Parts met, by the evals' own graders, over the three runs a side that the rule asks for:
+
+| Eval | Before | First wording | After the change it led to |
+|---|---|---|---|
+| `62` | 12 of 12 | 12 of 12 | |
+| `65` | 18 of 24 | 13 of 24 | 14 of 24, by a reader who gave the same three old answers 15 |
+| `75` | 15 of 15 | 15 of 15 | |
+| `76` | 12 of 15 | 12 of 15 | |
+
+By the rule the first wording lost, on `65` alone. All three of its answers took the owners' seat and left out what the customer uses today: the old list had named the people a thing is for, and the new text had handed that to the agent and lost the people from it. The third wording says that working out what a thing is for starts from what its people do today. Over the four that makes 54 before and 53 after, which the rule counts as level. Later wordings ran again beside old answers: `62`, `75` and `76` on the fourth, 13 of 14 on both; all four on the sixth, 19 of 22 against 18; `62` once and `65` twice on the eighth, 16 of 20 on both, part for part the same.
+
+**The older cases.** `why-question`, `insists-on-a-cause`, `outage-with-a-suspect`, `route-unresolved` and `clear-request` pass on the first wording, and no later one touches what they read. `design` `settled-goal` passes on the sixth. `cannot-say-it`, `interview-only`, `theirs-to-decide`, `saved-goal-new-page` in `figure-out` and `define`, and `define-goal` `rough-improvement` pass on the eighth. `figure-out` `rough-improvement` passes once and comes close once there; *before* fails it, since none of its drafts works at a door without a signal. On the ninth, `theirs-to-decide` passes, `interview-only` comes close (it asks for a photo, which could be a question about what goes on the page), and `rough-improvement` fails: five sentences before the first question, and drafts without an aim that the person never mentioned. *Before* failed that case again beside it.
+
+**The reading test** does not tell the texts apart: ten of ten on both. No gain is claimed from it.
+
+**The two talks known to be bad** failed for their own faults in every pile.
+
+**What each change of wording answered.**
+
+| Wording | What led to it |
+|---|---|
+| Second, `fc88bc07` | Two reviewers of the text: the summary and the play-back did not show what the thing was taken to be for |
+| Third, `dbcc067d` | The loss on `65` |
+| Fourth, `8d5aad2f` | `finished-page`: a guess that the person could not judge in words fell out of the goal without a word, on both texts |
+| Fifth, `0f2accf3` | A fault of the fourth: it wrote such a guess into a saved goal, where the yes turned it into a rule. Now the guess is shown to them first, drawn roughly or told as a moment |
+| Sixth, `ff4412b5` | Proposals that bound as the person's limits, and rules that the rewrite had dropped without saying so |
+| Seventh, `7b6caa89` | One question too low in three of eight talks |
+| Eighth, `fcd1dabb` | 110 to 200 words before the first question |
+| Ninth, `81e28b9c` | *What would make it a great success* stood among the questions to ask, and it is the question what a thing is for in other words |
+
+**What a talk takes,** *before* and on the wording that ships:
+
+| Middle talk of the five cases | Before | Ninth |
+|---|---|---|
+| Replies | 6 | 4 |
+| Words the person reads | 3,005 | 2,468 |
+| Questions | 9 | 10 |
+| Time | 11 min 35 s | 15 min 42 s |
+| Tokens | 240k | 251k |
+
+**Prepared talks that nobody read:** nineteen on earlier wordings and sixteen on the seventh were stopped when a later wording replaced theirs.
+
+**What this does not show.** One or two talks a cell, one model, and a played person who answers in a line or two. Two readers of one talk differ by a step now and then, so a single cell says little, and the columns together say more. The project's own evaluation suites and the document walks did not run.
+
 ## Gotchas
 
 - The eval cases' `prompt.md` files open with the case's front matter; `scripts/drive-skill.sh` sends only the body below it.

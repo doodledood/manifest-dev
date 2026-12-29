@@ -100,8 +100,10 @@ This changes parts of earlier records:
   person's becomes the test of height. That a way binds only where they keep it, and that it is named
   once, stand.
 
-Four smaller things change with it, by the agent's choice:
+Five smaller things change with it, by the agent's choice:
 
+- Nobody is asked any more what would make a thing a great success. That is what the thing is for in
+  other words: the agent works it out from the purpose, and the person corrects it.
 - The digest of a Manifest used to report every hole that the review found. It now reports each finding
   that was rejected, and each hole that touched something the person said or would notice.
 - A rework with a saved goal could ask at most whether the goal still holds. It may now also ask about
