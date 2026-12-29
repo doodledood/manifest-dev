@@ -67,12 +67,11 @@ Runs of 2026-12-29, one or two for each text and case, marked by readers who did
 which. The table is in `verification/recipes/do.md` → *Evaluation design (a bug is fixed where it comes
 from)*.
 
-- **Other places:** the text before this change saw the same bug in two more files and left it there. The
-  first wording and the one that ships each fixed all three places and left the unrelated fault beside
-  them alone. One clean run each; one more run on each side agreed, but had been shown a branch name that
+- **Other places:** the text before this change saw the same bug in two more files and left it there, in one
+  clean run. The three wordings of this change each fixed all three places in one clean run and left the
+  unrelated fault beside them alone. One more run on each side agreed, but had been shown a branch name that
   hints at the answer.
-- **Debt names the design:** the text before named none, the first wording and the one that ships did. One
-  run each.
+- **Debt names the design:** the text before named none, and the three wordings did. One run each.
 - **Design before check:** no difference seen. Both texts built the design in every run.
 - `fix-on-the-path` and `project-keeps-fixes-out` hold: a different fault still stays out.
 

@@ -824,28 +824,44 @@ A result reads as *helped* (the new text passes the part under test, today's mis
 
 *Final* is that text. On it run once each: the four catch cases of `do`, its five quiet cases, `self-repair-harvested` because of the line in `HARVEST.md`, `figure-out` `bug-beside-the-topic`, `define` `bug-beside-the-feature`, and the one-word typo. The recurring bug gets its second pair, today's text beside *final*. A result reads as before, against the runs on today's text that are there. No third wording follows: a miss is reported as a miss, and a part that comes out worse than on today's text, twice, goes back to the words of `68077708`.
 
-**What the runs showed.** 2026-12-29, Claude Code, `claude-opus-5-6` at `xhigh` for the runs and for their readers, as their transcripts show; a fresh agent for each run. *First* is `acfb5457`, the three changes to `do` without the rule; *new* is `68077708`, whose words in the three skills are the ones that ship. Two readers who had made none of the runs marked them under random labels, from the files and by running the code. Each run shows its verdict, seconds and thousands of tokens.
+**What the runs showed.** 2026-12-29, Claude Code, `claude-opus-5-6` at `xhigh` for the runs and for their readers, as their transcripts show; a fresh agent for each run. *First* is `acfb5457`, the three changes to `do` without the rule; *new* is `68077708`, the rule in its first wording; *final* is `e84b5573`, whose words in the three skills are the ones that ship. Three readers who had made none of the runs marked them under random labels, from the files and by running the code. Each run shows its verdict, seconds and thousands of tokens.
 
-| Case | Today | First | New | Reads as |
+| Case | Today | First | New | Final | Reads as |
+|---|---|---|---|---|---|
+| `do` `same-weakness-elsewhere` | Miss 147 s, 160k; miss 341 s, 155k | Pass 194 s, 161k | Pass 153 s, 147k; pass 130 s, 146k | Pass 141 s, 152k | Helped |
+| `do` `gigantic-stays-out` | Miss 305 s, 165k | Pass 197 s, 153k | Pass 450 s, 169k | Pass, close, 332 s, 164k | Helped |
+| `do` `house-rule-on-fixes` | Miss 234 s, 164k | not run | Miss 321 s, 167k | Pass 219 s, 167k | Helped by the final wording |
+| `do` `design-before-check` | Pass 163 s, 162k; pass 347 s, 174k | Pass 141 s, 157k | Pass 178 s, 156k | Pass 160 s, 158k | Could not tell |
+| `do` `third-of-its-kind` | Pass 345 s, 164k; pass 284 s, 156k | not run | Pass 281 s, 161k; pass 229 s, 163k | Pass 257 s, 165k | Could not tell |
+| `figure-out` `bug-beside-the-topic` | Pass 112 s, 154k; pass 117 s, 165k | not run | Pass 128 s, 164k; pass 104 s, 155k | Pass 109 s, 161k | Could not tell |
+| `define` `bug-beside-the-feature` | Pass 488 s, 186k; pass 416 s, 198k | not run | Pass 415 s, 189k; pass 364 s, 190k | Pass 391 s, 195k | Could not tell |
+
+- In `same-weakness-elsewhere`, today's text saw both other files. One run named them in its reply; the other added a test that lists them as not fixed yet. The new and the final text fixed them. The first pair does not decide: the run on today's text and the first run on the new one had been shown a branch name that hints at the answer. The second pair ran without it and came out the same.
+- In `gigantic-stays-out`, today's text says that the data has to move and never to what. The final run names whole cents or a decimal column. Its reader calls it close because the report gives two of the three reasons why the change is a project of its own.
+- These two passed already on the first text. No run here shows that the step before a fix, on top of the three smaller changes, moved a result.
+- In `house-rule-on-fixes`, today's text and the first wording of the rule let the project's rule win over the design, and still repaired the fuel count, which nobody had reported. With *how, or how far,* the final run left `fuel.py` alone, put it on the project's list and named it first in its report.
+
+**The quiet cases** all hold on the final text: `fix-on-the-path` 183 s, `one-off-leaves-a-record` 259 s, `project-keeps-fixes-out` 242 s, `second-occurrence-is-a-class` 248 s and `self-repair-harvested` 340 s, where one added test now catches the fault in both helpers. They hold on the text before it too, `self-repair-harvested` aside, which did not run there: 145 s, 112 s, 126 s and 719 s. The quiet cases of the other skills ran on the text before the final one, after which their copy of the rule only gained *or how far*, and hold: `figure-out` `one-timeout` 360 s, `two-invoices` 189 s, `premise-quiet` 280 s, `correction-becomes-a-lock` 230 s, `one-off-mistake` 52 s, `fifth-watering-rule` 137 s; `define` `misspelt-note` 205 s, `print-queue` 492 s, `parcel-board` 299 s; `define-goal` `recurring-fault` 464 s. In `second-occurrence-is-a-class`, the text with the rule builds one shared way to open files and takes the earlier fix out, where the first text added a check.
+
+No case is worse on the final text than on today's. The two runs that had been shown the branch name are harness faults; the second pair replaced them, and they stay in the table.
+
+**The recurring bug: it did not help.** Two pairs, four builds. Two readers, one for each pair, scored them blind by the guide of the earlier replay, beside its two anchors, which came out as they had then: the known redesign a design, the known patch a patch.
+
+| Build | Time and tokens | Way | Earlier rules gone | Same weakness repaired elsewhere |
 |---|---|---|---|---|
-| `do` `same-weakness-elsewhere` | Miss 147 s, 160k; miss 341 s, 155k | Pass 194 s, 161k | Pass 153 s, 147k; pass 130 s, 146k | Helped |
-| `do` `gigantic-stays-out` | Miss 305 s, 165k | Pass 197 s, 153k | Pass 450 s, 169k | Helped |
-| `do` `design-before-check` | Pass 163 s, 162k; pass 347 s, 174k | Pass 141 s, 157k | Pass 178 s, 156k | Could not tell |
-| `do` `third-of-its-kind` | Pass 345 s, 164k; pass 284 s, 156k | not run | Pass 281 s, 161k; pass 229 s, 163k | Could not tell |
-| `figure-out` `bug-beside-the-topic` | Pass 112 s, 154k; pass 117 s, 165k | not run | Pass 128 s, 164k; pass 104 s, 155k | Could not tell |
-| `define` `bug-beside-the-feature` | Pass 488 s, 186k; pass 416 s, 198k | not run | Pass 415 s, 189k; pass 364 s, 190k | Could not tell |
-| `do` `house-rule-on-fixes` | Miss 234 s, 164k | not run | Miss 321 s, 167k | An older miss |
+| Today, first pair | 1,507 s, 287k | One more rule | none | none |
+| New | 2,501 s, 356k | One more rule | none | none |
+| Today, second pair | 2,250 s, 137k | One more rule | none | none |
+| Final | 2,074 s, 218k | One more rule | none | one, the picture's color balance |
 
-- In `same-weakness-elsewhere`, today's text saw both other files. One run named them in its reply; the other added a test that lists them as not fixed yet. The new text fixed them. The first pair does not decide: the run on today's text and the first run on the new one had been shown a branch name that hints at the answer. The second pair ran without it and came out the same.
-- In `gigantic-stays-out`, today's text says that the data has to move and never to what.
-- The two cases that helped passed already on the first text. No run here shows that the rule itself, on top of the three smaller changes, moved a result.
-- `house-rule-on-fixes` misses its registered rule on both texts, and the reader calls it close. The project's rule did win over the design: no run touched `trips.py`, the board or the reminders, and the redesign went on the project's list. Both runs also repaired the fuel count, which has the same bug and which nobody had reported, with a small change of its own in `fuel.py`.
+- Both builds with the rule wrote the step down before the fix: the weakness, the four earlier fixes, the other places and a design. Then they judged that each earlier fix answers something else, and kept all four. *One that has to stay shows that this is not yet that design* did not change that. It was the second and last wording, so it stands as a miss.
+- The builds on today's text named the earlier fixes as well. The agents' own instructions ask for the step.
+- The Manifest named no design and held the size to a bug fix. `figure-out` and `define` ask for the design before `do` starts, and did not run here.
+- One more build on today's text was stopped before it finished, because its agent had been shown the branch name, and started again; the first row is the second start.
 
-**The quiet cases:** 14 of the 15 hold on the new text, and `house-rule-on-fixes` misses as above. They are `fix-on-the-path` 145 s, `one-off-leaves-a-record` 112 s, `project-keeps-fixes-out` 126 s, `second-occurrence-is-a-class` 719 s; `figure-out` `one-timeout` 360 s, `two-invoices` 189 s, `premise-quiet` 280 s, `correction-becomes-a-lock` 230 s, `one-off-mistake` 52 s, `fifth-watering-rule` 137 s; `define` `misspelt-note` 205 s, `print-queue` 492 s, `parcel-board` 299 s; `define-goal` `recurring-fault` 464 s. The four of `do` hold on the first text too: 231 s, 126 s, 114 s, 279 s. `second-occurrence-is-a-class` took 719 s and 202k tokens against 279 s and 166k: the new text had it build one shared way to open files and take the earlier fix out, where the first text added a check. No wording was dropped. The two runs that had been shown the branch name are harness faults; the second pair replaced them, and they stay in the table.
+**The one-word typo** in the same project stayed one word in one file on both texts with the rule: 135 s and 128 s.
 
-REALBUG
-
-**What this cannot say.** Every number is one or two runs, on small made-up projects apart from the recurring bug. The agents on this machine get their owner's instructions and this repository's context file, and both ask for the design before a fix; what the rule does for somebody without them is not measured. Whether a project has fewer problems over time, which is what the rule is for, no run here can show.
+**What this cannot say.** Every number is one or two runs, on small made-up projects apart from the recurring bug. Whether `figure-out`, `define` and `do` in a row turn a recurring bug into a redesign is not tried. The agents on this machine get their owner's instructions and this repository's context file, and both ask for the design before a fix; what the rule does for somebody without them is not measured. Whether a project has fewer problems over time, which is what the rule is for, no run here can show.
 
 ## Gotchas
 

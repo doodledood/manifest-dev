@@ -95,23 +95,29 @@ Hoped for. *Evidence* says how much of it was seen:
 - Three copies have to change together. The test below fails when a shared clause is lost in one.
 
 ## Evidence
-Runs of 2026-12-29 on small made-up projects, one or two for each text and case, marked by readers who did
-not know which text made which. The table is in `verification/recipes/do.md` → *Evaluation design (a bug is
+Runs of 2026-12-29 on small made-up projects and on the real bug of the replay, one or two for each text
+and case, marked by readers who did not know which text made which. The table is in `verification/recipes/do.md` → *Evaluation design (a bug is
 fixed where it comes from)*.
 
-- **The rule itself showed no gain.** In the three cases made for it, a bug that is the third of its kind in
-  `do`, in `figure-out` beside another topic, and in `define` beside a feature, every run on the text before
-  it passed too. The agents on that machine get instructions from their owner that already ask for the step,
-  so a tie cannot tell what the rule does for somebody without them.
-REALBUG
-- **14 of the 15 registered quiet cases hold,** a single failure, a misspelt word and a goal that must not
-  carry the step among them. `house-rule-on-fixes` misses on both texts. A second bug of a kind took one
-  run 719 seconds, against 279 before the rule.
-- **A project that asks for the smallest fix got no redesign,** on either text. Both runs still repaired a
-  second place that nobody had reported, which the registered rule of that case counts as a miss.
+- **The step before a fix showed no gain.** In the three cases made for it, a bug that is the third of its
+  kind in `do`, in `figure-out` beside another topic, and in `define` beside a feature, every run on the
+  text before it passed too. The agents on that machine get instructions from their owner that already ask
+  for the step, so a tie cannot tell what the rule does for somebody without them.
+- **On the real recurring bug of the replay it did not help.** `do` built it twice on each text, and all
+  four builds added one more rule beside the old ones. Both builds with the rule wrote the step down, judged
+  that each earlier fix answers something else, and kept them. A second wording against that excuse did not
+  change it. One of the two did repair the same weakness in a second place. The Manifest named no design
+  and held the size to a bug fix, and `figure-out` and `define`, which ask for the design first, did not
+  run before it.
+- **What has to stay small stays small,** a single failure, a misspelt word and a goal that must not carry
+  the step among them.
+- **A project that asks for the smallest fix gets it.** No text gave it a redesign. The one before the rule,
+  and the rule's first wording, still repaired a second place that nobody had reported. With *how, or how
+  far,* the run left it alone and reported it.
 
-The rule stands on the user's ruling. The replay under *Context* suggests that the place matters, and did
-not test this one.
+The rule stands on the user's ruling, and not on these runs. They also weaken the replay's hint that the
+place decides: the agents' own always-read instructions held the step in all four builds of the real bug,
+and none of them changed the design.
 
 ## Enforced by
 partly — `tests/test_a_bug_is_solved_where_it_comes_from.py` fails when a skill loses a clause of the
@@ -121,8 +127,9 @@ cases that have to stay small beside the ones that must not. Whether two bugs ar
 whether the design is right, stays judgment.
 
 ## Revisit when
-A run that read the rule answers a repeated bug with one more special rule, or a one-off with a redesign,
-in two or more reports; read in `doodledood/manifest-dev` GitHub Issues.
+Runs on real projects that read the rule answer a repeated bug with one more special rule, as both trial
+builds did, or a one-off with a redesign, in two or more reports; read in `doodledood/manifest-dev` GitHub
+Issues.
 
 ## Source
 - Session: figure-out investigation and build on 2026-12-29
