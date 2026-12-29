@@ -1,7 +1,7 @@
 # ADR: Existing-surface prototypes include Today in the switcher and an off-by-default toggle for subtle changes
 
 ## Status
-Accepted
+Accepted; amended by 20261229-design-and-its-reviews-state-what-fails-them-and-the-rest-loads-when-needed: in `design` both rules stand in `references/PROTOTYPES.md`
 
 ## Area
 Design skills
