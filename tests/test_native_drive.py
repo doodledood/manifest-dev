@@ -550,16 +550,30 @@ def test_native_record_preserves_one_session_across_ordered_turns(
     assert duplicate.returncode == 3
 
 
+def git_state(branch: str = "HEAD", status: str = "(clean)", commit: str = "") -> str:
+    """The block Claude Code puts before an agent, as of a run that gives nothing away by default."""
+    commit = commit or subprocess.check_output(
+        ["git", "log", "-1", "--format=%h %s", "origin/main"], cwd=ROOT, text=True
+    )
+    return (
+        f"Current branch: {branch}\n\nMain branch (you will usually use this for PRs): main\n\n"
+        f"Git user: someone\n\nStatus:\n{status}\n\nRecent commits:\n{commit}"
+    )
+
+
 @pytest.mark.parametrize(
     ("seen", "refused"),
     [
-        (r"gitStatus\nCurrent branch: HEAD\n\nMain branch: main", None),
-        (r"gitStatus\nCurrent branch: fix/the-answer\n\nMain", "fix/the-answer"),
+        ({}, None),
+        ("Current branch: feature/its-own-project", None),
+        ({"branch": "fix/the-answer"}, "fix/the-answer"),
+        ({"status": "M skills/do/SKILL.md"}, "changed files"),
+        ({"commit": "0000000 feat: the answer"}, "0000000 feat: the answer"),
         ("runs/do/20260101T000000Z-0a1b2c3d/project", "20260101T000000Z-0a1b2c3d"),
     ],
 )
-def test_a_run_that_saw_the_branch_or_another_run_is_not_recorded(
-    tmp_path: Path, seen: str, refused: str | None
+def test_a_run_that_saw_what_it_tests_or_another_run_is_not_recorded(
+    tmp_path: Path, seen: dict[str, str] | str, refused: str | None
 ) -> None:
     env = native_env(tmp_path)
     prompt = tmp_path / "prompt.md"
@@ -568,7 +582,8 @@ def test_a_run_that_saw_the_branch_or_another_run_is_not_recorded(
     out = next((tmp_path / "runs/review-code").iterdir())
     (tmp_path / "reply.txt").write_text("Reply.")
     transcript = tmp_path / "transcript.jsonl"
-    transcript.write_text(f'{{"text": "{seen}, in {out}"}}\n')
+    shown = seen if isinstance(seen, str) else git_state(**seen)
+    transcript.write_text(json.dumps({"content": [{"text": shown}, str(out)]}) + "\n")
     recorded = subprocess.run(
         ["python3", str(ROOT / "scripts/native_drive.py"), "record", str(out)]
         + ["--harness", "fixture-host", "--session-id", "one", "--model", "a-model"]
@@ -579,7 +594,7 @@ def test_a_run_that_saw_the_branch_or_another_run_is_not_recorded(
         capture_output=True,
         text=True,
     )
-    assert (out / "native-result.json").exists() == (refused is None)
+    assert (out / "native-result.json").exists() == (refused is None), recorded.stderr
     assert recorded.returncode == (3 if refused else 0), recorded.stderr
     if refused:
         assert refused in recorded.stderr

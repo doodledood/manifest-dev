@@ -19,6 +19,7 @@ import subprocess
 import sys
 import time
 import uuid
+from collections.abc import Iterator
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -627,14 +628,55 @@ def finish(out: Path, args: argparse.Namespace, feature: str, prompt: str) -> No
     )
 
 
+# The checkout's state as Claude Code puts it before the agents it starts.
+GIT_STATE = re.compile(
+    r"Current branch: (?P<branch>.*)\n\nMain branch .*: (?P<main>\S+)\n(?:.*\n)*?"
+    r"Status:\n(?P<status>(?:.*\n)+?)\nRecent commits:\n(?P<commits>(?:[0-9a-f]{7,40} .*\n?)+)"
+)
+
+
+def strings(value: object) -> Iterator[str]:
+    """Every text in a decoded JSON value."""
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, (dict, list)):
+        for item in value.values() if isinstance(value, dict) else value:
+            yield from strings(item)
+
+
+def landed(commit: str, main: str) -> bool:
+    return any(
+        subprocess.run(
+            ["git", "-C", str(ROOT), "merge-base", "--is-ancestor", commit, ref],
+            capture_output=True,
+        ).returncode
+        == 0
+        for ref in (f"origin/{main}", main)
+    )
+
+
 def refuse_seen_hints(transcript: Path, run: Path) -> None:
     """Fail when the host showed the subject what the run was testing, or another run."""
+    if not transcript.is_file():
+        fail(f"there is no transcript at {transcript}")
     seen = transcript.read_text(errors="replace")
-    branches = set(re.findall(r'Current branch: ([^\\"\n]+)', seen))
-    if named := sorted(branches - {"HEAD", "main", "master"}):
+    hints: list[str] = []
+    for line in filter(str.strip, seen.splitlines()):
+        for text in strings(json.loads(line)):
+            for state in GIT_STATE.finditer(text):
+                if state["branch"] not in {"HEAD", state["main"]}:
+                    hints.append(f"the branch {state['branch']}")
+                if state["status"].strip() != "(clean)":
+                    hints.append("changed files")
+                hints += [
+                    f"the commit {commit}"
+                    for commit in state["commits"].splitlines()
+                    if not landed(commit.split()[0], state["main"])
+                ]
+    if hints:
         fail(
-            f"the subject was shown the branch {', '.join(named)}; replace the run, and start it"
-            " from a checkout detached at the base, after one agent that does not count"
+            f"the subject was shown {'; '.join(dict.fromkeys(hints))}. Replace the run, and start it"
+            " from a clean checkout detached at the base, after one agent that does not count"
         )
     runs = set(re.findall(r"\b\d{8}T\d{6}Z-[0-9a-f]{8}\b", seen))
     if others := sorted(runs - {run.resolve().name}):
@@ -655,7 +697,7 @@ def record() -> None:
     parser.add_argument(
         "--transcript",
         type=Path,
-        help="the subject's transcript, checked for the branch name and for other runs",
+        help="the subject's transcript as JSON lines, checked for what the checkout and other runs give away",
     )
     parser.add_argument("--turn", type=int, default=1)
     parser.add_argument("--fallback-approval", default="")

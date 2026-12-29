@@ -47,8 +47,9 @@ not an operating-system sandbox or a claim of equal results across models.
    `python3 scripts/native_drive.py record RUN_DIRECTORY --harness HOST --session-id SESSION_ID
    --model MODEL --reasoning-effort EFFORT --reply-file REPLY_FILE --turn TURN_NUMBER`.
    Use `--status failed` for a failed turn. The subject agent writes no completion receipt.
-   Where the host keeps the transcript in a file, add `--transcript FILE`: a run that was shown a
-   working branch's name, or another run's id, is refused, and replaced as a harness fault.
+   Where the host keeps the transcript in a file of JSON lines, add `--transcript FILE`: a run that
+   was shown a working branch's name, changed files, a commit that is not on the main branch, or
+   another run's id is refused, and replaced as a harness fault.
 6. Resume the original recipe with `MANIFEST_DEV_DRIVE_RUN=RUN_DIRECTORY`. Matching input,
    snapshot, catalog, settings and ordered completed turns are required. Changed companions,
    wrong requests and partial/failed results cannot pass. **The parent then grades actual
