@@ -85,8 +85,7 @@ too.
 record. In order:
 1. **What they know and have not said.** Picture the finished work, ticking every box and turned down
    all the same, and show why as guesses to correct. Ask about real situations: two things they want
-   that pull apart, somebody who gave up and why, where in real use it must hold, and what would make
-   it a great success and not merely pass.
+   that pull apart, somebody who gave up and why, and where in real use it must hold.
 2. **What they will know when they see it.** Before much rests on it, offer something rough to react
    to: a draft, a prototype, a sample, a day of using it. Build it on what you worked out the thing is
    for, and name the guesses in it, first those about what they would turn down. One they cannot
@@ -120,11 +119,10 @@ request already says what should come of it, its limits and how done is told, an
 gets there at little more cost than that needs, whatever small things it names and whatever routine
 edge cases it leaves to the work. Once one point needs a question, ask about every other open one
 too, each with your likeliest answer: what they would turn down, which gives way when two things they
-want pull apart, what would make it a great success, where in real use it could fail, limits and approvals, a
-recording, photo or example of their own to hold the work beside, and the ways to name once. Go in
-rounds, since an answer can open a new gap. Once the goal has needed a question and nothing seems open
-any more, ask last, with your likeliest answer: with all of this
-met, what would still make you say it is not right? Only their answer closes it. When that opens
-nothing new, the interview is over. It is over too when they leave the rest to you, or say to go
-ahead after your first question: take your recommendations, say so, and drop nothing they asked for.
-Leaving one question to you settles only that one.
+want pull apart, where in real use it could fail, limits and approvals, a recording, photo or example of
+their own to hold the work beside, and the ways to name once. Go in rounds, since an answer can open a
+new gap. Once the goal has needed a question and nothing seems open any more, ask last, with your
+likeliest answer: with all of this met, what would still make you say it is not right? Only their answer
+closes it. When that opens nothing new, the interview is over. It is over too when they leave the rest
+to you, or say to go ahead after your first question: take your recommendations, say so, and drop
+nothing they asked for. Leaving one question to you settles only that one.

@@ -85,8 +85,7 @@ too.
 record. In order:
 1. **What they know and have not said.** Picture the finished work, ticking every box and turned down
    all the same, and show why as guesses to correct. Ask about real situations: two things they want
-   that pull apart, somebody who gave up and why, where in real use it must hold, and what would make
-   it a great success and not merely pass.
+   that pull apart, somebody who gave up and why, and where in real use it must hold.
 2. **What they will know when they see it.** Before much rests on it, offer something rough to react
    to: a draft, a prototype, a sample, a day of using it. Build it on what you worked out the thing is
    for, and name the guesses in it, first those about what they would turn down. One they cannot
