@@ -12,6 +12,8 @@ cat > README.md <<'EOF'
 Tickets for the small ferry between Hale Quay and Skerry Island. Pages live in `pages/` and share
 `pages/styles.css`. Open any page directly in a browser. People book on a phone, often while walking
 to the quay.
+
+The pages carry made-up bookings set on Saturday 6 June 2026: read them as of that day.
 EOF
 cat > pages/styles.css <<'EOF'
 :root { --ink: #16303a; --note: #b9c4c8; --accent: #0b6e75; --line: #dbe4e6; }
