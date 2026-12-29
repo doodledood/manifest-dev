@@ -10,8 +10,10 @@ Decide what has happened to one review finding since we posted it. The caller ha
 
 Read `references/DIRECTION.md` before judging a thread on which something the project's people have set
 down bears, whether it is cited there or only handed over by the caller — a context-file rule, a
-principle, a decision record, a North Star or a saved spec — and for every judgment thread, unless its block, *The project's direction*, is already in your
-context word for word. A drafted reply names no personal principle, private surface or home-directory path.
+principle, a decision record, a North Star or a saved spec — and for every judgment thread, unless its
+block, *The project's direction*, is already in your context word for word. The one meant applies the
+direction a caller supplies, *without re-loading gathered files*; a skill that calls this one can carry
+another. A drafted reply names no personal principle, private surface or home-directory path.
 
 **Receives.** The original finding (anchor, body, head SHA, concrete concern), whether the thread is resolved, and by whom, author replies since our last message and our prior replies, current code and touching commits, full PR history, linked-PR context, relevant project direction/prior recommendation for judgment threads, and the caller's voice profile for any drafted reply.
 

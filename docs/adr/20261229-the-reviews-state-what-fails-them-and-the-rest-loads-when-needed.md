@@ -25,15 +25,17 @@ text that gets findings, stood after how to run one.
 - **`review-writing`, `review-prompt` and `review-pr` open with what the review is for and what fails it.**
   The six are 6,450 words together.
 - **The project's direction stands in a `references/DIRECTION.md`** of `review-writing`, `review-prompt`,
-  `review-pr-holistic`, `review-pr-thread-verify` and `babysit-pr`, word for word, read before the first
-  judgment in a project. In `review-pr` it stays in `SKILL.md`: it posts in public, and every pull request
+  `review-pr-holistic`, `review-pr-thread-verify` and `babysit-pr`, word for word. The first two read it
+  before the first finding in a project; the helpers of `review-pr` and `babysit-pr` before a call on which
+  something that people set down bears. In `review-pr` it stays in `SKILL.md`: it posts in public, and every pull request
   belongs to a project.
 - **How a principle binds stands in `references/BINDING_LINES.md`** of `review-writing` and `review-prompt`,
   read as soon as a line reaches the text, also where an exception is claimed.
 - **What a pass owes threads of ours stands in `review-pr/references/EARLIER_REVIEW.md`,** read when the
   pull request carried our marker as the pass began, in resolved threads too.
 - **The limits on every write to GitHub stay in `SKILL.md`,** since nothing may be posted, approved or
-  merged before they are read.
+  merged before they are read. One stands with the threads it is about, in `EARLIER_REVIEW.md`: a reply
+  that is already our latest message on a thread is not posted again.
 - **`review-code`, `review-pr-judgment`, `check-pr` and `walk-pr` stay as they are.** The first was cut to a
   goal, bars and grades two days earlier; written again it came out longer and lost a sentence that a test
   holds. The second is
@@ -44,7 +46,7 @@ This keeps the reasons of earlier records and moves where they are met:
   model's.
 - 20260816-an-invocation-is-the-signal-to-review-again and
   20260905-review-loops-checkpoint-completed-verification: a new call still looks again at the whole range
-  since the last review, and a loop still writes its checkpoint from the first pass.
+  since the last review, and at the full change where the head has not moved, and a loop still writes its checkpoint from the first pass.
 - 20261227-lean-standalone-outcome-first-review-code-retiring-bearer-test: `review-code` still stands on its
   own.
 
@@ -66,8 +68,11 @@ before the runs and the marking done by readers who did not know the side. The t
   found both.
 - **A case for our own earlier threads is new:** fixed, wrong, resolved without a fix, argued out, open, and
   one that a person wrote by hand.
-- **A review of a text loads 7 to 32% fewer words of the skill's files.** A pull request loads as many as
-  before.
+- **A review loads less where no principle reaches the text, and no less elsewhere.** Words of the skills'
+  files, new and before: a clean README 2,668 and 2,862; a prompt that only holds facts 5,332 and 6,501; a
+  plain prompt 5,462 and 7,377. These are single runs, in which a run may read more than it must. Counted from the files, a
+  text that a principle covers needs slightly more: 3,045 and 2,959 for a document, 4,707 and 4,423 for a
+  prompt. A first look at a pull request needs as many as before.
 - **A reader who had not written the text found 22 rules that it had lost or weakened,** before any run. A
   draft that claims an exception for itself would have been believed, and threads that an author resolved
   without a fix would have gone unseen. All that change what a run does were repaired first. The pull request
@@ -80,8 +85,8 @@ before the runs and the marking done by readers who did not know the side. The t
 - Neutral: a second look at a pull request loads 375 words more than before.
 
 ## Enforced by
-partly — `tests/test_outcome_contracts.py` pins that each skill's references have a row that says when they
-load; `tests/test_shared_blocks.py` the shared blocks word for word; `tests/test_pr_skill_state.py` the
+partly — `tests/test_outcome_contracts.py` pins that `SKILL.md` names every file of its skill's `references/` with the condition it
+loads on; `tests/test_shared_blocks.py` the shared blocks word for word; `tests/test_pr_skill_state.py` the
 states of a thread; `tests/test_pr_our_threads_fixture.py` what the new case plants. Whether a run reads a
 reference when it should is behavior, held by the cases of the four recipes when they are run.
 

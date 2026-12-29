@@ -69,8 +69,8 @@ path as the approval signal (user-confirmed in interactive sessions, no PR actio
 ## Judgment pass (additive premise check)
 
 Activate the `review-pr-judgment` skill under the same review organization rule. Give it the inputs
-`SKILL.md`'s **Judgment pass** names, adding the Manifest's Intent as the stated pain;
-`EARLIER_REVIEW.md` → *Judgment continuation* applies unchanged.
+`SKILL.md`'s **Judgment pass** names, adding the Manifest's Intent as the stated pain. Where `EARLIER_REVIEW.md` is due, its
+*Judgment continuation* applies unchanged.
 
 It is **strictly additive** and never touches contract verdicts:
 

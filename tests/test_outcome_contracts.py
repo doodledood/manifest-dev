@@ -54,11 +54,23 @@ LOADS = {
     "orchestrate": "What loads",
     "review-design": "What loads",
     "review-pr": "What loads",
+    "review-prompt": "What loads",
+    "review-writing": "What loads",
     "run-ticket": "What loads",
     "ticket-up": "What loads",
 }
-# Named beside a reference that has a row, and read with it.
-READ_WITH_ANOTHER = {"references/PRODUCT_KNOWLEDGE.md"}
+# Named beside a reference that has a row and read with it, or with the register that a text has.
+READ_WITH_ANOTHER = {
+    "references/PRODUCT_KNOWLEDGE.md",
+    "references/DOCS-STYLE-REFERENCE.md",
+    "references/PROSE-FLOOR-REFERENCE.md",
+    "references/WRITING-REFERENCE.md",
+}
+# Reached from another reference of the same skill, or by another skill, not from its SKILL.md.
+NAMED_ELSEWHERE = {
+    "figure-out": {"ADR_FORMAT.md", "DRAFT.md", "SAVED_GOAL.md", "slack-mrkdwn.md"},
+    "ticket-up": {"AUTHORITY.md", "FILE_STORE.md", "GITHUB_STORE.md"},
+}
 
 
 def _core(skill: str) -> str:
@@ -102,3 +114,13 @@ def test_design_says_in_its_core_what_waits_for_a_yes() -> None:
     )
     assert limit in core
     assert core.index(limit) < core.index("## What loads")
+
+
+@pytest.mark.parametrize("skill", sorted(EVERY_RUN))
+def test_the_core_names_every_reference_it_ships(skill: str) -> None:
+    """A row that is dropped leaves its reference unread, and nothing else would show it."""
+    core = _core(skill)
+    (folder,) = PLUGINS.glob(f"manifest-dev*/skills/{skill}")
+    shipped = {path.name for path in folder.glob("references/*.md")}
+    unnamed = {name for name in shipped if f"references/{name}" not in core}
+    assert unnamed == NAMED_ELSEWHERE.get(skill, set())

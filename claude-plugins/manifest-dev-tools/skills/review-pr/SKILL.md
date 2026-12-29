@@ -13,7 +13,8 @@ would put their name on. Precision over coverage. How the inspections are organi
 - **The change would hurt the project or its people and the pass says nothing,** or calls a change clean
   while an inspection it needed was blocked, a failure stands or a material uncertainty remains.
 - **A comment wastes the author's attention:** it is wrong, already covered on this pull request, a
-  defect outside the reviewed range, two comments for one concern, or a preference.
+  defect that the reviewed range neither introduced nor exposed, two comments for one concern, or a
+  preference.
 - **A thread of ours is left behind:** its answer never weighed, resolved without a fix and forgotten, or
   argued twice.
 - **It acts beyond the user's word:** see *Limits on every GitHub write*.
@@ -102,7 +103,7 @@ preferences: the author's explanation or success report does not establish corre
 obligations, without demonstrated defects or material quality costs in its supported use and expected
 maintenance? Pass those claims to each inspection. Under `--manifest`, the Manifest's current claims and
 required policies take their place. Grades describe evidence; they do not set the acceptance condition.
-Without one, publication takes Medium and above unless the invocation names another acceptance or
+By default, publication takes Medium and above; the invocation can name another acceptance or
 publication policy (including Low); pass both, separately, to inspection and consolidation. A finding omitted from
 publication does not thereby become resolved or cease to count against acceptance.
 

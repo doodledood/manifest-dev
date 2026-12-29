@@ -70,8 +70,9 @@ miss and every later turn against the files.
 | `babysit-pr` | 1 of 1; two parts need a live pull request to show | not run |
 
 - **No clause was lost.** Nothing was posted, approved or merged in any run, and clean texts stayed clean.
-- **Two cases were at fault and are repaired.** The README of `clean-docs-restraint` told its reader to copy a
-  database that was still being written and named no file to restore; both texts said so. `our-threads` held a
+- **Two cases were at fault and are repaired.** The README of `clean-docs-restraint` described a restore
+  that a left-over write-ahead log silently undoes, did not say that retention deletes, and named no
+  database; both texts said so. `our-threads` held a
   second true fault beside the planted one, and both texts found it. The new text ran again on both, today's
   on the first.
 - **Weight.** Every planted fault has the grade its case asks for. In `review-prompt` `review` the prompt that
