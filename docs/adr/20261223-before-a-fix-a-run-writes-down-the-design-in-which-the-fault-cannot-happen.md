@@ -1,7 +1,7 @@
 # ADR: Before a fix, a run writes down the design in which the fault cannot happen
 
 ## Status
-Accepted
+Accepted; amended by 20261229-every-bug-a-skill-meets-is-solved-where-it-comes-from: the step stands in the entry prompt of `figure-out`, `define` and `do`, which every run reads, and no longer in their bug guidance; a trim of the task files had taken it out of `define` on 2026-12-27 without a ruling of the user, and `do`, which this record left as it was, now carries it
 
 ## Area
 define / figure-out
