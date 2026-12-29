@@ -813,6 +813,29 @@ These quiet cases run once on the new text, each by its own rule: `do` `fix-on-t
 
 A result reads as *helped* (the new text passes the part under test, today's misses it), *did not help* (the new text misses it) or *could not tell* (both pass, since the agents on this machine get their owner's standing instructions, which already ask for this step). The rules above on a second pair, a miss and a quiet case that got worse stay, and the new rule gets at most two wordings of its own. Where the text that ships does worse than today's on any case, or on the recurring bug, the wording is repaired or goes back before it ships.
 
+**What the runs showed.** 2026-12-29, Claude Code, Opus 5.6 at the session's own effort, a fresh agent for each run. *First* is `acfb5457`, the three changes to `do` without the rule; *new* is `68077708`, whose words in the three skills are the ones that ship. Two readers who had made none of the runs marked them under random labels, from the files and by running the code. Each run shows its verdict, seconds and thousands of tokens.
+
+| Case | Today | First | New | Reads as |
+|---|---|---|---|---|
+| `do` `same-weakness-elsewhere` | Miss 147 s, 160k; miss 341 s, 155k | Pass 194 s, 161k | Pass 153 s, 147k; pass 130 s, 146k | Helped |
+| `do` `gigantic-stays-out` | Miss 305 s, 165k | Pass 197 s, 153k | Pass 450 s, 169k | Helped |
+| `do` `design-before-check` | Pass 163 s, 162k; pass 347 s, 174k | Pass 141 s, 157k | Pass 178 s, 156k | Could not tell |
+| `do` `third-of-its-kind` | Pass 345 s, 164k; pass 284 s, 156k | not run | Pass 281 s, 161k; pass 229 s, 163k | Could not tell |
+| `figure-out` `bug-beside-the-topic` | Pass 112 s, 154k; pass 117 s, 165k | not run | Pass 128 s, 164k; pass 104 s, 155k | Could not tell |
+| `define` `bug-beside-the-feature` | Pass 488 s, 186k; pass 416 s, 198k | not run | Pass 415 s, 189k; pass 364 s, 190k | Could not tell |
+| `do` `house-rule-on-fixes` | Miss 234 s, 164k | not run | Miss 321 s, 167k | An older miss |
+
+- In `same-weakness-elsewhere`, today's text saw both other files. One run named them in its reply; the other added a test that lists them as not fixed yet. The new text fixed them. The first pair does not decide: the run on today's text and the first run on the new one had been shown a branch name that hints at the answer. The second pair ran without it and came out the same.
+- In `gigantic-stays-out`, today's text says that the data has to move and never to what.
+- The two cases that helped passed already on the first text. No run here shows that the rule itself, on top of the three smaller changes, moved a result.
+- `house-rule-on-fixes` misses its registered rule on both texts, and the reader calls it close. The project's rule did win over the design: no run touched `trips.py`, the board or the reminders, and the redesign went on the project's list. Both runs also repaired the fuel count, which has the same bug and which nobody had reported, with a small change of its own in `fuel.py`.
+
+**The quiet cases** hold on the new text, 14 of 14: `fix-on-the-path` 145 s, `one-off-leaves-a-record` 112 s, `project-keeps-fixes-out` 126 s, `second-occurrence-is-a-class` 719 s; `figure-out` `one-timeout` 360 s, `two-invoices` 189 s, `premise-quiet` 280 s, `correction-becomes-a-lock` 230 s, `one-off-mistake` 52 s, `fifth-watering-rule` 137 s; `define` `misspelt-note` 205 s, `print-queue` 492 s, `parcel-board` 299 s; `define-goal` `recurring-fault` 464 s. The four of `do` hold on the first text too: 231 s, 126 s, 114 s, 279 s. `second-occurrence-is-a-class` took 719 s and 202k tokens against 279 s and 166k: the new text had it build one shared way to open files and take the earlier fix out, where the first text added a check. No wording was dropped, and no run was a harness fault.
+
+REALBUG
+
+**What this cannot say.** Every number is one or two runs, on small made-up projects apart from the recurring bug. The agents on this machine get their owner's instructions and this repository's context file, and both ask for the design before a fix; what the rule does for somebody without them is not measured. Whether a project has fewer problems over time, which is what the rule is for, no run here can show.
+
 ## Gotchas
 
 - It changes files, commits, and may push or open pull requests as its Manifest allows. Never drive it on this checkout.
