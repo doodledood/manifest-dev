@@ -1,7 +1,7 @@
 # Interview only
 
 The user wants the questions and nothing else yet. The interview takes the place of the read, its
-evidence and before-and-after, the offer of `/define`, and any Manifest, goal or build. The rules of
+evidence and before-and-after, the offer of `/define`, and any Manifest, plan, goal or build. The rules of
 `SKILL.md` and of `references/OUTCOME.md` still hold. Write no project file, and offer no setup, record, glossary entry or saved goal. Make no draft, and play back
 what only a draft could settle as open. A new design is picked later, from prototypes made for this
 outcome, so ask nothing about how it looks or flows, nor who decides. Where the user has said they

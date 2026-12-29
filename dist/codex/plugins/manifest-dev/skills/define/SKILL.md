@@ -42,10 +42,11 @@ Writing the text is the whole assignment: a yes to it approves the text and neve
   can hold. A true one-off, which sits nowhere else and is not shown to come back, gets a small fix,
   and one line saying so instead of the rest. A project's own rule on how, or how far, a bug is fixed
   wins. With `--goal`, add none of this to what the sources settle.
-- **It leaves out what only they can say.** A want, a limit, an approval or something else they would
-  likely turn the work down over was neither said, asked about nor named to them as a guess.
-- **It asks what is not theirs to answer.** It takes expertise they do not claim, they would be fine
-  either way, or it is plain or on record. A fact only they hold is theirs.
+- **It guesses at what only they can say:** a want, a limit, an approval or something else they would
+  likely turn the work down over, where asking or showing would have settled it. Or such a guess goes
+  unnamed.
+- **It asks what is not theirs to answer.** It takes expertise they do not claim, looking would settle
+  it, they would be fine either way, or it is plain or on record. A fact only they hold is theirs.
 - **A choice passes unnamed** that was theirs, or that the project's direction had already made.
 - **They cannot judge it quickly.** A Manifest's digest takes more than one reading, or leaves out
   something that would change their yes or why a choice in it was made.

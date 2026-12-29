@@ -8,8 +8,9 @@ are the goal, or outcome, of the work. Theirs to say, and kept in whatever you w
   use up, disturb or risk, who must not end up worse off, how good it must be, and what it must pass
   for where they named a likeness;
 - which gives way when two things they are known to want cannot both be had;
-- facts that only they hold: where it must hold beyond the cases named, what is about to change, what
-  was promised, something real of their own that shows it, such as a recording or a photo;
+- facts that only they hold: where it must hold beyond the cases named (other places, people,
+  conditions, ways of using it), what is about to change, what was promised, something real of their
+  own that shows it, such as a recording or a photo;
 - what needs whose approval, when it counts as done and where it stops, and a yes to spending, to
   taking something away from people and to what cannot be undone;
 - what they have weighed and decided, and each choice that they or a rule keep for a person, who
@@ -47,7 +48,8 @@ states it, since the next version fails it where nobody has looked.
 - Everything they would love passes, very different work included. A line that turns such work away is a
   way, also when it reads like a feeling or a result: *it should feel like a conversation* turns away a
   plain page where everybody finds the answer at once, and *nobody leaves without the answer* does not.
-  A way stays in only where they asked for it or keep it, marked as theirs.
+  A way stays in only where they asked for it or keep it, marked as theirs, and in a saved goal only
+  where they keep it.
 - Everything they would turn down fails, said as what goes wrong for somebody and not as the slip that
   leads there: *they act on it and it turns out wrong*, not *a source went unread*. A limit they set keeps
   its own words. Where such work still passes, sharpen the goal, and never close the gap with a way.
@@ -84,14 +86,14 @@ record. In order:
    it a great success and not merely pass.
 2. **What they will know when they see it.** Before much rests on it, offer something rough to react
    to: a draft, a prototype, a sample, a day of using it. Build it on what you worked out the thing is
-   for, and name your guesses about what they would turn down. One they cannot judge in words gets
-   shown: what it warns of, drawn roughly or told as a moment somebody lives through, before they say
-   yes to a goal. Start here once what they can say is out, or once, asked, they cannot say it. Until
-   then it comes second even when it is all they asked for, since a draft of an unsaid goal gets better
-   at the wrong thing. Unless it is a prototype to pick from for a new design, show it with one
-   question ahead of any other: what is wrong with it for the people it serves. Say back what each
-   reaction, *make it bigger* too, would have them reject from then on; where it goes against something
-   they said, settle that first.
+   for, and name the guesses in it, first those about what they would turn down. One they cannot
+   judge in words gets shown: what it warns of, drawn roughly or told as a moment somebody lives
+   through, before they say yes to a goal. Start here once what they can say is out, or once, asked,
+   they cannot say it. Until then it comes second even when it is all they asked for, since a draft
+   of an unsaid goal gets better at the wrong thing. Unless it is a prototype to pick from for a new
+   design, show it with one question ahead of any other: what is wrong with it for the people it
+   serves. Say back what each reaction, *make it bigger* too, would have them reject from then on;
+   where it goes against something they said, settle that first.
 3. **What nobody can know yet,** such as whether more people will buy. Call it a bet, and say what in
    real use would show it.
 

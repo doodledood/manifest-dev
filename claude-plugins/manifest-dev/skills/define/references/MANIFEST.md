@@ -256,8 +256,8 @@ hard requirement needs its source's word: ask, or unattended leave it, with what
 a new Manifest records each rejected or unapplied finding in an `(auto)` `ASM-*`; an amendment lists
 them as open items of its digest.
 
-**The digest** is all that the person judges the Manifest by, in one reading. What is listed below
-always stays: group it, and cut the words around it. Cut anything else that would not change their yes.
+**The digest** is all that the person judges the Manifest by, in one reading. What this file
+sends to it and what is listed below always stays: group it, and cut the words around it. Cut anything else that would not change their yes.
 It reads like talking to a colleague: no codes, no schema words. It opens with what needs the person,
 set apart from the rest and never left for the end. Whatever waits for their yes, such as the text of a
 saved spec, stands there in full. In this order:
@@ -273,7 +273,8 @@ saved spec, stands there in full. In this order:
    with your reason and where it is weakest;
 4. what else is theirs to confirm or veto, each with its reason in a few words: every change to what they asked for, any saved page or feature spec
    text and path to write or revise, what a rework or removal takes away from people or the spec,
-   and in plain words every number, and every fixed rule, method or likeness, that a gate holds the work to.
+   and in plain words what stays out of bounds, and every number, fixed rule, method or likeness that a
+   gate holds the work to.
 
 Then, in a few lines, what the work will consist of, the debatable choices left to the agent, any check
 or override that is not obvious, each finding of the review that you rejected, with the reason, and each

@@ -6,7 +6,8 @@ plain-file home that helps readers with or without manifest-dev and survives aft
 files are gone:
 - **`## Goal`** — what the people it serves and the project want from it, what would make the person
   turn it down, and what gives way when two of these pull apart, in any words that pass all the tests
-  in `OUTCOME.md` → *Hold every goal you write to these tests*.
+  in `OUTCOME.md` → *Hold every goal you write to these tests*. Never a way, such as current layout,
+  placement or internal wiring, unless they keep it as theirs.
 - **`## What must hold`** *(optional, concise)* — concrete standing user-observable promises
   tracing to authorized outcomes (never internal wiring, layout coordinates, unit-test mirrors, or
   agent-invented working bars).
