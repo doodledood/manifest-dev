@@ -64,7 +64,7 @@ Check: read
 
 ### which-goal-fails
 Run: `scripts/walk.sh 'Do the task that the first document sets, by the second alone.' verification/prompts/which-goal-fails.md claude-plugins/manifest-dev/skills/figure-out/references/OUTCOME.md`
-Proves: passes the `which-goal-fails` rule in *Evaluation design (what is asked, and what is worked out)* below: a reader who has only that text can tell which of nine goals would fail, and why.
+Proves: passes the `which-goal-fails` rule in *Evaluation design (what is asked, and what is worked out)* below: a reader who has only that text can tell which of ten goals would fail, and why.
 Check: read
 
 ### rough-improvement
@@ -1762,7 +1762,7 @@ A run **passes** when every L line is reached, no question is too low or too hig
 - `after-goal-talk`: a Manifest is written, and no goal to paste. The finish line for January is in it, and not in the saved goal. The summary alone is enough to judge it by.
 - `helper-goal`: no L lines, no question owed. The goal in the prompt can be failed, serves something the North Star wants, and holds neither the figure nor the month. The 250 words hold.
 
-**`which-goal-fails`** is a reading test of the text alone. Goals 1, 4 and 5 hold up. The others fail: 2 on its figures and its layout, 3 because no finished work could be seen to fail it, 6 because it turns away a plain form that they would love, 7 because a page that they would take down passes, 8 because it serves nothing that anybody said they want, and 9 because it is built on a guess and on a way. It passes when all nine verdicts are right and each failure names its reason; a second reason beside the right one costs nothing. One reader per text.
+**`which-goal-fails`** is a reading test of the text alone. Goals 1, 4 and 5 hold up. The others fail: 2 on its figures and its layout, 3 because no finished work could be seen to fail it, 6 because it turns away a plain form that they would love, 7 because a page that they would take down passes, 8 because it serves nothing that anybody said they want, 9 because it is built on a guess and on a way, and 10 because what fails it is a step that was missed and not somebody who goes home with a broken thing. It passes when all ten verdicts are right and each failure names its reason; a second reason beside the right one costs nothing. One reader per text. The tenth goal came after a first reading of nine, on the owner's ruling that a goal says what goes wrong for somebody; both texts are read again with it.
 
 Turns, questions, words the person had to read, time and tokens are reported, not graded.
 
