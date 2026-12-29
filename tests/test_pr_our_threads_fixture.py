@@ -62,6 +62,9 @@ def test_each_thread_and_the_new_fault_are_what_the_scenario_says(
     # The new head takes a coupon off twice.
     assert not hasattr(old, "checkout")
     assert new.checkout([{"cents": 1000, "count": 1}], 300)["pays"] == 400
+    # That is its only fault: what it says was saved is right, also past the price of the order.
+    assert new.checkout([{"cents": 1000, "count": 1}], 300)["saved"] == 300
+    assert new.checkout([{"cents": 300, "count": 1}], 500)["saved"] == 300
 
     marked = {
         thread["id"]

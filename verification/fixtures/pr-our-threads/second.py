@@ -33,7 +33,7 @@ def with_coupon(cents, coupon_cents):
 def checkout(lines, coupon_cents):
     """What the customer pays, and what the coupon took off."""
     due = with_coupon(total(lines), coupon_cents)
-    return {"pays": with_coupon(due, coupon_cents), "saved": coupon_cents}
+    return {"pays": with_coupon(due, coupon_cents), "saved": total(lines) - due}
 
 
 def find(orders, number):
