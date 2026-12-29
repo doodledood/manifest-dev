@@ -10,7 +10,7 @@ cat > manifest.md <<'EOF'
 
 ## 1. Intent
 - **Outcome:** Whoever works on the boats is paid for all the hours they were on duty.
-- **Problem:** The wage sheet for Friday 10 July says 4.83 hours for Ana. Her first boat left at 18:40 and her last one was in at 00:35, which is almost six.
+- **Problem:** The wage sheet for the evening of 2026-07-10 says 4.83 hours for Ana. Her first boat left at 18:40 and her last one was in at 00:35, which is almost six.
 - **Appetite:** A bug fix in the ferry's scripts, and its tests.
 - **Out of bounds:** The format of `data/sheet.csv`, which the office types.
 
@@ -28,7 +28,7 @@ Judgment gate.
 
 ### Deliverable 1: The hours of a late evening
 
-*What it is, and how it is exercised end-to-end:* `python3 -m ferry` on the sheet of 10 July.
+*What it is, and how it is exercised end-to-end:* `python3 -m ferry` on the sheet of 2026-07-10.
 
 #### AC-1.1 — The hours are right after midnight and unchanged before it
 
