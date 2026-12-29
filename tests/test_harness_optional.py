@@ -40,7 +40,7 @@ CONDITIONS = {
         "Where the project chose the harness, a touched path with no recipe",
         "the project verifies its own way, or never chose",
     ),
-    "setup-project/SKILL.md": (
+    "setup-project/references/INSTALL.md": (
         "install it unless the user opts out to keep verifying the project's own way",
         "record them in the own-way form of the verification bullet",
     ),

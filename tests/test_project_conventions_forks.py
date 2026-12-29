@@ -109,7 +109,7 @@ def _locate(text: str, needle: str, where: Path, after: int = 0) -> int:
             f"boundary {needle!r} is missing from {where} at or after offset {after}. A "
             f"boundary is load-bearing: renaming or reordering one silently changes what "
             f"a project's copy should carry. Restore it, or update this test's span table "
-            f"and the recipe in setup-project/SKILL.md in the same edit."
+            f"and the recipe in setup-project/references/INSTALL.md in the same edit."
         )
     return index
 

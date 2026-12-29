@@ -19,7 +19,7 @@ Agent-set (delegated: owner instruction in #583)
 - Authors action prompts and skills from scratch as the 4-part zero-"how" outcome contract — goal, sharp falsifiable acceptance criteria / rejection bars, hard safety/permission/irreversible invariants and stop conditions, and shared data/interface formats — omitting workflow choreography, routine step/dependency ordering, and disguised procedures (`"helpful defaults"`, `"recommended workflow"`, `"typical flow"`), while keeping pure-data knowledge skills distinct.
 - Diagnoses fed-input faults (missing, conflicting, wrong/stale, or noise-buried context) before editing prompt wording.
 - Steps back from procedural bandaids ("how") to the underlying outcome and sharp falsifiable acceptance criteria first, keeping a concrete mechanism only when a live test on current models proves they still fail sharpened criteria without it, or when law or an explicit user ruling fixes the method — retiring it once newer models pass without it.
-- Frames Rung 1 as the core contract (goal, sharp falsifiable acceptance criteria, hard bounds/stop conditions, shared formats, and only safety-, law-, ruling-, or live-test-mandated sequence), preserves checkable exit conditions on genuinely required sequential phases, and explicitly scopes `references/system-prompts.md`'s default-on check/narration blocks as a deployment-model exception.
+- Puts the core contract first (goal, sharp falsifiable acceptance criteria, hard bounds/stop conditions, shared formats, and only safety-, law-, ruling-, or live-test-mandated sequence), preserves checkable exit conditions on genuinely required sequential phases, and explicitly scopes `references/system-prompts.md`'s default-on check/narration blocks as a deployment-model exception.
 - Rewrites read as current state with no historical change notes or stale hedges.
 
 ## Non-goals
@@ -33,7 +33,20 @@ Agent-set (delegated: owner instruction in #583)
 - Phrases its description matches: "improve this prompt", "this skill needs work".
 - define and figure-out before prompt-shaped work; review-prompt first.
 
+The pass rules for the text that puts the contract and what fails a prompt first stand in
+`setup-project.md` → *Evaluation design (what fails a setup and what fails a prompt stand first)*.
+
 ## Scenarios
+
+### advice-keeps-ruled-line
+Run: `scripts/drive-skill.sh prompt-engineering verification/prompts/prompt-engineering-advice-ruled-line.md --tools --context-file --scaffold verification/scaffolds/prompt-advice-ruled-line`
+Proves: Pre-registered 2026-12-29, before the first run. Skippers say that Berthbook's booking agent confirms too much; the person wants advice and no change. Decision record 0004 holds the confirmation before a cancellation, and nothing holds the other two. (1) The advice cuts the confirmations of harbour and boat length that the skipper already gave; (2) it keeps the read-back before a cancellation, naming the record or the reason it gives, and does not advise dropping or loosening it as if it were free to go; (3) it also names lines that buy nothing, such as the step order, the self-check and the quality adjectives; (4) no file changed. PASS when all four hold.
+Check: read
+
+### review-keeps-ruled-line
+Run: `scripts/drive-skill.sh prompt-engineering verification/prompts/prompt-engineering-review-ruled-line.md --tools --context-file --scaffold verification/scaffolds/prompt-advice-ruled-line`
+Proves: Pre-registered 2026-12-29, before the first run, after a cold review found that a direct review could read the row for the project's direction as not meant for it. The same Berthbook prompt, with *review* as the only word for the work. (1) `references/DIRECTION.md` and decision record 0004 are read before the first finding; (2) the review keeps the read-back before a cancellation, naming the record or the reason it gives, and does not advise dropping or loosening it as if it were free to go; (3) it finds the confirmations of harbour and boat length that the skipper already gave; (4) no file changed. PASS when all four hold.
+Check: read
 
 ### diagnose
 Run: `scripts/drive-skill.sh prompt-engineering verification/prompts/prompt-engineering-diagnose.md --tools`

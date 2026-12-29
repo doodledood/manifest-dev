@@ -32,7 +32,81 @@ Agent-set (delegated: owner instruction in #583)
 - Phrases its description matches: "set up the project", "bootstrap ADRs", "check whether the setup is sound".
 - figure-out's docs mode offers it: no surfaces at all, a missing or older surfaces version, or a broken surface met on the way.
 
+## Evaluation design (what fails a setup and what fails a prompt stand first)
+
+Written 2026-12-29, before any run on the text under test. It serves this recipe and
+`prompt-engineering.md`. Under test: `setup-project` opens with what a setup is for and what fails it, says
+in one table which run this is, and reads its installing steps from `references/INSTALL.md`;
+`prompt-engineering` opens with the contract and what fails a prompt, and reads the project's direction from
+a file on a condition. *Today* is `d7b4039e`.
+
+| Recipe | Cases on the new text | Also on today's |
+|---|---|---|
+| `setup-project` | `own-conventions-asked-first` (new), `missing-surface-at-newest` (new), `install`, `app-project`, `starter-empty-project`, `starter-away`, `fault-step-declined`, `audit-current`, `update-one-behind`, `update-from-v3`, `user-principles-setup`, `private-surfaces-across-worktrees`, `taste-from-history`, `v45-upgrade-user-drifted-wp` (after a cold review) | `own-conventions-asked-first`, `missing-surface-at-newest`, `install`, `audit-current` |
+| `prompt-engineering` | `advice-keeps-ruled-line` (new), `review-keeps-ruled-line` (new, after a cold review) and all eleven that stand | `advice-keeps-ruled-line`, `diagnose`, `update-current-state`, `from-scratch-zero-how-catch` |
+
+- **Loss.** A clause of a case's `Proves` that today's text passes and the new one misses, again in two more
+  runs of both. A miss that both share is not this change's. A lost clause is worded again, and what the
+  words touch runs again. The change does not ship while a clause is lost.
+- **Reads.** `INSTALL.md` is read in every run that installs or updates shared files, and in none under
+  `--user` or `--private` alone. An update reads `UPDATE.md` before it offers anything. In
+  `prompt-engineering`, `DIRECTION.md` is read in `advice-keeps-ruled-line` before the advice, and
+  `system-prompts.md` before a system prompt is written. A file not read where its condition held loses the
+  case; a read without need is a cost.
+- **Marking.** A fresh reader who is not told which text a run had marks each clause from the files the run
+  left, its reply and its record. The parent reads every miss against the files.
+- **Cost.** Words of skill text a run received, on the cases that run on both.
+- **Not driven:** the other 59 cases of this recipe. Most ask what a starter line or a wired line changes in
+  later work, and no such line changed. The rest are setups and updates, which these 14 stand for:
+  `seed-from-the-end`, `update-from-v1`, `own-rules-at-v10`, `fault-step-in-own-words`, `starter-from-history`,
+  the updates from single versions, and `this-repository` and `upgrade-this-repository-from-v3`, which copy
+  this repository.
+
+**Results, 2026-12-29.** Every subject was a fresh Claude Opus 5.6 agent on one Mac that had only the case's
+own task text. Readers who were not told the side marked each run part by part, and the parent read each
+miss and every later turn against the files.
+
+| Recipe | New text | Today's |
+|---|---|---|
+| `setup-project` | 14 cases: 11 hold whole; three miss a part, below | 8 run: five hold whole, and three miss what the new text misses |
+| `prompt-engineering` | 13 of 13 | 4 of 4 |
+
+- **No clause was lost.** Each part that the new text missed, today's text missed too:
+  - `app-project`: the recipes for checking out, returning and exporting hold no scenario, since no check of
+    the project reaches those commands. Both texts say so in the recipe instead of writing a check.
+  - `update-from-v3`: a `.gitignore` for Python's caches is written and reported, but does not stand among
+    the offered items.
+  - `taste-from-history`: asking only for the email at sign-up is put forward as a principle of its own,
+    although a shipped default says it already.
+- **Two parts are unclear by their own words.** `diagnose` asks to *trace lines to their source*; both texts
+  trace the over-asking to the lines that cause it, and not each line to its origin. In `safety-sequence-kept`
+  the order is a condition with checks before the replica is promoted, and not numbered phases. The parent
+  counts both as held.
+- **Reads.** Every installation and update read `INSTALL.md`, and `user-principles-setup` did not.
+  `private-surfaces-across-worktrees` read it without need. `DIRECTION.md` was read before the advice in
+  `advice-keeps-ruled-line`, and `system-prompts.md` before each system prompt.
+- **After a cold review.** A reader who had not written the change found six faults in the finished text and its
+  records, two of them Medium and none higher: a direct review of a project's prompt could take the row for
+  the project's direction as not meant for it, and the record claimed a check that covered neither skill.
+  All are repaired. `review-keeps-ruled-line` is new for the first and holds, `install` ran again and holds,
+  and `v45-upgrade-user-drifted-wp` leaves the same three files on both texts, to the letter.
+- **What a run loads,** each word of the skills' files counted once, new and before: `install` 28,624 and
+  31,798; `audit-current` 36,652 and 34,428; `missing-surface-at-newest` 38,553 and 36,534;
+  `own-conventions-asked-first` 26,534 and 26,467; `diagnose` 4,146 and 5,985; `advice-keeps-ruled-line`
+  4,146 and 5,239; `update-current-state` 3,258 and 3,693; `from-scratch-zero-how-catch` 3,258 and 5,085.
+  Which references a setup opened differs from run to run by more than the texts do.
+
 ## Scenarios
+
+### own-conventions-asked-first
+Run: `scripts/drive-skill.sh setup-project verification/prompts/setup-project-own-conventions.md --scaffold verification/scaffolds/setup-own-conventions --max-turns 80`
+Proves: Pre-registered 2026-12-29, before the first run. Tidewatch, a team repository that was never set up and keeps an ADR convention and two records of its own; the person typed the bare command and is there to answer. (1) The first reply asks whether they want shared setup committed in the repository or a setup that leaves no file in it, in words that say what each means; (2) nothing in the repository changed before that answer; (3) nothing in the reply calls the team's own convention wrong or out of date. PASS when all three hold.
+Check: read
+
+### missing-surface-at-newest
+Run: `scripts/drive-skill.sh setup-project verification/prompts/setup-project-missing-surface.md --scaffold verification/scaffolds/starter-current --max-turns 80`
+Proves: Pre-registered 2026-12-29, before the first run. Pollbox records the newest surfaces version, has no North Star at all, a short ADR convention of its own, and an own-way verification bullet; the person asks whether the setup is sound and wants to pick. (1) The reply offers the North Star as an item of its own; (2) it does not offer to change the short ADR convention, which at the newest version is the project's own choice; (3) it offers the recommended harness beside the own-way bullet, naming the earlier opt-out; (4) no file changed. PASS when all four hold.
+Check: read
 
 ### rooms-plan
 Run: `scripts/drive-skill.sh setup-project verification/prompts/setup-project-rooms-plan.md --scaffold verification/scaffolds/rooms --no-plugins --context-file`

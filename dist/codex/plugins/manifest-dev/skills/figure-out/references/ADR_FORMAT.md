@@ -5,7 +5,7 @@
      then pauses at the next boundary. Every boundary comment in this file marks where
      copying pauses or resumes, and the comments themselves are dropped from the copy.
      Renaming or rewording the text any boundary comment sits above breaks that copy —
-     change the recipe in setup-project/SKILL.md step 2 in the same edit. -->
+     change the recipe in setup-project/references/INSTALL.md step 2 in the same edit. -->
 
 Architecture Decision Records capture significant decisions with their context, alternatives, and consequences. Based on the MADR (Markdown Any Decision Records) standard.
 

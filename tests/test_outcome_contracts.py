@@ -5,8 +5,9 @@ Holds docs/adr/20261228-figure-out-is-an-outcome-contract-and-the-rest-loads-whe
 docs/adr/20261228-do-done-and-escalate-are-outcome-contracts-and-direction-is-read-once.md,
 docs/adr/20261228-define-states-what-fails-a-contract-and-the-rest-loads-when-needed.md,
 docs/adr/20261229-ticket-skills-state-what-fails-them-and-the-rest-loads-when-needed.md,
-docs/adr/20261229-design-and-its-reviews-state-what-fails-them-and-the-rest-loads-when-needed.md and
-docs/adr/20261229-the-reviews-state-what-fails-them-and-the-rest-loads-when-needed.md.
+docs/adr/20261229-design-and-its-reviews-state-what-fails-them-and-the-rest-loads-when-needed.md,
+docs/adr/20261229-the-reviews-state-what-fails-them-and-the-rest-loads-when-needed.md and
+docs/adr/20261229-setup-and-the-prompt-guide-state-what-fails-them.md.
 
 A cap on words was rejected before (docs/adr/20261225-role-scoped-direction-blocks-and-disclosed-saved-goals.md),
 so these checks hold where a rule lives, not how long a file is.
@@ -34,6 +35,7 @@ EVERY_RUN: dict[str, set[str]] = {
     "escalate": set(),
     "next-ticket": set(),
     "orchestrate": set(),
+    "prompt-engineering": set(),
     "review-design": set(),
     "review-pr": {"direction-review"},
     "review-pr-holistic": set(),
@@ -42,6 +44,7 @@ EVERY_RUN: dict[str, set[str]] = {
     "review-writing": set(),
     "babysit-pr": set(),
     "run-ticket": set(),
+    "setup-project": set(),
     "ticket-up": set(),
 }
 # The heading of the table that says when each reference loads.
@@ -52,6 +55,7 @@ LOADS = {
     "do": "What loads",
     "next-ticket": "What loads",
     "orchestrate": "What loads",
+    "prompt-engineering": "What loads",
     "review-design": "What loads",
     "review-pr": "What loads",
     "review-prompt": "What loads",
