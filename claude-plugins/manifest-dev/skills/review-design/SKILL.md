@@ -168,7 +168,7 @@ compaction, read again the ones you still work by.
 | Reference | Loads when |
 |---|---|
 | `references/DIRECTION.md` | before the first finding, where the artifact belongs to a project or a `personal-<area>-principles` skill is available, unless its block, *The project's direction*, is in your context word for word, from this skill or another. The one meant is the block for reviews, where direction is read *as it stood before the change under review*; a skill that makes the work carries another |
-| `references/BINDING_LINES.md` | a line of the loaded principles, the project's or personal, or a saved feature spec covers the artifact: how it binds, how a break of one is graded, and the report's section on principles |
+| `references/BINDING_LINES.md` | a line of the loaded principles, the project's or personal, or a saved feature spec reaches the artifact, also where somebody claims that the line yields or that the departure was chosen: how it binds, how a break of one is graded, and the report's section on principles |
 | `../design/SKILL.md` | the artifact is visual: its goal, what fails a design and the defaults to avoid, as guidance; none of its own references |
 | `references/floors.md` | web access and interaction: requirements, exceptions and behavioral checks |
 | `references/figures.md` | structural or quantitative information and information graphics: faithful encoding and equivalent access |
