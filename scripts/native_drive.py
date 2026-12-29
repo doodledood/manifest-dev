@@ -529,7 +529,7 @@ def finish(out: Path, args: argparse.Namespace, feature: str, prompt: str) -> No
             "The host starts a fresh general agent with the scenario as its brief; preparation is incomplete evidence."
         )
         print(
-            f"Caller records the actual reply with: {sys.executable} {ROOT / 'scripts/native_drive.py'} record {out} --harness HOST --session-id ID --model MODEL --reasoning-effort EFFORT --reply-file FILE"
+            f"Caller records the actual reply with: {sys.executable} {ROOT / 'scripts/native_drive.py'} record {out} --harness HOST --session-id ID --model MODEL --reasoning-effort EFFORT --reply-file FILE [--transcript FILE]"
         )
         print(
             "For multiple user turns, continue the same native session with each request turn, recording --turn N in order."
@@ -627,6 +627,20 @@ def finish(out: Path, args: argparse.Namespace, feature: str, prompt: str) -> No
     )
 
 
+def refuse_seen_hints(transcript: Path, run: Path) -> None:
+    """Fail when the host showed the subject what the run was testing, or another run."""
+    seen = transcript.read_text(errors="replace")
+    branches = set(re.findall(r'Current branch: ([^\\"\n]+)', seen))
+    if named := sorted(branches - {"HEAD", "main", "master"}):
+        fail(
+            f"the subject was shown the branch {', '.join(named)}; replace the run, and start it"
+            " from a checkout detached at the base, after one agent that does not count"
+        )
+    runs = set(re.findall(r"\b\d{8}T\d{6}Z-[0-9a-f]{8}\b", seen))
+    if others := sorted(runs - {run.resolve().name}):
+        fail(f"the subject saw another run ({', '.join(others)}); replace the run")
+
+
 def record() -> None:
     parser = argparse.ArgumentParser(
         description="Caller records an actual native harness terminal reply"
@@ -638,12 +652,19 @@ def record() -> None:
     parser.add_argument("--model", required=True)
     parser.add_argument("--reasoning-effort", required=True)
     parser.add_argument("--reply-file", required=True, type=Path)
+    parser.add_argument(
+        "--transcript",
+        type=Path,
+        help="the subject's transcript, checked for the branch name and for other runs",
+    )
     parser.add_argument("--turn", type=int, default=1)
     parser.add_argument("--fallback-approval", default="")
     parser.add_argument(
         "--status", choices=["completed", "failed"], default="completed"
     )
     args = parser.parse_args()
+    if args.transcript:
+        refuse_seen_hints(args.transcript, args.run)
     request_path = args.run / "native-request.json"
     request = json.loads(request_path.read_text())
     path = args.run / "native-result.json"
