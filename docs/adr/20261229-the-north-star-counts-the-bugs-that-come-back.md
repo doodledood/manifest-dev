@@ -22,13 +22,16 @@ single runs cannot say whether the rule works.
 *How we know* gains **Bugs that come back**: among the bugs fixed after they shipped, the share that a better
 fix of an earlier shipped bug would have prevented. It should go down.
 
-- **One change of design that stops both is the test of a kind.** Whoever marks a repeat names it, and it has to
-  be one the project could have made at the earlier fix, since a bold enough redesign prevents almost
+- **One change of design that stops both is the test of a kind.** Whoever marks a repeat names it, and it has
+  to be one the project could have made at the earlier fix, since a bold enough redesign prevents almost
   anything. The same file or the same symptom is not enough.
 - **Only what shipped counts,** on both sides. A repair of work inside its own pull request is no bug here. An
   earlier fix counts whatever commit carried it, a feature's among them.
-- **Each bug is marked by itself,** also where one commit fixes several. One that sits in several places counts
-  once, and one that nobody can place is counted apart.
+- **Each bug is marked by itself,** also where one commit fixes several. Places fixed together count once. A
+  place that a fix left and a later one repairs is a repeat, since fixing every place was within reach. A bug
+  that nobody can place is counted apart.
+- **Each period looks back equally far.** A longer history holds more bugs to repeat, and the share would rise
+  by itself.
 - **A gap in a prompt is a bug** where a run went wrong for lack of the line.
 - **The number of bugs is read beside the share.** Fewer one-offs alone push the share up while things get
   better.
@@ -40,6 +43,9 @@ North Star.
 - **No measure** — Not chosen: whether the rule works would stay an impression.
 - **The number of bug fixes** — Not chosen as the measure: it moves with how much is built and how closely
   people look. It is read beside the share.
+- **The same weakness in the design as the test of a kind** — Not chosen, although two readers agreed on it more
+  often (see *Evidence*). How wide a weakness is drawn decides the mark, and the readers said so themselves. A
+  named change of design can be checked against both bugs.
 - **Whether a run builds the design** — Not chosen: it is what the trials of the rule read, and it says nothing
   about what that saves later.
 
@@ -57,8 +63,8 @@ North Star.
 Tried on 2026-12-29 on the 20 latest commits of this repository whose title says `fix`, by two readers who did
 not see each other's marks.
 
-- **On a first draft,** which asked for the same weakness in the design, both gave all 20 the same mark: 7 never
-  shipped as bugs, and of the other 13, 8 were repeats. They named the same earlier fix for 4 of the 8.
+- **On a first draft,** which asked for the same weakness in the design, both gave all 20 the same mark: 7 no
+  bug, and of the other 13, 8 a repeat. They named the same earlier fix for 4 of the 8.
 - **On the next wording,** which asked for one change of design and for bugs that shipped, they gave the same
   mark to 11 of the 13. One counted 8 repeats and the other 6, of which 4 with the same earlier fix.
 - **Both asked for the same limit** on how bold that change may be. It is in the decision above and has not been

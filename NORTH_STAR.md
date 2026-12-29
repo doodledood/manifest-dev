@@ -171,7 +171,7 @@ recognition is welcome as a consequence, never a target traded against those end
   both; down. Whoever marks a repeat names that change. Read it beside the number of bugs, since
   fewer one-offs alone push the share up.
 
-  — empty: nobody has counted a period yet. What would fill it: two periods of one of our own projects, each marked from its history by someone who made none of the fixes. 2026-12-29. Records: The North Star counts the bugs that come back.
+  — empty: nobody has counted a period yet. What would fill it: two periods of one of our own projects, each marked from an equally long stretch of its history by someone who made none of the fixes. 2026-12-29. Records: The North Star counts the bugs that come back.
 
 - **A codebase that gets easier to change correctly** — corrections that became checks, and debt
   paid on the path of later changes; up.
