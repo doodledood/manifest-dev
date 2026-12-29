@@ -15,7 +15,7 @@ An agent under that delegation, in an unattended run, with no review, for the re
 moved where, which skills stay as they are, the cases and the rules that judged them.
 
 ## Context
-`setup-project` had 4,000 words in its `SKILL.md`, most of them the steps of a first installation, which a
+`setup-project` had 4,000 words in its `SKILL.md`, a third of them the steps of a first installation, which a
 run for personal principles or for a repository that takes no files read as well. Which run it was stood in
 sentences spread over the file. `prompt-engineering` had 2,980: the same rule on procedures stood in it four
 times, its own contract came after the block on a project's direction, and what makes a prompt bad was
@@ -24,10 +24,10 @@ spread over seven sections.
 ## Decision
 - **`setup-project` opens with what a setup is for and what fails it,** then says in one table which run
   this is. Its steps stand in `references/INSTALL.md`, read for an installation or an update of shared
-  files. 2,223 words.
+  files. 2,230 words.
 - **`prompt-engineering` opens with its contract of four parts and what fails a prompt.** Each rule stands
   once. The project's direction stands in `references/DIRECTION.md`, word for word, read before the first
-  call on a prompt that belongs to a project, also when the prompt is only discussed. 1,898 words.
+  call on a prompt that belongs to a project, also when the prompt is only discussed. 1,911 words.
 - **What a prompt run is fed still comes before its wording:** the first line of what fails a prompt points
   to that section, which stays in `SKILL.md`.
 - **Eight more skills stay as they are.** `handoff`, `poll-slack`, `create-principles-skill`, `teach-me`,
@@ -63,12 +63,13 @@ first)*.
 - Positive: which run a setup is, and what makes it worthless, can be read on the first page.
 - Negative: a rule behind a condition can be missed when the condition is misread. The cases above are
   there to catch it.
-- Neutral: `mechanics.md` and `review-prompt` still name the contract by its old name, *4-part zero-"how"*;
+- Neutral: `mechanics.md`, `system-prompts.md` and `review-prompt` still name the contract by its old name, *4-part zero-"how"*;
   its four numbered parts are what they point to.
 
 ## Enforced by
-partly — `tests/test_outcome_contracts.py` pins that each skill's references have a row that says when they
-load; `tests/test_shared_blocks.py` the shared block word for word; `tests/test_setup_project_versions.py`
+partly — `tests/test_outcome_contracts.py` pins that `SKILL.md` names every reference its skill ships, in
+`prompt-engineering` each in a row that says when it loads. The conditions of `setup-project` stand in several
+places and are not pinned; `tests/test_shared_blocks.py` the shared block word for word; `tests/test_setup_project_versions.py`
 what a project receives. Whether a run reads a reference when it should is behavior, held by the cases of the
 two recipes when they are run.
 

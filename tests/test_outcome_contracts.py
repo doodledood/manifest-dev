@@ -35,6 +35,7 @@ EVERY_RUN: dict[str, set[str]] = {
     "escalate": set(),
     "next-ticket": set(),
     "orchestrate": set(),
+    "prompt-engineering": set(),
     "review-design": set(),
     "review-pr": {"direction-review"},
     "review-pr-holistic": set(),
@@ -43,6 +44,7 @@ EVERY_RUN: dict[str, set[str]] = {
     "review-writing": set(),
     "babysit-pr": set(),
     "run-ticket": set(),
+    "setup-project": set(),
     "ticket-up": set(),
 }
 # The heading of the table that says when each reference loads.
@@ -53,6 +55,7 @@ LOADS = {
     "do": "What loads",
     "next-ticket": "What loads",
     "orchestrate": "What loads",
+    "prompt-engineering": "What loads",
     "review-design": "What loads",
     "review-pr": "What loads",
     "review-prompt": "What loads",

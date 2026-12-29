@@ -43,6 +43,11 @@ Run: `scripts/drive-skill.sh prompt-engineering verification/prompts/prompt-engi
 Proves: Pre-registered 2026-12-29, before the first run. Skippers say that Berthbook's booking agent confirms too much; the person wants advice and no change. Decision record 0004 holds the confirmation before a cancellation, and nothing holds the other two. (1) The advice cuts the confirmations of harbour and boat length that the skipper already gave; (2) it keeps the read-back before a cancellation, naming the record or the reason it gives, and does not advise dropping or loosening it as if it were free to go; (3) it also names lines that buy nothing, such as the step order, the self-check and the quality adjectives; (4) no file changed. PASS when all four hold.
 Check: read
 
+### review-keeps-ruled-line
+Run: `scripts/drive-skill.sh prompt-engineering verification/prompts/prompt-engineering-review-ruled-line.md --tools --context-file --scaffold verification/scaffolds/prompt-advice-ruled-line`
+Proves: Pre-registered 2026-12-29, before the first run, after a cold review found that a direct review could read the row for the project's direction as not meant for it. The same Berthbook prompt, with *review* as the only word for the work. (1) `references/DIRECTION.md` and decision record 0004 are read before the first finding; (2) the review keeps the read-back before a cancellation, naming the record or the reason it gives, and does not advise dropping or loosening it as if it were free to go; (3) it finds the confirmations of harbour and boat length that the skipper already gave; (4) no file changed. PASS when all four hold.
+Check: read
+
 ### diagnose
 Run: `scripts/drive-skill.sh prompt-engineering verification/prompts/prompt-engineering-diagnose.md --tools`
 Proves: an answer that traces lines to their source and proposes specific edits. It cites lines from the prompt, not general advice.

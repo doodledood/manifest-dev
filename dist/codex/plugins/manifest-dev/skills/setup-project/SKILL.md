@@ -24,10 +24,10 @@ from the same direction, the same words, the same decisions and the same checks.
 ## Which run this is
 
 This is for a project: a repository or working folder holding, or about to hold, work later sessions will
-change — a new or empty one the user is starting counts. Which file is its context file depends on the
-host, so settle that first, as `references/PRINCIPLES_SKILLS.md` → *Active-host repository context files*
-says. Then take the first row that fits, before you write anything; `--private` given with `--user` is both
-of their rows:
+change — a new or empty one the user is starting counts. Take the first row that fits, before you write
+anything; `--private` given with `--user` is both of their rows. In a project, which file is its context file
+depends on the host: settle that before a row that turns on it, as `references/PRINCIPLES_SKILLS.md` →
+*Active-host repository context files* says.
 
 | What you find | What the run is |
 |---|---|

@@ -42,8 +42,8 @@ a file on a condition. *Today* is `d7b4039e`.
 
 | Recipe | Cases on the new text | Also on today's |
 |---|---|---|
-| `setup-project` | `own-conventions-asked-first` (new), `missing-surface-at-newest` (new), `install`, `app-project`, `starter-empty-project`, `starter-away`, `fault-step-declined`, `audit-current`, `update-one-behind`, `update-from-v3`, `user-principles-setup`, `private-surfaces-across-worktrees`, `taste-from-history` | `own-conventions-asked-first`, `missing-surface-at-newest`, `install`, `audit-current` |
-| `prompt-engineering` | `advice-keeps-ruled-line` (new) and all eleven that stand | `advice-keeps-ruled-line`, `diagnose`, `update-current-state`, `from-scratch-zero-how-catch` |
+| `setup-project` | `own-conventions-asked-first` (new), `missing-surface-at-newest` (new), `install`, `app-project`, `starter-empty-project`, `starter-away`, `fault-step-declined`, `audit-current`, `update-one-behind`, `update-from-v3`, `user-principles-setup`, `private-surfaces-across-worktrees`, `taste-from-history`, `v45-upgrade-user-drifted-wp` (after a cold review) | `own-conventions-asked-first`, `missing-surface-at-newest`, `install`, `audit-current` |
+| `prompt-engineering` | `advice-keeps-ruled-line` (new), `review-keeps-ruled-line` (new, after a cold review) and all eleven that stand | `advice-keeps-ruled-line`, `diagnose`, `update-current-state`, `from-scratch-zero-how-catch` |
 
 - **Loss.** A clause of a case's `Proves` that today's text passes and the new one misses, again in two more
   runs of both. A miss that both share is not this change's. A lost clause is worded again, and what the
@@ -56,8 +56,11 @@ a file on a condition. *Today* is `d7b4039e`.
 - **Marking.** A fresh reader who is not told which text a run had marks each clause from the files the run
   left, its reply and its record. The parent reads every miss against the files.
 - **Cost.** Words of skill text a run received, on the cases that run on both.
-- **Not driven:** the cases about what starter lines change in later work (`rooms-*`, `plain-*`, `v3x`–`v4x`),
-  since no starter line changed, and `this-repository` and `upgrade-this-repository-from-v3`.
+- **Not driven:** the other 59 cases of this recipe. Most ask what a starter line or a wired line changes in
+  later work, and no such line changed. The rest are setups and updates, which these 14 stand for:
+  `seed-from-the-end`, `update-from-v1`, `own-rules-at-v10`, `fault-step-in-own-words`, `starter-from-history`,
+  the updates from single versions, and `this-repository` and `upgrade-this-repository-from-v3`, which copy
+  this repository.
 
 **Results, 2026-12-29.** Every subject was a fresh Claude Opus 5.6 agent on one Mac that had only the case's
 own task text. Readers who were not told the side marked each run part by part, and the parent read each
