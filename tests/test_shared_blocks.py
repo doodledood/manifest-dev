@@ -500,6 +500,7 @@ DIRECTION_IN_REFERENCE = frozenset(
     f"{TOOLS}/{name}"
     for name in (
         "babysit-pr",
+        "prompt-engineering",
         "review-pr-holistic",
         "review-pr-thread-verify",
         "review-prompt",
