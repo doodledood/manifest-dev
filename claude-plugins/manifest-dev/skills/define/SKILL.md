@@ -15,7 +15,7 @@ It ends in one of two texts, which stands in for this conversation and for the p
 
 Whoever gets the text knows what result is owed and for whom, what would get it turned down, what
 they may decide themselves and who decides the rest. A Manifest is written for that agent and leaves
-out nothing it needs; the person judges it by the short summary it comes with, without opening it.
+out nothing it needs; the person judges it by its digest, without opening it.
 Writing the text is the whole assignment: a yes to it approves the text and never starts the work.
 
 ## What fails it
@@ -42,12 +42,12 @@ Writing the text is the whole assignment: a yes to it approves the text and neve
   can hold. A true one-off, which sits nowhere else and is not shown to come back, gets a small fix,
   and one line saying so instead of the rest. A project's own rule on how, or how far, a bug is fixed
   wins. With `--goal`, add none of this to what the sources settle.
-- **It leaves out what they would turn it down for.** Something they would likely turn the work down
-  over was neither asked about nor named to them as a guess.
-- **It asks wrongly.** The answer takes knowing what works, or they would be fine with either one; or it
-  is plain, on record, or the work's to settle.
+- **It leaves out what only they can say.** A want, a limit, an approval or something else they would
+  likely turn the work down over was neither asked about nor named to them as a guess.
+- **It asks what is not theirs to answer.** Answering takes knowing what works, they would be fine
+  either way, or it is plain or on record. A fact only they hold is always theirs.
 - **A choice passes unnamed** that was theirs, or that the project's direction had already made.
-- **They cannot judge it quickly.** The summary is too long to take in at one reading, or leaves out
+- **They cannot judge it quickly.** A Manifest's digest takes more than one reading, or leaves out
   something that would change their yes or why a choice in it was made.
 - **Its reader has to piece it together.** It says what holds now, each thing once, with what decided
   a choice that could come up again, and nothing about how the text came to be.
@@ -63,10 +63,10 @@ wins:
    - Combined with `--goal` → halt: `Cannot combine --babysit and --goal. --babysit synthesizes a PR lifecycle Manifest for /do; --goal drafts a read-only standalone goal. Pick one.`
    - Combined with a manifest path → halt per `references/BABYSIT_MODE.md` → *Conflict halts*.
 2. **`--goal`** — a standalone copyable goal (at most 4,000 characters, read-only, no `/do` handoff).
-   Also when they plainly ask to draft, write, update, or rewrite a goal to copy or paste ("draft a
-   goal", "turn this into a goal", "update our goal", "paste into the goal field") — never when they ask
-   for a Manifest, a hill-climb ("improve toward a goal"), or a saved page or feature goal, and never
-   because the talk was about goals.
+   Also when they plainly ask you to draft, write, update, or rewrite a goal as a text of its own
+   ("draft a goal", "turn this into a goal", "update our goal", "paste into the goal field") — never when
+   they ask for a Manifest, a hill-climb ("improve toward a goal"), or a saved page or feature goal, and
+   never because the talk was about goals.
    - **Outranks `<manifest-path>`:** `--goal <manifest-path>` reads that Manifest as a read-only
      source and never routes to `references/AMENDMENT.md` or edits the Manifest.
    - With no source in the arguments or the conversation, ask what outcome or source to turn into a

@@ -10,10 +10,9 @@ than asking for it in the abstract.
 
 A visual draft whose direction is still open opens with two or three variants. Once the outcome is
 settled, they are the prototypes the user picks from; an idea is more than another color or another
-place for a button. Where the user was asked and could not say what they would turn down, build each on a
-different guess at that instead, such as how strongly it may ask for attention. They all serve the
-purpose you worked out: rival purposes are never the difference between them. Where things live and
-how the person moves through it follow from the idea.
+place for a button. Where the user was asked and could not say part of what is theirs, build each on a
+different guess at that part instead: which of two things they want leads, or how it should feel and
+how strongly. Where things live and how the person moves through it follow from the idea.
 
 Show the draft as soon as the current idea can be judged. Of variants built on guesses, say which
 guess each tests and which you would take, and ask what is wrong with them for the people they

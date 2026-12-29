@@ -26,7 +26,7 @@ follow the eye. The design fails when one of these is true:
 - Refining existing work, it changes what worked, goes further than the feedback and its cause, or
   mends a spot they named and leaves its cause to show elsewhere.
 - Somebody who could answer finds a choice of theirs already made that nothing they or the project set
-  down decides: what should come of the design, or which of several new designs to have.
+  down decides: what they want from the design or would turn it down over, or which of several new designs to have.
 - Nobody could answer, and the report does not open with what waits for a person and what was decided
   for them.
 

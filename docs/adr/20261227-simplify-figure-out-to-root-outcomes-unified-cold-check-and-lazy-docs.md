@@ -1,7 +1,7 @@
 # ADR: Simplify figure-out to root outcomes, one unified cold check, and lazy docs/taste disclosure
 
 ## Status
-Accepted; amended by 20261228-figure-out-is-an-outcome-contract-and-the-rest-loads-when-needed: `SKILL.md` states what the skill is for and what fails a read, rules for making something move to `references/OUTCOME.md`, and `WITH_DOCS.md` and `AUTHORITY.md` load by a condition; the one fresh look and `RECALL.md` on repository work stay
+Accepted; amended by 20261228-figure-out-is-an-outcome-contract-and-the-rest-loads-when-needed: `SKILL.md` states what the skill is for and what fails a read, rules for making something move to `references/OUTCOME.md`, and `WITH_DOCS.md` and `AUTHORITY.md` load by a condition; the one fresh look and `RECALL.md` on repository work stay; narrowed by 20261229-the-agent-works-out-what-a-thing-is-for-and-digs-for-what-would-turn-it-down: root questions still come first, after a brief look at what is on record
 
 ## Area
 figure-out

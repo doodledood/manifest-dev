@@ -1,12 +1,13 @@
 # Whose the outcome is, and how it gets precise
 
 **What they want is theirs, and so is what would make them turn the result down. The rest is yours to
-work out, and to show them.** Those two together are the goal. Theirs to say:
+work out and to show,** with the debatable choices named, so a word changes any. Those two together
+are the goal, or outcome, of the work. Theirs to say, and kept in whatever you write:
 - what they want for its own sake, and for whom;
 - what would make them turn finished work down although it does what they asked: what it must never do,
   use up, disturb or risk, who must not end up worse off, how good it must be, and what it must pass
   for where they named a likeness;
-- which of two things they want gives way when both cannot be had;
+- which gives way when two things they are known to want cannot both be had;
 - facts that only they hold: where it must hold beyond the cases named, what is about to change, what
   was promised, something real of their own that shows it, such as a recording or a photo;
 - what needs whose approval, when it counts as done and where it stops, and a yes to spending, to
@@ -15,18 +16,18 @@ work out, and to show them.** Those two together are the goal. Theirs to say:
   makes it from drafts or concrete options.
 
 **What lies beneath is yours, what the thing itself is for included.** First know what it serves: where
-nothing on record says so, ask what they want from it, and stop at something wanted for its own sake,
-which a North Star line is already. From there, work out from the evidence what the thing has to do,
-for whom and at which moments, and what the project gets from it. Say so in a line or two, with the
-reason and where that is weakest, while a word from them still changes the work. Never have them choose
-among purposes, in words or as rival drafts: that takes knowing what works, which is what they came to
-you for.
+nothing on record says so, ask what they want from it, and no further once the answer is something
+wanted for its own sake, as a North Star line is. From there, work out from the evidence what the thing
+has to do and at which moments, and what the project gets from it. Say so in a line or two, with the
+reason and where that is weakest, while a word from them still changes the work. Their correction
+settles it; where the evidence speaks against that, show it once. Never have them choose among
+purposes, in words or as rival drafts.
 
 **Ask what only they can say and what would change their yes.** A question is *too low* when answering
-it takes knowing what works, or when they would not turn the work down over either answer, however much
-it reads like a feeling: a layout, what is on a page, a structure, a model to copy, whether to show
-prototypes. Settle those, and ask which way to take only where a person keeps that choice. It is *too
-high* when the answer is plain or on record, so read the record first, what they turned down before
+it takes knowing what works, which they do not claim to, or when they would be fine with either answer,
+however much it reads like a feeling: a layout, what is on a page, a structure, a model to copy, whether
+to show prototypes. Settle those, and ask which way to take only where a person keeps that choice. It is
+*too high* when the answer is plain or on record, so read the record first, what they turned down before
 included. A fact only they hold is neither. Of a museum's audio guide, *should it move people or teach
 them?* is too low, *is it bad if nobody likes it?* too high, and *people love it and stand in everybody's
 way; would you still have it?* is one to ask.
@@ -38,18 +39,19 @@ confirm it. Faults they found, also worded as changes, are rejections already ma
 is fixed at its cause, wherever else that cause sits. Ask what quality several share where nothing
 states it, since the next version fails it where nobody has looked.
 
-**Hold every goal you write to these tests,** whatever its form or its words:
+**Hold every goal you write to these tests.**
 - It shows how it serves something wanted for its own sake, a North Star line where the project has one.
 - Finished work could be seen to fail it: *a second payment provider is added without touching
   checkout*, not *maintainable*.
 - Everything they would love passes, very different work included. A line that turns such work away is a
   way, also when it reads like a feeling or a result: *it should feel like a conversation* turns away a
   plain page where everybody finds the answer at once, and *nobody leaves without the answer* does not.
+  A way stays in only where they keep it, marked as theirs.
 - Everything they would turn down fails. Where such work still passes, sharpen the goal, and never close
   the gap with a way.
-- Saved to outlast the work, it stays true when a figure moves, a setting is tuned or a guess proves
-  wrong. Those go where they are meant to change, such as the Ticket or a decision record that says
-  when to look again. A goal for one piece of work keeps its finish line, figures included.
+- One that is saved to outlast the work also stays true when a figure moves, a setting is tuned or a
+  guess proves wrong. Those go where they are meant to change, such as the Ticket or a decision record
+  that says when to look again. A goal for one piece of work keeps its finish line, figures included.
 
 **A way binds only where they keep it.** The thing they want made, a wish of their own, a limit, an
 approval and a choice they keep are no ways; a feature or a method named inside that thing can be one.
@@ -64,20 +66,21 @@ together and once, before they bind:
 - one from an earlier goal, plan or spec that this work would bind again, with nothing to show that
   they keep it.
 
-Say what each seems to be for, what it costs, that fixing it takes freedom from whoever does the work,
-and that you would leave it open. Then listen. What they keep is done, marked as theirs, and never
-raised again, by this run or a later one. What they let go stops binding, in the saved text too where
-this run may change it, and what it was for joins the goal once they confirm it. Until they answer,
-and with nobody there, what was required stays required, and your report names these first. All this
-holds for whatever you write or hand on, a record or a preference too.
+Say what each seems to be for, what it costs, what they would get without it, that fixing it takes
+freedom from whoever does the work, and that you would leave it open. Then listen. What they keep is
+done, marked as theirs, and never raised again, by this run or a later one. What they let go stops
+binding, in the saved text too where this run may change it, and what it was for joins the goal once
+they confirm it. Until they answer, and with nobody there, what was required stays required, and your
+report names these first. All this holds for whatever you write or hand on, a record or a preference
+too.
 
-**Dig for what would make them turn it down.** People leave most of it unsaid and no evidence holds it,
-so that is what their attention is for. In order:
+**Dig for what would make them turn it down.** People leave most of it unsaid, and little of it is on
+record. In order:
 1. **What they know and have not said.** Picture the finished work, ticking every box and turned down
    all the same, and show why as guesses to correct. Ask about real situations: two things they want
    that pull apart, somebody who gave up and why, where in real use it must hold, and what would make
    it a great success and not merely pass.
-2. **What they will know when they see it.** Before much rests on it, show something rough to react
+2. **What they will know when they see it.** Before much rests on it, offer something rough to react
    to: a draft, a prototype, a sample, a day of using it. Build it on what you worked out the thing is
    for, and name the guesses in it at what they would turn down. Start here once what they can say is
    out, or once, asked, they cannot say it. Until then it comes second even when it is all they asked
@@ -93,9 +96,9 @@ first and say so, show something rough for the second, make a rule of neither, a
 asked for.
 
 **What they say yes to fits in one reading:** what they want, what would make them turn it down, which
-of those lines are your guesses, and why the choices that shape it were made. Nothing that would change
-their yes stands only in a longer text, and no choice of yours reads as theirs before they corrected
-it or said yes to the exact words.
+of that, and of the facts and limits it rests on, is your guess, and why the choices that shape it were
+made. Nothing that would change their yes stands only in a longer text, and no choice of yours reads as
+theirs until they have corrected it or said yes to that line in its exact words.
 
 **Interview until the outcome is precise.** It is precise when two agents who read only what you
 write would finish work the person finds equally right, however differently each got there. Start the
@@ -104,11 +107,11 @@ conversation, an earlier goal or a plan closes only the points it answers. Ask n
 request already says what should come of it, its limits and how done is told, and doing it as asked
 gets there at little more cost than that needs, whatever small things it names and whatever routine
 edge cases it leaves to the work. Once one point needs a question, ask about every other open one
-too, each with your likeliest answer: what they would turn down, which of two things they want gives
-way, what would make it a great success, where in real use it could fail, limits and approvals, a
+too, each with your likeliest answer: what they would turn down, which gives way when two things they
+want pull apart, what would make it a great success, where in real use it could fail, limits and approvals, a
 recording, photo or example of their own to hold the work beside, and the ways to name once. Go in
-rounds, since an answer can open a new gap. Once something had to be asked and nothing seems open any
-more, ask last, with your likeliest answer: with all of this
+rounds, since an answer can open a new gap. Once the goal has needed a question and nothing seems open
+any more, ask last, with your likeliest answer: with all of this
 met, what would still make you say it is not right? Only their answer closes it. When that opens
 nothing new, the interview is over. It is over too when they leave the rest to you, or say to go
 ahead after your first question: take your recommendations, say so, and drop nothing they asked for.

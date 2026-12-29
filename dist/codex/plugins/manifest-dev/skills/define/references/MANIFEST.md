@@ -27,7 +27,7 @@ Each offer flagged upstream gets its own `ASM-*`, so the completion report names
 - **Approval covers changes to the request.** From the first question through the digest, a
   new name alone is information unless they kept the naming choice or it has a practical effect.
 - **The way belongs to the agent that does the work.** Settle only what the Manifest needs, as working
-  choices that the digest names. A way they let go of becomes a non-binding note, and what it was for
+  choices, and name the debatable ones in the digest. A way they let go of becomes a non-binding note, and what it was for
   joins the Outcome; one they keep is required, and its gate's Authority says that they kept it, so no
   later run asks again.
 - **An amendment or a next version** asks about the outcome only where it changes it, as faults do that
@@ -255,7 +255,8 @@ a new Manifest records each rejected or unapplied finding in an `(auto)` `ASM-*`
 them as open items of its digest.
 
 **The digest** is all that the person judges the Manifest by, so nothing that would change their yes
-stands only in the Manifest, and it stays short enough to take in at one reading. It reads like talking to
+stands only in the Manifest. It takes one reading: cut what would not change their yes before anything
+that would. It reads like talking to
 a colleague: no codes, no schema words. It opens with what needs the person, set apart from the rest and
 never left for the end. Whatever waits for their yes, such as the text of a saved spec, stands there in
 full. In this order:
@@ -266,14 +267,16 @@ full. In this order:
    the intended result, each saying, from that person's side, what they do and what they get or notice.
    Only they can confirm the pain, and an invented Problem shows here. The After row claims only what
    the Manifest supports, and a made-up example is marked as one;
-3. what they want and what would make them turn the result down, with your guesses named as guesses;
+3. what they want and what would make them turn the result down, with each guess of yours named as one,
+   at a fact, a limit or an approval too;
 4. what else is theirs to confirm or veto, each with its reason in a few words: every change to what they asked for, any saved page or feature spec
    text and path to write or revise, what a rework or removal takes away from people or the spec,
    and in plain words every number, and every fixed rule, method or likeness, that a gate holds the work to.
 
-Then, in a few lines, what the work will consist of, any check or override that is not obvious, and each
-hole the review found that changed something they said or would notice. What the agent may revise and how
-the work is cut stay in the Manifest.
+Then, in a few lines, what the work will consist of, the debatable choices left to the agent, any check
+or override that is not obvious, each finding of the review that you rejected, with the reason, and each
+hole it found that touched something they said or would notice, with how it was settled. A review that
+found none is no proof that the Manifest is sound. How the work is cut stays in the Manifest.
 
 Wait for a yes, unless the caller is unattended or this is an amendment that leaves the Outcome as it
 was. Then emit the handoff (`<manifest-path>` is the absolute path you wrote):

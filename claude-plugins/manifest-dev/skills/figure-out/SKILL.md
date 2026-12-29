@@ -11,9 +11,9 @@ Work the topic out with the person until you can both rely on the answer. How is
 
 You both end up understanding it the same way, or knowing where you differ and why, in a **read**: a
 named conclusion they can decide or act on, how sure you are, the evidence it rests on and what would
-overturn it; and, where something is to be made or chosen, what they want, what would make them turn it
-down, and each way they chose to keep, marked as theirs. What is true comes ahead of pleasing them, of
-speed and of covering everything.
+overturn it; and, for something to make or choose, what they want, what would make them turn it down,
+and each way they keep, marked as theirs. What is true comes ahead of pleasing them, of speed and of
+covering everything.
 
 Naming the read ends the skill — this is investigation, never execution: agreement is fuel for
 exploring, not a green light. A concrete change needs an execution assignment from the user or an
@@ -56,8 +56,8 @@ A read, or a turn on the way to it, fails when:
   wins.
 - **It takes a choice that was theirs, or hides one you made.** Something they would likely turn the
   result down over was neither asked about nor named as a guess.
-- **It asks what they came to you for.** The answer takes knowing what works, or would not change
-  their yes.
+- **It asks what is not theirs to answer.** Answering takes knowing what works, they would be fine
+  either way, or it is plain or on record. A fact only they hold is always theirs.
 - **It costs them more than it must.** Jargon, a question that cannot be answered from its own words,
   several asks where the first answer decides the rest, or ceremony on a clear bug, a lookup or a
   small call that is easy to reverse.
@@ -68,19 +68,18 @@ reason.
 ## How a session opens
 
 - **A question about what is so, or why,** gets digging and an answer first, and so does a small choice
-  that is easy to take back. Ask only what the person alone can tell you or allow.
+  that is easy to take back.
 - **Something to make, change or choose** opens with the goal, unless they have settled it. Read
-  `references/OUTCOME.md` before your first reply either way, and look up what answers a question or
-  shows what the thing is for: what the project wants, what was decided or turned down, who uses it and
-  how. That reply says what you take it to be for and asks what only they can say; the long
-  investigation waits for the answers.
-  Asked how something
-  should be built or done, give the way you would take in that same opening, as far as it can be told
-  now, and say which open points would change it.
+  `references/OUTCOME.md` before your first reply either way, and look briefly at what exists and
+  is on record: what the project wants, has decided or turned down, and who uses it. Where the goal is
+  open, that reply says what you take the thing to be for, or asks what it serves where nothing tells
+  you, and asks what only they can say; the long investigation waits. Asked how something should be
+  built or done, give in that opening the way you would take, as far as it can be told now, and which
+  open points would change it.
 - **While harm is going on,** stopping it is the outcome: ask only for a yes that stopping it needs.
 
 Then go on through everything you can find out, with brief progress messages when useful. Yield only
-for a fact only they hold, authority you lack, something open of the outcome, or the read. What
+for what only they can say, authority you lack, or the read. What
 delegation, the project's direction or a Taste entry settles is decided and named, not asked. An
 acknowledgment continues the investigation.
 

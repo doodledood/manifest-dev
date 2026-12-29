@@ -4,8 +4,9 @@
 screenless, such as a command or email — its lasting plain-language feature spec lives in one
 plain-file home that helps readers with or without manifest-dev and survives after this work's own
 files are gone:
-- **`## Goal`** — what the page or feature is wanted for and what would get it turned down, in
-  whatever words pass the tests in `OUTCOME.md` for a goal saved to outlast the work.
+- **`## Goal`** — what the people it serves and the project want from it, what would make the person
+  turn it down, and what gives way when two of these pull apart, in any words that pass all the tests
+  in `OUTCOME.md` → *Hold every goal you write to these tests*.
 - **`## What must hold`** *(optional, concise)* — concrete standing user-observable promises
   tracing to authorized outcomes (never internal wiring, layout coordinates, unit-test mirrors, or
   agent-invented working bars).
@@ -50,7 +51,7 @@ Never save it as a North Star entry, a decision record or a project principle.
   authorized Outcome explicitly replaces or removes it.
 
 Apply it by kind of work:
-- **New page or feature, or a rework with no saved goal:** work out what it is for and agree its goal
+- **New page or feature, or a rework (a hill-climb is one) with no saved goal:** work out what it is for and agree its goal
   with the person before designing, as part of the skill's outcome conversation — never a second
   interview — and persist `## Goal`
   (plus any authorized `## What must hold` / `## Non-goals`) to its one home (or, in a plan or
@@ -64,7 +65,7 @@ Apply it by kind of work:
   carrying the exact text and path in the report otherwise; with nobody there and no trusted
   feature-goal delegation, write no saved goal file at all — carry the proposed goal as unconfirmed
   in the report and leave any existing unconfirmed file marked unconfirmed).
-- **Rework with a saved goal, a hill-climb included:** start from the saved spec (`## Goal`,
+- **Rework with a saved goal:** start from the saved spec (`## Goal`,
   `## What must hold`, `## Non-goals`) and ask only what `## Goal` leaves open, whether it still holds,
   or about a conflict with it; update `## What must hold` /
   `## Non-goals` in place for authorized changes without silently weakening surviving promises;
