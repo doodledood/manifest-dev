@@ -96,8 +96,8 @@ Hoped for. *Evidence* says how much of it was seen:
 
 ## Evidence
 Runs of 2026-12-29 on small made-up projects and on the real bug of the replay, one or two for each text
-and case, marked by readers who did not know which text made which. The table is in `verification/recipes/do.md` → *Evaluation design (a bug is
-fixed where it comes from)*.
+and case, marked by readers who did not know which text made which. The table is in
+`verification/recipes/do.md` → *Evaluation design (a bug is fixed where it comes from)*.
 
 - **The step before a fix showed no gain.** In the three cases made for it, a bug that is the third of its
   kind in `do`, in `figure-out` beside another topic, and in `define` beside a feature, every run on the
