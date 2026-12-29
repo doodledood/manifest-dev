@@ -230,7 +230,7 @@ def test_every_writer_of_private_mode_writes_the_private_notes_line() -> None:
     )
     assert "optional pointer line" not in setup
     assert (
-        "and the repository's private-notes line, and pruning an empty legacy directory"
+        "and the repository's private-notes line, and prunes an empty legacy folder, only on their yes"
         in setup
     )
     update = _read(CORE / "setup-project" / "references" / "UPDATE.md")
@@ -278,7 +278,7 @@ def test_entry_points_support_user_and_private_modes_and_respect_existing_mode()
         "references/PRIVATE_SURFACES.md",
         "Private per-repo update",
         "pending `legacy_store_dir/mode.md`",
-        "Unversioned existing repository with a person present",
+        "With a person there who has not said that they want shared files, ask once first",
         "scripts/repo-key.py",
     ):
         assert clause in setup, f"setup-project/SKILL.md lost {clause!r}"
@@ -332,9 +332,8 @@ def test_user_level_update_audits_drifted_wrappers_and_pointers() -> None:
         setup_text = _read(base / "setup-project" / "SKILL.md")
         setup_where = (base / "setup-project" / "SKILL.md").relative_to(ROOT)
         assert (
-            "audit existing `personal-<area>-principles` skills, their wrappers, and "
-            "`## Personal principles` pointers per `references/UPDATE.md` → "
-            "*User-level principles update*"
+            "`references/UPDATE.md` → *User-level principles update* to audit installed ones, "
+            "their wrappers and their `## Personal principles` pointers"
         ) in setup_text, f"{setup_where} narrowed --user audit to starter updates alone"
 
 

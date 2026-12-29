@@ -1,6 +1,6 @@
 # The update pass
 
-Step numbers here name the steps of `../SKILL.md` → *The run*.
+Step numbers here name the steps of `INSTALL.md`.
 
 On a project that already carries surfaces, the run is an update, and it aims for the setup this project needs now, judged against what the references describe, not only for what changed since the recorded version. Someone running this skill is asking whether their setup is sound, so a recorded version — even the newest — never ends the run on its own. Each offer names the need it serves today — a surface the project's work relies on, a check that already exists, a term in use — and an item with no such need is not a gap, however the references read. Surfaces grow with the work that needs them. It covers:
 

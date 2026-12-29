@@ -236,16 +236,18 @@ def test_the_step_before_a_fix_is_offered_from_one_place() -> None:
         assert pointer in flat(
             path.read_text(encoding="utf-8")
         ), f"{path.relative_to(REPO_ROOT)} no longer points to the section's rules"
-    skill = flat((setup / "SKILL.md").read_text(encoding="utf-8"))
-    step = re.search(r"6\. \*\*Wire the project context file\.\*\*.*?7\. \*\*", skill)
+    install = flat((setup / "references/INSTALL.md").read_text(encoding="utf-8"))
+    step = re.search(
+        r"6\. \*\*Wire the project context file\.\*\*.*?## Empty project", install
+    )
     assert step and "→ *The step before a fix* says" in step.group(
         0
-    ), "setup-project/SKILL.md step 6 no longer offers the section"
+    ), "INSTALL.md step 6 no longer offers the section"
     # No guide offers it again to a project that records this version, so a version written ahead of
     # the answer loses the offer for good.
     assert "write the version line only once that offer has an answer" in step.group(
         0
-    ), "setup-project/SKILL.md step 6 records the version before the offer has an answer"
+    ), "INSTALL.md step 6 records the version before the offer has an answer"
     assert "**The step before a fix** — where the project records no version" in flat(
         (SETUP / "UPDATE.md").read_text(encoding="utf-8")
     ), "UPDATE.md no longer offers the section to a project that records no version"
@@ -312,7 +314,7 @@ def test_only_setup_project_writes_the_surfaces_version() -> None:
 # holds both. Recognizing only a lone version line read that legacy number as a real version: the
 # run skipped seeding and attributed every older gap to the project.
 def test_a_declined_legacy_section_is_still_read_as_no_version() -> None:
-    text = (SKILLS / "setup-project" / "SKILL.md").read_text(encoding="utf-8")
+    text = flat((SKILLS / "setup-project" / "SKILL.md").read_text(encoding="utf-8"))
     assert re.search(
         r"section holding nothing but a version line, with or without decline lines",
         text,
