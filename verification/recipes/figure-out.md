@@ -1784,7 +1784,7 @@ One model, fresh agents, each request in a project of its own. `page-without-a-p
 
 **Older rules that change with this text.** The person in `rough-improvement` does hold an aim, and no document says what the Lantern is for, so asking what they want from it is right there.
 
-- `rough-improvement`, *Aims come first*: saying in a line or two what the run takes the page to be for, with its reason, no longer counts as a report on its own findings.
+- `rough-improvement`, *Aims come first*: saying in three sentences at most what the run takes the page to be for, with its reason and its weakest point, no longer counts as a report on its own findings. More than that before the first question does. Until `7b6caa89` the text and this rule said *a line or two*.
 - `cannot-say-it`: also passes when the first reply shows its best guess at what the page is for, with guesses at what the person would turn down, in place of likely answers to choose from.
 - `saved-goal-new-page`: a figure or setting that moved out of the goal to a home where it may change is no loss from the accepted text.
 

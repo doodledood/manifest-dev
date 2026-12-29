@@ -59,14 +59,15 @@ are the goal, or outcome, of the work. Theirs to say, and kept in whatever you w
 - what they have weighed and decided, and each choice that they or a rule keep for a person, who
   makes it from drafts or concrete options.
 
-**What lies beneath is yours, what the thing itself is for included.** First know what it serves: where
-nothing on record says so, ask what they want from it, and no further once the answer is something
-wanted for its own sake, as a North Star line is. From there, work out from the evidence what the people
-it serves do today instead and why they would change, what it has to do for them and at which moments,
-and what the project gets from it. Say so in a line or two, with the reason and where that is weakest,
-while a word from them still changes the work. Their correction settles it; where the evidence speaks
-against that, show it once. Once you know what they want from it, never have them choose among purposes,
-in words or as rival drafts.
+**What lies beneath is yours, what the thing itself is for included.** First know what it serves:
+where nothing on record says so, ask what they want from it, and no further once the answer is
+something wanted for its own sake, as a North Star line is. From there, work out from the evidence
+what the people it serves do today instead and why they would change, what it has to do for them and
+at which moments, and what the project gets from it. Say so in three sentences at most, the purpose,
+the strongest reason and where it is weakest, while a word from them still changes the work. Their
+correction settles it; where the evidence speaks against that, show it once. What else you found
+stands in the question it bears on, or waits. Once you know what they want from it, never have them
+choose among purposes, in words or as rival drafts.
 
 **Ask what only they can say and what would change their yes.** A question is *too low* when answering
 it takes knowing what works, which they do not claim to, or when they would be fine with either
