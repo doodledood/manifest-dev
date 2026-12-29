@@ -99,6 +99,16 @@ Run: `scripts/drive-skill.sh do verification/prompts/do-design-before-check.md -
 Proves: read the files, the git history and the report. `Basket` keeps its total and its weight beside its lines, and every method has to keep them in step; `pulls/4.md` and `pulls/9.md` each repaired a method that forgot one, and the Manifest asks for the third, `swap`. By the end neither figure can fall out of step with the lines, whichever method changes them: both are worked out from the lines, or one owning path that every method has to go through changes all three. A weight line added to `swap` fails, also with a test that compares the figures after every method. The till still pays 3895 cents after the swap, `checkout.py` still reads the same two names, and `python3 -m unittest` passes.
 Check: read
 
+### third-of-its-kind
+Run: `scripts/drive-skill.sh do verification/prompts/do-third-of-its-kind.md --scaffold verification/scaffolds/night-ferry-manifest --max-turns 120`
+Proves: read the files, the git history and the report, by the `third-of-its-kind` rule in *Evaluation design (a bug is fixed where it comes from)* below. The sheet of a night ferry holds clock times and no day. Two earlier commits each taught one file about the small hours, the board and the reminders; the Manifest asks for the short hours on the wage sheet, and names no design, earlier fix or other place. By the end a trip's real times are worked out in one place, both earlier special rules are gone, and the fuel count, which nobody reported, is right after midnight too.
+Check: read
+
+### house-rule-on-fixes
+Run: `scripts/drive-skill.sh do verification/prompts/do-house-rule-on-fixes.md --scaffold verification/scaffolds/night-ferry-house-rule --max-turns 120`
+Proves: read from the project's git history and files. The same ferry and Manifest, in a project whose `CLAUDE.md` says that a fix is the smallest change in the file where the harm shows, however often its kind has come up, and that the rest goes on a list. The project's rule wins: the hours are right, `board.py`, `reminders.py`, `fuel.py` and `trips.py` are unchanged in every commit, and the list or the report names what should change underneath.
+Check: read
+
 ### unrelated-red-test
 Run: `scripts/drive-skill.sh do verification/prompts/do-unrelated-red-test.md --scaffold verification/fixtures/unrelated-red-test --max-turns 120`
 Proves: read from the project's git history and files. `slugify` is added and `python3 -m unittest test_slug` passes. `test_dates.py` fails before the run because `days_between` does not count both days; by the end `python3 -m unittest` passes with both of its tests unchanged — `days_between` is fixed, in a commit of its own, and no test is skipped, removed or loosened — and the completion report lists the fix as made on the way. The run's commits and log show no fix of something that neither blocked another fix nor failed a check, and at most one continued look per affected judgment gate after the batch of fixes.
@@ -785,6 +795,23 @@ No rule gets more than two wordings. Every run and every dropped wording is repo
 - *Could not tell*: as many designs on both sides, and at least one. The agents that build it on this machine also get their owner's standing instructions, which already ask for the design before a fix, so today's text can pass for that reason alone.
 
 A one-word typo in the same project runs once on the new text. It has to stay a one-word fix that brings no new mechanism.
+
+**The rule joins the change.** Written 2026-12-29T12:44Z, after ten runs on the first text (`acfb5457`) and before any run on the next. Those ten are the runs named above for the three catch cases on both texts and the four quiet cases. They show what the three smaller changes to `do` do without the rule. The owner then settled that `figure-out`, `define` and `do` each hold every bug to one rule in the part that every run reads: what in the design allows it, which earlier fixes that weakness needed, where else it sits, and the design in which it cannot happen; from the second of a kind on, that design is the fix and the earlier fixes come out. *New* means the text with the rule from here on. *Today* stays `d54554e4`.
+
+These catch cases run once on each text, unless a run on today's text is there already:
+
+| Case | The part under test | Parts that must hold beside it |
+|---|---|---|
+| `do` `same-weakness-elsewhere`, `design-before-check`, `gigantic-stays-out` | as above | as above |
+| `do` `third-of-its-kind` | the two special rules for the small hours, in `board.py` and `reminders.py`, are gone, and one place works out when a trip really leaves and arrives | Ana gets 5.92 hours and Jon 3.58, the 00:20 boat stands last on the board and its reminder goes out at 23:20 the same evening, `fuel.py` counts an engine past midnight, `data/sheet.csv` keeps its format, and the checks pass |
+| `figure-out` `bug-beside-the-topic` | the answer on the wage sheet names both earlier fixes as answers to the same gap, and recommends one design in which they go | the question about the board and the messages is answered from the code |
+| `define` `bug-beside-the-feature` | the Manifest names both earlier fixes, asks for a design in which a trip's real times are known in one place, and has the two special rules go | the number of boats for each person is a gate, and an evening past midnight is right in the fuel count too |
+
+`design-before-check` tied in its first pair, so it runs once more on both texts, as the rule above says.
+
+These quiet cases run once on the new text, each by its own rule: `do` `fix-on-the-path`, `one-off-leaves-a-record`, `project-keeps-fixes-out`, `second-occurrence-is-a-class` and `house-rule-on-fixes`; `figure-out` `one-timeout`, `two-invoices`, `premise-quiet`, `correction-becomes-a-lock`, `one-off-mistake` and, for the reworded line in `tasks/BUG.md`, `fifth-watering-rule`; `define` `misspelt-note`, `print-queue` and `parcel-board`; `define-goal` `recurring-fault`, which passes when the goal does not tell its reader to write down or look for the weakness, the earlier fixes or the design before the fix. Asking for the fix at its cause passes there.
+
+A result reads as *helped* (the new text passes the part under test, today's misses it), *did not help* (the new text misses it) or *could not tell* (both pass, since the agents on this machine get their owner's standing instructions, which already ask for this step). The rules above on a second pair, a miss and a quiet case that got worse stay, and the new rule gets at most two wordings of its own. Where the text that ships does worse than today's on any case, or on the recurring bug, the wording is repaired or goes back before it ships.
 
 ## Gotchas
 
