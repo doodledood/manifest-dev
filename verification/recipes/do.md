@@ -862,7 +862,7 @@ No case is worse on the final text than on today's. The two runs that had been s
 
 **The one-word typo** in the same project stayed one word in one file on both texts with the rule: 135 s and 128 s.
 
-**What this cannot say.** Every number is one or two runs, on small made-up projects apart from the recurring bug. Whether `figure-out`, `define` and `do` in a row turn a recurring bug into a redesign is not tried. The agents on this machine get their owner's instructions and this repository's context file, and both ask for the design before a fix; what the rule does for somebody without them is not measured. Whether a project has fewer problems over time, which is what the rule is for, no run here can show.
+**What this cannot say.** Every number is one or two runs, on small made-up projects apart from the recurring bug. Whether `figure-out`, `define` and `do` in a row turn a recurring bug into a redesign is not tried. The agents on this machine get their owner's instructions and this repository's context file, and both ask for the design before a fix; what the rule does for somebody without them is not measured. The rule is for fewer bugs and a more stable system over time, and no single run can show that. These runs show only whether a run finds the design and builds it, so *helped*, *did not help* and *could not tell* speak of that alone.
 
 ## Gotchas
 

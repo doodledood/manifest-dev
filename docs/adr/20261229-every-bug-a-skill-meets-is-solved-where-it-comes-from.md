@@ -14,7 +14,8 @@ The user, for these rulings:
 - What the rule asks: the step before a fix, the design and the earlier fixes out from the second of a kind
   on, a check only for what no design can hold, and a small fix for a true one-off.
 - The rule is not left to setup, and what setup offers stays as it is.
-- What it is for: a project makes fewer problems for itself over time.
+- What it is for: a project makes fewer problems for itself over time. Its worth shows later, in fewer bugs
+  and a more stable system, and not in the run that makes the fix.
 
 An agent under the user's delegation for this change, with no review, for the rest: the words and where in
 that part they stand, what happens when the design is too large or is somebody's choice, and the one line
@@ -93,8 +94,8 @@ Hoped for. *Evidence* says how much of it was seen:
 ### Negative
 - Every run of the three skills reads it, also when it meets no bug: about 180 words in `figure-out`, 210
   in `define` and 250 in `do`.
-- Work on a repeated bug costs more. On the real one below, the two builds with the rule used about a
-  quarter and more than half more tokens than the builds beside them, for the same kind of fix.
+- Work on a repeated bug costs more in the run that fixes it. On the real one below, the two builds with
+  the rule used about a quarter and more than half more tokens than the builds beside them.
 - The fix of a repeated bug grows, and so does its review.
 - Three copies have to change together. The test below fails when a shared clause is lost in one.
 
@@ -103,7 +104,11 @@ Runs of 2026-12-29 on small made-up projects and on the real bug of the replay, 
 and case, marked by readers who did not know which text made which. The table is in
 `verification/recipes/do.md` → *Evaluation design (a bug is fixed where it comes from)*.
 
-- **The step before a fix showed no gain.** In the three cases made for it, a bug that is the third of its
+These runs can show one thing: whether a run does what the rule asks, which is to find the design and build
+it. They cannot show what that saves afterwards. So a tie here is no ground for taking the rule out, and a
+miss asks for a better way to reach the design.
+
+- **The step before a fix changed no result.** In the three cases made for it, a bug that is the third of its
   kind in `do`, in `figure-out` beside another topic, and in `define` beside a feature, every run on the
   text before it passed too. The agents on that machine get instructions from their owner that already ask
   for the step, so a tie cannot tell what the rule does for somebody without them.
@@ -119,7 +124,8 @@ and case, marked by readers who did not know which text made which. The table is
   and the rule's first wording, still repaired a second place that nobody had reported, which their reader
   calls a close call. With *how, or how far,* the run left it alone and reported it.
 
-The rule stands on the user's ruling, and not on these runs. They also weaken the replay's hint that the
+The rule stands on the user's ruling, and not on these runs. The miss on the real bug still counts: where
+the design is not built, there is nothing to save later. The runs also weaken the replay's hint that the
 place decides: the agents' own always-read instructions held the step in all four builds of the real bug,
 and none of them changed the design.
 
