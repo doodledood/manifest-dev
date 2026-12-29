@@ -749,8 +749,10 @@ def test_all_four_review_skills_bind_principles_and_report_touched_lines() -> No
             "after the findings (or after the clean-artifact statement when there are none)",
         ),
         (
-            SKILLS / "review-writing" / "SKILL.md",
-            _codex_skill("manifest-dev", "review-writing", "SKILL.md"),
+            SKILLS / "review-writing" / "references" / "BINDING_LINES.md",
+            _codex_skill(
+                "manifest-dev", "review-writing", "references", "BINDING_LINES.md"
+            ),
             "../setup-project/references/PRINCIPLES_SKILLS.md",
             "finding at HIGH, or CRITICAL by consequence",
             "A yield holds only where evidence beyond the draft's or its author's say-so shows its condition.",
@@ -764,10 +766,13 @@ def test_all_four_review_skills_bind_principles_and_report_touched_lines() -> No
             / "manifest-dev-tools"
             / "skills"
             / "review-prompt"
-            / "SKILL.md",
-            _codex_skill("manifest-dev-tools", "review-prompt", "SKILL.md"),
+            / "references"
+            / "BINDING_LINES.md",
+            _codex_skill(
+                "manifest-dev-tools", "review-prompt", "references", "BINDING_LINES.md"
+            ),
             None,
-            "finding at High on the scale below",
+            "finding at High on the review's scale",
             "A yield holds only where evidence beyond the prompt's or its author's say-so shows its condition.",
             "and no shape satisfies both, report the trade-off naming both lines rather than silently treating one as yielded or silently failing one.",
             "not judgeable (the prompt cannot show this line either way)",

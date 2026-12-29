@@ -21,7 +21,7 @@ import pytest
 from tests.prose import flat, section
 from tests.test_shared_blocks import BLOCKS
 
-SKILLS = Path(__file__).resolve().parent.parent / "claude-plugins/manifest-dev/skills"
+PLUGINS = Path(__file__).resolve().parent.parent / "claude-plugins"
 
 # The shared blocks that every run of the skill needs, so that its SKILL.md carries them.
 EVERY_RUN: dict[str, set[str]] = {
@@ -34,6 +34,12 @@ EVERY_RUN: dict[str, set[str]] = {
     "next-ticket": set(),
     "orchestrate": set(),
     "review-design": set(),
+    "review-pr": {"direction-review"},
+    "review-pr-holistic": set(),
+    "review-pr-thread-verify": set(),
+    "review-prompt": set(),
+    "review-writing": set(),
+    "babysit-pr": set(),
     "run-ticket": set(),
     "ticket-up": set(),
 }
@@ -46,6 +52,7 @@ LOADS = {
     "next-ticket": "What loads",
     "orchestrate": "What loads",
     "review-design": "What loads",
+    "review-pr": "What loads",
     "run-ticket": "What loads",
     "ticket-up": "What loads",
 }
@@ -54,7 +61,8 @@ READ_WITH_ANOTHER = {"references/PRODUCT_KNOWLEDGE.md"}
 
 
 def _core(skill: str) -> str:
-    return (SKILLS / skill / "SKILL.md").read_text(encoding="utf-8")
+    (path,) = PLUGINS.glob(f"manifest-dev*/skills/{skill}/SKILL.md")
+    return path.read_text(encoding="utf-8")
 
 
 @pytest.mark.parametrize("skill", sorted(EVERY_RUN))

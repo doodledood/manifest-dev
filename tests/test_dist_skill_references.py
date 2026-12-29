@@ -987,9 +987,10 @@ def test_review_pr_required_inspections_keep_context_choice() -> None:
         ROOT / "claude-plugins/manifest-dev-tools/skills",
         DIST / "codex/plugins/manifest-dev-tools/skills",
     ):
-        text = (root / "review-pr/SKILL.md").read_text(encoding="utf-8")
+        text = flat((root / "review-pr/SKILL.md").read_text(encoding="utf-8"))
+        earlier = (root / "review-pr/references/EARLIER_REVIEW.md").read_text("utf-8")
         consolidation = text.split("**Holistic coherence pass.**", 1)[1].split(
-            "**Judgment pass", 1
+            "**Voice.**", 1
         )[0]
         assert "Invoke the `review-pr-holistic` skill" in consolidation
         assert "After every required inspection has returned" in consolidation
@@ -997,7 +998,7 @@ def test_review_pr_required_inspections_keep_context_choice() -> None:
         assert "related work may share a context" in text
         assert "Honor an explicit request for independent review" in text
         assert "report the context actually used" in text
-        assert "invoke the `review-pr-thread-verify` skill" in text
+        assert "invoke the `review-pr-thread-verify` skill" in earlier
         # How the fleet is grouped is the run's; see
         # docs/adr/20261211-review-prompts-state-outcomes-and-the-model-chooses-how.md.
         assert "Activate the `review-code` skill against the review range" in text

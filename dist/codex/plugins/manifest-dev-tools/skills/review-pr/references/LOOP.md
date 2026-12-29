@@ -1,6 +1,6 @@
 # --loop mode
 
-`--loop` schedules the SKILL.md one-shot pass. Run a full pass immediately, bypassing
+`--loop` schedules the pass in `SKILL.md`. Run a full pass immediately, bypassing
 interactive approval prompts. Then wait for PR activity and repeat as needed.
 
 ## Completed-pass checkpoint
@@ -10,13 +10,13 @@ and relevant gate evidence in this invocation's continuation checkpoints, includ
 passes that post nothing. This records work done, not a public GitHub review. An
 interrupted or BLOCKED evaluation does not establish completed verification for
 its scope. Preserve unresolved findings and gate results alongside the checkpoint, plus the judgment
-assessment and dispositions described in SKILL.md's **Judgment continuation**. Thread resolution
+assessment and dispositions described in `EARLIER_REVIEW.md` → *Judgment continuation*. Thread resolution
 does not erase a retained recommendation.
 
 On every wake, refresh head, comments, threads, checks, and other relevant evidence
 from GitHub. After thread advancement, skip a previously completed code review when
 its head and relevant inputs have not changed; otherwise review the range
-`SKILL.md` → *Review range* sets from the checkpoint's head. Manifest gates with
+`EARLIER_REVIEW.md` → *Review range* sets from the checkpoint's head. Manifest gates with
 FAIL/BLOCKED or changed evidence still need evaluation; an unchanged head alone
 cannot settle them.
 

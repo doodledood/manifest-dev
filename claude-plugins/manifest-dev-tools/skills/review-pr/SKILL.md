@@ -5,7 +5,20 @@ argument-hint: '[pr-url] [--manifest <path>] [--bundle <urls>] [--loop]'
 user-invocable: true
 ---
 
-High-signal autonomous PR review posted under your account. A review you'd put your name on — precision over coverage.
+Review one pull request under the user's account as a careful colleague would: every comment is one they
+would put their name on. Precision over coverage. How the inspections are organized is yours.
+
+## What fails a review
+
+- **The change would hurt the project or its people and the pass says nothing,** or calls a change clean
+  while an inspection it needed was blocked, a failure stands or a material uncertainty remains.
+- **A comment wastes the author's attention:** it is wrong, already covered on this pull request, outside
+  the reviewed range, two comments for one concern, or a preference.
+- **A thread of ours is left behind:** answered and still open, resolved without a fix and forgotten, or
+  argued twice.
+- **It acts beyond the user's word:** see *Limits on every GitHub write*.
+- **The operator cannot tell** what to decide, what was checked, what was blocked, or which actions are
+  proposed and which were taken.
 
 **The project's direction.** What the project's people set down outranks this skill's defaults:
 context-file rules, the principles skills it points to, decision records, the North Star, and any
@@ -44,61 +57,110 @@ shared Tickets, Slack, or status pages — enforces only repository-committed di
 cites personal principles, private per-repo surfaces, or local home-directory paths in any form;
 state technical reasoning directly in plain prose instead.
 
-**Inputs.** `pr-url` from the argument or the current branch's upstream PR. `--manifest <path>` switches to **manifest mode** (never auto-discovered from folders): load `references/MANIFEST_MODE.md` to verify the Manifest contract (`OUTCOME`, `INV-*`, `AC-*`) directly; without `--manifest`, never read that reference. `--bundle <urls>` and PR-description links (`Depends on #N`, `Stack:`, `Co-changes:`, GitHub PR URLs) supply cross-PR context. Ground every pass in live GitHub state (PR head SHA, prior reviews/comments/replies, open threads, commits, description, linked PRs) and the checkout before deciding.
+## Limits on every GitHub write
 
-**Review organization.** Run the required inspections in this session or delegate them to separate contexts when useful; related work may share a context. Honor an explicit request for independent review, and report the context actually used rather than claiming independence that did not happen.
+- **Advice only.** In an advice-only assignment, every GitHub write below, in the references and under
+  `--loop` too, becomes a proposed action in the local summary, with GitHub left untouched. Review
+  approval, passing checks and permission to publish or merge are distinct.
+- **Approval is the user's.** Submit `approve` only on their explicit confirmation, never in CI or a
+  non-interactive context. Never submit `request_changes`.
+- **Self-marking.** Because comments post under the user's account, stamp every posted body (new findings, thread replies, summary header, approval body, manifest-mode PASS/FAIL) with the exact trailing hidden marker `<!-- manifest-dev:review-pr -->` (extended with criterion id in manifest mode, and `<!-- manifest-dev:review-pr judgment -->` for judgment findings). This marker — never account authorship — identifies comments and threads we authored or replied to; leave unmarked comments untouched as human.
+- **Only what the repository commits.** Pass to every inspection, and post, only repository-committed
+  project direction and principles — never user-level `personal-<area>-principles`, personal/local
+  context files, or private per-repo surfaces, even when reviewing the author's own PR.
 
-**Self-marking.** Because comments post under the user's account, stamp every posted body (new findings, thread replies, summary header, approval body, manifest-mode PASS/FAIL) with the exact trailing hidden marker `<!-- manifest-dev:review-pr -->` (extended with criterion id in manifest mode, and `<!-- manifest-dev:review-pr judgment -->` for judgment findings). This marker — never account authorship — identifies comments and threads we authored or replied to; leave unmarked comments untouched as human.
+## What loads
 
-## One-Shot Pass
+Read each reference when its condition comes to hold, before you act on it, and none before; after a
+compaction, read again the ones you still work by.
 
-In an advice-only assignment, every GitHub write below (including in references and `--loop`) becomes a proposed action in the local summary with GitHub left untouched. Review approval, passing checks, and permission to publish or merge are distinct.
+| Reference | Loads when |
+|---|---|
+| `references/EARLIER_REVIEW.md` | the pull request carries a comment, reply or review with our marker, or this is a `--loop` wake: the range to review, thread dispositions, and our earlier judgment |
+| `references/MANIFEST_MODE.md` | `--manifest <path>` is given; the Manifest is never auto-discovered from folders, and without the flag this file is never read |
+| `references/LOOP.md` | `--loop` is given |
 
-Each pass owes three outcomes within caller authority:
-- **Existing threads:** every thread in *Per-Thread Verification* gets a supported disposition — reply where needed, resolve terminal threads, reopen resolved concerns that still stand, and leave pending threads open.
-- **Change assessment:** verify the Manifest contract (`references/MANIFEST_MODE.md`) under `--manifest`, else run the reviewer fleet across the review range; run the judgment pass in both modes under *Judgment continuation*.
-- **Outcomes:** post surviving new findings in one batched `comment` review, post replies on their existing threads, and finish with the local *Cycle summary* (distinguishing proposed from confirmed actions).
+## The pass
 
-**An invocation always verifies the change.** A fresh explicit invocation reviews the current head even when already reviewed (on the full PR diff, letting pruning keep only genuinely new concerns); only a `--loop` wake after its first pass skips an unchanged head (`references/LOOP.md`).
+**Inputs.** The PR from the argument, else the current branch's upstream PR. `--bundle <urls>` and links
+in the PR description (`Depends on #N`, `Stack:`, `Co-changes:`, GitHub PR URLs) supply cross-PR context.
+Ground every pass in live GitHub state (PR head SHA, prior reviews, comments and replies, open threads,
+commits, description, linked PRs) and in the checkout before deciding.
 
-**Review range.** The lower bound is the head our latest prior review on this PR recorded in GitHub state; on a `--loop` wake after the invocation's first pass, it is the head of that invocation's latest checkpoint instead. Review `lower-bound..current-head` when the current head has moved past the bound and still descends from it. Otherwise review the full PR diff: with no prior review, at an unchanged head on a fresh invocation, and when a rebase or force-push left a head that no longer descends from the bound, since that range no longer describes the PR's change. When the base branch was merged into the head since the bound, `lower-bound..current-head` also carries the base's commits as if they were the PR's: review what the PR's own diff, from its merge base to its head, gained since the bound — its diff now against its diff at the bound — or the full PR diff where that comparison is unclear.
+**An invocation always verifies the change.** A fresh explicit invocation reviews the current head even
+when it was already reviewed, keeping only the concerns that are new; only a `--loop` wake after its first
+pass skips an unchanged head. The review range is the full PR diff, unless we have been on this pull
+request before.
 
-## Per-Thread Verification
+**Review organization.** Run the required inspections in this session or delegate them to separate
+contexts when useful; related work may share a context. Honor an explicit request for independent review,
+and report the context actually used rather than claiming independence that did not happen. Give each
+inspection the binding requirements, explicit exclusions and permission limits, and not the author's
+preferences: the author's explanation or success report does not establish correct behavior.
 
-Verify every unresolved thread we authored or replied to, and every thread opened by our finding that someone other than this account resolved — a resolution says nothing about whether the concern is gone, so verify it like a reply. Also revisit a thread we resolved when a change or new evidence calls our disposition into question. An unchanged fix stays settled. A resolved thread in scope is verified once per invocation: on a `--loop` wake, only when a reply, a commit touching its range, or a new resolution arrived after the checkpoint that recorded its disposition. Recover resolved judgment-marked threads via *Judgment continuation* instead.
+**What the change is judged by.** Without a Manifest: does it fulfill its stated purpose and applicable
+obligations, without demonstrated defects or material quality costs in its supported use and expected
+maintenance? Pass those claims to each inspection. Under `--manifest`, the Manifest's current claims and
+required policies take their place. Grades describe evidence; they do not set the acceptance condition.
+Publication takes Medium and above unless the invocation names another acceptance or publication policy
+(including Low); pass both, separately, to inspection and consolidation. A finding omitted from
+publication does not thereby become resolved or cease to count against acceptance.
 
-For each thread, invoke the `review-pr-thread-verify` skill with the original finding (anchor, body, head SHA, concern), whether the thread is resolved and by whom, author replies since our last message and our prior replies, current code and touching commits, full PR history, linked-PR context (up to 5: diff, description, top-level conversation), relevant project direction/prior recommendation for judgment threads, and *Voice* below. Preserve returned judgment assessments in the cycle summary even after resolution, and act on the returned disposition:
+**Reviewer fleet.** In manifest mode, verify the Manifest's contract per `references/MANIFEST_MODE.md`
+across the reviewed range. Otherwise:
 
-| Disposition | Unresolved thread | Resolved thread in scope |
-|---|---|---|
-| `addressed-by-fix` | Resolve it, posting the reply only if one was drafted. | Leave it resolved, posting the reply only if one was drafted. |
-| `addressed-by-valid-reply` | Post the concession, then resolve. | Post the concession; leave it resolved. |
-| `false-positive-or-stale` | Post the correction, then resolve. | Post the correction; leave it resolved. |
-| `needs-our-pushback` | Post the reply; keep it pending. | Reopen it, post the reply; keep it pending. |
-| `still-pending` | Leave it open; post nothing. | Someone resolved it again after our pushback, with no fix or reply since: leave it resolved and post nothing, since our argument is already on the thread. Its concern still stands: carry it into the cycle summary and count it against acceptance. |
+- Activate the `review-code` skill against the review range, and say so when the PR description, commits
+  or linked issues show that the range fixes a defect, so that its defect-repair standard applies.
+- Prompts, skills or agents change: add `review-prompt`, and `review-code` with `focus=change-intent`.
+- Something a person sees and judges changes — a screen, page, rendered email or slide, not Markdown prose
+  or prompts: add `review-design`, rendered at the head commit in a scratch worktree or matching checkout.
+  Open static files; run the project's documented preview or build only for a PR whose branch lives in this
+  repository or one the caller explicitly trusts, in an environment holding no credentials or tokens. If no
+  render is reachable, report that scope BLOCKED naming what enables it.
 
-Post a drafted reply only when, read fresh just before posting, our latest message on that thread does not already say it — a pass stopped after replying and before resolving, or another invocation, may have posted it — then take the row's remaining step.
+**Judgment pass (project consequences).** In both modes, before consolidation. Activate the
+`review-pr-judgment` skill as its own assessment with repository-committed project direction, decisions and
+area principles (with sources, authority and material gaps), PR description and conversation, linked-PR
+context, the full PR-head diff (`base..head`), and any earlier judgment and its dispositions.
 
-**Caller policy.** In no-manifest mode, assess whether the change fulfills its stated purpose and applicable obligations without demonstrated defects or material quality costs in its supported use and expected maintenance. Pass those claims to each inspection. Grades describe evidence rather than setting the default acceptance condition; publication selects Medium+ findings by default unless the invocation specifies another acceptance or publication policy (including Low — pass both separately to inspection and consolidation). Manifest mode uses the Manifest's current claims and required policies instead. A finding omitted from publication does not thereby become resolved or cease to count against acceptance.
+**Holistic coherence pass.** After every required inspection has returned, collect their findings, regrade
+correctness or safety failures and broken binding promises received as Low from their evidence, and only
+then filter, by the caller's publication policy alone, keeping area and severity. Invoke the
+`review-pr-holistic` skill with those findings, caller policy, PR history, linked-PR context (diff,
+description, top-level conversation; no inline review comments), the reviewed range, the judgment pass's
+assessment and findings (exempt from severity filtering and from the reviewed range), any truncation notes,
+and *Voice*. Keep BLOCKED verdicts and their missing evidence or authority in the cycle summary;
+consolidation cannot turn an incomplete evaluation into a clean result, and pruning a comment never erases
+a retained recommendation.
 
-**Reviewer fleet.** In no-manifest mode: Activate the `review-code` skill against the review range (passing defect-fix context whenever the PR description, commits, or linked issues show the range fixes a defect so `review-code` applies its defect-repair standard alongside repository principles, saved feature specs, context-file rules, bugs, state machines, contracts, type holes, intent, and general soundness). Add `review-prompt` (with `review-code` `focus=change-intent`) when prompts, skills, or agents change. Add `review-design` when the range changes something a person sees and judges (a screen, page, rendered email, or slide — not Markdown prose or prompts), rendered at the head commit in a scratch worktree or matching checkout: open static files, or run the project's documented preview/build only for a PR whose branch lives in this repository or one the caller explicitly trusts, in an environment holding no credentials or tokens; if no render is reachable, report that scope BLOCKED naming what enables it. In manifest mode, verify the Manifest's contract per `references/MANIFEST_MODE.md` across the reviewed range.
-
-**Evidence and scope.** Keep each inspection focused on its standard. Pass binding requirements, explicit exclusions, and permission limits (not author preferences) alongside the code and evidence, and pass only repository-committed project direction and principles — never user-level `personal-<area>-principles`, personal/local context files, or private per-repo surfaces, even when reviewing the author's own PR. The author's explanation or success report does not establish correct behavior.
-
-**Holistic coherence pass.** After every required inspection has returned, collect their findings, regrade correctness or safety failures and broken binding promises received as Low from their evidence before filtering, and filter only by the caller's publication policy (retaining Low when requested, keeping area/category and severity). Invoke the `review-pr-holistic` skill with those findings, caller policy, PR history, linked-PR context (diff, description, top-level conversation; no inline review comments), the reviewed range, the judgment pass's assessment and findings (exempt from severity filtering and reviewed-range bounding), any truncation notes, and *Voice*. Keep BLOCKED verdicts and their missing evidence or authority in the cycle summary; consolidation cannot turn an incomplete evaluation into a clean result, and pruning a comment never erases a retained recommendation.
-
-**Judgment pass (project consequences).** Runs in both modes before consolidation (manifest mode wires via `references/MANIFEST_MODE.md`). Activate the `review-pr-judgment` skill as its own assessment with repository-committed project direction, decisions, and area principles (with sources, authority, and material gaps; never personal principles or private surfaces), PR description and conversation, linked-PR context, the full PR-head diff (`base..head`), and recovered prior judgment and dispositions.
-
-**Judgment continuation.** Recover prior judgment findings, replies, and settled decisions from durable GitHub state (including resolved judgment-marked threads). Reassess material changes and unassessed concerns against the whole PR without repeating unchanged supported assessments or settled disagreements; continue an existing root on its thread on new signal, opening a new comment only for a distinct root. Keep recommendation, grounds, limits, and thread disposition in the checkpoint so silence or resolution never becomes inferred endorsement.
-
-**Voice.** Write direct, concrete comments carrying one thought each: state the problem, cite `file:line` inline (with a short code excerpt when load-bearing), and suggest the fix. Use plain prose for a single point; reserve headers or bullets for genuinely parallel items. Keep posted bodies, headers, and replies free of severity badges, emoji, rhetorical em-dash flourishes, hedges ("I think", "Perhaps"), filler openers, meta-references ("above"), and AI footers.
+**Voice.** Direct, concrete comments carrying one thought each: state the problem, cite `file:line` inline
+(with a short code excerpt when load-bearing), and suggest the fix. Plain prose for a single point; headers
+or bullets only for genuinely parallel items. Posted bodies, headers and replies carry no severity badges,
+emoji, rhetorical em-dash flourishes, hedges ("I think", "Perhaps"), filler openers, meta-references
+("above") or AI footers.
 
 Target voice: *"Empty input skips the null check — `if (input?.value)` at `parser.ts:42` short-circuits before the parse at `parser.ts:47`, so `{}` reaches `parse()` without the guard. Tighten to `if (input?.value != null)`, or move the `parse()` call inside the existing branch."*
 
-**Posting.** Submit all surviving comments from `review-pr-holistic` in one atomic `comment` review. Just before submitting, re-read the PR's comments carrying our marker and drop any comment whose concern one posted since this pass read the PR already raises, so a second invocation running on the same PR at once does not post the same findings twice; name the drops in the cycle summary. In CI or non-interactive contexts, post without waiting for approval.
+**Posting.** Submit all comments that survive `review-pr-holistic` in one atomic `comment` review, in CI and
+non-interactive contexts too, without waiting for approval. Just before submitting, re-read the PR's
+comments carrying our marker and drop any comment whose concern one posted since this pass read the PR
+already raises, so a second invocation running on the same PR at once does not post the same findings
+twice; name the drops in the cycle summary.
 
-**Zero comments to post.** Report implementation clean only when required assessments support acceptance, no supported failure or material verification uncertainty remains, no required inspection was BLOCKED, and all our defect threads reached terminal disposition; a holistic prune needs an evidenced disposition, and a publication filter alone cannot clear a failure. Report pending judgment discussion and settled advisory disagreements separately from implementation acceptance (neither changes implementation acceptance, nor counts as unqualified endorsement). Only after clean acceptance in interactive sessions, offer approval showing any retained adverse judgment or material limit — or with none, ask `"Looks good to me. Post as approval on the PR?"`. Submit `approve` (preserving any stated reservation) only on explicit confirmation; decline leaves GitHub untouched. In CI or non-interactive contexts, take no approval action. Never submit `request_changes`, repost an unchanged pruned finding, or relax deduplication to force output; advance existing threads even when the code range is empty.
+**Zero comments to post.** Report implementation clean only when required assessments support acceptance, no
+supported failure or material verification uncertainty remains, no required inspection was BLOCKED, and all
+our defect threads reached terminal disposition; a holistic prune needs an evidenced disposition, and a
+publication filter alone cannot clear a failure. Report pending judgment discussion and settled advisory
+disagreements separately: neither changes implementation acceptance, nor counts as unqualified endorsement.
+Only after clean acceptance in an interactive session, offer approval showing any retained adverse judgment
+or material limit — or with none, ask `"Looks good to me. Post as approval on the PR?"` — and keep a stated
+reservation in the approval's body. A decline leaves GitHub untouched. Never repost an unchanged pruned
+finding or relax deduplication to force output.
 
-**Cycle summary.** End every pass with an operator-only summary (never pasted into PR bodies, replies, or approvals). Lead with what the operator must decide or act on: the judgment recommendation, implementation acceptance or blocking findings/missing evidence, and any approval question. Follow concisely with the judgment pass outcome (grounds, limits, settled disagreements, fresh vs carried forward), review context and reviewed range/head (on a same-head re-review, splitting newly surfaced findings from already-covered drops), per-thread dispositions, fleet/manifest results (with BLOCKED missing evidence/authority), holistic prunes/merges/truncations, and concrete PR actions taken.
-
-**`--loop`.** Load `references/LOOP.md`.
+**Cycle summary.** End every pass with an operator-only summary, never pasted into PR bodies, replies or
+approvals. Lead with what the operator must decide or act on: the judgment recommendation, implementation
+acceptance or blocking findings and missing evidence, and any approval question. Then, concisely: the
+judgment's grounds, limits, settled disagreements and what is fresh or carried forward; the review context
+and the reviewed range and head (on a same-head re-review, newly surfaced findings apart from
+already-covered drops); per-thread dispositions; fleet or manifest results; holistic prunes, merges and
+truncations; and the PR actions, proposed apart from confirmed.

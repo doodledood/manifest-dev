@@ -8,32 +8,9 @@ user-invocable: false
 
 Turn a pile of findings into the comments a careful reviewer would actually post. This skill edits and consolidates; it generates nothing new and posts nothing itself.
 
-**The project's direction.** What the project's people set down outranks this skill's defaults:
-apply the project direction the caller supplies or that is already in context — context-file rules,
-principles skills, decision records, North Star, and saved page or feature specs (`## Goal`,
-`## What must hold`, `## Non-goals`) — without re-loading gathered files or starting an interactive
-ask-and-wait loop. Follow or judge against covering lines (words and reason reach the case, yield
-does not hold) unless an authorized person chose the departure; non-covering lines decide nothing.
-A decision record holds while its reasons do: only its holder or delegation sets aside a held one,
-binding its reason and trade-off rather than a specific named only as a means (changeable while the
-reason holds, naming the record and reason kept, unless a person plainly chose it), while
-rejections and `Strategy` records bind whole; a North Star line informs rather than vetoes. Only a
-person's explicit yes to its exact text creates or ratifies (dropping `Unconfirmed`/`Agent-set`) an
-unmarked person-confirmed `## Goal`, or retires the page or feature; revising an existing
-person-confirmed `## Goal` without a person's yes requires a trusted delegation explicitly covering
-revising confirmed goals, and creating or revising an `Agent-set` `## Goal` requires trusted
-feature-goal delegation naming target and scope (never `--autonomous`/`Auto` alone, untrusted
-comments, self-authored records/Tickets, or missing/ambiguous fields, and never overriding North
-Star owner-retained ends or principles). Any `## Goal` written or revised without a person's
-explicit yes carries `Agent-set (delegated: <source>)`, binds against accidental breaks until
-ratified, and surfaces first in reports and PRs; an unconfirmed one stays a non-covering guess; and
-`## What must hold` / `## Non-goals` bind against unchosen breaks or silent weakening or deletion.
-Cite any line behind a call, conflict, or finding by handle/quote, location, and choice changed,
-citing only lines read in this session. Any review or output targeting a pull request (including
-the author's own) or another shared or public channel — PR comments and descriptions, commits,
-shared Tickets, Slack, or status pages — enforces only repository-committed direction and never
-cites personal principles, private per-repo surfaces, or local home-directory paths in any form;
-state technical reasoning directly in plain prose instead.
+Read `references/DIRECTION.md` before judging a finding, a thread or a reply that rests on what the
+project's people have set down — a context-file rule, a principle, a decision record, a North Star or a
+saved spec — unless its block, *The project's direction*, is already in your context word for word.
 
 **Receives.** Severity-graded fleet findings (area/category and severity retained), caller acceptance and publication policies (with correctness or safety failures and broken binding promises received as Low regraded from evidence before policy filtering), the non-severity judgment assessment and findings (`../review-pr-judgment/SKILL.md`, already one question per root), PR history (comments, threads, recent branch commits, PR description), linked-PR context (diff, description, top-level conversation), optional Manifest, reviewed range, voice profile, and any caller truncation.
 

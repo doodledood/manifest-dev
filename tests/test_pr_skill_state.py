@@ -61,7 +61,7 @@ def test_review_range_has_one_owner_with_the_descent_check() -> None:
     while the loop reference fell back to the full diff when the head no longer descended:
     after a rebase the one-shot range held commits outside the PR and missed rewritten ones.
     """
-    for path in _copies("review-pr/SKILL.md"):
+    for path in _copies("review-pr/references/EARLIER_REVIEW.md"):
         text = _text(path)
         assert "**Review range.** The lower bound is the head our latest prior" in text
         assert "has moved past the bound and still descends from it" in text, path
@@ -75,7 +75,7 @@ def test_review_range_has_one_owner_with_the_descent_check() -> None:
         assert "its diff now against its diff at the bound" in text, path
     for path in _copies("review-pr/references/LOOP.md"):
         text = _text(path)
-        assert "`SKILL.md` → *Review range*" in text, path
+        assert "`EARLIER_REVIEW.md` → *Review range*" in text, path
         assert "no longer descends" not in text, path
 
 
@@ -86,7 +86,7 @@ def test_a_thread_resolved_without_a_fix_is_verified_and_reopened() -> None:
     covered, so a resolved-but-unfixed thread dropped out of tracking and the PR read as
     addressed.
     """
-    for path in _copies("review-pr/SKILL.md"):
+    for path in _copies("review-pr/references/EARLIER_REVIEW.md"):
         text = _text(path)
         assert (
             "every thread opened by our finding that someone other than this account resolved"
@@ -118,7 +118,7 @@ def test_a_resolved_thread_has_an_end_after_our_pushback() -> None:
     and a re-resolution after our pushback counted as new signal, so the verifier owed a reply
     while its own rule forbade repeating the argument, and the pass reopened the thread again.
     """
-    for path in _copies("review-pr/SKILL.md"):
+    for path in _copies("review-pr/references/EARLIER_REVIEW.md"):
         text = _text(path)
         assert (
             "A resolved thread in scope is verified once per invocation" in text
@@ -162,7 +162,7 @@ def test_a_thread_reply_already_posted_is_not_posted_again() -> None:
     The next pass found the thread still unresolved, got the same disposition and drafted
     reply back, and posted it again.
     """
-    for path in _copies("review-pr/SKILL.md"):
+    for path in _copies("review-pr/references/EARLIER_REVIEW.md"):
         text = _text(path)
         assert (
             "Post a drafted reply only when, read fresh just before posting, our latest message"

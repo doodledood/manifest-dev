@@ -492,8 +492,17 @@ DIRECTION_IN_REFERENCE = frozenset(
         "next-ticket",
         "orchestrate",
         "review-design",
+        "review-writing",
         "run-ticket",
         "ticket-up",
+    )
+) | frozenset(
+    f"{TOOLS}/{name}"
+    for name in (
+        "babysit-pr",
+        "review-pr-holistic",
+        "review-pr-thread-verify",
+        "review-prompt",
     )
 )
 
