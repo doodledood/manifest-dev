@@ -135,7 +135,9 @@ Taste entry does; one repository's Taste entry narrows nothing in another.
 
 - **A claim that finished work could be seen to fail, and its Authority:** `hard` with the actual source,
   or `working` with the interpretation and the result it serves, marked part by part where one claim
-  carries both, never as twin gates. This schema and a derived proxy make nothing hard.
+  carries both, never as twin gates. This schema and a derived proxy make nothing hard, and neither does
+  a figure, a limit or a detail that you proposed and they only went along with. That is `working` and
+  says whose proposal it was; going past a limit still takes their word.
 - **`Check:` / `Evidence:` is optional.** Leave it out where the claim shows its own proof; the executor
   chooses how and reports what it saw. Include it only where a source requires a method, where the seam
   or `Subject:` is not obvious (a live pull request, a fixture or reference file, a render setup), or

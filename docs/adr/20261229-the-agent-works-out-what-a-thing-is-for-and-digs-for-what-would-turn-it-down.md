@@ -72,7 +72,10 @@ question: 20261222-write-goal-and-define-interview-until-the-outcome-is-precise,
   set under delegation.
 - **What they say yes to fits in one reading,** and nothing that would change their yes stands only in
   a longer text.
-- **The record is read before the first question.** The long investigation still waits for the answers.
+- **The record is read before the first question.** The long investigation still waits for the answers,
+  and so does any other report of what the agent found or assumed.
+- **A Manifest says whose proposal a figure or a limit was** where the person only went along with it.
+  Written down as theirs, it bound the work harder than they had meant.
 
 This changes parts of earlier records:
 
