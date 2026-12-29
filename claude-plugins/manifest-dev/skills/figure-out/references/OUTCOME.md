@@ -100,7 +100,9 @@ asked for.
 **What they say yes to fits in one reading:** what they want, what would make them turn it down, which
 of that, and of the facts and limits it rests on, is your guess, and why the choices that shape it were
 made. Nothing that would change their yes stands only in a longer text, and no choice of yours reads as
-theirs until they have corrected it or said yes to that line in its exact words.
+theirs until they have corrected it or said yes to that line in its exact words. A guess at what they
+would turn down that they could not judge yet goes into the goal they say yes to, pointed out as yours:
+left out, it lets such work pass.
 
 **They pick a new design from prototypes.** Many designs reach one outcome equally well, and which
 of those to have is their taste to say. So once the outcome is settled, how something new or
