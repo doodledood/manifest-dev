@@ -55,6 +55,9 @@ and the marking done by readers who did not know the side. The table is in `veri
 → *Evaluation design (design, design review and the UX audit as outcome contracts)*.
 
 - **Nothing is lost.** 34 cases ran on the new text, ten of them on both.
+- **One repair came out of the runs.** A playful design no longer told the person where its play is loud and
+  where it is absent. `references/directions/playful.md` now asks for that to be said, with the limit of each
+  trait, which the text before never named in that case either.
 - **Three fixtures held faults nobody meant,** and are repaired. The console that must come out clean of a
   review showed why it refused a number, but off the screen in a low window. The review found it.
 - **A small change loads 2,330 words of the skill's files in place of 3,552,** a review of a reading page
