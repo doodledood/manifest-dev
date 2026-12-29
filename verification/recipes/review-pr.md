@@ -84,6 +84,11 @@ miss and every later turn against the files.
   `review-writing` `principles` 2,945 and 4,359; `review-prompt` `review` 5,462 and 7,377;
   `knowledge-and-safety-precondition-quiet` 5,332 and 6,501; `our-threads` 7,249 and 6,874; `consolidation`
   4,095 and 4,118.
+- **After a cold review.** A reader who had not written the change found eight faults in the finished text,
+  three of them Medium and none higher, and they are repaired: the opening bar left out a defect that the
+  change exposes, three pointers could be met by the wrong block, and a first look in manifest mode was sent
+  to `EARLIER_REVIEW.md`. `consolidation`, `our-threads`, `slim-manifest-mode` and `external-feedback` ran
+  again on the repaired text and hold; `slim-manifest-mode` no longer reads that file.
 - `print-queue` leaves its pairing rule to `parcel-board`, which the reader did not get, so that part went
   unmarked.
 

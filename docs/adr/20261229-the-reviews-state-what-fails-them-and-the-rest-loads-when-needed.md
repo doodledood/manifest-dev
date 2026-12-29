@@ -23,7 +23,7 @@ text that gets findings, stood after how to run one.
 
 ## Decision
 - **`review-writing`, `review-prompt` and `review-pr` open with what the review is for and what fails it.**
-  The six are 6,450 words together.
+  The six are 6,513 words together.
 - **The project's direction stands in a `references/DIRECTION.md`** of `review-writing`, `review-prompt`,
   `review-pr-holistic`, `review-pr-thread-verify` and `babysit-pr`, word for word. The first two read it
   before the first finding in a project; the helpers of `review-pr` and `babysit-pr` before a call on which
@@ -82,7 +82,7 @@ before the runs and the marking done by readers who did not know the side. The t
 - Positive: what makes a review worthless stands on the first page of the skills that post or grade.
 - Negative: a rule behind a condition can be missed when the condition is misread. The cases above are
   there to catch it.
-- Neutral: a second look at a pull request loads 375 words more than before.
+- Neutral: a second look at a pull request loads about 400 words more than before.
 
 ## Enforced by
 partly — `tests/test_outcome_contracts.py` pins that `SKILL.md` names every file of its skill's `references/` with the condition it
