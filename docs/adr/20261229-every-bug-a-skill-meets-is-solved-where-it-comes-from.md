@@ -18,8 +18,10 @@ The user, for these rulings:
 
 An agent under the user's delegation for this change, with no review, for the rest: the words and where in
 that part they stand, what happens when the design is too large or is somebody's choice, and the one line
-that a one-off owes. The agent reversed two parts that earlier agents had decided, both of which kept the
-step out of `do`.
+that a one-off owes.
+
+The first ruling reverses two lines of earlier records, both of which kept the step out of `do`. Neither
+record names its line among the user's rulings.
 
 ## Context
 The step before a fix was tried and accepted in
@@ -91,6 +93,8 @@ Hoped for. *Evidence* says how much of it was seen:
 ### Negative
 - Every run of the three skills reads it, also when it meets no bug: about 180 words in `figure-out`, 210
   in `define` and 250 in `do`.
+- Work on a repeated bug costs more. On the real one below, the two builds with the rule used about a
+  quarter and more than half more tokens than the builds beside them, for the same kind of fix.
 - The fix of a repeated bug grows, and so does its review.
 - Three copies have to change together. The test below fails when a shared clause is lost in one.
 
@@ -103,17 +107,17 @@ and case, marked by readers who did not know which text made which. The table is
   kind in `do`, in `figure-out` beside another topic, and in `define` beside a feature, every run on the
   text before it passed too. The agents on that machine get instructions from their owner that already ask
   for the step, so a tie cannot tell what the rule does for somebody without them.
-- **On the real recurring bug of the replay it did not help.** `do` built it twice on each text, and all
-  four builds added one more rule beside the old ones. Both builds with the rule wrote the step down, judged
-  that each earlier fix answers something else, and kept them. A second wording against that excuse did not
-  change it. One of the two did repair the same weakness in a second place. The Manifest named no design
-  and held the size to a bug fix, and `figure-out` and `define`, which ask for the design first, did not
-  run before it.
+- **On the real recurring bug of the replay it did not help.** `do` built it twice on today's text and once
+  on each wording of the rule, and all four builds added one more rule beside the old ones. Both builds with
+  the rule wrote the step down, judged that each earlier fix answers something else, and kept them. A second
+  wording against that excuse did not change it. One of the two did repair the same weakness in a second
+  place. The Manifest named no design and held the size to a bug fix, and `figure-out` and `define`, which
+  ask for the design first, did not run before it.
 - **What has to stay small stays small,** a single failure, a misspelt word and a goal that must not carry
   the step among them.
 - **A project that asks for the smallest fix gets it.** No text gave it a redesign. The one before the rule,
-  and the rule's first wording, still repaired a second place that nobody had reported. With *how, or how
-  far,* the run left it alone and reported it.
+  and the rule's first wording, still repaired a second place that nobody had reported, which their reader
+  calls a close call. With *how, or how far,* the run left it alone and reported it.
 
 The rule stands on the user's ruling, and not on these runs. They also weaken the replay's hint that the
 place decides: the agents' own always-read instructions held the step in all four builds of the real bug,

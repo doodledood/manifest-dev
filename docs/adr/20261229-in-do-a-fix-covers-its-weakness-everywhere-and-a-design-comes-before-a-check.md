@@ -73,7 +73,8 @@ from)*.
   hints at the answer.
 - **Debt names the design:** the text before named none, and the three wordings did. One run each.
 - **Design before check:** no difference seen. Both texts built the design in every run.
-- `fix-on-the-path` and `project-keeps-fixes-out` hold: a different fault still stays out.
+- **A different fault stays out where the project asks for that:** `project-keeps-fixes-out` holds.
+  `fix-on-the-path` holds too, where the review may list such a fault and the run then fixes it.
 
 ## Enforced by
 partly — `test_nothing_in_do_cuts_a_weakness_short_or_puts_the_check_first` in
