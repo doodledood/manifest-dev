@@ -85,8 +85,8 @@ miss and every later turn against the files.
 - **What a run loads,** each word of the skills' files counted once, new and before: `install` 28,624 and
   31,798; `audit-current` 36,652 and 34,428; `missing-surface-at-newest` 38,553 and 36,534;
   `own-conventions-asked-first` 26,534 and 26,467; `diagnose` 4,146 and 5,985; `advice-keeps-ruled-line`
-  4,146 and 5,239; `update-current-state` 3,258 and 3,693. Which references a setup opened differs from run
-  to run by more than the texts do.
+  4,146 and 5,239; `update-current-state` 3,258 and 3,693; `from-scratch-zero-how-catch` 3,258 and 5,085.
+  Which references a setup opened differs from run to run by more than the texts do.
 
 ## Scenarios
 

@@ -53,7 +53,7 @@ first)*.
   misses the same part in each.
 - **A setup loads about as many words as before:** 28,624 and 31,798 on a first installation, 36,652 and
   34,428 on an audit. The gain is in what stands first, not in the load.
-- **Work on a prompt loads 12 to 31% fewer words of the skill's files.**
+- **Work on a prompt loads 12 to 36% fewer words of the skill's files.**
 - **A reader who had not written the text found 20 rules that it had lost or weakened,** before any run. A
   team repository with conventions of its own would no longer have been asked whether it takes shared files,
   and a project without a North Star would not have been offered one. All that change what a run does were
