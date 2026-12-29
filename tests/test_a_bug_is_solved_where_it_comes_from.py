@@ -46,7 +46,9 @@ def _rule(skills: Path, name: str) -> str:
     """The rule's own bullet, from its opening to the next one."""
     text = flat_file(skills / name / "SKILL.md")
     opening = OPENINGS[name]
-    assert text.count(opening) == 1, f"{name}/SKILL.md states the rule on a bug's kind once"
+    assert (
+        text.count(opening) == 1
+    ), f"{name}/SKILL.md states the rule on a bug's kind once"
     return text[text.index(opening) :].split(" - **", 1)[0]
 
 
@@ -68,15 +70,23 @@ def test_each_skill_says_which_bugs_it_covers(skills: Path) -> None:
     assert "also where the bug is not the topic" in _rule(skills, "figure-out")
     assert "also where the bug is a small part of the work" in _rule(skills, "define")
     # The owner turned the step down for goals: docs/adr/20261224-rejected-the-step-before-a-fix-…
-    assert "With `--goal`, add none of this to what the sources settle" in _rule(skills, "define")
+    assert "With `--goal`, add none of this to what the sources settle" in _rule(
+        skills, "define"
+    )
 
 
 @pytest.mark.parametrize("skills", [SOURCE, CODEX], ids=["source", "codex"])
-def test_nothing_in_do_cuts_a_weakness_short_or_puts_the_check_first(skills: Path) -> None:
+def test_nothing_in_do_cuts_a_weakness_short_or_puts_the_check_first(
+    skills: Path,
+) -> None:
     entry = flat_file(skills / "do/SKILL.md")
     harvest = flat_file(skills / "do/references/HARVEST.md")
     assert "The other places of a fix's own weakness are no different issue" in entry
-    assert "is reported as debt, with why and with the design that would end it" in entry
-    assert "crosses a hard limit of the Manifest or is a choice somebody retains" in entry
+    assert (
+        "is reported as debt, with why and with the design that would end it" in entry
+    )
+    assert (
+        "crosses a hard limit of the Manifest or is a choice somebody retains" in entry
+    )
     assert harvest.index("**Design before check:**") < harvest.index("**The bar:**")
     assert "A check covers what no design can hold" in harvest

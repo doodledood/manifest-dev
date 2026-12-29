@@ -16,8 +16,9 @@ a reason otherwise; one that arrives on a repair, including distinct nits from a
 that runs after every commit, is declined, since it re-samples taste on the repair. A
 pre-existing issue raised about code that only a repair or a fix on the way touched joins only
 when it is the repaired weakness in another place, blocks that repair or fails a check; otherwise
-decline it with a reason, so fixes do not chain. Fix what the review brings in a batch. Make no code change merely to silence feedback.
-Adopt warranted repairs within the assignment; a binding failure remains owed.
+decline it with a reason, so fixes do not chain. Fix what the review brings in a batch. Make no code
+change merely to silence feedback. Adopt warranted repairs within the assignment; a binding failure
+remains owed.
 
 Keep dispositions in the existing execution log or caller-supplied journal. New evidence of a
 relevant failure deserves assessment even on unchanged, previously reviewed material; limits on

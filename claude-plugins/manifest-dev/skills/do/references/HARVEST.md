@@ -8,9 +8,9 @@ version right and stops the same mistake for every later contributor, with or wi
 
 - **Design before check:** the design in which the mistake cannot happen, such as a type that cannot
   hold the wrong state or one owning site every caller has to go through, is the lock, and from the
-  second of its kind on, building it is the fix (`../SKILL.md` → *What fails a run*). A check covers what no design can hold: a lint
-  or architecture test whose error names the fix, or an invariant test that states a property. Prose
-  alone is no lock.
+  second of its kind on, building it is the fix (`../SKILL.md` → *What fails a run*). A check covers
+  what no design can hold: a lint or architecture test whose error names the fix, or an invariant
+  test that states a property. Prose alone is no lock.
 - **The bar:** the class fits one sentence that does not name this case. The original mistake, put
   back, fails the check or can no longer be written, and so does the same mistake in any other place
   bound by that rule, even one the change left alone. A check tests structure rather than a count.
