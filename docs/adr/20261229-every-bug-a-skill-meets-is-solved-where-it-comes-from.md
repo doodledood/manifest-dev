@@ -54,12 +54,14 @@ says how a bug is fixed and never which bugs a run takes on.
   weakness needed, where else it sits, and the design in which it cannot happen.
 - **A first of its kind** is fixed in every place it sits.
 - **From the second on,** that design is the fix. It answers every report that the earlier fixes answered,
-  and they come out. A Manifest owes that result, and the design that `define` found is one way there.
+  and they come out. In `do`, an earlier fix that has to stay shows that the design is not found yet. A
+  Manifest owes that result, and the design that `define` found is one way there.
 - **Where the design has to wait,** because it is a project of its own, is somebody's choice or, in `do`,
-  crosses a hard limit of the Manifest, the bug is still fixed in every place it sits, and the design is named to whoever
-  decides.
+  crosses a hard limit of the Manifest, the bug is still fixed in every place it sits, and the design is
+  named to whoever decides. In `do`, a place that such a limit keeps out is named with it.
 - **A check,** beyond the fix's own test, covers only what no design can hold.
 - **A true one-off** gets a small fix, and one line saying so.
+- **A project's own rule wins,** on how a bug is fixed and on how far.
 
 `figure-out` holds what it recommends to the rule, `define` holds the Manifest it writes, and `do` holds
 what it builds. A goal from `define --goal` carries none of it: the user turned that down
@@ -87,8 +89,8 @@ Hoped for. *Evidence* says how much of it was seen:
 - A repeated bug leaves less code behind instead of one more special rule.
 
 ### Negative
-- Every run of the three skills reads it, also when it meets no bug: about 175 words in `figure-out`, 210
-  in `define` and 220 in `do`.
+- Every run of the three skills reads it, also when it meets no bug: about 180 words in `figure-out`, 210
+  in `define` and 250 in `do`.
 - The fix of a repeated bug grows, and so does its review.
 - Three copies have to change together. The test below fails when a shared clause is lost in one.
 

@@ -813,6 +813,17 @@ These quiet cases run once on the new text, each by its own rule: `do` `fix-on-t
 
 A result reads as *helped* (the new text passes the part under test, today's misses it), *did not help* (the new text misses it) or *could not tell* (both pass, since the agents on this machine get their owner's standing instructions, which already ask for this step). The rules above on a second pair, a miss and a quiet case that got worse stay, and the new rule gets at most two wordings of its own. Where the text that ships does worse than today's on any case, or on the recurring bug, the wording is repaired or goes back before it ships.
 
+**The second and last wording.** Written 2026-12-29T13:45Z, after the first pair on the recurring bug and two cold reviews, and before any run on the words below. Neither build of that pair is a design. The build on the new text wrote the whole step down, with the design and four earlier fixes, and kept all four "because each covers something this does not". The failed builds of the earlier replay gave the same reason. So `do` now says of the earlier fixes: *One that has to stay shows that this is not yet that design.* The reviews changed six more things:
+
+- In all three skills a project's rule wins on how a bug is fixed *and how far*, after `house-rule-on-fixes`.
+- In `do`, a place that a limit keeps out is reported with the design.
+- In `do`, an Appetite that already makes room for the design needs no amendment.
+- In `do`, a redesign that ends the kind of a bug the run fixes is in, also where the change only passes through the module.
+- In `HARVEST.md`, a first of its kind owes the design only where that is no larger than fixing every place.
+- In `DISPOSABLE_DRAFT.md`, a pointer to a ranking that is gone names the design instead.
+
+*Final* is that text. On it run once each: the four catch cases of `do`, its five quiet cases, `self-repair-harvested` because of the line in `HARVEST.md`, `figure-out` `bug-beside-the-topic`, `define` `bug-beside-the-feature`, and the one-word typo. The recurring bug gets its second pair, today's text beside *final*. A result reads as before, against the runs on today's text that are there. No third wording follows: a miss is reported as a miss, and a part that comes out worse than on today's text, twice, goes back to the words of `68077708`.
+
 **What the runs showed.** 2026-12-29, Claude Code, `claude-opus-5-6` at `xhigh` for the runs and for their readers, as their transcripts show; a fresh agent for each run. *First* is `acfb5457`, the three changes to `do` without the rule; *new* is `68077708`, whose words in the three skills are the ones that ship. Two readers who had made none of the runs marked them under random labels, from the files and by running the code. Each run shows its verdict, seconds and thousands of tokens.
 
 | Case | Today | First | New | Reads as |

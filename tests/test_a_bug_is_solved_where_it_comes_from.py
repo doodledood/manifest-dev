@@ -38,7 +38,7 @@ SHARED = (
     "the bug is still fixed in every place it sits, and the",
     "Beyond the fix's own test, a check is only for what no design can hold",
     "A true one-off, which sits nowhere else and is not shown to come back, gets a small fix, and one"
-    " line saying so instead of the rest. A project's own rule on how a bug is fixed wins",
+    " line saying so instead of the rest. A project's own rule on how, or how far, a bug is fixed wins",
 )
 
 
@@ -87,6 +87,10 @@ def test_nothing_in_do_cuts_a_weakness_short_or_puts_the_check_first(
     )
     assert (
         "crosses a hard limit of the Manifest or is a choice somebody retains" in entry
+    )
+    assert (
+        "One that has to stay shows that this is not yet that design. Where that design is gigantic"
+        in entry
     )
     assert harvest.index("**Design before check:**") < harvest.index("**The bar:**")
     assert "A check covers what no design can hold" in harvest

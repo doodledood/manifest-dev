@@ -149,10 +149,10 @@ Taste entry does; one repository's Taste entry narrows nothing in another.
 - **It ranges over the region, not an inventory.** For *no X anywhere in R*, the evaluator enumerates R.
   Where nobody can look at all of it, name a closed set, its source and its limits.
 - **All gates can hold together** within the stated scope and conditions.
-- **A fix by guard, fallback, wrapper or threshold** that they asked for is checked against the code
-  and its history first. Where earlier fixes rest on the same assumption, it stays owed until they let
-  it go, and the design that would take its place (`SKILL.md` → *What fails it*) is raised to the
-  owner, or ahead of everything else in the digest.
+- **A fix by guard, fallback, wrapper or threshold** that they asked for is checked against the code and
+  its history first. Where earlier fixes rest on the same assumption, it stays owed until they let it
+  go, and the design that would take its place (`SKILL.md` → *What fails it*) is raised to the owner, or
+  first among the user's calls in the digest.
 - **Assumptions are sorted.** One that would only redo work goes to an `ASM-*`; one that would sink the
   approach is settled now. A criterion nobody can check and nobody required is sharpened or dropped with
   an `ASM-*`; one they required becomes a judgment gate.

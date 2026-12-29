@@ -35,10 +35,11 @@ Three rules of `do` worked against solving a bug where it comes from:
   same bug. For every other issue that rule holds as before.
 - **Design before check.** A type that cannot hold the wrong state, or one place every caller has to go
   through, is the first answer to a repaired mistake. A lint, a test or another check covers what no
-  design can hold.
+  design can hold. For a first of its kind, the design is owed only where it is no larger than fixing
+  every place.
 - **Debt that is a project of its own names the design that would end it,** in the report, the pull
-  request and the log. A design that ends a bug's kind within the code that holds the weakness is not a
-  project of its own.
+  request and the log. A design that ends the kind of a bug the run fixes, within the code that holds the
+  weakness, is not a project of its own, also where the change only passes through that code.
 
 ## Alternatives Considered
 - **Report the other places and leave them** — Not chosen: they hold a bug the run has just understood, and
@@ -56,7 +57,8 @@ Three rules of `do` worked against solving a bug where it comes from:
 
 ### Negative
 - A pull request can touch files that the change itself never needed, also in a project that keeps
-  unrelated fixes out.
+  unrelated fixes out. For a bug that keeps coming back it can also redesign a module that the change only
+  passes through.
 - Whether another place holds the same weakness or a different fault stays a judgment.
 
 ## Evidence
