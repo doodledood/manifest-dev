@@ -29,9 +29,9 @@ between them.
 - **In `review-design` the project's direction and how a principle or a saved spec binds stand in
   `references/DIRECTION.md` and `references/BINDING_LINES.md`,** read before the first finding where a
   project has them.
-- **`audit-ux` states each rule of its brief once.** The brief still travels whole to `figure-out`.
+- **`audit-ux` states what fails an audit first, then how each part is accounted for.** The brief still travels whole to `figure-out`.
 - **`audit-customer-anxiety`, `audit-customer-friction` and `audit-state-machines` stay as they are.** They
-  already are a goal, bars, limits and a report form. About 290 words in each of the first two are two
+  already are a goal, bars, limits and a report form. About 260 words in each of the first two are two
   shared blocks that the user ruled every audit carries.
 
 This keeps the reasons of earlier records and moves where they are met:
@@ -55,8 +55,8 @@ and the marking done by readers who did not know the side. The table is in `veri
 → *Evaluation design (design, design review and the UX audit as outcome contracts)*.
 
 - **Nothing is lost.** 33 cases ran on the new text, nine of them on both.
-- **One case planted a fault nobody meant.** The console that must come out clean of a review refused a
-  number without saying why. The review found it, and the console now says why.
+- **Three fixtures held faults nobody meant,** and are repaired. The console that must come out clean of a
+  review showed why it refused a number, but off the screen in a low window. The review found it.
 - **A small change loads 2,330 words of the skill's files in place of 3,552,** a review of a reading page
   7,039 in place of 9,469. A design from nothing loads about the same.
 - **A reader who had not written the text found 23 rules that it had lost or weakened,** before any run. A

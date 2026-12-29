@@ -82,3 +82,14 @@ def test_every_reference_the_core_loads_has_a_condition(skill: str) -> None:
     missing = sorted(named - rows.keys() - READ_WITH_ANOTHER)
     assert not missing, f"no row in the table says when these load: {missing}"
     assert all(rows.values()), rows
+
+
+def test_design_says_in_its_core_what_waits_for_a_yes() -> None:
+    """A settled request loads no rule on drawing out an outcome, so this limit stands before the table."""
+    core = flat(_core("design"))
+    limit = (
+        "Spending, taking something away from people and what cannot be undone wait for the "
+        "person's yes, whoever is there."
+    )
+    assert limit in core
+    assert core.index(limit) < core.index("## What loads")

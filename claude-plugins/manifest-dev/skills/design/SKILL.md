@@ -60,7 +60,8 @@ What should come of the design, whom it is for and what would make them turn it 
 person. How it gets there is yours, from the subject, the evidence and craft: settle where things live
 and how people move through them from the product's existing patterns, and name the debatable choices.
 Take the use, the claims, the assets and the constraints from the request, the conversation and the
-project before you fill any in.
+project before you fill any in. Spending, taking something away from people and what cannot be undone
+wait for the person's yes, whoever is there.
 
 **With a person there to answer,** open with what is open of the outcome and would change the work: a
 reply that asks, with nothing made yet that the answer could change. Whoever typed the request is
@@ -91,8 +92,8 @@ skills: skip one whose words are in your context word for word, from this skill 
 | `references/OUTCOME.md` † | before you ask about the outcome, or make something new or reworked while a point of it is open. Also with the outcome settled, where they bring faults they found, where much rests on a feature, a method or a belief they gave no ground for or that works against what they want, or where the work takes something away from people. Not for a small change that does what they want as asked |
 | `references/PROTOTYPES.md` | a person is there to pick, the outcome is settled, and how something new or reworked looks and flows is open: nobody has picked it, settled it or left it to you, and it is no one-off page made to explain something. Also whenever they ask for a prototype |
 | `references/SAVED_GOAL.md` | in a project, before designing, when the work creates, reworks, adds to or removes a page or feature that people use, screen or screenless; its *Standalone design sessions* once the goal is settled. Not on a bug fix, a wording or spacing tweak, a refactor, a disposable draft, a one-off explainer or throwaway work |
-| [Artifact guides](references/artifacts/index.md) | a new artifact or a substantial redesign: how will someone use it? |
-| [Creative directions](references/directions/index.md) | a new artifact or a substantial redesign: what feeling and visual character will serve that use? |
+| [Artifact guides](references/artifacts/index.md) | before composing a new artifact or a substantial redesign: how will someone use it? |
+| [Creative directions](references/directions/index.md) | before composing a new artifact or a substantial redesign: what feeling and visual character will serve that use? |
 | [Optional instruments](references/instruments/index.md) | a concrete question about the design that a measurement or an observation would help with. Keep judgment over the result |
 
 The guides and directions are repertoires, not categories to fill. Read only those that bear on the
