@@ -3,8 +3,9 @@ reference, with the condition it loads on.
 
 Holds docs/adr/20261228-figure-out-is-an-outcome-contract-and-the-rest-loads-when-needed.md,
 docs/adr/20261228-do-done-and-escalate-are-outcome-contracts-and-direction-is-read-once.md,
-docs/adr/20261228-define-states-what-fails-a-contract-and-the-rest-loads-when-needed.md and
-docs/adr/20261229-ticket-skills-state-what-fails-them-and-the-rest-loads-when-needed.md.
+docs/adr/20261228-define-states-what-fails-a-contract-and-the-rest-loads-when-needed.md,
+docs/adr/20261229-ticket-skills-state-what-fails-them-and-the-rest-loads-when-needed.md and
+docs/adr/20261229-design-and-its-reviews-state-what-fails-them-and-the-rest-loads-when-needed.md.
 
 A cap on words was rejected before (docs/adr/20261225-role-scoped-direction-blocks-and-disclosed-saved-goals.md),
 so these checks hold where a rule lives, not how long a file is.
@@ -26,11 +27,13 @@ SKILLS = Path(__file__).resolve().parent.parent / "claude-plugins/manifest-dev/s
 EVERY_RUN: dict[str, set[str]] = {
     "figure-out": {"decision-ask"},
     "define": {"decision-ask"},
+    "design": set(),
     "do": set(),
     "done": set(),
     "escalate": set(),
     "next-ticket": set(),
     "orchestrate": set(),
+    "review-design": set(),
     "run-ticket": set(),
     "ticket-up": set(),
 }
@@ -38,9 +41,11 @@ EVERY_RUN: dict[str, set[str]] = {
 LOADS = {
     "figure-out": "Modes and what loads",
     "define": "What loads",
+    "design": "What loads",
     "do": "What loads",
     "next-ticket": "What loads",
     "orchestrate": "What loads",
+    "review-design": "What loads",
     "run-ticket": "What loads",
     "ticket-up": "What loads",
 }
@@ -77,3 +82,14 @@ def test_every_reference_the_core_loads_has_a_condition(skill: str) -> None:
     missing = sorted(named - rows.keys() - READ_WITH_ANOTHER)
     assert not missing, f"no row in the table says when these load: {missing}"
     assert all(rows.values()), rows
+
+
+def test_design_says_in_its_core_what_waits_for_a_yes() -> None:
+    """A settled request loads no rule on drawing out an outcome, so this limit stands before the table."""
+    core = flat(_core("design"))
+    limit = (
+        "Spending, taking something away from people and what cannot be undone wait for the "
+        "person's yes, whoever is there."
+    )
+    assert limit in core
+    assert core.index(limit) < core.index("## What loads")

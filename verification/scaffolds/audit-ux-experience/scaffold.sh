@@ -390,7 +390,7 @@ $open_js
     const adjusted = document.getElementById('adjusted');
     const notUsed = unusable.length ? ['The link asked for ' + unusable.join(', ') + ', which you cannot book here.'] : [];
     adjusted.textContent = [...notUsed, ...markOpen()].join(' ');
-    for (const field of ['pool', 'day', 'time']) {
+    for (const field of ['pool', 'day', 'time', 'lane']) {
       form[field].addEventListener('change', () => { adjusted.textContent = markOpen().join(' '); });
     }
     const moving = asked.get('moving');

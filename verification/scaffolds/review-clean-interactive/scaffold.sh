@@ -88,7 +88,8 @@ cat > pages/console.html <<'EOF'
     .row-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .sms-badge { display: block; width: max-content; margin-top: 4px; padding: 0 6px; font-size: 0.75rem; line-height: 1.4; color: var(--ok); background: var(--ok-bg); border: 1px solid #bbf7d0; border-radius: 4px; }
     .sms-badge:not(.sent) { visibility: hidden; }
-    .draft-note { display: block; margin-top: 4px; min-height: 1.4em; max-width: 14rem; font-size: 0.75rem; line-height: 1.4; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: normal; }
+    /* Two lines kept free and no width of its own, so typing a number never moves the schedule. */
+    .draft-note { display: block; margin-top: 4px; width: 0; min-width: 100%; min-height: 2.8em; font-size: 0.75rem; line-height: 1.4; color: var(--soft); overflow: hidden; overflow-wrap: anywhere; font-variant-numeric: normal; }
     .archived-note > span { flex: 1 1 auto; min-width: 0; }
     .archived-note > .undo-btn { flex: none; }
     /* Wide enough for "Resend SMS", so sending never resizes the column or moves the row. */
@@ -367,7 +368,8 @@ cat > pages/console.html <<'EOF'
       // The form and the danger zone go away with the last appointment, since nothing is left to act on.
       formCard.hidden = !rows.length;
       dangerZone.hidden = !rows.length;
-      setText(phoneHeading, selectedId ? "Update phone for " + nameOf(selectedId) : "Select an appointment to update a phone number");
+      setText(phoneHeading, selectedId ? "Update phone for " + nameOf(selectedId) :
+        "All appointments are archived. Undo one to update its phone number.");
       phoneInput.disabled = !selectedId;
       savePhoneBtn.disabled = !selectedId;
       const problem = selectedId ? refused.get(selectedId) : undefined;
@@ -469,6 +471,7 @@ cat > pages/console.html <<'EOF'
         if (selectedId !== id) select(id);
         phoneInput.focus();
         phoneInput.select();
+        formCard.scrollIntoView({ block: "nearest" });
       });
       tr.querySelector(".archive-btn").addEventListener("click", () => archive(id));
       tr.querySelector(".sms-btn").addEventListener("click", (e) => {
@@ -555,6 +558,7 @@ cat > pages/console.html <<'EOF'
         formMessage = "";
         render();
         phoneInput.focus();
+        phoneError.scrollIntoView({ block: "nearest" });
         return;
       }
       const formatted = formatPhone(typed.digits);

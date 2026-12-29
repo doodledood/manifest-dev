@@ -16,6 +16,8 @@ from pathlib import Path
 
 import pytest
 
+from tests.prose import flat_file
+
 ROOT = Path(__file__).resolve().parent.parent
 PLUGINS = ROOT / "claude-plugins"
 REVIEW_DESIGN = PLUGINS / "manifest-dev" / "skills" / "review-design" / "SKILL.md"
@@ -54,7 +56,7 @@ def test_audit_skill_keeps_its_cause_line(skill: str) -> None:
 
 
 def test_review_design_reports_a_harmful_rule_on_the_rule() -> None:
-    text = REVIEW_DESIGN.read_text(encoding="utf-8")
+    text = flat_file(REVIEW_DESIGN)
     assert (
         "following it is no defect of the artifact" in text
     ), "following a stated rule stays no defect of the artifact"
@@ -74,7 +76,7 @@ def test_review_design_reports_a_harmful_rule_on_the_rule() -> None:
 
 
 def test_review_design_groups_findings_by_shared_cause() -> None:
-    text = REVIEW_DESIGN.read_text(encoding="utf-8")
+    text = flat_file(REVIEW_DESIGN)
     assert (
         "Where several findings share one cause — one design decision, or a rule that holds "
         "one in place —" in text

@@ -112,6 +112,10 @@ const TIMES = ["07:00", "07:45", "18:30"];
         [...document.querySelector("select[name=time]").options].map((option) => option.textContent),
       );
       seen["booking at Sam's own swim"] = await mainText();
+      await open("book.html?pool=Northgate&time=07:00&lane=1");
+      seen["lane note after a taken lane"] = [await tab.textContent("#adjusted")];
+      await tab.selectOption("select[name=lane]", "3");
+      seen["lane note after a taken lane"].push(await tab.textContent("#adjusted"));
       await open("book.html");
       await tab.click("button[type=submit]");
       seen["booking Sam makes"] = await mainText();

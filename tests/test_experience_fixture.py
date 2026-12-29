@@ -277,6 +277,16 @@ def test_a_full_time_is_replaced_by_the_nearest_open_one(seen: dict[str, Any]) -
 
 
 @pytest.mark.browser
+def test_the_note_about_a_replaced_lane_goes_when_another_is_picked(
+    seen: dict[str, Any],
+) -> None:
+    assert seen["lane note after a taken lane"] == [
+        "Lane 1 is taken then, so the lane is now 2.",
+        "",
+    ]
+
+
+@pytest.mark.browser
 def test_undo_says_the_swim_is_booked_again(seen: dict[str, Any]) -> None:
     assert "Swim booked again" in seen["undone"]
     assert "Your Mon 7 Dec 18:30 swim at Northgate is booked again." in seen["undone"]

@@ -224,6 +224,30 @@ const choices = {
     await tab.setViewportSize({ width: 800, height: 900 });
     at["first lines apart"].push(await offset());
   },
+  async "low window"(tab, at, width) {
+    // A refusal is no use when its reason is off the screen, or when the field moves away under it.
+    await tab.setViewportSize({ width: width <= 768 ? width : 853, height: 533 });
+    const inView = (selector) =>
+      tab.evaluate((wanted) => {
+        const box = document.querySelector(wanted).getBoundingClientRect();
+        return box.height > 0 && box.top >= 0 && box.bottom <= innerHeight;
+      }, selector);
+    const buttonsAt = () =>
+      tab.evaluate(() => [...document.querySelectorAll(".row-actions")].map((cell) => {
+        const box = cell.getBoundingClientRect();
+        return [Math.round(box.left), Math.round(box.width), Math.round(box.height)];
+      }));
+    const atRest = await buttonsAt();
+    await tab.click(`${row("Elena Gomez")} .edit-btn`);
+    await tab.fill("#phoneInput", "555 0100");
+    await tab.click("#savePhoneBtn");
+    at["field and reason in view"] = [await inView("#phoneInput"), await inView("#phoneError")];
+    at["row buttons moved"] = JSON.stringify(await buttonsAt()) !== JSON.stringify(atRest);
+  },
+  async "all archived"(tab, at) {
+    for (const name of ["Elena Gomez", "Marcus Bell", "Priya Nair"]) await tab.click(`${row(name)} .archive-btn`);
+    at["form heading"] = await tab.textContent("#phoneHeading");
+  },
   async "unsaved guard"(tab, at) {
     await tab.click(`${row("Elena Gomez")} .edit-btn`);
     await tab.fill("#phoneInput", "415 555 0100");

@@ -1,7 +1,7 @@
 # ADR: Existing-surface prototypes include Today in the switcher and an off-by-default toggle for subtle changes
 
 ## Status
-Accepted
+Accepted; amended by 20261229-design-and-its-reviews-state-what-fails-them-and-the-rest-loads-when-needed: in `design` both rules stand in `references/PROTOTYPES.md`
 
 ## Area
 Design skills
@@ -52,7 +52,7 @@ All behavior drives are **in-sample** (`n = 1` per arm, spread `N/A`, `antigravi
 - *Limit:* Single-run (`n = 1`) in-sample separation on one `design` fixture; standalone interactive `figure-out` scenarios (`verification/recipes/figure-out.md`), paid `figure-out-evals`, a whole-layout-redesign stay-quiet control for skipping change markers, and an unavailable-`Today` absent-input case were not separately driven. All `08c1fa6f` drives predate the post-review absent-`Today` and wording refinement in `7471ba9e` (`design/SKILL.md` and `DRAFT.md`), which was verified by lock tests and cold review rather than re-driven. Real-world latency impact on complex existing surfaces remains unmeasured beyond these drives.
 
 ## Enforced by
-partly — `tests/test_drafts_are_unverified.py::test_existing_surface_prototypes_include_today_and_subtle_change_toggle` pins the `Today` switcher baseline, matched content and state, brand-new and unavailable-`Today` skip conditions, subtle or local on/off change-marker toggle (off by default, tied to brief change notes), and whole-layout skip condition in both `figure-out/references/DRAFT.md` and `design/SKILL.md`, while `tests/test_design_standalone.py` and `tests/test_shared_blocks.py` keep `design/SKILL.md` free of execution verbs and its shared blocks verbatim. Whether generated prototypes match `Today` accurately and trigger the toggle only for subtle diffs stays judgment, exercised by `verification/recipes/design.md` (`existing-surface-prototype`, `non-interactive-poster`).
+partly — `tests/test_drafts_are_unverified.py::test_existing_surface_prototypes_include_today_and_subtle_change_toggle` pins the `Today` switcher baseline, matched content and state, brand-new and unavailable-`Today` skip conditions, subtle or local on/off change-marker toggle (off by default, tied to brief change notes), and whole-layout skip condition in both `figure-out/references/DRAFT.md` and `design/references/PROTOTYPES.md`, while `tests/test_design_standalone.py` and `tests/test_shared_blocks.py` keep `design/SKILL.md` free of execution verbs and its shared blocks verbatim. Whether generated prototypes match `Today` accurately and trigger the toggle only for subtle diffs stays judgment, exercised by `verification/recipes/design.md` (`existing-surface-prototype`, `non-interactive-poster`).
 
 ## Revisit when
 Existing-surface disposable drafts routinely exceed `figure-out`'s 15-minute time bound because recreating `Today` in a standalone file proves too heavy, or brand-new/whole-redesign prototypes regularly sprout spurious `Today` tabs or marker toggles (read in session logs and `verification/evidence/design/`).

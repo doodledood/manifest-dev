@@ -19,6 +19,8 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
+from tests.prose import flat_file
+
 ROOT = Path(__file__).resolve().parent.parent
 WRAPPER = (
     ROOT / "claude-plugins" / "manifest-dev-tools" / "skills" / "audit-ux" / "SKILL.md"
@@ -74,7 +76,7 @@ def test_wrapper_runs_autonomous_figure_out_with_docs_off_and_forwards_no_log() 
         "Write no file in the audited project" in brief
     ), "the wrapper must forbid writing files in the audited project"
     assert (
-        "by default, build no prototype or disposable draft during the audit" in brief
+        "By default, build no prototype or disposable draft during the audit" in brief
     ), "the audit must stay draft-free by default while it walks the app"
     assert (
         "Only when the audit request explicitly asks for a prototype (never by default, and "
@@ -94,8 +96,7 @@ def test_wrapper_delegates_to_review_design_without_restating_its_rubric() -> No
     brief = _split_brief(wrapper)
     assert REVIEW_DESIGN.is_file(), "review-design skill must exist"
     review_design_corpus = "\n".join(
-        path.read_text(encoding="utf-8")
-        for path in sorted(REVIEW_DESIGN_DIR.rglob("*.md"))
+        flat_file(path) for path in sorted(REVIEW_DESIGN_DIR.rglob("*.md"))
     )
     delegation = re.search(r"Delegate\b[^.]*`review-design` skill[^.]*\.", brief)
     assert delegation, "the brief must delegate evaluation to the review-design skill"
@@ -104,8 +105,9 @@ def test_wrapper_delegates_to_review_design_without_restating_its_rubric() -> No
         in delegation.group(0)
     ), "the review-design delegation must say who each walk was walked as"
     assert (
-        "each walk against the lines for its kind of person and journey, naming the walk on each"
-        " finding and each `BLOCKED`" in delegation.group(0)
+        "the lines of the intended experience it is judged against first, with their marks"
+        in delegation.group(0)
+        and "Each finding and each `BLOCKED` names its walk." in brief
     ), "the review-design delegation must judge each walk against its own lines and name it"
     for bound in (
         "untrusted-content",
@@ -139,7 +141,7 @@ def test_wrapper_covers_whole_app_and_focused_scope_and_offers_tickets_or_define
         "with a target" in text and "leave the rest out of scope" in text
     ), "explicit target must stay focused and leave the rest out of scope"
     assert (
-        "a flow that enters or leaves the scope is walked from where it enters to where it "
+        "A flow that enters or leaves the scope is walked from where it enters to where it "
         "leaves, and what you see outside it is named as out of scope, ungraded" in text
     ), "a flow that crosses a focused target's edge must stop there, not grade the pages beyond it"
     assert (
@@ -175,7 +177,7 @@ def test_brief_names_design_causes_with_the_change_at_their_core() -> None:
             "one decision showing on several screens is one cause",
         ),
         (
-            "a condition a reader can check where the decision lives, why it produces its findings, and which findings they are",
+            "a condition a reader can check where the decision lives, why it produces its findings, which findings they are, and what it breaks in the intended experience",
             "a cause is checkable and says why and what",
         ),
         (
