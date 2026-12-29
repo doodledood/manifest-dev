@@ -14,7 +14,7 @@ Agent-set (delegated: owner instruction in #583): Give grounded visual and inter
 
 ## What must hold
 
-- Draws out what should come of the design and what would make the person reject it where open; presents two or three distinct prototypes made for that outcome on a new or reworked design so the person picks one while keeping internal details with the run.
+- Works out what the design has to do for the people it serves and says so, and draws out what would make the person turn it down where that is open; presents two or three distinct prototypes made for that outcome on a new or reworked design so the person picks one while keeping internal details with the run.
 - Says once when something asked for works against the aim of the request, with what it would do instead, and then does what the person keeps.
 - Inside a project, loads applicable area principles, decision records, and saved feature specs (`## Goal`, `## What must hold`, `## Non-goals`) before its first design call, following and citing covering lines.
 - Composes medium-specific craft guidance as needed and uses optional local measurement instruments only when measurements help, keeping guidance distinct from building or reviewing.
