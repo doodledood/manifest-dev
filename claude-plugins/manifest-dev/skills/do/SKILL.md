@@ -159,7 +159,9 @@ judgment gate nor reopen a settled review.
 
 ## How you verify
 
-Verify through the means the project names or keeps, and add a check the change needs in the
+For a disposable draft, verify the handoff alone (`references/DISPOSABLE_DRAFT.md`).
+Keep all limits on making and sharing it.
+For the real work, verify through the means the project names or keeps, and add a check the change needs in the
 project's own form; repair one you meet that is broken or not fit to trust. In `private` mode, where
 the repository names none, `~/.manifest-dev/projects/<repo-key>/VERIFICATION.md` does
 (`../setup-project/references/PRIVATE_SURFACES.md`). Its verification harness is its own choice:
@@ -211,7 +213,7 @@ Read each when its condition comes to hold, before you act on it, and none befor
 | `references/LOG.md` | before the log's first entry, and before resuming, going on after a compaction included; with `--no-log`, its *Resuming* section then |
 | `references/AMENDMENTS.md` | something in the Manifest must change, authorized steering changes it, or its hash is not the one you last read or wrote |
 | `references/VERIFICATION.md` | the Manifest gates a verification recipe; or the project keeps a harness (the project-surfaces section of its context file names one, or names no way of verifying and one is on disk) and the work touches a path that a recipe covers, needs a part it lacks, cannot directly observe or diagnose what it touches, meets redundant or obsolete harness checks or stray scripts, or touches a path no recipe covers |
-| `references/HARVEST.md` | before the run reports, or opens or updates a pull request; and earlier, once it repairs a finding, fixes a defect, receives a correction or a reaction to a disposable draft, or touches a comment that explains a workaround or claims a constraint |
+| `references/HARVEST.md` | before the run reports, or opens or updates a pull request; and earlier, on a repair or fix (including one in a resumed log), when it receives a correction or a reaction to a disposable draft, or when the run touches a comment that explains a workaround or claims a constraint |
 | `references/SAVED_GOAL.md` | the Manifest requires saving or updating what a page or feature is for (`## Goal`, `## What must hold`, `## Non-goals`) |
 | `references/EXTERNAL_REVIEW.md` | review feedback from outside arrives, directly or through `check-pr` |
 | `references/DISPOSABLE_DRAFT.md` | a Deliverable or a steering message asks for a disposable draft, a throwaway rendering made only so a person can react to what they cannot yet put into words: before making one, or doing work that depends on the choice one poses |
@@ -245,6 +247,8 @@ Assume the user is AFK; make authorized decisions without asking questions. Surf
 A run ends on one of four paths. Each one's report says what changed and the evidence for the Outcome
 and every gate; the material decisions, the changes of plan or Deliverable order and the amendments,
 with reasons; the debt `references/HARVEST.md` lists; and the execution log's path when one is kept.
+The decisions include what guards a repaired mistake. For a repeat, cite the earlier record.
+For a one-off, say what went wrong where and why no further check is due.
 
 - **Completion** — the Outcome and every current gate have fresh PASS evidence and the bounded
   mandatory build work above is settled: invoke `done` with the Manifest path, that evidence and the

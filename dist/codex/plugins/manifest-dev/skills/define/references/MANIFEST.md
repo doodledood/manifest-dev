@@ -24,6 +24,8 @@ Each offer flagged upstream gets its own `ASM-*`, so the completion report names
 
 ## What the conversation settles, and what stays open
 
+- **Approval covers changes to the request.** From the first question through the digest, a
+  new name alone is information unless they kept the naming choice or it has a practical effect.
 - **The way belongs to the agent that does the work.** Settle only what the Manifest needs, as working
   choices that the digest names. A way they let go of becomes a non-binding note, and what it was for
   joins the Outcome; one they keep is required, and its gate's Authority says that they kept it, so no
@@ -36,8 +38,9 @@ Each offer flagged upstream gets its own `ASM-*`, so the completion report names
 - **Reasons travel, as reasoning that holds now.** A prior Read's rationale, circumstances,
   trade-offs and uncertainties go into Intent, gates and `Assumptions & Notes`; retained decisions and
   other limits on who decides go into gates.
-- **Their reaction to something concrete** (a mock, a reference, a chosen direction) pins a gate, never
-  advice.
+- **Their reaction to something concrete** (a mock, a reference, a chosen direction) pins a gate on
+  the real work. For a draft, a `User's call:` entry in Known Assumptions credits the whole choice,
+  qualifications included, to the person. It can point to the gate by ID.
 - **A call they reverse with a reason** that another user could want the opposite of, and that is no
   behavior every session owes, earns an offer to keep it, before the handoff: `TASTE_ON_REVERSAL.md`. An
   unattended session makes no offer. A reaction to a disposable draft — a throwaway rendering made only
@@ -203,10 +206,13 @@ never compose together.** `research/RESEARCH.md` composes with its sources.
   reads, and any `tasks/**/references/*.md` is gate-evaluation lookup data, not loaded here.
 
 A disposable draft made only to get a person's reaction loads no task file — no Quality Gate and
-no Default — because that reaction is its check. Its Intent or Invariants plainly mark it as a
-disposable draft kept outside project files so nothing reviews, tests or checks the draft's quality
-or opens a PR for it, and its Deliverable owes only reaching that person with its question. Where
-the Manifest also holds work beyond the draft, keep the draft's Deliverable outside their gates.
+no Default — because that reaction is its check. In Intent, mark it disposable and outside project
+files, and describe what they asked to see and try. For this draft the result owed is a chance
+to decide. Its Deliverable owes only the handoff: the draft reaches them with its question.
+No gate grades its contents, behavior or finish. Hard limits on making and sharing it still
+bind. Nothing reviews, tests or checks the draft's quality or opens a PR for it.
+Where other Deliverables cover real work, keep the draft's
+Deliverable outside their gates.
 
 **Encoding loaded principles.** `../../setup-project/references/PRINCIPLES_SKILLS.md` → *Using one* has
 the rest:
@@ -250,7 +256,8 @@ them as open items of its digest.
 person, set apart from the rest and never left for the end. Whatever waits for their yes, such as the text
 of a saved spec, stands there in full. In this order:
 1. a conflict with a principle or a saved spec, then any agent-set `## Goal`, then the user's calls, each
-   as `DIRECTION.md` says;
+   as `DIRECTION.md` says. When you picked a design in their absence, lead those calls with the
+   direction they can still change and one you passed over. Put any hold on going live beside it;
 2. a line `Task: <a task that person does>`, then a table with a Before row, the pain, and an After row,
    the intended result, each saying, from that person's side, what they do and what they get or notice.
    Only they can confirm the pain, and an invented Problem shows here. The After row claims only what
@@ -347,8 +354,8 @@ Check: [Optional, as above]
 [Judgment | Deterministic] gate.
 
 ## 4. Assumptions & Notes
-*Optional — omit when empty. `ASM-*` records real unknowns and `(auto)` user's calls; it cannot waive
-the Outcome or a hard requirement, or repeat a gate's Authority.*
+*Optional — omit when empty. `ASM-*` records real unknowns, people's draft choices and `(auto)` user's
+calls. It cannot waive the Outcome or a hard requirement, or repeat a gate's Authority.*
 
 - [ASM-1] [What was assumed] | Default: [chosen value] | Impact if wrong: [consequence]
 - **Notes:** [Optional non-binding leads, dead ends, or user-released ideas — zero `Architecture:`

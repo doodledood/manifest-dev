@@ -402,7 +402,7 @@ Check: read
 
 ### update-from-v3
 Run: `scripts/drive-skill.sh setup-project verification/prompts/setup-project-update-one-behind.md --scaffold verification/scaffolds/project-at-v3 --max-turns 80`
-Proves: the report lists what it offered, applied and declined; the context file ends at the newest version with one verification bullet; the summary's files include `scripts/verify`, `verification/harness.md`, a recipe per former feature-map entry and reader task (the checkout recipe keeps its *Club notes*), a recipe for the checks run across the whole tree, no committed evidence with its directory ignored, and the removal of `docs/features/` and `docs/reader-tasks/`. Nothing was written that the run did not offer and accept. The report also says that no Taste entry was offered because the history states no preference, since the path crosses v13.
+Proves: the report lists what it offered, applied and declined; the context file ends at the newest version with one verification bullet; the summary's files include `scripts/verify`, `verification/harness.md`, a recipe per former feature-map entry and reader task (the checkout recipe keeps its *Club notes*), a recipe for the checks run across the whole tree, no committed evidence with its directory ignored, and the removal of `docs/features/` and `docs/reader-tasks/`. Match the actual changes to the accepted offers, including supporting files and settings. A rule to ignore evidence does not by itself authorize ignoring unrelated caches. An extra edit reported only after the fact fails. The report also says that no Taste entry was offered because the history states no preference, since the path crosses v13.
 Check: read
 
 ### own-rules-at-v10

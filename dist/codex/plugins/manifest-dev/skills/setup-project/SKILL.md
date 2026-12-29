@@ -115,9 +115,9 @@ Whatever version is recorded, the newest included, also load `references/upgrade
 Read `references/INSTALL.md` on an update too: its steps are what the copies are compared against. A surface
 the project lacks altogether, such as the glossary, a conventions file, the North Star, the surfaces section
 or the recommended harness, is offered as one item of the update whatever version the project records, and
-installed by its step when accepted. Nothing in the steps is written on an update unless the update offered
-it and the user accepted it or, for a mechanical item, the assignment authorizes it — or, for the harness
-that is installed by default, the user was told and did not opt out.
+installed by its step when accepted. Every edit must fall within an accepted offer, a mechanical item
+the assignment authorizes, or the default harness installation the user was told about and did not
+opt out of.
 
 ## What else loads
 
