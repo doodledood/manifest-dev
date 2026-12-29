@@ -12,9 +12,9 @@ would put their name on. Precision over coverage. How the inspections are organi
 
 - **The change would hurt the project or its people and the pass says nothing,** or calls a change clean
   while an inspection it needed was blocked, a failure stands or a material uncertainty remains.
-- **A comment wastes the author's attention:** it is wrong, already covered on this pull request, outside
-  the reviewed range, two comments for one concern, or a preference.
-- **A thread of ours is left behind:** answered and still open, resolved without a fix and forgotten, or
+- **A comment wastes the author's attention:** it is wrong, already covered on this pull request, a
+  defect outside the reviewed range, two comments for one concern, or a preference.
+- **A thread of ours is left behind:** its answer never weighed, resolved without a fix and forgotten, or
   argued twice.
 - **It acts beyond the user's word:** see *Limits on every GitHub write*.
 - **The operator cannot tell** what to decide, what was checked, what was blocked, or which actions are
@@ -76,7 +76,7 @@ compaction, read again the ones you still work by.
 
 | Reference | Loads when |
 |---|---|
-| `references/EARLIER_REVIEW.md` | the pull request carries a comment, reply or review with our marker, or this is a `--loop` wake: the range to review, thread dispositions, and our earlier judgment |
+| `references/EARLIER_REVIEW.md` | when the pass began, any comment, reply or review on the pull request, in a resolved thread too, held our marker in any of its forms (plain, `judgment`, or with a criterion id), or this is a `--loop` wake: the range to review, thread dispositions, and our earlier judgment |
 | `references/MANIFEST_MODE.md` | `--manifest <path>` is given; the Manifest is never auto-discovered from folders, and without the flag this file is never read |
 | `references/LOOP.md` | `--loop` is given |
 
@@ -84,16 +84,16 @@ compaction, read again the ones you still work by.
 
 **Inputs.** The PR from the argument, else the current branch's upstream PR. `--bundle <urls>` and links
 in the PR description (`Depends on #N`, `Stack:`, `Co-changes:`, GitHub PR URLs) supply cross-PR context.
-Ground every pass in live GitHub state (PR head SHA, prior reviews, comments and replies, open threads,
+Ground every pass in live GitHub state (PR head SHA, prior reviews, comments and replies, threads open and resolved,
 commits, description, linked PRs) and in the checkout before deciding.
 
 **An invocation always verifies the change.** A fresh explicit invocation reviews the current head even
-when it was already reviewed, keeping only the concerns that are new; only a `--loop` wake after its first
-pass skips an unchanged head. The review range is the full PR diff, unless we have been on this pull
-request before.
+when it was already reviewed, and consolidation then keeps only the concerns that are new; only a `--loop`
+wake after its first pass skips an unchanged head. The review range is the full PR diff, unless
+`references/EARLIER_REVIEW.md` is due and sets another.
 
 **Review organization.** Run the required inspections in this session or delegate them to separate
-contexts when useful; related work may share a context. Honor an explicit request for independent review,
+contexts when useful; related work may share a context. Keep each inspection focused on its standard. Honor an explicit request for independent review,
 and report the context actually used rather than claiming independence that did not happen. Give each
 inspection the binding requirements, explicit exclusions and permission limits, and not the author's
 preferences: the author's explanation or success report does not establish correct behavior.
@@ -102,8 +102,8 @@ preferences: the author's explanation or success report does not establish corre
 obligations, without demonstrated defects or material quality costs in its supported use and expected
 maintenance? Pass those claims to each inspection. Under `--manifest`, the Manifest's current claims and
 required policies take their place. Grades describe evidence; they do not set the acceptance condition.
-Publication takes Medium and above unless the invocation names another acceptance or publication policy
-(including Low); pass both, separately, to inspection and consolidation. A finding omitted from
+Without one, publication takes Medium and above unless the invocation names another acceptance or
+publication policy (including Low); pass both, separately, to inspection and consolidation. A finding omitted from
 publication does not thereby become resolved or cease to count against acceptance.
 
 **Reviewer fleet.** In manifest mode, verify the Manifest's contract per `references/MANIFEST_MODE.md`
@@ -141,8 +141,8 @@ emoji, rhetorical em-dash flourishes, hedges ("I think", "Perhaps"), filler open
 
 Target voice: *"Empty input skips the null check — `if (input?.value)` at `parser.ts:42` short-circuits before the parse at `parser.ts:47`, so `{}` reaches `parse()` without the guard. Tighten to `if (input?.value != null)`, or move the `parse()` call inside the existing branch."*
 
-**Posting.** Submit all comments that survive `review-pr-holistic` in one atomic `comment` review, in CI and
-non-interactive contexts too, without waiting for approval. Just before submitting, re-read the PR's
+**Posting.** Submit all comments that survive `review-pr-holistic` in one atomic `comment` review. In CI or
+non-interactive contexts, post without waiting for approval. Just before submitting, re-read the PR's
 comments carrying our marker and drop any comment whose concern one posted since this pass read the PR
 already raises, so a second invocation running on the same PR at once does not post the same findings
 twice; name the drops in the cycle summary.

@@ -8,9 +8,9 @@ user-invocable: false
 
 Turn a pile of findings into the comments a careful reviewer would actually post. This skill edits and consolidates; it generates nothing new and posts nothing itself.
 
-Read `references/DIRECTION.md` before judging a finding, a thread or a reply that rests on what the
-project's people have set down — a context-file rule, a principle, a decision record, a North Star or a
-saved spec — unless its block, *The project's direction*, is already in your context word for word.
+Read `references/DIRECTION.md` before judging a finding, a thread or a reply on which something the
+project's people have set down bears, whether it is cited there or only handed over by the caller — a
+context-file rule, a principle, a decision record, a North Star or a saved spec — unless its block, *The project's direction*, is already in your context word for word.
 
 **Receives.** Severity-graded fleet findings (area/category and severity retained), caller acceptance and publication policies (with correctness or safety failures and broken binding promises received as Low regraded from evidence before policy filtering), the non-severity judgment assessment and findings (`../review-pr-judgment/SKILL.md`, already one question per root), PR history (comments, threads, recent branch commits, PR description), linked-PR context (diff, description, top-level conversation), optional Manifest, reviewed range, voice profile, and any caller truncation.
 

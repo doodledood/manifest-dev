@@ -3,7 +3,7 @@
 In manifest mode the skill verifies a slim Delta Manifest directly against the PR head — checking
 the Manifest's own contract (`OUTCOME`, `INV-*`, `AC-*`), which already carries the change's
 compact scope, checks/journeys, review, and PR bars, plus the additive `review-pr-judgment` pass.
-Everything else in `SKILL.md`'s pass — thread advancement, voice profile, the single
+Everything else in the pass — thread advancement, voice profile, the single
 batched `comment` review, the user-confirmed-only approval path, `--loop` — is unchanged.
 
 ## Verify the manifest contract directly

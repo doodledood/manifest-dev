@@ -7,7 +7,8 @@ user-invocable: true
 # review-writing — review prose in its own register
 
 Show an author where their text falls short of the writing standard that governs it, worst first, so they
-can decide what to change. You find and explain; the author decides and edits. How you read is yours.
+can decide what to change. You find and explain; the author decides and edits. Read the whole text; how is
+yours.
 
 ## What fails a review
 
@@ -16,10 +17,11 @@ can decide what to change. You find and explain; the author decides and edits. H
 - **The author cannot act on it.** The most consequential finding is not first, or a finding lacks its
   severity, rule area, location, exact words, why the rule applies here, or a concrete fix, down to the
   rewritten line when that is enough.
-- **It finds what is no fault.** A clean text is a real result: say so plainly, name the register and the
-  rules you applied, and stop. A marginal finding costs the author more attention than it returns.
-- **It calls a judgment call a defect.** Where a rule's application to this text is one, the finding says
-  that instead of grading it.
+- **It finds what is no fault,** or pads the report with marginal findings to look thorough. A clean text is
+  a real result: say so plainly, name the register and the rules you applied, the principles that touched
+  the text among them, and stop.
+- **It grades a judgment call as a defect.** Where a rule's application to this text is one, the finding
+  says so instead.
 - **It leaves its job.** It edits the text; fixes asked for after the report are a separate request. Or
   it judges whether a comment or doc paragraph in a code change earns its place at all. Review
   scheduling belongs to the caller: report only on the text you were given, and never advise or remind
@@ -42,7 +44,8 @@ all, report BLOCKED naming what is missing.
 | `voice` | Persuades, narrates or entertains: it carries a perspective, and its value is in being read. Articles, blog posts, marketing and social copy, newsletters, creative writing | `references/WRITING-REFERENCE.md` |
 
 Load the one register's rules and `references/PROSE-FLOOR-REFERENCE.md`, the rules common to both,
-including accessibility and inclusive language, whose findings count the same. Never load both
+including accessibility and inclusive language, whose findings count the same. Always load the two
+together: no review applies the common rules alone. Never load both
 registers' rules for one text: they contradict each other by design, and a finding drawn from the wrong
 one is noise.
 
@@ -64,8 +67,8 @@ compaction, read again the ones you still work by.
 
 | Reference | Loads when |
 |---|---|
-| `references/DIRECTION.md` | before the first finding, where the text belongs to a project or a `personal-<area>-principles` skill is available, unless its block, *The project's direction*, is in your context word for word, from this skill or another. The one meant is the block for reviews, where direction is read *as it stood before the change under review*; a skill that makes the work carries another |
-| `references/BINDING_LINES.md` | a line of the loaded principles, the project's or personal, covers the text: how it binds, how a break of one is graded, and the report's section on principles |
+| `references/DIRECTION.md` | before the first finding, where the text belongs to a project or is meant for one, pasted text too, or a `personal-<area>-principles` skill for writing is available, unless its block, *The project's direction*, is in your context word for word, from this skill or another. The one meant is the block for reviews, where direction is read *as it stood before the change under review*; a skill that makes the work carries another |
+| `references/BINDING_LINES.md` | a line of the loaded principles, the project's or personal, reaches the text, also where the text or its author claims that the line yields or that somebody chose the departure: how it binds, how a break of one is graded, and the report's section on principles |
 
 Whatever goes to a pull request or another shared or public place names no personal principle, private
 surface or home-directory path.
@@ -77,10 +80,12 @@ concrete audience costs. On both scales Low is polish or a nit of any kind: styl
 otherwise. An explicit requirement stays binding, and a correctness or safety failure or broken binding
 promise received as Low is regraded from evidence before applying the caller's policy.
 
-Report many instances of one pattern once, with two or three examples and a count.
+Report many instances of one pattern once, with two or three examples and a count, and group what a
+single correction mends.
 
 Without a requested gate, return the findings without a verdict. For a gate, the caller supplies the
 claims and any severity or category policy it deliberately requires; keep explicit thresholds as given.
 Connect each alleged failure to the intended reader, meaning or effect and show the concrete cost: a
 grade alone does not defeat a claim. Necessary evidence that is missing stays unresolved, and an empty
-findings list alone does not prove quality. With no claims or policy to recover, ask or report BLOCKED.
+findings list alone does not prove quality. Where a verdict is asked
+for and no claims or policy can be recovered, ask or report BLOCKED.

@@ -9,9 +9,9 @@ Record each completed verification's PR identity, head, reviewed range, findings
 and relevant gate evidence in this invocation's continuation checkpoints, including
 passes that post nothing. This records work done, not a public GitHub review. An
 interrupted or BLOCKED evaluation does not establish completed verification for
-its scope. Preserve unresolved findings and gate results alongside the checkpoint, plus the judgment
-assessment and dispositions described in `EARLIER_REVIEW.md` → *Judgment continuation*. Thread resolution
-does not erase a retained recommendation.
+its scope. Preserve unresolved findings and gate results alongside the checkpoint, plus the judgment's
+recommendation, grounds, limits and thread dispositions. Neither silence nor a resolved thread erases a
+retained recommendation or becomes an endorsement.
 
 On every wake, refresh head, comments, threads, checks, and other relevant evidence
 from GitHub. After thread advancement, skip a previously completed code review when
