@@ -22,8 +22,9 @@ over time but fewer, and solving a problem where it comes from is how.
 The goal in `NORTH_STAR.md` gains one sentence: "Problems get fewer as the work continues, because each
 is solved where it comes from."
 
-No other position changes. *How we know* has no measure for it, and the bet on convergence still says
-that every correction becomes a check. Both are put to the user as offers and not written here.
+No other position changes. *How we know* has no measure for it, and gets no `empty` entry until the user
+answers the one offered. The bet on convergence still says that every correction becomes a check. Both are
+put to the user as offers and not written here.
 
 ## Alternatives Considered
 - **Leave it to the starter principle and the skills** — Not chosen: they say how a problem is handled,

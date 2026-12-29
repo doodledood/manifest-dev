@@ -40,8 +40,9 @@ wherever else that cause sits.
 - Work that starts from a goal alone, in a project that does not hold the step, never meets it.
 
 ## Enforced by
-none — a rejection is checked by reading the records before proposing work; no test can tell this step
-from a goal's other lines on faults.
+partly — `tests/test_a_bug_is_solved_where_it_comes_from.py` and `tests/test_define_goal_mode.py` fail when
+`define` loses the line that keeps the step out of a goal. The `recurring-fault` scenario of the
+`define-goal` recipe reads a written goal for it.
 
 ## Revisit when
 The agent that wrote this record suggests one condition, since the user named none: a replay of another

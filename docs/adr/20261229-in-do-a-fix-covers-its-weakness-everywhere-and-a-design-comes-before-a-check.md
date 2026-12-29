@@ -22,8 +22,8 @@ Three rules of `do` worked against solving a bug where it comes from:
 - *Fixes do not chain* let what a fix runs into join only when it blocks the fix or fails a check. It was
   written to end review rounds that never settled. Read plainly, it also cut off the same bug in the next
   file.
-- After a repair the run was asked for a lock, and the ranking of locks put a type, a lint, a test and one
-  owning place side by side. A test that reports the mistake was enough.
+- After a repair the run was asked for a lock. The ranking of locks put a type first and one owning place
+  last, below a lint and a test, so a test could stand where a design was possible.
 - A redesign too large for the change was reported as debt with the reason it was too large. Nobody
   learned which design would end the problem.
 
@@ -64,10 +64,12 @@ Runs of 2026-12-29, one or two for each text and case, marked by readers who did
 which. The table is in `verification/recipes/do.md` → *Evaluation design (a bug is fixed where it comes
 from)*.
 
-- **Other places:** the text before this change saw the same bug in two more files and left it there, in two
-  runs of two. The new text fixed all three places, in three runs of three, and left the unrelated fault
-  beside them alone.
-- **Debt names the design:** the text before named none in its one run, and the new text did in two of two.
+- **Other places:** the text before this change saw the same bug in two more files and left it there. The
+  first wording and the one that ships each fixed all three places and left the unrelated fault beside
+  them alone. One clean run each; one more run on each side agreed, but had been shown a branch name that
+  hints at the answer.
+- **Debt names the design:** the text before named none, the first wording and the one that ships did. One
+  run each.
 - **Design before check:** no difference seen. Both texts built the design in every run.
 - `fix-on-the-path` and `project-keeps-fixes-out` hold: a different fault still stays out.
 

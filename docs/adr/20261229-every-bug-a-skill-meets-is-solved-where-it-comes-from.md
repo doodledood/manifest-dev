@@ -4,41 +4,46 @@
 Accepted
 
 ## Area
-define / figure-out
+define / do / figure-out
 
 ## Decided by
 The user, for these rulings:
 
-- `figure-out`, `define` and `do` each hold every bug they meet to one rule. It is a default built into
-  the skills, and a project's own rule on the same point wins over it.
+- `figure-out`, `define` and `do` each hold every bug they meet to one rule, in the part that every run
+  reads. It is a default built into the skills, and a project's own rule on the same point wins over it.
+- What the rule asks: the step before a fix, the design and the earlier fixes out from the second of a kind
+  on, a check only for what no design can hold, and a small fix for a true one-off.
 - The rule is not left to setup, and what setup offers stays as it is.
 - What it is for: a project makes fewer problems for itself over time.
 
-An agent under the user's delegation for this change, with no review, for the rest: the words, the place
-in each skill, what happens when the design is too large or is somebody's choice, and what a one-off
-owes. The agent reversed two parts that earlier agents had decided, both of which kept the step out of
-`do`.
+An agent under the user's delegation for this change, with no review, for the rest: the words and where in
+that part they stand, what happens when the design is too large or is somebody's choice, and the one line
+that a one-off owes. The agent reversed two parts that earlier agents had decided, both of which kept the
+step out of `do`.
 
 ## Context
 The step before a fix was tried and accepted in
 `20261223-before-a-fix-a-run-writes-down-the-design-in-which-the-fault-cannot-happen`: write down what in
 the design allows the fault, which earlier fixes it needed and the design in which it cannot happen, and
 from the second of a kind on build that design and take the earlier fixes out. The user still had to ask
-for it at each bug, because the skills held it in one place only:
+for it at each bug. One reason is that the skills held it in one place only. It was also still needed in a
+project whose always-read file held the step, mostly in sessions that ran none of these skills.
 
 - `figure-out` had it in a file that loads when the topic is a bug. A bug met beside another topic never
   reached it.
-- `define` had it from 24 to 27 December. An unattended trim of its task files then took it out. No
-  record says so, and the user had not ruled it.
+- `define` had it from 24 to 27 December. An unattended trim of its task files then took it out. The
+  record of 26 December lists where the step stays and leaves `define` out, without saying that it goes.
+  That part was an agent's.
 - `do` never had it, "because it works from the Manifest". But `do` meets bugs that no Manifest names: its
   own, those on the path of the change, and those a review reports.
 
 `20261224-setup-offers-the-step-before-a-fix-for-the-file-every-session-reads-surfaces-v49` offers the
 step to a project. It reaches only a project that said yes.
 
-In the replay that the first record holds, the place mattered as much as the words. The design changed in
-0 of 12 builds with only the aim, in 1 of 6 with the step inside the goal, and in 3 of 4 with it in the
-file that every session reads.
+In the replay that the first record holds, the place seemed to matter as much as the words. The design
+changed in 0 of 12 builds with only the aim, in 1 of 6 with the step inside the goal, and in 3 of 4 with
+it in the file that every session reads. That is one fault with few runs, and in the same replay
+`figure-out` read the step and all four of its plans still added one more limit.
 
 ## Decision
 Each of the three skills carries the rule once, in the entry prompt that every run reads, among the things
@@ -49,9 +54,9 @@ says how a bug is fixed and never which bugs a run takes on.
   weakness needed, where else it sits, and the design in which it cannot happen.
 - **A first of its kind** is fixed in every place it sits.
 - **From the second on,** that design is the fix. It answers every report that the earlier fixes answered,
-  and they come out.
-- **Where the design has to wait,** because it is a project of its own, crosses a hard limit or is
-  somebody's choice, the bug is still fixed in every place it sits, and the design is named to whoever
+  and they come out. A Manifest owes that result, and the design that `define` found is one way there.
+- **Where the design has to wait,** because it is a project of its own, is somebody's choice or, in `do`,
+  crosses a hard limit of the Manifest, the bug is still fixed in every place it sits, and the design is named to whoever
   decides.
 - **A check,** beyond the fix's own test, covers only what no design can hold.
 - **A true one-off** gets a small fix, and one line saying so.
@@ -97,13 +102,14 @@ fixed where it comes from)*.
   it passed too. The agents on that machine get instructions from their owner that already ask for the step,
   so a tie cannot tell what the rule does for somebody without them.
 REALBUG
-- **Nothing that has to stay small grew.** The 14 quiet cases hold, a single failure, a misspelt word and a
-  goal that must not carry the step among them. A second bug of a kind took one run 719 seconds, against 279
-  before the rule.
+- **14 of the 15 registered quiet cases hold,** a single failure, a misspelt word and a goal that must not
+  carry the step among them. `house-rule-on-fixes` misses on both texts. A second bug of a kind took one
+  run 719 seconds, against 279 before the rule.
 - **A project that asks for the smallest fix got no redesign,** on either text. Both runs still repaired a
   second place that nobody had reported, which the registered rule of that case counts as a miss.
 
-The rule stands on the user's ruling, and on the replay under *Context*, not on these runs.
+The rule stands on the user's ruling. The replay under *Context* suggests that the place matters, and did
+not test this one.
 
 ## Enforced by
 partly — `tests/test_a_bug_is_solved_where_it_comes_from.py` fails when a skill loses a clause of the
@@ -120,6 +126,8 @@ in two or more reports; read in `doodledood/manifest-dev` GitHub Issues.
 - Session: figure-out investigation and build on 2026-12-29
 - Related: amends 20261223-before-a-fix-a-run-writes-down-the-design-in-which-the-fault-cannot-happen: the
   step now stands in the entry prompt of all three skills, and `do` is no longer left out
+- Related: amends 20260728-bound-the-acceptance-contract-from-above: the ceiling counts as required the other
+  places and the design that a bug's fix takes in
 - Related: reverses one line of 20261226-slim-delta-manifests-and-builtin-do-standing-completion-ledger,
   which kept the step out of `/do`
 - Related: narrows 20261102-an-addition-that-costs-every-run-earns-its-place-by-evidence: three lines that
