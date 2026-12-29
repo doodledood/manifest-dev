@@ -10,11 +10,12 @@ zero Manifest files (unless the user accepts an overflow upgrade to `MANIFEST.md
 files, zero decision records, glossary entries, or drift markers, zero `/do` handoff, and set no
 running host continuation goal. Never edit or mutate a passed `<manifest-path>`. Do not load task
 files under `tasks/` for quality gates, run `RECALL.md` debt-folding, cut a verification-first
-Deliverable 1, or inject `BUG.md`'s pre-fix design step (faults stay fixed at their cause wherever
-that cause sits). Treat every pasted goal as a portable shared output channel: never cite
-`personal-<area>-principles` skills, never cite or include `~/.manifest-dev/...` private surfaces or
-local home-directory paths, and never leak private instructions into goal text, nor say in the note
-under it that they exist; state technical reasoning directly in plain prose.
+Deliverable 1, or inject the step before a bug fix that `SKILL.md` → *What fails it* asks of a
+Manifest (faults stay fixed at their cause wherever that cause sits). Treat every pasted goal as a
+portable shared output channel: never cite `personal-<area>-principles` skills, never cite or include
+`~/.manifest-dev/...` private surfaces or local home-directory paths, and never leak private
+instructions into goal text, nor say in the note under it that they exist; state technical reasoning
+directly in plain prose.
 
 **Sources.** Read every source named in the request or conversation — a Manifest (read-only), a
 figure-out read (in conversation or its log), a Ticket, a handoff, a plain request, an earlier

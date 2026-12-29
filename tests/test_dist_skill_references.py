@@ -850,10 +850,10 @@ CONVERGENCE = {
         "a correctness or safety failure, a broken binding promise or a clear-contract failure that"
         " arrives as Low is regraded before applying that policy",
         "they neither fail a judgment gate nor reopen a settled review",
-        "**Beyond that, fixes do not chain.**",
+        "**Fixes do not chain.**",
         "joins only when it blocks that fix or a check fails",
         "in the code it changes, calls into or reads to make that change.",
-        "Another issue that a fix or a repair runs into, a failing check's code included,",
+        "A different issue that a fix or a repair runs into, a failing check's code included,",
         "These fixes, and the findings below a gate's bar that you apply, are the bounded mandatory build"
         " work that the Manifest requires under its scope ceiling, never a verdict",
         "Re-reviewing settled work finds taste, not defects: a fix's check reopens nothing settled",

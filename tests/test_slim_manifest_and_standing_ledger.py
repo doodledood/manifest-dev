@@ -195,10 +195,6 @@ def test_thin_do_retires_standing_ledger_and_keeps_permanent_github_safety_and_r
     ):
         assert retired not in do_text, f"do/SKILL.md still carries retired {retired!r}"
 
-    # Pre-fix design step stays in figure-out/tasks/BUG.md and NORTH_STAR_FORMAT.md, not /do.
-    assert "Fixing a fault" not in do_text
-    assert "design where it can't happen" not in do_text
-
     # Permanent multi-repo Repos: traversal and GitHub runtime safety floor live in do/SKILL.md.
     for clause in (
         "## On GitHub",

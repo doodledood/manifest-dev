@@ -30,6 +30,14 @@ approves the text and never starts the work.
   a reason, or from a project, safety or permission rule that applies. Your plan, a guess, an option of
   yours that they left or took without knowing it for a way, and a yes to the whole make nothing hard,
   and grant no later action.
+- **It has a bug fixed and leaves its kind.** Each fix should leave fewer problems to come, also where
+  the bug is a small part of the work. Before a Manifest asks for a fix, it says what in the design
+  allows the bug, which earlier fixes that weakness needed, where else it sits, and the design in which
+  it cannot happen. A first of its kind is owed in every place it sits. From the second on, that design
+  is owed and the earlier fixes come out; where it is a project of its own or a choice somebody keeps,
+  it is put to them. Beyond the fix's own test, a check is asked for only where no design can hold the
+  bug. A true one-off gets a small fix. A project's own rule on this point wins, and a goal (`--goal`)
+  carries none of this.
 - **It asks wrongly.** It guesses at a point of the outcome that only they can settle, or asks what is
   settled, what the work can settle or what takes a craft they do not claim.
 - **A choice passes unnamed** that was theirs, or that the project's direction had already made.

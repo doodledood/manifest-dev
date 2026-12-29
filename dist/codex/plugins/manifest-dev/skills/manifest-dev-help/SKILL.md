@@ -195,7 +195,8 @@ or `/skill:name`.
 - A gate passes only with evidence. A summary that says "done" can be wrong.
 - `/do` works as if you are away, so that it can finish without you. It reports each decision that
   it took for you.
-- Each correction becomes a check, so that the same mistake does not occur again.
+- Each bug gets a repair at its source, so that the same kind of bug does not occur again. A check
+  is only for what a design cannot prevent.
 - The direction, the words and the decisions are in the repository. Each new session starts from
   them, not from zero.
 - A costly check asks first, and a free check runs often. Run time alone is not a cost.
@@ -212,7 +213,8 @@ or `/skill:name`.
 - Agree to a costly check before it runs. A recipe with the ask-first mark costs money, quota or
   load on shared systems.
 - Run `/setup-project` one time to install the Project Surfaces.
-- Make each correction a check, so that the same mistake fails for each later person.
+- After a correction, look first for a design in which the mistake cannot occur. Add a check for
+  what no design can prevent.
 - Read the "Debt left" section of each pull request. Fix the Debt when your next change touches that code.
 - Expect more tokens and more work at the start. In return, you get a result that you can
   examine, not only trust.

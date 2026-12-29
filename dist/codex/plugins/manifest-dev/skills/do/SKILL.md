@@ -83,6 +83,14 @@ lasts and makes the next change easier; how you get there is yours to change.
   added or grew the solution past the Manifest's first shape and Appetite, ask first whether the promise
   is owed by the contract, whatever a commit message claims, and whether a simpler shape or a model
   of the states meets it better than one more layer. This waives no binding defect.
+- **A bug was fixed and its kind was left.** Each fix should leave fewer problems to come. This holds
+  for every bug the run fixes: its own, one on the path, or one a review or a person reports. Before
+  the fix, write down, in the log or your checkpoint notes, what in the design allows the bug, which
+  earlier fixes that weakness needed, where else it sits, and the design in which it cannot happen. A
+  first of its kind is fixed in every place it sits. From the second on, that design is the fix and
+  the earlier fixes come out; where it is gigantic (*What you meet on the way*) or a choice somebody
+  retains, the report names it to them. Beyond the fix's own test, a check is only for what no design
+  can hold. A true one-off gets a small fix. A project's own rule on this point wins.
 - **Difficulty is reported as a blocker.** Blocked means that no authorized path is left: knowledge,
   access or authority you lack, or a change to the Outcome or a hard requirement. A gate is out of
   reach on evidence only: a measured limiter that every remaining option leaves in place, whole
@@ -135,12 +143,11 @@ way. These fixes, and the findings below a gate's bar that you apply, are the bo
 build work that the Manifest requires under its scope ceiling, never a verdict: they neither fail a
 judgment gate nor reopen a settled review.
 
-- **A fix takes in every place with the same weakness,** the fix you were asked for included, and
-  places in files the change never reads. They are part of that fix, so a rule that keeps unrelated
+- **Fixes do not chain.** A different issue that a fix or a repair runs into, a failing check's code
+  included, or that a review raises about code only a fix or a repair touched, joins only when it
+  blocks that fix or a check fails. The other places of a fix's own weakness are no different issue,
+  also in files the change never reads: they are part of that fix, so a rule that keeps unrelated
   fixes out does not hold them back.
-- **Beyond that, fixes do not chain.** Another issue that a fix or a repair runs into, a failing
-  check's code included, or that a review raises about code only a fix or a repair touched, joins
-  only when it blocks that fix or a check fails.
 - **Below a gate's bar,** apply the findings at Medium or above that improve the work and dismiss the
   rest with a reason. A genuine Low is left, neither applied nor handed over.
 - **A gigantic issue stays out** and is reported as debt, with why and with the design that would end
@@ -251,7 +258,7 @@ Assume the user is AFK; make authorized decisions without asking questions. Surf
 A run ends on one of four paths. Each one's report says what changed and the evidence for the Outcome
 and every gate; the material decisions, the changes of plan or Deliverable order and the amendments,
 with reasons; the debt `references/HARVEST.md` lists; and the execution log's path when one is kept.
-The decisions include what guards a repaired mistake. For a repeat, cite the earlier record.
+The decisions include what keeps a repaired mistake from coming back. For a repeat, cite the earlier record.
 For a one-off, say what went wrong where and why no further check is due.
 
 - **Completion** — the Outcome and every current gate have fresh PASS evidence and the bounded

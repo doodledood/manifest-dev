@@ -89,7 +89,7 @@ def test_define_goal_read_only_privacy_and_overflow_invariants(core: Path) -> No
     skill = flat_file(core / "define" / "SKILL.md")
     goal = flat_file(core / "define" / "references" / "GOAL.md")
 
-    # Read-only, zero-bloat, no BUG.md pre-fix step, no /do handoff, no host continuation goal.
+    # Read-only, zero-bloat, no step before a bug fix, no /do handoff, no host continuation goal.
     for clause in (
         "write zero repository files",
         "zero Manifest files (unless the user accepts an overflow upgrade to `MANIFEST.md`)",
@@ -100,7 +100,7 @@ def test_define_goal_read_only_privacy_and_overflow_invariants(core: Path) -> No
         "Do not load task files under `tasks/` for quality gates",
         "run `RECALL.md` debt-folding",
         "cut a verification-first Deliverable 1",
-        "inject `BUG.md`'s pre-fix design step",
+        "inject the step before a bug fix that `SKILL.md` → *What fails it* asks of a Manifest",
     ):
         assert clause in goal, f"GOAL.md lost read-only/zero-bloat clause: {clause!r}"
 

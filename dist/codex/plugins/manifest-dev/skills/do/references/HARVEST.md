@@ -6,10 +6,10 @@ Each repaired finding, fixed defect and correction, including the run's own repa
 resume, gets a lock where one exists: a check, type or structure that would have made the first
 version right and stops the same mistake for every later contributor, with or without this workflow.
 
-- **Design before check:** where the code can be shaped so that the mistake cannot be made, such as a
-  type that cannot hold the wrong state or one owning site every caller has to go through, that
-  shape is the lock, and building it is the fix. A check covers what no shape can hold: a lint or
-  architecture test whose error names the fix, or an invariant test that states a property. Prose
+- **Design before check:** the design in which the mistake cannot happen, such as a type that cannot
+  hold the wrong state or one owning site every caller has to go through, is the lock, and building
+  it is the fix (`../SKILL.md` → *What fails a run*). A check covers what no design can hold: a lint
+  or architecture test whose error names the fix, or an invariant test that states a property. Prose
   alone is no lock.
 - **The bar:** the class fits one sentence that does not name this case. The original mistake, put
   back, fails the check or can no longer be written, and so does the same mistake in any other place
