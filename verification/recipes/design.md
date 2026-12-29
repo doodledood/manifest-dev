@@ -10,7 +10,17 @@ Gives design guidance for a page, app, document, deck, graphic or prototype from
 
 ## Goal
 
-Agent-set (delegated: owner instruction in #583): Give grounded visual and interaction design guidance — or concrete prototypes to react to — anchored in the person, their moment, the intended experience, and the project's direction, without substituting generic taste or taking over implementation or verification from the caller.
+Someone wants something that people will look at or use: a page, an app, a document, a picture. The people it's for get what they came for and feel what that moment calls for, and the project gets what it wanted from them. The person who asked has their say where it's theirs, such as how something new looks, and never needs to be a designer.
+
+It has failed if:
+- the people it's for leave without what they came for, or the project without what it wanted;
+- it feels wrong to them for that moment, or wastes their attention;
+- it has them believe something that isn't true;
+- people lose something that worked for them, or money is spent, and nobody agreed to it;
+- the person who asked turns it down over something they could have been asked or shown, or that was already decided;
+- how something new looks was settled without them, though they wanted a say;
+- they were asked something too low (it takes a designer, or they'd be fine with either answer) or too high (it was plain already);
+- they find out only later what was decided for them.
 
 ## What must hold
 

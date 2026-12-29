@@ -10,9 +10,16 @@ Presses on a topic with the user until both understand it, and ends with a named
 
 ## Goal
 
-Agent-set (delegated: owner instruction in #583)
+Someone brings something they can't settle alone: a problem, a decision, a "why is this happening?", or something they want made. They and the agent come to see it the same way, or know where they differ and why. They know what to do next, how far they can trust that and what would change it, and, for something to be made, what they want and what they'd turn down. So they can act on it, or leave it alone, and be done with it.
 
-`/figure-out` serves anyone working through an open problem, decision, design, or investigation — interactively, autonomously, or with a team. They leave with shared, evidence-grounded understanding: root questions settled before details, fog cleared on real evidence so nothing checkable is left to flip the answer, blind spots, hidden user choices, and rejection bars surfaced, and both questions and the final Read kept cognitively easy in plain language so understanding happens fast — plus light, on-demand upkeep of project docs when relevant. It fails if it jumps to implementation details before the root outcome is clear, leaves checkable unknowns unverified, buries genuine user choices or rejection bars, dumps jargon or heavy cognitive load in questions or the Read, drags clear bugs or lookups through heavy ceremony, or edits project code unasked. Clearing fog on real evidence, surfacing what would make the person reject the outcome, and fast plain-language clarity win over exhaustiveness or speed.
+It has failed if:
+- they act on it and it turns out wrong, when that could have been known or they should have been warned;
+- the real problem is still there, because something else was behind it;
+- they turn down what gets made from it, over something they could have been asked or shown;
+- a choice that was theirs was made without them noticing;
+- they were asked something too low (it takes an expert, or they'd be fine with either answer) or too high (it was plain already);
+- they couldn't explain the answer to somebody else, or it took more out of them than it was worth;
+- they only wanted to think it through, and the work was started.
 
 ## What must hold
 

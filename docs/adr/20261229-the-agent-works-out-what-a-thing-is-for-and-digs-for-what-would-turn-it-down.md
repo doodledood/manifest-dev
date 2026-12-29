@@ -15,7 +15,7 @@ The user, for these rulings:
 - A question can be too low, when answering it takes expertise or they would be fine with either answer,
   and too high, when its answer is obvious or on record.
 - A goal ties to the project's North Star. A saved one is timeless. No format for goals is built into the
-  skills.
+  skills. What fails it is said as what goes wrong for somebody, and not as the step that was missed.
 - What they approve is quick to judge and leaves them their grip on the work. A Manifest is for the
   agent that carries it out, and its summary is for them.
 - `define` gives a goal to paste only when it is asked for one.
@@ -61,8 +61,11 @@ question: 20261222-write-goal-and-define-interview-until-the-outcome-is-precise,
 - **The attention this frees goes to digging** for what they would turn down: first what they know and
   have not said, then what they see only in something rough.
 - **Every goal is held to tests, whatever its form.** It shows what it serves, finished work can fail
-  it, all that the person would love passes, and all that they would turn down fails. A saved one stays
-  true when a figure, a setting or a guess moves. A goal for one piece of work keeps its finish line.
+  it, all that the person would love passes, and all that they would turn down fails, said as what goes
+  wrong for somebody. How a run slips stays in the skill's instructions. A saved goal stays true when a
+  figure, a setting or a guess moves. A goal for one piece of work keeps its finish line.
+- **The goals of the three skills are the user's.** They said yes to the exact words now in the recipes of
+  `figure-out`, `define` and `design`, which an agent had written before.
 - **What they say yes to fits in one reading,** and nothing that would change their yes stands only in
   a longer text.
 - **The record is read before the first question.** The long investigation still waits for the answers.

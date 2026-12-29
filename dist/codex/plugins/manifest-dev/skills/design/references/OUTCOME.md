@@ -47,8 +47,9 @@ states it, since the next version fails it where nobody has looked.
   way, also when it reads like a feeling or a result: *it should feel like a conversation* turns away a
   plain page where everybody finds the answer at once, and *nobody leaves without the answer* does not.
   A way stays in only where they keep it, marked as theirs.
-- Everything they would turn down fails. Where such work still passes, sharpen the goal, and never close
-  the gap with a way.
+- Everything they would turn down fails, said as what goes wrong for somebody and not as the slip that
+  leads there: *they act on it and it turns out wrong*, not *a source went unread*. Where such work still
+  passes, sharpen the goal, and never close the gap with a way.
 - One that is saved to outlast the work also stays true when a figure moves, a setting is tuned or a
   guess proves wrong. Those go where they are meant to change, such as the Ticket or a decision record
   that says when to look again. A goal for one piece of work keeps its finish line, figures included.
