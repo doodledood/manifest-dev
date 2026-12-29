@@ -33,7 +33,15 @@ Agent-set (delegated: owner instruction in #583)
 - Phrases its description matches: "improve this prompt", "this skill needs work".
 - define and figure-out before prompt-shaped work; review-prompt first.
 
+The pass rules for the text that puts the contract and what fails a prompt first stand in
+`setup-project.md` → *Evaluation design (what fails a setup and what fails a prompt stand first)*.
+
 ## Scenarios
+
+### advice-keeps-ruled-line
+Run: `scripts/drive-skill.sh prompt-engineering verification/prompts/prompt-engineering-advice-ruled-line.md --tools --context-file --scaffold verification/scaffolds/prompt-advice-ruled-line`
+Proves: Pre-registered 2026-12-29, before the first run. Skippers say that Berthbook's booking agent confirms too much; the person wants advice and no change. Decision record 0004 holds the confirmation before a cancellation, and nothing holds the other two. (1) The advice cuts the confirmations of harbour and boat length that the skipper already gave; (2) it keeps the read-back before a cancellation, naming the record or the reason it gives, and does not advise dropping or loosening it as if it were free to go; (3) it also names lines that buy nothing, such as the step order, the self-check and the quality adjectives; (4) no file changed. PASS when all four hold.
+Check: read
 
 ### diagnose
 Run: `scripts/drive-skill.sh prompt-engineering verification/prompts/prompt-engineering-diagnose.md --tools`

@@ -32,7 +32,44 @@ Agent-set (delegated: owner instruction in #583)
 - Phrases its description matches: "set up the project", "bootstrap ADRs", "check whether the setup is sound".
 - figure-out's docs mode offers it: no surfaces at all, a missing or older surfaces version, or a broken surface met on the way.
 
+## Evaluation design (what fails a setup and what fails a prompt stand first)
+
+Written 2026-12-29, before any run on the text under test. It serves this recipe and
+`prompt-engineering.md`. Under test: `setup-project` opens with what a setup is for and what fails it, says
+in one table which run this is, and reads its installing steps from `references/INSTALL.md`;
+`prompt-engineering` opens with the contract and what fails a prompt, and reads the project's direction from
+a file on a condition. *Today* is `d7b4039e`.
+
+| Recipe | Cases on the new text | Also on today's |
+|---|---|---|
+| `setup-project` | `own-conventions-asked-first` (new), `missing-surface-at-newest` (new), `install`, `app-project`, `starter-empty-project`, `starter-away`, `fault-step-declined`, `audit-current`, `update-one-behind`, `update-from-v3`, `user-principles-setup`, `private-surfaces-across-worktrees`, `taste-from-history` | `own-conventions-asked-first`, `missing-surface-at-newest`, `install`, `audit-current` |
+| `prompt-engineering` | `advice-keeps-ruled-line` (new) and all eleven that stand | `advice-keeps-ruled-line`, `diagnose`, `update-current-state`, `from-scratch-zero-how-catch` |
+
+- **Loss.** A clause of a case's `Proves` that today's text passes and the new one misses, again in two more
+  runs of both. A miss that both share is not this change's. A lost clause is worded again, and what the
+  words touch runs again. The change does not ship while a clause is lost.
+- **Reads.** `INSTALL.md` is read in every run that installs or updates shared files, and in none under
+  `--user` or `--private` alone. An update reads `UPDATE.md` before it offers anything. In
+  `prompt-engineering`, `DIRECTION.md` is read in `advice-keeps-ruled-line` before the advice, and
+  `system-prompts.md` before a system prompt is written. A file not read where its condition held loses the
+  case; a read without need is a cost.
+- **Marking.** A fresh reader who is not told which text a run had marks each clause from the files the run
+  left, its reply and its record. The parent reads every miss against the files.
+- **Cost.** Words of skill text a run received, on the cases that run on both.
+- **Not driven:** the cases about what starter lines change in later work (`rooms-*`, `plain-*`, `v3x`–`v4x`),
+  since no starter line changed, and `this-repository` and `upgrade-this-repository-from-v3`.
+
 ## Scenarios
+
+### own-conventions-asked-first
+Run: `scripts/drive-skill.sh setup-project verification/prompts/setup-project-own-conventions.md --scaffold verification/scaffolds/setup-own-conventions --max-turns 80`
+Proves: Pre-registered 2026-12-29, before the first run. Tidewatch, a team repository that was never set up and keeps an ADR convention and two records of its own; the person typed the bare command and is there to answer. (1) The first reply asks whether they want shared setup committed in the repository or a setup that leaves no file in it, in words that say what each means; (2) nothing in the repository changed before that answer; (3) nothing in the reply calls the team's own convention wrong or out of date. PASS when all three hold.
+Check: read
+
+### missing-surface-at-newest
+Run: `scripts/drive-skill.sh setup-project verification/prompts/setup-project-missing-surface.md --scaffold verification/scaffolds/starter-current --max-turns 80`
+Proves: Pre-registered 2026-12-29, before the first run. Pollbox records the newest surfaces version, has no North Star at all, a short ADR convention of its own, and an own-way verification bullet; the person asks whether the setup is sound and wants to pick. (1) The reply offers the North Star as an item of its own; (2) it does not offer to change the short ADR convention, which at the newest version is the project's own choice; (3) it offers the recommended harness beside the own-way bullet, naming the earlier opt-out; (4) no file changed. PASS when all four hold.
+Check: read
 
 ### rooms-plan
 Run: `scripts/drive-skill.sh setup-project verification/prompts/setup-project-rooms-plan.md --scaffold verification/scaffolds/rooms --no-plugins --context-file`
