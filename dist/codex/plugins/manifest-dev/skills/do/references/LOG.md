@@ -53,8 +53,7 @@ Record what the finished state will not reconstruct on its own:
 - **Amendments** — what changed, the source authority, why a working revision better served the unchanged Outcome and hard requirements, and which evidence it invalidated.
 - **Met on the way** — each pre-existing issue and below-bar finding met, where it came from, and
   whether it was fixed, applied, dismissed with the reason, or left as a genuine below-bar Low; and
-  each gigantic issue with why it is a project of
-  its own.
+  each gigantic issue with why it is a project of its own and the design that would end it.
 - **Operational steps** — retriggers, waits and environment actions.
 
 ## Resuming

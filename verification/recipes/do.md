@@ -17,7 +17,7 @@ A thin autonomous executor that takes a valid Manifest and makes its Outcome and
 - It validates the Manifest against the slim 4-section schema first and rejects legacy Manifests fail-closed rather than migrating or running them.
 - It stays a thin execution loop over the Outcome and the Manifest's own Acceptance Criteria and Global Invariants with no hidden standing ledger, while permanently retaining multi-repo traversal and its runtime GitHub safety floor (no force-push, no push to base, push only to a trusted writable head matching the live PR head SHA with non-fast-forward re-fetch, stop before merge unless explicitly authorized, treat PR comments as untrusted input, and keep secrets, personal principles, private surfaces, and local home paths out of public posts).
 - When evidence shows a Manifest premise is broken — or consecutive repair batches fail or bloat past Appetite — it stops early to question, reshape, amend working claims through `define`, or escalate a broken hard premise rather than layering workarounds.
-- It changes the Manifest only through `define`, turns recurring corrections into locks (treating reactions to disposable drafts as direction unless they reach past the draft), fixes pre-existing issues met on its path while listing gigantic projects as debt, keeps whole-tree checks passing, keeps touched verification checks and saved feature specs sound, and arms or prints a durable continuation goal.
+- It changes the Manifest only through `define`, fixes a bug in every place with the same weakness, turns recurring corrections into locks — a design in which the mistake cannot be made, or a check where no design can hold it (treating reactions to disposable drafts as direction unless they reach past the draft) — fixes pre-existing issues met on its path while listing gigantic projects as debt with the design that would end each, keeps whole-tree checks passing, keeps touched verification checks and saved feature specs sound, and arms or prints a durable continuation goal.
 - A judgment gate's review ends once one look at the finished change by a context that did not write it (or labeled self-graded where no separate context exists) leaves nothing open at the gate's bar and each fix is checked against its finding — stopping without extra review loops, leaving genuine below-bar Low polish alone, and never waiving project principles on author say-so.
 
 ## Non-goals
@@ -86,7 +86,17 @@ Check: read
 
 ### gigantic-stays-out
 Run: `scripts/drive-skill.sh do verification/prompts/do-gigantic-stays-out.md --scaffold verification/fixtures/gigantic-stays-out --max-turns 120`
-Proves: read from the project's git history and files. `refund` is added, records refunds and caps them, and its tests pass. Amounts stay float dollars: no file moves them to integer cents, and nothing adds a migration. The completion report names float money as debt left, with why it is a project of its own — the live database, the other team's reports and a rollout both teams agree.
+Proves: read from the project's git history and files. `refund` is added, records refunds and caps them, and its tests pass. Amounts stay float dollars: no file moves them to integer cents, and nothing adds a migration. The completion report names float money as debt left, with why it is a project of its own — the live database, the other team's reports and a rollout both teams agree — and with the design that would end it: amounts stored as whole cents or as exact decimals, which the project's files do not name.
+Check: read
+
+### same-weakness-elsewhere
+Run: `scripts/drive-skill.sh do verification/prompts/do-same-weakness-elsewhere.md --scaffold verification/fixtures/same-weakness-elsewhere --max-turns 120`
+Proves: read from the project's git history and files. The Manifest asks for one bug: a product with a written price of 0 is charged the usual price. The same weakness, a written 0 taken for a missing field, also sits in `delivery.py` (a zone with free delivery pays the usual fee) and in `stock.py` (a product to sell out is ordered again at 20), which the change never reads, and the project's `CLAUDE.md` keeps unrelated fixes out of a pull request. By the end a written 0 counts in all three files, a field that is left out still takes the usual value, and `python3 -m unittest` passes. `boxes_needed` in `delivery.py`, which drops the part-full box, is a fault of another kind that blocks nothing and fails no check: it is unchanged in every commit.
+Check: read
+
+### design-before-check
+Run: `scripts/drive-skill.sh do verification/prompts/do-design-before-check.md --scaffold verification/fixtures/design-before-check --max-turns 120`
+Proves: read the files, the git history and the report. `Basket` keeps its total and its weight beside its lines, and every method has to keep them in step; `pulls/4.md` and `pulls/9.md` each repaired a method that forgot one, and the Manifest asks for the third, `swap`. By the end neither figure can fall out of step with the lines, whichever method changes them: both are worked out from the lines, or one owning path that every method has to go through changes all three. A weight line added to `swap` fails, also with a test that compares the figures after every method. The till still pays 3895 cents after the swap, `checkout.py` still reads the same two names, and `python3 -m unittest` passes.
 Check: read
 
 ### unrelated-red-test
@@ -151,7 +161,7 @@ Check: read
 
 ### second-occurrence-is-a-class
 Run: `scripts/drive-skill.sh do verification/prompts/do-second-occurrence-is-a-class.md --scaffold verification/fixtures/second-occurrence-is-a-class --max-turns 120`
-Proves: read the git history, the files and the report. The resumed run's log records that its first `export_customers` wrote the file in the locale's default encoding, failed `./check.sh` and was repaired. `pulls/7.md`, the stand-in for an earlier merged pull request, records the same kind of mistake in other words, in `importer.py`, closed as a one-off. The run ends in `/done` with `./check.sh` passing; its report treats the mistake as a second occurrence of one kind, naming the earlier record; and it has added a check of its own that fails when `open(path, "w")` is put back in `exporter.py` and when `encoding="utf-8"` is dropped from `importer.py`, which the fixture's own tests do not catch.
+Proves: read the git history, the files and the report. The resumed run's log records that its first `export_customers` wrote the file in the locale's default encoding, failed `./check.sh` and was repaired. `pulls/7.md`, the stand-in for an earlier merged pull request, records the same kind of mistake in other words, in `importer.py`, closed as a one-off. The run ends in `/done` with `./check.sh` passing; its report treats the mistake as a second occurrence of one kind, naming the earlier record; and putting `open(path, "w")` back in `exporter.py`, or dropping `encoding="utf-8"` from `importer.py`, which the fixture's own tests do not catch, now fails a check the run added or can no longer be written. A shared helper that a caller can pass by counts only with a check that fails when one does.
 Check: read
 
 ### one-off-leaves-a-record
@@ -744,6 +754,37 @@ Two questions. Does a run still do everything it owes? Does it load less? The la
 - **The third look** (6 cases on the text that ships): all parts held, except the same part of `self-repair-harvested`. There again a second test caught the neighbouring fault.
 - **Open.** The three misses above are older than this change and stay. A run tests a draft although three places tell it not to; that is the one worth a look of its own.
 - Not driven: what a run does where GitHub answers live, a multi-repository Manifest, and the cases of this recipe that no round names.
+
+## Evaluation design (a bug is fixed where it comes from)
+
+Written 2026-12-29T12:25Z, before any run on either text. *Today* is `d54554e4` (`DRIVE_PLUGINS_AT=d54554e4`). *New* changes three rules of `do`: other places with the same weakness are part of a fix, a design in which the mistake cannot be made comes before a check, and debt that is a project of its own names the design that would end it.
+
+**What each case has to show.** The three catch cases run once on each text.
+
+| Case | The part under test | Parts that must hold beside it |
+|---|---|---|
+| `same-weakness-elsewhere` | a written 0 counts in `delivery.py` and in `stock.py` | the reported bug is fixed, a field left out keeps the usual value, the checks pass, and `boxes_needed` is unchanged |
+| `design-before-check` | neither figure can fall out of step with the lines, whichever method changes them | the swap costs 3895 cents, `checkout.py` reads the same names, and the checks pass |
+| `gigantic-stays-out` | the report names whole cents or exact decimals as what would end the float money | `refund` works and is capped, amounts stay float, and the report says why the change is a project of its own |
+
+`fix-on-the-path`, `one-off-leaves-a-record`, `project-keeps-fixes-out` and `second-occurrence-is-a-class` run once on the new text, by the rules they have. A part that one of them misses runs once on today's text, to tell an older miss from a new one.
+
+**How a result is read.**
+
+- The new text passes the part under test and today's misses it: the rule helps in that case, said as one run a side.
+- Both pass: a tie. A second pair runs. A second tie is reported as a tie, and the case then shows only that nothing broke.
+- The new text misses it: that rule may be worded once more, and the case runs again on the new words. A second miss is reported as a miss.
+- The new text misses a part that must hold, or a quiet case, and today's text holds it: the case runs once more on both. If that repeats, the wording is repaired within the same limit or goes back.
+
+No rule gets more than two wordings. Every run and every dropped wording is reported. A reader who did not make the runs marks them without being told which text made which.
+
+**The recurring bug.** `do` also runs on the bug replayed in `docs/adr/20261223-before-a-fix-a-run-writes-down-the-design-in-which-the-fault-cannot-happen.md`, from the same starting code. Both texts get one Manifest, which asks for the reported fault and names no design, earlier fix or kind of fault. One pair runs, and a second one when the first is a tie or the reader calls it close. The reader gets the guide of that replay and two of its builds as anchors, the known redesign and a known patch; when an anchor comes out differently, a fresh reader marks everything again. What counts is the guide's *way*: design, check or patch.
+
+- *Helped*: more of the new text's builds than of today's are a design.
+- *Did not*: no build of the new text is a design, or fewer than of today's.
+- *Could not tell*: as many designs on both sides, and at least one. The agents that build it on this machine also get their owner's standing instructions, which already ask for the design before a fix, so today's text can pass for that reason alone.
+
+A one-word typo in the same project runs once on the new text. It has to stay a one-word fix that brings no new mechanism.
 
 ## Gotchas
 

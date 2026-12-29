@@ -135,14 +135,18 @@ way. These fixes, and the findings below a gate's bar that you apply, are the bo
 build work that the Manifest requires under its scope ceiling, never a verdict: they neither fail a
 judgment gate nor reopen a settled review.
 
-- **Fixes do not chain.** What a fix or a repair runs into, a failing check's code included, or a
-  review raises about code that only a fix or a repair touched, joins only when it blocks that fix or
-  a check fails.
+- **A fix takes in every place with the same weakness,** the fix you were asked for included, and
+  places in files the change never reads. They are part of that fix, so a rule that keeps unrelated
+  fixes out does not hold them back.
+- **Beyond that, fixes do not chain.** Another issue that a fix or a repair runs into, a failing
+  check's code included, or that a review raises about code only a fix or a repair touched, joins
+  only when it blocks that fix or a check fails.
 - **Below a gate's bar,** apply the findings at Medium or above that improve the work and dismiss the
   rest with a reason. A genuine Low is left, neither applied nor handed over.
-- **A gigantic issue stays out** and is reported as debt, with why: its fix is a project of its own,
-  with its own definition of done — a design decision someone should weigh, a migration or rollout
-  beyond this repository's code, or a review that would bury the change the pull request exists for.
+- **A gigantic issue stays out** and is reported as debt, with why and with the design that would end
+  it. Its fix is a project of its own, with its own definition of done — a design decision someone
+  should weigh, a migration or rollout beyond this repository's code, or a review that would bury the
+  change the pull request exists for.
   Replacing a framework, redesigning a module the change only passes through or migrating live data is
   gigantic; a failing or unrunnable test, a broken harness script, a stale line, a bug in a helper the
   change calls, a local reshape or a few dozen mechanical hits is not. Size, distance and convenience

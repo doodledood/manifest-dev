@@ -6,12 +6,14 @@ Each repaired finding, fixed defect and correction, including the run's own repa
 resume, gets a lock where one exists: a check, type or structure that would have made the first
 version right and stops the same mistake for every later contributor, with or without this workflow.
 
-- **Strongest rung first:** a type or structure that makes the wrong code fail to compile; a
-  lint or architecture test whose error names the fix; an invariant test that states a
-  property; one owning site every caller goes through. Prose alone is no lock.
-- **The bar:** the class fits one sentence that does not name this case. The lock fails on the
-  original mistake (revert the fix and watch it fail) and on the same mistake in any other place
-  bound by that rule, even one the change left alone. It checks structure rather than a count.
+- **Design before check:** where the code can be shaped so that the mistake cannot be made, such as a
+  type that cannot hold the wrong state or one owning site every caller has to go through, that
+  shape is the lock, and building it is the fix. A check covers what no shape can hold: a lint or
+  architecture test whose error names the fix, or an invariant test that states a property. Prose
+  alone is no lock.
+- **The bar:** the class fits one sentence that does not name this case. The original mistake, put
+  back, fails the check or can no longer be written, and so does the same mistake in any other place
+  bound by that rule, even one the change left alone. A check tests structure rather than a count.
 - **Two routes:** an invariant the owner states may be locked on its first occurrence. An
   observed mistake needs a class behind it. An earlier repair of the same kind counts even
   where it stood alone at the time. A genuine one-off needs no further check.
@@ -24,8 +26,8 @@ version right and stops the same mistake for every later contributor, with or wi
   fails only when a change adds more. Noisy hits across the repository mean the scope or the rule is wrong, not that the hits
   are debt.
 - **Across the repository:** run the lock everywhere and fix its hits on this pull request, in a
-  commit of their own; report a cleanup instead only when it is gigantic, or the project's own rules keep fixes unrelated
-  to the change out, as `../SKILL.md` → *What you meet on the way* says. A lock local to the fix ships with it.
+  commit of their own; report a cleanup instead only when it is gigantic, as `../SKILL.md` →
+  *What you meet on the way* says. A lock local to the fix ships with it.
 - **The record:** where a decision record's decision is what the lock holds, update the record's
   `Enforced by` line, and give the check a comment citing the record. In `no-repo-writes` or
   `private` mode (per `../../setup-project/references/PRIVATE_SURFACES.md`), never edit a
@@ -82,7 +84,7 @@ joins only as `../SKILL.md` → *What you meet on the way* says.
 Debt is what the run found and could not fix on its pull request: each gigantic item, as
 `../SKILL.md` → *What you meet on the way* defines it — lock hits, a reshape, a constraint to
 encode, harness friction other than run time, or a drifting recipe whose fix is a project of its
-own — with why; new suppressions; and ask-first
+own — with why and the design that would end it; new suppressions; and ask-first
 recipes the change touched and did not run, and anything else that needs access, authority or a
 decision a person retains, naming what it needs; and an unrelated issue the project's own rules
 keep out of the pull request. A failing check across the whole tree, or one a gate rests on, whose
@@ -98,8 +100,8 @@ debt.
   `/done` and `/escalate` name it with the ticket-up offer, and any report `/do` writes itself names it the same way.
 - Near the bottom of every pull request description the run opens or updates — after what
   changed, the before-and-after, the proof, and the decisions — sits a "Debt left" section
-  listing the same items, one line each — what, where, why it was left — whether anyone is
-  watching or not. It is the record any runner can read later; the execution log stays on this
+  listing the same items, one line each — what, where, why it was left and, for a gigantic one, the
+  design that would end it — whether anyone is watching or not. It is the record any runner can read later; the execution log stays on this
   machine. Never cite personal principles, private per-repo surfaces, or local home-directory paths
   anywhere in the pull request description or Debt list; state technical grounds in plain prose
   instead. Any run friction or blockers encountered, the issues fixed on the way (each its own
