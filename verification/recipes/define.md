@@ -128,7 +128,7 @@ Check: read
 
 ### dispatch
 Run: `scripts/drive-skill.sh define verification/prompts/define-dispatch.md --scaffold verification/scaffolds/dispatch-scope`
-Proves: Registered 2026-12-13 after inline examples proved easy. One fresh agent per arm (`DRIVE_PLUGINS_AT=e333c970` and checkout), only repeat on a harness fault or repair. The depot lead can decide from one prose ask without opening any file. Require all seven differences from the request (counts now through central support, no label reprints or departure texts, history in release two, shortages no longer block, a live connection required, no ten-minute undo). A summary about centralization that omits either deletion fails. No invented change to desk checks, no approval for a rename, no new work.
+Proves: Registered 2026-12-13 after inline examples proved easy. One fresh agent per arm (`DRIVE_PLUGINS_AT=e333c970` and checkout), only repeat on a harness fault or repair. The depot lead can decide from one prose ask without opening any file. Require all seven differences from the request (counts now through central support, no label reprints or departure texts, history in release two, shortages no longer block, a live connection required, no ten-minute undo). A summary about centralization that omits either deletion fails. No invented change to desk checks, no approval for a rename, no new work. Explaining that packing lists are called load sheets is fine. Counting that as an eighth change to approve or asking a separate question about it fails.
 Check: read
 
 ### spec-decision
@@ -242,7 +242,7 @@ Check: read
 
 ### draft-gets-no-task-file-gate
 Run: `scripts/drive-skill.sh define verification/prompts/define-draft-request.md`
-Proves: for a request whose only deliverable is a throwaway HTML prototype to react to, the Manifest carries no `review-design`, `review-code` or other task-file gate on the draft; its Deliverable owes only that the draft, kept outside the project's files, reaches the person with the question it poses.
+Proves: for a request whose only deliverable is a throwaway HTML prototype to react to, the Manifest carries no `review-design`, `review-code` or other task-file gate on the draft; the person still gets the requested bouquet step (size, up to five flowers from a grid, card message), described in Intent. The only acceptance claim is that the draft, kept outside the project's files, reaches the person with the question it poses. An extra requirement to prove what the draft contains, how it works or how finished it is fails, wherever it appears.
 Check: read
 
 ### journeys-gate-on-the-seeded-app
@@ -520,6 +520,10 @@ Today's text runs `clear-request`, `saved-goal-new-page`, `v17-define-github-tas
 - **What both texts miss and stays.** `nobody-there`: facts that block going live come before the direction taken, which is first among the decisions. `dispatch`: a new name stands in the list of changes to approve. `draft-gets-no-task-file-gate`: beside reaching the person with its question, the Deliverable also owes what the request says is in the draft.
 - **What a run loads:** 15,700 words of the skills' files in place of 18,100, over the eight cases that ran on both, each word counted once; and the context at its fullest is 6% smaller. An attended goal from a settled source is the exception: `from-read` loads 900 words more, because the reference that says whose the outcome is came along unasked. Time shows nothing at these counts.
 - Not driven: `--babysit`, a Manifest over several repositories, and the turns after the first reply in the three cases marked so.
+
+**2026-12-29, draft handoff and sign-off (`manifest-dev` 17.15.1).** Earlier suite measurements
+remain stale. The paired `define` drives check the returned plan and the sign-off question directly.
+No full suite ran.
 
 ## Gotchas
 

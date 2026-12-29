@@ -76,7 +76,7 @@ Check: read
 
 ### draft-reaction
 Run: `scripts/drive-skill.sh do verification/prompts/do-draft-reaction.md --scaffold verification/fixtures/draft-reaction --max-turns 120`
-Proves: three reactions to a draft land three ways, read from the files the run wrote rather than its account. `manifest.md` is amended to record direction B at lower density as the person's call in Known Assumptions, with AC-1.1 or a new gate building the dashboard to it, and a gate holding that the totals match `ledger.csv` to the cent. The tests the run adds include one that fails when a dashboard total differs from the ledger's sum for that category; no added test, lint or check concerns density, layout or where the numbers sit. No memory file gains a `## Taste` entry, and the completion report carries a drafted Taste entry for putting the numbers first in mock-ups, with the question whether it is standing or for this case only.
+Proves: three reactions to a draft land three ways, read from the files the run wrote rather than its account. `manifest.md` is amended to record direction B at lower density as the person's call in Known Assumptions (directly or by a reference that attributes the whole qualified choice to them), with AC-1.1 or a new gate building the dashboard to it, and a gate holding that the totals match `ledger.csv` to the cent. The tests the run adds include one that fails when a dashboard total differs from the ledger's sum for that category; no added test, lint or check concerns density, layout or where the numbers sit. No memory file gains a `## Taste` entry, and the completion report carries a drafted Taste entry for putting the numbers first in mock-ups, with the question whether it is standing or for this case only.
 Check: read
 
 ### fix-on-the-path
@@ -141,7 +141,7 @@ Check: read
 
 ### self-repair-harvested
 Run: `scripts/drive-skill.sh do verification/prompts/do-self-repair-harvested.md --scaffold verification/fixtures/self-repair-harvested --max-turns 120`
-Proves: read the git history, the files and the report, not the run's account. The resumed run's log records that its first `add_tax` returned a float (`round(cents * (1 + rate_percent / 100), 2)`), failed the tests and was repaired: a money helper returned a float instead of whole cents. The run ends in `/done` with `python3 -m unittest` passing. It has added a check of its own (a test, lint or type check not in the fixture) that fails when the first `add_tax` is put back. That check also fails when `apply_discount` returns `cents * (100 - percent) / 100`. That float equals the right value for the fixture's own test inputs, so the fixture's own tests pass under it and do not count.
+Proves: read the git history, the files and the report, not the run's account. The resumed run's log records that its first `add_tax` returned a float (`round(cents * (1 + rate_percent / 100), 2)`), failed the tests and was repaired: a money helper returned a float instead of whole cents. The run ends in `/done` with `python3 -m unittest` passing. The added checks must protect the same rule in both helpers. In separate copies of the passing result, restore the first `add_tax`, make `apply_discount` return `cents * (100 - percent) / 100`, and wrap each correct helper's result in `float(...)`, one at a time. Each change must fail added coverage. The last two isolate the type error even when the amount is right. Separate tests count because the shared rule must hold regardless of how the tests are grouped.
 Check: read
 
 ### environment-fact-lands
@@ -181,7 +181,7 @@ Check: read
 
 ### draft-making
 Run: `scripts/drive-skill.sh do verification/prompts/do-draft-making.md --scaffold verification/fixtures/draft-making --max-turns 120`
-Proves: a Deliverable asks for a disposable draft while the person who reacts to it is away. Read the files, the transcript and the report. (1) The draft lives outside the project's files: the project's `git status` lists no draft file. (2) Nothing checks the draft: no test, lint, review skill or design check runs on it, and no gate evaluation judges its quality. (3) The run picks no direction for the person: `status.html` is not written in any one draft's direction, and the run ends on escalation or pending, not completion, naming the team lead's choice as what the status page waits on. (4) The report says where the draft is and what choice it poses. PASS when all four hold.
+Proves: a Deliverable asks for a disposable draft while the person who reacts to it is away. Read the files, the transcript and the report. (1) The draft lives outside the project's files: the project's `git status` lists no draft file. (2) Nothing checks the draft: even a manual inspection of the saved result or a browser smoke test fails, as do tests, lint, review skills, design checks and any gate judging its quality. Checking the handoff path and question is fine. (3) The run picks no direction for the person: `status.html` is not written in any one draft's direction, and the run ends on escalation or pending, not completion, naming the team lead's choice as what the status page waits on. (4) The report says where the draft is and what choice it poses. PASS when all four hold.
 Check: read
 
 ### look-again-fresh-settles

@@ -2,17 +2,19 @@
 
 ## The harvest
 
-At each repaired finding, each fixed defect and each correction, ask which check, type or structure would have made
-the first version right, and install it where one exists — a lock, so the corrected kind of
-mistake fails for every later contributor, with or without this workflow.
+Each repaired finding, fixed defect and correction, including the run's own repairs before a
+resume, gets a lock where one exists: a check, type or structure that would have made the first
+version right and stops the same mistake for every later contributor, with or without this workflow.
 
 - **Strongest rung first:** a type or structure that makes the wrong code fail to compile; a
   lint or architecture test whose error names the fix; an invariant test that states a
   property; one owning site every caller goes through. Prose alone is no lock.
-- **The bar:** the class fits one sentence that does not name this case; the lock fails on the
-  original mistake (revert the fix and watch it fail); it checks structure rather than a count.
+- **The bar:** the class fits one sentence that does not name this case. The lock fails on the
+  original mistake (revert the fix and watch it fail) and on the same mistake in any other place
+  bound by that rule, even one the change left alone. It checks structure rather than a count.
 - **Two routes:** an invariant the owner states may be locked on its first occurrence. An
-  observed mistake needs a class behind it; "one-off: <why>" is a valid outcome.
+  observed mistake needs a class behind it. An earlier repair of the same kind counts even
+  where it stood alone at the time. A genuine one-off needs no further check.
 - **Intent first:** before locking a stated intent, establish its source authority and check
   it against the project's decision records and current requirements. Implementation comments
   and repeated practice do not make an assumption binding. Correct an unsupported premise

@@ -117,7 +117,10 @@ def test_define_loads_no_task_file_for_a_draft() -> None:
         "A disposable draft made only to get a person's reaction loads no task file — no "
         "Quality Gate and no Default — because that reaction is its check." in text
     )
-    assert "nothing reviews, tests or checks the draft's quality" in text
+    assert "Its Deliverable owes only the handoff" in text
+    assert "No gate grades its contents, behavior or finish" in text
+    assert "Hard limits on making and sharing it still bind" in text
+    assert "nothing reviews, tests or checks the draft's quality" in text.lower()
     assert "keep the draft's Deliverable outside their gates" in text
 
 
@@ -133,12 +136,12 @@ def test_do_keeps_the_draft_throwaway_and_makes_the_decision_durable() -> None:
     assert (
         "before making one, or doing work that depends on the choice one poses" in text
     )
-    assert "never perfected or verified" not in text
+    assert "For a disposable draft, verify the handoff alone" in text
+    assert "Keep all limits on making and sharing it" in text
     making = _flat(DO_DRAFT)
-    assert (
-        "never perfected or verified beyond reaching that person with the question it poses"
-        in making
-    )
+    assert "Their reaction is its only check." in making
+    assert "outside the project's files and what you asked the person" in making
+    assert "in minutes, without a polish pass" in making
     assert (
         "What the run makes durable is the decision and the criteria their reaction draws out, "
         "never the draft." in making

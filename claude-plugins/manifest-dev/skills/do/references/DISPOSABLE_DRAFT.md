@@ -2,7 +2,12 @@
 
 How a run makes a disposable draft, and what waits on the choice it poses; `../SKILL.md` → *What loads* defines one.
 
-Keep it outside the project's files, as finished as the person who will react to it expects, shown in minutes rather than late, and never perfected or verified beyond reaching that person with the question it poses. The choice it poses waits for that person's reaction, and work that depends on the choice is blocked on that reaction until it arrives. What the run makes durable is the decision and the criteria their reaction draws out, never the draft.
+The evidence is where you left it outside the project's files and what you asked the person.
+Their reaction is its only check. Even opening it to see whether it works, clicking through it
+or inspecting the result before handing it over spends the time the draft is meant to save.
+Give them the finish they expect in minutes, without a polish pass.
+
+The choice it poses waits for that person's reaction, and work that depends on the choice is blocked on that reaction until it arrives. What the run makes durable is the decision and the criteria their reaction draws out, never the draft.
 
 ## A reaction to a draft
 
@@ -11,12 +16,12 @@ reaction to it is not a correction: the draft was made to be reacted to, so noth
 a check should stop. By default the reaction steers the direction the draft was made to settle, and
 the design behind it, and installs no lock and drafts no Taste entry.
 
-Capture every reaction, whatever else it does. The direction picked and each criterion the
-reaction surfaced go, through an amendment (`AMENDMENTS.md`), into the Manifest — as
-gates on the real work where they bind it, and as Known Assumptions recording the person's call —
-into any Ticket the work is tracked on, and into a decision record where the choice meets the
-project's bar for one. They never go back into the draft, which changes again only when the person
-asks for another draft.
+Capture every reaction, whatever else it does. In the amendment (`AMENDMENTS.md`), the person's
+call in Known Assumptions covers the whole choice, including any conditions they put on the
+option they picked. How you interpret a change is a separate guess. Gates on the real work hold
+the criteria that bind it. The choice and criteria also go into any Ticket tracking the work and
+into a decision record where the choice meets the project's bar for one. They never go back into
+the draft, which changes again only when the person asks for another draft.
 
 Lock only what the reaction shows reaches past the draft:
 
