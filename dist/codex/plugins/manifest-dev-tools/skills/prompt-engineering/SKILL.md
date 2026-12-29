@@ -36,12 +36,12 @@ model cannot have, turns this trade round: `references/mechanics.md`.
   anyway?* can remove a line that has a source, never give it one.
 - **It says how, and nothing demands it:** steps, passes, a routine order or dependency the model would
   derive, or the same thing disguised as a *"helpful default"*, *"recommended workflow"* or *"typical
-  flow"*. What demands it is hard safety or irreversibility, law, an explicit user ruling, or a live test
-  in which current models still fail the sharpened criteria without it. So before a mechanism answers a
-  failure, state the outcome behind it with criteria that fail the bad result, and try those first. Where
-  one survives, keep the trigger and timing that made it work, and remove it once newer models pass
-  without it. On weak evidence, a protection against something rare stays only where it guards safety,
-  permission or what cannot be undone.
+  flow"*. A default value for a parameter is no how. What demands it is hard safety or irreversibility,
+  law, an explicit user ruling, or a live test in which current models still fail the sharpened criteria
+  without it. So before a mechanism answers a failure, state the outcome behind it with criteria that
+  fail the bad result, and try those first. Where one survives, keep the trigger and timing that made it
+  work, and remove it once newer models pass without it. On weak evidence, a protection against something
+  rare stays only where it guards safety, permission or what cannot be undone.
 - **It settles what was not its author's to settle.** The requester's rulings, and the limits on who may
   decide, stand. A choice left to the executor stays open to them. A proposal, a default or an overall
   approval gives nobody permission to change an end or commit someone else's resources.
@@ -72,12 +72,15 @@ not the template alone, before you change any wording, and look for four faults:
 - **Wrong or stale** — a piece is untrue or out of date, so the run repeats it.
 - **Noise** — what matters is there, buried under material that does not bear on the task.
 
+Look too at when each piece arrived: a rule read after the act needs an earlier place, not other words.
+
 Fix the input first, at its source: supply the piece or a pointer that reaches it in time, choose one
 source where two disagree, correct or drop what is wrong, cut what buries the signal. Complete means
-complete for the task. Wording edits and after-the-fact corrections — a review pass, a self-check, a rule
-added after a failure — come second: one that makes up for faulty input leaves the fault in place, and
-the next run meets it again. Look to the instructions when the input is already complete, consistent and
-clean; when the model lacks a capability no input can supply, change the architecture instead.
+complete for the task, so a fix usually trades noise for the missing piece and adds little. Wording edits
+and after-the-fact corrections — a review pass, a self-check, a rule added after a failure — come second:
+one that makes up for faulty input leaves the fault in place, and the next run meets it again. Look to the
+instructions when the input is already complete, consistent and clean; when the model lacks a capability
+no input can supply, change the architecture instead.
 
 ## Where a line sits
 
@@ -87,12 +90,15 @@ what a person has to hold: which documents exist, and when to reach for each. It
 spend it where judgment matters. Material behind a pointer costs the pointer's own line; material with no
 pointer rides on a person remembering it.
 
-Inline what every path needs, the contract first; put behind a pointer what only some paths reach. Too
-much moved down hides what the run needs. Keep a rule, its bounds and its exceptions together under one
-heading. A **pointer** names the material and the condition for reaching it, and its wording decides
-whether the run gets there: lead with the word that triggers it, give one trigger per distinct case, and
-cut what the target says about itself. Being listed somewhere says little about what a run reads. When a
-needed target is missed, sharpen the pointer before you inline the target.
+Inline what every path needs, the contract first; put behind a pointer what only some paths reach, unless
+it is hardly longer than its pointer. Too much moved down hides what the run needs. Keep a rule, its bounds
+and its exceptions together under one heading. A fact that a maintained file holds stays there, behind a
+pointer the run can follow in time.
+
+A **pointer** names the material and the condition for reaching it, and its wording decides whether the run
+gets there: lead with the word that triggers it, give one trigger per distinct case, and cut what the target
+says about itself. Being listed somewhere says little about what a run reads. When a needed target is
+missed, sharpen the pointer before you inline the target.
 
 ## Wording
 
@@ -135,7 +141,7 @@ compaction, read again the ones you still work by.
 
 | Reference | Loads when |
 |---|---|
-| `references/DIRECTION.md` | you author or change a prompt that belongs to a project, or a `personal-<area>-principles` skill is available: before the first call, unless its block, *The project's direction*, is in your context word for word, from this skill or another. The one meant is the full block, where *a covered call is decided, not asked*; a review skill's is shorter. Not for a review that loaded this skill for its prompt principles |
+| `references/DIRECTION.md` | you write, change, discuss or advise on a prompt that belongs to a project, or a `personal-<area>-principles` skill is available: before the first call, since what the project's people set down outranks this skill's defaults, unless its block, *The project's direction*, is in your context word for word, from this skill or another. The one meant is the full block, where *a covered call is decided, not asked*; a review skill's is shorter. Not for a review that loaded this skill for its prompt principles |
 | `references/mechanics.md` | the artifact is a skill, an agent or a knowledge skill: frontmatter, naming and layout; isolation and capability declarations; a gap that is data rather than behavior |
 | `references/system-prompts.md` | the artifact is a system prompt that ships in a deployment loop, and only then: ready-made blocks for a confirmation before risky or irreversible steps, tool-call budgets, ambiguity, output contracts and high-risk claims, and which blocks depend on the model |
 | `references/metaprompting.md` | a prompt is failing and there are logged traces to diagnose it from |

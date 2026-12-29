@@ -58,7 +58,7 @@ fresh session can use, with working paths from the context file to the actual re
      replaced. Name any earlier opt-out. On a decline leave the bullet and the checks as they are, and record
      the bullet of a harness found on disk that had none.
    - **On an opt-out**, name the project's commands and steps with the user and record them in the own-way form of the verification bullet in step 6,
-     so that no later run offers the harness again.
+     so no figure-out, define or do run offers the harness again.
    - **A project with nothing future runs will change** gets none; say so in the report.
 
 5. **Seed, unless `--no-mine` or the project records a surfaces version.** Load `MINING.md` and follow it: what
@@ -81,8 +81,9 @@ fresh session can use, with working paths from the context file to the actual re
 
 With no commits, no documentation and no code, install the wiring: the conventions file, the glossary of step
 1, a `NORTH_STAR.md` skeleton whose every section is `empty` with its filling condition, and the context-file
-section with the surfaces version. Offer the step before a fix, and the starter principles for the areas the
-project's stated purpose says it will hold, as `PRINCIPLES_SKILLS.md` → *Starter principles* says. Then stop.
+section with the surfaces version. Offer the step before a fix as step 6 says, the version waiting for that
+answer, and the starter principles for the areas the project's stated purpose says it will hold, as
+`PRINCIPLES_SKILLS.md` → *Starter principles* says. Then stop.
 
 There is nothing yet for a harness to check, so record its form of the verification bullet as the recommended
 default unless the user opts out here: the first run that builds something to check builds the harness's first

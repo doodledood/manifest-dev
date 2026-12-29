@@ -278,7 +278,9 @@ def test_entry_points_support_user_and_private_modes_and_respect_existing_mode()
         "references/PRIVATE_SURFACES.md",
         "Private per-repo update",
         "pending `legacy_store_dir/mode.md`",
-        "With a person there who has not said that they want shared files, ask once first",
+        "records no surfaces version has never said that it takes shared files",
+        "ask once before you write any repository file, on an installation and an update alike",
+        "Whenever somebody declines shared files later, offer those two",
         "scripts/repo-key.py",
     ):
         assert clause in setup, f"setup-project/SKILL.md lost {clause!r}"

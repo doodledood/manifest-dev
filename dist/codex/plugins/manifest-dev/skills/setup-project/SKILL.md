@@ -24,21 +24,29 @@ from the same direction, the same words, the same decisions and the same checks.
 ## Which run this is
 
 This is for a project: a repository or working folder holding, or about to hold, work later sessions will
-change — a new or empty one the user is starting counts. Take the first row that fits, before you write
-anything:
+change — a new or empty one the user is starting counts. Which file is its context file depends on the
+host, so settle that first, as `references/PRINCIPLES_SKILLS.md` → *Active-host repository context files*
+says. Then take the first row that fits, before you write anything; `--private` given with `--user` is both
+of their rows:
 
 | What you find | What the run is |
 |---|---|
-| `--user` | Portable user-level principles skills (`personal-<area>-principles`), with no project needed and no file in any repository touched: `references/PRINCIPLES_SKILLS.md` → *User-level principles skills* for a first setup, `references/UPDATE.md` → *User-level principles update* to audit installed ones, their wrappers and their `## Personal principles` pointers |
-| `--private` | A repository configured strictly outside its tree, under `~/.manifest-dev/projects/<repo-key>/`, with `git status` left clean. Per `references/PRIVATE_SURFACES.md`, resolve the key with `scripts/repo-key.py`, record the mode the user picks in `mode.md` and, in `private` mode, write the repository's private-notes line in the user context file; offer user-level principles skills alongside. Where a store exists: `references/UPDATE.md` → *Private per-repo update* |
+| `--user` | Portable user-level principles skills (`personal-<area>-principles`), with no project needed and no file in any repository touched: `references/PRINCIPLES_SKILLS.md` → *User-level principles skills* for a first setup, with the starter sets for the areas the person works in, `references/UPDATE.md` → *User-level principles update* to audit installed ones, their wrappers and their `## Personal principles` pointers |
+| `--private`, with a project in reach | That repository configured strictly outside its tree, under `~/.manifest-dev/projects/<repo-key>/`, with `git status` left clean. Per `references/PRIVATE_SURFACES.md`, resolve the key with `scripts/repo-key.py`, record the mode the user picks in `mode.md` and, in `private` mode, write the repository's private-notes line in the user context file; offer user-level principles skills alongside. Where a store exists: `references/UPDATE.md` → *Private per-repo update* |
 | No project: a chat with no workspace, a home or scratch folder, a folder holding one finished artifact, or a question that does not concern the folder the session runs in | Say so, ask which folder to set up (or offer `--user`), and write nothing until one is named |
 | An out-of-repo `mode.md` for this repository, also a pending `legacy_store_dir/mode.md`, as `references/PRIVATE_SURFACES.md` resolves it | Tell the user that the repository is configured as `no-repo-writes` or `private`, and ask whether to continue under `--private` or switch to shared setup, before proposing any repository write. A switch removes the active `mode.md`, wherever it sits, and the repository's private-notes line, and prunes an empty legacy folder, only on their yes |
-| The context file records a surfaces version, or the project already has `docs/adr/CONVENTIONS.md`, `docs/NORTH_STAR_CONVENTIONS.md`, `NORTH_STAR.md` or a project-surfaces section | An update: *The update pass* |
-| An existing repository, with commits or files of its own, and none of these | An installation: `references/INSTALL.md`. With a person there who has not said that they want shared files, ask once first: shared setup committed in the repository, or `--private` with `--user` and no file in it. Whenever somebody declines shared files later, offer those two |
+| The context file records a surfaces version, or the project already has `docs/adr/CONVENTIONS.md`, `docs/NORTH_STAR_CONVENTIONS.md`, `NORTH_STAR.md` or a project-surfaces section | An update: *The update pass*. Where no version is recorded, *Shared or private?* below comes first |
+| A repository or folder with commits or files of its own, and none of these | An installation: *Shared or private?* below, then `references/INSTALL.md` |
 | No commits, no documentation and no code | An installation: `references/INSTALL.md`, with its *Empty project* |
 
-`--no-mine` skips the seed of an installation; everything else runs as usual. Interpret only top-level
-options as flags; quoted or code-formatted mentions of them are topic text.
+**Shared or private?** A repository with commits or files of its own that records no surfaces version has
+never said that it takes shared files, whatever conventions of its own it keeps. With a person there who has
+not said so either, ask once before you write any repository file, on an installation and an update alike:
+shared setup committed in the repository, or `--private` with `--user` and no file in it. Whenever somebody
+declines shared files later, offer those two.
+
+`--no-mine` skips everything mined from history, on an update too; the rest runs as usual. Interpret only
+top-level options as flags; quoted or code-formatted mentions of them are topic text.
 
 ## What a set-up project has
 
@@ -104,10 +112,12 @@ the one the project records:
 
 Whatever version is recorded, the newest included, also load `references/upgrades/MOVE_TO_HARNESS.md` while the project has a feature map, a reader-task list or a verification-surface README to move, and offer the move as one item: the project's shape, not the number it records, says whether the move is owed. Likewise load `references/upgrades/RESHAPE_NORTH_STAR.md` while the project's `NORTH_STAR.md` is still in the older nine-field form, and offer its reshape as one item: an owner who has not yet ruled its lines is offered it again on every run.
 
-`references/INSTALL.md` holds the steps an update compares against and installs a missing surface by. On an
-update nothing in them is written unless the update offered it and the user accepted it or, for a mechanical
-item, the assignment authorizes it — or, for the harness that is installed by default, the user was told and
-did not opt out.
+Read `references/INSTALL.md` on an update too: its steps are what the copies are compared against. A surface
+the project lacks altogether, such as the glossary, a conventions file, the North Star, the surfaces section
+or the recommended harness, is offered as one item of the update whatever version the project records, and
+installed by its step when accepted. Nothing in the steps is written on an update unless the update offered
+it and the user accepted it or, for a mechanical item, the assignment authorizes it — or, for the harness
+that is installed by default, the user was told and did not opt out.
 
 ## What else loads
 
