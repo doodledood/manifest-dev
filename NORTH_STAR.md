@@ -86,9 +86,10 @@ can confidently leave the project alone."*
 *"My project makes progress that matters to the people it serves. I can use one skill or delegate
 an outcome, keep the decisions I care about, and trust the work enough to use it with minimal
 review. When I return, it still knows what it is for, what the evidence says, and what needs me.
-The code and other project artifacts get easier to change correctly as the work continues."*
+The code and other project artifacts get easier to change correctly as the work continues.
+Problems get fewer as the work continues, because each is solved where it comes from."*
 
-— ruled: 2026-10-23. Records: Projects advance toward assigned outcomes within delegated authority; The promise includes a codebase that gets easier to change correctly.
+— ruled: 2026-10-23, and its last sentence 2026-12-29 by the owner. Records: Projects advance toward assigned outcomes within delegated authority; The promise includes a codebase that gets easier to change correctly; The goal says that problems get fewer because each is solved where it comes from.
 
 The ambition includes ongoing operation of a business within the authority its owner grants —
 driven directly by a person or through an agent platform built on manifest-dev — and progress on
@@ -164,6 +165,13 @@ recognition is welcome as a consequence, never a target traded against those end
 - **Shipped work that had to be reworked** — a rate; down.
 
   — empty: the trust part of the goal has no measure. What would fill it: the eval baseline or our own projects reporting rework. 2026-10-21
+
+- **Bugs that come back** — among the bugs fixed after they shipped, the share that a better fix of an
+  earlier shipped bug would have prevented: one change of design, within reach at the time, that stops
+  both; down. Whoever marks a repeat names that change. Read it beside the number of bugs, since
+  fewer one-offs alone push the share up.
+
+  — empty: nobody has counted a period yet. What would fill it: two periods of one of our own projects, each marked from an equally long stretch of its history by someone who made none of the fixes. 2026-12-29. Records: The North Star counts the bugs that come back.
 
 - **A codebase that gets easier to change correctly** — corrections that became checks, and debt
   paid on the path of later changes; up.

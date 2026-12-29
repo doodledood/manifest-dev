@@ -1,0 +1,1 @@
+/manifest-dev:define --autonomous Plan this, nobody is around to answer until tomorrow: the wage sheet (`ferry/rota.py`) should also say how many boats each person was on. And Ana's Friday says 4.8 hours there when she was on the boats for almost six, so fix that with it.

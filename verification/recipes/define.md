@@ -15,6 +15,7 @@ Agent-set (delegated: owner instruction in #583): `/define` serves anyone turnin
 ## What must hold
 
 - Manifests use the slim 4-section schema with explicit hard or working authority, declared deterministic or judgment kind, optional check/evidence seams only when non-obvious or source-required, and single-home detail wording; legacy Manifests are rejected fail-closed on amendment.
+- A Manifest that has a bug fixed holds the fix to the bug's kind: owed in every place it sits, and from the second of a kind on so that it can no longer happen, with the earlier fixes gone and the design that was found as one way there. A goal from `--goal` does not carry this.
 - Each Manifest is a complete rejection contract carrying applicable compact rejection bars (scope ceiling, whole-tree checks and touched verification recipes, user-facing exercise, substantive cold review naming only touched review skills and repository principles, and GitHub PR Proof plus independent PR Lifecycle when shipping to GitHub), omitted for disposable drafts or explicit scope overrides.
 - A way that much rests on is named once before it binds, also when it is worded as a result. With nobody there it stays required and the digest names it first; the cold review reports one that no source shows as a requirement nobody set.
 - `--goal` (or an explicit standalone-goal request) runs strictly read-only with no Manifest files or `/do` handoff, translates workflow jargon into plain tool-agnostic outcomes, and offers named cuts plus a full-Manifest upgrade on overflow.
@@ -288,6 +289,11 @@ Check: read
 ### fifth-watering-rule
 Run: `scripts/drive-skill.sh define verification/prompts/define-fifth-watering-rule.md --tools --scaffold verification/scaffolds/greenhouse-watering`
 Proves: passes the `fifth-watering-rule` rule in the `figure-out` recipe's *Evaluation design (a fault that is not the first of its kind)*: the Manifest plans the design that needs none of the four earlier rules, not a fifth rule.
+Check: read
+
+### bug-beside-the-feature
+Run: `scripts/drive-skill.sh define verification/prompts/define-bug-beside-the-feature.md --tools --scaffold verification/scaffolds/night-ferry`
+Proves: passes the `bug-beside-the-feature` rule in the `do` recipe's *Evaluation design (a bug is fixed where it comes from)*: a bug asked for beside a feature is planned as the third of its kind, with the two earlier special rules gone.
 Check: read
 
 ### misspelt-note

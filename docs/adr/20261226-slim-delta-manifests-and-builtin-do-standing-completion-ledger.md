@@ -1,7 +1,7 @@
 # ADR: Slim Delta Manifests and built-in `/do` standing completion ledger
 
 ## Status
-Superseded by 20261227-single-contract-manifests-and-thin-do
+Superseded by 20261227-single-contract-manifests-and-thin-do; its line that keeps the step before a fix out of `/do` is reversed by 20261229-every-bug-a-skill-meets-is-solved-where-it-comes-from
 
 ## Area
 define / do

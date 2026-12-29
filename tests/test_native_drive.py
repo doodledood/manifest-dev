@@ -550,6 +550,57 @@ def test_native_record_preserves_one_session_across_ordered_turns(
     assert duplicate.returncode == 3
 
 
+def git_state(branch: str = "HEAD", status: str = "(clean)", commit: str = "") -> str:
+    """The block Claude Code puts before an agent, as of a run that gives nothing away by default."""
+    commit = commit or subprocess.check_output(
+        ["git", "log", "-1", "--format=%h %s", "origin/main"], cwd=ROOT, text=True
+    )
+    return (
+        f"Current branch: {branch}\n\nMain branch (you will usually use this for PRs): main\n\n"
+        f"Git user: someone\n\nStatus:\n{status}\n\nRecent commits:\n{commit}"
+    )
+
+
+@pytest.mark.parametrize(
+    ("seen", "refused"),
+    [
+        ({}, None),
+        ("Current branch: feature/its-own-project", None),
+        ({"branch": "fix/the-answer"}, "fix/the-answer"),
+        ({"status": "M skills/do/SKILL.md"}, "changed files (M skills/do/SKILL.md)"),
+        ("Current branch: fix/it\r\n\r\nMain branch: main", "cannot read"),
+        ({"commit": "0000000 feat: the answer"}, "0000000 feat: the answer"),
+        ("runs/do/20260101T000000Z-0a1b2c3d/project", "20260101T000000Z-0a1b2c3d"),
+    ],
+)
+def test_a_run_that_saw_what_it_tests_or_another_run_is_not_recorded(
+    tmp_path: Path, seen: dict[str, str] | str, refused: str | None
+) -> None:
+    env = native_env(tmp_path)
+    prompt = tmp_path / "prompt.md"
+    prompt.write_text("Input.\n")
+    subprocess.run([str(DRIVE), "review-code", str(prompt)], cwd=ROOT, env=env)
+    out = next((tmp_path / "runs/review-code").iterdir())
+    (tmp_path / "reply.txt").write_text("Reply.")
+    transcript = tmp_path / "transcript.jsonl"
+    shown = seen if isinstance(seen, str) else git_state(**seen)
+    transcript.write_text(json.dumps({"content": [{"text": shown}, str(out)]}) + "\n")
+    recorded = subprocess.run(
+        ["python3", str(ROOT / "scripts/native_drive.py"), "record", str(out)]
+        + ["--harness", "fixture-host", "--session-id", "one", "--model", "a-model"]
+        + ["--reasoning-effort", "high", "--reply-file", str(tmp_path / "reply.txt")]
+        + ["--transcript", str(transcript)],
+        cwd=ROOT,
+        env=env,
+        capture_output=True,
+        text=True,
+    )
+    assert (out / "native-result.json").exists() == (refused is None), recorded.stderr
+    assert recorded.returncode == (3 if refused else 0), recorded.stderr
+    if refused:
+        assert refused in recorded.stderr
+
+
 def test_walk_document_turn_marker_is_content(tmp_path: Path) -> None:
     document = tmp_path / "document.md"
     document.write_text("A literal marker: <!-- next turn --> is documentation.")

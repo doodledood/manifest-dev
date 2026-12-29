@@ -42,6 +42,16 @@ A read, or a turn on the way to it, fails when:
   and nothing that exists is changed or removed before its job is known. A frame that you brought in
   gives way when the evidence opens a better one. A limit that would rule options out is known to be
   real, as one they have established is, or is named as habit.
+- **It fixes a bug and leaves its kind.** Each fix should leave fewer problems to come, also where the
+  bug is not the topic. Before the read recommends a fix, it says what in the design allows the bug,
+  which earlier fixes that weakness needed, where else it sits, and the design in which it cannot
+  happen. A first of its kind is fixed in every place it sits. From the second on, that design is the
+  fix: it answers every report that the earlier fixes answered, and they come out. Where it is a
+  project of its own or a choice somebody keeps, the bug is still fixed in every place it sits, and
+  the read names the design to them. Beyond the fix's own test, a check is only for what no design can
+  hold. A true one-off, which sits nowhere else and is not shown to come back, gets a small fix, and
+  one line saying so instead of the rest. A project's own rule on how, or how far, a bug is fixed
+  wins.
 - **It takes a choice that was theirs, or hides one you made.**
 - **It costs them more than it must.** Jargon, a question that cannot be answered from its own words,
   several asks where the first answer decides the rest, or ceremony on a clear bug, a lookup or a

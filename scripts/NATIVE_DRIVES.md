@@ -31,13 +31,14 @@ not an operating-system sandbox or a claim of equal results across models.
    host: replace it as a harness fault.
    If cross-case content reaches a subject, report the exposure and replace that drive; do not
    count it as isolated behavior evidence. When runs go side by side, a listing of the machine's
-   processes is one way it gets there: it shows the other runs' commands and what they write. Once
-   the runs end, search each transcript for the other runs' ids.
+   processes is one way it gets there: it shows the other runs' commands and what they write.
    Claude Code also hands every agent it starts the branch name, changed files and last five
    commit subjects of the checkout the parent works in, and on a feature branch those name the
    behavior under test. Prepare the runs first, then start the subjects while that checkout is
-   clean at the commit the change starts from (`git checkout --detach BASE`), and switch back once
-   they have all started.
+   clean at the commit the change starts from (`git checkout --detach BASE`). Work on in a second
+   worktree, and switch back once they have all started. The first agent started after the switch
+   can still get the state from before it, as the first of each of two rounds did on 2026-12-29, so
+   start one that does not count first.
 4. Deliver later `turns` entries to the same agent, in order. Save its actual terminal replies
    and artifacts and the session identity the host returned. Use the requested `MODEL` and
    `MODEL_REASONING_EFFORT` when supplied; otherwise inherit the session settings and report
@@ -46,6 +47,9 @@ not an operating-system sandbox or a claim of equal results across models.
    `python3 scripts/native_drive.py record RUN_DIRECTORY --harness HOST --session-id SESSION_ID
    --model MODEL --reasoning-effort EFFORT --reply-file REPLY_FILE --turn TURN_NUMBER`.
    Use `--status failed` for a failed turn. The subject agent writes no completion receipt.
+   Where the host keeps the transcript in a file of JSON lines, add `--transcript FILE`: a run that
+   was shown a working branch's name, changed files, a commit that is not on the main branch, or
+   another run's id is refused, and replaced as a harness fault.
 6. Resume the original recipe with `MANIFEST_DEV_DRIVE_RUN=RUN_DIRECTORY`. Matching input,
    snapshot, catalog, settings and ordered completed turns are required. Changed companions,
    wrong requests and partial/failed results cannot pass. **The parent then grades actual

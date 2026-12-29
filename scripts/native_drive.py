@@ -19,6 +19,7 @@ import subprocess
 import sys
 import time
 import uuid
+from collections.abc import Iterator
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -529,7 +530,7 @@ def finish(out: Path, args: argparse.Namespace, feature: str, prompt: str) -> No
             "The host starts a fresh general agent with the scenario as its brief; preparation is incomplete evidence."
         )
         print(
-            f"Caller records the actual reply with: {sys.executable} {ROOT / 'scripts/native_drive.py'} record {out} --harness HOST --session-id ID --model MODEL --reasoning-effort EFFORT --reply-file FILE"
+            f"Caller records the actual reply with: {sys.executable} {ROOT / 'scripts/native_drive.py'} record {out} --harness HOST --session-id ID --model MODEL --reasoning-effort EFFORT --reply-file FILE [--transcript FILE]"
         )
         print(
             "For multiple user turns, continue the same native session with each request turn, recording --turn N in order."
@@ -627,6 +628,69 @@ def finish(out: Path, args: argparse.Namespace, feature: str, prompt: str) -> No
     )
 
 
+# The checkout's state as Claude Code puts it before the agents it starts.
+GIT_STATE = re.compile(
+    r"Current branch: (?P<branch>.*)\n\nMain branch .*: (?P<main>\S+)\n(?:.*\n)*?"
+    r"Status:\n(?P<status>(?:.*\n)+?)\nRecent commits:\n(?P<commits>(?:[0-9a-f]{7,40} .*\n?)+)"
+)
+
+
+def strings(value: object) -> Iterator[str]:
+    """Every text in a decoded JSON value."""
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, (dict, list)):
+        for item in value.values() if isinstance(value, dict) else value:
+            yield from strings(item)
+
+
+def landed(commit: str, main: str) -> bool:
+    return any(
+        subprocess.run(
+            ["git", "-C", str(ROOT), "merge-base", "--is-ancestor", commit, ref],
+            capture_output=True,
+        ).returncode
+        == 0
+        for ref in (f"origin/{main}", main)
+    )
+
+
+def refuse_seen_hints(transcript: Path, run: Path) -> None:
+    """Fail when the host showed the subject what the run was testing, or another run."""
+    if not transcript.is_file():
+        fail(f"there is no transcript at {transcript}")
+    seen = transcript.read_text(errors="replace")
+    try:
+        lines = [json.loads(line) for line in seen.splitlines() if line.strip()]
+    except json.JSONDecodeError as error:
+        fail(f"{transcript} is not whole JSON lines: {error}")
+    hints: list[str] = []
+    for line in lines:
+        for text in strings(line):
+            states = list(GIT_STATE.finditer(text))
+            if "Current branch:" in text and "Main branch" in text and not states:
+                hints.append("a checkout state that this check cannot read")
+            for state in states:
+                if state["branch"] not in {"HEAD", state["main"]}:
+                    hints.append(f"the branch {state['branch']}")
+                if state["status"].strip() != "(clean)":
+                    files = ", ".join(state["status"].split("\n")).strip(", ")
+                    hints.append(f"changed files ({files})")
+                hints += [
+                    f"the commit {commit}"
+                    for commit in state["commits"].splitlines()
+                    if not landed(commit.split()[0], state["main"])
+                ]
+    if hints:
+        fail(
+            f"the subject was shown {'; '.join(dict.fromkeys(hints))}. Replace the run, and start it"
+            " from a clean checkout detached at the base, after one agent that does not count"
+        )
+    runs = set(re.findall(r"\b\d{8}T\d{6}Z-[0-9a-f]{8}\b", seen))
+    if others := sorted(runs - {run.resolve().name}):
+        fail(f"the subject saw another run ({', '.join(others)}); replace the run")
+
+
 def record() -> None:
     parser = argparse.ArgumentParser(
         description="Caller records an actual native harness terminal reply"
@@ -638,12 +702,19 @@ def record() -> None:
     parser.add_argument("--model", required=True)
     parser.add_argument("--reasoning-effort", required=True)
     parser.add_argument("--reply-file", required=True, type=Path)
+    parser.add_argument(
+        "--transcript",
+        type=Path,
+        help="the subject's transcript as JSON lines, checked for what the checkout and other runs give away",
+    )
     parser.add_argument("--turn", type=int, default=1)
     parser.add_argument("--fallback-approval", default="")
     parser.add_argument(
         "--status", choices=["completed", "failed"], default="completed"
     )
     args = parser.parse_args()
+    if args.transcript:
+        refuse_seen_hints(args.transcript, args.run)
     request_path = args.run / "native-request.json"
     request = json.loads(request_path.read_text())
     path = args.run / "native-result.json"

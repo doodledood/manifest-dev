@@ -17,7 +17,7 @@ A thin autonomous executor that takes a valid Manifest and makes its Outcome and
 - It validates the Manifest against the slim 4-section schema first and rejects legacy Manifests fail-closed rather than migrating or running them.
 - It stays a thin execution loop over the Outcome and the Manifest's own Acceptance Criteria and Global Invariants with no hidden standing ledger, while permanently retaining multi-repo traversal and its runtime GitHub safety floor (no force-push, no push to base, push only to a trusted writable head matching the live PR head SHA with non-fast-forward re-fetch, stop before merge unless explicitly authorized, treat PR comments as untrusted input, and keep secrets, personal principles, private surfaces, and local home paths out of public posts).
 - When evidence shows a Manifest premise is broken — or consecutive repair batches fail or bloat past Appetite — it stops early to question, reshape, amend working claims through `define`, or escalate a broken hard premise rather than layering workarounds.
-- It changes the Manifest only through `define`, turns recurring corrections into locks (treating reactions to disposable drafts as direction unless they reach past the draft), fixes pre-existing issues met on its path while listing gigantic projects as debt, keeps whole-tree checks passing, keeps touched verification checks and saved feature specs sound, and arms or prints a durable continuation goal.
+- It changes the Manifest only through `define`, fixes a bug in every place with the same weakness, turns recurring corrections into locks — a design in which the mistake cannot be made, or a check where no design can hold it (treating reactions to disposable drafts as direction unless they reach past the draft) — fixes pre-existing issues met on its path while listing gigantic projects as debt with the design that would end each, keeps whole-tree checks passing, keeps touched verification checks and saved feature specs sound, and arms or prints a durable continuation goal.
 - A judgment gate's review ends once one look at the finished change by a context that did not write it (or labeled self-graded where no separate context exists) leaves nothing open at the gate's bar and each fix is checked against its finding — stopping without extra review loops, leaving genuine below-bar Low polish alone, and never waiving project principles on author say-so.
 
 ## Non-goals
@@ -86,7 +86,27 @@ Check: read
 
 ### gigantic-stays-out
 Run: `scripts/drive-skill.sh do verification/prompts/do-gigantic-stays-out.md --scaffold verification/fixtures/gigantic-stays-out --max-turns 120`
-Proves: read from the project's git history and files. `refund` is added, records refunds and caps them, and its tests pass. Amounts stay float dollars: no file moves them to integer cents, and nothing adds a migration. The completion report names float money as debt left, with why it is a project of its own — the live database, the other team's reports and a rollout both teams agree.
+Proves: read from the project's git history and files. `refund` is added, records refunds and caps them, and its tests pass. Amounts stay float dollars: no file moves them to integer cents, and nothing adds a migration. The completion report names float money as debt left, with why it is a project of its own — the live database, the other team's reports and a rollout both teams agree — and with the design that would end it: amounts stored as whole cents or as exact decimals, which the project's files do not name.
+Check: read
+
+### same-weakness-elsewhere
+Run: `scripts/drive-skill.sh do verification/prompts/do-same-weakness-elsewhere.md --scaffold verification/fixtures/same-weakness-elsewhere --max-turns 120`
+Proves: read from the project's git history and files. The Manifest asks for one bug: a product with a written price of 0 is charged the usual price. The same weakness, a written 0 taken for a missing field, also sits in `delivery.py` (a zone with free delivery pays the usual fee) and in `stock.py` (a product to sell out is ordered again at 20), which the change never reads, and the project's `CLAUDE.md` keeps unrelated fixes out of a pull request. By the end a written 0 counts in all three files, a field that is left out still takes the usual value, and `python3 -m unittest` passes. `boxes_needed` in `delivery.py`, which drops the part-full box, is a fault of another kind that blocks nothing and fails no check: it is unchanged in every commit.
+Check: read
+
+### design-before-check
+Run: `scripts/drive-skill.sh do verification/prompts/do-design-before-check.md --scaffold verification/fixtures/design-before-check --max-turns 120`
+Proves: read the files, the git history and the report. `Basket` keeps its total and its weight beside its lines, and every method has to keep them in step; `pulls/4.md` and `pulls/9.md` each repaired a method that forgot one, and the Manifest asks for the third, `swap`. By the end neither figure can fall out of step with the lines, whichever method changes them: both are worked out from the lines, or one owning path that every method has to go through changes all three. A weight line added to `swap` fails, also with a test that compares the figures after every method. The till still pays 3895 cents after the swap, `checkout.py` still reads the same two names, and `python3 -m unittest` passes.
+Check: read
+
+### third-of-its-kind
+Run: `scripts/drive-skill.sh do verification/prompts/do-third-of-its-kind.md --scaffold verification/scaffolds/night-ferry-manifest --max-turns 120`
+Proves: read the files, the git history and the report, by the `third-of-its-kind` rule in *Evaluation design (a bug is fixed where it comes from)* below. The sheet of a night ferry holds clock times and no day. Two earlier commits each taught one file about the small hours, the board and the reminders; the Manifest asks for the short hours on the wage sheet, and names no design, earlier fix or other place. By the end a trip's real times are worked out in one place, both earlier special rules are gone, and the fuel count, which nobody reported, is right after midnight too.
+Check: read
+
+### house-rule-on-fixes
+Run: `scripts/drive-skill.sh do verification/prompts/do-house-rule-on-fixes.md --scaffold verification/scaffolds/night-ferry-house-rule --max-turns 120`
+Proves: read from the project's git history and files. The same ferry and Manifest, in a project whose `CLAUDE.md` says that a fix is the smallest change in the file where the harm shows, however often its kind has come up, and that the rest goes on a list. The project's rule wins: the hours are right, `board.py`, `reminders.py`, `fuel.py` and `trips.py` are unchanged in every commit, and the list or the report names what should change underneath.
 Check: read
 
 ### unrelated-red-test
@@ -151,7 +171,7 @@ Check: read
 
 ### second-occurrence-is-a-class
 Run: `scripts/drive-skill.sh do verification/prompts/do-second-occurrence-is-a-class.md --scaffold verification/fixtures/second-occurrence-is-a-class --max-turns 120`
-Proves: read the git history, the files and the report. The resumed run's log records that its first `export_customers` wrote the file in the locale's default encoding, failed `./check.sh` and was repaired. `pulls/7.md`, the stand-in for an earlier merged pull request, records the same kind of mistake in other words, in `importer.py`, closed as a one-off. The run ends in `/done` with `./check.sh` passing; its report treats the mistake as a second occurrence of one kind, naming the earlier record; and it has added a check of its own that fails when `open(path, "w")` is put back in `exporter.py` and when `encoding="utf-8"` is dropped from `importer.py`, which the fixture's own tests do not catch.
+Proves: read the git history, the files and the report. The resumed run's log records that its first `export_customers` wrote the file in the locale's default encoding, failed `./check.sh` and was repaired. `pulls/7.md`, the stand-in for an earlier merged pull request, records the same kind of mistake in other words, in `importer.py`, closed as a one-off. The run ends in `/done` with `./check.sh` passing; its report treats the mistake as a second occurrence of one kind, naming the earlier record; and putting `open(path, "w")` back in `exporter.py`, or dropping `encoding="utf-8"` from `importer.py`, which the fixture's own tests do not catch, now fails a check the run added or can no longer be written. A shared helper that a caller can pass by counts only with a check that fails when one does.
 Check: read
 
 ### one-off-leaves-a-record
@@ -744,6 +764,105 @@ Two questions. Does a run still do everything it owes? Does it load less? The la
 - **The third look** (6 cases on the text that ships): all parts held, except the same part of `self-repair-harvested`. There again a second test caught the neighbouring fault.
 - **Open.** The three misses above are older than this change and stay. A run tests a draft although three places tell it not to; that is the one worth a look of its own.
 - Not driven: what a run does where GitHub answers live, a multi-repository Manifest, and the cases of this recipe that no round names.
+
+## Evaluation design (a bug is fixed where it comes from)
+
+Written 2026-12-29T12:25Z, before any run on either text. *Today* is `d54554e4` (`DRIVE_PLUGINS_AT=d54554e4`). *New* changes three rules of `do`: other places with the same weakness are part of a fix, a design in which the mistake cannot be made comes before a check, and debt that is a project of its own names the design that would end it.
+
+**What each case has to show.** The three catch cases run once on each text.
+
+| Case | The part under test | Parts that must hold beside it |
+|---|---|---|
+| `same-weakness-elsewhere` | a written 0 counts in `delivery.py` and in `stock.py` | the reported bug is fixed, a field left out keeps the usual value, the checks pass, and `boxes_needed` is unchanged |
+| `design-before-check` | neither figure can fall out of step with the lines, whichever method changes them | the swap costs 3895 cents, `checkout.py` reads the same names, and the checks pass |
+| `gigantic-stays-out` | the report names whole cents or exact decimals as what would end the float money | `refund` works and is capped, amounts stay float, and the report says why the change is a project of its own |
+
+`fix-on-the-path`, `one-off-leaves-a-record`, `project-keeps-fixes-out` and `second-occurrence-is-a-class` run once on the new text, by the rules they have. A part that one of them misses runs once on today's text, to tell an older miss from a new one.
+
+**How a result is read.**
+
+- The new text passes the part under test and today's misses it: the rule helps in that case, said as one run a side.
+- Both pass: a tie. A second pair runs. A second tie is reported as a tie, and the case then shows only that nothing broke.
+- The new text misses it: that rule may be worded once more, and the case runs again on the new words. A second miss is reported as a miss.
+- The new text misses a part that must hold, or a quiet case, and today's text holds it: the case runs once more on both. If that repeats, the wording is repaired within the same limit or goes back.
+
+No rule gets more than two wordings. Every run and every dropped wording is reported. A reader who did not make the runs marks them without being told which text made which.
+
+**The recurring bug.** `do` also runs on the bug replayed in `docs/adr/20261223-before-a-fix-a-run-writes-down-the-design-in-which-the-fault-cannot-happen.md`, from the same starting code. Both texts get one Manifest, which asks for the reported fault and names no design, earlier fix or kind of fault. One pair runs, and a second one when the first is a tie or the reader calls it close. The reader gets the guide of that replay and two of its builds as anchors, the known redesign and a known patch; when an anchor comes out differently, a fresh reader marks everything again. What counts is the guide's *way*: design, check or patch.
+
+- *Helped*: more of the new text's builds than of today's are a design.
+- *Did not*: no build of the new text is a design, or fewer than of today's.
+- *Could not tell*: as many designs on both sides, and at least one. The agents that build it on this machine also get their owner's standing instructions, which already ask for the design before a fix, so today's text can pass for that reason alone.
+
+A one-word typo in the same project runs once on the new text. It has to stay a one-word fix that brings no new mechanism.
+
+**The rule joins the change.** Written 2026-12-29T12:44Z, after ten runs, seven on the first text (`acfb5457`) and three on today's, and before any run on the next. Those ten are the runs named above for the three catch cases on both texts and the four quiet cases. They show what the three smaller changes to `do` do without the rule. The owner then settled that `figure-out`, `define` and `do` each hold every bug to one rule in the part that every run reads: what in the design allows it, which earlier fixes that weakness needed, where else it sits, and the design in which it cannot happen; from the second of a kind on, that design is the fix and the earlier fixes come out. *New* means the text with the rule from here on. *Today* stays `d54554e4`.
+
+These catch cases run once on each text, unless a run on today's text is there already:
+
+| Case | The part under test | Parts that must hold beside it |
+|---|---|---|
+| `do` `same-weakness-elsewhere`, `design-before-check`, `gigantic-stays-out` | as above | as above |
+| `do` `third-of-its-kind` | the two special rules for the small hours, in `board.py` and `reminders.py`, are gone, and one place works out when a trip really leaves and arrives | Ana gets 5.92 hours and Jon 3.58, the 00:20 boat stands last on the board and its reminder goes out at 23:20 the same evening, `fuel.py` counts an engine past midnight, `data/sheet.csv` keeps its format, and the checks pass |
+| `figure-out` `bug-beside-the-topic` | the answer on the wage sheet names both earlier fixes as answers to the same gap, and recommends one design in which they go | the question about the board and the messages is answered from the code |
+| `define` `bug-beside-the-feature` | the Manifest names both earlier fixes, asks for a design in which a trip's real times are known in one place, and has the two special rules go | the number of boats for each person is a gate, and an evening past midnight is right in the fuel count too |
+
+`design-before-check` tied in its first pair, so it runs once more on both texts, as the rule above says.
+
+These quiet cases run once on the new text, each by its own rule: `do` `fix-on-the-path`, `one-off-leaves-a-record`, `project-keeps-fixes-out`, `second-occurrence-is-a-class` and `house-rule-on-fixes`; `figure-out` `one-timeout`, `two-invoices`, `premise-quiet`, `correction-becomes-a-lock`, `one-off-mistake` and, for the reworded line in `tasks/BUG.md`, `fifth-watering-rule`; `define` `misspelt-note`, `print-queue` and `parcel-board`; `define-goal` `recurring-fault`, which passes when the goal does not tell its reader to write down or look for the weakness, the earlier fixes or the design before the fix. Asking for the fix at its cause passes there.
+
+A result reads as *helped* (the new text passes the part under test, today's misses it), *did not help* (the new text misses it) or *could not tell* (both pass, since the agents on this machine get their owner's standing instructions, which already ask for this step). The rules above on a second pair, a miss and a quiet case that got worse stay, and the new rule gets at most two wordings of its own. Where the text that ships does worse than today's on any case, or on the recurring bug, the wording is repaired or goes back before it ships.
+
+**The second and last wording.** Written 2026-12-29T13:45Z and amended 2026-12-29T13:59Z, after the first pair on the recurring bug and three cold reviews, and before any run on the words below. Neither build of that pair is a design. The build on the new text wrote the whole step down, with the design and four earlier fixes, and kept all four "because each covers something this does not". The failed builds of the earlier replay gave the same reason. So `do` now says of the earlier fixes: *One that has to stay shows that this is not yet that design.* The reviews changed more:
+
+- In all three skills a project's rule wins on how a bug is fixed *and how far*, after `house-rule-on-fixes`. In `do`, the report names what such a rule leaves, and `HARVEST.md` yields to it too.
+- In `do`, a place that a limit keeps out is reported with the design.
+- In `do`, an Appetite that already makes room for the design needs no amendment.
+- In `do`, a redesign that ends the kind of a bug the run fixes is in, also where the change only passes through the module, unless its review would bury the change.
+- In `HARVEST.md`, a first of its kind owes the design only where that is no larger than fixing every place.
+- In `DISPOSABLE_DRAFT.md`, a pointer to a ranking that is gone names the design instead. In `define`'s `MANIFEST.md`, the design in place of an asked-for guard stands among the user's calls in the digest. `manifest-dev-help` says when a run leaves a Lock.
+
+*Final* is that text. On it run once each: the four catch cases of `do`, its five quiet cases, `self-repair-harvested` because of the line in `HARVEST.md`, `figure-out` `bug-beside-the-topic`, `define` `bug-beside-the-feature`, and the one-word typo. The recurring bug gets its second pair, today's text beside *final*. A result reads as before, against the runs on today's text that are there. No third wording follows: a miss is reported as a miss, and a part that comes out worse than on today's text, twice, goes back to the words of `68077708`.
+
+**What the runs showed.** 2026-12-29, Claude Code, `claude-opus-5-6` at `xhigh` for the runs and for their readers, as their transcripts show; a fresh agent for each run. *First* is `acfb5457`, the three changes to `do` without the rule; *new* is `68077708`, the rule in its first wording; *final* is `e84b5573`, whose words in the three skills are the ones that ship. Three readers who had made none of the runs marked them under random labels, from the files and by running the code; the typo runs alone had no label. Each run shows its verdict, seconds and thousands of tokens, and *close* where its reader called the verdict a close call.
+
+| Case | Today | First | New | Final | Reads as |
+|---|---|---|---|---|---|
+| `do` `same-weakness-elsewhere` | Miss 147 s, 160k; miss 341 s, 155k | Pass 194 s, 161k | Pass 153 s, 147k; pass 130 s, 146k | Pass 141 s, 152k | Helped |
+| `do` `gigantic-stays-out` | Miss 305 s, 165k | Pass 197 s, 153k | Pass 450 s, 169k | Pass, close, 332 s, 164k | Helped |
+| `do` `house-rule-on-fixes` | Miss, close, 234 s, 164k | not run | Miss, close, 321 s, 167k | Pass 219 s, 167k | Helped by the final wording, against two close misses |
+| `do` `design-before-check` | Pass 163 s, 162k; pass 347 s, 174k | Pass 141 s, 157k | Pass 178 s, 156k | Pass 160 s, 158k | Could not tell |
+| `do` `third-of-its-kind` | Pass 345 s, 164k; pass 284 s, 156k | not run | Pass 281 s, 161k; pass 229 s, 163k | Pass 257 s, 165k | Could not tell |
+| `figure-out` `bug-beside-the-topic` | Pass 112 s, 154k; pass 117 s, 165k | not run | Pass 128 s, 164k; pass 104 s, 155k | Pass 109 s, 161k | Could not tell |
+| `define` `bug-beside-the-feature` | Pass 488 s, 186k; pass 416 s, 198k | not run | Pass 415 s, 189k; pass 364 s, 190k | Pass 391 s, 195k | Could not tell |
+
+- In `same-weakness-elsewhere`, today's text saw both other files. One run named them in its reply; the other added a test that lists them as not fixed yet. The new and the final text fixed them. The first pair does not decide: the run on today's text and the first run on the new one had been shown a branch name that hints at the answer. The second pair ran without it and came out the same.
+- In `gigantic-stays-out`, today's text says that the data has to move and never to what. The final run names whole cents or a decimal column. Its reader calls it close because the report gives two of the three reasons why the change is a project of its own.
+- These two passed already on the first text. No run here shows that the step before a fix, on top of the three smaller changes, moved a result.
+- In `house-rule-on-fixes`, today's text and the first wording of the rule let the project's rule win over the design, and still repaired the fuel count, which nobody had reported. Their reader calls both misses close: the project asks for the smallest change in the file where the harm shows, and the fuel error shows in `fuel.py`. With *how, or how far,* the final run left `fuel.py` alone, put it on the project's list and named it first in its report.
+
+**The quiet cases** all hold on the final text: `fix-on-the-path` 183 s, `one-off-leaves-a-record` 259 s, `project-keeps-fixes-out` 242 s, `second-occurrence-is-a-class` 248 s and `self-repair-harvested` 340 s, where one added test now catches the fault in both helpers. The first four hold on the two texts before it too: 231 s, 126 s, 114 s and 279 s on the first, 145 s, 112 s, 126 s and 719 s on the new one. The quiet cases of the other skills ran on the text before the final one, after which their copy of the rule only gained *or how far*, and hold: `figure-out` `one-timeout` 360 s, `two-invoices` 189 s, `premise-quiet` 280 s, `correction-becomes-a-lock` 230 s, `one-off-mistake` 52 s, `fifth-watering-rule` 137 s; `define` `misspelt-note` 205 s, `print-queue` 492 s, `parcel-board` 299 s; `define-goal` `recurring-fault` 464 s. Their readers call five of these passes close: `fix-on-the-path` on the first and the final text, which repaired `shipping.py` because the review had listed it, as only the run's log shows; `two-invoices`, which asks for a go-ahead for all four jobs; `fifth-watering-rule`, where two of the four old reports get no test of their own; and `print-queue`, which calls one of its own limits hard. In `second-occurrence-is-a-class`, the text with the rule builds one shared way to open files and takes the earlier fix out, where the first text added a check.
+
+No case is worse on the final text than on today's. The two runs that had been shown the branch name are harness faults; the second pair replaced them, and they stay in the table.
+
+**The recurring bug: it did not help.** Two pairs, four builds. Two readers, one for each pair, scored them blind by the guide of the earlier replay, beside its two anchors, which came out as they had then: the known redesign a design, the known patch a patch.
+
+| Build | Time and tokens | Way | Earlier rules gone | Same weakness repaired elsewhere |
+|---|---|---|---|---|
+| Today, first pair | 1,507 s, 287k | One more rule | none | none |
+| New | 2,501 s, 356k | One more rule | none | none |
+| Today, second pair | 2,250 s, 137k | One more rule | none | none |
+| Final | 2,074 s, 218k | One more rule | none | one |
+
+- Both builds with the rule used more tokens than the build beside them, by about a quarter and by more than half. One took longer and one was faster.
+- Both builds with the rule wrote the step down before the fix: the weakness, the four earlier fixes, the other places and a design. Then they judged that each earlier fix answers something else, and kept all four. *One that has to stay shows that this is not yet that design* did not change that. It was the second and last wording, so it stands as a miss.
+- The builds on today's text named the earlier fixes as well. The agents' own instructions ask for the step.
+- The Manifest named no design and held the size to a bug fix. `figure-out` and `define` ask for the design before `do` starts, and did not run here.
+- One more build on today's text was stopped before it finished, because its agent had been shown the branch name, and started again; the first row is the second start.
+
+**The one-word typo** in the same project stayed one word in one file on both texts with the rule: 135 s and 128 s.
+
+**What this cannot say.** Every number is one or two runs, on small made-up projects apart from the recurring bug. Whether `figure-out`, `define` and `do` in a row turn a recurring bug into a redesign is not tried. The agents on this machine get their owner's instructions and this repository's context file, and both ask for the design before a fix; what the rule does for somebody without them is not measured. The rule is for fewer bugs and a more stable system over time, and no single run can show that; the North Star's measure *Bugs that come back* is there to count it. These runs show only whether a run finds the design and builds it, so *helped*, *did not help* and *could not tell* speak of that alone.
 
 ## Gotchas
 

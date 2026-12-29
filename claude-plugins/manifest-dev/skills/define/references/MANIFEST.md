@@ -63,7 +63,8 @@ Taste entry does; one repository's Taste entry narrows nothing in another.
 
 - **Scope ceiling** (`INV`, hard, Judgment gate): the work added stays within what this Manifest
   authorizes and its Appetite, plus the bounded mandatory build work met on the path (pre-existing
-  fixes, applied Medium+ review repairs, required rule sweeps). The gate itself says that a diff
+  fixes, the other places and the design that a bug's fix takes in, applied Medium+ review repairs,
+  required rule sweeps). The gate itself says that a diff
   which was there before, such as a `--babysit` pull request's or a merged base branch, is not judged
   again as excess.
 - **Project checks, real use and a cold review** (one or two gates, by the surfaces touched). Whole-tree
@@ -148,9 +149,10 @@ Taste entry does; one repository's Taste entry narrows nothing in another.
 - **It ranges over the region, not an inventory.** For *no X anywhere in R*, the evaluator enumerates R.
   Where nobody can look at all of it, name a closed set, its source and its limits.
 - **All gates can hold together** within the stated scope and conditions.
-- **A fix by guard, fallback, wrapper or threshold** is checked against the code and its history first:
-  where earlier fixes rest on the same assumption, raise the cause that keeps coming back to the owner,
-  or in the digest.
+- **A fix by guard, fallback, wrapper or threshold** that they asked for is checked against the code and
+  its history first. Where earlier fixes rest on the same assumption, it stays owed until they let it
+  go, and the design that would take its place (`SKILL.md` → *What fails it*) is raised to the owner, or
+  among the user's calls in the digest.
 - **Assumptions are sorted.** One that would only redo work goes to an `ASM-*`; one that would sink the
   approach is settled now. A criterion nobody can check and nobody required is sharpened or dropped with
   an `ASM-*`; one they required becomes a judgment gate.
@@ -165,7 +167,7 @@ kind of work.
 |---|---|---|
 | Coding | Code changes: compact checks/review bar, E2E routing, verification-first observability | `CODING.md` |
 | Feature | New functionality, APIs, enhancements (behavioral exercise, evaluator-derived journeys, `Bounded growth`, saved-spec binding) | `FEATURE.md` |
-| Bug | Defects, regressions (repro seam, defect-class repair coverage; pre-fix design stays in `figure-out`) | `BUG.md` |
+| Bug | Defects, regressions (repro seam, defect-class repair coverage) | `BUG.md` |
 | Refactor | Restructuring without behavior change (exact preserved behavior contract) | `REFACTOR.md` |
 | UI | Anything a person sees and judges (*Intended Experience*, rendered `review-design`, `design` `Notes:` lead, reaction-pinned fidelity) | `UI.md` |
 | PR lifecycle | Self-contained GitHub PR Proof + independent `check-pr` lifecycle, overrides (push-only, skip `check-pr`, merge authority), or `--babysit` | `PR_LIFECYCLE.md` |

@@ -4,9 +4,8 @@ Defect resolution, regression fixes, and error corrections. Composes onto `CODIN
 
 ## Quality Gates
 
-Encode the defect-specific acceptance bar directly in the Manifest (pre-fix fault-class design
-stays in `figure-out/tasks/BUG.md` and the project context file, not as a process-guidance
-section):
+Encode the defect-specific acceptance bar directly in the Manifest. What it says and owes about the
+bug's kind stands in `../SKILL.md` → *What fails it*.
 
 - **Observable fix and repro seam:** state the observable symptom/failure that must stop occurring,
   the intended behavior replacing it, and any non-obvious reproduction command, fixture, or real

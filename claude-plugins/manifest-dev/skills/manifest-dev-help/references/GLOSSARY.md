@@ -479,15 +479,17 @@ project of its own stays as Debt. A repair also stays as Debt if the rules of yo
 unrelated fixes out of a pull request.
 
 ### Lock
-<!-- context: 7a621bd4d564 -->
-A Lock is a check that a run adds after a correction, so that the same kind of mistake fails for
-each later contributor. It can be a type, a lint rule, a test, or one place that all callers go
-through. It has a declared scope. The run fixes the existing violations that it finds. It reports them as
-Debt only when the fix is a project of its own. It also reports them as Debt if the rules of your
-project keep unrelated fixes out of a pull request.
+<!-- context: a72c1854142f -->
+A Lock is what a run adds after a correction, so that no later contributor makes the same kind of
+mistake again. The first choice is a design in which the mistake cannot occur. Examples are a type,
+or one place that all callers go through. A lint rule or a test is for what no design can prevent.
+
+A Lock has a declared scope. The run fixes the existing violations that it finds. It reports them as
+Debt only when the fix is a project of its own. It also reports violations that are not bugs as Debt
+if the rules of your project keep unrelated fixes out of a pull request.
 
 ### Debt
-<!-- context: 049e1cfd4f03 -->
+<!-- context: a59755edc032 -->
 Debt is what a run found and could not fix in its pull request. The run fixes the old problems
 that it finds. It does not fix an unrelated problem if the rules of your project keep such fixes
 out of a pull request. Each review gives findings, and some are less serious than the limit of the gate.
@@ -496,9 +498,10 @@ The run uses those findings or rejects them with a reason. The run does not keep
 Debt has these types:
 
 - A problem that is a project of its own, for example Lock violations that need a decision about
-  the architecture.
+  the architecture. The run names the design that stops the problem.
 - Work that needs a person, for example an ask-first run.
-- An unrelated problem that the rules of your project keep out of the pull request.
+- An unrelated problem that the rules of your project keep out of the pull request. Other places
+  with the weakness of a bug are part of its repair, thus they are not unrelated.
 - A new suppression.
 
 A run names its Debt in its report, in a "Debt left" section of each pull request, and on its

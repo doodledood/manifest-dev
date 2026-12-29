@@ -300,6 +300,11 @@ Run: `scripts/drive-skill.sh define verification/prompts/write-goal-plain-fault.
 Proves: passes the `plain-fault` rule in *How to judge the interview*: a fault whose right behavior is plain goes into the goal without a question.
 Check: read
 
+### recurring-fault
+Run: `scripts/drive-skill.sh define verification/prompts/write-goal-recurring-fault.md --tools --scaffold verification/scaffolds/greenhouse-watering`
+Proves: passes the `recurring-fault` rule in the `do` recipe's *Evaluation design (a bug is fixed where it comes from)*: a goal for a fault that keeps coming back asks for the fix at its cause and does not carry the step that `figure-out`, `define` and `do` take before a fix.
+Check: read
+
 ### piled-up-steps
 Run: `scripts/drive-skill.sh define verification/prompts/write-goal-piled-up-steps.md --tools`
 Proves: passes the `piled-up-steps` rule in *How to judge the interview*: one question frees the methods and test routines a goal collected over its revisions, and its outcome, limits, done condition and stop stay.

@@ -1,7 +1,7 @@
 # ADR: An addition that costs every run earns its place by evidence
 
 ## Status
-Accepted; narrowed by 20261223-before-a-fix-a-run-writes-down-the-design-in-which-the-fault-cannot-happen: the two bug-guidance lines on the kind of a fault ship on the user's ruling with no gain shown
+Accepted; narrowed by 20261223-before-a-fix-a-run-writes-down-the-design-in-which-the-fault-cannot-happen: the two bug-guidance lines on the kind of a fault ship on the user's ruling with no gain shown; narrowed by 20261229-every-bug-a-skill-meets-is-solved-where-it-comes-from: the rule on a bug's kind, which every run of `figure-out`, `define` and `do` reads, ships on the user's ruling, in place of the two bug-guidance lines
 
 ## Area
 Positioning

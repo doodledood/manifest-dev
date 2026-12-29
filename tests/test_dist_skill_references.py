@@ -853,7 +853,7 @@ CONVERGENCE = {
         "**Fixes do not chain.**",
         "joins only when it blocks that fix or a check fails",
         "in the code it changes, calls into or reads to make that change.",
-        "What a fix or a repair runs into, a failing check's code included,",
+        "A different issue that a fix or a repair runs into, a failing check's code included,",
         "These fixes, and the findings below a gate's bar that you apply, are the bounded mandatory build"
         " work that the Manifest requires under its scope ceiling, never a verdict",
         "Re-reviewing settled work finds taste, not defects: a fix's check reopens nothing settled",
@@ -862,7 +862,7 @@ CONVERGENCE = {
         "one that arrives on a repair, including distinct nits from a reviewer that runs"
         " after every commit, is declined",
         "pre-existing issue raised about code that only a repair or a fix on the way touched joins"
-        " only when it blocks that repair or a check fails",
+        " only when it is the repaired weakness in another place, blocks that repair or fails a check",
     ),
     "review-code/SKILL.md": (
         "they never count toward the verdict or summary",

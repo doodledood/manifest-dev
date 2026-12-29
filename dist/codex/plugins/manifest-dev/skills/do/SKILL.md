@@ -83,6 +83,20 @@ lasts and makes the next change easier; how you get there is yours to change.
   added or grew the solution past the Manifest's first shape and Appetite, ask first whether the promise
   is owed by the contract, whatever a commit message claims, and whether a simpler shape or a model
   of the states meets it better than one more layer. This waives no binding defect.
+- **A bug was fixed and its kind was left.** Each fix should leave fewer problems to come. This holds
+  for every bug the run fixes: the one it was asked for, its own, one on the path, or one a review or
+  a person reports. Before the fix, write down, in the log or your checkpoint notes, what in the
+  design allows the bug, which earlier fixes that weakness needed, where else it sits, and the design
+  in which it cannot happen. A first of its kind is fixed in every place it sits. From the second on,
+  that design is the fix: it answers every report that the earlier fixes answered, and they come out.
+  One that has to stay shows that this is not yet that design. Where that design is gigantic (*What
+  you meet on the way*), crosses a hard limit of the Manifest or is a choice somebody retains, the bug
+  is still fixed in every place it sits, and the report names the design and any place that the same
+  limits keep out; where it only outgrows an Appetite that makes no room for it, amend that first.
+  Beyond the fix's own test, a check is only for what no design can hold. A true one-off, which sits
+  nowhere else and is not shown to come back, gets a small fix, and one line saying so instead of the
+  rest. A project's own rule on how, or how far, a bug is fixed wins, and the report names what it
+  leaves.
 - **Difficulty is reported as a blocker.** Blocked means that no authorized path is left: knowledge,
   access or authority you lack, or a change to the Outcome or a hard requirement. A gate is out of
   reach on evidence only: a measured limiter that every remaining option leaves in place, whole
@@ -135,18 +149,23 @@ way. These fixes, and the findings below a gate's bar that you apply, are the bo
 build work that the Manifest requires under its scope ceiling, never a verdict: they neither fail a
 judgment gate nor reopen a settled review.
 
-- **Fixes do not chain.** What a fix or a repair runs into, a failing check's code included, or a
-  review raises about code that only a fix or a repair touched, joins only when it blocks that fix or
-  a check fails.
+- **Fixes do not chain.** A different issue that a fix or a repair runs into, a failing check's code
+  included, or that a review raises about code only a fix or a repair touched, joins only when it
+  blocks that fix or a check fails. The other places of a fix's own weakness are no different issue,
+  also in files the change never reads: they are part of that fix, so a project's rule that keeps
+  unrelated fixes out does not hold them back, and they bring nothing else in those files onto the
+  path.
 - **Below a gate's bar,** apply the findings at Medium or above that improve the work and dismiss the
   rest with a reason. A genuine Low is left, neither applied nor handed over.
-- **A gigantic issue stays out** and is reported as debt, with why: its fix is a project of its own,
-  with its own definition of done — a design decision someone should weigh, a migration or rollout
-  beyond this repository's code, or a review that would bury the change the pull request exists for.
-  Replacing a framework, redesigning a module the change only passes through or migrating live data is
-  gigantic; a failing or unrunnable test, a broken harness script, a stale line, a bug in a helper the
-  change calls, a local reshape or a few dozen mechanical hits is not. Size, distance and convenience
-  do not make one.
+- **A gigantic issue stays out** and is reported as debt, with why and with the design that would end
+  it. Its fix is a project of its own, with its own definition of done — a design decision someone
+  should weigh, a migration or rollout beyond this repository's code, or a review that would bury the
+  change the pull request exists for. Replacing a framework, redesigning a module the change only
+  passes through or migrating live data is gigantic; a failing or unrunnable test, a broken harness
+  script, a stale line, a bug in a helper the change calls, a local reshape or a few dozen mechanical
+  hits is not. Neither is the design that ends the kind of a bug this run fixes, within the code that
+  holds the weakness, also where the change only passes through that code, unless its review would
+  bury the change. Size, distance and convenience do not make one.
 - **Where the project's own rules, in its context file, a contributing guide or a convention it
   documents, keep fixes unrelated to the change out of a pull request,** follow them: report such an
   issue as debt instead of fixing it. That never covers a failing check that completion rests on:
@@ -247,7 +266,7 @@ Assume the user is AFK; make authorized decisions without asking questions. Surf
 A run ends on one of four paths. Each one's report says what changed and the evidence for the Outcome
 and every gate; the material decisions, the changes of plan or Deliverable order and the amendments,
 with reasons; the debt `references/HARVEST.md` lists; and the execution log's path when one is kept.
-The decisions include what guards a repaired mistake. For a repeat, cite the earlier record.
+The decisions include what keeps a repaired mistake from coming back. For a repeat, cite the earlier record.
 For a one-off, say what went wrong where and why no further check is due.
 
 - **Completion** — the Outcome and every current gate have fresh PASS evidence and the bounded

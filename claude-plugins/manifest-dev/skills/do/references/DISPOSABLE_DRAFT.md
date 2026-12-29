@@ -25,11 +25,11 @@ the draft, which changes again only when the person asks for another draft.
 
 Lock only what the reaction shows reaches past the draft:
 
-- **A requirement or constraint on the real work** — something the built thing must do whatever
-  it looks like — is an invariant the person stated: take it through `HARVEST.md` → *The harvest*,
-  at the strongest rung that holds it. Lock it where the run holds real work a check can cover;
-  until that work exists, capture it as that work's requirement, naming the lock it owes, so the
-  run that builds it installs it.
+- **A requirement or constraint on the real work** — something the built thing must do whatever it
+  looks like — is an invariant the person stated: take it through `HARVEST.md` → *The harvest*, by
+  the design that holds it, or a check where none can. Lock it where the run holds real work to
+  put that in; until that work exists, capture it as that work's requirement, naming the lock it
+  owes, so the run that builds it installs it.
 - **A personal lean the person states as reaching beyond this artifact, with a reason**, is
   drafted as a Taste entry for their yes, the way `TASTE_ON_REVERSAL.md` describes — read it
   then — whether or not it reverses a call this run made. A lean with no stated reason is captured
@@ -44,9 +44,9 @@ Three reactions to a dashboard draft:
 - "Go with B, but less dense." Direction only: the Manifest records B at lower density as the
   person's call and the real dashboard's gate builds to it. No lock, no Taste entry.
 - "These totals have to match the ledger to the cent — we've been burned before." A requirement on
-  the real work: captured as a gate on the real dashboard, and locked at the strongest rung that
-  holds it — here an invariant test that the totals reconcile with the ledger — once the real code
-  exists.
+  the real work: captured as a gate on the real dashboard, and locked once the real code exists —
+  here by reading the totals from the ledger, or by an invariant test that the two reconcile where
+  they have to stay apart.
 - "In anything you mock up for me, put the numbers first — I scan for them before anything else."
   A personal lean with a reason, reaching past this draft: captured in the Manifest as the
   person's call and drafted as a Taste entry for their yes. No lock.
