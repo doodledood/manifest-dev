@@ -1,7 +1,7 @@
 # ADR: A way binds only where the person keeps it, also when it reads like an outcome
 
 ## Status
-Accepted
+Accepted; amended by 20261229-the-agent-works-out-what-a-thing-is-for-and-digs-for-what-would-turn-it-down: whether a question is the person's is told by its height, too low or too high, and what fails a goal is a set of tests
 
 ## Area
 define / figure-out

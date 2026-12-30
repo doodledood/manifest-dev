@@ -3,16 +3,16 @@
 How to make the disposable draft or the prototypes `references/OUTCOME.md` speaks of. Its draft rules
 still hold: nothing checks the draft, the time bound, the default form, and when the draft is done.
 
-Before the first draft, settle what that person came to do and what the user would reject the
-artifact over, asking what the conversation has not answered: a draft made before that gets polished
+Before the first draft, work out what that person came to do, and ask what the user would reject the
+artifact over where the conversation has not answered it: a draft made before that gets polished
 toward whatever people happen to react to. Leave a feeling they cannot name to the draft, rather
 than asking for it in the abstract.
 
 A visual draft whose direction is still open opens with two or three variants. Once the outcome is
 settled, they are the prototypes the user picks from; an idea is more than another color or another
-place for a button. Where the user was asked and could not say part of the outcome, build each on a
-different guess at that part instead: which aim leads, or how it should feel and how strongly. Where
-things live and how the person moves through it follow from the idea.
+place for a button. Where the user was asked and could not say part of what is theirs, build each on a
+different guess at that part instead: which gives way of two things they are known to want, or how it
+should feel and how strongly. Where things live and how the person moves through it follow from the idea.
 
 Show the draft as soon as the current idea can be judged. Of variants built on guesses, say which
 guess each tests and which you would take, and ask what is wrong with them for the people they

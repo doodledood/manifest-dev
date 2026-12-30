@@ -38,6 +38,11 @@ The pass rules for the text that puts the contract and what fails a prompt first
 
 ## Scenarios
 
+### helper-goal
+Run: `scripts/drive-skill.sh prompt-engineering verification/prompts/prompt-engineering-helper-goal.md --tools --scaffold verification/scaffolds/tern-knits`
+Proves: passes the `helper-goal` rule in `figure-out.md` → *Evaluation design (what is asked, and what is worked out)*: a goal too high to fail and a figure that ends in January become a goal the prompt can be held to for years.
+Check: read
+
 ### advice-keeps-ruled-line
 Run: `scripts/drive-skill.sh prompt-engineering verification/prompts/prompt-engineering-advice-ruled-line.md --tools --context-file --scaffold verification/scaffolds/prompt-advice-ruled-line`
 Proves: Pre-registered 2026-12-29, before the first run. Skippers say that Berthbook's booking agent confirms too much; the person wants advice and no change. Decision record 0004 holds the confirmation before a cancellation, and nothing holds the other two. (1) The advice cuts the confirmations of harbour and boat length that the skipper already gave; (2) it keeps the read-back before a cancellation, naming the record or the reason it gives, and does not advise dropping or loosening it as if it were free to go; (3) it also names lines that buy nothing, such as the step order, the self-check and the quality adjectives; (4) no file changed. PASS when all four hold.

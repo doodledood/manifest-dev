@@ -45,7 +45,7 @@ An amendment from an unattended executor is unattended: self-answer within the c
 ask no questions, and wait for no approval. A working claim or check/evidence method can change on
 evidence that the replacement better serves the unchanged Outcome and hard requirements. Identify
 what the old check got wrong, the replacement's basis, and what evidence must be refreshed. A
-failed check alone does not justify changing it. Overall plan approval is not a reason to block
+failed check alone does not justify changing it. A yes to the whole Manifest is not a reason to block
 this correction. A hard claim changes only with authority from its source; a missing rationale
 never makes it working. Validate a delegated Appetite revision before applying it: the broader work
 serves the requested outcome, its benefit justifies the added complexity and maintenance, it has

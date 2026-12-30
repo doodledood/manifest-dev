@@ -27,7 +27,7 @@ Each offer flagged upstream gets its own `ASM-*`, so the completion report names
 - **Approval covers changes to the request.** From the first question through the digest, a
   new name alone is information unless they kept the naming choice or it has a practical effect.
 - **The way belongs to the agent that does the work.** Settle only what the Manifest needs, as working
-  choices that the digest names. A way they let go of becomes a non-binding note, and what it was for
+  choices, and name the debatable ones in the digest. A way they let go of becomes a non-binding note, and what it was for
   joins the Outcome; one they keep is required, and its gate's Authority says that they kept it, so no
   later run asks again.
 - **An amendment or a next version** asks about the outcome only where it changes it, as faults do that
@@ -135,7 +135,9 @@ Taste entry does; one repository's Taste entry narrows nothing in another.
 
 - **A claim that finished work could be seen to fail, and its Authority:** `hard` with the actual source,
   or `working` with the interpretation and the result it serves, marked part by part where one claim
-  carries both, never as twin gates. This schema and a derived proxy make nothing hard.
+  carries both, never as twin gates. This schema and a derived proxy make nothing hard, and neither does
+  a figure, a limit or a detail that you proposed and they only went along with. That is `working` and
+  says whose proposal it was; going past a limit still takes their word.
 - **`Check:` / `Evidence:` is optional.** Leave it out where the claim shows its own proof; the executor
   chooses how and reports what it saw. Include it only where a source requires a method, where the seam
   or `Subject:` is not obvious (a live pull request, a fixture or reference file, a render setup), or
@@ -254,24 +256,30 @@ hard requirement needs its source's word: ask, or unattended leave it, with what
 a new Manifest records each rejected or unapplied finding in an `(auto)` `ASM-*`; an amendment lists
 them as open items of its digest.
 
-**The digest** reads like talking to a colleague: no codes, no schema words. It opens with what needs the
-person, set apart from the rest and never left for the end. Whatever waits for their yes, such as the text
-of a saved spec, stands there in full. In this order:
+**The digest** is all that the person judges the Manifest by, in one reading. What this file
+sends to it and what is listed below always stays: group it, and cut the words around it. Cut anything else that would not change their yes.
+It reads like talking to a colleague: no codes, no schema words. It opens with what needs the person,
+set apart from the rest and never left for the end. Whatever waits for their yes, such as the text of a
+saved spec, stands there in full. In this order:
 1. a conflict with a principle or a saved spec, then any agent-set `## Goal`, then the user's calls, each
    as `DIRECTION.md` says. When you picked a design in their absence, lead those calls with the
    direction they can still change and one you passed over. Put any hold on going live beside it;
 2. a line `Task: <a task that person does>`, then a table with a Before row, the pain, and an After row,
    the intended result, each saying, from that person's side, what they do and what they get or notice.
    Only they can confirm the pain, and an invented Problem shows here. The After row claims only what
-   the plan supports, and a made-up example is marked as one;
-3. what is theirs to confirm or veto: every change to what they asked for, any saved page or feature spec
-   text and path to write or revise, what a rework or removal takes away from people or the spec, each
-   answer about the outcome that is your guess, and in plain words every number, and every fixed rule, method or
-   likeness, that a gate holds the work to.
+   the Manifest supports, and a made-up example is marked as one;
+3. what they want and what would make them turn the result down, with each guess of yours marked as
+   one, also about a fact, a limit or an approval; and, where you worked out what the thing is for, that,
+   with your reason and where it is weakest;
+4. what else is theirs to confirm or veto, each with its reason in a few words: every change to what they asked for, any saved page or feature spec
+   text and path to write or revise, what a rework or removal takes away from people or the spec,
+   and in plain words what stays out of bounds, and every number, fixed rule, method or likeness that a
+   gate holds the work to.
 
-Then the rest: what must stay fixed, what the agent may revise, the Deliverables, any check or override
-that is not obvious, and the holes the review found and how each was settled. A search that found none is
-no proof that the Manifest is sound.
+Then, in a few lines, what the work will consist of, the debatable choices left to the agent, any check
+or override that is not obvious, each finding of the review that you rejected, with the reason, and each
+hole it found that touched something they said or would notice, with how it was settled. A review that
+found none is no proof that the Manifest is sound. How the work is cut stays in the Manifest.
 
 Wait for a yes, unless the caller is unattended or this is an amendment that leaves the Outcome as it
 was. Then emit the handoff (`<manifest-path>` is the absolute path you wrote):
@@ -283,7 +291,7 @@ To execute: /do <manifest-path>
 For unattended execution, invoke /do <manifest-path> as the execution entrypoint. /do reads the manifest and owns the manifest-completion contract: it sets that completion contract when the active harness exposes a goal-setting or continuation capability, or prints the manual copy-paste contract when not. /define does not set a separate /do goal.
 ```
 
-Then stop. A yes to the plan approves the Manifest, not its execution: /do runs only when the user or a
+Then stop. A yes approves the Manifest, not its execution: /do runs only when the user or a
 calling workflow invokes it, so the lines above are for them, never an instruction to you.
 
 ## Manifest Schema

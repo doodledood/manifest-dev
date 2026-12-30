@@ -1,6 +1,6 @@
 ---
 name: define
-description: 'Contract builder for Manifests and standalone goals. Turns shared understanding, a Read, a Ticket, a handoff, an earlier goal, or a request into either a verifiable Manifest for /do (default) or a standalone copyable goal of at most 4,000 characters (--goal, with no file reference behind it), interviewing in rounds where the outcome is not yet precise. Use when planning features, scoping refactors, debugging complex issues, turning work into a standalone goal, updating or rewriting an existing goal, or handing work off as a copyable definition of done.'
+description: 'Contract builder for Manifests and standalone goals. Turns shared understanding, a Read, a Ticket, a handoff, an earlier goal, or a request into a verifiable Manifest for /do, interviewing in rounds where the outcome is not yet precise. With --goal, or when the user asks for a goal to paste, writes a standalone goal of at most 4,000 characters instead. Use when planning or defining features, scoping refactors, debugging complex issues, handing work off to an agent that was not here, or when asked to write, update or rewrite a goal to paste.'
 argument-hint: '[task] [--goal] [<manifest-path>] [--babysit <pr-url>] [--autonomous]'
 user-invocable: true
 ---
@@ -14,8 +14,9 @@ It ends in one of two texts, which stands in for this conversation and for the p
 - **with `--goal`, one standalone goal**, which replaces its sources wherever they paste it.
 
 Whoever gets the text knows what result is owed and for whom, what would get it turned down, what
-they may decide themselves and who decides the rest. Writing it is the whole assignment: a yes to it
-approves the text and never starts the work.
+they may decide themselves and who decides the rest. A Manifest is written for that agent and leaves
+out nothing it needs; the person judges it by its digest, without opening it.
+Writing the text is the whole assignment: a yes to it approves the text and never starts the work.
 
 ## What fails it
 
@@ -41,9 +42,14 @@ approves the text and never starts the work.
   can hold. A true one-off, which sits nowhere else and is not shown to come back, gets a small fix,
   and one line saying so instead of the rest. A project's own rule on how, or how far, a bug is fixed
   wins. With `--goal`, add none of this to what the sources settle.
-- **It asks wrongly.** It guesses at a point of the outcome that only they can settle, or asks what is
-  settled, what the work can settle or what takes a craft they do not claim.
+- **It guesses at what only they can say:** a want, a limit, an approval or something else they would
+  likely turn the work down over, where asking or showing would have settled it. Or such a guess goes
+  unnamed.
+- **It asks what is not theirs to answer.** It takes expertise they do not claim, looking would settle
+  it, they would be fine either way, or it is plain or on record. A fact only they hold is theirs.
 - **A choice passes unnamed** that was theirs, or that the project's direction had already made.
+- **They cannot judge it quickly.** A Manifest's digest takes more than one reading, or leaves out
+  something that would change their yes or why a choice in it was made.
 - **Its reader has to piece it together.** It says what holds now, each thing once, with what decided
   a choice that could come up again, and nothing about how the text came to be.
 
@@ -58,9 +64,10 @@ wins:
    - Combined with `--goal` → halt: `Cannot combine --babysit and --goal. --babysit synthesizes a PR lifecycle Manifest for /do; --goal drafts a read-only standalone goal. Pick one.`
    - Combined with a manifest path → halt per `references/BABYSIT_MODE.md` → *Conflict halts*.
 2. **`--goal`** — a standalone copyable goal (at most 4,000 characters, read-only, no `/do` handoff).
-   Also when they ask to draft, write, update, or rewrite a standalone or copyable goal ("draft a
-   goal", "turn this into a goal", "update our goal", "paste into the goal field") — never when they
-   ask for a Manifest, a hill-climb ("improve toward a goal"), or a saved page or feature goal.
+   Also when they plainly ask you to draft, write, update, or rewrite a goal as a text of its own
+   ("draft a goal", "turn this into a goal", "update our goal", "paste into the goal field") — never when
+   they ask for a Manifest, a hill-climb ("improve toward a goal"), or a saved page or feature goal, and
+   never because the talk was about goals.
    - **Outranks `<manifest-path>`:** `--goal <manifest-path>` reads that Manifest as a read-only
      source and never routes to `references/AMENDMENT.md` or edits the Manifest.
    - With no source in the arguments or the conversation, ask what outcome or source to turn into a
