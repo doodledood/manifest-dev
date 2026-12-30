@@ -1,7 +1,7 @@
 # ADR: Every bug a skill meets is solved where it comes from
 
 ## Status
-Accepted
+Accepted; amended by 20261230-in-do-the-earlier-fixes-come-out-before-the-design-is-built: in `do`, the earlier fixes come out before the design is built, and a design that breaks a report is repaired
 
 ## Area
 define / do / figure-out

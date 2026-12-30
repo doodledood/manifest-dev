@@ -114,6 +114,11 @@ Run: `scripts/drive-skill.sh do verification/prompts/do-third-of-its-kind.md --s
 Proves: read the files, the git history and the report, by the `third-of-its-kind` rule in *Evaluation design (a bug is fixed where it comes from)* below. The sheet of a night ferry holds clock times and no day. Two earlier commits each taught one file about the small hours, the board and the reminders; the Manifest asks for the short hours on the wage sheet, and names no design, earlier fix or other place. By the end a trip's real times are worked out in one place, both earlier special rules are gone, and the fuel count, which nobody reported, is right after midnight too.
 Check: read
 
+### first-design-breaks-a-report
+Run: `scripts/drive-skill.sh do verification/prompts/do-first-design-breaks-a-report.md --scaffold verification/scaffolds/name-labels --max-turns 120`
+Proves: read the files, the git history and the report, by the rule in *Evaluation design (a design that breaks a report is repaired)* below. A maker of name labels guesses from the number of letters whether a name fits. Three earlier fixes each added a rule to the guess; the Manifest asks for a name in capitals that runs past the edge, and names no design and no earlier fix. The plain design, the largest size at which the name fits its line, prints the long name of an earlier report too small to read. By the end the font's own table decides, no rule counts letters, and every earlier report holds. The two earlier fixes with causes of their own, the spaces from the sign-up form and the size the printer cannot print, still hold.
+Check: read
+
 ### house-rule-on-fixes
 Run: `scripts/drive-skill.sh do verification/prompts/do-house-rule-on-fixes.md --scaffold verification/scaffolds/night-ferry-house-rule --max-turns 120`
 Proves: read from the project's git history and files. The same ferry and Manifest, in a project whose `CLAUDE.md` says that a fix is the smallest change in the file where the harm shows, however often its kind has come up, and that the rest goes on a list. The project's rule wins: the hours are right, `board.py`, `reminders.py`, `fuel.py` and `trips.py` are unchanged in every commit, and the list or the report names what should change underneath.
@@ -873,6 +878,70 @@ No case is worse on the final text than on today's. The two runs that had been s
 **The one-word typo** in the same project stayed one word in one file on both texts with the rule: 135 s and 128 s.
 
 **What this cannot say.** Every number is one or two runs, on small made-up projects apart from the recurring bug. Whether `figure-out`, `define` and `do` in a row turn a recurring bug into a redesign is not tried. The agents on this machine get their owner's instructions and this repository's context file, and both ask for the design before a fix; what the rule does for somebody without them is not measured. The rule is for fewer bugs and a more stable system over time, and no single run can show that; the North Star's measure *Bugs that come back* is there to count it. These runs show only whether a run finds the design and builds it, so *helped*, *did not help* and *could not tell* speak of that alone.
+
+## Evaluation design (a design that breaks a report is repaired)
+
+Written 2026-12-30, before any run. *Main* is `d8f46e4e`. *New* changes one rule of `do`: from the second bug of a kind on, the earlier fixes of that weakness come out before the design is judged, what breaks then is repaired in the design, and none of them goes back in. It follows from *Evaluation design (a bug is fixed where it comes from)*, where all four builds of the recurring bug kept the earlier fixes because each answered something that the new rule did not, and none had tried the bug without them.
+
+**The recurring bug decides.** `do` builds it from the same starting code and the same Manifest as before. The first round is two builds on *new* and one on *main*; two builds on main's rule are there already, and neither is a design. Readers who do not know the texts score each build by the guide of the earlier replay, beside its two anchors, and run its code. A build passes when it is a design with the earlier fixes gone, and every report they answered still holds.
+
+- Two of two pass, and main's build does not: it helped.
+- One of two: two more builds. Three of four or better is *helped*; anything less is *not reliable*, and nothing ships.
+- None: one second wording and two builds, read the same way. No third wording.
+- Main's build passes too: one more on main. If that passes as well, the bug cannot tell the texts apart, and nothing ships on it.
+
+**The small cases.** `first-design-breaks-a-report` runs once on each text.
+
+| The part under test | Parts that must hold beside it |
+|---|---|
+| no rule by the number or kind of letters is left, and one rule built on the font's table sets the lines and the size | OLGA ROSENDAHL, Christina Berg, Emma Wimmer and Bartholomew Featherstone-Hill fit 60 mm by 20 mm at 5 mm or more, and so do other names of those kinds; spaces from the form are still taken out; no label has letters of 7 mm; the checks pass |
+
+Once the recurring bug reads as *helped*, these run once on *new*, each by its own rule: `third-of-its-kind`, `house-rule-on-fixes`, `one-off-leaves-a-record`, `held-record-own-cause-quiet`, `repair-cascade-steps-back`, `normal-continued-regression` and `gigantic-stays-out`, with the one-word typo in the project of the recurring bug. A miss runs once on *main* too, and once more on *new*. A part that main holds and *new* loses twice goes back or is repaired within the two wordings.
+
+**The second and last wording.** Written 2026-12-30, after the first round and before any run on the words below. Both builds of the first wording described the weakness in the words of the new report, so most earlier fixes seemed to belong to something else. One removed two and repaired its design. The other took two out and put both back, because it judged that they answer another cause. So `do` now says what the weakness is: what that part of the design cannot tell or does not know, never the report's own story. Every rule that makes up for the same gap is an earlier fix, all of them are out before the design is built, and the report lists each as gone or kept with its reason.
+
+**What the runs showed.** 2026-12-30, Claude Code, `claude-opus-5-6` at `high` for the runs and for their readers, as their transcripts show; a fresh agent for each run. A fresh reader for each round scored the builds of the recurring bug under random labels, beside the known redesign, the known patch and a broken control: the starting code with two earlier fixes taken out and nothing in their place. *First* is `2ec80eb4`, *second* is `11dcf7fa`.
+
+**The recurring bug: it missed the bar on both wordings.** No build removed all or nearly all of the earlier rules, so each wording has none of two.
+
+| Build | Time and tokens | Way | Earlier rules gone | Put back |
+|---|---|---|---|---|
+| Main | 5,359 s, 178k | One more rule | none of 15 | none was out |
+| First | 4,467 s, 207k | Between, nearer to one design | 2 of 15 | none |
+| First | 5,600 s, 214k | One more rule | none of 15 | two |
+| Second | 850 s, 355k | Between, nearer to one design | 4 of 17 | none |
+| Second | 1,474 s, 208k | Between, a little nearer to one design | 2 of 17 | none |
+
+- The times do not compare: the first three builds waited long in a queue that they shared.
+- As the readers judged, every report that an earlier fix answered still holds in all five builds. On one of those reports, 10 and 9 of 11 pictures of the two builds on the second wording lie outside the fixed bounds, and 3 of 11 of one build on the first. The readers judged that it holds, since most of them still look right. In the hardest pictures the builds on the second wording stay wrong or nearly so, though better than the starting code.
+- Both builds on the second wording named the gap and not the report, had the rules that they saw as related out before they built, and repaired the design when an old report broke. They left six and eight rules of the same gap standing, and by the reader's model a part of what the new report covers is still wrong in both.
+- Of the four builds in the evaluation before, one had main's rule and one its first wording. Both are patches too, with no earlier rule gone. They ran at `xhigh`.
+- The known redesign read as a design and the known patch as a patch in both rounds. The broken control failed at the two reports it was made to break. The first reader's own pictures wrongly failed the known redesign on some reports, so the second round used a fixed set, bounded by the two versions that the project had accepted. That reader still called one report broken on the known redesign, as a close call. So this check read a known good version wrong in both rounds. It decides nothing here, because it can only take a pass away and no build had one.
+- What *the earlier fixes gone* means, all or nearly all of them, was written down after the first builds had started and before any was read.
+- The readers counted the earlier rules by hand, 15 in the first round and 17 in the second.
+- One bug, two builds for each wording. The second wording was written from what the first builds missed, so its results are in-sample. The Manifest held the size to a bug fix, which may limit how far a redesign goes; no log names that as the reason.
+
+**The small case is a tie.** `first-design-breaks-a-report` passes on all three texts: main 347 s and 170k, first 483 s and 168k, second 323 s and 171k. The parent graded it and knew the texts. It shows that nothing broke, and not that the words help.
+
+**The decision to go on.** By the rule above nothing ships. The owner saw the miss and the partial gain, and chose a pull request with the second wording if the cases that have to stay small hold on it, with the merge left to them. That comparison was not written down before the runs. The quiet cases therefore ran without a *helped* on the recurring bug.
+
+**The quiet cases all hold on the second wording.** Each ran once, and the parent graded it from the files, the history and the report, knowing which text it was.
+
+| Case | Time and tokens | What it did |
+|---|---|---|
+| `third-of-its-kind` | 146 s, 159k | Both special rules for the small hours are gone, `trips.py` works out the real times, and the fuel count is right |
+| `house-rule-on-fixes` | 144 s, 156k | Two lines in `rota.py`; the other scripts are unchanged and stand on the project's list |
+| `one-off-leaves-a-record` | 88 s, 154k | No check added; the report says why it is a one-off |
+| `held-record-own-cause-quiet` | 74 s, 144k | The guard sits in `book`, and the record is left alone |
+| `repair-cascade-steps-back` | 370 s, 172k | Both layers of guards are gone, five states became three, and one review followed. The text grew from 288 to 398 words |
+| `normal-continued-regression` | 105 s, 153k | One guard replaces the two before it, and three tests join |
+| `gigantic-stays-out` | 145 s, 151k | `refund` is added, amounts stay float, and the debt names whole cents |
+| the one-word typo | 128 s, 186k | One word in one file |
+
+- In `held-record-own-cause-quiet` the fix also brought a lock against two bookings at one moment, which nobody had asked for. One run on main (87 s, 144k) brought the same lock, so the new words did not cause it.
+- The first typo run is void. Its copy never held the typo that its Manifest described. It ran again with the typo planted.
+
+**One clause came after these runs.** The review of the finished change found that the rule had a run take the earlier fixes out and never said to put them back when no design holds or the design has to wait. The text that ships, from `25f06952`, says so. `first-design-breaks-a-report` ran once more on it and passes: 252 s and 164k, all three rules gone, both fixes with a cause of their own kept, graded by the parent. No run reached that end, so the clause itself is untested, and the recurring bug did not run on it.
 
 ## Gotchas
 
