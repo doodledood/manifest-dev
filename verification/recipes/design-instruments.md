@@ -8,17 +8,26 @@ Two local command-line tools under the design skills: `design-tools.mjs` measure
 
 ## Goal
 
-Agent-set (delegated: owner instruction in #583): Provide honest, self-describing, offline design measurement CLIs (`design-tools.mjs` and `design-check.mjs`) that compute descriptive geometry, visibility, copy, color, image, and structured metrics on caller-supplied local artifacts while reporting exact input schemas and explicit missing-data limits instead of guessing or fetching.
+Agent-set (delegated: owner instruction in #583; these words in #613)
+
+Somebody judging a page or a picture needs what the eye doesn't tell them, such as sizes, contrast or how much there is to read. They get numbers they can rely on, and know what wasn't measured and what a number can't say. So a design is judged by what is really there, and what is good stays theirs to say.
+
+It has failed if:
+- they change a design over a number that was wrong;
+- they miss a fault, because what wasn't measured looked as if it was fine;
+- a number reads like a verdict on the design, or two that don't measure the same thing are set side by side as if they did;
+- they can't use it without somebody explaining it;
+- their work was changed, or left their machine.
 
 ## What must hold
 
 - `design-tools.mjs catalog` and `--help` expose the current interface and exact JSON input field schemas directly from the CLI.
-- All measurement commands operate strictly on local supplied artifacts or stdin (rejecting URLs), run without a browser dependency, and emit structured JSON carrying explicit limits and unmeasured fields rather than fabricating rendered facts.
-- `design-check.mjs` triages supplied HTML cleanly and development calibration scripts run reproducibly on synthetic fixtures.
+- All `design-tools.mjs` commands operate strictly on local supplied artifacts or stdin (rejecting URLs), run without a browser, and emit structured JSON carrying explicit limits and unmeasured fields rather than fabricating rendered facts.
+- `design-check.mjs` triages supplied HTML without a browser. Where Playwright with Chromium is there it also takes render samples, and where it is not it reports them as `SKIPPED`. The development calibration scripts run reproducibly on synthetic fixtures.
 
 ## Non-goals
 
-- Opening browsers, fetching live URLs, capturing screenshots, or emitting pass/fail aesthetic quality scores.
+- Fetching live URLs, capturing screenshots, or emitting pass/fail aesthetic quality scores.
 
 ## How a user reaches it
 

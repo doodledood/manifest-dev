@@ -10,7 +10,17 @@ Improves an existing artifact round after round toward a goal, keeping a change 
 
 ## Goal
 
-Agent-set (delegated: owner instruction in #583): Iteratively improve an existing artifact toward a stated goal using a validated measure and explicit stop rule — keeping only changes confirmed better beyond measurement noise without breaking guardrails, and stopping cleanly once distinct attempts no longer bring real gain.
+Agent-set (delegated: owner instruction in #583; these words in #613)
+
+Somebody has something that works, and wants it as good as it can be for what it is for. Round after round, only what makes it better stays, until more rounds bring nothing or the limit they set is reached. They end up with the best version the rounds found, or the one they had where nothing beat it, and know what makes it better and how sure that is.
+
+It has failed if:
+- the number went up, and it does its job no better, or misleads somebody;
+- a change stayed that only looked better by luck;
+- something they would never have traded away is gone;
+- it kept going long after rounds had stopped helping, or stopped early and didn't say so;
+- a gain that was only hoped for was told as a fact;
+- they can't tell what changed, or why it is better.
 
 ## What must hold
 

@@ -10,7 +10,7 @@ Gives design guidance for a page, app, document, deck, graphic or prototype from
 
 ## Goal
 
-Someone wants something that people will look at or use: a page, an app, a document, a picture. The people it's for get what they came for and feel what that moment calls for, and the project gets what it wanted from them. The person who asked has their say where it's theirs, such as how something new looks, and never needs to be a designer.
+Someone wants something that people will look at or use: a page, an app, a document, a picture. The people it's for get what they came for and feel what that moment calls for, and the project gets what it wanted from them. The person who asked has their say where it's theirs, such as how something new looks, and never needs to be a designer. So they can hand it over and trust what reaches people.
 
 It has failed if:
 - the people it's for leave without what they came for, or the project without what it wanted;

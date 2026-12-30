@@ -10,9 +10,17 @@ Inspects one GitHub pull request — CI, review feedback (threads, review bodies
 
 ## Goal
 
-Agent-set (delegated: owner instruction in #583)
+Agent-set (delegated: owner instruction in #583; these words in #613)
 
-`/check-pr` serves authors and automated workflows needing an honest, read-only snapshot of whether a GitHub pull request is actually ready to merge. They leave with an exact PASS or FAIL verdict across CI, unresolved review feedback, description sync, and mergeability — naming every unresolved thread ID, failing check, or missing approval with the concrete next action. It fails if it writes to GitHub, merges, counts stale local dispositions over live remote threads, hardcodes arbitrary wait seconds instead of adapting to observed state, or reports PASS while any gate is pending or failing. Truthful live GitHub state wins over optimism or convenience.
+Somebody, or a run working for them, needs to know whether a pull request is ready to be merged. They get a plain PASS, or a FAIL with everything that still holds it up and what to do about each. So nothing is merged too early, and nothing waits longer than it has to.
+
+It has failed if:
+- it passes while something still keeps the change from being merged, such as a required check, a conflict, a missing approval or a reviewer's point nobody dealt with, or while the description says something else than the change does;
+- it holds them up over something that the pull request shows as settled;
+- they clear what it named, and only then hear of something it could have named with it;
+- they know it isn't ready, and not what to do about it;
+- its PASS reads like leave to merge;
+- the look itself changed anything on the pull request.
 
 ## What must hold
 

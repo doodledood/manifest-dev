@@ -10,7 +10,15 @@ Answers any question a person has about manifest-dev, with the why, in English c
 
 ## Goal
 
-Agent-set (delegated: owner instruction in #583): Answer any user's question about manifest-dev — its concepts, skills, autonomy ladder, artifacts, and the reasoning behind them — accurately and in short, plain, low-jargon English without editing project files or drifting into doing the user's own task.
+Agent-set (delegated: owner instruction in #583; these words in #613)
+
+Somebody wants to understand manifest-dev: a part of it, how the parts fit together, why they are there, or where to start. They read an answer in plain words, no longer than their question needs, and can go on with what they were doing. So the tool doesn't stand between them and their work.
+
+It has failed if:
+- what they were told isn't true of the version they have, or no answer was found, and they weren't told;
+- a word in the answer sends them to look it up;
+- they know what the part is called, and not what it is for;
+- it started on their work when they had only asked.
 
 ## What must hold
 

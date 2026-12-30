@@ -10,7 +10,17 @@ Audits an app or a named part of a system methodically for UI/UX — first again
 
 ## Goal
 
-Agent-set (delegated: owner instruction in #583): Give an owner an honest, rendered-evidence UI/UX audit of an app or named scope — judged first against the explicit intended experience for each kind of person and journey, grouping recurring findings under the underlying design causes with core changes and small fixes while leaving the audited project untouched until the owner chooses next steps.
+Agent-set (delegated: owner instruction in #583; these words in #613)
+
+Somebody has a product and wants to know whether it gives people, and the project behind it, what it is meant to give them. They come away knowing where it falls short and for whom, what matters most, the one decision behind several faults where there is one, and what to change. So the product gets better for the people using it.
+
+It has failed if:
+- the product plainly fails people, gives them or the project less than it is meant to, or breaks its own design rules, and the report didn't say so;
+- a kind of person or a way through the product was left out, and they weren't told;
+- they polish details, because nothing told them what matters most;
+- it was judged by somebody's taste, or by a guess at its aim that they couldn't see and correct;
+- something that does its job was called a fault, or a gain that was only hoped for was told as sure;
+- the product changed when they had only asked how it is doing.
 
 ## What must hold
 

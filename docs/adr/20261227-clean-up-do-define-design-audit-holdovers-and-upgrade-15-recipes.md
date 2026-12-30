@@ -1,7 +1,7 @@
 # ADR: Clean up do, define, design, and audit-* holdovers and upgrade 15 recipes
 
 ## Status
-Accepted
+Accepted; amended by 20261230-every-saved-goal-says-what-goes-wrong-for-somebody: `do`'s confirmed goal and the goals that an agent had set get new words, which say what goes wrong for somebody
 
 ## Area
 define / do

@@ -10,15 +10,21 @@ Creates or refreshes one area's principles skill — a project skill named `<are
 
 ## Goal
 
-Agent-set (delegated: owner instruction in #583)
+Agent-set (delegated: owner instruction in #583; these words in #613)
 
-`/create-principles-skill` serves someone who keeps correcting the same kind of work and wants later sessions to get it right without them. They come away with a few lines they recognise as their own, each with its reason and when it gives way, that change what a session does next time. It fails if a line is written that they did not accept, if it restates a decision, a check or a fact kept elsewhere, if a guess at their reason is written down as theirs, or if the skill grows a second line where one could be sharper. A few lines that get used win over full coverage.
+Somebody wants one kind of work done their way in every later session, without having to say it again. They come away with a few lines they recognize as their own, each with its reason and, where it has one, when it gives way. The next session works differently because of them.
+
+It has failed if:
+- a line stands there that they didn't accept;
+- a guess at their reason was written down as theirs;
+- it repeats a decision, a check or a fact that is kept elsewhere;
+- there are several lines for one thing, or so many that the one that counts gets missed.
 
 ## What must hold
 
 - The method lives in one place, `setup-project/references/PRINCIPLES_SKILLS.md`; this skill only briefs `figure-out` with it.
 - Every line shown to the person is word for word what is written.
-- One stray correction is no signal: with no area named, it offers only areas whose corrections it can count and source.
+- One stray correction is no signal: with no area named, it offers only areas with several sourced corrections, principles the project already wrote down, or a starter set that fits its work.
 
 ## Non-goals
 

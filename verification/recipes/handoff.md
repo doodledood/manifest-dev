@@ -10,7 +10,17 @@ Writes a self-contained context payload a fresh agent can continue from without 
 
 ## Goal
 
-Agent-set (delegated: owner instruction in #583): Write one self-contained, accurate continuation payload outside the repository so a fresh session or agent can pick up the work cleanly without losing contract state, prior dispositions, or authority limits — and without re-deriving what this session already proved.
+Agent-set (delegated: owner instruction in #583; these words in #613)
+
+Somebody moves work to a fresh session or another tool. Whoever picks it up goes on from where it stood, and nobody has to explain it again. So nothing is lost when work changes hands.
+
+It has failed if:
+- they do again what was done, or try again what was ruled out;
+- they rely on something that was never checked, or that may have changed, and the handoff didn't say so;
+- a wish, a limit or a decision of the person's was lost or changed on the way, or permission was read into it;
+- they can't tell what to do first, or have to dig for it among what no longer matters;
+- a password, a key or somebody's private details went along with it;
+- the project was changed, when it only had to be described.
 
 ## What must hold
 

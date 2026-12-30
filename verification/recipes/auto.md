@@ -12,7 +12,16 @@ delivery still needs its result or a supported blocker.
 
 ## Goal
 
-Agent-set (delegated: owner instruction in #583): Chain understanding, contract definition, and autonomous execution end-to-end without manual planning gates, carrying the user's exact request, authority, and retained decisions intact through every handoff until the work is verified complete, cleanly settled without a build, or honestly escalated on a blocker.
+Agent-set (delegated: owner instruction in #583; these words in #613)
+
+Somebody hands over a piece of work and leaves it to the run. In the end, what they wanted is there and was seen to work, or they know why nothing had to be built, or what it still waits for, and what of that only they can move. So work gets done without them, and the choices that are theirs stay theirs.
+
+It has failed if:
+- what they get is something else than they asked for, or something they had ruled out;
+- nothing is done, over a question that didn't need them;
+- something only they could allow was done without their word;
+- it is called finished, and it doesn't work, or nobody saw it work;
+- they find out what was decided for them only when it hurts.
 
 ## What must hold
 

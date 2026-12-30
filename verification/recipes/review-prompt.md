@@ -10,9 +10,16 @@ Reviews a prompt against the prompt-engineering principles and reports findings 
 
 ## Goal
 
-Agent-set (delegated: owner instruction in #583)
+Agent-set (delegated: owner instruction in #583; these words in #613)
 
-`/review-prompt` serves anyone auditing a system prompt, skill, or agent prompt before shipping or revising it. They leave with high-confidence, provenance-led findings and concrete fixes (plus strengths) showing which lines lack provenance, prescribe procedural bandaids over outcomes, contradict fed inputs or project direction, or break at host/runtime edges — without editing the file. It fails if it misses missing-goal or input-layer faults, invents stylistic nitpicks, overrides covering project principles, mutates the prompt, or schedules follow-up review loops. Provenance-grounded accuracy and real failure-mode impact win over word-count policing.
+Somebody relies on a prompt, and wants to know what in it makes runs go wrong or costs them for nothing. They learn that, what matters most first, with what shows it and what to do instead. So the next version does its job better, and isn't only different.
+
+It has failed if:
+- runs go wrong over something that the prompt, or what the run is given, plainly showed, and the review didn't say so;
+- they take out a line that was doing its job;
+- they spend their time on wording that makes no run better or cheaper;
+- they take the prompt for sound, and nobody told them what couldn't be checked, such as what a run really has in front of it;
+- it was changed when they had only asked for a review.
 
 ## What must hold
 

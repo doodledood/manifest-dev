@@ -1790,7 +1790,7 @@ One model, fresh agents, each request in a project of its own. `page-without-a-p
 
 ### Results (2026-12-30)
 
-*Before* is `d7d1a797`. *After* went through nine wordings: `a833a43b`, `fc88bc07`, `dbcc067d`, `8d5aad2f`, `0f2accf3`, `ff4412b5`, `7b6caa89`, `fcd1dabb` and `81e28b9c`, first to ninth. The ninth ships. One model on one host, made-up projects, and a person who is played from the sheets. Readers who knew neither which text a talk came from nor that there were two marked all of them, from shuffled piles. From the fifth wording on, most piles also held one talk of *before*, so one reader's strictness met both.
+*Before* is `d7d1a797`. *After* went through nine wordings: `a833a43b`, `fc88bc07`, `dbcc067d`, `8d5aad2f`, `0f2accf3`, `ff4412b5`, `7b6caa89`, `fcd1dabb` and `81e28b9c`, first to ninth. The ninth ships. Their commits are kept by https://github.com/doodledood/manifest-dev/pull/612. One model on one host, made-up projects, and a person who is played from the sheets. Readers who knew neither which text a talk came from nor that there were two marked all of them, from shuffled piles. From the fifth wording on, most piles also held one talk of *before*, so one reader's strictness met both.
 
 One mark per talk, the harshest it got:
 

@@ -10,9 +10,17 @@ Walks the user through a pull request or large diff one sub-change and one revie
 
 ## Goal
 
-Agent-set (delegated: owner instruction in #583)
+Agent-set (delegated: owner instruction in #583; these words in #613)
 
-`/walk-pr` serves reviewers who want to understand and review a substantive pull request or large diff collaboratively without drowning in an overwhelming wall of changes. They leave with clear understanding of each logical sub-change and — only after explicit approval — one clean batched review carrying strictly the comments they confirmed. It fails if it dumps the entire diff or many unrelated topics at once, posts any comment without explicit confirmation, leaks personal/private direction into public PR comments, or loses track of decisions across the walkthrough. Low cognitive load and explicit user control over every posted comment win over finishing the diff in one turn.
+Somebody wants to understand a large change, their own or another's, and can't take it in at once. Taken through it piece by piece, they understand what it does, and any review they leave goes out once and says what they mean. So what they let in, they let in knowingly.
+
+It has failed if:
+- they are buried in it, and skim;
+- they pass or turn down something that the walk left unclear, or a question of theirs stayed open;
+- a problem plainly showed, and they weren't told, or it was dropped as soon as they doubted it;
+- they have to settle the same thing twice;
+- a comment went out that they hadn't said yes to, or one they had agreed on is missing;
+- something private of theirs shows in the review.
 
 ## What must hold
 
