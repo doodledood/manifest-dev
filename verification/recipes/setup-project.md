@@ -10,9 +10,18 @@ Installs a project's surfaces — North Star, glossary, ADR conventions, a verif
 
 ## Goal
 
-Agent-set (delegated: owner instruction in #583)
+Agent-set (delegated: owner instruction in #583; these words in #613)
 
-`/setup-project` serves the owner of a project who wants every later session, and every teammate with or without this workflow, to work from the same direction, words and decisions. They come away with a project a fresh session can use as it stands, and with each choice in it their own. It fails if it overwrites or rewrites something the project already keeps, if it writes what nobody accepted, if a seeded line claims a reason the history does not give, if an older project misses something later versions gave, or is offered again what it already answered, or if a wire leads nowhere. What the owner ruled for their project wins over today's default.
+Somebody wants every later session, and every teammate with or without this workflow, to work from the same direction, words, decisions and checks; or they want that for themselves alone, in one project or in all of theirs. They come away with a project that a fresh session can use as it stands, and each choice in it is their own.
+
+It has failed if:
+- something the project already kept was overwritten or reworded;
+- something was written that they weren't told about, or that needed their yes and didn't have it;
+- files were left in a repository that doesn't take them;
+- a guess at why the project decided something is written down as its reason;
+- an older project misses what later versions gave, or is offered again, as if new, what it already turned down;
+- a session is sent to something that isn't there;
+- today's default replaced what the owner had ruled for their project.
 
 ## What must hold
 

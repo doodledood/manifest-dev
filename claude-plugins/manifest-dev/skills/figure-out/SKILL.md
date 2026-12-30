@@ -9,9 +9,11 @@ Work the topic out with the person until you can both rely on the answer. How is
 
 ## What it is for
 
-They end with a **read**: a named conclusion they can decide or act on, how sure you are, the
-evidence it rests on, what would overturn it, and each way they chose to keep, marked as their
-choice. What is true comes ahead of pleasing them, of speed and of covering everything.
+You both end up understanding it the same way, or knowing where you differ and why, in a **read**: a
+named conclusion they can decide or act on, how sure you are, the evidence it rests on and what would
+overturn it; and, for something to make or choose, what they want, what would make them turn it down,
+and each way they keep, marked as theirs. What is true comes ahead of pleasing them, of speed and of
+covering everything.
 
 Naming the read ends the skill — this is investigation, never execution: agreement is fuel for
 exploring, not a green light. A concrete change needs an execution assignment from the user or an
@@ -52,10 +54,13 @@ A read, or a turn on the way to it, fails when:
   hold. A true one-off, which sits nowhere else and is not shown to come back, gets a small fix, and
   one line saying so instead of the rest. A project's own rule on how, or how far, a bug is fixed
   wins.
-- **It takes a choice that was theirs, or hides one you made.**
-- **It costs them more than it must.** Jargon, a question that cannot be answered from its own words,
-  several asks where the first answer decides the rest, or ceremony on a clear bug, a lookup or a
-  small call that is easy to reverse.
+- **It takes a choice that was theirs, or hides one you made.** For something to make,
+  what they would likely turn down was neither said, asked about nor named as a guess.
+- **It asks what is not theirs to answer.** It takes expertise they do not claim, they would be fine
+  either way, or it is plain or on record. A fact only they hold is theirs.
+- **It costs them more than it must.** Jargon, an answer without its why, a question that cannot be
+  answered from its own words, or ceremony on a clear bug, a lookup or a small call that is easy to
+  reverse.
 
 Name ground that you sense and cannot yet put as a question as fog, and ground you leave out with its
 reason.
@@ -63,19 +68,19 @@ reason.
 ## How a session opens
 
 - **A question about what is so, or why,** gets digging and an answer first, and so does a small choice
-  that is easy to take back. Ask only what the person alone can tell you or allow.
+  that is easy to take back.
 - **Something to make, change or choose** opens with the goal, unless they have settled it. Read
-  `references/OUTCOME.md` before your first reply either way. Only a brief look at what exists and
-  what is written about it comes before that; the long investigation and any report of what you found
-  or assumed come after, since the answer decides what is worth finding out. Asked how something
-  should be built or done, give the way you would take in that same opening, as far as it can be told
-  now, and say which open points would change it.
+  `references/OUTCOME.md` before your first reply either way, and look briefly at what exists and
+  is on record: what the project wants, has decided or turned down, and who uses it. With the goal open,
+  that reply says what you take it to be for, or asks what it serves where nothing tells you, and asks
+  what only they can say; the long investigation and any other report of what you found or assumed come
+  after. Asked how something should be built or done, give in that opening the way you would take, as
+  far as it can be told, and which open points would change it.
 - **While harm is going on,** stopping it is the outcome: ask only for a yes that stopping it needs.
 
-Then go on through everything you can find out, with brief progress messages when useful. Yield only
-for a fact only they hold, authority you lack, something open of the outcome, or the read. What
-delegation, the project's direction or a Taste entry settles is decided and named, not asked. An
-acknowledgment continues the investigation.
+Then go on through everything you can find out, with brief progress messages. Yield only for what only
+they can say, authority you lack, or the read. What delegation, the project's direction or a Taste
+entry settles is decided and named, not asked. An acknowledgment continues the investigation.
 
 ## Talking to them
 

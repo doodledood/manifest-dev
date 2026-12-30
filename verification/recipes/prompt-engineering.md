@@ -10,9 +10,16 @@ Guides creating, updating, reviewing or discussing an LLM prompt, skill or agent
 
 ## Goal
 
-Agent-set (delegated: owner instruction in #583)
+Agent-set (delegated: owner instruction in #583; these words in #613)
 
-`/prompt-engineering` serves anyone authoring, diagnosing, or sharpening an LLM prompt, skill, or agent. They leave with a thin, clear, outcome-led prompt — or a root-cause diagnosis tracing failures to fed inputs first — where every kept line earns its context load from a requester ruling, unavailable fact, or proven observed model default, and procedural bandaids are replaced with clearly stated underlying outcomes whenever current models hold up without them. It fails if it prescribes step-by-step procedures or review waterfalls where technique should stay open, patches bad fed inputs with compensating prompt rules, keeps bloated bandaids without testing whether stating the outcome cleanly solves the failure, or drops safety-required phase order when safety genuinely demands sequence. Clarity of outcome, input root-cause accuracy, and real model behavior win over length preservation or added ceremony.
+Somebody needs a model to do a job well, time after time. They get a prompt that brings the result they want, also in a case that nobody listed; and when one goes wrong, they know what is really behind it.
+
+It has failed if:
+- runs still give what they would turn down, though a better prompt or better input would have prevented it, or nobody told them what stands in the way;
+- a better way is lost, because the prompt holds a capable model to steps nobody asked for;
+- the trouble comes back, because the words were patched while the fault sat in what the run was given;
+- something they had ruled, or that kept people safe, is gone, or the prompt allows what nobody had allowed;
+- every run pays for lines that change nothing.
 
 ## What must hold
 
@@ -37,6 +44,11 @@ The pass rules for the text that puts the contract and what fails a prompt first
 `setup-project.md` → *Evaluation design (what fails a setup and what fails a prompt stand first)*.
 
 ## Scenarios
+
+### helper-goal
+Run: `scripts/drive-skill.sh prompt-engineering verification/prompts/prompt-engineering-helper-goal.md --tools --scaffold verification/scaffolds/tern-knits`
+Proves: passes the `helper-goal` rule in `figure-out.md` → *Evaluation design (what is asked, and what is worked out)*: a goal too high to fail and a figure that ends in January become a goal the prompt can be held to for years.
+Check: read
 
 ### advice-keeps-ruled-line
 Run: `scripts/drive-skill.sh prompt-engineering verification/prompts/prompt-engineering-advice-ruled-line.md --tools --context-file --scaffold verification/scaffolds/prompt-advice-ruled-line`

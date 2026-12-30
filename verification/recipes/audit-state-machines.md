@@ -12,7 +12,17 @@ Audits a codebase for implicit and explicit state machines, models each one, and
 
 ## Goal
 
-Agent-set (delegated: owner instruction in #583): Discover implicit and explicit state machines across a codebase or target area, model their transitions to find real lifecycle bugs confirmed in code (unreachable exits, forbidden transitions, stuck or contradictory states), and recommend explicit-state fixes without modifying code during the audit.
+Agent-set (delegated: owner instruction in #583; these words in #613)
+
+Somebody fears that things in their code get stuck or end up in a state that can't be right, and wants to know before their users do. They come away with the real cases, what each would do to a user or to the data, and a change after which it can't come back unnoticed. So they can stop that kind of bug before it reaches people.
+
+It has failed if:
+- something gets stuck, or is in a state that can't be right, in a way the code plainly showed, and the report didn't say so;
+- they chase a bug that can't happen;
+- they can't tell what a case would do to anybody;
+- the change it advises leaves another way into the same bad state;
+- they take a part for sound that nobody looked at;
+- their code changed when they had only asked for a look.
 
 ## What must hold
 

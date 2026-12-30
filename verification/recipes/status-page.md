@@ -12,9 +12,15 @@ on the facts a script can decide.
 
 ## Goal
 
-Agent-set (delegated: owner instruction in #583)
+Agent-set (delegated: owner instruction in #583; these words in #613)
 
-The status page serves a person who left many runs working and looks in for a moment, often on a phone. In that moment they see whether anything needs them, what it is and what to do about it, and otherwise that the work is moving. It fails if something that needs them does not stand out, if a page that stopped being updated looks alive, if a bad snapshot blanks the page, or if opening a Ticket does not tell what it is and where it stands. Seeing what needs them wins over showing everything.
+Somebody left many runs working and looks in for a moment, often on a phone. In that moment they see whether anything needs them, what it is and what to do about it, and otherwise how the work stands. So they can look away again.
+
+It has failed if:
+- something that needs them doesn't stand out;
+- a page that stopped being updated looks alive;
+- one broken update leaves the page empty;
+- they open a Ticket and can't tell what it is or where it stands.
 
 ## What must hold
 

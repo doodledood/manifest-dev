@@ -10,7 +10,16 @@ Teaches the user a body of work — this session's changes, a pull request, a de
 
 ## Goal
 
-Agent-set (delegated: owner instruction in #583): Help a learner genuinely understand a body of work — the problem, the chosen solution, why it was built that way, and why it matters — by gauging where they are first and teaching incrementally, checking mastery before advancing rather than dumping a wall of explanation upfront.
+Agent-set (delegated: owner instruction in #583; these words in #613)
+
+Somebody wants to really understand something: a problem, how it was solved, why that way and why it matters. When they are done, they can explain it, and use it on a case they haven't seen.
+
+It has failed if:
+- they nodded along, and can't explain it afterwards;
+- it told them what they knew, or began over their head;
+- it went on while they were lost;
+- what they learned isn't true;
+- they wanted to stop, or to go on later, and couldn't.
 
 ## What must hold
 

@@ -10,9 +10,16 @@ Takes one exact Ticket, recovers any earlier attempt from the Manifest and progr
 
 ## Goal
 
-Agent-set (delegated: owner instruction in #583)
+Agent-set (delegated: owner instruction in #583; these words in #613)
 
-`/run-ticket` serves whoever hands over one Ticket, and whichever run picks it up after a crash. They get that Ticket's result landed, answered or closed with its reason, and everything needed to go on is on the Ticket itself. It fails if work already done is repeated or lost, if it merges, closes or releases a person's claim without authority, if it calls work ready on evidence that no longer applies, or if a person who meets a blocked Ticket cannot tell from it what they are asked for. Evidence and authority win over finishing.
+Somebody hands over one Ticket and leaves it alone. They get what it was for, landed, answered or closed with its reason, or it stays open and says what a person is asked for. If the run breaks off, the next one finds on the Ticket all it needs to go on.
+
+It has failed if:
+- work that was already done is repeated or lost;
+- it merged the work, closed the Ticket or gave up a person's claim without leave;
+- work is called ready without evidence that still holds;
+- it left a pull request open that nobody looks after;
+- a person is handed something it could have solved, or can't tell from the Ticket what they are asked for.
 
 ## What must hold
 

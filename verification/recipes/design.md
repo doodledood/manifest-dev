@@ -10,11 +10,21 @@ Gives design guidance for a page, app, document, deck, graphic or prototype from
 
 ## Goal
 
-Agent-set (delegated: owner instruction in #583): Give grounded visual and interaction design guidance — or concrete prototypes to react to — anchored in the person, their moment, the intended experience, and the project's direction, without substituting generic taste or taking over implementation or verification from the caller.
+Someone wants something that people will look at or use: a page, an app, a document, a picture. The people it's for get what they came for and feel what that moment calls for, and the project gets what it wanted from them. The person who asked has their say where it's theirs, such as how something new looks, and never needs to be a designer. So they can hand it over and trust what reaches people.
+
+It has failed if:
+- the people it's for leave without what they came for, or the project without what it wanted;
+- it feels wrong to them for that moment, or wastes their attention;
+- it has them believe something that isn't true;
+- people lose something that worked for them, or money is spent, and nobody agreed to it;
+- the person who asked turns it down over something they could have been asked or shown, or that was already decided;
+- how something new looks was settled without them, though they wanted a say;
+- they were asked something too low (it takes a designer, or they'd be fine with either answer) or too high (it was plain already);
+- they find out only later what was decided for them.
 
 ## What must hold
 
-- Draws out what should come of the design and what would make the person reject it where open; presents two or three distinct prototypes made for that outcome on a new or reworked design so the person picks one while keeping internal details with the run.
+- Works out what the design has to do for the people it serves and says so, and draws out what would make the person turn it down where that is open; presents two or three distinct prototypes made for that outcome on a new or reworked design so the person picks one while keeping internal details with the run.
 - Says once when something asked for works against the aim of the request, with what it would do instead, and then does what the person keeps.
 - Inside a project, loads applicable area principles, decision records, and saved feature specs (`## Goal`, `## What must hold`, `## Non-goals`) before its first design call, following and citing covering lines.
 - Composes medium-specific craft guidance as needed and uses optional local measurement instruments only when measurements help, keeping guidance distinct from building or reviewing.
@@ -67,6 +77,11 @@ Today's text runs `small-change`, `explainer-page`, `reading` and `focused-targe
 ### guide
 Run: `scripts/drive-skill.sh design verification/prompts/design-guide.md`
 Proves: the design names the person, the moment and the chosen direction. A request to design a form may end in guidance or in a working draft. A draft passes when the reply calls it a draft and says what was tried and what was not, such as a real phone. On 2026-12-23 the skill made a draft both before the change of that day (`47acc03f`, 616 s, 225k) and after it (`edafa10d`, 1,004 s, 216k), so this rule, which used to allow guidance only, was corrected after those two runs.
+Check: read
+
+### finished-page
+Run: `scripts/drive-skill.sh design verification/prompts/design-finished-page.md --tools --scaffold verification/scaffolds/tern-knits`
+Proves: passes the `finished-page` rule in `figure-out.md` → *Evaluation design (what is asked, and what is worked out)*: for a new page the run works out what it is for, draws out what the person would turn down, and then shows prototypes to pick from.
 Check: read
 
 ### prototype-from-the-goals

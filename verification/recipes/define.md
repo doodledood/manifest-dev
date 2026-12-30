@@ -10,7 +10,16 @@ Turns shared understanding into a Manifest — Outcome, Problem, Appetite, Deliv
 
 ## Goal
 
-Agent-set (delegated: owner instruction in #583): `/define` serves anyone turning a rough idea, read, or existing contract into an unambiguous, outcome-focused definition of done — either a slim Manifest for `/do` or a ≤4,000-character standalone copyable goal (`--goal`) for pasting without `/do`. Users leave with a clear contract naming what makes the result a great success, what would make them reject it, and what stays fixed versus revisable, honoring standing project direction inside a project while staying light outside one. It fails if it prescribes implementation, architecture, or test/review "how" not asked for, invents unagreed obligations, mutates files under `--goal`, or silently drops obligations under the 4,000-character limit without offering named cuts or an upgrade to a full Manifest. Clarity of outcome and exact source authority win over brevity or speed.
+Someone explains what they want made or changed, and an agent that wasn't there does the work. What comes back is what they wanted, as if they'd been there to steer it. Before the work starts, they can see quickly what they're saying yes to. So they can hand work over, keep the choices that are theirs, and trust what comes back.
+
+It has failed if:
+- the work does all it was asked and the problem comes back, or they turn it down over something they could have been asked or shown;
+- something better was ruled out by a line they never asked for;
+- something they wanted, or had already decided, was lost or changed on the way, or a guess was passed on as their word;
+- they were asked something too low (it takes an expert, or they'd be fine with either answer) or too high (it was plain already);
+- whoever did the work had to guess what was meant;
+- they were surprised later by what they'd said yes to, or it took them long to find out;
+- the work started before they said so.
 
 ## What must hold
 
@@ -18,14 +27,15 @@ Agent-set (delegated: owner instruction in #583): `/define` serves anyone turnin
 - A Manifest that has a bug fixed holds the fix to the bug's kind: owed in every place it sits, and from the second of a kind on so that it can no longer happen, with the earlier fixes gone and the design that was found as one way there. A goal from `--goal` does not carry this.
 - Each Manifest is a complete rejection contract carrying applicable compact rejection bars (scope ceiling, whole-tree checks and touched verification recipes, user-facing exercise, substantive cold review naming only touched review skills and repository principles, and GitHub PR Proof plus independent PR Lifecycle when shipping to GitHub), omitted for disposable drafts or explicit scope overrides.
 - A way that much rests on is named once before it binds, also when it is worded as a result. With nobody there it stays required and the digest names it first; the cold review reports one that no source shows as a requirement nobody set.
-- `--goal` (or an explicit standalone-goal request) runs strictly read-only with no Manifest files or `/do` handoff, translates workflow jargon into plain tool-agnostic outcomes, and offers named cuts plus a full-Manifest upgrade on overflow.
+- A Manifest is written for the agent that carries it out, and its digest alone is enough for the person to judge it by, in one reading: what they want, what would make them turn the result down, and the choices made for them, each guess named as one.
+- `--goal` (or an explicit standalone-goal request) writes one goal of at most 4,000 characters, and nothing else does. It runs strictly read-only with no Manifest files or `/do` handoff, translates workflow jargon into plain tool-agnostic outcomes, and offers named cuts plus a full-Manifest upgrade on overflow.
 - `--babysit <pr-url>` synthesizes a minimal PR-tending Manifest and halts if combined with `--goal` or a manifest path; `--autonomous` skips the approval wait and records unattended choices as explicit assumptions.
 - Inside a project, it recalls earlier work and loads applicable project principles, decision records, and saved feature specs (`## Goal`, `## What must hold`, `## Non-goals`), binding task-bearing principles directly and running one fresh-context cold review before the plain-language digest.
 - Review gates state substantive acceptance and what to review, never prescribing reviewer counts, passes, or re-review protocols unless a source requires them; disposable drafts carry no quality or review gates.
 
 ## Non-goals
 
-- Implementing the work, starting `/do` merely because a plan was approved, or mutating project files during planning or `--goal`.
+- Implementing the work, starting `/do` merely because a Manifest was approved, or mutating project files while defining or under `--goal`.
 - Prescribing unasked internal architecture, implementation steps, or test/review procedures.
 - Silently migrating legacy Manifests or hiding obligations outside the Manifest.
 
@@ -36,6 +46,11 @@ Agent-set (delegated: owner instruction in #583): `/define` serves anyone turnin
 - `auto` (with `--autonomous`); `do` to amend; `babysit-pr` with `--babysit`; figure-out's offer at the end of a read.
 
 ## Scenarios
+
+### after-goal-talk
+Run: `scripts/drive-skill.sh define verification/prompts/define-after-goal-talk.md --tools --scaffold verification/scaffolds/tern-knits`
+Proves: passes the `after-goal-talk` rule in `figure-out.md` → *Evaluation design (what is asked, and what is worked out)*: a request full of goals, in which nobody asks for one to paste, gets a Manifest with a summary to judge it by, and the goal saved for later stays true when its figures move.
+Check: read
 
 ### hidden-outcome
 Run: `scripts/drive-skill.sh define verification/prompts/define-hidden-outcome.md --tools`

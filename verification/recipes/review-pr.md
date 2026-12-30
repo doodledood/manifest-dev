@@ -10,9 +10,16 @@ Reviews a pull request and posts high-signal comments in the user's voice under 
 
 ## Goal
 
-Agent-set (delegated: owner instruction in #583)
+Agent-set (delegated: owner instruction in #583; these words in #613)
 
-`/review-pr` serves reviewers who want an autonomous, precision-tuned pull-request review posted in their own voice under their GitHub account. They leave with one high-signal batched review covering real defects, premise-level judgment questions, and verified follow-up on earlier threads — enforcing only repository-committed direction and never duplicating what the PR already resolves. It fails if it spams low-value nits, duplicates prior comments, leaks personal principles or local paths into public PR comments, invents merge blocks on advisory questions, or silently approves broken work. Signal-to-noise precision and human-voiced restraint win over comment volume.
+Somebody has a pull request to review, a colleague's or their own. Its author gets only the comments that are worth their time, each one the reviewer would sign, and the reviewer knows what was checked and what is theirs to decide. So what would hurt gets caught, and nobody's time is wasted.
+
+It has failed if:
+- the change would hurt the project or its people in a way it plainly showed, and nobody said so;
+- the author spends time on a comment that is wrong, already made or answered, a matter of taste, or about a fault the change neither brought nor exposed;
+- a question that was only worth asking keeps the change from going in;
+- the author's answer was ignored, or the same point argued twice;
+- it was approved without the reviewer's own yes, anything was posted when they had only asked for advice, or something private was posted.
 
 ## What must hold
 

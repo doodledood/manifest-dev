@@ -1,6 +1,6 @@
 ---
 kind: suite
-covers: verification/check_catalog.py, verification/scaffolds/raw-catalog, verification/scaffolds/resume-proof, verification/scaffolds/route-cause, verification/scaffolds/route-unresolved, verification/scaffolds/delivery-options, scripts/native_drive.py, scripts/NATIVE_DRIVES.md, scripts/drive-skill.sh, scripts/walk.sh, scripts/drive-skill-claude.sh, scripts/walk-claude.sh, scripts/lib, tests/test_native_drive.py, scripts/paired_runs.py, verification/paired-runs, verification/principle_loads.py, verification/scaffolds/plain-surfaces-real-size, tests/test_paired_runs.py, tests/test_principle_loads.py
+covers: verification/check_catalog.py, verification/scaffolds/raw-catalog, verification/scaffolds/resume-proof, verification/scaffolds/route-cause, verification/scaffolds/route-unresolved, verification/scaffolds/delivery-options, scripts/native_drive.py, scripts/NATIVE_DRIVES.md, scripts/drive-skill.sh, scripts/walk.sh, scripts/drive-skill-claude.sh, scripts/walk-claude.sh, scripts/lib, tests/test_native_drive.py, scripts/paired_runs.py, scripts/blind_pile.py, verification/paired-runs, verification/principle_loads.py, verification/scaffolds/plain-surfaces-real-size, tests/test_paired_runs.py, tests/test_principle_loads.py, tests/test_blind_pile.py
 ---
 # General-agent evidence and explicit CLI instruments
 
@@ -22,8 +22,8 @@ wrong or failed results are rejected, source snapshots and per-turn inputs remai
 result, missing agents require a user decision, unapproved or foreign-host fallbacks are rejected, and the retained CLI launch, isolation, evidence and cancellation checks still hold.
 
 ### measurement
-Run: `.venv/bin/python -m pytest tests/test_paired_runs.py tests/test_principle_loads.py -q`
-Proves: historical reference estimates cannot establish measured review work. Explicit overlapping intervals and duplicate child usage count once. Incomplete receipts remain unknown. The three pointer conditions have the same project outside the context file and a named tool call without its result cannot count as a load.
+Run: `.venv/bin/python -m pytest tests/test_paired_runs.py tests/test_principle_loads.py tests/test_blind_pile.py -q`
+Proves: historical reference estimates cannot establish measured review work. Explicit overlapping intervals and duplicate child usage count once. Incomplete receipts remain unknown. The three pointer conditions have the same project outside the context file and a named tool call without its result cannot count as a load. A blind pile holds every talk, takes run folders and times out of them, and never holds its own key.
 
 ## Gotchas
 

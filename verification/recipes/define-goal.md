@@ -1,6 +1,6 @@
 ---
 kind: feature
-covers: claude-plugins/manifest-dev/skills/define/SKILL.md, claude-plugins/manifest-dev/skills/define/references/GOAL.md
+covers: claude-plugins/manifest-dev/skills/define/SKILL.md, claude-plugins/manifest-dev/skills/define/references/GOAL.md, claude-plugins/manifest-dev/skills/define/references/OUTCOME.md
 ask-first: uses model quota for a fresh writer per scenario, plus fresh readers for the revision checks
 dry-run: honored
 ---
@@ -19,7 +19,7 @@ Standalone goal mode of `/define`. It writes one copyable standalone goal of at 
 ## How a user reaches it
 
 - `/define --goal <Manifest, read, Ticket, handoff, request or earlier goal>` (or `--goal --autonomous` unattended; `--goal <manifest-path>` reads the Manifest read-only without amending it; combining `--goal` with `--babysit` halts on turn 0).
-- Phrases `define`'s description matches: "turn work into a standalone goal", "update or rewrite an existing goal", "hand work off as a copyable definition of done", "draft a goal", "paste into the goal field".
+- Phrases `define`'s description matches: "turn work into a standalone goal", "update or rewrite an existing goal", "draft a goal", "paste into the goal field".
 - Reached directly through `/define` (`define/SKILL.md` → `references/GOAL.md`).
 
 ## How to judge the booking revisions

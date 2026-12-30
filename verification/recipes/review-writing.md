@@ -10,9 +10,16 @@ Reviews prose against the project's writing standards in the register it detects
 
 ## Goal
 
-Agent-set (delegated: owner instruction in #583)
+Agent-set (delegated: owner instruction in #583; these words in #613)
 
-`/review-writing` serves anyone checking documentation or human-voiced prose before sharing or shipping it. They leave with actionable, consequence-graded findings (and concrete fixes) catching wrong or unsafe instructions, broken consistency, accessibility or inclusive-language gaps, AI filler that hides meaning, and departures from project direction or style sheets — or a crisp clean-text verdict when no real defects exist — without fighting house-style copy-editor nitpicks or prescribed review passes. It fails if it misses inaccurate commands, buried destructive warnings, or accessibility gaps, spams Low house-style nits that conflict with or go beyond the project's own style, imposes a fixed multi-pass review sequence, edits the draft directly, or overrides a project style sheet or covering principle. Catching real reader cost and honoring project rules win over style-guide completeness or padding a clean review.
+Somebody wrote something that others will read. They learn where it would mislead its readers, stop them, shut them out or lose them, worst first, with words that would fix it, or that nothing was found to change. So it does for its readers what it was written to do.
+
+It has failed if:
+- the text plainly misleads, stops, shuts out, bores or loses its readers, and the review didn't say so;
+- it was judged as another kind of text than it is, or by a rule its project or its author has decided against;
+- they spend their time on something that neither a reader nor the project would mind;
+- a matter of judgment was passed off as a mistake;
+- their text was changed when they had only asked for a review.
 
 ## What must hold
 

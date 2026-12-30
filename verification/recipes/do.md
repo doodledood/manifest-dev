@@ -10,7 +10,17 @@ Executes a Manifest with full autonomy until the Outcome and every current Accep
 
 ## Goal
 
-A thin autonomous executor that takes a valid Manifest and makes its Outcome and every current Acceptance Criterion and Global Invariant hold on fresh evidence — adapting working choices on evidence while protecting hard requirements, project direction, saved feature specs, and Git/PR safety, stopping cleanly once verified, and stopping early to surface or escalate a broken Manifest premise rather than papering over it with workarounds.
+Somebody asked for a result and left it to the run. They come back to that result, taken as far as the run was allowed to take it and seen to work on what will really use it. The project is sounder where the work touched it, and a plain account says what holds, what doesn't and what is theirs to decide. So they can rely on it without having watched.
+
+It has failed if:
+- every check is green, and what they wanted isn't there;
+- they rely on something that was called proven, and nobody saw it work as it is now;
+- a requirement of theirs was bent, or a choice they keep for themselves was made for them, to get it done;
+- it went against what the project had decided, or merged, published or overwrote something without leave;
+- something people had is broken or gone, and nobody agreed to it;
+- a bug it fixed comes back in another place, and nobody had told them it could;
+- it stopped over something it could have solved, or went on building on what it knew was wrong;
+- they waited or paid for polish nobody asked for.
 
 ## What must hold
 

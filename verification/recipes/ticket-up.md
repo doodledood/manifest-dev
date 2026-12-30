@@ -10,9 +10,17 @@ Writes self-sufficient Tickets into the project's Ticket store — from a Manife
 
 ## Goal
 
-Agent-set (delegated: owner instruction in #583)
+Agent-set (delegated: owner instruction in #583; these words in #613)
 
-`/ticket-up` serves the stranger who opens the Ticket later, whether a teammate, an agent or a later session, and the person whose decision it carries. From the Ticket alone they know why the work exists, what bounds it, how to tell it is done and what is still theirs to decide. It fails if the reader needs the conversation or the Manifest it came from, if an open decision is written down as settled or left out, if one piece of work becomes several Tickets that nobody could judge alone, if a rejected proposal comes back unmarked, or if work is granted to unattended runs by nobody. A Ticket somebody can act on wins over a complete one.
+Somebody opens a Ticket later: a teammate, an agent or the next session. From the Ticket alone they know why the work exists, what bounds it, how to tell it is done, and what is still open and whose decision that is. So work can wait or change hands, and what was meant isn't lost.
+
+It has failed if:
+- they need the conversation or the Manifest it came from;
+- an open decision is written down as settled, or left out;
+- one piece of work became several Tickets that nobody could judge alone, or repeats one that is already open;
+- something a person turned down comes back though nothing has changed, or without a word that it was turned down;
+- unattended runs may finish it without a person, and nobody entitled had said so;
+- it is so full that they can't find what to do.
 
 ## What must hold
 

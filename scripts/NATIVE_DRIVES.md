@@ -54,6 +54,10 @@ not an operating-system sandbox or a claim of equal results across models.
    snapshot, catalog, settings and ordered completed turns are required. Changed companions,
    wrong requests and partial/failed results cannot pass. **The parent then grades actual
    artifacts and replies against the recipe.** A completed session is not a behavior verdict.
+   Where runs of two texts are compared, a reader who does not know which is which marks them:
+   `python3 scripts/blind_pile.py --out FOLDER --key FILE NAME=RUN_DIRECTORY ...` shuffles the
+   talks, takes run folders and times out of them, and keeps the key out of the reader's folder.
+   A talk that names the text it ran on is still the caller's to catch.
 
 `RUN_DIRECTORY` is under `MANIFEST_DEV_FEATURES_EVIDENCE` or the local evidence store outside this
 checkout. Workflow records go in its `records` directory, and the agent's scripts, screenshots and

@@ -10,9 +10,18 @@ Reviews a digital artifact as delivered — rendered, played or opened in its re
 
 ## Goal
 
-Agent-set (delegated: owner instruction in #583)
+Agent-set (delegated: owner instruction in #583; these words in #613)
 
-`/review-design` serves anyone evaluating a visual, interactive, or media artifact as real users actually experience it. They leave with consequence-graded, render-backed findings judged first against the stated intended experience (marking stated vs inferred lines honestly), saved feature specs, and covering project principles, then usability, accessibility, and craft — or `BLOCKED` when real delivery evidence cannot be observed. It fails if it judges from source code alone without inspecting the real delivered surface, lets inferred taste override stated intent or project rules, misses accessibility or broken-flow failures, edits the artifact directly, or prescribes review passes. Real user experience in the actual delivery medium wins over abstract aesthetic rules.
+Somebody made something that people will see or use, and wants to know whether it works for them. They learn what would stop, hinder, mislead or lose those people, where it falls short of what it was meant to be, which decision is behind that and what to change. So what reaches people serves them.
+
+It has failed if:
+- people, also those who can't see, hear or use a mouse, can't do what they came for, have a hard time with it or are misled, and the review didn't say so;
+- it is plainly less than it was meant to be, and the review didn't say so;
+- it passed something that nobody saw the way people will get it;
+- it was judged by the reviewer's taste, or as something it was never meant to be;
+- something that works, and that the project's own rules allow, was called a fault;
+- they know that it is wrong, and not why or what to change;
+- it was changed when they had only asked for a review.
 
 ## What must hold
 
