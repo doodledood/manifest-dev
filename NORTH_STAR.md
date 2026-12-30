@@ -159,8 +159,11 @@ recognition is welcome as a consequence, never a target traded against those end
 
 - **Human involvement still needed to achieve that progress** — decisions, interventions and
   effort that the person has not chosen to retain; down. Chosen involvement is not a failure.
+  Count the questions put to a person that they would have been content for the agent to decide and
+  tell them about afterwards. Read that beside the choices an agent made without asking that they
+  overturned, since asking less also hides calls that were theirs.
 
-  — empty: no count or collection method chosen. What would fill it: actual-use records that distinguish retained choices from avoidable interruptions. 2026-10-23
+  — evidence: both counted once, for one of our own projects; effort is not counted yet. A second period counted the same way would show the direction. 2026-12-30. Records: The North Star counts avoidable questions beside overturned choices.
 
 - **Shipped work that had to be reworked** — a rate; down.
 
