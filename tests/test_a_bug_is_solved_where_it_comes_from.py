@@ -88,9 +88,22 @@ def test_nothing_in_do_cuts_a_weakness_short_or_puts_the_check_first(
     assert (
         "crosses a hard limit of the Manifest or is a choice somebody retains" in entry
     )
-    assert (
-        "One that has to stay shows that this is not yet that design. Where that design is gigantic"
-        in entry
-    )
     assert harvest.index("**Design before check:**") < harvest.index("**The bar:**")
     assert "A check covers what no design can hold" in harvest
+
+
+# Holds docs/adr/20261230-in-do-the-earlier-fixes-come-out-before-the-design-is-built.md.
+@pytest.mark.parametrize("skills", [SOURCE, CODEX], ids=["source", "codex"])
+def test_do_repairs_a_design_that_breaks_an_earlier_report(skills: Path) -> None:
+    rule = _rule(skills, "do")
+    for clause in (
+        "The weakness is what that part of the design cannot tell or does not know, never this"
+        " report's own story",
+        "All of them are out before you build it",
+        "What breaks then shows what the design still lacks",
+        "repair the design or give it another shape, and go on, with no earlier fix put back and no"
+        " new rule laid beside it",
+        "One stays only where it would be needed with that gap filled too, and the report lists each",
+        "That no design holds is shown as a gate out of reach is",
+    ):
+        assert clause in rule, f"do/SKILL.md lost {clause!r}"

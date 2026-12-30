@@ -87,12 +87,21 @@ lasts and makes the next change easier; how you get there is yours to change.
   for every bug the run fixes: the one it was asked for, its own, one on the path, or one a review or
   a person reports. Before the fix, write down, in the log or your checkpoint notes, what in the
   design allows the bug, which earlier fixes that weakness needed, where else it sits, and the design
-  in which it cannot happen. A first of its kind is fixed in every place it sits. From the second on,
-  that design is the fix: it answers every report that the earlier fixes answered, and they come out.
-  One that has to stay shows that this is not yet that design. Where that design is gigantic (*What
-  you meet on the way*), crosses a hard limit of the Manifest or is a choice somebody retains, the bug
-  is still fixed in every place it sits, and the report names the design and any place that the same
-  limits keep out; where it only outgrows an Appetite that makes no room for it, amend that first.
+  in which it cannot happen. The weakness is what that part of the design cannot tell or does not
+  know, never this report's own story. So every rule, exception or limit that an earlier report put
+  there to make up for the same gap is an earlier fix of it, however different that report looked: too
+  much in one and too little in another can be one gap. A first of its kind is fixed in every place it
+  sits. From the second on, that design is the fix: it answers every report that the earlier fixes
+  answered, and they come out. All of them are out before you build it, and it is tried on each of
+  those reports as on the new one. What breaks then shows what the design still lacks, never that the
+  report has another cause: repair the design or give it another shape, and go on, with no earlier fix
+  put back and no new rule laid beside it. One stays only where it would be needed with that gap
+  filled too, and the report lists each as gone, or as kept with that reason. That no design holds is
+  shown as a gate out of reach is (the next point); the report then names each design tried and the
+  report it broke. Where that design is gigantic (*What you meet on the way*), crosses a hard limit of
+  the Manifest or is a choice somebody retains, or none holds, the bug is still fixed in every place
+  it sits, and the report names the design and any place that the same limits keep out; where it only
+  outgrows an Appetite that makes no room for it, amend that first.
   Beyond the fix's own test, a check is only for what no design can hold. A true one-off, which sits
   nowhere else and is not shown to come back, gets a small fix, and one line saying so instead of the
   rest. A project's own rule on how, or how far, a bug is fixed wins, and the report names what it
