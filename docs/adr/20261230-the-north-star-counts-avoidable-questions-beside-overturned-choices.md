@@ -112,15 +112,22 @@ sessions the owner took part in, 242 questions, 240 messages from the owner, and
 - **The wording of a question moves its mark:** of 11 repeats taken out after marking, 2 had been marked
   avoidable where the question that stayed was marked the owner's. Keeping those 2 instead would give 67.
 - **The owner's marks shaped the rule.** A first rule was tried on 138 form questions, repeats among them, and
-  both readers called 53 avoidable. The owner was shown 12 of those, drawn at random, and marked 6. They had
-  wanted 3, all about when or how much, and not the other 3, about placement, structure and wording. The rule
-  above was written from that, before anybody marked by it. That it fits all 6 proves little, since it was
+  both readers called 53 avoidable. The owner was shown 12 of those, drawn at random, and first marked 6. They
+  had wanted 3, all about when or how much, and not the other 3, about placement, structure and wording. The
+  rule above was written from that, before anybody marked by it. That it fits all 6 proves little, since it was
   made from them.
+- **The other 6 tested the rule, and it was right on 4.** The owner marked them after the count. They had
+  wanted 1, about making a correction now or later, and both readers had called it theirs. Of the 5 they had
+  not wanted, both readers called 3 avoidable and 2 the owner's: whether to ship as one pull request or two,
+  and how hard a skill should test a design. Both misses lean the same way, so 65 is more likely too low than
+  too high. The rule and the figures stand as they are for this count. The next count changes the rule for
+  these two first, and marks this period again.
 - **One sign does not rest on those marks:** where a form question had one recommended option and one pick, the
   owner took the recommendation on 25 of the 26 that both readers call avoidable, and on 33 of the 44 that
   both call theirs.
-- **Unknown:** the other 6 of the 12, which the owner left unmarked, and whether any of the 161 questions that
-  both readers call the owner's was avoidable too. Nobody has sampled those.
+- **Unknown:** how many more of the 161 questions that both readers call the owner's were avoidable. The owner
+  has marked 6 of them, the 2 misses included, and those came from the 53 that the first rule had called
+  avoidable, so they do not stand for the rest.
 
 This is one project whose owner designs prompts, and most of its form questions came from one agent host.
 Effort, such as reading and waiting, is not counted. The period spans several versions of the skills, so it
