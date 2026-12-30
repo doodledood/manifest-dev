@@ -10,9 +10,17 @@ Runs an effort's ready Tickets, or the whole store's, each through run-ticket in
 
 ## Goal
 
-Agent-set (delegated: owner instruction in #583)
+Agent-set (delegated: owner instruction in #583; these words in #613)
 
-`/orchestrate` serves a person with more ready Tickets than they can follow. They come away with finished work landed, and one short list of what only they can decide, without having watched a single run. It fails if work lands that nobody granted, if two runs work the same Ticket or merge over each other, if a lost worker or an open pull request is forgotten, if finished work waits while nothing blocks it, or if something that needs the person goes unsaid or comes back as new when it is not. Safe landing and the person's authority win over speed.
+Somebody has more work than they can follow: Tickets that are ready, or a result they want brought about. They come away with finished work landed, and one short list of what only they can decide, without having watched any of it. So the work goes on without them and stays theirs.
+
+It has failed if:
+- something landed that nobody had allowed;
+- landed work is called the result before anything shows it;
+- two runs did the same Ticket, or merged over each other;
+- a lost run or an open pull request was forgotten;
+- finished work waits while nothing holds it up;
+- something that needs them went unsaid, can't be decided from what the list says, or comes back as new when it isn't.
 
 ## What must hold
 
@@ -26,7 +34,7 @@ Agent-set (delegated: owner instruction in #583)
 
 ## Non-goals
 
-- Choosing what the project should do next, or changing its strategy: a met signpost is evidence for a person.
+- Choosing what the project should do beyond what it was assigned, or changing its strategy: a met signpost is evidence for a person.
 - Doing a Ticket's work itself where the venue lets each Ticket have its own session.
 - Being the scheduler that starts it.
 

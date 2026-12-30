@@ -10,9 +10,16 @@ Reads the Ticket store, picks the best feasible first Ticket, claims it, and pre
 
 ## Goal
 
-Agent-set (delegated: owner instruction in #583)
+Agent-set (delegated: owner instruction in #583; these words in #613)
 
-`/next-ticket` serves a person who has time now and a store full of open Tickets. They get the one Ticket that is worth most in the time and means they have, already claimed for them, with a reason they can check. It fails if the Ticket cannot be started or finished with what they have, if something that costs more by waiting is passed over without a word, if somebody else's claim is taken, or if it claims a second Ticket or begins the work. A choice they can check wins over a full ranking.
+Somebody has time now, and a store full of open Tickets. They get the one that is worth most in the time and with the means they have, already claimed for them, with a reason they can check. Where none fits, they learn why, and what would free one. So their time goes to what matters most.
+
+It has failed if:
+- they can get nothing useful done on it with what they have;
+- something that costs more by waiting was passed over, and nobody said so;
+- they can't see why it is this one;
+- it took what somebody else had claimed;
+- it claimed more than the one, or began the work.
 
 ## What must hold
 

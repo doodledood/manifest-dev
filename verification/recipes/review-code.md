@@ -10,9 +10,18 @@ Standalone 3-file outcome-first code reviewer (`SKILL.md` plus conditional `refe
 
 ## Goal
 
-Agent-set (delegated: owner instruction in #583)
+Agent-set (delegated: owner instruction in #583; these words in #613)
 
-`/review-code` serves anyone reviewing a code change — standalone or as a Manifest gate — to catch what would hurt the people who run, use, or maintain it before merge. They leave with consequence-graded, evidence-backed findings grounded first in repository principles, saved feature specs, and context-file rules, then real bugs, broken contracts, state-machine defects, type holes, intent divergence, and incomplete defect repairs — without prescribing reviewer counts, passes, or editing files. It fails if it misses real defects or unchosen principle/spec breaks, invents ungrounded nitpicks, mutates repository files, advises the caller on review scheduling, or leaks personal/local rules into shared pull-request reviews. Real user and maintainer impact plus faithful project-direction coverage win over checklist completeness or noise.
+Somebody is about to rely on a change to code, their own or another's. They learn what in it would hurt the people who run it, use it or look after it, and how badly, with enough to see that it is true and what would fix it. So they know what they let in.
+
+It has failed if:
+- it would hurt people in a way the change plainly showed, and they weren't told;
+- it breaks what the project promised or decided, and they weren't told;
+- they are held up by something that neither a person nor the project would mind, or by a fault the change neither brought nor exposed;
+- they think something was checked that wasn't;
+- a point that was settled is argued again, with nothing new to show for it;
+- their code changed when they had only asked for a review;
+- something private shows up where others can read it.
 
 ## What must hold
 

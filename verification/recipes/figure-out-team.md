@@ -10,7 +10,17 @@ Runs a figure-out investigation in a Slack channel or thread with several people
 
 ## Goal
 
-Agent-set (delegated: owner instruction in #583): Orchestrate an asynchronous multi-person deliberation in Slack to reach shared understanding — pressing evidence, surfacing trade-offs and disagreements clearly, respecting owner overrides, and never posting beyond the agreed channel or treating unapproved drafts as consent.
+Agent-set (delegated: owner instruction in #583; these words in #613)
+
+People who have to settle something together talk it through in Slack, each when they have the time. In the end anybody who took part can say what was decided or still divides them, why, and whose call it was. So the work that follows rests on one understanding.
+
+It has failed if:
+- somebody's silence, or the loudest voice, was taken for agreement;
+- they settled on something that a look at the facts would have shown to be wrong;
+- a disagreement was smoothed over, and comes back once work rests on it;
+- the one whose decision it is finds it made, or finds work started because somebody in the channel said so;
+- something was posted in a channel nobody had agreed to, or something private was posted anywhere;
+- it took people more time than the question was worth.
 
 ## What must hold
 

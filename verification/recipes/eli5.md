@@ -10,7 +10,15 @@ Explains a topic as a dead-simple picture explainer page: big pictures, few word
 
 ## Goal
 
-Agent-set (delegated: owner instruction in #583): Turn any complex topic into one standalone, visually clear, dead-simple picture explainer page that a newcomer can grasp at a glance without jargon or hidden interactive controls.
+Agent-set (delegated: owner instruction in #583; these words in #613)
+
+Somebody meets an idea that is over their head. A page of pictures, and they get it well enough to say what would happen in a new case. So they can use the idea, or ask the next question.
+
+It has failed if:
+- they still can't say what would happen in a new case;
+- they have to read their way to the point, or a word they don't know stops them;
+- what they now believe isn't true;
+- they have to find something to click before it makes sense.
 
 ## What must hold
 

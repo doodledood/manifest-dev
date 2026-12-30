@@ -10,7 +10,16 @@ Audits an app or a named flow for real customers' operational friction and obser
 
 ## Goal
 
-Agent-set (delegated: owner instruction in #583): Surface real customers' operational failures, stalls, and monitoring blind spots from live production signals cross-checked against shipped code, grouping symptoms by root cause and separating bridgeable visibility gaps from unbridgeable blind spots without changing project files or live systems.
+Agent-set (delegated: owner instruction in #583; these words in #613)
+
+Somebody runs a product and wants to know where it breaks for the people using it, including where nobody has noticed. They come away knowing what goes wrong, for whom and what is behind it, the worst first, and which parts nobody can see into. So what they fix next is what really hurts customers.
+
+It has failed if:
+- something plainly got in customers' way, and the report didn't say so;
+- they aren't told what is behind a problem, or that nobody could tell; or they take a cause for certain that isn't;
+- they believe all is well where nobody could look;
+- they spend their time on something that neither gets in a customer's way nor hides it when something does;
+- a customer was contacted or somebody's private details were passed on; or the product was changed, when they had only asked where it breaks.
 
 ## What must hold
 

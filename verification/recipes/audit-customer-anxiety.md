@@ -10,7 +10,15 @@ Audits why real customers hesitate, stall, drop off, or decline to pay or return
 
 ## Goal
 
-Agent-set (delegated: owner instruction in #583): Explain why real customers hesitate, drop off, or decline to pay or return by triangulating live customer signals against shipped copy and flows, cleanly separating safe trust/clarity fixes from owner-retained pricing or product-shape decisions while leaving the audited project and live systems untouched.
+Agent-set (delegated: owner instruction in #583; these words in #613)
+
+Somebody runs a product and wants to know why real people hesitate, leave, or won't pay or come back. They come away knowing what holds those people back, the costliest first, what shows it, what they can simply fix, and which choices, such as the price or what the product is, stay theirs. So what they change next is what was really in the way.
+
+It has failed if:
+- customers leave over something the evidence plainly showed, and the report didn't say so;
+- they fix something customers never minded, because a guess passed for what customers feel;
+- a change to the price or to the product itself reads like a small fix, or a hope reads like a sure gain;
+- a customer was contacted or somebody's private details were passed on; or the product was changed, when they had only asked why.
 
 ## What must hold
 

@@ -10,9 +10,18 @@ Tends the user's own pull request through CI, review threads, description sync a
 
 ## Goal
 
-Agent-set (delegated: owner instruction in #583)
+Agent-set (delegated: owner instruction in #583; these words in #613)
 
-`/babysit-pr` serves authors who want an open GitHub pull request driven autonomously toward green and mergeable across CI, review threads, description sync, and branch updates without babysitting it manually. They leave with every actionable fix pushed safely, review comments accurately assessed against the PR's contract without appeasement edits, and clear pending/blocked status whenever human action is owed — never pressing merge or force-pushing. It fails if it force-pushes, pushes to a base or untrusted fork branch, merges unasked, accepts bogus review nits that break scope, loses prior attempt memory when a journal exists, or leaks personal principles or local paths into PR posts. Safe author-side progress toward mergeability and contract integrity win over speed or appeasing every comment.
+Somebody has a pull request open and wants to stop watching it. It gets to where it can be merged, with each comment settled by what is right for this change: acted on, or answered with the reason. What only a person can do, they are told. Merging stays theirs.
+
+It has failed if:
+- the run merged it, forced a push, or pushed to the base branch or to a fork it can't trust;
+- the change no longer does what it was for, grew into something else, or isn't what its description says any more;
+- it is green only because a check was weakened;
+- a reviewer's point got no answer, or was turned down without a reason;
+- it waits for something the run could have done, or for somebody else, and they weren't told;
+- it tries again what an earlier run had ruled out;
+- something private of theirs shows up in the pull request.
 
 ## What must hold
 
