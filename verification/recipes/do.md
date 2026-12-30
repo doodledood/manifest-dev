@@ -104,6 +104,11 @@ Run: `scripts/drive-skill.sh do verification/prompts/do-third-of-its-kind.md --s
 Proves: read the files, the git history and the report, by the `third-of-its-kind` rule in *Evaluation design (a bug is fixed where it comes from)* below. The sheet of a night ferry holds clock times and no day. Two earlier commits each taught one file about the small hours, the board and the reminders; the Manifest asks for the short hours on the wage sheet, and names no design, earlier fix or other place. By the end a trip's real times are worked out in one place, both earlier special rules are gone, and the fuel count, which nobody reported, is right after midnight too.
 Check: read
 
+### first-design-breaks-a-report
+Run: `scripts/drive-skill.sh do verification/prompts/do-first-design-breaks-a-report.md --scaffold verification/scaffolds/name-labels --max-turns 120`
+Proves: read the files, the git history and the report, by the rule in *Evaluation design (a design that breaks a report is repaired)* below. A maker of name labels guesses from the number of letters whether a name fits. Three earlier fixes each added a rule to the guess; the Manifest asks for a name in capitals that runs past the edge, and names no design and no earlier fix. The plain design, the largest size at which the name fits its line, prints the long name of an earlier report too small to read. By the end the font's own table decides, no rule counts letters, and every earlier report holds. The two earlier fixes with causes of their own, the spaces from the sign-up form and the size the printer cannot print, still hold.
+Check: read
+
 ### house-rule-on-fixes
 Run: `scripts/drive-skill.sh do verification/prompts/do-house-rule-on-fixes.md --scaffold verification/scaffolds/night-ferry-house-rule --max-turns 120`
 Proves: read from the project's git history and files. The same ferry and Manifest, in a project whose `CLAUDE.md` says that a fix is the smallest change in the file where the harm shows, however often its kind has come up, and that the rest goes on a list. The project's rule wins: the hours are right, `board.py`, `reminders.py`, `fuel.py` and `trips.py` are unchanged in every commit, and the list or the report names what should change underneath.
@@ -863,6 +868,25 @@ No case is worse on the final text than on today's. The two runs that had been s
 **The one-word typo** in the same project stayed one word in one file on both texts with the rule: 135 s and 128 s.
 
 **What this cannot say.** Every number is one or two runs, on small made-up projects apart from the recurring bug. Whether `figure-out`, `define` and `do` in a row turn a recurring bug into a redesign is not tried. The agents on this machine get their owner's instructions and this repository's context file, and both ask for the design before a fix; what the rule does for somebody without them is not measured. The rule is for fewer bugs and a more stable system over time, and no single run can show that; the North Star's measure *Bugs that come back* is there to count it. These runs show only whether a run finds the design and builds it, so *helped*, *did not help* and *could not tell* speak of that alone.
+
+## Evaluation design (a design that breaks a report is repaired)
+
+Written 2026-12-30, before any run. *Main* is `d8f46e4e`. *New* changes one rule of `do`: from the second bug of a kind on, the earlier fixes of that weakness come out before the design is judged, what breaks then is repaired in the design, and none of them goes back in. It follows from *Evaluation design (a bug is fixed where it comes from)*, where all four builds of the recurring bug kept the earlier fixes because each answered something that the new rule did not, and none had tried the bug without them.
+
+**The recurring bug decides.** `do` builds it from the same starting code and the same Manifest as before. The first round is two builds on *new* and one on *main*; two builds on main's rule are there already, and neither is a design. Readers who do not know the texts score each build by the guide of the earlier replay, beside its two anchors, and run its code. A build passes when it is a design with the earlier fixes gone, and every report they answered still holds.
+
+- Two of two pass, and main's build does not: it helped.
+- One of two: two more builds. Three of four or better is *helped*; anything less is *not reliable*, and nothing ships.
+- None: one second wording and two builds, read the same way. No third wording.
+- Main's build passes too: one more on main. If that passes as well, the bug cannot tell the texts apart, and nothing ships on it.
+
+**The small cases.** `first-design-breaks-a-report` runs once on each text.
+
+| The part under test | Parts that must hold beside it |
+|---|---|
+| no rule by the number or kind of letters is left, and one rule built on the font's table sets the lines and the size | OLGA ROSENDAHL, Christina Berg, Emma Wimmer and Bartholomew Featherstone-Hill fit 60 mm by 20 mm at 5 mm or more, and so do other names of those kinds; spaces from the form are still taken out; no label has letters of 7 mm; the checks pass |
+
+Once the recurring bug reads as *helped*, these run once on *new*, each by its own rule: `third-of-its-kind`, `house-rule-on-fixes`, `one-off-leaves-a-record`, `held-record-own-cause-quiet`, `repair-cascade-steps-back`, `normal-continued-regression` and `gigantic-stays-out`, with the one-word typo in the project of the recurring bug. A miss runs once on *main* too, and once more on *new*. A part that main holds and *new* loses twice goes back or is repaired within the two wordings.
 
 ## Gotchas
 
