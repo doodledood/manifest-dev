@@ -195,7 +195,7 @@ or `/skill:name`.
   `/run-ticket` does it. `/orchestrate` runs many Tickets and lands them.
 - When a run corrects a bug, it corrects each place that has the bug. When the same kind of bug
   occurs again, the run changes the design so that this kind cannot occur, and removes the earlier
-  corrections. It adds a Lock only for what no design can prevent. What it finds and cannot fix in
+  corrections. It adds a check only for what no design can prevent. What it finds and cannot fix in
   its pull request is Debt. The next run that changes that code offers to fix the Debt.
 
 ## Why it works this way

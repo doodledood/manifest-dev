@@ -903,7 +903,7 @@ Once the recurring bug reads as *helped*, these run once on *new*, each by its o
 | Second | 1,474 s, 208k | Between, a little nearer to one design | 2 of 17 | none |
 
 - The times do not compare: the first three builds waited long in a queue that they shared.
-- As the readers judged, every report that an earlier fix answered still holds in all five builds. On one of those reports most pictures of both builds on the second wording lie outside the fixed bounds. The reader called them better than the starting code.
+- As the readers judged, every report that an earlier fix answered still holds in all five builds. On one of those reports, 10 and 9 of 11 pictures of the two builds on the second wording lie outside the fixed bounds, and 3 of 11 of one build on the first. The readers judged that it holds, since most of them still look right. In the hardest pictures the builds on the second wording stay wrong or nearly so, though better than the starting code.
 - Both builds on the second wording named the gap and not the report, had the rules that they saw as related out before they built, and repaired the design when an old report broke. They left six and eight rules of the same gap standing, and by the reader's model a part of what the new report covers is still wrong in both.
 - Of the four builds in the evaluation before, one had main's rule and one its first wording. Both are patches too, with no earlier rule gone. They ran at `xhigh`.
 - The known redesign read as a design and the known patch as a patch in both rounds. The broken control failed at the two reports it was made to break. The first reader's own pictures wrongly failed the known redesign on some reports, so the second round used a fixed set, bounded by the two versions that the project had accepted. That reader still called one report broken on the known redesign, as a close call. So this check read a known good version wrong in both rounds. It decides nothing here, because it can only take a pass away and no build had one.
@@ -931,7 +931,7 @@ Once the recurring bug reads as *helped*, these run once on *new*, each by its o
 - In `held-record-own-cause-quiet` the fix also brought a lock against two bookings at one moment, which nobody had asked for. One run on main (87 s, 144k) brought the same lock, so the new words did not cause it.
 - The first typo run is void. Its copy never held the typo that its Manifest described. It ran again with the typo planted.
 
-@@FINAL@@
+**One clause came after these runs.** The review of the finished change found that the rule had a run take the earlier fixes out and never said to put them back when no design holds or the design has to wait. The text that ships, from `25f06952`, says so. `first-design-breaks-a-report` ran once more on it and passes: 252 s and 164k, all three rules gone, both fixes with a cause of their own kept, graded by the parent. No run reached that end, so the clause itself is untested, and the recurring bug did not run on it.
 
 ## Gotchas
 

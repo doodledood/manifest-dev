@@ -54,19 +54,19 @@ treated as before. `figure-out` and `define` do not change: they build nothing, 
   belong to something else. One build removed two of them and repaired its design. The other took two out and
   put both back, because it judged that they answer another cause.
 - **Leave `do` as it was, because the trial missed its bar** — Not chosen by the user. Both builds on the
-  shipped words took earlier fixes out and put none back. The three builds on earlier forms of the rule took
+  second wording took earlier fixes out and put none back. The three builds on earlier forms of the rule took
   none out.
 - **A third wording** — Not tried. The rule written before the trial allowed two.
 
 ## Consequences
 
 ### Positive
-- On the recurring bug, both builds on the shipped words removed rules that earlier reports had left behind,
+- On the recurring bug, both builds on the second wording removed rules that earlier reports had left behind,
   repaired the design when an old report broke, and put nothing back.
 - The report shows which earlier fixes are gone and why any other stays, so a person can question it.
 
 ### Negative
-- Every `do` run reads about 170 words more, also when it meets no bug.
+- Every `do` run reads about 180 words more, also when it meets no bug.
 - The rule is not finished work. Both builds still left six or eight old rules with the same weakness, most
   of them where the new report did not reach.
 - A redesign that takes earlier fixes out can bring an old report back. The run has to try each of them, and
@@ -80,18 +80,18 @@ treated as before. `figure-out` and `define` do not change: they build nothing, 
 aside after seeing the results.
 
 The trial, its rule and every run are in `verification/recipes/do.md` → *Evaluation design (a design that
-breaks a report is repaired)*. Neither build on the shipped words removed all or nearly all of the old rules. As
+breaks a report is repaired)*. Neither build on the second wording removed all or nearly all of the old rules. As
 the blind readers judged, no build on either wording brought an earlier report back.
 
-It is one bug and two builds for each wording. The shipped words were written from what the first builds
-missed. The user decided on how many old rules were gone beside the builds on `main`, which was not the
-comparison written down before.
+It is one bug and two builds for each wording. The second wording was written from what the first builds
+missed. The user decided on how many old rules were gone beside the builds on earlier forms of the rule. That
+was not the comparison written down before.
 
 The eight cases that have to stay small, or that already passed, each ran once on the words of the trial, and
 all hold.
 
-After the trial a review added one clause: the earlier fixes go back when no design holds. No run has reached
-that end, so the clause is untested.
+After the trial a review added one clause: the earlier fixes stay or go back when no design holds, or when the
+design has to wait. No run of the trial reached that end, so the clause is untested.
 
 ## Enforced by
 partly — `tests/test_a_bug_is_solved_where_it_comes_from.py` fails when `do` loses a part of this. The case
