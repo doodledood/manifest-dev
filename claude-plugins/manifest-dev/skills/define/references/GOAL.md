@@ -34,9 +34,9 @@ from suggestions still under discussion.
   re-asking settled lines), while an unconfirmed `## Goal` stays a guess to confirm.
 - **Settled sources and explicit amendments:** When converting a settled Manifest or Read, or
   updating an earlier goal with explicit user amendments, preserve the sources and the user's
-  amendments without importing unrequested ADRs or principles. When a user amendment conflicts with
-  a stale policy section inside the target repository, explicitly name that file and section in the
-  goal as superseded so the executing agent obeys the amendment.
+  amendments without importing unrequested ADRs or principles. Check the target project's
+  instructions for a stale rule the amendment replaces. Name its file and section in the
+  goal. Supersede only the rule the person has authority to change.
 
 What each source owes:
 - **Manifest:** its Outcome and every current Acceptance Criterion and Global Invariant with exact
@@ -79,6 +79,13 @@ irreversible boundaries (a PR never grants merge authority), and where work stop
 methods and verification techniques where the outcome already states what must hold, and invent no
 numbers for a rough aim. Never invent missing answers.
 
+On an update, a settled edit reopens nothing else. When they ask whether the goal still
+serves them, take its stated results as the floor. Picture the weakest result that meets
+them all. If only they can tell whether it would be enough, ask about that concrete case.
+Leave the floor itself settled unless they put it in question. Follow `OUTCOME.md` →
+*Interview until the outcome is precise* on open points, including a quality that faults
+share but nobody has stated. A Manifest's hard claims stand unless marked unconfirmed.
+
 Choose the direct path vs `figure-out` deliberately:
 - **Stay direct here (do not start `figure-out`)** when converting a settled source (Manifest,
   Read, Ticket, handoff, or settled play-back), resolving a single sharp gap (such as an unsettled
@@ -103,10 +110,9 @@ a one-off explainer, explicitly left to the agent, or kept for a named person by
 write the goal so the executing agent shows the person two or three distinct prototypes — each taken
 as far as it can go toward the whole outcome, recommending one with trade-offs — and builds the
 picked one (or, unattended, builds the recommended one and names it first). Build prototypes
-yourself only when the person explicitly asks you to (kept outside the project's files). On updates,
-ask only where the outcome changes — or where faults share an unstated quality, following `OUTCOME.md` → *Interview until the outcome is precise* across the open outcome points those faults
-reopen; treat a Manifest's hard claims as settled unless flagged unconfirmed. Turn a released feature or method into a
-replaceable idea beside its purpose, omit a released testing routine once its outcome is stated, and
+yourself only when the person explicitly asks you to (kept outside the project's files).
+Turn a released feature or method into a replaceable idea beside its purpose, omit a
+released testing routine once its outcome is stated, and
 say of each way they keep that it is their choice, so later runs do not re-ask. Ask in plain words with
 recommendations (using structured options where offered, grouping independent outcome asks).
 
@@ -125,10 +131,15 @@ condition, and approval boundary the sources owe (applying amendments across dep
 removed items and checks that would revive them, merging items sharing one check only if every
 condition survives).
 
-**Overflow or high-complexity valve.** If the list cannot fit in 4,000 characters without dropping
-or weakening an item (or when complex multi-stage obligations outgrow one 4,000-character goal), do
-not emit a goal block; ask the user before drafting, doing both:
-1. name the specific obligations that could be cut to fit within 4,000 characters; and
+For a revision, apply the changes to the last goal they supplied or saw, keeping
+unaffected wording unless asked to rewrite. Count the result before deciding it fits.
+
+**Overflow or high-complexity valve.** If fitting the list in 4,000 characters would mean
+dropping or weakening an item or rewriting unrelated parts without permission (or when
+complex multi-stage obligations outgrow one 4,000-character goal), do
+not emit a goal block. Ask the person which option they want before drafting, doing both:
+1. name the specific obligations that could be cut to fit within 4,000 characters
+   (also offer to tighten the wording if that could save them all), and
 2. offer to upgrade directly to a full Manifest (`MANIFEST.md`) carrying everything already settled
    with zero re-interviewing.
 
@@ -137,7 +148,10 @@ leaving `--goal`'s read-only and no-task-file limits behind) and encode a new Ma
 from what is already settled without editing any read-only input source or re-asking settled
 questions.
 
-Draft from the list: open with the finished outcome, then preserve each item's exact force in plain
+Draft from the list. Open with the finished outcome for the person it serves. Identify
+them before anyone who helps or judges, even if the old goal led with someone else.
+For a comparison with “before”, name the next agent's starting point unless the sources
+fix another baseline. Preserve each item's exact force in plain
 language (fixed, revisable on evidence, or advisory) with zero IDs, workflow jargon, or source
 pointers — except reference files the result will be held beside (which the goal names and instructs
 the agent to open) and target-repo files explicitly named to override stale policy. Concrete
@@ -182,12 +196,14 @@ fix exceeds 4,000 characters. No second review follows. Without an isolated cont
 readings yourself, goal first, and label the review self-graded.
 
 **Output.** Return the goal as one paragraph inside a single bare plain-text code fence (no `/goal`
-or command prefix). Add a brief note below only if an unattended request conflicted with standing
-repository-committed direction (reported first in that note: what was asked, the covering
-repository-committed line, what was done instead, and the one change that restores what was asked),
-a reference file must be sent alongside the goal, a finding was rejected (with reason), something
-stayed unconfirmed (what you took the thing to be for included), or the review was self-graded; otherwise return the fence alone. The list of user's calls that
-`DIRECTION.md` asks a report to open with is for a Manifest's digest: nothing here stands before the
-fence. Apart from
-drafts or prototypes explicitly requested outside the project's files, this mode drafts text only —
-never editing sources, emitting a `/do` handoff, setting a running goal, or starting the work.
+or command prefix). Nothing stands before it. Add a note of your own below only for:
+- First, any unattended conflict with standing repository-committed direction: what was asked,
+  the covering line, what you did instead and the one change that restores what was asked.
+- The edits from the preceding goal to the final fence, including changes made in review.
+  Quote just the words added, cut or replaced (old → new), with enough context to locate
+  each change. Locate anything the privacy boundary forbids quoting by position alone.
+  Applying those edits to the preceding goal must give this one exactly.
+- A brief note for a file to send with the goal, a rejected finding and why, what remains
+  unconfirmed (including your reading of the purpose), or a self-graded review.
+
+Otherwise return the fence alone unless they asked for something to go with it.

@@ -1,7 +1,7 @@
 # ADR: manifest-to-goal lists what the goal owes before drafting, and has the goal read cold
 
 ## Status
-Accepted; amended by 20261101-write-goal-replaces-manifest-to-goal-and-fills-gaps-first: the skill is renamed `write-goal`, takes any source, and fills its gaps before writing; this method stands with "the Manifest" read as "the sources"; amended by 20261226-unify-write-goal-into-define-goal-and-move-outcome-interview-into-figure-out: `write-goal` is retired into `/define --goal` (`define/references/GOAL.md`), which keeps this list-before-draft, one-context cold-read, and bare-fence method and adds an overflow upgrade offer to a full Manifest
+Accepted; amended by 20261101-write-goal-replaces-manifest-to-goal-and-fills-gaps-first: the skill is renamed `write-goal`, takes any source, and fills its gaps before writing; this method stands with "the Manifest" read as "the sources"; amended by 20261226-unify-write-goal-into-define-goal-and-move-outcome-interview-into-figure-out: `write-goal` is retired into `/define --goal` (`define/references/GOAL.md`), which keeps this list-before-draft, one-context cold-read, and bare-fence method and adds an overflow upgrade offer to a full Manifest. Amended by 20261230-revised-goals-show-the-exact-edits for the edits that need a note on a revision
 
 ## Area
 Goal setting

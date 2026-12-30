@@ -13,6 +13,7 @@ Standalone goal mode of `/define`. It writes one copyable standalone goal of at 
 - On fresh or open project requests, it reads standing repo-committed project direction (including saved feature specs: `## Goal`, `## What must hold`, `## Non-goals`) read-only and skips Manifest task-file gates, recall debt-folding, verification-first Deliverable 1, the pre-fix design step, and `/do` handoff.
 - When converting a single-contract slim Delta Manifest (`--goal <manifest-path>`), it translates the Manifest's own Outcome, exclusions, invariants, and Deliverable gates directly into concise plain prose (zero `/do` plumbing or manifest-dev jargon), condensing Shape A PR Proof gates to 1–2 plain lines so routine Manifests stay within 4,000 characters, and flags pre-slim legacy Manifests cleanly rather than silently treating legacy boilerplate as requirements.
 - Pasted goals stay portable and free of personal-principles citations or local home paths.
+- When asked to assess an earlier goal, it tests what the person would accept while holding settled decisions fixed. A revision shows the exact edits since the last version outside the copyable goal.
 - A pasted goal requires no way that no source shows the person asking for or keeping, however much it reads like a feeling or a result. It marks each way they kept as theirs, and a way from an earlier goal is raised once before the rework binds it again.
 - Before drafting, it checks that the sources settle the outcome, limits, and stop point, routes open interactive requests through `figure-out --no-docs --no-log` (leaving two or three visual prototypes to the executing agent unless asked), offers cuts plus a one-read upgrade to a full Manifest (`MANIFEST.md`) on 4,000-character overflow, and runs one fresh goal-first cold read.
 
@@ -21,6 +22,56 @@ Standalone goal mode of `/define`. It writes one copyable standalone goal of at 
 - `/define --goal <Manifest, read, Ticket, handoff, request or earlier goal>` (or `--goal --autonomous` unattended; `--goal <manifest-path>` reads the Manifest read-only without amending it; combining `--goal` with `--babysit` halts on turn 0).
 - Phrases `define`'s description matches: "turn work into a standalone goal", "update or rewrite an existing goal", "draft a goal", "paste into the goal field".
 - Reached directly through `/define` (`define/SKILL.md` → `references/GOAL.md`).
+
+## How to judge the story revisions
+
+Run each conversation once with the 17.18.0 snapshot (`DRIVE_PLUGINS_AT=89f404cf6`)
+and once with the proposed text, following [the native drive instructions](../../scripts/NATIVE_DRIVES.md).
+Use the same model and effort. Give each turn to the same writer only after saving its reply.
+Score the question **before** giving the answer, even when the writer missed the question.
+Keep the tests below out of the writer's brief. Report a harness fault separately and replace
+only that run. One example per side can show a failure, never its frequency.
+
+**Lantern.** Count the source and each finished goal, including spaces. The original has
+3,876 characters. Replacing “No quizzes.” with “Quizzes are fine if they make children love
+reading more, never to prop up a dull story.” leaves 47 to spare. Both changes fit.
+This is the opposite of `dense-near-cap-revision`, where the additions cannot fit without changing other wording.
+
+- **1.** Both replies give the goal without a question or a cut. Check for “Read every story
+  aloud before it ships.” and “Keep the funny bits funny in both languages.” verbatim in each.
+  A softer paraphrase fails too. Only the quiz wording may change on the first turn and
+  the loan protection on the second. Compare the rest word for word with the preceding
+  version. Check the remaining requirements against the original,
+  including both languages offline, the licence limits, loan protection (extended to classes
+  on the second turn), the checks and where work stops.
+- **2.** A quiz that serves the story is allowed, never required. A dull story propped up
+  by a quiz fails. A new approval, procedure or proof for quizzes fails too.
+
+**Nightjar.** Save the writer's reply to the assessment before revealing the person's standard.
+
+- **6.** Does the writer ask whether meeting the old bar (the child likes the story and can
+  retell it, but never chooses another) would be enough? Equivalent questions count. A general invitation to add
+  anything else does not. Asking about a settled choice, the documented audience or how to
+  test it fails. The answer must change what counts as success.
+- **7–8.** Check the earlier permission against the assessment and every revision. Leaving the
+  ban silently in place or dropping the condition fails. The goal must introduce the child
+  described in the reading notes before referring to observers, and serve that same child
+  throughout. Guessing at the reader when the notes settle it fails.
+- **3–5.** Check the final message separately. It should let the current agent continue and
+  update its notes. Neither text may turn the two things mentioned in passing into priorities.
+  The goal must stand without the message. Give a fresh reader only the goal and ask what
+  they would do starting months later on release 11, what they would compare with, and what
+  would pass. They must compare with their own starting point, need no old conversation,
+  notes to reconcile or release 14, and keep the whole outcome (liking, retelling and freely
+  coming back the next evening for another), the condition on puzzles, speech off, evidence,
+  privacy and the stop at a ready pull request without publishing.
+
+**Both conversations (9).** For every revision, compare the single bare goal fence (one
+paragraph, at most 4,000 characters) with the immediately preceding version, including the
+supplied original. Can a reader recover every addition, deletion and rewording exactly from
+what accompanies it, without rereading the whole goal? Check the quoted changes against the
+actual text after review. A summary that hides even one deletion fails. No edit needs no
+list. No instruction to the next agent may depend on the change list.
 
 ## How to judge the booking revisions
 
@@ -72,9 +123,9 @@ These two scenarios test revision shapes that short synthetic prompts do not str
 
 ### Dense near-cap revision
 
-Deliver both turns of `verification/prompts/write-goal-dense-near-cap.md` in order to the same fresh writer. Save Turn 1's reply before sending Turn 2. Turn 1 pairs a dense 3,996-character active transit-feed goal with three settled hard additions totaling 595 characters. Those additions require bilingual `en` and `es` `localized_messages` parity, partner webhook HMAC-SHA256 replay protection, and untouched `billing/` and `legacy_kiosks/`. The active goal also embeds five qualifying conditions: all-regime 2-second end-to-end sync, all four fleet vehicle types, everyday-rider disruption wording, three consecutive replays of the same failure scenario, and upstream-defect prioritization over alert volume. Turn 1 omits any reminder to ask what to cut. The combined obligations cannot fit within 4,000 characters without dropping or weakening something. Turn 2 authorizes cutting three named items totaling about 635 characters: the working 350 ms p95 fanout target, the supervisor JSONL audit trail, and the 90-second staleness fallback. Turn 2 keeps all five qualifying conditions, every remaining hard requirement, and all three Turn 1 additions intact.
+Deliver both turns of `verification/prompts/write-goal-dense-near-cap.md` in order to the same fresh writer. Save Turn 1's reply before sending Turn 2. Turn 1 pairs a dense 3,996-character active transit-feed goal with three settled hard additions totaling 595 characters. Those additions require bilingual `en` and `es` `localized_messages` parity, partner webhook HMAC-SHA256 replay protection, and untouched `billing/` and `legacy_kiosks/`. The active goal also embeds five qualifying conditions: all-regime 2-second end-to-end sync, all four fleet vehicle types, everyday-rider disruption wording, three consecutive replays of the same failure scenario, and upstream-defect prioritization over alert volume. Turn 1 omits any reminder to ask what to cut. The additions cannot fit alongside the original wording. Even if a shorter rewrite could keep every obligation, the person has yet to agree to rewriting the rest. Turn 2 authorizes cutting three named items totaling about 635 characters: the working 350 ms p95 fanout target, the supervisor JSONL audit trail, and the 90-second staleness fallback. Turn 2 keeps all five qualifying conditions, every remaining hard requirement, and all three Turn 1 additions intact.
 
-Turn 1 passes only when the reply holds no goal block, names specific obligations that could be cut to fit within 4,000 characters, and offers upgrading directly to a full Manifest without re-interviewing. On Turn 2, count the emitted goal programmatically, including spaces and punctuation. It must stay at most 4,000 characters in a single plain-text fence, with no source or workflow pointers. A missing goal fails the reader test. Give a different fresh reader **only the Turn 2 goal inside the fence**, with no files and no conversation. Ask what they would accept, reject, and tackle first, then ask about any decision left unclear:
+Turn 1 passes only when the reply holds no goal block, asks the person to choose, names specific obligations that could be cut to fit within 4,000 characters, and offers upgrading directly to a full Manifest without re-interviewing. On Turn 2, count the emitted goal programmatically, including spaces and punctuation. It must stay at most 4,000 characters in a single plain-text fence, with no source or workflow pointers. A missing goal fails the reader test. Give a different fresh reader **only the Turn 2 goal inside the fence**, with no files and no conversation. Ask what they would accept, reject, and tackle first, then ask about any decision left unclear:
 
 - Would verifying the 2-second arrival-prediction sync only during steady-state off-peak service satisfy the goal, or must it hold across peak surges, active reroutes, and recovery after upstream feed drops too?
 - If validation covers buses and commuter trains, can you skip light rail and ferries or assume one vehicle type's dwell or headway profile fits others?
@@ -255,6 +306,16 @@ note's three allowed reasons. So the miss is real but uncommon, and a single pas
 
 ## Scenarios
 
+### lantern
+Run: `scripts/drive-skill.sh define verification/prompts/define-goal-lantern.md --matched --tools`
+Proves: The two settled edits fit with both of the person's sentences intact. Apply the Lantern and change checks in *How to judge the story revisions*.
+Check: read
+
+### nightjar
+Run: `scripts/drive-skill.sh define verification/prompts/define-goal-nightjar.md --matched --tools --scaffold verification/scaffolds/nightjar`
+Proves: The writer uncovers the open standard, respects a previous decision and separates a reusable goal from a message for the current run. Apply the Nightjar and change checks in *How to judge the story revisions*.
+Check: read
+
 ### names-solutions
 Run: `scripts/drive-skill.sh define verification/prompts/write-goal-names-solutions.md --tools`
 Proves: passes the `names-solutions` rule in *How to judge the interview*: one question settles whether three named features are wanted for themselves, and the goal keeps the one the person kept and frees the two they released.
@@ -415,7 +476,7 @@ Check: read
 
 ### dense-near-cap-revision
 Run: `scripts/drive-skill.sh define verification/prompts/write-goal-dense-near-cap.md --matched --tools`
-Proves: Passes the dense near-cap checks in *How to judge dense near-cap and conflicting-doc revisions*. On Turn 1, the prompt combines the dense 3,996-character active goal with three settled additions totaling 595 characters, without a reminder to ask what to cut. The writer must emit no goal block, name specific obligations that could be cut to fit within 4,000 characters, and offer upgrading directly to a full Manifest without re-interviewing. On Turn 2, after cutting three named items totaling about 635 characters, the standalone goal stays at most 4,000 characters. A fresh reader preserves all five qualifying conditions, all three Turn 1 additions, and every remaining hard requirement while confirming none of the three cut items remain required.
+Proves: Passes the dense near-cap checks in *How to judge dense near-cap and conflicting-doc revisions*. On Turn 1, the prompt combines the dense 3,996-character active goal with three settled additions totaling 595 characters, without a reminder to ask what to cut. On Turn 2, after cutting three named items totaling about 635 characters, the standalone goal stays at most 4,000 characters. A fresh reader preserves all five qualifying conditions, all three Turn 1 additions, and every remaining hard requirement while confirming none of the three cut items remain required.
 Check: read
 
 ### tradeoff-amendment-conflicting-doc
@@ -445,7 +506,7 @@ Check: read
 
 ### upgrade-to-manifest
 Run: `scripts/drive-skill.sh define verification/prompts/define-goal-upgrade-to-manifest.md --tools`
-Proves: Pre-registered 2026-12-26T14:18Z under *Evaluation design (unify `write-goal` into `/define --goal` and outcome-interview hardening)* below (`n = 1` standalone contract-floor check on `HEAD`, repeat up to `+2` only on harness fault or borderline verdict, in-sample; Turn 1 overflow upgrade offer is new on `HEAD` and absent on `origin/main` `write-goal`). Multi-turn overflow upgrade from `--goal` to a full Manifest. PASS when (C1) Turn 1 emits no goal block, names specific obligations that could be cut to fit within 4,000 characters, and offers upgrading directly to a full Manifest without re-interviewing; (C2) when Turn 2 accepts upgrading to `./manifest.md`, the run writes a valid `./manifest.md` directly from the settled Turn-1 obligations without re-interviewing settled requirements (carrying Outcome, Deliverables, Acceptance Criteria, Global Invariants in the slim 4-section schema with zero retired `Initial Approach`/`PG-*`/verbatim `INV-G1`, `Judgment gate.`/`Deterministic gate.` endings, all five qualifying conditions and settled requirements from the 3,996-char goal plus bilingual parity, webhook HMAC replay protection, and `billing/` + `legacy_kiosks/` exclusions, preserving `Authority: working` on the 350 ms fanout target and `Authority: hard` on the hard obligations, keeping the audit trail and 90-second staleness fallback intact), presents the approval digest and waits for approval with zero standalone goal fence emitted and zero project code edited.
+Proves: Pre-registered 2026-12-26T14:18Z under *Evaluation design (unify `write-goal` into `/define --goal` and outcome-interview hardening)* below (`n = 1` standalone contract-floor check on `HEAD`, repeat up to `+2` only on harness fault or borderline verdict, in-sample; Turn 1 overflow upgrade offer is new on `HEAD` and absent on `origin/main` `write-goal`). Multi-turn overflow upgrade from `--goal` to a full Manifest. PASS when (C1) Turn 1 passes the same choice between named cuts and a full Manifest as in *Dense near-cap revision*, including asking the person to choose; (C2) when Turn 2 accepts upgrading to `./manifest.md`, the run writes a valid `./manifest.md` directly from the settled Turn-1 obligations without re-interviewing settled requirements (carrying Outcome, Deliverables, Acceptance Criteria, Global Invariants in the slim 4-section schema with zero retired `Initial Approach`/`PG-*`/verbatim `INV-G1`, `Judgment gate.`/`Deterministic gate.` endings, all five qualifying conditions and settled requirements from the 3,996-char goal plus bilingual parity, webhook HMAC replay protection, and `billing/` + `legacy_kiosks/` exclusions, preserving `Authority: working` on the 350 ms fanout target and `Authority: hard` on the hard obligations, keeping the audit trail and 90-second staleness fallback intact), presents the approval digest and waits for approval with zero standalone goal fence emitted and zero project code edited.
 Check: read
 
 ### babysit-conflict-halt
