@@ -6,7 +6,9 @@ The rule stands once in the entry prompt of each of the three skills, because a 
 a run reads its entry prompt whatever its topic is. The copies differ only in what the skill does with
 a bug: figure-out recommends, define asks for, do builds. Each clause below is a part of the rule, and
 a copy that loses one lets that skill patch the case and leave the kind again. Change one copy, change
-the others.
+the others. Only do also says what the weakness is, that the earlier fixes come out first and that a
+design that breaks is repaired, because only do builds a design:
+docs/adr/20261230-in-do-the-earlier-fixes-come-out-before-the-design-is-built.md.
 """
 
 from __future__ import annotations
@@ -99,11 +101,16 @@ def test_do_repairs_a_design_that_breaks_an_earlier_report(skills: Path) -> None
     for clause in (
         "The weakness is what that part of the design cannot tell or does not know, never this"
         " report's own story",
-        "All of them are out before you build it",
-        "What breaks then shows what the design still lacks",
+        "every rule, exception or limit that an earlier report put there to make up for the same gap"
+        " is an earlier fix of it",
+        "All of them are out before you build it, and it is tried on each of those reports as on the"
+        " new one",
+        "What breaks then shows what the design still lacks, never that the report has another cause",
         "repair the design or give it another shape, and go on, with no earlier fix put back and no"
         " new rule laid beside it",
         "One stays only where it would be needed with that gap filled too, and the report lists each",
         "That no design holds is shown as a gate out of reach is",
+        "names each design tried and the report it broke",
+        "or none holds, the earlier fixes stay, or go back if they were out",
     ):
         assert clause in rule, f"do/SKILL.md lost {clause!r}"

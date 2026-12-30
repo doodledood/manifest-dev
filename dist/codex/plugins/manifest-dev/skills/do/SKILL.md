@@ -99,9 +99,10 @@ lasts and makes the next change easier; how you get there is yours to change.
   filled too, and the report lists each as gone, or as kept with that reason. That no design holds is
   shown as a gate out of reach is (the next point); the report then names each design tried and the
   report it broke. Where that design is gigantic (*What you meet on the way*), crosses a hard limit of
-  the Manifest or is a choice somebody retains, or none holds, the bug is still fixed in every place
-  it sits, and the report names the design and any place that the same limits keep out; where it only
-  outgrows an Appetite that makes no room for it, amend that first.
+  the Manifest or is a choice somebody retains, or none holds, the earlier fixes stay, or go back if
+  they were out, the bug is still fixed in every place it sits, and the report names the design and
+  any place that the same limits keep out; where it only outgrows an Appetite that makes no room for
+  it, amend that first.
   Beyond the fix's own test, a check is only for what no design can hold. A true one-off, which sits
   nowhere else and is not shown to come back, gets a small fix, and one line saying so instead of the
   rest. A project's own rule on how, or how far, a bug is fixed wins, and the report names what it
