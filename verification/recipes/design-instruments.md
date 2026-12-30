@@ -4,7 +4,7 @@ covers: claude-plugins/manifest-dev/skills/design/scripts/design-tools.mjs, clau
 ---
 # design-instruments
 
-Two local command-line tools under the design skills: `design-tools.mjs` measures a supplied HTML page or image (and structured observations) and `design-check.mjs` triages an HTML page. Neither fetches, renders for you, or scores quality. The recipe also runs the development-only real-site calibration scripts under `scripts/design-evals/` on made-up data.
+Two local command-line tools under the design skills: `design-tools.mjs` measures a supplied HTML page or image (and structured observations) and `design-check.mjs` triages an HTML page. Neither scores quality. `design-tools.mjs` fetches and renders nothing. `design-check.mjs` opens the page in Chromium where Playwright is there, which loads whatever the page links to. The recipe also runs the development-only real-site calibration scripts under `scripts/design-evals/` on made-up data.
 
 ## Goal
 
@@ -27,7 +27,7 @@ It has failed if:
 
 ## Non-goals
 
-- Fetching live URLs, capturing screenshots, or emitting pass/fail aesthetic quality scores.
+- Taking a live URL as input, capturing screenshots, or emitting pass/fail aesthetic quality scores.
 
 ## How a user reaches it
 

@@ -1,7 +1,7 @@
 # ADR: The agent works out what a thing is for, and digs for what would make the person turn it down
 
 ## Status
-Accepted
+Accepted; amended by 20261230-every-saved-goal-says-what-goes-wrong-for-somebody: `design`'s goal gains one sentence, on the user's yes to its words
 
 ## Area
 define / figure-out

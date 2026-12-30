@@ -26,9 +26,10 @@ nothing they can use.
 - `do`'s goal used to say how the executor works. It now says what a person finds when they come back to
   work they left alone. Its words were the user's, and so are the new ones.
 - How a tool works stays in *What must hold* and in its own instructions. No tool changes what it does.
-- Three lines beside the goals said something untrue of their tools, and are put right: `design-check` does
-  use a browser where one is there, `create-principles-skill` offers more than areas with corrections, and
-  `orchestrate` can take on an outcome that somebody assigns to it.
+- Lines beside the goals in three recipes said something untrue of their tools, and are put right:
+  `design-check` does use a browser where one is there, and loads what the page links to;
+  `create-principles-skill` offers more than areas with corrections; and `orchestrate` can take on an
+  outcome that somebody assigns to it.
 
 ## Alternatives Considered
 - **Change only the goals that name no failure**: the smallest edit. Not chosen: a goal that lists missed
@@ -48,5 +49,7 @@ when it is run. Whether a goal says the right thing stays judgment.
 
 ## Source
 - Session: the user's answers in the session that asked for this change
-- Related: follows 20261229-the-agent-works-out-what-a-thing-is-for-and-digs-for-what-would-turn-it-down;
-  amends 20261227-clean-up-do-define-design-audit-holdovers-and-upgrade-15-recipes
+- Related: amends 20261229-the-agent-works-out-what-a-thing-is-for-and-digs-for-what-would-turn-it-down,
+  20261227-clean-up-do-define-design-audit-holdovers-and-upgrade-15-recipes,
+  20261227-compress-standalone-direction-blocks-and-reconcile-babysit-pr-role and
+  20261227-step-back-from-bandaids-to-outcomes-and-deprescribe-review-writing
