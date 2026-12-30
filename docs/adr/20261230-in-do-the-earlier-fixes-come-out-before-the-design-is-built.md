@@ -52,7 +52,7 @@ treated as before. `figure-out` and `define` do not change: they build nothing, 
   replaced. Both builds described the weakness in the words of the new report, so most old rules seemed to
   belong to something else. One build took two out and put both back, as answers to "a different fault".
 - **Leave `do` as it was, because the trial missed its bar** — Not chosen by the user. Both builds on the
-  shipped words went further than every build on the words before.
+  shipped words took earlier fixes out and put none back. The three builds on the rule as it was took none out.
 - **A third wording** — Not tried. The rule written before the trial allowed two.
 
 ## Consequences
@@ -77,6 +77,8 @@ report back.
 
 It is one bug and two builds for each wording. The shipped words were written from what the first builds
 missed, and the comparison that the user decided on was not the one written down before.
+
+The eight cases that have to stay small, or that already passed, each ran once on the shipped words, and all hold.
 
 ## Enforced by
 partly — `tests/test_a_bug_is_solved_where_it_comes_from.py` fails when `do` loses a part of this. The case
