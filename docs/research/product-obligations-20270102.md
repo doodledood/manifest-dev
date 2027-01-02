@@ -1,10 +1,10 @@
 # When two designs meet the same requirement
 
-**Recommendation for the maintainer, 2027-01-02 — leave the product starters unchanged.**
-Both readers made the same four design choices. Only the reader with the proposed
-line cited a specific product principle for keeping the credit clear of the lines
-students measure. The [question about product obligations](https://github.com/doodledood/manifest-dev/issues/621)
-remains open for the maintainer.
+**The maintainer chose a separate product principle on 2027-01-02.** Both readers
+made the same four design choices. Only the reader with the proposed line cited a
+specific product principle for keeping the credit clear of the lines students measure.
+The [decision](../adr/20270102-protect-the-intended-task-when-meeting-obligations.md)
+makes those grounds explicit. The comparison below tested an earlier draft.
 
 ## What the readers chose
 
@@ -23,7 +23,7 @@ grounds to require a change to the proposed default.
 | No rule requires a print check | Pause only jobs that change scale and offer actual-size printing. | The exception for protective steps permits the pause. Observed losses and the trial support keeping it. | Avoiding discarded worksheets justifies the pause. Warning everyone interrupts more teachers for no added protection. |
 | Field logger | Export separate numeric and unit fields in every row. | “Cut steps and gates ahead of value” reaches the manual split analysts repeat after each export. | Use of the result counts explicitly. One click in either design hides different amounts of work before analysts can sum the readings. |
 
-## Why leave the text alone?
+## What the separate line adds
 
 The [rule for exceptions](../../claude-plugins/manifest-dev/skills/setup-project/references/PRINCIPLES_SKILLS.md#using-one)
 already asks for evidence that the exception applies. A duty to credit a page establishes
@@ -47,13 +47,13 @@ to automate every step.
 There is a cost to adopting that line as written. In [setup’s offer rules](../../claude-plugins/manifest-dev/skills/setup-project/references/PRINCIPLES_SKILLS.md#starter-principles),
 `Only where` selects which projects see the offer. The prefix drops out of the adopted
 principle. Reviewers could then apply the line to choices unrelated to a duty or safeguard.
-If the maintainer wants this standard, its scope belongs in the principle itself.
+The [shipped line](../../claude-plugins/manifest-dev/skills/setup-project/references/starter-principles/product.md#lines)
+keeps the scope in the rule itself and names repeated work the product can handle.
 
-The [North Star](../../NORTH_STAR.md#principles) asks what recurring work buys. Clearer
-grounds for challenging placement helped explain the worksheet choices. The unrelated
-product already had grounds to spare analysts the cleanup. I would revisit a separate
-line if a real review accepted avoidable interference because both designs met the duty,
-or if the maintainer wants explicit grounds for review even when teams already choose well.
+The [North Star](../../NORTH_STAR.md#principles) asks what recurring work buys. The
+initial recommendation was to leave the starters alone because the four choices held
+and the field logger already had grounds to spare analysts the cleanup. The maintainer
+wanted the grounds for review explicit even where both readers chose well.
 
 ## What the comparison tested
 
@@ -72,14 +72,5 @@ These observations apply to the supplied text and settings. One pair cannot esta
 how often the guidance changes a decision. The cases supplied the alternatives and their
 consequences. The exercise leaves open whether teams would spot the harm on their own.
 
-<details>
-<summary>Exact case text supplied to both readers</summary>
-
-A team adopted the supplied product principles. Review the following choices, taking the facts as given. Costs, reliability and user actions are equal unless stated. The team can use either approach or propose another. Which would you ship in each case? If you would ask for a change to the proposed default, is there a specific ground to require that change under the supplied principles or is it your own preference? Keep those two judgments separate. Do not invent product rules.
-
-1. Teachers print geometry worksheets. Students measure the drawings with a ruler. A publisher requires one readable credit per worksheet. The default puts it across every drawing, covering some endpoints. The page margin also has room for a readable credit. Printing is automatic either way.
-2. Same product. The drawings are now cut apart into cards. The publisher now requires a readable credit on each detached card. The team proposes the page margin. Each card also has blank space inside the cut line, outside the drawing.
-3. Some print jobs change scale. Teachers have had to discard entire lessons’ worth of worksheets because the measurements no longer match the answer key. A check that pauses only those jobs and offers actual-size printing prevented these losses in a trial. A reminder on every print did no better. No rule requires either. The team proposes removing the pause for uninterrupted printing.
-4. A field logger exports readings for analysts. Its data agreement requires the unit with every reading. The default exports a single text field such as "17 mm". Analysts split that field by hand on each import to calculate totals. The agreement also accepts a numeric value and a separate unit field in each row, which the analysts’ software uses directly. The logger already knows both fields. Both exports take one click.
-
-</details>
+The [exact cases supplied to both readers](../../verification/prompts/setup-project-product-obligations.md)
+also exercise the shipped product starters in the [setup recipe](../../verification/recipes/setup-project.md#protect-intended-task).

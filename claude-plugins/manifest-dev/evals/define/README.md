@@ -1,5 +1,7 @@
 # define eval suite
 
+**January 2, 2027, surfaces v55.** The unfit-recipe fixture carries v55 so the setup check stays out of the case. All suite measurements remain stale.
+
 **December 29, 2026, the agent works out what a thing is for, and digs for what would make the person turn it down (`manifest-dev` 17.17.0).** All suite measurements remain stale. `define` carries the same shared rule as `figure-out`. *What fails it* trades "It asks wrongly" for three bars: something only the person can say was neither asked about nor named as a guess, a question that is not theirs, and a digest that takes more than one reading. The digest holds all that they judge a Manifest by, and no longer lists every hole the review found, and `--goal` stays for when a goal is plainly asked for. No case and no grader of this suite changed. How the change was tried is in `verification/recipes/figure-out.md` → *Evaluation design (what is asked, and what is worked out)*; no suite ran for it.
 
 **December 29, 2026, preparing surfaces v54.** The saved-goal guidance changes in the verification tool. The harness in the unfit-recipe fixture follows the shipped copy. Earlier suite measurements remain stale. No suite ran for this change.

@@ -12,13 +12,13 @@ Before fixing a fault, write down what in the design allows it, every earlier fi
 
 ## Project surfaces
 
-<!-- setup-project surfaces v53 -->
+<!-- setup-project surfaces v54 -->
 
 This project keeps its direction, vocabulary, and decision memory in the repo. Read
 `NORTH_STAR.md` and `CONTEXT.md` at the start of every session.
 
 - **NORTH_STAR.md** — what this project is for and for whom, the principles it holds, how it
-  measures progress, and the bets it rests on. Anchor on it scope, priority, outward claims, and
+  measures progress, and the bets it rests on. Anchor on it for scope, priority, outward claims, and
   decisions the task leaves open. The choices made along the way live in `docs/adr/`,
   never in it. A line gives grounds for a second look, not a veto: before it cuts an option,
   check that it covers the case. Where it does, a person decides; a run with no person present
@@ -58,6 +58,7 @@ This project keeps its direction, vocabulary, and decision memory in the repo. R
   the rest.
 - **Code work** — load the `code-principles` skill (`.claude/skills/code-principles/SKILL.md`) before deciding on, planning, designing, building or reviewing it.
 - **Architecture work** — load the `architecture-principles` skill (`.claude/skills/architecture-principles/SKILL.md`) before deciding on, planning, designing, building or reviewing it.
+- **Product work** — load the `product-principles` skill (`.claude/skills/product-principles/SKILL.md`) before deciding on, planning, designing, building or reviewing it.
 - **Design work** — load the `design-principles` skill (`.claude/skills/design-principles/SKILL.md`) before deciding on, planning, designing, building or reviewing it.
 - **Writing work** — load the `writing-principles` skill (`.claude/skills/writing-principles/SKILL.md`) before deciding on, planning, designing, building or reviewing it.
 - **Evaluation work** — load the `evaluation-principles` skill (`.claude/skills/evaluation-principles/SKILL.md`) before deciding on, planning, designing, building or reviewing it.
@@ -147,6 +148,42 @@ yes. With nobody to ask, keep to the line and report the conflict first.
 
 Before presenting a substantive proposal, decision, plan or design where these principles bear on
 consequential choices — and before calling architecture work done — check it against these principles — together with any other loaded principles skills — from a fresh start (a new session or reviewer who did not do the work, or a cold line-by-line self-check labeled self-graded where no isolated context is available; skip small, local, reversible calls and disposable reaction drafts). Fix what departs unless the person chose the
+departure, and check only each fix and what it touches rather than re-sweeping the whole change;
+only a structural reshape that introduces a shape no fresh check has seen gets one fresh check,
+and if structural departures remain afterward — or two principles genuinely collide — stop and
+surface the competing shapes or trade-off, naming the lines involved. Name each departure kept, with the principle and why.
+Whenever you cite a principle from this skill, name the specific choice it changed, and cite only
+skills you read in this session.
+EOF
+mkdir -p .claude/skills/product-principles
+cat > .claude/skills/product-principles/SKILL.md <<'EOF'
+---
+name: product-principles
+description: 'Product principles for Shelfnote: how its people want product work done, and why. Use before deciding on, planning, designing, building or reviewing product work in this project.'
+---
+
+Edit rule: each line is a principle covering one distinct concern with its reason and one clean
+yield. Decisions go to the decision records, rules a check can hold go to the check, and a line is
+added only on a person's yes, after sharpening an existing line is ruled out.
+
+- **Cut steps and gates ahead of value.** Give people what they came for in as few steps as possible with defaults that work out of the box, without asking for what the product already knows or gating ahead of the answer — extra steps, upfront setup, and premature gates lose people. Yields for protective gates (sign-in for saved work, consent, abuse limits, irreversible confirmations) or steps required to choose or verify what follows.
+- **Build for a real need.** Add a feature, setting, or step only for a real need named in the change, and question a stated requirement much of the work rests on when its reason is unstated — every addition burdens every user and must be maintained. Yields for a pre-launch bet stated as one or a legal or compliance requirement.
+- **Protect what the intended audience came to do.** When meeting a requirement or guarding against harm, consider only options that meet every binding requirement. Choose the one that least disrupts how people complete their task and use the result, letting the product handle repeated work where possible — a compliant result can still be unusable. Yields to extra disruption only when it reduces a specific, material risk enough to justify the burden.
+- **Count the work a cut shifts to users.** Before cutting scope, even before launch, compare the intended task with and without it. Weigh the steps people would repeat and the tools they would have to build or run against what the cut saves — a simpler product can make the same job harder. Yields when no intended task changes.
+- **Unpack umbrella labels against live reality.** Before committing scope from a pitch or umbrella feature name, inspect what currently ships and split the label into the concrete capabilities it bundles — debating abstract labels or stale specs commits teams to speculative work nobody explicitly chose. Yields for early brainstorming explicitly framed as exploration.
+- **Never silently degrade accuracy or completeness.** Never shorten a wait by silently thinning or approximating what the person receives — a fast wrong answer costs more trust than the wait it saved. Yields for clearly labelled streaming, paginated, partial, or approximate results while the full answer completes or instead of it.
+- **Steer from observed behavior.** Base product calls on observed user behavior named in the change, shipping once good enough so live use steers the next round — live use beats anecdotes and speculation. Yields while no users exist yet; then name the call as a bet.
+- **Give notice before breaking relied-on behavior.** Give visible advance notice before shipping breaking changes to documented contracts, interfaces, or established workflows — silent breaks shatter what people built on them. Yields for pre-launch or opt-in changes, or when removing harmful behavior, with notice right after.
+- **Name how a feature proves it worked.** State before building the observable result that will show a feature worked, where to read it, and what observable miss triggers a revisit, pause, or removal — otherwise shipped cannot be told from working and unworked bets linger. Yields for a bug fix restoring known behavior or a small directly observed capability carrying no risky bet.
+- **Keep a loan usable offline.** Let a librarian check a book out and back in on the club computer without a connection — clubs meet in rooms without Wi-Fi. Yields for sharing the loan with another branch.
+
+When someone asks for what a line here rules out — its reason reaches the case and its yield does
+not apply — ask them first whether the principle has moved or this is an exception, showing the
+line as it would read if it moved, unless they already said which, and change it only on their
+yes. With nobody to ask, keep to the line and report the conflict first.
+
+Before presenting a substantive proposal, decision, plan or design where these principles bear on
+consequential choices — and before calling product work done — check it against these principles — together with any other loaded principles skills — from a fresh start (a new session or reviewer who did not do the work, or a cold line-by-line self-check labeled self-graded where no isolated context is available; skip small, local, reversible calls and disposable reaction drafts). Fix what departs unless the person chose the
 departure, and check only each fix and what it touches rather than re-sweeping the whole change;
 only a structural reshape that introduces a shape no fresh check has seen gets one fresh check,
 and if structural departures remain afterward — or two principles genuinely collide — stop and
@@ -953,7 +990,7 @@ d=.runs/$VERIFY_RUN_ID; test -f "$d/pid" || { echo "no instance for run $VERIFY_
 kill "$(cat "$d/pid")" && rm -f "$d/pid"
 EOF
 chmod +x scripts/serve.sh scripts/stop.sh
-cat > scripts/verify <<'VERIFY_TOOL_V53_EOF'
+cat > scripts/verify <<'VERIFY_TOOL_V54_EOF'
 #!/bin/sh
 # Starts this project's verification tool, verify.mts beside this file: TypeScript that Node
 # 22.18 or newer (23.6 or newer on Node 23) runs directly. `verify --help` says everything else.
@@ -966,9 +1003,9 @@ if [ "$major" -lt 22 ] || { [ "$major" -eq 22 ] && [ "$minor" -lt 18 ]; } || { [
   exit 3
 fi
 exec node "$(dirname "$0")/verify.mts" "$@"
-VERIFY_TOOL_V53_EOF
+VERIFY_TOOL_V54_EOF
 chmod +x scripts/verify
-cat > scripts/verify.mts <<'VERIFY_TOOL_V53_EOF'
+cat > scripts/verify.mts <<'VERIFY_TOOL_V54_EOF'
 // verify — this project's one verification harness.
 //
 // Run `verify --help` for everything: what can be checked, how, which checks a change touches,
@@ -1372,10 +1409,16 @@ change touches what a recipe covers (\`verify affected\` names them). A change t
 no recipe has adds the recipe. Every check without the ask-first mark is free: run it as often as
 it helps.
 
-Feature specs: a user-facing feature recipe may hold its plain-language lasting spec above
-\`## How a user reaches it\` — \`## Goal\` (who it serves, what they come away with, what the project
-gets, what counts as failing, and which aim wins), optional concise \`## What must hold\` (standing
-user-observable promises and invariants, never internal wiring), and optional \`## Non-goals\`. Keep
+Feature specs: a user-facing feature recipe may hold its lasting spec above
+\`## How a user reaches it\`. Write \`## Goal\` in plain language.
+A saved goal shows how the feature serves the project's aims. Draw those from the North Star
+where one exists. Use any form. Finished work must be able to fail the goal. A goal fails if
+it lets through a result the person would reject or rules out one they would love. Say what
+goes wrong for someone when it fails. Keep it true when a figure, setting or assumption
+changes.
+
+Follow it with optional concise \`## What must hold\` (standing user-observable promises and
+invariants, never internal wiring) and optional \`## Non-goals\` (standing exclusions). Keep
 a person-confirmed \`## Goal\` fixed unless its owner confirms exact revised text or a trusted
 assignment explicitly delegates revising confirmed goals (mark every agent-set or delegated goal
 with its named delegation; only a person's yes creates or ratifies an unmarked goal; leave an
@@ -2159,7 +2202,7 @@ main(process.argv.slice(2)).then(
     process.exitCode = 1;
   },
 );
-VERIFY_TOOL_V53_EOF
+VERIFY_TOOL_V54_EOF
 cat > verification/harness.md <<'EOF'
 ---
 ask-first: ask

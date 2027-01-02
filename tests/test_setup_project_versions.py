@@ -186,6 +186,7 @@ def test_every_version_says_what_projects_gain() -> None:
 # Holds in part docs/adr/20261226-widened-living-feature-specs-and-three-state-goal-delegation-surfaces-v51.md.
 # Holds in part docs/adr/20261227-starter-principles-test-seam-and-production-diagnosability-surfaces-v52.md.
 # Holds in part docs/adr/20261227-zero-how-outcome-contract-default-and-starter-agent-line-surfaces-v53.md.
+# Holds in part docs/adr/20270102-protect-the-intended-task-when-meeting-obligations.md.
 def test_latest_version_matches_what_setup_project_emits() -> None:
     latest_number, _, latest_digest = versions()[-1]
     current = emitted_digest()
