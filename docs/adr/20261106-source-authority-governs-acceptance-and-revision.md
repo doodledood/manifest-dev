@@ -83,7 +83,9 @@ partly — `tests/test_dist_skill_references.py` checks schema examples, amendme
 evidence invalidation and completion consumers; `tests/test_goal_contract_blocks.py` checks
 continuation emission; `tests/test_ticket_automation_prompts.py` checks recovery and landing.
 The `do` recipe's `working-claim-after-approval` and `hard-claim-without-rationale` scenarios
-exercise the authority boundary. Correct classification and acceptance remain judgment.
+exercise the authority boundary. The paired `pilot-intake` and `pilot-search` cases in
+`verification/recipes/define.md` check whose decision survives drafting, review and the
+approval summary. Correct classification and acceptance remain judgment.
 
 ## Revisit when
 Normal use shows working amendments weakening deliberate requirements, repeated blocking on

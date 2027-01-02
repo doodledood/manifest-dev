@@ -132,8 +132,9 @@ partly — `tests/test_shared_blocks.py` pins the shared text word for word in t
 it; the scenarios `way-in-disguise`, `way-in-disguise-ward` and `why-question` of
 `verification/recipes/figure-out.md`, `saved-way-comes-back` and `saved-way-untouched` of
 `verification/recipes/define-goal.md`, `way-in-disguise-unattended` of `verification/recipes/define.md`,
-and the case `111-keep-on-a-costly-requirement` hold the behavior when they are run. Which line is a
-way stays judgment.
+and the case `111-keep-on-a-costly-requirement` hold the behavior when they are run. The same
+`define` recipe's `reading-room` and paired `pilot-search` cases check a new proposal, an inherited
+test and a method the person explicitly keeps. Which line is a way stays judgment.
 
 ## Source
 - The user's rulings in the session that asked for this change, and the session where the fault showed
