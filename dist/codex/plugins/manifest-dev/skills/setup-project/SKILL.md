@@ -149,7 +149,9 @@ capability that was unavailable, with its next step. Then:
   operations;
 - what was installed, and the surfaces version written. Keep apart an equivalent the project already had, a
   proposed update, a declined choice and a working change;
-- each principles skill offered, with the lines written and the context-file sort;
+- each principles skill offered, with the lines written and the context-file sort. For an empty project, tell the
+  person how to get another starter set later. They can ask for it or run setup again when the project
+  takes up that work.
 - whether the step before a fix was written, declined, already there or waits for an answer;
 - what an update offered and what the user chose for each item, with the items already in place as one count;
 - whether the project took the harness or kept its own way and, for a harness, what it adopted and

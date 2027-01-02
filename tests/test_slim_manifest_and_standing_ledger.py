@@ -285,7 +285,7 @@ def test_widened_feature_spec_and_v52_starter_principles_are_pinned() -> None:
         CORE_SOURCE / "setup-project" / "references" / "NORTH_STAR_FORMAT.md"
     ).read_text(encoding="utf-8")
     ns = " ".join(ns_raw.split())
-    assert "<!-- setup-project surfaces v54 -->" in ns
+    assert "<!-- setup-project surfaces v55 -->" in ns
     harness_bullet = " ".join(
         ns_raw.split("- **Verification** — `<command>`", 1)[1]
         .split("- **Verification** — how this project checks", 1)[0]
