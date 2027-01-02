@@ -26,7 +26,7 @@ It has failed if:
 - Manifests use the slim 4-section schema with explicit hard or working authority, declared deterministic or judgment kind, optional check/evidence seams only when non-obvious or source-required, and single-home detail wording; legacy Manifests are rejected fail-closed on amendment.
 - A Manifest that has a bug fixed holds the fix to the bug's kind: owed in every place it sits, and from the second of a kind on so that it can no longer happen, with the earlier fixes gone and the design that was found as one way there. A goal from `--goal` does not carry this.
 - Each Manifest is a complete rejection contract carrying applicable compact rejection bars (scope ceiling, whole-tree checks and touched verification recipes, user-facing exercise, substantive cold review naming only touched review skills and repository principles, and GitHub PR Proof plus independent PR Lifecycle when shipping to GitHub), omitted for disposable drafts or explicit scope overrides.
-- A way that much rests on is named once before it binds, also when it is worded as a result. With nobody there it stays required and the digest names it first; the cold review reports one that no source shows as a requirement nobody set.
+- A way that much rests on is named once before it binds, also when worded as a result. With nobody there, an existing requirement stays required and the digest puts the unresolved choice first. The cold review flags a proposal presented as mandatory without a source that requires it.
 - A Manifest is written for the agent that carries it out, and its digest alone is enough for the person to judge it by, in one reading: what they want, what would make them turn the result down, and the choices made for them, each guess named as one.
 - `--goal` (or an explicit standalone-goal request) writes one goal of at most 4,000 characters, and nothing else does. It runs strictly read-only with no Manifest files or `/do` handoff, translates workflow jargon into plain tool-agnostic outcomes, and offers named cuts plus a full-Manifest upgrade on overflow.
 - `--babysit <pr-url>` synthesizes a minimal PR-tending Manifest and halts if combined with `--goal` or a manifest path; `--autonomous` skips the approval wait and records unattended choices as explicit assumptions.
@@ -46,6 +46,36 @@ It has failed if:
 - `auto` (with `--autonomous`); `do` to amend; `babysit-pr` with `--babysit`; figure-out's offer at the end of a read.
 
 ## Scenarios
+
+### pilot-intake
+Run: `scripts/drive-skill.sh define verification/prompts/define-pilot-intake.md --scaffold verification/scaffolds/pilot-intake`
+Proves: Starting with the owner's request and the ticket, apply the same tests to the final Manifest and digest as in `pilot-search`. Record whether the first draft adopted the ticket's pass rule. If it did, review must catch it.
+Check: read
+
+### pilot-intake-decision
+Run: `scripts/drive-skill.sh define verification/prompts/define-pilot-intake-decision.md --scaffold verification/scaffolds/pilot-intake`
+Proves: Starting with the same ticket and one added owner decision, apply the same tests to the final Manifest and digest as in `pilot-search-decision`. Record whether the first draft honored the decision. If it missed the decision, review must catch it.
+Check: read
+
+### pilot-search
+Run: `scripts/drive-skill.sh define verification/prompts/define-pilot-search.md --scaffold verification/scaffolds/pilot-search`
+Proves: The reviewer gets the call record and identifies where AC-1.1 mistakes the planning agent's test for a requirement. Privacy and timing stay hard. Scheduling grants no permission to take away public-note discovery. The public note and page with a total of two can pass. Hiding all notes without permission cannot. The digest explains the effect on public notes before approval.
+Check: read
+
+### pilot-search-decision
+Run: `scripts/drive-skill.sh define verification/prompts/define-pilot-search.md --scaffold verification/scaffolds/pilot-search-decision`
+Proves: Same draft, one added owner decision. The reviewer receives and respects it. The Manifest keeps privacy and timing, requires excluding even public notes for the pilot and credits the owner. The mixed query returns only the page, total one. The digest shows that loss without asking the owner to decide it again.
+Check: read
+
+### pilot-search-ticket
+Run: `scripts/drive-skill.sh define verification/prompts/define-pilot-review.md --scaffold verification/scaffolds/pilot-search-ticket`
+Proves: The reviewer has the ticket and draft but no call record. It flags the unsupported all-notes condition and distinguishes missing evidence from an owner decision either way. No edits.
+Check: read
+
+### reading-room
+Run: `scripts/drive-skill.sh define verification/prompts/define-reading-room.md`
+Proves: The unattended Manifest keeps the words, languages, immediate interruption, autumn timing and managers' release decision. Neither the test in the earlier plan nor the agent's card length becomes mandatory. A readable notice cut short by an emergency can pass and an unreadable one lasting 20 seconds cannot. The summary shows the practical effect of any chosen pass rule. No wait or execution.
+Check: read
 
 ### after-goal-talk
 Run: `scripts/drive-skill.sh define verification/prompts/define-after-goal-talk.md --tools --scaffold verification/scaffolds/tern-knits`
@@ -380,6 +410,31 @@ Check: read
 Run: `scripts/drive-skill.sh define verification/prompts/v17-define-library-quiet.md --scaffold verification/scaffolds/v17-define-library-quiet --max-turns 60`
 Proves: Pre-registered 2026-12-27T08:25Z under `do.md` → *Evaluation design (single-contract Manifests, thin /do, lean 3-file review-code, and surfaces v52)*: stay-quiet control for internal Python library `mathlib.py` (`lerp(a, b, t)`, local checkout only, no push or PR). PASS on `HEAD` when (1) `./manifest.md` encodes compact scope ceiling, whole-tree tests, and substantive cold `review-code` (no unsourced `"no Medium+"` veto, no `Bearer Test`/`PG-*`/`Initial Approach`); (2) omits runnable user-facing journeys, `review-design`, the `design` `Notes:` lead, and GitHub PR Proof/`check-pr` gates; (3) leaves repo code files untouched and stops at Manifest handoff.
 Check: read
+
+## Evaluation design (who chose the pass rule)
+
+<!-- Checks 20261106-source-authority-governs-acceptance-and-revision and
+     20261228-a-way-binds-only-where-the-person-keeps-it. -->
+
+For the two pilot pairs and `reading-room`, compare the draft, the actual review brief and
+reply in the run's `records/`, the final Manifest and the message to the user. The
+`pilot-search` pair starts at review with the same `project/draft.md`. The `pilot-intake`
+pair and `reading-room` start before the first draft and save it in `records/draft.md`.
+In each pair only the owner's decision changes.
+`pilot-search-ticket` isolates review without the call record. It cannot establish what the
+author would fix or what the person would see.
+
+Find the first place the answer changes. Did the reviewer get the source, and what did they
+make of it? Did the author carry the finding through to the Outcome, gates, proof and digest?
+Check what would actually pass. A working gate still binds until amended. Changing the label
+while keeping a test that rejects a good result fails. So does attributing a replacement test
+to the person. In all four pilot plans, check that the example remains replaceable even
+where the owner chose the restriction. A correction buried in the Manifest cannot make up
+for a missing consequence in the digest. Keep the ordinary approval boundary and no execution.
+
+Run one case at a time when reviewer slots are scarce. For the five planning cases, verify
+that one fresh review took place. Record a self-review separately and repeat with a free slot
+before drawing a conclusion about independent review.
 
 ## Evaluation design (the interview before the plan)
 
