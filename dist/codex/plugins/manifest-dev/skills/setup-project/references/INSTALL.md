@@ -87,6 +87,5 @@ answer, and the starter principles for the areas the project's stated purpose sa
 
 There is nothing yet for a harness to check, so record its form of the verification bullet as the recommended
 default unless the user opts out here: the first run that builds something to check builds the harness's first
-parts, starting with the command that bullet names. Say that nothing was seeded because there was nothing to
-seed from, and that the starter set for an area the project takes up later is offered by the next setup run or
-on request. A project that starts with its surfaces already wired is a success, not a degraded run.
+parts, starting with the command that bullet names. A project that starts with its surfaces already wired is a
+success, not a degraded run.
